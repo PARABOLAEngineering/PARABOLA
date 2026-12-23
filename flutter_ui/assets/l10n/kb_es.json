@@ -47,6 +47,10 @@
       "label": "Mundana y ciclos",
       "description": "Conjunciones sinódicas seculares, series de eclipses (Saros), ingresos solsticiales y agrupamientos de largo plazo."
     },
+    "stargazing": {
+      "label": "Observación del cielo",
+      "description": "Cuándo y adónde mirar desde tu propio cielo: noches oscuras, el núcleo de la Vía Láctea, desfiles de planetas, lluvias de meteoros y eclipses, todo calculado en tu dispositivo."
+    },
     "personal": {
       "label": "Mis notas",
       "description": "Tus propios artículos aportados a la Base de conocimiento, investigación de campo y apuntes personales de estudio."

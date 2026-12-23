@@ -5162,6 +5162,12 @@ const BUILTIN_TRADITION_LENSES: &[BuiltinLensDef] = &[
         description: "The Zodiac Man and the old map of signs and planets onto the body, as history. For personal study only; it never replaces modern medicine.",
     },
     BuiltinLensDef {
+        id: "stargazing",
+        label: "Stargazing",
+        symbol: "🌌",
+        description: "When and where to look up from your own sky: dark nights, the Milky Way core, planet parades, meteor showers and eclipses, all computed on your device.",
+    },
+    BuiltinLensDef {
         id: "personal",
         label: "My Notes",
         symbol: "✎",
@@ -5205,6 +5211,7 @@ pub fn normalize_tradition_id(raw: &str) -> String {
         "cosmobiology" | "hamburg" | "midpoint" | "midpoints" => "uranian".to_string(),
         "historical" | "secular" | "cycles" => "mundane".to_string(),
         "custom" | "mine" | "my notes" | "user" => "personal".to_string(),
+        "stargazer" | "night sky" | "observing" => "stargazing".to_string(),
         "human design" | "human-design" | "humandesign" => "human_design".to_string(),
         _ => clean,
     }
@@ -5648,6 +5655,13 @@ fn builtin_traditions_and_factoids(
             ));
         }
         _ => {}
+    }
+    let naked_eye_body = matches!(
+        tail,
+        "bodies/sun" | "bodies/moon" | "bodies/mercury" | "bodies/venus" | "bodies/mars" | "bodies/jupiter" | "bodies/saturn"
+    );
+    if naked_eye_body || ["astronomy/", "comets/", "lunations/"].iter().any(|p| tail.starts_with(p)) {
+        traditions.push("stargazing".to_string());
     }
     match tail {
         "traditions/financial-astrology" => traditions.push("financial".to_string()),

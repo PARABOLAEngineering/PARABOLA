@@ -1347,6 +1347,14 @@ class WorkspaceNewTabScreen extends StatelessWidget {
         onTap: () => Navigator.pushReplacementNamed(context, '/sky_calendar'),
       ),
       (
+        key: const Key('new_tab_tile_stargazing'),
+        title: l10n.stargazeTitle,
+        subtitle: l10n.stargazeToolSub,
+        icon: PIcons.nights_stay_rounded,
+        color: AppTheme.secondary,
+        onTap: () => Navigator.pushReplacementNamed(context, '/stargazing'),
+      ),
+      (
         key: const Key('new_tab_tile_patterns'),
         title: l10n.shellTabPatternSearch,
         subtitle: l10n.shellNewTabPatternsSub,

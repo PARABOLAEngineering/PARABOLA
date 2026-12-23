@@ -9382,5 +9382,330 @@
     }
   },
   "cyclesLoading": "Adding up three centuries of slow-planet angles…",
-  "cyclesUnavailable": "The cyclic index needs the planetary ephemeris, which isn't available right now."
+  "cyclesUnavailable": "The cyclic index needs the planetary ephemeris, which isn't available right now.",
+  "stargazeTitle": "Stargazing",
+  "stargazeToolSub": "Dark nights, planets, the Milky Way and alerts",
+  "stargazeLensHint": "Tonight's dark hours, planets and the Milky Way",
+  "stargazeTonightButton": "Tonight",
+  "stargazeTonightFrom": "Tonight from {place}",
+  "@stargazeTonightFrom": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeChangePlace": "Change place",
+  "stargazeNeedPlaceTitle": "Where do you look up from?",
+  "stargazeNeedPlaceBody": "Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.",
+  "stargazeChoosePlace": "Choose a place",
+  "stargazeLoading": "Reading tonight's sky…",
+  "stargazeError": "The sky couldn't be worked out: {reason}",
+  "@stargazeError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeRetry": "Try again",
+  "stargazeSunset": "Sunset",
+  "stargazeSunrise": "Sunrise",
+  "stargazeDarkFrom": "Dark from",
+  "stargazeDarkUntil": "Dark until",
+  "stargazeDuration": "{hours} h {minutes} min",
+  "@stargazeDuration": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeDarkHours": "{duration} of true darkness",
+  "@stargazeDarkHours": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeNoDarkness": "No truly dark sky tonight: twilight or moonlight lasts all night.",
+  "stargazeTimelineSemantics": "Tonight's sky from noon to noon. {sunset}. {dark}. {moon}. {sunrise}.",
+  "@stargazeTimelineSemantics": {
+    "placeholders": {
+      "sunset": {
+        "type": "String"
+      },
+      "dark": {
+        "type": "String"
+      },
+      "moon": {
+        "type": "String"
+      },
+      "sunrise": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeSunsetAt": "Sunset at {time}",
+  "@stargazeSunsetAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeSunriseAt": "Sunrise at {time}",
+  "@stargazeSunriseAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeNoSunset": "The Sun does not set",
+  "stargazeNoSunrise": "The Sun does not rise",
+  "stargazeDarkSpan": "Truly dark from {from} to {until}",
+  "@stargazeDarkSpan": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeMoonLine": "{phase}, {percent}% lit",
+  "@stargazeMoonLine": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeMoonrise": "Moonrise {time}",
+  "@stargazeMoonrise": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeMoonset": "Moonset {time}",
+  "@stargazeMoonset": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeMoonNoRiseSet": "No moonrise or moonset tonight",
+  "stargazeLegendDark": "True darkness",
+  "stargazeLegendMoon": "Moon up",
+  "stargazeLegendCore": "Milky Way core",
+  "stargazeMilkyWayTitle": "Milky Way core",
+  "stargazeCoreWindow": "Up in a dark sky {from}–{until}. Best at {best}, {alt}° high in the {dir}.",
+  "@stargazeCoreWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      },
+      "alt": {
+        "type": "String"
+      },
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeCoreNotTonight": "Not up in a dark sky tonight. The best nights are listed below.",
+  "stargazeCoreLow": "Too low from here: at this latitude the core never climbs above {alt}°.",
+  "@stargazeCoreLow": {
+    "placeholders": {
+      "alt": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeCoreNever": "The core never rises at this latitude.",
+  "stargazePlanetsTitle": "Planets tonight",
+  "stargazeNoPlanets": "No planets in a dark enough sky tonight.",
+  "stargazePlanetLine": "{when}. Best at {time}, {alt}° high in the {dir}. Magnitude {mag}.",
+  "@stargazePlanetLine": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "alt": {
+        "type": "String"
+      },
+      "dir": {
+        "type": "String"
+      },
+      "mag": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeEvening": "Evening",
+  "stargazeMorning": "Before dawn",
+  "stargazeAllNight": "All night",
+  "stargazeBinoculars": "Binoculars",
+  "stargazeTelescope": "Telescope",
+  "stargazeDirN": "north",
+  "stargazeDirNE": "northeast",
+  "stargazeDirE": "east",
+  "stargazeDirSE": "southeast",
+  "stargazeDirS": "south",
+  "stargazeDirSW": "southwest",
+  "stargazeDirW": "west",
+  "stargazeDirNW": "northwest",
+  "stargazeUpcomingTitle": "Coming up",
+  "stargazeUpcomingLoading": "Scanning the coming year…",
+  "stargazeUpcomingEmpty": "Nothing major from here in the coming year. New moons still bring dark nights.",
+  "stargazeAlertMe": "Alert me",
+  "stargazeAlertSet": "Alert set",
+  "stargazeAlertMeFor": "Alert me: {event}",
+  "@stargazeAlertMeFor": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeAlertSetFor": "Alert set: {event}",
+  "@stargazeAlertSetFor": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeAlertSaved": "You'll get a reminder a few hours before.",
+  "stargazeAlertRemoved": "Alert removed.",
+  "stargazeAlertFailed": "The alert couldn't be saved: {reason}",
+  "@stargazeAlertFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeAlertSettings": "Automatic stargazing alerts",
+  "stargazeEvParadeEvening": "{count} planets in the evening sky",
+  "@stargazeEvParadeEvening": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stargazeEvParadeMorning": "{count} planets before dawn",
+  "@stargazeEvParadeMorning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stargazeEvShower": "{name} peak",
+  "@stargazeEvShower": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeEvShowerSub": "Up to {rate} meteors an hour. {moon}",
+  "@stargazeEvShowerSub": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "moon": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeMoonNone": "No Moon in the way.",
+  "stargazeMoonSome": "Some moonlight.",
+  "stargazeMoonStrong": "A bright Moon hides the faint ones.",
+  "stargazeEvMilkyWay": "Milky Way core night",
+  "stargazeEvMilkyWaySub": "{duration} with the core up in a dark sky",
+  "@stargazeEvMilkyWaySub": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeEvDarkWeekend": "New-moon weekend",
+  "stargazeEvDarkWeekendSub": "{duration} of true darkness on Saturday night",
+  "@stargazeEvDarkWeekendSub": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeEvSolarEclipse": "Solar eclipse visible here",
+  "stargazeEvLunarEclipse": "Lunar eclipse visible here",
+  "stargazeEvEclipseSub": "{type}, magnitude {mag} from here",
+  "@stargazeEvEclipseSub": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "mag": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeEclTotal": "Total",
+  "stargazeEclAnnular": "Annular",
+  "stargazeEclHybrid": "Hybrid",
+  "stargazeEclPartial": "Partial",
+  "stargazeEclPenumbral": "Penumbral",
+  "stargazeEvOccultation": "The Moon covers {body}",
+  "@stargazeEvOccultation": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazeShowerQUA": "Quadrantids",
+  "stargazeShowerLYR": "Lyrids",
+  "stargazeShowerETA": "Eta Aquariids",
+  "stargazeShowerSDA": "Southern Delta Aquariids",
+  "stargazeShowerPER": "Perseids",
+  "stargazeShowerSTA": "Southern Taurids",
+  "stargazeShowerORI": "Orionids",
+  "stargazeShowerNTA": "Northern Taurids",
+  "stargazeShowerLEO": "Leonids",
+  "stargazeShowerGEM": "Geminids",
+  "stargazeShowerURS": "Ursids",
+  "stargazeCatHeader": "Stargazing at your saved place",
+  "stargazeCatHint": "Off until you switch them on. Events you tap \"Alert me\" on always arrive.",
+  "stargazeCatParades": "Planet parades",
+  "stargazeCatMeteors": "Meteor shower peaks",
+  "stargazeCatMilkyWay": "Milky Way dark nights",
+  "stargazeCatDarkWeekends": "New-moon dark weekends",
+  "stargazeCatEclipses": "Eclipses visible from your place"
 }

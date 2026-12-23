@@ -1007,6 +1007,34 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         ),
         const SizedBox(height: 16),
         _sectionCard(
+          title: _l.stargazeCatHeader,
+          children: [
+            Text(
+              _l.stargazeCatHint,
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+            ),
+            for (final (keyName, title, value, update) in [
+              ('notify_cat_parades', _l.stargazeCatParades, prefs.categories.planetParades,
+                  (bool v) => prefs.categories.copyWith(planetParades: v)),
+              ('notify_cat_meteors', _l.stargazeCatMeteors, prefs.categories.meteorShowers,
+                  (bool v) => prefs.categories.copyWith(meteorShowers: v)),
+              ('notify_cat_milky_way', _l.stargazeCatMilkyWay, prefs.categories.milkyWay,
+                  (bool v) => prefs.categories.copyWith(milkyWay: v)),
+              ('notify_cat_dark_weekends', _l.stargazeCatDarkWeekends, prefs.categories.darkWeekends,
+                  (bool v) => prefs.categories.copyWith(darkWeekends: v)),
+              ('notify_cat_local_eclipses', _l.stargazeCatEclipses, prefs.categories.localEclipses,
+                  (bool v) => prefs.categories.copyWith(localEclipses: v)),
+            ])
+              _catSwitch(
+                key: Key(keyName),
+                title: title,
+                value: value,
+                onChanged: (v) => _savePreferences(prefs.copyWith(categories: update(v))),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        _sectionCard(
           title: _l.setNotifSubscriptions,
           children: [
             if (monitored.isEmpty)

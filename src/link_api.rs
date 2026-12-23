@@ -324,6 +324,7 @@ const ALLOWED_INTENTS: &[&str] = &[
     "CompareCharts", "GetSparseChart", "GetYearEphemeris", "GetPlanetariumFrame", "GetActualSkyFrame", "GetCometEvents",
     "GetAlmanac", "FindAlmanacBestDays", "GetCyclicIndex",
     "GetHumanDesignChart", "ComputeNumerology", "EncodeChartCode", "GetTwilightReport", "GetSkyEvents",
+    "GetNightSky", "GetStargazingOutlook", "FindPlanetParades", "GetMeteorShowers", "GetMilkyWaySeason",
     "GetSiderealCatalog", "InspectSiderealAyanamsha", "CompareSiderealConfigs", "ListSiderealPresets",
     "FindCelestialPatterns", "ExtractChartPattern", "ListKnowledgeArticles", "GetKnowledgeArticle", "GetYearOfLife",
     "GetSabianSymbol", "ListSabianSymbols", "GetChartSabianSymbols", "ListTraditionLenses", "GetPlanetaryPhenomena",

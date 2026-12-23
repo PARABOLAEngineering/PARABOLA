@@ -26031,6 +26031,635 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The cyclic index needs the planetary ephemeris, which isn\'t available right now.'**
   String get cyclesUnavailable;
+
+  /// No description provided for @stargazeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stargazing'**
+  String get stargazeTitle;
+
+  /// No description provided for @stargazeToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark nights, planets, the Milky Way and alerts'**
+  String get stargazeToolSub;
+
+  /// No description provided for @stargazeLensHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s dark hours, planets and the Milky Way'**
+  String get stargazeLensHint;
+
+  /// No description provided for @stargazeTonightButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get stargazeTonightButton;
+
+  /// No description provided for @stargazeTonightFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight from {place}'**
+  String stargazeTonightFrom(String place);
+
+  /// No description provided for @stargazeChangePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Change place'**
+  String get stargazeChangePlace;
+
+  /// No description provided for @stargazeNeedPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you look up from?'**
+  String get stargazeNeedPlaceTitle;
+
+  /// No description provided for @stargazeNeedPlaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.'**
+  String get stargazeNeedPlaceBody;
+
+  /// No description provided for @stargazeChoosePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place'**
+  String get stargazeChoosePlace;
+
+  /// No description provided for @stargazeLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading tonight\'s sky…'**
+  String get stargazeLoading;
+
+  /// No description provided for @stargazeError.
+  ///
+  /// In en, this message translates to:
+  /// **'The sky couldn\'t be worked out: {reason}'**
+  String stargazeError(String reason);
+
+  /// No description provided for @stargazeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get stargazeRetry;
+
+  /// No description provided for @stargazeSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get stargazeSunset;
+
+  /// No description provided for @stargazeSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get stargazeSunrise;
+
+  /// No description provided for @stargazeDarkFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark from'**
+  String get stargazeDarkFrom;
+
+  /// No description provided for @stargazeDarkUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark until'**
+  String get stargazeDarkUntil;
+
+  /// No description provided for @stargazeDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String stargazeDuration(String hours, String minutes);
+
+  /// No description provided for @stargazeDarkHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} of true darkness'**
+  String stargazeDarkHours(String duration);
+
+  /// No description provided for @stargazeNoDarkness.
+  ///
+  /// In en, this message translates to:
+  /// **'No truly dark sky tonight: twilight or moonlight lasts all night.'**
+  String get stargazeNoDarkness;
+
+  /// No description provided for @stargazeTimelineSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s sky from noon to noon. {sunset}. {dark}. {moon}. {sunrise}.'**
+  String stargazeTimelineSemantics(
+    String sunset,
+    String dark,
+    String moon,
+    String sunrise,
+  );
+
+  /// No description provided for @stargazeSunsetAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset at {time}'**
+  String stargazeSunsetAt(String time);
+
+  /// No description provided for @stargazeSunriseAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise at {time}'**
+  String stargazeSunriseAt(String time);
+
+  /// No description provided for @stargazeNoSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun does not set'**
+  String get stargazeNoSunset;
+
+  /// No description provided for @stargazeNoSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun does not rise'**
+  String get stargazeNoSunrise;
+
+  /// No description provided for @stargazeDarkSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Truly dark from {from} to {until}'**
+  String stargazeDarkSpan(String from, String until);
+
+  /// No description provided for @stargazeMoonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase}, {percent}% lit'**
+  String stargazeMoonLine(String phase, String percent);
+
+  /// No description provided for @stargazeMoonrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonrise {time}'**
+  String stargazeMoonrise(String time);
+
+  /// No description provided for @stargazeMoonset.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonset {time}'**
+  String stargazeMoonset(String time);
+
+  /// No description provided for @stargazeMoonNoRiseSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No moonrise or moonset tonight'**
+  String get stargazeMoonNoRiseSet;
+
+  /// No description provided for @stargazeLegendDark.
+  ///
+  /// In en, this message translates to:
+  /// **'True darkness'**
+  String get stargazeLegendDark;
+
+  /// No description provided for @stargazeLegendMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon up'**
+  String get stargazeLegendMoon;
+
+  /// No description provided for @stargazeLegendCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way core'**
+  String get stargazeLegendCore;
+
+  /// No description provided for @stargazeMilkyWayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way core'**
+  String get stargazeMilkyWayTitle;
+
+  /// No description provided for @stargazeCoreWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Up in a dark sky {from}–{until}. Best at {best}, {alt}° high in the {dir}.'**
+  String stargazeCoreWindow(
+    String from,
+    String until,
+    String best,
+    String alt,
+    String dir,
+  );
+
+  /// No description provided for @stargazeCoreNotTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Not up in a dark sky tonight. The best nights are listed below.'**
+  String get stargazeCoreNotTonight;
+
+  /// No description provided for @stargazeCoreLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Too low from here: at this latitude the core never climbs above {alt}°.'**
+  String stargazeCoreLow(String alt);
+
+  /// No description provided for @stargazeCoreNever.
+  ///
+  /// In en, this message translates to:
+  /// **'The core never rises at this latitude.'**
+  String get stargazeCoreNever;
+
+  /// No description provided for @stargazePlanetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planets tonight'**
+  String get stargazePlanetsTitle;
+
+  /// No description provided for @stargazeNoPlanets.
+  ///
+  /// In en, this message translates to:
+  /// **'No planets in a dark enough sky tonight.'**
+  String get stargazeNoPlanets;
+
+  /// No description provided for @stargazePlanetLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{when}. Best at {time}, {alt}° high in the {dir}. Magnitude {mag}.'**
+  String stargazePlanetLine(
+    String when,
+    String time,
+    String alt,
+    String dir,
+    String mag,
+  );
+
+  /// No description provided for @stargazeEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get stargazeEvening;
+
+  /// No description provided for @stargazeMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Before dawn'**
+  String get stargazeMorning;
+
+  /// No description provided for @stargazeAllNight.
+  ///
+  /// In en, this message translates to:
+  /// **'All night'**
+  String get stargazeAllNight;
+
+  /// No description provided for @stargazeBinoculars.
+  ///
+  /// In en, this message translates to:
+  /// **'Binoculars'**
+  String get stargazeBinoculars;
+
+  /// No description provided for @stargazeTelescope.
+  ///
+  /// In en, this message translates to:
+  /// **'Telescope'**
+  String get stargazeTelescope;
+
+  /// No description provided for @stargazeDirN.
+  ///
+  /// In en, this message translates to:
+  /// **'north'**
+  String get stargazeDirN;
+
+  /// No description provided for @stargazeDirNE.
+  ///
+  /// In en, this message translates to:
+  /// **'northeast'**
+  String get stargazeDirNE;
+
+  /// No description provided for @stargazeDirE.
+  ///
+  /// In en, this message translates to:
+  /// **'east'**
+  String get stargazeDirE;
+
+  /// No description provided for @stargazeDirSE.
+  ///
+  /// In en, this message translates to:
+  /// **'southeast'**
+  String get stargazeDirSE;
+
+  /// No description provided for @stargazeDirS.
+  ///
+  /// In en, this message translates to:
+  /// **'south'**
+  String get stargazeDirS;
+
+  /// No description provided for @stargazeDirSW.
+  ///
+  /// In en, this message translates to:
+  /// **'southwest'**
+  String get stargazeDirSW;
+
+  /// No description provided for @stargazeDirW.
+  ///
+  /// In en, this message translates to:
+  /// **'west'**
+  String get stargazeDirW;
+
+  /// No description provided for @stargazeDirNW.
+  ///
+  /// In en, this message translates to:
+  /// **'northwest'**
+  String get stargazeDirNW;
+
+  /// No description provided for @stargazeUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get stargazeUpcomingTitle;
+
+  /// No description provided for @stargazeUpcomingLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning the coming year…'**
+  String get stargazeUpcomingLoading;
+
+  /// No description provided for @stargazeUpcomingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing major from here in the coming year. New moons still bring dark nights.'**
+  String get stargazeUpcomingEmpty;
+
+  /// No description provided for @stargazeAlertMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert me'**
+  String get stargazeAlertMe;
+
+  /// No description provided for @stargazeAlertSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert set'**
+  String get stargazeAlertSet;
+
+  /// No description provided for @stargazeAlertMeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert me: {event}'**
+  String stargazeAlertMeFor(String event);
+
+  /// No description provided for @stargazeAlertSetFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert set: {event}'**
+  String stargazeAlertSetFor(String event);
+
+  /// No description provided for @stargazeAlertSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a reminder a few hours before.'**
+  String get stargazeAlertSaved;
+
+  /// No description provided for @stargazeAlertRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert removed.'**
+  String get stargazeAlertRemoved;
+
+  /// No description provided for @stargazeAlertFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The alert couldn\'t be saved: {reason}'**
+  String stargazeAlertFailed(String reason);
+
+  /// No description provided for @stargazeAlertSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic stargazing alerts'**
+  String get stargazeAlertSettings;
+
+  /// No description provided for @stargazeEvParadeEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planets in the evening sky'**
+  String stargazeEvParadeEvening(int count);
+
+  /// No description provided for @stargazeEvParadeMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planets before dawn'**
+  String stargazeEvParadeMorning(int count);
+
+  /// No description provided for @stargazeEvShower.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} peak'**
+  String stargazeEvShower(String name);
+
+  /// No description provided for @stargazeEvShowerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {rate} meteors an hour. {moon}'**
+  String stargazeEvShowerSub(String rate, String moon);
+
+  /// No description provided for @stargazeMoonNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No Moon in the way.'**
+  String get stargazeMoonNone;
+
+  /// No description provided for @stargazeMoonSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Some moonlight.'**
+  String get stargazeMoonSome;
+
+  /// No description provided for @stargazeMoonStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'A bright Moon hides the faint ones.'**
+  String get stargazeMoonStrong;
+
+  /// No description provided for @stargazeEvMilkyWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way core night'**
+  String get stargazeEvMilkyWay;
+
+  /// No description provided for @stargazeEvMilkyWaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} with the core up in a dark sky'**
+  String stargazeEvMilkyWaySub(String duration);
+
+  /// No description provided for @stargazeEvDarkWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'New-moon weekend'**
+  String get stargazeEvDarkWeekend;
+
+  /// No description provided for @stargazeEvDarkWeekendSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} of true darkness on Saturday night'**
+  String stargazeEvDarkWeekendSub(String duration);
+
+  /// No description provided for @stargazeEvSolarEclipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar eclipse visible here'**
+  String get stargazeEvSolarEclipse;
+
+  /// No description provided for @stargazeEvLunarEclipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar eclipse visible here'**
+  String get stargazeEvLunarEclipse;
+
+  /// No description provided for @stargazeEvEclipseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, magnitude {mag} from here'**
+  String stargazeEvEclipseSub(String type, String mag);
+
+  /// No description provided for @stargazeEclTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get stargazeEclTotal;
+
+  /// No description provided for @stargazeEclAnnular.
+  ///
+  /// In en, this message translates to:
+  /// **'Annular'**
+  String get stargazeEclAnnular;
+
+  /// No description provided for @stargazeEclHybrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid'**
+  String get stargazeEclHybrid;
+
+  /// No description provided for @stargazeEclPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get stargazeEclPartial;
+
+  /// No description provided for @stargazeEclPenumbral.
+  ///
+  /// In en, this message translates to:
+  /// **'Penumbral'**
+  String get stargazeEclPenumbral;
+
+  /// No description provided for @stargazeEvOccultation.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon covers {body}'**
+  String stargazeEvOccultation(String body);
+
+  /// No description provided for @stargazeShowerQUA.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrantids'**
+  String get stargazeShowerQUA;
+
+  /// No description provided for @stargazeShowerLYR.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrids'**
+  String get stargazeShowerLYR;
+
+  /// No description provided for @stargazeShowerETA.
+  ///
+  /// In en, this message translates to:
+  /// **'Eta Aquariids'**
+  String get stargazeShowerETA;
+
+  /// No description provided for @stargazeShowerSDA.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern Delta Aquariids'**
+  String get stargazeShowerSDA;
+
+  /// No description provided for @stargazeShowerPER.
+  ///
+  /// In en, this message translates to:
+  /// **'Perseids'**
+  String get stargazeShowerPER;
+
+  /// No description provided for @stargazeShowerSTA.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern Taurids'**
+  String get stargazeShowerSTA;
+
+  /// No description provided for @stargazeShowerORI.
+  ///
+  /// In en, this message translates to:
+  /// **'Orionids'**
+  String get stargazeShowerORI;
+
+  /// No description provided for @stargazeShowerNTA.
+  ///
+  /// In en, this message translates to:
+  /// **'Northern Taurids'**
+  String get stargazeShowerNTA;
+
+  /// No description provided for @stargazeShowerLEO.
+  ///
+  /// In en, this message translates to:
+  /// **'Leonids'**
+  String get stargazeShowerLEO;
+
+  /// No description provided for @stargazeShowerGEM.
+  ///
+  /// In en, this message translates to:
+  /// **'Geminids'**
+  String get stargazeShowerGEM;
+
+  /// No description provided for @stargazeShowerURS.
+  ///
+  /// In en, this message translates to:
+  /// **'Ursids'**
+  String get stargazeShowerURS;
+
+  /// No description provided for @stargazeCatHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Stargazing at your saved place'**
+  String get stargazeCatHeader;
+
+  /// No description provided for @stargazeCatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off until you switch them on. Events you tap \"Alert me\" on always arrive.'**
+  String get stargazeCatHint;
+
+  /// No description provided for @stargazeCatParades.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet parades'**
+  String get stargazeCatParades;
+
+  /// No description provided for @stargazeCatMeteors.
+  ///
+  /// In en, this message translates to:
+  /// **'Meteor shower peaks'**
+  String get stargazeCatMeteors;
+
+  /// No description provided for @stargazeCatMilkyWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way dark nights'**
+  String get stargazeCatMilkyWay;
+
+  /// No description provided for @stargazeCatDarkWeekends.
+  ///
+  /// In en, this message translates to:
+  /// **'New-moon dark weekends'**
+  String get stargazeCatDarkWeekends;
+
+  /// No description provided for @stargazeCatEclipses.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipses visible from your place'**
+  String get stargazeCatEclipses;
 }
 
 class _AppLocalizationsDelegate

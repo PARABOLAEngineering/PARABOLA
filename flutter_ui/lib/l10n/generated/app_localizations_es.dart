@@ -15677,4 +15677,386 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get cyclesUnavailable =>
       'El índice cíclico necesita las efemérides planetarias, que ahora no están disponibles.';
+
+  @override
+  String get stargazeTitle => 'Observación del cielo';
+
+  @override
+  String get stargazeToolSub =>
+      'Noches oscuras, planetas, la Vía Láctea y avisos';
+
+  @override
+  String get stargazeLensHint =>
+      'Las horas oscuras de esta noche, los planetas y la Vía Láctea';
+
+  @override
+  String get stargazeTonightButton => 'Esta noche';
+
+  @override
+  String stargazeTonightFrom(String place) {
+    return 'Esta noche desde $place';
+  }
+
+  @override
+  String get stargazeChangePlace => 'Cambiar lugar';
+
+  @override
+  String get stargazeNeedPlaceTitle => '¿Desde dónde miras el cielo?';
+
+  @override
+  String get stargazeNeedPlaceBody =>
+      'Elige tu lugar y PARABOLA calcula tus propias horas oscuras, planetas y lluvias de meteoros, aquí mismo en este dispositivo.';
+
+  @override
+  String get stargazeChoosePlace => 'Elegir un lugar';
+
+  @override
+  String get stargazeLoading => 'Leyendo el cielo de esta noche…';
+
+  @override
+  String stargazeError(String reason) {
+    return 'No se pudo calcular el cielo: $reason';
+  }
+
+  @override
+  String get stargazeRetry => 'Intentar de nuevo';
+
+  @override
+  String get stargazeSunset => 'Puesta de sol';
+
+  @override
+  String get stargazeSunrise => 'Salida del sol';
+
+  @override
+  String get stargazeDarkFrom => 'Oscuro desde';
+
+  @override
+  String get stargazeDarkUntil => 'Oscuro hasta';
+
+  @override
+  String stargazeDuration(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String stargazeDarkHours(String duration) {
+    return '$duration de oscuridad total';
+  }
+
+  @override
+  String get stargazeNoDarkness =>
+      'Esta noche no hay cielo totalmente oscuro: el crepúsculo o la luz de la Luna duran toda la noche.';
+
+  @override
+  String stargazeTimelineSemantics(
+    String sunset,
+    String dark,
+    String moon,
+    String sunrise,
+  ) {
+    return 'El cielo de esta noche, de mediodía a mediodía. $sunset. $dark. $moon. $sunrise.';
+  }
+
+  @override
+  String stargazeSunsetAt(String time) {
+    return 'Puesta de sol a las $time';
+  }
+
+  @override
+  String stargazeSunriseAt(String time) {
+    return 'Salida del sol a las $time';
+  }
+
+  @override
+  String get stargazeNoSunset => 'El sol no se pone';
+
+  @override
+  String get stargazeNoSunrise => 'El sol no sale';
+
+  @override
+  String stargazeDarkSpan(String from, String until) {
+    return 'Totalmente oscuro de $from a $until';
+  }
+
+  @override
+  String stargazeMoonLine(String phase, String percent) {
+    return '$phase, iluminada al $percent%';
+  }
+
+  @override
+  String stargazeMoonrise(String time) {
+    return 'Sale la Luna $time';
+  }
+
+  @override
+  String stargazeMoonset(String time) {
+    return 'Se pone la Luna $time';
+  }
+
+  @override
+  String get stargazeMoonNoRiseSet => 'Esta noche la Luna no sale ni se pone';
+
+  @override
+  String get stargazeLegendDark => 'Oscuridad total';
+
+  @override
+  String get stargazeLegendMoon => 'Luna sobre el horizonte';
+
+  @override
+  String get stargazeLegendCore => 'Núcleo de la Vía Láctea';
+
+  @override
+  String get stargazeMilkyWayTitle => 'Núcleo de la Vía Láctea';
+
+  @override
+  String stargazeCoreWindow(
+    String from,
+    String until,
+    String best,
+    String alt,
+    String dir,
+  ) {
+    return 'En cielo oscuro de $from a $until. Mejor a las $best, a $alt° de altura hacia el $dir.';
+  }
+
+  @override
+  String get stargazeCoreNotTonight =>
+      'Esta noche no está alto en un cielo oscuro. Abajo están las mejores noches.';
+
+  @override
+  String stargazeCoreLow(String alt) {
+    return 'Demasiado bajo desde aquí: a esta latitud el núcleo nunca sube más de $alt°.';
+  }
+
+  @override
+  String get stargazeCoreNever => 'A esta latitud el núcleo nunca sale.';
+
+  @override
+  String get stargazePlanetsTitle => 'Planetas esta noche';
+
+  @override
+  String get stargazeNoPlanets =>
+      'Esta noche no hay planetas en un cielo lo bastante oscuro.';
+
+  @override
+  String stargazePlanetLine(
+    String when,
+    String time,
+    String alt,
+    String dir,
+    String mag,
+  ) {
+    return '$when. Mejor a las $time, a $alt° de altura hacia el $dir. Magnitud $mag.';
+  }
+
+  @override
+  String get stargazeEvening => 'Al anochecer';
+
+  @override
+  String get stargazeMorning => 'Antes del amanecer';
+
+  @override
+  String get stargazeAllNight => 'Toda la noche';
+
+  @override
+  String get stargazeBinoculars => 'Prismáticos';
+
+  @override
+  String get stargazeTelescope => 'Telescopio';
+
+  @override
+  String get stargazeDirN => 'norte';
+
+  @override
+  String get stargazeDirNE => 'noreste';
+
+  @override
+  String get stargazeDirE => 'este';
+
+  @override
+  String get stargazeDirSE => 'sureste';
+
+  @override
+  String get stargazeDirS => 'sur';
+
+  @override
+  String get stargazeDirSW => 'suroeste';
+
+  @override
+  String get stargazeDirW => 'oeste';
+
+  @override
+  String get stargazeDirNW => 'noroeste';
+
+  @override
+  String get stargazeUpcomingTitle => 'Próximamente';
+
+  @override
+  String get stargazeUpcomingLoading => 'Revisando el próximo año…';
+
+  @override
+  String get stargazeUpcomingEmpty =>
+      'Nada importante desde aquí en el próximo año. Las lunas nuevas siguen trayendo noches oscuras.';
+
+  @override
+  String get stargazeAlertMe => 'Avisarme';
+
+  @override
+  String get stargazeAlertSet => 'Aviso puesto';
+
+  @override
+  String stargazeAlertMeFor(String event) {
+    return 'Avisarme: $event';
+  }
+
+  @override
+  String stargazeAlertSetFor(String event) {
+    return 'Aviso puesto: $event';
+  }
+
+  @override
+  String get stargazeAlertSaved =>
+      'Recibirás un recordatorio unas horas antes.';
+
+  @override
+  String get stargazeAlertRemoved => 'Aviso eliminado.';
+
+  @override
+  String stargazeAlertFailed(String reason) {
+    return 'No se pudo guardar el aviso: $reason';
+  }
+
+  @override
+  String get stargazeAlertSettings => 'Avisos automáticos de observación';
+
+  @override
+  String stargazeEvParadeEvening(int count) {
+    return '$count planetas en el cielo del anochecer';
+  }
+
+  @override
+  String stargazeEvParadeMorning(int count) {
+    return '$count planetas antes del amanecer';
+  }
+
+  @override
+  String stargazeEvShower(String name) {
+    return 'Máximo de las $name';
+  }
+
+  @override
+  String stargazeEvShowerSub(String rate, String moon) {
+    return 'Hasta $rate meteoros por hora. $moon';
+  }
+
+  @override
+  String get stargazeMoonNone => 'La Luna no molesta.';
+
+  @override
+  String get stargazeMoonSome => 'Algo de luz de Luna.';
+
+  @override
+  String get stargazeMoonStrong => 'Una Luna brillante oculta los más débiles.';
+
+  @override
+  String get stargazeEvMilkyWay => 'Noche del núcleo de la Vía Láctea';
+
+  @override
+  String stargazeEvMilkyWaySub(String duration) {
+    return '$duration con el núcleo alto en un cielo oscuro';
+  }
+
+  @override
+  String get stargazeEvDarkWeekend => 'Fin de semana de luna nueva';
+
+  @override
+  String stargazeEvDarkWeekendSub(String duration) {
+    return '$duration de oscuridad total la noche del sábado';
+  }
+
+  @override
+  String get stargazeEvSolarEclipse => 'Eclipse de sol visible desde aquí';
+
+  @override
+  String get stargazeEvLunarEclipse => 'Eclipse de luna visible desde aquí';
+
+  @override
+  String stargazeEvEclipseSub(String type, String mag) {
+    return '$type, magnitud $mag desde aquí';
+  }
+
+  @override
+  String get stargazeEclTotal => 'Total';
+
+  @override
+  String get stargazeEclAnnular => 'Anular';
+
+  @override
+  String get stargazeEclHybrid => 'Híbrido';
+
+  @override
+  String get stargazeEclPartial => 'Parcial';
+
+  @override
+  String get stargazeEclPenumbral => 'Penumbral';
+
+  @override
+  String stargazeEvOccultation(String body) {
+    return 'La Luna oculta a $body';
+  }
+
+  @override
+  String get stargazeShowerQUA => 'Cuadrántidas';
+
+  @override
+  String get stargazeShowerLYR => 'Líridas';
+
+  @override
+  String get stargazeShowerETA => 'Eta Acuáridas';
+
+  @override
+  String get stargazeShowerSDA => 'Delta Acuáridas del Sur';
+
+  @override
+  String get stargazeShowerPER => 'Perseidas';
+
+  @override
+  String get stargazeShowerSTA => 'Táuridas del Sur';
+
+  @override
+  String get stargazeShowerORI => 'Oriónidas';
+
+  @override
+  String get stargazeShowerNTA => 'Táuridas del Norte';
+
+  @override
+  String get stargazeShowerLEO => 'Leónidas';
+
+  @override
+  String get stargazeShowerGEM => 'Gemínidas';
+
+  @override
+  String get stargazeShowerURS => 'Úrsidas';
+
+  @override
+  String get stargazeCatHeader => 'Observación desde tu lugar guardado';
+
+  @override
+  String get stargazeCatHint =>
+      'Desactivados hasta que los enciendas. Los eventos en los que pulses \"Avisarme\" siempre llegan.';
+
+  @override
+  String get stargazeCatParades => 'Desfiles de planetas';
+
+  @override
+  String get stargazeCatMeteors => 'Máximos de lluvias de meteoros';
+
+  @override
+  String get stargazeCatMilkyWay => 'Noches oscuras de la Vía Láctea';
+
+  @override
+  String get stargazeCatDarkWeekends => 'Fines de semana oscuros de luna nueva';
+
+  @override
+  String get stargazeCatEclipses => 'Eclipses visibles desde tu lugar';
 }

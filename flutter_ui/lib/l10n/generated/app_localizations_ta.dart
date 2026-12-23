@@ -5500,127 +5500,125 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'நட்சத்திர மைக்ரோ-மெட்ரிக்ஸ் & 36-புள்ளி அஷ்டக்கூடா';
+      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
 
   @override
-  String get toolObsActiveSiderealMoon => 'செயல்முறை சidereal சந்திரன்';
+  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
 
   @override
-  String get toolObsAshtakootaScore => 'அஷ்டக்கூடா ஸ்கோர்';
+  String get toolObsAshtakootaScore => 'Ashtakoota Score';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'நாடி தோஷம் (ரத்து செய்யப்பட்டது)';
+  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'நாடி தோஷம் உள்ளது';
+  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
 
   @override
-  String get toolObsNoNadiDosha => 'நாடி தோஷம் இல்லை';
+  String get toolObsNoNadiDosha => 'No Nadi Dosha';
 
   @override
   String get toolObsCompareWithVaultChartMoon =>
-      'வால்ட் சார்ட் சந்திரனுடன் ஒப்பிடு';
+      'Compare with Vault Chart Moon';
 
   @override
-  String get toolObsPoints => 'புள்ளிகள்';
+  String get toolObsPoints => 'Points';
 
   @override
-  String get toolObsMax => 'அதிகபட்சம்';
+  String get toolObsMax => 'Max';
 
   @override
-  String get toolObsNote => 'குறிப்பு';
+  String get toolObsNote => 'Note';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'நாள் பஞ்சாங்கம் & அங்கங்கள்';
+  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
 
   @override
   String get toolObsTraditional5LimbSiderealEphemeris =>
-      'பாரம்பரிய 5-அங்க சidereal எபhemerிஸ்';
+      'Traditional 5-Limb Sidereal Ephemeris';
 
   @override
-  String get toolObsVaraRuler => 'வாரம் / ஆட்சியாளர்';
+  String get toolObsVaraRuler => 'Vara / Ruler';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'தேர்வு முகூர்த்த ஸ்கேனர் (7-நாள் ஜன்னல்)';
+      'Electional Muhurta Scanner (7-Day Window)';
 
   @override
-  String get toolObsUtcStart => 'UTC தொடக்கம்';
+  String get toolObsUtcStart => 'UTC Start';
 
   @override
-  String get toolObsScore => 'ஸ்கோர்';
+  String get toolObsScore => 'Score';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'பஞ்சாங்க அங்கங்கள், அபிஜித்/ராகு காலம் & தாரபாலை சுத்தமாக மதிப்பீடு செய்கிறது.';
+      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 சப்-லார்ட்ஸ் & தஜிகா வார்ஷபாலா';
+      'KP 249 Sub-Lords & Tajika Varshaphala';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP பிரஷ்ண சீட் (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
 
   @override
-  String get toolObsCast => 'ஏற்று';
+  String get toolObsCast => 'Cast';
 
   @override
-  String get toolObsSolarReturnTajika => 'சூரிய திரும்புதல் (தஜிகா)';
+  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
 
   @override
-  String get toolObsCusp => 'கஸ்ப்';
+  String get toolObsCusp => 'Cusp';
 
   @override
-  String get toolObsStarLord => 'நட்சத்திர ஆட்சியாளர்';
+  String get toolObsStarLord => 'Star Lord';
 
   @override
-  String get toolObsSubLord => 'சப் லார்ட்';
+  String get toolObsSubLord => 'Sub Lord';
 
   @override
-  String get toolObsSubSub => 'சப்-சப்';
+  String get toolObsSubSub => 'Sub-Sub';
 
   @override
-  String get toolObsTotalBala => 'மொத்த பாலா';
+  String get toolObsTotalBala => 'Total Bala';
 
   @override
-  String get toolObsStrength => 'வலிமை';
+  String get toolObsStrength => 'Strength';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'இரட்டை சக்கர குறுக்கு அம்சங்கள்';
+  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
 
   @override
-  String get chartPanelOuterRingAspects =>
-      'வெளி வட்ட சஞ்சரிப்பு வட்ட அம்சங்கள்';
+  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
 
   @override
-  String get chartPanelRelevantTransits => 'உரத்த சஞ்சரிப்புகள் & சுழற்சிகள்';
+  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
 
   @override
-  String get chartPanelActiveAspects =>
-      'செயல்முறை அம்சங்கள் & அறைஞானக் களஞ்சியம்';
+  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
 
   @override
-  String get chartPanelAddTransits => '+ சஞ்சரிப்புகள்';
+  String get chartPanelAddTransits => '+ Transits';
 
   @override
-  String get chartPanelTapCardHint => 'கார்டு அல்லது இணைப்பைட்டி';
+  String get chartPanelTapCardHint => 'Tap card or link';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'குறுக்கு அம்சங்கள் எதுவும் ஒர்ப் வரம்பிற்குள் இல்லை ($date)';
+    return 'No tight cross-aspects within orb ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'தெளியான வடிகட்டி ($date)';
+    return 'Clear geometric horizon ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'காலவரிசையில் எடுத்துக்காட்டப்பட்ட தீவிர உச்சிகளில் ஸ்க்ரப் செய்யவும் அல்லது கீழே கிரக சுழற்சிகளை ஆராயவும்.';
+      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'கிரக சுழற்சிகள்';
+  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
 
   @override
   String chartTransitingToNatal(
@@ -5629,17 +5627,17 @@ class AppLocalizationsTa extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'சஞ்சரிக்கும் $bodyA $aspect பிறவி $bodyB • $date';
+    return 'Transiting $bodyA $aspect natal $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'இரட்டை சக்கர சஞ்சரிப்பு காலவரிசை • $title';
+    return 'BIWHEEL TRANSIT TIMELINE • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'எபhemerிஸ் காலவரிசை • $title';
+    return 'EPHEMERIS TIMELINE • $title';
   }
 
   @override
@@ -10648,162 +10646,156 @@ class AppLocalizationsTa extends AppLocalizations {
       'The note will be kept safely in the Recovery Bin until you restore or purge it.';
 
   @override
-  String get caseWsZrLockedTitle =>
-      'சேமிக்கப்பட்ட ZR அமர்வுகள் பூட்டப்பட்டுள்ளன';
+  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
 
   @override
   String get caseWsZrLockedSubtitle =>
-      'இந்த குறியாக்கப்பட்ட விவரத்தை திறக்க, ஜோதிட விமர்சனங்களைப் பார்க்கவும்.';
+      'Unlock this encrypted case to view Zodiacal Releasing studies.';
 
   @override
   String get caseWsNoZr =>
-      'இன்னும் எந்த ஜோதிட விமர்சன பக்கங்களும் புக்மார்க் செய்யப்படவில்லை.\nஎந்த ஒரு வரைபடத்தின் ஜோதிட காலவரிசையைத் திறக்கவும் மற்றும் \"சேமிக்க\" ஐயை அழுத்தவும்.';
+      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (குறியாக்கப்பட்ட ஜோதிட ஆய்வு)';
+    return '$title (Encrypted ZR Study)';
   }
 
   @override
-  String get caseWsEncryptZr => 'ஜோதிட ஆய்வை மட்டுமே குறியாக்கவும்';
+  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
 
   @override
-  String get caseWsManageZrEncryption =>
-      'ஜோதிட குறியாக்கம் / பூட்டை நிர்வகிக்கவும்';
+  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
 
   @override
-  String get caseWsDeleteZr => 'ஜோதிட பக்கத்தை நீக்கவும்';
+  String get caseWsDeleteZr => 'Delete ZR Page';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return '\"$title\" ஜோதிட பக்கத்தை மீட்பு பெட்டிக்கு நகர்த்த வேண்டுமா?';
+    return 'Move ZR page \"$title\" to Recovery Bin?';
   }
 
   @override
   String get caseWsDeleteZrMessage =>
-      'இந்த சேமிக்கப்பட்ட ஜோதிட ஆய்வை எப்போதும் மீட்பு பெட்டியிலிருந்து மீட்டெடுக்கலாம்.';
+      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return '\"$filename\" க்கான பார்வையாளர் கிடைக்கவில்லை — பகிர்வை முயற்சிக்கவும்.';
+    return 'No viewer found for \"$filename\" — try Share to send to another app.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'கேஸ் ஊடகங்கள் பூட்டப்பட்டுள்ளன';
+  String get caseWsMediaLockedTitle => 'Case Media is Locked';
 
   @override
   String get caseWsMediaLockedSubtitle =>
-      'இந்த குறியாக்கப்பட்ட விவரத்தை திறக்க, குறியாக்கப்பட்ட இணைப்புகளைப் பார்க்கவும்.';
+      'Unlock this encrypted case to view encrypted attachments.';
 
   @override
-  String get caseWsMediaHeading => 'கேஸ் ஆவணங்கள் & புகைப்படங்கள்';
+  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
 
   @override
-  String get caseWsAttachFile => 'கோப்பை இணைக்கவும்';
+  String get caseWsAttachFile => 'Attach File';
 
   @override
-  String get caseWsNoMedia =>
-      'இந்த விவரத்திற்கு இன்னும் ஊடகக் கோப்புகள் இணைக்கப்படவில்லை.';
+  String get caseWsNoMedia => 'No media files attached to this case yet.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (குறியாக்கப்பட்ட ஊடகம்)';
+    return '$filename (Encrypted Media)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • குறியாக்கப்பட்ட';
+  String get caseWsEncryptedSuffix => ' • Encrypted';
 
   @override
-  String get caseWsShare => 'பகிரவும்';
+  String get caseWsShare => 'Share';
 
   @override
-  String get caseWsEncryptMedia => 'ஊடகத்தை மட்டுமே குறியாக்கவும்';
+  String get caseWsEncryptMedia => 'Encrypt Media Alone';
 
   @override
-  String get caseWsManageMediaEncryption =>
-      'ஊடக குறியாக்கம் / பூட்டை நிர்வகிக்கவும்';
+  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
 
   @override
-  String get caseWsShareFile => 'கோப்பை பகிரவும்';
+  String get caseWsShareFile => 'Share File';
 
   @override
-  String get caseWsRemoveMedia => 'ஊடகத்தை நீக்கவும்';
+  String get caseWsRemoveMedia => 'Remove Media';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return '\"$filename\" ஊடகத்தை மீட்பு பெட்டிக்கு நகர்த்த வேண்டுமா?';
+    return 'Move media \"$filename\" to Recovery Bin?';
   }
 
   @override
   String get caseWsDeleteMediaMessage =>
-      'இணைப்பு கோப்பு மற்றும் அதன் கேப்ஷன் மெட்டாடேட்டா இரண்டும் மீட்பு பெட்டியிலிருந்து மீட்டெடுக்கக்கூடியவை.';
+      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
 
   @override
-  String get caseWsUnlock => 'திறக்கவும்';
+  String get caseWsUnlock => 'Unlock';
 
   @override
-  String get caseWsUnlockItem => 'உருப்படியைத் திறக்கவும்';
+  String get caseWsUnlockItem => 'Unlock Item';
 
   @override
   String get caseWsNoKeyringKey =>
-      'இந்த உருப்பಡிக்கு எந்த பாரம்பரிய லினக்ஸ் கீரிங் கீயும் கிடைக்கவில்லை.';
+      'No legacy Linux Keyring key found for this item.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'திறக்குதல் தோல்வி: $error';
+    return 'Unlock failed: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return '$label-ஐ திறக்கவும்';
+    return 'Unlock $label';
   }
 
   @override
-  String get caseWsItemPassphrase => 'உருப்படி கடவுச்சொல்';
+  String get caseWsItemPassphrase => 'Item Passphrase';
 
   @override
   String caseWsUnlockReason(String label) {
-    return '\"$label\"-ஐ திறக்கவும்';
+    return 'Unlock \"$label\"';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return '\"$label\"-ஐ உங்கள் சாதன பூட்டுடன் பாதுகாக்கவும்';
+    return 'Protect \"$label\" with your device lock';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'குறியாக்கம் தோல்வி: $error';
+    return 'Encryption failed: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'பாதுகாப்பு: $label';
+    return 'Security: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'இந்த $scope குறியாக்கப்பட்டுள்ளது மற்றும் தற்போது நினைவகத்தில் திறக்கப்பட்டுள்ளது.';
+    return 'This $scope is encrypted and currently unlocked in memory.';
   }
 
   @override
-  String get caseWsLockNow => 'இப்போது பூட்டவும்';
+  String get caseWsLockNow => 'Lock Now';
 
   @override
-  String get caseWsRemoveEncryption => 'குறியாக்கத்தை நீக்கவும்';
+  String get caseWsRemoveEncryption => 'Remove Encryption';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'குறியாக்கத்தை நீக்க முடியவில்லை: $error';
+    return 'Could not remove encryption: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn =>
-      'கிளையண்ட் சீக்-இன் எச்சரிக்கைகளுக்கு ஒப்புக்கொள்ளவும்';
+  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
 
   @override
-  String get caseWsChartAlertsOptIn =>
-      'இந்த வரைபடத்திற்கு முன்கூட்டிய எச்சரிக்கைகளை இயக்கவும்';
+  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
 
   @override
   String get caseWsAlertsDescription =>
@@ -15432,4 +15424,384 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get cyclesUnavailable =>
       'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
+
+  @override
+  String get stargazeTitle => 'Stargazing';
+
+  @override
+  String get stargazeToolSub =>
+      'Dark nights, planets, the Milky Way and alerts';
+
+  @override
+  String get stargazeLensHint =>
+      'Tonight\'s dark hours, planets and the Milky Way';
+
+  @override
+  String get stargazeTonightButton => 'Tonight';
+
+  @override
+  String stargazeTonightFrom(String place) {
+    return 'Tonight from $place';
+  }
+
+  @override
+  String get stargazeChangePlace => 'Change place';
+
+  @override
+  String get stargazeNeedPlaceTitle => 'Where do you look up from?';
+
+  @override
+  String get stargazeNeedPlaceBody =>
+      'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.';
+
+  @override
+  String get stargazeChoosePlace => 'Choose a place';
+
+  @override
+  String get stargazeLoading => 'Reading tonight\'s sky…';
+
+  @override
+  String stargazeError(String reason) {
+    return 'The sky couldn\'t be worked out: $reason';
+  }
+
+  @override
+  String get stargazeRetry => 'Try again';
+
+  @override
+  String get stargazeSunset => 'Sunset';
+
+  @override
+  String get stargazeSunrise => 'Sunrise';
+
+  @override
+  String get stargazeDarkFrom => 'Dark from';
+
+  @override
+  String get stargazeDarkUntil => 'Dark until';
+
+  @override
+  String stargazeDuration(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String stargazeDarkHours(String duration) {
+    return '$duration of true darkness';
+  }
+
+  @override
+  String get stargazeNoDarkness =>
+      'No truly dark sky tonight: twilight or moonlight lasts all night.';
+
+  @override
+  String stargazeTimelineSemantics(
+    String sunset,
+    String dark,
+    String moon,
+    String sunrise,
+  ) {
+    return 'Tonight\'s sky from noon to noon. $sunset. $dark. $moon. $sunrise.';
+  }
+
+  @override
+  String stargazeSunsetAt(String time) {
+    return 'Sunset at $time';
+  }
+
+  @override
+  String stargazeSunriseAt(String time) {
+    return 'Sunrise at $time';
+  }
+
+  @override
+  String get stargazeNoSunset => 'The Sun does not set';
+
+  @override
+  String get stargazeNoSunrise => 'The Sun does not rise';
+
+  @override
+  String stargazeDarkSpan(String from, String until) {
+    return 'Truly dark from $from to $until';
+  }
+
+  @override
+  String stargazeMoonLine(String phase, String percent) {
+    return '$phase, $percent% lit';
+  }
+
+  @override
+  String stargazeMoonrise(String time) {
+    return 'Moonrise $time';
+  }
+
+  @override
+  String stargazeMoonset(String time) {
+    return 'Moonset $time';
+  }
+
+  @override
+  String get stargazeMoonNoRiseSet => 'No moonrise or moonset tonight';
+
+  @override
+  String get stargazeLegendDark => 'True darkness';
+
+  @override
+  String get stargazeLegendMoon => 'Moon up';
+
+  @override
+  String get stargazeLegendCore => 'Milky Way core';
+
+  @override
+  String get stargazeMilkyWayTitle => 'Milky Way core';
+
+  @override
+  String stargazeCoreWindow(
+    String from,
+    String until,
+    String best,
+    String alt,
+    String dir,
+  ) {
+    return 'Up in a dark sky $from–$until. Best at $best, $alt° high in the $dir.';
+  }
+
+  @override
+  String get stargazeCoreNotTonight =>
+      'Not up in a dark sky tonight. The best nights are listed below.';
+
+  @override
+  String stargazeCoreLow(String alt) {
+    return 'Too low from here: at this latitude the core never climbs above $alt°.';
+  }
+
+  @override
+  String get stargazeCoreNever => 'The core never rises at this latitude.';
+
+  @override
+  String get stargazePlanetsTitle => 'Planets tonight';
+
+  @override
+  String get stargazeNoPlanets => 'No planets in a dark enough sky tonight.';
+
+  @override
+  String stargazePlanetLine(
+    String when,
+    String time,
+    String alt,
+    String dir,
+    String mag,
+  ) {
+    return '$when. Best at $time, $alt° high in the $dir. Magnitude $mag.';
+  }
+
+  @override
+  String get stargazeEvening => 'Evening';
+
+  @override
+  String get stargazeMorning => 'Before dawn';
+
+  @override
+  String get stargazeAllNight => 'All night';
+
+  @override
+  String get stargazeBinoculars => 'Binoculars';
+
+  @override
+  String get stargazeTelescope => 'Telescope';
+
+  @override
+  String get stargazeDirN => 'north';
+
+  @override
+  String get stargazeDirNE => 'northeast';
+
+  @override
+  String get stargazeDirE => 'east';
+
+  @override
+  String get stargazeDirSE => 'southeast';
+
+  @override
+  String get stargazeDirS => 'south';
+
+  @override
+  String get stargazeDirSW => 'southwest';
+
+  @override
+  String get stargazeDirW => 'west';
+
+  @override
+  String get stargazeDirNW => 'northwest';
+
+  @override
+  String get stargazeUpcomingTitle => 'Coming up';
+
+  @override
+  String get stargazeUpcomingLoading => 'Scanning the coming year…';
+
+  @override
+  String get stargazeUpcomingEmpty =>
+      'Nothing major from here in the coming year. New moons still bring dark nights.';
+
+  @override
+  String get stargazeAlertMe => 'Alert me';
+
+  @override
+  String get stargazeAlertSet => 'Alert set';
+
+  @override
+  String stargazeAlertMeFor(String event) {
+    return 'Alert me: $event';
+  }
+
+  @override
+  String stargazeAlertSetFor(String event) {
+    return 'Alert set: $event';
+  }
+
+  @override
+  String get stargazeAlertSaved => 'You\'ll get a reminder a few hours before.';
+
+  @override
+  String get stargazeAlertRemoved => 'Alert removed.';
+
+  @override
+  String stargazeAlertFailed(String reason) {
+    return 'The alert couldn\'t be saved: $reason';
+  }
+
+  @override
+  String get stargazeAlertSettings => 'Automatic stargazing alerts';
+
+  @override
+  String stargazeEvParadeEvening(int count) {
+    return '$count planets in the evening sky';
+  }
+
+  @override
+  String stargazeEvParadeMorning(int count) {
+    return '$count planets before dawn';
+  }
+
+  @override
+  String stargazeEvShower(String name) {
+    return '$name peak';
+  }
+
+  @override
+  String stargazeEvShowerSub(String rate, String moon) {
+    return 'Up to $rate meteors an hour. $moon';
+  }
+
+  @override
+  String get stargazeMoonNone => 'No Moon in the way.';
+
+  @override
+  String get stargazeMoonSome => 'Some moonlight.';
+
+  @override
+  String get stargazeMoonStrong => 'A bright Moon hides the faint ones.';
+
+  @override
+  String get stargazeEvMilkyWay => 'Milky Way core night';
+
+  @override
+  String stargazeEvMilkyWaySub(String duration) {
+    return '$duration with the core up in a dark sky';
+  }
+
+  @override
+  String get stargazeEvDarkWeekend => 'New-moon weekend';
+
+  @override
+  String stargazeEvDarkWeekendSub(String duration) {
+    return '$duration of true darkness on Saturday night';
+  }
+
+  @override
+  String get stargazeEvSolarEclipse => 'Solar eclipse visible here';
+
+  @override
+  String get stargazeEvLunarEclipse => 'Lunar eclipse visible here';
+
+  @override
+  String stargazeEvEclipseSub(String type, String mag) {
+    return '$type, magnitude $mag from here';
+  }
+
+  @override
+  String get stargazeEclTotal => 'Total';
+
+  @override
+  String get stargazeEclAnnular => 'Annular';
+
+  @override
+  String get stargazeEclHybrid => 'Hybrid';
+
+  @override
+  String get stargazeEclPartial => 'Partial';
+
+  @override
+  String get stargazeEclPenumbral => 'Penumbral';
+
+  @override
+  String stargazeEvOccultation(String body) {
+    return 'The Moon covers $body';
+  }
+
+  @override
+  String get stargazeShowerQUA => 'Quadrantids';
+
+  @override
+  String get stargazeShowerLYR => 'Lyrids';
+
+  @override
+  String get stargazeShowerETA => 'Eta Aquariids';
+
+  @override
+  String get stargazeShowerSDA => 'Southern Delta Aquariids';
+
+  @override
+  String get stargazeShowerPER => 'Perseids';
+
+  @override
+  String get stargazeShowerSTA => 'Southern Taurids';
+
+  @override
+  String get stargazeShowerORI => 'Orionids';
+
+  @override
+  String get stargazeShowerNTA => 'Northern Taurids';
+
+  @override
+  String get stargazeShowerLEO => 'Leonids';
+
+  @override
+  String get stargazeShowerGEM => 'Geminids';
+
+  @override
+  String get stargazeShowerURS => 'Ursids';
+
+  @override
+  String get stargazeCatHeader => 'Stargazing at your saved place';
+
+  @override
+  String get stargazeCatHint =>
+      'Off until you switch them on. Events you tap \"Alert me\" on always arrive.';
+
+  @override
+  String get stargazeCatParades => 'Planet parades';
+
+  @override
+  String get stargazeCatMeteors => 'Meteor shower peaks';
+
+  @override
+  String get stargazeCatMilkyWay => 'Milky Way dark nights';
+
+  @override
+  String get stargazeCatDarkWeekends => 'New-moon dark weekends';
+
+  @override
+  String get stargazeCatEclipses => 'Eclipses visible from your place';
 }

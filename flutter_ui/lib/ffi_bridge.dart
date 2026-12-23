@@ -333,6 +333,12 @@ class NotificationCategorySettings {
   final bool stations;
   final bool customWatches;
   final bool elections;
+  // Stargazing at the saved place: off until switched on.
+  final bool planetParades;
+  final bool meteorShowers;
+  final bool milkyWay;
+  final bool darkWeekends;
+  final bool localEclipses;
 
   /// Planting-by-the-signs reminders; off until the user asks for one.
   final bool almanac;
@@ -348,6 +354,11 @@ class NotificationCategorySettings {
     this.customWatches = true,
     this.elections = true,
     this.almanac = false,
+    this.planetParades = false,
+    this.meteorShowers = false,
+    this.milkyWay = false,
+    this.darkWeekends = false,
+    this.localEclipses = false,
   });
 
   NotificationCategorySettings copyWith({
@@ -361,6 +372,11 @@ class NotificationCategorySettings {
     bool? customWatches,
     bool? elections,
     bool? almanac,
+    bool? planetParades,
+    bool? meteorShowers,
+    bool? milkyWay,
+    bool? darkWeekends,
+    bool? localEclipses,
   }) {
     return NotificationCategorySettings(
       lunations: lunations ?? this.lunations,
@@ -373,6 +389,11 @@ class NotificationCategorySettings {
       customWatches: customWatches ?? this.customWatches,
       elections: elections ?? this.elections,
       almanac: almanac ?? this.almanac,
+      planetParades: planetParades ?? this.planetParades,
+      meteorShowers: meteorShowers ?? this.meteorShowers,
+      milkyWay: milkyWay ?? this.milkyWay,
+      darkWeekends: darkWeekends ?? this.darkWeekends,
+      localEclipses: localEclipses ?? this.localEclipses,
     );
   }
 
@@ -388,6 +409,11 @@ class NotificationCategorySettings {
       customWatches: raw['customWatches'] != false,
       elections: raw['elections'] != false,
       almanac: raw['almanac'] == true,
+      planetParades: raw['planetParades'] == true,
+      meteorShowers: raw['meteorShowers'] == true,
+      milkyWay: raw['milkyWay'] == true,
+      darkWeekends: raw['darkWeekends'] == true,
+      localEclipses: raw['localEclipses'] == true,
     );
   }
 
@@ -402,6 +428,11 @@ class NotificationCategorySettings {
         'customWatches': customWatches,
         'elections': elections,
         'almanac': almanac,
+        'planetParades': planetParades,
+        'meteorShowers': meteorShowers,
+        'milkyWay': milkyWay,
+        'darkWeekends': darkWeekends,
+        'localEclipses': localEclipses,
       };
 }
 
@@ -1802,6 +1833,47 @@ class ParabolaBridge {
     });
     if (res is Map && res['AlmanacBestDays'] is Map) return asMapList((res['AlmanacBestDays'] as Map)['days']);
     throw StateError(_extractErrorReason(res) ?? 'Could not find best days');
+  }
+
+  /// One night at a place (local noon to local noon around [jdUt]): Sun and Moon times, the
+  /// truly dark window, the Milky Way core and the planets that are up.
+  Future<Map<String, dynamic>> getNightSky({
+    required double jdUt,
+    required double lat,
+    required double lon,
+  }) async {
+    final res = await dispatchIntentAsync({
+      'GetNightSky': {'jd_ut': jdUt, 'lat': lat, 'lon': lon},
+    });
+    final r = res is Map && res['NightSky'] is Map ? (res['NightSky'] as Map)['report'] : null;
+    if (r is Map) return Map<String, dynamic>.from(r);
+    throw StateError(_extractErrorReason(res) ?? 'Could not read the night sky');
+  }
+
+  /// Planet parades, meteor showers, Milky Way nights, new-moon weekends, local eclipses,
+  /// occultations and lunations between two dates at a place, in date order.
+  Future<List<Map<String, dynamic>>> getStargazingOutlook({
+    required double jdStart,
+    required double jdEnd,
+    required double lat,
+    required double lon,
+    int minPlanets = 4,
+    List<String> kinds = const [],
+  }) async {
+    final res = await dispatchIntentAsync({
+      'GetStargazingOutlook': {
+        'jd_start': jdStart,
+        'jd_end': jdEnd,
+        'lat': lat,
+        'lon': lon,
+        'min_planets': minPlanets,
+        'kinds': kinds,
+      },
+    });
+    if (res is Map && res['StargazingOutlook'] is Map) {
+      return asMapList((res['StargazingOutlook'] as Map)['events']);
+    }
+    throw StateError(_extractErrorReason(res) ?? 'Could not scan the coming nights');
   }
 
   /// `{sampleRate, channels, durationSec, peaks: [[min, max], …]}` of an audio file.

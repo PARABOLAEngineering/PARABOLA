@@ -205,11 +205,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '一切都在你的设备上运行。没有账户，没有追踪，不依赖云端。你的星盘、笔记与研究都留在你的保险库中——代码免费且开源。';
 
   @override
-  String get welcomeImportInviteTitle => '带上你的星盘吗？';
+  String get welcomeImportInviteTitle => 'Bring your charts with you?';
 
   @override
   String get welcomeImportInviteBody =>
-      '从 Astro Gold、Solar Fire、TimePassages 或其他应用导入出生星盘（.sfcht、.chd、.qck、.aaf、.zbs 等）。随时可在菜单 › 导入星盘文件中操作。';
+      'Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files.';
 
   @override
   String get profileManageSubtitle => '管理已关联的本命盘案例、主修流派、语言及默认星盘配置。';
@@ -466,7 +466,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kbSectionClarifyingTerms => '术语澄清';
 
   @override
-  String get kbSectionDisagreements => '执业者观点不一处';
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
 
   @override
   String get kbSectionInDepth => '深入解读';
@@ -650,115 +650,115 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navBackToDashboard => '仪表盘';
 
   @override
-  String get astroBodySun => '太阳';
+  String get astroBodySun => 'Sun';
 
   @override
-  String get astroBodyMoon => '月亮';
+  String get astroBodyMoon => 'Moon';
 
   @override
-  String get astroBodyMercury => '水星';
+  String get astroBodyMercury => 'Mercury';
 
   @override
-  String get astroBodyVenus => '金星';
+  String get astroBodyVenus => 'Venus';
 
   @override
-  String get astroBodyMars => '火星';
+  String get astroBodyMars => 'Mars';
 
   @override
-  String get astroBodyJupiter => '木星';
+  String get astroBodyJupiter => 'Jupiter';
 
   @override
-  String get astroBodySaturn => '土星';
+  String get astroBodySaturn => 'Saturn';
 
   @override
-  String get astroBodyUranus => '天王星';
+  String get astroBodyUranus => 'Uranus';
 
   @override
-  String get astroBodyNeptune => '海王星';
+  String get astroBodyNeptune => 'Neptune';
 
   @override
-  String get astroBodyPluto => '冥王星';
+  String get astroBodyPluto => 'Pluto';
 
   @override
-  String get astroBodyEarth => '地球';
+  String get astroBodyEarth => 'Earth';
 
   @override
-  String get astroBodyChiron => '凯龙星';
+  String get astroBodyChiron => 'Chiron';
 
   @override
-  String get astroBodyCeres => '谷神星';
+  String get astroBodyCeres => 'Ceres';
 
   @override
-  String get astroBodyPallas => '智神星';
+  String get astroBodyPallas => 'Pallas';
 
   @override
-  String get astroBodyJuno => '婚神星';
+  String get astroBodyJuno => 'Juno';
 
   @override
-  String get astroBodyVesta => '灶神星';
+  String get astroBodyVesta => 'Vesta';
 
   @override
-  String get astroBodyNorthNode => '北交点';
+  String get astroBodyNorthNode => 'North Node';
 
   @override
-  String get astroBodySouthNode => '南交点';
+  String get astroBodySouthNode => 'South Node';
 
   @override
-  String get astroBodyTrueNode => '真交点';
+  String get astroBodyTrueNode => 'True Node';
 
   @override
-  String get astroBodyMeanNode => '平均交点';
+  String get astroBodyMeanNode => 'Mean Node';
 
   @override
-  String get astroBodyLilith => '莉莉丝';
+  String get astroBodyLilith => 'Lilith';
 
   @override
-  String get astroBodyAscendant => '上升点';
+  String get astroBodyAscendant => 'Ascendant';
 
   @override
-  String get astroBodyMidheaven => '中天点';
+  String get astroBodyMidheaven => 'Midheaven';
 
   @override
-  String get astroBodyDescendant => '下降点';
+  String get astroBodyDescendant => 'Descendant';
 
   @override
-  String get astroBodyImumCoeli => '天底点';
+  String get astroBodyImumCoeli => 'Imum Coeli';
 
   @override
-  String get astroBodyVertex => '顶点';
+  String get astroBodyVertex => 'Vertex';
 
   @override
-  String get astroBodyFortune => '财富点';
+  String get astroBodyFortune => 'Part of Fortune';
 
   @override
-  String get astroSignAries => '白羊座';
+  String get astroSignAries => 'Aries';
 
   @override
-  String get astroSignTaurus => '金牛座';
+  String get astroSignTaurus => 'Taurus';
 
   @override
-  String get astroSignGemini => '双子座';
+  String get astroSignGemini => 'Gemini';
 
   @override
-  String get astroSignCancer => '巨蟹座';
+  String get astroSignCancer => 'Cancer';
 
   @override
-  String get astroSignLeo => '狮子座';
+  String get astroSignLeo => 'Leo';
 
   @override
-  String get astroSignVirgo => '处女座';
+  String get astroSignVirgo => 'Virgo';
 
   @override
-  String get astroSignLibra => '天秤座';
+  String get astroSignLibra => 'Libra';
 
   @override
-  String get astroSignScorpio => '天蝎座';
+  String get astroSignScorpio => 'Scorpio';
 
   @override
-  String get astroSignSagittarius => '射手座';
+  String get astroSignSagittarius => 'Sagittarius';
 
   @override
-  String get astroSignCapricorn => '摩羯座';
+  String get astroSignCapricorn => 'Capricorn';
 
   @override
   String get astroSignAquarius => 'Aquarius';
@@ -3998,149 +3998,156 @@ class AppLocalizationsZh extends AppLocalizations {
   String get caseCreateManualLocationSet => 'set';
 
   @override
-  String get caseCreateUseCurrentLocation => '使用当前位置';
+  String get caseCreateUseCurrentLocation => 'Use My Current Location';
 
   @override
-  String get caseCreateYearOnlyNote => '仅年份条目将生成12个月星历表分析 + 稀疏行星范围。';
+  String get caseCreateYearOnlyNote =>
+      'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.';
 
   @override
-  String get caseCreateMonthOnlyNote => '仅月份条目将生成无宫位稀疏星盘 + 不确定性弧。';
+  String get caseCreateMonthOnlyNote =>
+      'Month-only entries produce a houseless sparse chart with uncertainty arcs.';
 
   @override
-  String get caseCreateBlankLocationNote => '空白位置将计算无宫位星盘，时区不确定性为±12小时。';
+  String get caseCreateBlankLocationNote =>
+      'Blank location computes a houseless chart with ±12h timezone uncertainty.';
 
   @override
-  String get caseCreateResolvedLocationNote => '解析坐标将锚定Placidus/全宫制星盘与本地天空。';
+  String get caseCreateResolvedLocationNote =>
+      'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.';
 
   @override
-  String get caseCreateHouseSystemSection => '宫位系统';
+  String get caseCreateHouseSystemSection => 'HOUSE SYSTEM';
 
   @override
-  String get caseCreateSelectHouseSystem => '选择宫位系统';
+  String get caseCreateSelectHouseSystem => 'Select house system';
 
   @override
-  String get caseCreateZodiacSection => '黄道系统';
+  String get caseCreateZodiacSection => 'ZODIAC SYSTEM';
 
   @override
-  String get caseCreateWorkspaceButton => '创建案例工作区';
+  String get caseCreateWorkspaceButton => 'CREATE CASE WORKSPACE';
 
   @override
-  String get caseCreateSaveChangesButton => '保存更改';
+  String get caseCreateSaveChangesButton => 'SAVE CHANGES';
 
   @override
-  String get caseCreateCalculateButton => '计算星盘';
+  String get caseCreateCalculateButton => 'CALCULATE CHART';
 
   @override
   String caseCreateReadAs(String when) {
-    return '读取为 $when';
+    return 'Read as $when';
   }
 
   @override
-  String get caseCreateFormatYear => '一年，例如 1995';
+  String get caseCreateFormatYear => 'a year, like 1995';
 
   @override
-  String get caseCreateFormatMonth => '一个月和年份，例如 July 1995';
+  String get caseCreateFormatMonth => 'a month and year, like July 1995';
 
   @override
-  String get caseCreateFormatDateTime => '一个日期和时间，例如 Jul 14, 1995 6:12 PM';
+  String get caseCreateFormatDateTime =>
+      'a date and time, like Jul 14, 1995 6:12 PM';
 
   @override
-  String get caseCreateFormatDate => '一个日期，例如 Jul 14, 1995';
+  String get caseCreateFormatDate => 'a date, like Jul 14, 1995';
 
   @override
   String caseCreateTryFormat(String format) {
-    return '尝试 $format';
+    return 'Try $format';
   }
 
   @override
   String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason。尝试 $format';
+    return '$reason. Try $format';
   }
 
   @override
   String caseCreateCreateFailed(String error) {
-    return '无法创建案例：$error';
+    return 'Could not create case: $error';
   }
 
   @override
   String caseCreateEnterDateAs(String format) {
-    return '以 $format 格式输入日期和时间';
+    return 'Enter the date & time as $format';
   }
 
   @override
   String caseCreateLocationNotFound(String place) {
-    return '未找到 \"$place\" — 从城市建议中选择';
+    return 'Could not find \"$place\" — select from city suggestions';
   }
 
   @override
   String caseCreateLocationNotFoundOrBlank(String place) {
-    return '未找到 \"$place\" — 从城市建议中选择或留空';
+    return 'Could not find \"$place\" — select from city suggestions or leave blank';
   }
 
   @override
   String caseCreateSaveFailed(String error) {
-    return '无法保存案例：$error';
+    return 'Could not save case: $error';
   }
 
   @override
   String setNotifUpdateFailed(String error) {
-    return '无法更新提醒设置：$error';
+    return 'Could not update alert settings: $error';
   }
 
   @override
-  String get setNotifCaseLoadFailed => '案例无法加载（请检查锁定状态）。';
+  String get setNotifCaseLoadFailed =>
+      'Case could not be loaded (check lock status).';
 
   @override
-  String get setNotifTitle => '通知总线与客户端提醒';
+  String get setNotifTitle => 'Notification Bus & Client Alerts';
 
   @override
-  String get setNotifEvaluateTooltip => '立即评估运行与提醒';
+  String get setNotifEvaluateTooltip => 'Evaluate Transits & Alerts Now';
 
   @override
   String setNotifTabAlerts(int count) {
-    return '提醒 ($count)';
+    return 'Alerts ($count)';
   }
 
   @override
-  String get setNotifTabSettings => '订阅与设置';
+  String get setNotifTabSettings => 'Subscriptions & Settings';
 
   @override
-  String get setNotifBlocked => 'PARABOLA 的系统通知已关闭。提醒将保留在此处，直到您允许。';
+  String get setNotifBlocked =>
+      'System notifications are off for PARABOLA. Alerts are kept here until you allow them.';
 
   @override
-  String get setNotifAllow => '允许';
+  String get setNotifAllow => 'Allow';
 
   @override
-  String get setNotifLoadFailed => '加载通知失败';
+  String get setNotifLoadFailed => 'Failed loading notifications';
 
   @override
-  String get setNotifEmptyTitle => '当前窗口中没有即将到来的提醒。';
+  String get setNotifEmptyTitle => 'No upcoming alerts in the current window.';
 
   @override
   String get setNotifEmptyBody =>
-      '除非您选择退出，否则您自己的研究星盘将自动监控。其他人类和客户星盘在选择加入后将出现在此处。';
+      'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.';
 
   @override
-  String get setNotifToday => '今天';
+  String get setNotifToday => 'Today';
 
   @override
   String setNotifInDays(int days) {
-    return '${days}d 后';
+    return 'In ${days}d';
   }
 
   @override
   String setNotifDaysAgo(int days) {
-    return '${days}d 前';
+    return '${days}d ago';
   }
 
   @override
-  String get setNotifBadgeClient => '客户签到';
+  String get setNotifBadgeClient => 'CLIENT CHECK-IN';
 
   @override
-  String get setNotifBadgePersonal => '个人';
+  String get setNotifBadgePersonal => 'PERSONAL';
 
   @override
-  String get setNotifBadgeDasha => '大运';
+  String get setNotifBadgeDasha => 'DASHA';
 
   @override
   String get setNotifAlertActions => 'Alert actions';
@@ -4693,147 +4700,154 @@ class AppLocalizationsZh extends AppLocalizations {
       'Vimshottari and other life-period timelines';
 
   @override
-  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC 线与球形平行点';
+  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC lines and spherical parans';
 
   @override
-  String get chartHubLunations => '月相';
+  String get chartHubLunations => 'Lunations';
 
   @override
-  String get chartHubLunationsSubtitle => '新月与满月、日食月食、月空窗口期';
+  String get chartHubLunationsSubtitle =>
+      'New and full moons, eclipses, void-of-course windows';
 
   @override
-  String get chartHubPlanetarium => '天象馆';
+  String get chartHubPlanetarium => 'Planetarium';
 
   @override
-  String get chartHubPlanetariumSubtitle => '本地星穹与 3D 日心轨道视图';
+  String get chartHubPlanetariumSubtitle =>
+      'Local sky dome and 3D heliocentric orbit view';
 
   @override
-  String get chartHubYearEphemeris => '年表';
+  String get chartHubYearEphemeris => 'Year Ephemeris';
 
   @override
-  String get chartHubYearEphemerisSubtitle => '该地点十二个月的行星位置';
+  String get chartHubYearEphemerisSubtitle =>
+      'Twelve months of positions for this location';
 
   @override
-  String get chartHubPatternSearch => '模式搜索';
+  String get chartHubPatternSearch => 'Pattern Search';
 
   @override
-  String get chartHubPatternSearchSubtitle => '多条件时间研究查询';
+  String get chartHubPatternSearchSubtitle =>
+      'Multi-condition temporal research queries';
 
   @override
-  String get chartHubTimeline => '时间轴';
+  String get chartHubTimeline => 'Timeline Scrubber';
 
   @override
-  String get chartHubTimelineSubtitle => '擦拭纪元并广播至关联标签页';
+  String get chartHubTimelineSubtitle =>
+      'Scrub epochs and broadcast them across linked tabs';
 
   @override
-  String get chartStyleWheel => '轮盘';
+  String get chartStyleWheel => 'Wheel';
 
   @override
-  String get chartStyleWheelSemantic => '轮盘图';
+  String get chartStyleWheelSemantic => 'Wheel chart';
 
   @override
-  String get chartStyleNorthSq => '北方方盘';
+  String get chartStyleNorthSq => 'North Sq';
 
   @override
-  String get chartStyleNorthSqSemantic => '北印度方盘图';
+  String get chartStyleNorthSqSemantic => 'North Indian square chart';
 
   @override
-  String get chartStyleSouthSq => '南方方盘';
+  String get chartStyleSouthSq => 'South Sq';
 
   @override
-  String get chartStyleSouthSqSemantic => '南印度方盘图';
+  String get chartStyleSouthSqSemantic => 'South Indian square chart';
 
   @override
-  String get chartStyleSky => '天空';
+  String get chartStyleSky => 'Sky';
 
   @override
-  String get chartStyleSkySemantic => '实际天空，黄道星座';
+  String get chartStyleSkySemantic =>
+      'Actual sky, constellations along the ecliptic';
 
   @override
-  String get chartNakshatras => '月宿';
+  String get chartNakshatras => 'Nakshatras';
 
   @override
-  String get chartVedicLabelAbbr => '行星缩写';
+  String get chartVedicLabelAbbr => 'Planet abbreviations';
 
   @override
-  String get chartVedicLabelGlyphs => '行星符号';
+  String get chartVedicLabelGlyphs => 'Planet glyphs';
 
   @override
-  String get chartVedicLabelBoth => '符号与缩写';
+  String get chartVedicLabelBoth => 'Glyphs and abbreviations';
 
   @override
-  String get chartVargaBackToD1 => '返回出生图，D1';
+  String get chartVargaBackToD1 => 'Back to the birth chart, D1';
 
   @override
   String chartVargaCurrentSemantic(String code, String name) {
-    return '分盘图 $code，$name。选择另一个';
+    return 'Divisional chart $code, $name. Choose another';
   }
 
   @override
-  String get chartVargaChooseSemantic => '选择分盘图，D1 至 D150';
+  String get chartVargaChooseSemantic =>
+      'Choose a divisional chart, D1 to D150';
 
   @override
   String chartDashaBalance(String balance) {
-    return '平衡：$balance';
+    return 'Balance: $balance';
   }
 
   @override
-  String get chartLahiriSidereal => '拉希里恒星黄道';
+  String get chartLahiriSidereal => 'Lahiri Sidereal';
 
   @override
-  String get featAudioToneEarthDay => '地球日';
+  String get featAudioToneEarthDay => 'Earth day';
 
   @override
-  String get featAudioToneEarthYear => '地球年（太阳）';
+  String get featAudioToneEarthYear => 'Earth year (Sun)';
 
   @override
   String featAudioBasisSolarDay(Object value) {
-    return '平均太阳日，$value';
+    return 'mean solar day, $value';
   }
 
   @override
   String featAudioBasisTropicalYear(Object value) {
-    return '回归年，$value';
+    return 'tropical year, $value';
   }
 
   @override
   String featAudioBasisSynodicMonth(Object value) {
-    return '朔望月，$value';
+    return 'synodic month, $value';
   }
 
   @override
   String featAudioBasisSiderealOrbit(Object value) {
-    return '恒星轨道，$value';
+    return 'sidereal orbit, $value';
   }
 
   @override
   String featAudioClipRange(Object start, Object end) {
-    return '$start 至 $end';
+    return '$start to $end';
   }
 
   @override
   String featAudioGain(Object value) {
-    return '增益 $value';
+    return 'gain $value';
   }
 
   @override
   String featAudioFadeInSec(Object value) {
-    return '淡入 $value 秒';
+    return 'fade in $value s';
   }
 
   @override
   String featAudioFadeOutSec(Object value) {
-    return '淡出 $value 秒';
+    return 'fade out $value s';
   }
 
   @override
   String featAudioOverlaidAt(Object time) {
-    return '在 $time 处叠加';
+    return 'overlaid at $time';
   }
 
   @override
   String featAudioClipLabel(int n, int count, String label, String details) {
-    return '片段 $n / $count：$label，$details';
+    return 'Clip $n of $count: $label, $details';
   }
 
   @override
@@ -5453,122 +5467,125 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra 微观指标与 36 点 Ashtakoota';
+      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
 
   @override
-  String get toolObsActiveSiderealMoon => '活跃恒星月';
+  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota 得分';
+  String get toolObsAshtakootaScore => 'Ashtakoota Score';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (已取消)';
+  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha 存在';
+  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
 
   @override
-  String get toolObsNoNadiDosha => '无 Nadi Dosha';
+  String get toolObsNoNadiDosha => 'No Nadi Dosha';
 
   @override
-  String get toolObsCompareWithVaultChartMoon => '与 Vault 星盘月亮对比';
+  String get toolObsCompareWithVaultChartMoon =>
+      'Compare with Vault Chart Moon';
 
   @override
-  String get toolObsPoints => '点数';
+  String get toolObsPoints => 'Points';
 
   @override
-  String get toolObsMax => '最大值';
+  String get toolObsMax => 'Max';
 
   @override
-  String get toolObsNote => '备注';
+  String get toolObsNote => 'Note';
 
   @override
-  String get toolObsDailyPanchangaLimbs => '每日 Panchanga 与支分';
+  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
 
   @override
-  String get toolObsTraditional5LimbSiderealEphemeris => '传统 5 支分恒星历表';
+  String get toolObsTraditional5LimbSiderealEphemeris =>
+      'Traditional 5-Limb Sidereal Ephemeris';
 
   @override
-  String get toolObsVaraRuler => 'Vara / 主宰星';
+  String get toolObsVaraRuler => 'Vara / Ruler';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      '选时 Muhurta 扫描器 (7 天窗口)';
+      'Electional Muhurta Scanner (7-Day Window)';
 
   @override
-  String get toolObsUtcStart => 'UTC 开始';
+  String get toolObsUtcStart => 'UTC Start';
 
   @override
-  String get toolObsScore => '得分';
+  String get toolObsScore => 'Score';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      '清晰评估 Panchanga 支分、Abhijit/Rahu Kalam 与 Tarabala。';
+      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 副主星与 Tajika Varshaphala';
+      'KP 249 Sub-Lords & Tajika Varshaphala';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna 种子 (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
 
   @override
-  String get toolObsCast => '排盘';
+  String get toolObsCast => 'Cast';
 
   @override
-  String get toolObsSolarReturnTajika => '太阳回归 (Tajika)';
+  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
 
   @override
-  String get toolObsCusp => '宫头';
+  String get toolObsCusp => 'Cusp';
 
   @override
-  String get toolObsStarLord => '星主';
+  String get toolObsStarLord => 'Star Lord';
 
   @override
-  String get toolObsSubLord => '副主星';
+  String get toolObsSubLord => 'Sub Lord';
 
   @override
-  String get toolObsSubSub => '副副主星';
+  String get toolObsSubSub => 'Sub-Sub';
 
   @override
-  String get toolObsTotalBala => '总 Bala';
+  String get toolObsTotalBala => 'Total Bala';
 
   @override
-  String get toolObsStrength => '强度';
+  String get toolObsStrength => 'Strength';
 
   @override
-  String get chartPanelBiwheelCrossAspects => '双轮盘相位';
+  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
 
   @override
-  String get chartPanelOuterRingAspects => '外环过境相位';
+  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
 
   @override
-  String get chartPanelRelevantTransits => '相关过境与周期';
+  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
 
   @override
-  String get chartPanelActiveAspects => '活跃相位与知识库';
+  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
 
   @override
-  String get chartPanelAddTransits => '+ 过境';
+  String get chartPanelAddTransits => '+ Transits';
 
   @override
-  String get chartPanelTapCardHint => '点按卡片或链接';
+  String get chartPanelTapCardHint => 'Tap card or link';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return '($date) 范围内无紧密双轮相位';
+    return 'No tight cross-aspects within orb ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return '($date) 清晰几何地平线';
+    return 'Clear geometric horizon ($date)';
   }
 
   @override
-  String get chartPanelScrubHint => '在时间轴上擦过高亮尖峰，或探索下方的行星周期。';
+  String get chartPanelScrubHint =>
+      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
 
   @override
-  String get chartPanelPlanetaryCycles => '行星周期';
+  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
 
   @override
   String chartTransitingToNatal(
@@ -5577,17 +5594,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return '$date • $bodyA $aspect 本命 $bodyB 过境';
+    return 'Transiting $bodyA $aspect natal $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return '双轮盘过境时间轴 • $title';
+    return 'BIWHEEL TRANSIT TIMELINE • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return '历表时间轴 • $title';
+    return 'EPHEMERIS TIMELINE • $title';
   }
 
   @override
@@ -10596,273 +10613,284 @@ class AppLocalizationsZh extends AppLocalizations {
       'The note will be kept safely in the Recovery Bin until you restore or purge it.';
 
   @override
-  String get caseWsZrLockedTitle => '已锁定的 ZR 会话';
+  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
 
   @override
-  String get caseWsZrLockedSubtitle => '解锁此加密案例以查看黄道释放研究。';
+  String get caseWsZrLockedSubtitle =>
+      'Unlock this encrypted case to view Zodiacal Releasing studies.';
 
   @override
-  String get caseWsNoZr => '尚未添加黄道释放页面书签。\n打开任意图表的 ZR 时间轴并点按“保存至案例”。';
+  String get caseWsNoZr =>
+      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title（加密的 ZR 研究）';
+    return '$title (Encrypted ZR Study)';
   }
 
   @override
-  String get caseWsEncryptZr => '单独加密 ZR 研究';
+  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
 
   @override
-  String get caseWsManageZrEncryption => '管理 ZR 加密 / 锁定';
+  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
 
   @override
-  String get caseWsDeleteZr => '删除 ZR 页面';
+  String get caseWsDeleteZr => 'Delete ZR Page';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return '将 ZR 页面“$title”移至恢复站？';
+    return 'Move ZR page \"$title\" to Recovery Bin?';
   }
 
   @override
-  String get caseWsDeleteZrMessage => '您可随时从恢复站恢复此已保存的黄道释放研究。';
+  String get caseWsDeleteZrMessage =>
+      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return '未找到“$filename”的查看器 — 尝试分享到其他应用。';
+    return 'No viewer found for \"$filename\" — try Share to send to another app.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => '案例媒体已锁定';
+  String get caseWsMediaLockedTitle => 'Case Media is Locked';
 
   @override
-  String get caseWsMediaLockedSubtitle => '解锁此加密案例以查看加密附件。';
+  String get caseWsMediaLockedSubtitle =>
+      'Unlock this encrypted case to view encrypted attachments.';
 
   @override
-  String get caseWsMediaHeading => '案例证据、文档与图片';
+  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
 
   @override
-  String get caseWsAttachFile => '附加文件';
+  String get caseWsAttachFile => 'Attach File';
 
   @override
-  String get caseWsNoMedia => '此案例尚未附加任何媒体文件。';
+  String get caseWsNoMedia => 'No media files attached to this case yet.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename（加密媒体）';
+    return '$filename (Encrypted Media)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • 已加密';
+  String get caseWsEncryptedSuffix => ' • Encrypted';
 
   @override
-  String get caseWsShare => '分享';
+  String get caseWsShare => 'Share';
 
   @override
-  String get caseWsEncryptMedia => '单独加密媒体';
+  String get caseWsEncryptMedia => 'Encrypt Media Alone';
 
   @override
-  String get caseWsManageMediaEncryption => '管理媒体加密 / 锁定';
+  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
 
   @override
-  String get caseWsShareFile => '分享文件';
+  String get caseWsShareFile => 'Share File';
 
   @override
-  String get caseWsRemoveMedia => '移除媒体';
+  String get caseWsRemoveMedia => 'Remove Media';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return '将媒体“$filename”移至恢复站？';
+    return 'Move media \"$filename\" to Recovery Bin?';
   }
 
   @override
-  String get caseWsDeleteMediaMessage => '附件文件及其说明元数据均可从恢复站恢复。';
+  String get caseWsDeleteMediaMessage =>
+      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
 
   @override
-  String get caseWsUnlock => '解锁';
+  String get caseWsUnlock => 'Unlock';
 
   @override
-  String get caseWsUnlockItem => '解锁项目';
+  String get caseWsUnlockItem => 'Unlock Item';
 
   @override
-  String get caseWsNoKeyringKey => '未找到此项目的旧版 Linux 密钥环密钥。';
+  String get caseWsNoKeyringKey =>
+      'No legacy Linux Keyring key found for this item.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return '解锁失败：$error';
+    return 'Unlock failed: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return '解锁 $label';
+    return 'Unlock $label';
   }
 
   @override
-  String get caseWsItemPassphrase => '项目密码';
+  String get caseWsItemPassphrase => 'Item Passphrase';
 
   @override
   String caseWsUnlockReason(String label) {
-    return '解锁“$label”';
+    return 'Unlock \"$label\"';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return '使用设备锁保护“$label”';
+    return 'Protect \"$label\" with your device lock';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return '加密失败：$error';
+    return 'Encryption failed: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return '安全：$label';
+    return 'Security: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return '此 $scope 已加密，当前在内存中处于解锁状态。';
+    return 'This $scope is encrypted and currently unlocked in memory.';
   }
 
   @override
-  String get caseWsLockNow => '立即锁定';
+  String get caseWsLockNow => 'Lock Now';
 
   @override
-  String get caseWsRemoveEncryption => '移除加密';
+  String get caseWsRemoveEncryption => 'Remove Encryption';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return '无法移除加密：$error';
+    return 'Could not remove encryption: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => '加入客户签到提醒';
+  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
 
   @override
-  String get caseWsChartAlertsOptIn => '为此图表启用主动提醒';
+  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
 
   @override
-  String get caseWsAlertsDescription => '发送即将到来的月相、行星运行及生命周期回归';
+  String get caseWsAlertsDescription =>
+      'Sends upcoming lunations, transits & lifecycle returns.';
 
   @override
-  String get caseWsImportOsContact => '导入系统联系人';
+  String get caseWsImportOsContact => 'Import OS Contact';
 
   @override
-  String get caseWsContactExported => '已将联系人导出至设备通讯录';
+  String get caseWsContactExported => 'Exported contact to device Contacts.';
 
   @override
-  String get caseWsContactExportFailed => '无法将联系人导出至设备';
+  String get caseWsContactExportFailed => 'Could not export contact to device.';
 
   @override
-  String get caseWsExportToContacts => '导出至通讯录';
+  String get caseWsExportToContacts => 'Export to Contacts';
 
   @override
-  String get caseWsExportVcf => '导出 .vcf';
+  String get caseWsExportVcf => 'Export .vcf';
 
   @override
-  String get caseWsSaveContact => '保存联系人';
+  String get caseWsSaveContact => 'Save Contact';
 
   @override
-  String get caseWsCalcLockedTitle => '案例计算已锁定';
+  String get caseWsCalcLockedTitle => 'Case Calculations are Locked';
 
   @override
-  String get caseWsCalcLockedSubtitle => '解锁此加密案例以查看 `.pcalc.json` 计算工件';
+  String get caseWsCalcLockedSubtitle =>
+      'Unlock this encrypted Case to inspect `.pcalc.json` calculation artifacts.';
 
   @override
   String caseWsCalcHeading(int count) {
-    return '已保存 `.pcalc.json` 脚本计算 ($count)';
+    return 'SAVED `.pcalc.json` SCRIPT CALCULATIONS ($count)';
   }
 
   @override
-  String get caseWsNewCalculation => '新建计算';
+  String get caseWsNewCalculation => 'New Calculation';
 
   @override
   String get caseWsNoCalcsPowerGlove =>
-      '此案例中尚无 `.pcalc.json` 计算。在 PowerGlove Studio 中运行查询以将结果附加至此处。';
+      'No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.';
 
   @override
-  String get caseWsNoCalcs => '此案例中无已保存的计算';
+  String get caseWsNoCalcs => 'No saved calculations in this Case.';
 
   @override
-  String get caseWsCalcLocked => '加密的 `.pcalc.json` 项目已锁定';
+  String get caseWsCalcLocked => 'Encrypted `.pcalc.json` item is locked.';
 
   @override
-  String get caseWsEncryptCalc => '加密计算';
+  String get caseWsEncryptCalc => 'Encrypt Calculation';
 
   @override
-  String get caseWsManageEncryption => '管理加密';
+  String get caseWsManageEncryption => 'Manage Encryption';
 
   @override
-  String get caseWsExportCalc => '导出 / 发送计算';
+  String get caseWsExportCalc => 'Export / Send Calculation';
 
   @override
-  String get caseWsMoveCalcToBin => '将计算移至恢复站';
+  String get caseWsMoveCalcToBin => 'Move Calculation to Recovery Bin';
 
   @override
-  String get caseWsRerunPowerGlove => '在 PowerGlove Studio 中重新运行';
+  String get caseWsRerunPowerGlove => 'Re-run in PowerGlove Studio';
 
   @override
-  String get setBkPackaging => '正在打包并计算 BLAKE3 摘要...';
+  String get setBkPackaging => 'Packaging & computing BLAKE3 digest...';
 
   @override
-  String get setBkExportFailed => '手动备份导出失败';
+  String get setBkExportFailed => 'Manual backup export failed';
 
   @override
-  String get setBkSaveArchive => '保存备份归档';
+  String get setBkSaveArchive => 'Save Backup Archive';
 
   @override
-  String get setBkDestPath => '目标 .parabola-backup 文件路径';
+  String get setBkDestPath => 'Destination .parabola-backup File Path';
 
   @override
-  String get setBkSaveBackup => '保存备份';
+  String get setBkSaveBackup => 'Save Backup';
 
   @override
-  String get setBkPreparingShare => '正在准备可共享的归档...';
+  String get setBkPreparingShare => 'Preparing shareable archive...';
 
   @override
-  String get setBkShareFailed => '共享失败';
+  String get setBkShareFailed => 'Share failed';
 
   @override
-  String get setBkSharedBackup => '共享备份';
+  String get setBkSharedBackup => 'Shared Backup';
 
   @override
-  String get setBkShareTitle => '共享 PARABOLA 保险库备份';
+  String get setBkShareTitle => 'Share PARABOLA Vault Backup';
 
   @override
-  String get setBkShareOpened => '已打开设备共享面板以备份归档。';
+  String get setBkShareOpened => 'Opened OS share sheet for backup archive.';
 
   @override
-  String get setBkOpenFile => '打开备份文件';
+  String get setBkOpenFile => 'Open Backup File';
 
   @override
-  String get setBkArchivePath => '.parabola-backup 归档路径';
+  String get setBkArchivePath => 'Path to .parabola-backup archive';
 
   @override
-  String get setBkInspect => '检查备份';
+  String get setBkInspect => 'Inspect Backup';
 
   @override
-  String get setBkVerifying => '正在验证 BLAKE3 校验和及归档结构...';
+  String get setBkVerifying =>
+      'Verifying BLAKE3 checksum & archive structure...';
 
   @override
-  String get setBkDecrypting => '正在解密并验证加密备份...';
+  String get setBkDecrypting => 'Decrypting and verifying encrypted backup...';
 
   @override
-  String get setBkVerified => '保险库备份已验证';
+  String get setBkVerified => 'Verified Vault Backup';
 
   @override
-  String get setBkStrategy => '恢复策略';
+  String get setBkStrategy => 'Restore Strategy';
 
   @override
-  String get setBkMerge => '合并（安全）';
+  String get setBkMerge => 'Merge (Safe)';
 
   @override
-  String get setBkReplace => '全部替换（先创建快照）';
+  String get setBkReplace => 'Replace All (Snapshots First)';
 
   @override
-  String get setBkMergeSub => '保留您现有的案例和自定义主题，并合并备份中不冲突的条目。';
+  String get setBkMergeSub =>
+      'Keeps your existing Cases & custom themes and merges non-colliding entries from the backup.';
 
   @override
-  String get setBkReplaceSub => '先保存本地预恢复安全快照，然后用备份内容替换您的保险库。';
+  String get setBkReplaceSub =>
+      'Saves a local pre-restore safety snapshot first, then replaces your Vault with the backup contents.';
 
   @override
   String get setBkRestoreVault => 'Restore Vault';
@@ -15363,6 +15391,386 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get cyclesUnavailable =>
       'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
+
+  @override
+  String get stargazeTitle => 'Stargazing';
+
+  @override
+  String get stargazeToolSub =>
+      'Dark nights, planets, the Milky Way and alerts';
+
+  @override
+  String get stargazeLensHint =>
+      'Tonight\'s dark hours, planets and the Milky Way';
+
+  @override
+  String get stargazeTonightButton => 'Tonight';
+
+  @override
+  String stargazeTonightFrom(String place) {
+    return 'Tonight from $place';
+  }
+
+  @override
+  String get stargazeChangePlace => 'Change place';
+
+  @override
+  String get stargazeNeedPlaceTitle => 'Where do you look up from?';
+
+  @override
+  String get stargazeNeedPlaceBody =>
+      'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.';
+
+  @override
+  String get stargazeChoosePlace => 'Choose a place';
+
+  @override
+  String get stargazeLoading => 'Reading tonight\'s sky…';
+
+  @override
+  String stargazeError(String reason) {
+    return 'The sky couldn\'t be worked out: $reason';
+  }
+
+  @override
+  String get stargazeRetry => 'Try again';
+
+  @override
+  String get stargazeSunset => 'Sunset';
+
+  @override
+  String get stargazeSunrise => 'Sunrise';
+
+  @override
+  String get stargazeDarkFrom => 'Dark from';
+
+  @override
+  String get stargazeDarkUntil => 'Dark until';
+
+  @override
+  String stargazeDuration(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String stargazeDarkHours(String duration) {
+    return '$duration of true darkness';
+  }
+
+  @override
+  String get stargazeNoDarkness =>
+      'No truly dark sky tonight: twilight or moonlight lasts all night.';
+
+  @override
+  String stargazeTimelineSemantics(
+    String sunset,
+    String dark,
+    String moon,
+    String sunrise,
+  ) {
+    return 'Tonight\'s sky from noon to noon. $sunset. $dark. $moon. $sunrise.';
+  }
+
+  @override
+  String stargazeSunsetAt(String time) {
+    return 'Sunset at $time';
+  }
+
+  @override
+  String stargazeSunriseAt(String time) {
+    return 'Sunrise at $time';
+  }
+
+  @override
+  String get stargazeNoSunset => 'The Sun does not set';
+
+  @override
+  String get stargazeNoSunrise => 'The Sun does not rise';
+
+  @override
+  String stargazeDarkSpan(String from, String until) {
+    return 'Truly dark from $from to $until';
+  }
+
+  @override
+  String stargazeMoonLine(String phase, String percent) {
+    return '$phase, $percent% lit';
+  }
+
+  @override
+  String stargazeMoonrise(String time) {
+    return 'Moonrise $time';
+  }
+
+  @override
+  String stargazeMoonset(String time) {
+    return 'Moonset $time';
+  }
+
+  @override
+  String get stargazeMoonNoRiseSet => 'No moonrise or moonset tonight';
+
+  @override
+  String get stargazeLegendDark => 'True darkness';
+
+  @override
+  String get stargazeLegendMoon => 'Moon up';
+
+  @override
+  String get stargazeLegendCore => 'Milky Way core';
+
+  @override
+  String get stargazeMilkyWayTitle => 'Milky Way core';
+
+  @override
+  String stargazeCoreWindow(
+    String from,
+    String until,
+    String best,
+    String alt,
+    String dir,
+  ) {
+    return 'Up in a dark sky $from–$until. Best at $best, $alt° high in the $dir.';
+  }
+
+  @override
+  String get stargazeCoreNotTonight =>
+      'Not up in a dark sky tonight. The best nights are listed below.';
+
+  @override
+  String stargazeCoreLow(String alt) {
+    return 'Too low from here: at this latitude the core never climbs above $alt°.';
+  }
+
+  @override
+  String get stargazeCoreNever => 'The core never rises at this latitude.';
+
+  @override
+  String get stargazePlanetsTitle => 'Planets tonight';
+
+  @override
+  String get stargazeNoPlanets => 'No planets in a dark enough sky tonight.';
+
+  @override
+  String stargazePlanetLine(
+    String when,
+    String time,
+    String alt,
+    String dir,
+    String mag,
+  ) {
+    return '$when. Best at $time, $alt° high in the $dir. Magnitude $mag.';
+  }
+
+  @override
+  String get stargazeEvening => 'Evening';
+
+  @override
+  String get stargazeMorning => 'Before dawn';
+
+  @override
+  String get stargazeAllNight => 'All night';
+
+  @override
+  String get stargazeBinoculars => 'Binoculars';
+
+  @override
+  String get stargazeTelescope => 'Telescope';
+
+  @override
+  String get stargazeDirN => 'north';
+
+  @override
+  String get stargazeDirNE => 'northeast';
+
+  @override
+  String get stargazeDirE => 'east';
+
+  @override
+  String get stargazeDirSE => 'southeast';
+
+  @override
+  String get stargazeDirS => 'south';
+
+  @override
+  String get stargazeDirSW => 'southwest';
+
+  @override
+  String get stargazeDirW => 'west';
+
+  @override
+  String get stargazeDirNW => 'northwest';
+
+  @override
+  String get stargazeUpcomingTitle => 'Coming up';
+
+  @override
+  String get stargazeUpcomingLoading => 'Scanning the coming year…';
+
+  @override
+  String get stargazeUpcomingEmpty =>
+      'Nothing major from here in the coming year. New moons still bring dark nights.';
+
+  @override
+  String get stargazeAlertMe => 'Alert me';
+
+  @override
+  String get stargazeAlertSet => 'Alert set';
+
+  @override
+  String stargazeAlertMeFor(String event) {
+    return 'Alert me: $event';
+  }
+
+  @override
+  String stargazeAlertSetFor(String event) {
+    return 'Alert set: $event';
+  }
+
+  @override
+  String get stargazeAlertSaved => 'You\'ll get a reminder a few hours before.';
+
+  @override
+  String get stargazeAlertRemoved => 'Alert removed.';
+
+  @override
+  String stargazeAlertFailed(String reason) {
+    return 'The alert couldn\'t be saved: $reason';
+  }
+
+  @override
+  String get stargazeAlertSettings => 'Automatic stargazing alerts';
+
+  @override
+  String stargazeEvParadeEvening(int count) {
+    return '$count planets in the evening sky';
+  }
+
+  @override
+  String stargazeEvParadeMorning(int count) {
+    return '$count planets before dawn';
+  }
+
+  @override
+  String stargazeEvShower(String name) {
+    return '$name peak';
+  }
+
+  @override
+  String stargazeEvShowerSub(String rate, String moon) {
+    return 'Up to $rate meteors an hour. $moon';
+  }
+
+  @override
+  String get stargazeMoonNone => 'No Moon in the way.';
+
+  @override
+  String get stargazeMoonSome => 'Some moonlight.';
+
+  @override
+  String get stargazeMoonStrong => 'A bright Moon hides the faint ones.';
+
+  @override
+  String get stargazeEvMilkyWay => 'Milky Way core night';
+
+  @override
+  String stargazeEvMilkyWaySub(String duration) {
+    return '$duration with the core up in a dark sky';
+  }
+
+  @override
+  String get stargazeEvDarkWeekend => 'New-moon weekend';
+
+  @override
+  String stargazeEvDarkWeekendSub(String duration) {
+    return '$duration of true darkness on Saturday night';
+  }
+
+  @override
+  String get stargazeEvSolarEclipse => 'Solar eclipse visible here';
+
+  @override
+  String get stargazeEvLunarEclipse => 'Lunar eclipse visible here';
+
+  @override
+  String stargazeEvEclipseSub(String type, String mag) {
+    return '$type, magnitude $mag from here';
+  }
+
+  @override
+  String get stargazeEclTotal => 'Total';
+
+  @override
+  String get stargazeEclAnnular => 'Annular';
+
+  @override
+  String get stargazeEclHybrid => 'Hybrid';
+
+  @override
+  String get stargazeEclPartial => 'Partial';
+
+  @override
+  String get stargazeEclPenumbral => 'Penumbral';
+
+  @override
+  String stargazeEvOccultation(String body) {
+    return 'The Moon covers $body';
+  }
+
+  @override
+  String get stargazeShowerQUA => 'Quadrantids';
+
+  @override
+  String get stargazeShowerLYR => 'Lyrids';
+
+  @override
+  String get stargazeShowerETA => 'Eta Aquariids';
+
+  @override
+  String get stargazeShowerSDA => 'Southern Delta Aquariids';
+
+  @override
+  String get stargazeShowerPER => 'Perseids';
+
+  @override
+  String get stargazeShowerSTA => 'Southern Taurids';
+
+  @override
+  String get stargazeShowerORI => 'Orionids';
+
+  @override
+  String get stargazeShowerNTA => 'Northern Taurids';
+
+  @override
+  String get stargazeShowerLEO => 'Leonids';
+
+  @override
+  String get stargazeShowerGEM => 'Geminids';
+
+  @override
+  String get stargazeShowerURS => 'Ursids';
+
+  @override
+  String get stargazeCatHeader => 'Stargazing at your saved place';
+
+  @override
+  String get stargazeCatHint =>
+      'Off until you switch them on. Events you tap \"Alert me\" on always arrive.';
+
+  @override
+  String get stargazeCatParades => 'Planet parades';
+
+  @override
+  String get stargazeCatMeteors => 'Meteor shower peaks';
+
+  @override
+  String get stargazeCatMilkyWay => 'Milky Way dark nights';
+
+  @override
+  String get stargazeCatDarkWeekends => 'New-moon dark weekends';
+
+  @override
+  String get stargazeCatEclipses => 'Eclipses visible from your place';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -15563,13 +15971,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get welcomePage6Body =>
       '一切都在你的设备上运行。没有账户，没有追踪，不依赖云端。你的星盘、笔记与研究都留在你的保险库中——而且代码是自由开源的。';
-
-  @override
-  String get welcomeImportInviteTitle => '带上你的星盘吗？';
-
-  @override
-  String get welcomeImportInviteBody =>
-      '从 Astro Gold、Solar Fire、TimePassages 或其他应用导入出生星盘（.sfcht、.chd、.qck、.aaf、.zbs 等）。随时可在菜单 › 导入星盘文件中操作。';
 
   @override
   String get profileManageSubtitle => '管理已关联的本命盘案例、主修流派、语言及默认星盘配置。';
@@ -15826,9 +16227,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get kbSectionClarifyingTerms => '术语澄清';
 
   @override
-  String get kbSectionDisagreements => '执业者观点不一处';
-
-  @override
   String get kbSectionInDepth => '深入解读';
 
   @override
@@ -16008,814 +16406,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get navBackToDashboard => '仪表盘';
-
-  @override
-  String get astroBodySun => '太阳';
-
-  @override
-  String get astroBodyMoon => '月亮';
-
-  @override
-  String get astroBodyMercury => '水星';
-
-  @override
-  String get astroBodyVenus => '金星';
-
-  @override
-  String get astroBodyMars => '火星';
-
-  @override
-  String get astroBodyJupiter => '木星';
-
-  @override
-  String get astroBodySaturn => '土星';
-
-  @override
-  String get astroBodyUranus => '天王星';
-
-  @override
-  String get astroBodyNeptune => '海王星';
-
-  @override
-  String get astroBodyPluto => '冥王星';
-
-  @override
-  String get astroBodyEarth => '地球';
-
-  @override
-  String get astroBodyChiron => '凯龙星';
-
-  @override
-  String get astroBodyCeres => '谷神星';
-
-  @override
-  String get astroBodyPallas => '智神星';
-
-  @override
-  String get astroBodyJuno => '婚神星';
-
-  @override
-  String get astroBodyVesta => '灶神星';
-
-  @override
-  String get astroBodyNorthNode => '北交点';
-
-  @override
-  String get astroBodySouthNode => '南交点';
-
-  @override
-  String get astroBodyTrueNode => '真交点';
-
-  @override
-  String get astroBodyMeanNode => '平均交点';
-
-  @override
-  String get astroBodyLilith => '莉莉丝';
-
-  @override
-  String get astroBodyAscendant => '上升点';
-
-  @override
-  String get astroBodyMidheaven => '中天点';
-
-  @override
-  String get astroBodyDescendant => '下降点';
-
-  @override
-  String get astroBodyImumCoeli => '天底点';
-
-  @override
-  String get astroBodyVertex => '顶点';
-
-  @override
-  String get astroBodyFortune => '财富点';
-
-  @override
-  String get astroSignAries => '白羊座';
-
-  @override
-  String get astroSignTaurus => '金牛座';
-
-  @override
-  String get astroSignGemini => '双子座';
-
-  @override
-  String get astroSignCancer => '巨蟹座';
-
-  @override
-  String get astroSignLeo => '狮子座';
-
-  @override
-  String get astroSignVirgo => '处女座';
-
-  @override
-  String get astroSignLibra => '天秤座';
-
-  @override
-  String get astroSignScorpio => '天蝎座';
-
-  @override
-  String get astroSignSagittarius => '射手座';
-
-  @override
-  String get astroSignCapricorn => '摩羯座';
-
-  @override
-  String get caseCreateUseCurrentLocation => '使用当前位置';
-
-  @override
-  String get caseCreateYearOnlyNote => '仅年份条目将生成12个月星历表分析 + 稀疏行星范围。';
-
-  @override
-  String get caseCreateMonthOnlyNote => '仅月份条目将生成无宫位稀疏星盘 + 不确定性弧。';
-
-  @override
-  String get caseCreateBlankLocationNote => '空白位置将计算无宫位星盘，时区不确定性为±12小时。';
-
-  @override
-  String get caseCreateResolvedLocationNote => '解析坐标将锚定Placidus/全宫制星盘与本地天空。';
-
-  @override
-  String get caseCreateHouseSystemSection => '宫位系统';
-
-  @override
-  String get caseCreateSelectHouseSystem => '选择宫位系统';
-
-  @override
-  String get caseCreateZodiacSection => '黄道系统';
-
-  @override
-  String get caseCreateWorkspaceButton => '创建案例工作区';
-
-  @override
-  String get caseCreateSaveChangesButton => '保存更改';
-
-  @override
-  String get caseCreateCalculateButton => '计算星盘';
-
-  @override
-  String caseCreateReadAs(String when) {
-    return '读取为 $when';
-  }
-
-  @override
-  String get caseCreateFormatYear => '一年，例如 1995';
-
-  @override
-  String get caseCreateFormatMonth => '一个月和年份，例如 July 1995';
-
-  @override
-  String get caseCreateFormatDateTime => '一个日期和时间，例如 Jul 14, 1995 6:12 PM';
-
-  @override
-  String get caseCreateFormatDate => '一个日期，例如 Jul 14, 1995';
-
-  @override
-  String caseCreateTryFormat(String format) {
-    return '尝试 $format';
-  }
-
-  @override
-  String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason。尝试 $format';
-  }
-
-  @override
-  String caseCreateCreateFailed(String error) {
-    return '无法创建案例：$error';
-  }
-
-  @override
-  String caseCreateEnterDateAs(String format) {
-    return '以 $format 格式输入日期和时间';
-  }
-
-  @override
-  String caseCreateLocationNotFound(String place) {
-    return '未找到 \"$place\" — 从城市建议中选择';
-  }
-
-  @override
-  String caseCreateLocationNotFoundOrBlank(String place) {
-    return '未找到 \"$place\" — 从城市建议中选择或留空';
-  }
-
-  @override
-  String caseCreateSaveFailed(String error) {
-    return '无法保存案例：$error';
-  }
-
-  @override
-  String setNotifUpdateFailed(String error) {
-    return '无法更新提醒设置：$error';
-  }
-
-  @override
-  String get setNotifCaseLoadFailed => '案例无法加载（请检查锁定状态）。';
-
-  @override
-  String get setNotifTitle => '通知总线与客户端提醒';
-
-  @override
-  String get setNotifEvaluateTooltip => '立即评估运行与提醒';
-
-  @override
-  String setNotifTabAlerts(int count) {
-    return '提醒 ($count)';
-  }
-
-  @override
-  String get setNotifTabSettings => '订阅与设置';
-
-  @override
-  String get setNotifBlocked => 'PARABOLA 的系统通知已关闭。提醒将保留在此处，直到您允许。';
-
-  @override
-  String get setNotifAllow => '允许';
-
-  @override
-  String get setNotifLoadFailed => '加载通知失败';
-
-  @override
-  String get setNotifEmptyTitle => '当前窗口中没有即将到来的提醒。';
-
-  @override
-  String get setNotifEmptyBody =>
-      '除非您选择退出，否则您自己的研究星盘将自动监控。其他人类和客户星盘在选择加入后将出现在此处。';
-
-  @override
-  String get setNotifToday => '今天';
-
-  @override
-  String setNotifInDays(int days) {
-    return '${days}d 后';
-  }
-
-  @override
-  String setNotifDaysAgo(int days) {
-    return '${days}d 前';
-  }
-
-  @override
-  String get setNotifBadgeClient => '客户签到';
-
-  @override
-  String get setNotifBadgePersonal => '个人';
-
-  @override
-  String get setNotifBadgeDasha => '大运';
-
-  @override
-  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC 线与球形平行点';
-
-  @override
-  String get chartHubLunations => '月相';
-
-  @override
-  String get chartHubLunationsSubtitle => '新月与满月、日食月食、月空窗口期';
-
-  @override
-  String get chartHubPlanetarium => '天象馆';
-
-  @override
-  String get chartHubPlanetariumSubtitle => '本地星穹与 3D 日心轨道视图';
-
-  @override
-  String get chartHubYearEphemeris => '年表';
-
-  @override
-  String get chartHubYearEphemerisSubtitle => '该地点十二个月的行星位置';
-
-  @override
-  String get chartHubPatternSearch => '模式搜索';
-
-  @override
-  String get chartHubPatternSearchSubtitle => '多条件时间研究查询';
-
-  @override
-  String get chartHubTimeline => '时间轴';
-
-  @override
-  String get chartHubTimelineSubtitle => '擦拭纪元并广播至关联标签页';
-
-  @override
-  String get chartStyleWheel => '轮盘';
-
-  @override
-  String get chartStyleWheelSemantic => '轮盘图';
-
-  @override
-  String get chartStyleNorthSq => '北方方盘';
-
-  @override
-  String get chartStyleNorthSqSemantic => '北印度方盘图';
-
-  @override
-  String get chartStyleSouthSq => '南方方盘';
-
-  @override
-  String get chartStyleSouthSqSemantic => '南印度方盘图';
-
-  @override
-  String get chartStyleSky => '天空';
-
-  @override
-  String get chartStyleSkySemantic => '实际天空，黄道星座';
-
-  @override
-  String get chartNakshatras => '月宿';
-
-  @override
-  String get chartVedicLabelAbbr => '行星缩写';
-
-  @override
-  String get chartVedicLabelGlyphs => '行星符号';
-
-  @override
-  String get chartVedicLabelBoth => '符号与缩写';
-
-  @override
-  String get chartVargaBackToD1 => '返回出生图，D1';
-
-  @override
-  String chartVargaCurrentSemantic(String code, String name) {
-    return '分盘图 $code，$name。选择另一个';
-  }
-
-  @override
-  String get chartVargaChooseSemantic => '选择分盘图，D1 至 D150';
-
-  @override
-  String chartDashaBalance(String balance) {
-    return '平衡：$balance';
-  }
-
-  @override
-  String get chartLahiriSidereal => '拉希里恒星黄道';
-
-  @override
-  String get featAudioToneEarthDay => '地球日';
-
-  @override
-  String get featAudioToneEarthYear => '地球年（太阳）';
-
-  @override
-  String featAudioBasisSolarDay(Object value) {
-    return '平均太阳日，$value';
-  }
-
-  @override
-  String featAudioBasisTropicalYear(Object value) {
-    return '回归年，$value';
-  }
-
-  @override
-  String featAudioBasisSynodicMonth(Object value) {
-    return '朔望月，$value';
-  }
-
-  @override
-  String featAudioBasisSiderealOrbit(Object value) {
-    return '恒星轨道，$value';
-  }
-
-  @override
-  String featAudioClipRange(Object start, Object end) {
-    return '$start 至 $end';
-  }
-
-  @override
-  String featAudioGain(Object value) {
-    return '增益 $value';
-  }
-
-  @override
-  String featAudioFadeInSec(Object value) {
-    return '淡入 $value 秒';
-  }
-
-  @override
-  String featAudioFadeOutSec(Object value) {
-    return '淡出 $value 秒';
-  }
-
-  @override
-  String featAudioOverlaidAt(Object time) {
-    return '在 $time 处叠加';
-  }
-
-  @override
-  String featAudioClipLabel(int n, int count, String label, String details) {
-    return '片段 $n / $count：$label，$details';
-  }
-
-  @override
-  String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra 微观指标与 36 点 Ashtakoota';
-
-  @override
-  String get toolObsActiveSiderealMoon => '活跃恒星月';
-
-  @override
-  String get toolObsAshtakootaScore => 'Ashtakoota 得分';
-
-  @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (已取消)';
-
-  @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha 存在';
-
-  @override
-  String get toolObsNoNadiDosha => '无 Nadi Dosha';
-
-  @override
-  String get toolObsCompareWithVaultChartMoon => '与 Vault 星盘月亮对比';
-
-  @override
-  String get toolObsPoints => '点数';
-
-  @override
-  String get toolObsMax => '最大值';
-
-  @override
-  String get toolObsNote => '备注';
-
-  @override
-  String get toolObsDailyPanchangaLimbs => '每日 Panchanga 与支分';
-
-  @override
-  String get toolObsTraditional5LimbSiderealEphemeris => '传统 5 支分恒星历表';
-
-  @override
-  String get toolObsVaraRuler => 'Vara / 主宰星';
-
-  @override
-  String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      '选时 Muhurta 扫描器 (7 天窗口)';
-
-  @override
-  String get toolObsUtcStart => 'UTC 开始';
-
-  @override
-  String get toolObsScore => '得分';
-
-  @override
-  String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      '清晰评估 Panchanga 支分、Abhijit/Rahu Kalam 与 Tarabala。';
-
-  @override
-  String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 副主星与 Tajika Varshaphala';
-
-  @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna 种子 (1–249)';
-
-  @override
-  String get toolObsCast => '排盘';
-
-  @override
-  String get toolObsSolarReturnTajika => '太阳回归 (Tajika)';
-
-  @override
-  String get toolObsCusp => '宫头';
-
-  @override
-  String get toolObsStarLord => '星主';
-
-  @override
-  String get toolObsSubLord => '副主星';
-
-  @override
-  String get toolObsSubSub => '副副主星';
-
-  @override
-  String get toolObsTotalBala => '总 Bala';
-
-  @override
-  String get toolObsStrength => '强度';
-
-  @override
-  String get chartPanelBiwheelCrossAspects => '双轮盘相位';
-
-  @override
-  String get chartPanelOuterRingAspects => '外环过境相位';
-
-  @override
-  String get chartPanelRelevantTransits => '相关过境与周期';
-
-  @override
-  String get chartPanelActiveAspects => '活跃相位与知识库';
-
-  @override
-  String get chartPanelAddTransits => '+ 过境';
-
-  @override
-  String get chartPanelTapCardHint => '点按卡片或链接';
-
-  @override
-  String chartPanelNoCrossAspects(String date) {
-    return '($date) 范围内无紧密双轮相位';
-  }
-
-  @override
-  String chartPanelClearHorizon(String date) {
-    return '($date) 清晰几何地平线';
-  }
-
-  @override
-  String get chartPanelScrubHint => '在时间轴上擦过高亮尖峰，或探索下方的行星周期。';
-
-  @override
-  String get chartPanelPlanetaryCycles => '行星周期';
-
-  @override
-  String chartTransitingToNatal(
-    String bodyA,
-    String aspect,
-    String bodyB,
-    String date,
-  ) {
-    return '$date • $bodyA $aspect 本命 $bodyB 过境';
-  }
-
-  @override
-  String chartTimelineBiwheelHeader(String title) {
-    return '双轮盘过境时间轴 • $title';
-  }
-
-  @override
-  String chartTimelineEphemerisHeader(String title) {
-    return '历表时间轴 • $title';
-  }
-
-  @override
-  String get caseWsZrLockedTitle => '已锁定的 ZR 会话';
-
-  @override
-  String get caseWsZrLockedSubtitle => '解锁此加密案例以查看黄道释放研究。';
-
-  @override
-  String get caseWsNoZr => '尚未添加黄道释放页面书签。\n打开任意图表的 ZR 时间轴并点按“保存至案例”。';
-
-  @override
-  String caseWsEncryptedZr(String title) {
-    return '$title（加密的 ZR 研究）';
-  }
-
-  @override
-  String get caseWsEncryptZr => '单独加密 ZR 研究';
-
-  @override
-  String get caseWsManageZrEncryption => '管理 ZR 加密 / 锁定';
-
-  @override
-  String get caseWsDeleteZr => '删除 ZR 页面';
-
-  @override
-  String caseWsDeleteZrTitle(String title) {
-    return '将 ZR 页面“$title”移至恢复站？';
-  }
-
-  @override
-  String get caseWsDeleteZrMessage => '您可随时从恢复站恢复此已保存的黄道释放研究。';
-
-  @override
-  String caseWsNoViewer(String filename) {
-    return '未找到“$filename”的查看器 — 尝试分享到其他应用。';
-  }
-
-  @override
-  String get caseWsMediaLockedTitle => '案例媒体已锁定';
-
-  @override
-  String get caseWsMediaLockedSubtitle => '解锁此加密案例以查看加密附件。';
-
-  @override
-  String get caseWsMediaHeading => '案例证据、文档与图片';
-
-  @override
-  String get caseWsAttachFile => '附加文件';
-
-  @override
-  String get caseWsNoMedia => '此案例尚未附加任何媒体文件。';
-
-  @override
-  String caseWsEncryptedMedia(String filename) {
-    return '$filename（加密媒体）';
-  }
-
-  @override
-  String get caseWsEncryptedSuffix => ' • 已加密';
-
-  @override
-  String get caseWsShare => '分享';
-
-  @override
-  String get caseWsEncryptMedia => '单独加密媒体';
-
-  @override
-  String get caseWsManageMediaEncryption => '管理媒体加密 / 锁定';
-
-  @override
-  String get caseWsShareFile => '分享文件';
-
-  @override
-  String get caseWsRemoveMedia => '移除媒体';
-
-  @override
-  String caseWsDeleteMediaTitle(String filename) {
-    return '将媒体“$filename”移至恢复站？';
-  }
-
-  @override
-  String get caseWsDeleteMediaMessage => '附件文件及其说明元数据均可从恢复站恢复。';
-
-  @override
-  String get caseWsUnlock => '解锁';
-
-  @override
-  String get caseWsUnlockItem => '解锁项目';
-
-  @override
-  String get caseWsNoKeyringKey => '未找到此项目的旧版 Linux 密钥环密钥。';
-
-  @override
-  String caseWsUnlockFailed(String error) {
-    return '解锁失败：$error';
-  }
-
-  @override
-  String caseWsUnlockTitle(String label) {
-    return '解锁 $label';
-  }
-
-  @override
-  String get caseWsItemPassphrase => '项目密码';
-
-  @override
-  String caseWsUnlockReason(String label) {
-    return '解锁“$label”';
-  }
-
-  @override
-  String caseWsProtectReason(String label) {
-    return '使用设备锁保护“$label”';
-  }
-
-  @override
-  String caseWsEncryptionFailed(String error) {
-    return '加密失败：$error';
-  }
-
-  @override
-  String caseWsSecurityTitle(String label) {
-    return '安全：$label';
-  }
-
-  @override
-  String caseWsSecurityBody(String scope) {
-    return '此 $scope 已加密，当前在内存中处于解锁状态。';
-  }
-
-  @override
-  String get caseWsLockNow => '立即锁定';
-
-  @override
-  String get caseWsRemoveEncryption => '移除加密';
-
-  @override
-  String caseWsRemoveEncryptionFailed(String error) {
-    return '无法移除加密：$error';
-  }
-
-  @override
-  String get caseWsClientAlertsOptIn => '加入客户签到提醒';
-
-  @override
-  String get caseWsChartAlertsOptIn => '为此图表启用主动提醒';
-
-  @override
-  String get caseWsAlertsDescription => '发送即将到来的月相、行星运行及生命周期回归';
-
-  @override
-  String get caseWsImportOsContact => '导入系统联系人';
-
-  @override
-  String get caseWsContactExported => '已将联系人导出至设备通讯录';
-
-  @override
-  String get caseWsContactExportFailed => '无法将联系人导出至设备';
-
-  @override
-  String get caseWsExportToContacts => '导出至通讯录';
-
-  @override
-  String get caseWsExportVcf => '导出 .vcf';
-
-  @override
-  String get caseWsSaveContact => '保存联系人';
-
-  @override
-  String get caseWsCalcLockedTitle => '案例计算已锁定';
-
-  @override
-  String get caseWsCalcLockedSubtitle => '解锁此加密案例以查看 `.pcalc.json` 计算工件';
-
-  @override
-  String caseWsCalcHeading(int count) {
-    return '已保存 `.pcalc.json` 脚本计算 ($count)';
-  }
-
-  @override
-  String get caseWsNewCalculation => '新建计算';
-
-  @override
-  String get caseWsNoCalcsPowerGlove =>
-      '此案例中尚无 `.pcalc.json` 计算。在 PowerGlove Studio 中运行查询以将结果附加至此处。';
-
-  @override
-  String get caseWsNoCalcs => '此案例中无已保存的计算';
-
-  @override
-  String get caseWsCalcLocked => '加密的 `.pcalc.json` 项目已锁定';
-
-  @override
-  String get caseWsEncryptCalc => '加密计算';
-
-  @override
-  String get caseWsManageEncryption => '管理加密';
-
-  @override
-  String get caseWsExportCalc => '导出 / 发送计算';
-
-  @override
-  String get caseWsMoveCalcToBin => '将计算移至恢复站';
-
-  @override
-  String get caseWsRerunPowerGlove => '在 PowerGlove Studio 中重新运行';
-
-  @override
-  String get setBkPackaging => '正在打包并计算 BLAKE3 摘要...';
-
-  @override
-  String get setBkExportFailed => '手动备份导出失败';
-
-  @override
-  String get setBkSaveArchive => '保存备份归档';
-
-  @override
-  String get setBkDestPath => '目标 .parabola-backup 文件路径';
-
-  @override
-  String get setBkSaveBackup => '保存备份';
-
-  @override
-  String get setBkPreparingShare => '正在准备可共享的归档...';
-
-  @override
-  String get setBkShareFailed => '共享失败';
-
-  @override
-  String get setBkSharedBackup => '共享备份';
-
-  @override
-  String get setBkShareTitle => '共享 PARABOLA 保险库备份';
-
-  @override
-  String get setBkShareOpened => '已打开设备共享面板以备份归档。';
-
-  @override
-  String get setBkOpenFile => '打开备份文件';
-
-  @override
-  String get setBkArchivePath => '.parabola-backup 归档路径';
-
-  @override
-  String get setBkInspect => '检查备份';
-
-  @override
-  String get setBkVerifying => '正在验证 BLAKE3 校验和及归档结构...';
-
-  @override
-  String get setBkDecrypting => '正在解密并验证加密备份...';
-
-  @override
-  String get setBkVerified => '保险库备份已验证';
-
-  @override
-  String get setBkStrategy => '恢复策略';
-
-  @override
-  String get setBkMerge => '合并（安全）';
-
-  @override
-  String get setBkReplace => '全部替换（先创建快照）';
-
-  @override
-  String get setBkMergeSub => '保留您现有的案例和自定义主题，并合并备份中不冲突的条目。';
-
-  @override
-  String get setBkReplaceSub => '先保存本地预恢复安全快照，然后用备份内容替换您的保险库。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -17016,13 +16606,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get welcomePage6Body =>
       '一切都在你的裝置上運行。沒有帳號、沒有追蹤、不依賴雲端。你的星盤、筆記與研究都留在你的保險庫中——而且程式碼免費且開源。';
-
-  @override
-  String get welcomeImportInviteTitle => '帶上你的星盤嗎？';
-
-  @override
-  String get welcomeImportInviteBody =>
-      '從 Astro Gold、Solar Fire、TimePassages 或其他應用程式匯入出生星盤（.sfcht、.chd、.qck、.aaf、.zbs 等）。隨時可從選單 › 匯入星盤檔案。';
 
   @override
   String get profileManageSubtitle => '管理已連結的本命盤案例、主修傳統、語言與預設星盤配置。';
@@ -17279,9 +16862,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get kbSectionClarifyingTerms => '術語釐清';
 
   @override
-  String get kbSectionDisagreements => '從業者意見不一處';
-
-  @override
   String get kbSectionInDepth => '深入解讀';
 
   @override
@@ -17461,403 +17041,4 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get navBackToDashboard => '儀表板';
-
-  @override
-  String get astroBodySun => '太陽';
-
-  @override
-  String get astroBodyMoon => '月亮';
-
-  @override
-  String get astroBodyMercury => '水星';
-
-  @override
-  String get astroBodyVenus => '金星';
-
-  @override
-  String get astroBodyMars => '火星';
-
-  @override
-  String get astroBodyJupiter => '木星';
-
-  @override
-  String get astroBodySaturn => '土星';
-
-  @override
-  String get astroBodyUranus => '天王星';
-
-  @override
-  String get astroBodyNeptune => '海王星';
-
-  @override
-  String get astroBodyPluto => '冥王星';
-
-  @override
-  String get astroBodyEarth => '地球';
-
-  @override
-  String get astroBodyChiron => '凱龍星';
-
-  @override
-  String get astroBodyCeres => '穀神星';
-
-  @override
-  String get astroBodyPallas => '智神星';
-
-  @override
-  String get astroBodyJuno => '婚神星';
-
-  @override
-  String get astroBodyVesta => '灶神星';
-
-  @override
-  String get astroBodyNorthNode => '北交點';
-
-  @override
-  String get astroBodySouthNode => '南交點';
-
-  @override
-  String get astroBodyTrueNode => '真交點';
-
-  @override
-  String get astroBodyMeanNode => '平均交點';
-
-  @override
-  String get astroBodyLilith => '莉莉絲';
-
-  @override
-  String get astroBodyAscendant => '上升點';
-
-  @override
-  String get astroBodyMidheaven => '中天點';
-
-  @override
-  String get astroBodyDescendant => '下降點';
-
-  @override
-  String get astroBodyImumCoeli => '天底點';
-
-  @override
-  String get astroBodyVertex => '頂點';
-
-  @override
-  String get astroBodyFortune => '命運點';
-
-  @override
-  String get astroSignAries => '白羊座';
-
-  @override
-  String get astroSignTaurus => '金牛座';
-
-  @override
-  String get astroSignGemini => '雙子座';
-
-  @override
-  String get astroSignCancer => '巨蟹座';
-
-  @override
-  String get astroSignLeo => '獅子座';
-
-  @override
-  String get astroSignVirgo => '處女座';
-
-  @override
-  String get astroSignLibra => '天秤座';
-
-  @override
-  String get astroSignScorpio => '天蠍座';
-
-  @override
-  String get astroSignSagittarius => '射手座';
-
-  @override
-  String get astroSignCapricorn => '摩羯座';
-
-  @override
-  String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
-
-  @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
-
-  @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
-
-  @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
-
-  @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
-
-  @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
-
-  @override
-  String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
-
-  @override
-  String get toolObsPoints => 'Points';
-
-  @override
-  String get toolObsMax => 'Max';
-
-  @override
-  String get toolObsNote => 'Note';
-
-  @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
-
-  @override
-  String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
-
-  @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
-
-  @override
-  String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
-
-  @override
-  String get toolObsUtcStart => 'UTC Start';
-
-  @override
-  String get toolObsScore => 'Score';
-
-  @override
-  String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
-
-  @override
-  String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
-
-  @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
-
-  @override
-  String get toolObsCast => 'Cast';
-
-  @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
-
-  @override
-  String get toolObsCusp => 'Cusp';
-
-  @override
-  String get toolObsStarLord => 'Star Lord';
-
-  @override
-  String get toolObsSubLord => 'Sub Lord';
-
-  @override
-  String get toolObsSubSub => 'Sub-Sub';
-
-  @override
-  String get toolObsTotalBala => 'Total Bala';
-
-  @override
-  String get toolObsStrength => 'Strength';
-
-  @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
-
-  @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
-
-  @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
-
-  @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
-
-  @override
-  String get chartPanelAddTransits => '+ Transits';
-
-  @override
-  String get chartPanelTapCardHint => 'Tap card or link';
-
-  @override
-  String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
-  }
-
-  @override
-  String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
-  }
-
-  @override
-  String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
-
-  @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
-
-  @override
-  String chartTransitingToNatal(
-    String bodyA,
-    String aspect,
-    String bodyB,
-    String date,
-  ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
-  }
-
-  @override
-  String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
-  }
-
-  @override
-  String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
-  }
-
-  @override
-  String get caseWsZrLockedTitle => '儲存的 ZR 工作階段已鎖定';
-
-  @override
-  String get caseWsZrLockedSubtitle => '解鎖此加密案例以檢視黃道釋放研究。';
-
-  @override
-  String get caseWsNoZr => '尚未加入書籤的黃道釋放頁面。\n開啟任何星盤的 ZR 時間軸並點擊「儲存至案例」。';
-
-  @override
-  String caseWsEncryptedZr(String title) {
-    return '$title (加密 ZR 研究)';
-  }
-
-  @override
-  String get caseWsEncryptZr => '單獨加密 ZR 研究';
-
-  @override
-  String get caseWsManageZrEncryption => '管理 ZR 加密 / 鎖定';
-
-  @override
-  String get caseWsDeleteZr => '刪除 ZR 頁面';
-
-  @override
-  String caseWsDeleteZrTitle(String title) {
-    return '將 ZR 頁面「$title」移至復原匣？';
-  }
-
-  @override
-  String get caseWsDeleteZrMessage => '您隨時可以從復原匣中恢復此儲存的黃道釋放研究。';
-
-  @override
-  String caseWsNoViewer(String filename) {
-    return '找不到「$filename」的檢視器 — 嘗試分享至其他應用程式。';
-  }
-
-  @override
-  String get caseWsMediaLockedTitle => '案例媒體已鎖定';
-
-  @override
-  String get caseWsMediaLockedSubtitle => '解鎖此加密案例以檢視加密附件。';
-
-  @override
-  String get caseWsMediaHeading => '案例證據、文件與圖片';
-
-  @override
-  String get caseWsAttachFile => '附加檔案';
-
-  @override
-  String get caseWsNoMedia => '此案例尚未附加任何媒體檔案。';
-
-  @override
-  String caseWsEncryptedMedia(String filename) {
-    return '$filename (加密媒體)';
-  }
-
-  @override
-  String get caseWsEncryptedSuffix => ' • 加密';
-
-  @override
-  String get caseWsShare => '分享';
-
-  @override
-  String get caseWsEncryptMedia => '單獨加密媒體';
-
-  @override
-  String get caseWsManageMediaEncryption => '管理媒體加密 / 鎖定';
-
-  @override
-  String get caseWsShareFile => '分享檔案';
-
-  @override
-  String get caseWsRemoveMedia => '移除媒體';
-
-  @override
-  String caseWsDeleteMediaTitle(String filename) {
-    return '將媒體「$filename」移至復原匣？';
-  }
-
-  @override
-  String get caseWsDeleteMediaMessage => '附件檔案及其標題中繼資料將保留在復原匣中可供恢復。';
-
-  @override
-  String get caseWsUnlock => '解鎖';
-
-  @override
-  String get caseWsUnlockItem => '解鎖項目';
-
-  @override
-  String get caseWsNoKeyringKey => '未找到此項目的舊版 Linux Keyring 金鑰。';
-
-  @override
-  String caseWsUnlockFailed(String error) {
-    return '解鎖失敗：$error';
-  }
-
-  @override
-  String caseWsUnlockTitle(String label) {
-    return '解鎖 $label';
-  }
-
-  @override
-  String get caseWsItemPassphrase => '項目密碼';
-
-  @override
-  String caseWsUnlockReason(String label) {
-    return '解鎖「$label」';
-  }
-
-  @override
-  String caseWsProtectReason(String label) {
-    return '使用裝置鎖定保護「$label」';
-  }
-
-  @override
-  String caseWsEncryptionFailed(String error) {
-    return '加密失敗：$error';
-  }
-
-  @override
-  String caseWsSecurityTitle(String label) {
-    return '安全性：$label';
-  }
-
-  @override
-  String caseWsSecurityBody(String scope) {
-    return '此 $scope 已加密且目前在記憶體中解鎖。';
-  }
-
-  @override
-  String get caseWsLockNow => '立即鎖定';
-
-  @override
-  String get caseWsRemoveEncryption => '移除加密';
-
-  @override
-  String caseWsRemoveEncryptionFailed(String error) {
-    return '無法移除加密：$error';
-  }
-
-  @override
-  String get caseWsClientAlertsOptIn => '加入客戶簽到提醒';
-
-  @override
-  String get caseWsChartAlertsOptIn => '為此星盤啟用主動提醒';
 }

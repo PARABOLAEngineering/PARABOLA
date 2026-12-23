@@ -38,6 +38,7 @@ use crate::zodiac::Sign;
 
 pub const NOTIFICATION_PREFS_FILENAME: &str = "notification_bus.json";
 pub const NOTIFICATION_STATE_FILENAME: &str = "notification_state.json";
+const STARGAZING_LINK: &str = "parabola://v1/stargazing";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -64,6 +65,18 @@ pub struct NotificationCategorySettings {
     /// Planting-by-the-signs reminders for the jobs in `almanac_jobs`. Off until asked for.
     #[serde(default)]
     pub almanac: bool,
+    /// Stargazing at the saved place; each stays off until switched on. Events the user
+    /// taps "Alert me" on are delivered regardless.
+    #[serde(default)]
+    pub planet_parades: bool,
+    #[serde(default)]
+    pub meteor_showers: bool,
+    #[serde(default)]
+    pub milky_way: bool,
+    #[serde(default)]
+    pub dark_weekends: bool,
+    #[serde(default)]
+    pub local_eclipses: bool,
 }
 
 impl Default for NotificationCategorySettings {
@@ -79,6 +92,11 @@ impl Default for NotificationCategorySettings {
             custom_watches: true,
             elections: true,
             almanac: false,
+            planet_parades: false,
+            meteor_showers: false,
+            milky_way: false,
+            dark_weekends: false,
+            local_eclipses: false,
         }
     }
 }
@@ -2116,10 +2134,12 @@ pub fn evaluate_notification_bus_in_root(
         }
     }
 
-    // 7. Custom election reminders (Electional Lab / `parabola elections alert-set`).
-    if prefs.enabled && prefs.categories.elections {
+    // 7. Custom election reminders (Electional Lab / `parabola elections alert-set`), and the
+    // stargazing events the user tapped "Alert me" on, which share the store.
+    if prefs.enabled {
         for ea in crate::election_store::list_election_alerts(vault_root) {
-            if ea.dismissed {
+            let stargazing = ea.category.starts_with("stargazing");
+            if ea.dismissed || (!stargazing && !prefs.categories.elections) {
                 continue;
             }
             let notify_jd = ea.target_jd_ut - ea.lead_minutes as f64 / 1440.0;
@@ -2141,13 +2161,13 @@ pub fn evaluate_notification_bus_in_root(
                 body.push_str(&ea.note);
             }
             if body.trim().is_empty() {
-                body.push_str("Custom election reminder.");
+                body.push_str(if stargazing { "Clear skies." } else { "Custom election reminder." });
             }
             alerts.push(AstroAlertItem {
                 dismissed: state.dismissed_ids.contains(&ea.id),
                 delivered: ea.delivered || state.delivered_ids.contains_key(&ea.id),
                 id: ea.id.clone(),
-                category: "election".into(),
+                category: if stargazing { "stargazing" } else { "election" }.into(),
                 audience: "personal".into(),
                 severity: "notable".into(),
                 case_id: String::new(),
@@ -2161,7 +2181,56 @@ pub fn evaluate_notification_bus_in_root(
                 days_until: (ea.target_jd_ut - check_jd).round() as i64,
                 house_number: None,
                 sign_name: None,
-                deep_link_uri: "parabola://v1/observatory/electional_lab".into(),
+                deep_link_uri: if stargazing { STARGAZING_LINK } else { "parabola://v1/observatory/electional_lab" }.into(),
+            });
+        }
+    }
+
+    // 8. Stargazing at the saved place, for the kinds switched on.
+    let cats = &prefs.categories;
+    let star_kinds: Vec<String> = [
+        (cats.planet_parades, "planet_parade"),
+        (cats.meteor_showers, "meteor_shower"),
+        (cats.milky_way, "milky_way"),
+        (cats.dark_weekends, "dark_weekend"),
+        (cats.local_eclipses, "eclipse"),
+    ]
+    .iter()
+    .filter(|(on, _)| *on)
+    .map(|(_, k)| k.to_string())
+    .collect();
+    let place = ui_prefs.user_location.as_ref().filter(|l| l.source != "fallback");
+    if let (true, false, Some(place)) = (prefs.enabled, star_kinds.is_empty(), place) {
+        // shortcut: scans at most 60 days so the bus stays quick; raise it if alerts need more notice.
+        let end = check_jd + horizon_f.min(60.0);
+        let events = crate::stargazing::stargazing_outlook(check_jd, end, place.lat, place.lon, 4, &star_kinds).unwrap_or_default();
+        for ev in events {
+            // One alert per kind and night, stable across evaluations.
+            let id = format!("stargazing:{}:{}:{}", ev.kind, ev.code, (ev.jd_ut + place.lon / 360.0).floor() as i64);
+            if !seen_ids.insert(id.clone()) {
+                continue;
+            }
+            // A few hours ahead, so there is time to plan the evening.
+            let notify_jd = ev.jd_ut - 0.25;
+            alerts.push(AstroAlertItem {
+                dismissed: state.dismissed_ids.contains(&id),
+                delivered: state.delivered_ids.contains_key(&id),
+                category: "stargazing".into(),
+                audience: "personal".into(),
+                severity: if ev.kind == "eclipse" { "major" } else { "notable" }.into(),
+                case_id: String::new(),
+                chart_id: String::new(),
+                chart_label: String::new(),
+                body: format!("From {}.", place.location_name),
+                title: ev.title,
+                event_utc: jd_to_datetime_utc(ev.jd_ut).to_rfc3339(),
+                event_jd: ev.jd_ut,
+                notify_at_utc: jd_to_datetime_utc(notify_jd).to_rfc3339(),
+                days_until: (ev.jd_ut - check_jd).round() as i64,
+                house_number: None,
+                sign_name: None,
+                deep_link_uri: STARGAZING_LINK.into(),
+                id,
             });
         }
     }
