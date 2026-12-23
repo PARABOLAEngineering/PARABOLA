@@ -206,11 +206,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '모든 것은 당신의 기기에서 실행됩니다. 계정도, 추적도, 클라우드 의존도 없습니다. 당신의 차트, 노트, 그리고 연구는 당신의 보관소에 남습니다 — 그리고 코드는 무료이며 오픈 소스입니다.';
 
   @override
-  String get welcomeImportInviteTitle => 'Bring your charts with you?';
+  String get welcomeImportInviteTitle => '차트를 가져오시겠어요?';
 
   @override
   String get welcomeImportInviteBody =>
-      'Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files.';
+      'Astro Gold, Solar Fire, TimePassages 또는 다른 앱에서 출생 차트를 가져오세요 (.sfcht, .chd, .qck, .aaf, .zbs 등). 메뉴 › 차트 파일 가져오기에서 언제든지 할 수 있습니다.';
 
   @override
   String get profileManageSubtitle =>
@@ -471,7 +471,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get kbSectionClarifyingTerms => '용어 정리';
 
   @override
-  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+  String get kbSectionDisagreements => '실무자 간 이견이 있는 부분';
 
   @override
   String get kbSectionInDepth => '심층 해설';
@@ -658,266 +658,265 @@ class AppLocalizationsKo extends AppLocalizations {
   String get navBackToDashboard => '대시보드';
 
   @override
-  String get astroBodySun => 'Sun';
+  String get astroBodySun => '태양';
 
   @override
-  String get astroBodyMoon => 'Moon';
+  String get astroBodyMoon => '달';
 
   @override
-  String get astroBodyMercury => 'Mercury';
+  String get astroBodyMercury => '수성';
 
   @override
-  String get astroBodyVenus => 'Venus';
+  String get astroBodyVenus => '금성';
 
   @override
-  String get astroBodyMars => 'Mars';
+  String get astroBodyMars => '화성';
 
   @override
-  String get astroBodyJupiter => 'Jupiter';
+  String get astroBodyJupiter => '목성';
 
   @override
-  String get astroBodySaturn => 'Saturn';
+  String get astroBodySaturn => '토성';
 
   @override
-  String get astroBodyUranus => 'Uranus';
+  String get astroBodyUranus => '천왕성';
 
   @override
-  String get astroBodyNeptune => 'Neptune';
+  String get astroBodyNeptune => '해왕성';
 
   @override
-  String get astroBodyPluto => 'Pluto';
+  String get astroBodyPluto => '명왕성';
 
   @override
-  String get astroBodyEarth => 'Earth';
+  String get astroBodyEarth => '지구';
 
   @override
-  String get astroBodyChiron => 'Chiron';
+  String get astroBodyChiron => '키론';
 
   @override
-  String get astroBodyCeres => 'Ceres';
+  String get astroBodyCeres => '세레스';
 
   @override
-  String get astroBodyPallas => 'Pallas';
+  String get astroBodyPallas => '팔라스';
 
   @override
-  String get astroBodyJuno => 'Juno';
+  String get astroBodyJuno => '주노';
 
   @override
-  String get astroBodyVesta => 'Vesta';
+  String get astroBodyVesta => '베스타';
 
   @override
-  String get astroBodyNorthNode => 'North Node';
+  String get astroBodyNorthNode => '북교점';
 
   @override
-  String get astroBodySouthNode => 'South Node';
+  String get astroBodySouthNode => '남교점';
 
   @override
-  String get astroBodyTrueNode => 'True Node';
+  String get astroBodyTrueNode => '진교점';
 
   @override
-  String get astroBodyMeanNode => 'Mean Node';
+  String get astroBodyMeanNode => '평균 교점';
 
   @override
-  String get astroBodyLilith => 'Lilith';
+  String get astroBodyLilith => '릴리트';
 
   @override
-  String get astroBodyAscendant => 'Ascendant';
+  String get astroBodyAscendant => 'ASC';
 
   @override
-  String get astroBodyMidheaven => 'Midheaven';
+  String get astroBodyMidheaven => 'MC';
 
   @override
-  String get astroBodyDescendant => 'Descendant';
+  String get astroBodyDescendant => 'DSC';
 
   @override
-  String get astroBodyImumCoeli => 'Imum Coeli';
+  String get astroBodyImumCoeli => 'IC';
 
   @override
-  String get astroBodyVertex => 'Vertex';
+  String get astroBodyVertex => '버텍스';
 
   @override
-  String get astroBodyFortune => 'Part of Fortune';
+  String get astroBodyFortune => '포춘 점';
 
   @override
-  String get astroSignAries => 'Aries';
+  String get astroSignAries => '양자리';
 
   @override
-  String get astroSignTaurus => 'Taurus';
+  String get astroSignTaurus => '황소자리';
 
   @override
-  String get astroSignGemini => 'Gemini';
+  String get astroSignGemini => '쌍둥이자리';
 
   @override
-  String get astroSignCancer => 'Cancer';
+  String get astroSignCancer => '게자리';
 
   @override
-  String get astroSignLeo => 'Leo';
+  String get astroSignLeo => '사자자리';
 
   @override
-  String get astroSignVirgo => 'Virgo';
+  String get astroSignVirgo => '처녀자리';
 
   @override
-  String get astroSignLibra => 'Libra';
+  String get astroSignLibra => '천칭자리';
 
   @override
-  String get astroSignScorpio => 'Scorpio';
+  String get astroSignScorpio => '전갈자리';
 
   @override
-  String get astroSignSagittarius => 'Sagittarius';
+  String get astroSignSagittarius => '사수자리';
 
   @override
-  String get astroSignCapricorn => 'Capricorn';
+  String get astroSignCapricorn => '염소자리';
 
   @override
-  String get astroSignAquarius => 'Aquarius';
+  String get astroSignAquarius => '물병자리';
 
   @override
-  String get astroSignPisces => 'Pisces';
+  String get astroSignPisces => '물고기자리';
 
   @override
-  String get astroAspectConjunction => 'Conjunction';
+  String get astroAspectConjunction => '합';
 
   @override
-  String get astroAspectOpposition => 'Opposition';
+  String get astroAspectOpposition => '대치';
 
   @override
-  String get astroAspectTrine => 'Trine';
+  String get astroAspectTrine => '삼각';
 
   @override
-  String get astroAspectSquare => 'Square';
+  String get astroAspectSquare => '사각';
 
   @override
-  String get astroAspectSextile => 'Sextile';
+  String get astroAspectSextile => '육합';
 
   @override
-  String get astroAspectQuincunx => 'Quincunx';
+  String get astroAspectQuincunx => '오십이분각';
 
   @override
-  String get astroAspectSemisextile => 'Semisextile';
+  String get astroAspectSemisextile => '반육합';
 
   @override
-  String get astroAspectSemisquare => 'Semisquare';
+  String get astroAspectSemisquare => '반사각';
 
   @override
-  String get astroAspectSesquiquadrate => 'Sesquiquadrate';
+  String get astroAspectSesquiquadrate => '삼사분각';
 
   @override
-  String get astroAspectQuintile => 'Quintile';
+  String get astroAspectQuintile => '오분각';
 
   @override
-  String get astroAspectBiquintile => 'Biquintile';
+  String get astroAspectBiquintile => '이오분각';
 
   @override
-  String get caseCoursePresent => 'Present course';
+  String get caseCoursePresent => '현재 코스';
 
   @override
   String caseCourseProgress(int done, int total) {
-    return 'Lessons · $done of $total complete';
+    return '수업 · $done / $total 완료';
   }
 
   @override
   String caseCourseMissingDoc(String id) {
-    return 'Missing document ($id)';
+    return '문서 누락 ($id)';
   }
 
   @override
   String caseCourseLessonComplete(int number) {
-    return 'Lesson $number complete';
+    return '수업 $number 완료';
   }
 
   @override
-  String get caseFamilyKindParent => 'is a parent of';
+  String get caseFamilyKindParent => '부모';
 
   @override
-  String get caseFamilyKindChild => 'is a child of';
+  String get caseFamilyKindChild => '자녀';
 
   @override
-  String get caseFamilyKindPartner => 'is the partner of';
+  String get caseFamilyKindPartner => '파트너';
 
   @override
-  String get caseFamilyKindSibling => 'is a sibling of';
+  String get caseFamilyKindSibling => '형제자매';
 
   @override
-  String get caseFamilyAddRelationship => 'Add relationship';
+  String get caseFamilyAddRelationship => '관계 추가';
 
   @override
-  String get caseFamilyAdd => 'Add';
+  String get caseFamilyAdd => '추가';
 
   @override
-  String get caseFamilyOpenChart => 'Open chart';
+  String get caseFamilyOpenChart => '차트 열기';
 
   @override
   String caseFamilyRemoveLink(String relation) {
-    return 'Remove: $relation';
+    return '제거: $relation';
   }
 
   @override
   String caseFamilyNamesJoin(String first, String second) {
-    return '$first and $second';
+    return '$first 및 $second';
   }
 
   @override
   String caseFamilyGeneration(int number) {
-    return 'generation $number';
+    return '$number세대';
   }
 
   @override
   String caseFamilyChildOf(String names) {
-    return 'child of $names';
+    return '$names의 자녀';
   }
 
   @override
   String caseFamilyPartnerOf(String names) {
-    return 'partner of $names';
+    return '$names의 파트너';
   }
 
   @override
   String caseFamilyParentOf(String names) {
-    return 'parent of $names';
+    return '$names의 부모';
   }
 
   @override
   String get caseFamilyEmptyHint =>
-      'Link this case\'s charts as parents, partners and siblings to see the family tree and what repeats down the generations.';
+      '이 사례의 차트를 부모, 파트너, 형제자매로 연결하여 가계도와 세대를 거듭 반복되는 패턴을 확인하세요.';
 
   @override
-  String get caseFamilyTapHint =>
-      'Tap a person to open their chart or change their links.';
+  String get caseFamilyTapHint => '사람을 탭하여 차트를 열거나 연결을 변경하세요.';
 
   @override
-  String get caseFamilyPatternsHeading => 'Patterns down the generations';
+  String get caseFamilyPatternsHeading => '세대를 거듭하는 패턴';
 
   @override
   String caseFamilyPatternFallback(String body, String sign) {
-    return '$body in $sign';
+    return '$sign의 $body';
   }
 
   @override
-  String get chartTwilightTitle => 'TWILIGHT CHART';
+  String get chartTwilightTitle => '황혼 차트';
 
   @override
   String chartTwilightSunAbove(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° above the horizon, $when ($phase).';
+    return '황혼 차트: 태양이 지평선보다 $deg° 위에 있습니다, $when ($phase).';
   }
 
   @override
   String chartTwilightSunBelow(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° below the horizon, $when ($phase).';
+    return '황혼 차트: 태양이 지평선보다 $deg° 아래에 있습니다, $when ($phase).';
   }
 
   @override
-  String get chartTwilightAtSunrise => 'at sunrise';
+  String get chartTwilightAtSunrise => '일출 시';
 
   @override
-  String get chartTwilightAtSunset => 'at sunset';
+  String get chartTwilightAtSunset => '일몰 시';
 
   @override
   String chartTwilightBeforeSunrise(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunrise',
-      one: '1 minute before sunrise',
+      other: '$count분 전 일출',
+      one: '일출 1분 전',
     );
     return '$_temp0';
   }
@@ -927,8 +926,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunrise',
-      one: '1 minute after sunrise',
+      other: '$count분 후 일출',
+      one: '일출 후 1분',
     );
     return '$_temp0';
   }
@@ -938,8 +937,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunset',
-      one: '1 minute before sunset',
+      other: '$count분 전 일몰',
+      one: '일몰 전 1분',
     );
     return '$_temp0';
   }
@@ -949,95 +948,94 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunset',
-      one: '1 minute after sunset',
+      other: '$count분 후 일몰',
+      one: '일몰 후 1분',
     );
     return '$_temp0';
   }
 
   @override
-  String get chartTwilightPhaseCivil => 'civil twilight';
+  String get chartTwilightPhaseCivil => '시민 황혼';
 
   @override
-  String get chartTwilightPhaseNautical => 'nautical twilight';
+  String get chartTwilightPhaseNautical => '항해 황혼';
 
   @override
-  String get chartTwilightPhaseAstronomical => 'astronomical twilight';
+  String get chartTwilightPhaseAstronomical => '천문 황혼';
 
   @override
-  String get chartTwilightByAltitudeDay => 'By altitude this is a day chart';
+  String get chartTwilightByAltitudeDay => '고도로 볼 때 이는 낮 차트입니다';
 
   @override
-  String get chartTwilightByAltitudeNight =>
-      'By altitude this is a night chart';
+  String get chartTwilightByAltitudeNight => '고도로 볼 때 이는 밤 차트입니다';
 
   @override
   String get chartTwilightAmbiguousTail =>
-      ', but authors disagree this close to the horizon: compare the lots both ways.';
+      ', 하지만 지평선에 가까워 저자들 간 의견이 엇갈립니다: 두 가지 방법으로 점을 비교하십시오.';
 
   @override
   String chartTwilightSunriseSunset(String sunrise, String sunset) {
-    return 'Sunrise $sunrise · Sunset $sunset';
+    return '일출 $sunrise · 일몰 $sunset';
   }
 
   @override
-  String get chartTwilightDawn => 'Dawn';
+  String get chartTwilightDawn => '새벽';
 
   @override
-  String get chartTwilightDusk => 'Dusk';
+  String get chartTwilightDusk => '황혼';
 
   @override
-  String get chartTwilightLot => 'Lot';
+  String get chartTwilightLot => '점';
 
   @override
-  String get chartTwilightAsDayChart => 'As a day chart';
+  String get chartTwilightAsDayChart => '낮 차트로 보기';
 
   @override
-  String get chartTwilightAsNightChart => 'As a night chart';
+  String get chartTwilightAsNightChart => '밤 차트로 보기';
 
   @override
-  String get featSkyKindStations => 'Stations';
+  String get featSkyKindStations => '정지점';
 
   @override
-  String get featSkyKindIngresses => 'Ingresses';
+  String get featSkyKindIngresses => '궁이동';
 
   @override
-  String get featSkyKindLunations => 'New & full Moons';
+  String get featSkyKindLunations => '신월 & 보름달';
 
   @override
-  String get featSkyKindMoonIngress => 'Moon sign changes';
+  String get featSkyKindMoonIngress => '달 별자리 이동';
 
   @override
-  String get featSkyPhaseNew => 'New Moon phase';
+  String get featSkyPhaseNew => '신월 위상';
 
   @override
-  String get featSkyPhaseWaxingCrescent => 'waxing crescent Moon';
+  String get featSkyPhaseWaxingCrescent => '초승달';
 
   @override
-  String get featSkyPhaseFirstQuarter => 'first quarter Moon';
+  String get featSkyPhaseFirstQuarter => '상현달';
 
   @override
-  String get featSkyPhaseWaxingGibbous => 'waxing gibbous Moon';
+  String get featSkyPhaseWaxingGibbous => '거믄상현달';
 
   @override
-  String get featSkyPhaseFull => 'Full Moon phase';
+  String get featSkyPhaseFull => '보름달 위상';
 
   @override
-  String get featSkyPhaseWaningGibbous => 'waning gibbous Moon';
+  String get featSkyPhaseWaningGibbous => '거믄하현달';
 
   @override
-  String get featSkyPhaseLastQuarter => 'last quarter Moon';
+  String get featSkyPhaseLastQuarter => '하현달';
 
   @override
-  String get featSkyPhaseWaningCrescent => 'waning crescent Moon';
+  String get featSkyPhaseWaningCrescent => '그믄달';
 
   @override
   String featSkyJournalEntry(Object entry) {
-    return 'journal entry $entry';
+    return '일기 항목 $entry';
   }
 
   @override
-  String get featSkyNoEventsShort => 'no events';
+  String get featSkyNoEventsShort => '이벤트 없음';
 
   @override
   String featSkyDayLabel(Object date, Object events, Object phase) {
@@ -1046,940 +1044,928 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String featSkyExportedSnack(int count, String month) {
-    return 'Copied $count events for $month as an .ics calendar';
+    return '$month의 $count개 이벤트를 .ics 캘린더로 복사했습니다';
   }
 
   @override
   String featSkyExportedSavedSuffix(Object path) {
-    return ' and saved to $path — open it to add them to your calendar app';
+    return ' 및 $path에 저장됨 — 열어서 캘린더 앱에 추가하십시오';
   }
 
   @override
-  String get featSkyTitle => 'Sky Calendar';
+  String get featSkyTitle => '하늘 캘린더';
 
   @override
-  String get featSkyShowGrid => 'Show month grid';
+  String get featSkyShowGrid => '월간 그리드 표시';
 
   @override
-  String get featSkyShowAgenda => 'Show agenda list';
+  String get featSkyShowAgenda => '일정 목록 표시';
 
   @override
-  String get featSkyExportTooltip => 'Export .ics (copies to clipboard)';
+  String get featSkyExportTooltip => '.ics 내보내기 (클립보드에 복사)';
 
   @override
-  String get featSkyLoading => 'Loading sky events';
+  String get featSkyLoading => '하늘 이벤트 로드 중';
 
   @override
-  String get featPreviousMonth => 'Previous month';
+  String get featPreviousMonth => '이전 달';
 
   @override
-  String get featNextMonth => 'Next month';
+  String get featNextMonth => '다음 달';
 
   @override
-  String get featToday => 'Today';
+  String get featToday => '오늘';
 
   @override
-  String get featSkyNoEventsDay => 'No events this day.';
+  String get featSkyNoEventsDay => '오늘의 이벤트가 없습니다.';
 
   @override
-  String get featSkyNoEventsMonth => 'No events this month.';
+  String get featSkyNoEventsMonth => '이번 달 이벤트가 없습니다.';
 
   @override
-  String get featSkyCaseFallback => 'Case';
+  String get featSkyCaseFallback => '사례';
 
   @override
   String get featSkyDayPattern => 'EEEE d MMMM y';
 
   @override
-  String get setKeysTitle => 'Keyboard Shortcuts';
+  String get setKeysTitle => '키보드 단축키';
 
   @override
-  String get setKeysExportTooltip => 'Export shortcuts';
+  String get setKeysExportTooltip => '단축키 내보내기';
 
   @override
-  String get setKeysImportTooltip => 'Import shortcuts';
+  String get setKeysImportTooltip => '단축키 가져오기';
 
   @override
-  String get setMoreTooltip => 'More';
+  String get setMoreTooltip => '더보기';
 
   @override
-  String get setKeysResetAllDone => 'All shortcuts reset to their defaults.';
+  String get setKeysResetAllDone => '모든 단축키가 기본값으로 재설정되었습니다.';
 
   @override
-  String get setKeysResetAll => 'Reset all to defaults';
+  String get setKeysResetAll => '모두 기본값으로 재설정';
 
   @override
-  String get setKeysChartGroupPrefix => 'Chart · ';
+  String get setKeysChartGroupPrefix => '차트 · ';
 
   @override
   String get setKeysIntro =>
-      '\"Mod\" is ⌘ on a Mac and Ctrl elsewhere. Chart shortcuts work while a chart is open; plain keys pause while you type in a text field.';
+      '\"Mod\"는 Mac에서는 ⌘, 그 외에서는 Ctrl입니다. 차트 단축키는 차트가 열려 있을 때 작동하며, 텍스트 필드에 입력하는 동안 일반 키는 일시 중지됩니다.';
 
   @override
-  String get setKeysExportedShared =>
-      'Shortcuts exported, and copied to the clipboard.';
+  String get setKeysExportedShared => '단축키가 내보내져 클립보드에 복사되었습니다.';
 
   @override
-  String get setKeysExportedClipboard =>
-      'Shortcuts copied to the clipboard as JSON.';
+  String get setKeysExportedClipboard => '단축키가 JSON 형식으로 클립보드에 복사되었습니다.';
 
   @override
-  String get setKeysFromFile => 'From a file';
+  String get setKeysFromFile => '파일에서';
 
   @override
-  String get setKeysFromClipboard => 'From the clipboard';
+  String get setKeysFromClipboard => '클립보드에서';
 
   @override
-  String get setKeysImported => 'Shortcuts imported.';
+  String get setKeysImported => '단축키가 가져오기되었습니다.';
 
   @override
-  String get setKeysNoShortcut => 'no shortcut';
+  String get setKeysNoShortcut => '단축키 없음';
 
   @override
-  String get setKeysOrSeparator => ', or ';
+  String get setKeysOrSeparator => ', 또는 ';
 
   @override
   String setKeysRemoveTooltip(String key) {
-    return 'Remove $key';
+    return '$key 제거';
   }
 
   @override
   String setKeysAddTooltip(String action) {
-    return 'Add a shortcut for $action';
+    return '$action에 단축키 추가';
   }
 
   @override
   String setKeysResetActionTooltip(String action) {
-    return 'Reset $action to default';
+    return '$action을(를) 기본값으로 재설정';
   }
 
   @override
-  String get setKeysInUseTitle => 'Already in use';
+  String get setKeysInUseTitle => '이미 사용 중';
 
   @override
   String setKeysInUseBody(String key, String actions) {
-    return '$key is used by $actions. Use it here too?';
+    return '$key은(는) $actions에서 사용 중입니다. 여기서도 사용할까요?';
   }
 
   @override
-  String get setKeysUseIt => 'Use it';
+  String get setKeysUseIt => '사용';
 
   @override
   String setKeysAdded(String action, String key) {
-    return '$action: $key added.';
+    return '$action: $key 추가됨.';
   }
 
   @override
   String setKeysRecordTitle(String action) {
-    return 'New shortcut for $action';
+    return '$action에 대한 새 단축키';
   }
 
   @override
-  String get setKeysPressNow => 'Press the keys now.';
+  String get setKeysPressNow => '지금 키를 누르세요.';
 
   @override
-  String get shellMomentSavingAs => 'Saving this moment as';
+  String get shellMomentSavingAs => '이 순간을 다음 이름으로 저장 중';
 
   @override
-  String get shellMomentSaveAsQuestion => 'Save this moment as?';
+  String get shellMomentSaveAsQuestion => '이 순간을 다음 이름으로 저장할까요?';
 
   @override
-  String get shellTabNewTab => 'New Tab';
+  String get shellTabNewTab => '새 탭';
 
   @override
-  String get shellTabChart => 'Chart';
+  String get shellTabChart => '차트';
 
   @override
-  String get shellTabCase => 'Case';
+  String get shellTabCase => '사례';
 
   @override
-  String get shellTabPlanetarium => 'Planetarium';
+  String get shellTabPlanetarium => '천체관';
 
   @override
-  String get shellTabTimeline => 'Timeline';
+  String get shellTabTimeline => '타임라인';
 
   @override
-  String get shellTabPatternSearch => 'Pattern Search';
+  String get shellTabPatternSearch => '패턴 검색';
 
   @override
-  String get shellTabSiderealLab => 'Sidereal Lab';
+  String get shellTabSiderealLab => '항성시 실험실';
 
   @override
-  String get shellTabMassImport => 'Mass Import';
+  String get shellTabMassImport => '대량 가져오기';
 
   @override
-  String get shellTabYearEphemeris => 'Year Ephemeris';
+  String get shellTabYearEphemeris => '연도 천문력';
 
   @override
-  String get shellTabZodiacalReleasing => 'Zodiacal Releasing';
+  String get shellTabZodiacalReleasing => '황도대 방출';
 
   @override
-  String get shellTabAstrocartography => 'Astrocartography';
+  String get shellTabAstrocartography => '아스트로카토그래피';
 
   @override
-  String get shellTabLunations => 'Lunations';
+  String get shellTabLunations => '월식/월상';
 
   @override
-  String get shellTabSkyCalendar => 'Sky Calendar';
+  String get shellTabSkyCalendar => '하늘 달력';
 
   @override
-  String get shellTabAppearance => 'Appearance';
+  String get shellTabAppearance => '외관';
 
   @override
-  String get shellTabChartDefaults => 'Chart Defaults';
+  String get shellTabChartDefaults => '차트 기본값';
 
   @override
-  String get shellTabBackupSync => 'Backup & Sync';
+  String get shellTabBackupSync => '백업 및 동기화';
 
   @override
   String casePresenterSlideLabel(int number, int total, String heading) {
-    return 'Slide $number of $total: $heading';
+    return '$number / $total: $heading';
   }
 
   @override
-  String get casePresenterScreenBlanked => 'Screen blanked';
+  String get casePresenterScreenBlanked => '화면 꺼짐';
 
   @override
-  String get casePresenterBlankedLabel => 'Screen blanked. Press F to return.';
+  String get casePresenterBlankedLabel => '화면이 꺼졌습니다. F를 눌러 복귀하세요.';
 
   @override
-  String get casePresenterEmpty => 'This document is empty';
+  String get casePresenterEmpty => '이 문서는 비어 있습니다';
 
   @override
   String casePresenterElapsed(String clock) {
-    return 'Elapsed $clock';
+    return '경과 시간 $clock';
   }
 
   @override
-  String get casePresenterSpeakerNotes => 'Speaker notes';
+  String get casePresenterSpeakerNotes => '발표자 메모';
 
   @override
-  String get casePresenterNoNotes => 'None';
+  String get casePresenterNoNotes => '없음';
 
   @override
-  String get casePresenterLastSlide => 'Last slide';
+  String get casePresenterLastSlide => '마지막 슬라이드';
 
   @override
   String casePresenterNextSlide(String heading) {
-    return 'Next: $heading';
+    return '다음: $heading';
   }
 
   @override
-  String get casePresenterExitTooltip => 'Exit presenter (Esc)';
+  String get casePresenterExitTooltip => '프레젠터 종료 (Esc)';
 
   @override
-  String get casePresenterPrevTooltip => 'Previous slide (Left arrow)';
+  String get casePresenterPrevTooltip => '이전 슬라이드 (왼쪽 화살표)';
 
   @override
-  String get casePresenterNextTooltip => 'Next slide (Right arrow)';
+  String get casePresenterNextTooltip => '다음 슬라이드 (오른쪽 화살표)';
 
   @override
-  String get casePresenterShowTooltip => 'Show slide (F)';
+  String get casePresenterShowTooltip => '슬라이드 표시 (F)';
 
   @override
-  String get casePresenterBlankTooltip => 'Blank screen (F)';
+  String get casePresenterBlankTooltip => '화면 끄기 (F)';
 
   @override
-  String get chartContextPickerTitle => 'Select Saved Vault Chart';
+  String get chartContextPickerTitle => '저장된 볼트 차트 선택';
 
   @override
   String get chartContextPickerEmpty =>
-      'No saved charts in Vault yet. Try Live Sky Now or create a New Case.';
+      '아직 저장된 차트가 없습니다. 라이브 스카이 나우를 사용하거나 새 케이스를 만드세요.';
 
   @override
-  String get chartContextCustomTitle => 'Custom Date, Time & City';
+  String get chartContextCustomTitle => '사용자 지정 날짜, 시간 및 도시';
 
   @override
-  String get chartContextMomentLabel => 'Chart / Moment Label';
+  String get chartContextMomentLabel => '차트 / 순간 레이블';
 
   @override
-  String get chartContextCitySearchLabel => 'Search Offline City (GeoNames)';
+  String get chartContextCitySearchLabel => '오프라인 도시 검색 (GeoNames)';
 
   @override
-  String get chartContextCitySearchHint => 'e.g. Varanasi, Athens, New York';
+  String get chartContextCitySearchHint => '예: 바라나시, 아테네, 뉴욕';
 
   @override
-  String get chartContextSearchCitiesTooltip => 'Search cities';
+  String get chartContextSearchCitiesTooltip => '도시 검색';
 
   @override
-  String get chartContextLatLabel => 'Lat (°)';
+  String get chartContextLatLabel => '위도 (°)';
 
   @override
-  String get chartContextLonLabel => 'Lon (°)';
+  String get chartContextLonLabel => '경도 (°)';
 
   @override
-  String get chartContextApply => 'Apply Context';
+  String get chartContextApply => '컨텍스트 적용';
 
   @override
-  String get chartContextBadgeVault => 'VAULT';
+  String get chartContextBadgeVault => '볼트';
 
   @override
-  String get chartContextBadgeTab => 'TAB';
+  String get chartContextBadgeTab => '탭';
 
   @override
-  String get chartContextBadgeLiveSky => 'LIVE SKY';
+  String get chartContextBadgeLiveSky => '라이브 스카이';
 
   @override
-  String get chartContextBadgeCustom => 'CUSTOM';
+  String get chartContextBadgeCustom => '사용자 지정';
 
   @override
-  String get chartContextBadgeChart => 'CHART';
+  String get chartContextBadgeChart => '차트';
 
   @override
-  String get setLinkNewTokenTitle => 'New access token';
+  String get setLinkNewTokenTitle => '새 액세스 토큰';
 
   @override
-  String get setLinkTokenNameLabel => 'Name';
+  String get setLinkTokenNameLabel => '이름';
 
   @override
-  String get setLinkTokenNameHint => 'e.g. Bitcoin script';
+  String get setLinkTokenNameHint => '예: 비트코인 스크립트';
 
   @override
-  String get setLinkCreate => 'Create';
+  String get setLinkCreate => '생성';
 
   @override
-  String get setLinkTokenCreatedAnnounce =>
-      'Token created and copied. It will not be shown again.';
+  String get setLinkTokenCreatedAnnounce => '토큰이 생성되어 복사되었습니다. 다시 표시되지 않습니다.';
 
   @override
-  String get setLinkCopyTokenTitle => 'Copy your token now';
+  String get setLinkCopyTokenTitle => '토큰 복사하기';
 
   @override
   String get setLinkCopyTokenBody =>
-      'It is on your clipboard. PARABOLA keeps only a fingerprint of it, so it cannot show it again.';
+      '클립보드에 복사되었습니다. PARABOLA는 지문만 보관하므로 다시 표시할 수 없습니다.';
 
   @override
-  String get setLinkHeaderLocalApi => 'LOCAL API';
+  String get setLinkHeaderLocalApi => '로컬 API';
 
   @override
-  String get setLinkEnabledTitle =>
-      'Let scripts and apps on this device connect';
+  String get setLinkEnabledTitle => '이 기기의 스크립트와 앱 연결 허용';
 
   @override
   String setLinkEnabledOn(String port) {
-    return 'On at http://127.0.0.1:$port. Nothing outside this device can reach it.';
+    return 'http://127.0.0.1:$port에서 켬. 이 기기 외에는 연결할 수 없습니다.';
   }
 
   @override
   String get setLinkEnabledOff =>
-      'Off. PARABOLA never connects out; scripts you run send data in.';
+      '끔. PARABOLA는 외부로 연결하지 않으며, 실행하는 스크립트가 데이터를 보냅니다.';
 
   @override
-  String get setLinkHeaderTokens => 'ACCESS TOKENS';
+  String get setLinkHeaderTokens => '액세스 토큰';
 
   @override
   String setLinkTokenScopes(String scopes) {
-    return 'Can: $scopes';
+    return '권한: $scopes';
   }
 
   @override
   String setLinkRevokeTooltip(String name) {
-    return 'Revoke $name';
+    return '$name 해지';
   }
 
   @override
   String setLinkRevokedAnnounce(String name) {
-    return 'Revoked $name.';
+    return '$name 해지됨.';
   }
 
   @override
-  String get setLinkNewToken => 'New token';
+  String get setLinkNewToken => '새 토큰';
 
   @override
-  String get setLinkNewTokenSubtitle =>
-      'One per script or app, with only what it needs';
+  String get setLinkNewTokenSubtitle => '스크립트 또는 앱당 하나, 필요한 권한만';
 
   @override
-  String get setLinkHeaderRules => 'RULES';
+  String get setLinkHeaderRules => '규칙';
 
   @override
   String setLinkDeleteRuleTooltip(String name) {
-    return 'Delete rule $name';
+    return '규칙 $name 삭제';
   }
 
   @override
-  String get setLinkHeaderSeries => 'DATA FROM SCRIPTS';
+  String get setLinkHeaderSeries => '스크립트 데이터';
 
   @override
   String setLinkSeriesPoints(int count) {
-    return '$count points';
+    return '$count개 포인트';
   }
 
   @override
   String setDeleteNamedTooltip(String name) {
-    return 'Delete $name';
+    return '$name 삭제';
   }
 
   @override
-  String get setLinkHeaderAlerts => 'RECENT ALERTS';
+  String get setLinkHeaderAlerts => '최근 알림';
 
   @override
-  String get setLinkTryIt => 'Try it';
+  String get setLinkTryIt => '사용해 보기';
 
   @override
-  String get setLinkCopyExample => 'Copy example';
+  String get setLinkCopyExample => '예시 복사';
 
   @override
-  String get setLinkExampleCopied => 'Example copied.';
+  String get setLinkExampleCopied => '예시 복사됨.';
 
   @override
   String get setLinkReference =>
-      'Full reference: docs/LINK_API.md. A Bitcoin example that relates prices to transits to its genesis chart is in examples/link/.';
+      '전체 참조: docs/LINK_API.md. 비트코인 예시는 가격을 전이와 생성 차트에 연결하며 examples/link/에 있습니다.';
 
   @override
-  String get caseDocUntitled => 'Untitled Document';
+  String get caseDocUntitled => '제목 없는 문서';
 
   @override
-  String get caseDocHtmlCopied => 'HTML copied to the clipboard';
+  String get caseDocHtmlCopied => '클립보드에 HTML 복사됨';
 
   @override
   String caseDocHtmlCopiedSaved(String path) {
-    return 'HTML copied and saved to $path';
+    return 'HTML 복사 및 $path에 저장됨';
   }
 
   @override
-  String get caseDocInsertChart => 'Insert chart';
+  String get caseDocInsertChart => '차트 삽입';
 
   @override
-  String get caseDocInsertSheet => 'Insert sheet';
+  String get caseDocInsertSheet => '시트 삽입';
 
   @override
-  String get caseDocInsertDoc => 'Insert doc';
+  String get caseDocInsertDoc => '문서 삽입';
 
   @override
-  String get caseDocSaveFailed => 'Could not save the document';
+  String get caseDocSaveFailed => '문서를 저장할 수 없습니다';
 
   @override
-  String get caseDocSaved => 'Document saved';
+  String get caseDocSaved => '문서 저장됨';
 
   @override
   String get caseDocBodyHint =>
-      '# Heading\n\nWrite here. **bold**, *italic*, - lists, > quotes.\nInsert a chart or sheet from the toolbar to embed it.';
+      '# 제목\n\n여기에 작성하세요. **굵게**, *기울임꼴*, - 목록, > 인용.\n도구 모음에서 차트나 시트를 삽입하여 포함하세요.';
 
   @override
-  String get caseDocDiscardTitle => 'Discard unsaved changes?';
+  String get caseDocDiscardTitle => '저장하지 않은 변경 사항을 버릴까요?';
 
   @override
-  String get caseDocKeepEditing => 'Keep editing';
+  String get caseDocKeepEditing => '계속 편집';
 
   @override
-  String get caseDocDiscard => 'Discard';
+  String get caseDocDiscard => '버리기';
 
   @override
-  String get caseDocTitleHint => 'Document title';
+  String get caseDocTitleHint => '문서 제목';
 
   @override
-  String get caseDocUnpinTooltip => 'Unpin from top';
+  String get caseDocUnpinTooltip => '상단 고정 해제';
 
   @override
-  String get caseDocPinTooltip => 'Pin to top';
+  String get caseDocPinTooltip => '상단 고정';
 
   @override
-  String get caseDocPreviewTooltip => 'Preview';
+  String get caseDocPreviewTooltip => '미리보기';
 
   @override
-  String get caseDocCopyMarkdownTooltip => 'Copy as Markdown';
+  String get caseDocCopyMarkdownTooltip => '마크다운으로 복사';
 
   @override
-  String get caseDocCopiedMarkdown => 'Copied as Markdown';
+  String get caseDocCopiedMarkdown => '마크다운으로 복사됨';
 
   @override
-  String get caseDocPresentTooltip => 'Present';
+  String get caseDocPresentTooltip => '표시';
 
   @override
-  String get caseDocCourseTooltip => 'Course view';
+  String get caseDocCourseTooltip => '코스 보기';
 
   @override
-  String get caseDocExportHtmlTooltip => 'Export HTML';
+  String get caseDocExportHtmlTooltip => 'HTML 내보내기';
 
   @override
-  String get caseDocToolHeading => 'Heading';
+  String get caseDocToolHeading => '제목';
 
   @override
-  String get caseDocToolBold => 'Bold';
+  String get caseDocToolBold => '굵게';
 
   @override
-  String get caseDocToolItalic => 'Italic';
+  String get caseDocToolItalic => '기울임꼴';
 
   @override
-  String get caseDocToolBulleted => 'Bulleted list';
+  String get caseDocToolBulleted => '글머리 기호 목록';
 
   @override
-  String get caseDocToolNumbered => 'Numbered list';
+  String get caseDocToolNumbered => '번호 매기기 목록';
 
   @override
-  String get caseDocToolQuote => 'Quote';
+  String get caseDocToolQuote => '인용구';
 
   @override
-  String get caseDocToolDivider => 'Divider';
+  String get caseDocToolDivider => '구분선';
 
   @override
-  String get caseDocChartButton => 'Chart';
+  String get caseDocChartButton => '차트';
 
   @override
-  String get caseDocSheetButton => 'Sheet';
+  String get caseDocSheetButton => '시트';
 
   @override
-  String get caseDocInsertLesson => 'Insert lesson';
+  String get caseDocInsertLesson => '수업 삽입';
 
   @override
-  String get caseDocUntitledShort => 'Untitled';
+  String get caseDocUntitledShort => '제목 없음';
 
   @override
   String caseDocWordCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count words',
+      other: '$count개 단어',
     );
     return '$_temp0';
   }
 
   @override
   String caseDocWordCountUnsaved(String words) {
-    return '$words · unsaved';
+    return '$words · 저장 안 됨';
   }
 
   @override
   String caseDocMissingChart(String id) {
-    return 'Missing chart ($id)';
+    return '차트 없음 ($id)';
   }
 
   @override
   String caseDocChartSemantics(String label, String when, String facts) {
-    return 'Chart: $label. $when. $facts';
+    return '차트: $label. $when. $facts';
   }
 
   @override
-  String get caseDocLesson => 'Lesson';
+  String get caseDocLesson => '수업';
 
   @override
   String caseDocMissingSheet(String id) {
-    return 'Missing sheet ($id)';
+    return '시트 없음 ($id)';
   }
 
   @override
   String caseDocMoreRows(int count) {
-    return '… $count more rows in the sheet';
+    return '… $count개 행 더 보기';
   }
 
   @override
-  String get toolKbRemoveFactoidTooltip => 'Remove Contributed Factoid';
+  String get toolKbRemoveFactoidTooltip => '제공된 팩토이드 삭제';
 
   @override
   String toolKbPublicDomainPlateCredit(Object credit) {
-    return 'Public Domain Plate • $credit';
+    return '퍼블릭 도메인 판 • $credit';
   }
 
   @override
-  String get toolKbCloseFullscreenTooltip => 'Close Fullscreen';
+  String get toolKbCloseFullscreenTooltip => '전체 화면 닫기';
 
   @override
-  String get toolKbNasaImagery => 'NASA Imagery';
+  String get toolKbNasaImagery => 'NASA 이미지';
 
   @override
-  String get toolKbPublicDomainPlate => 'Public Domain Plate';
+  String get toolKbPublicDomainPlate => '퍼블릭 도메인 판';
 
   @override
   String toolKbNasaPhotoSemantics(Object title, Object id) {
-    return 'NASA Public Domain photography: $title ($id)';
+    return 'NASA 퍼블릭 도메인 사진: $title ($id)';
   }
 
   @override
   String toolKbIllustrationSemantics(Object title, Object id) {
-    return 'Public Domain illustration: $title ($id)';
+    return '퍼블릭 도메인 일러스트: $title ($id)';
   }
 
   @override
-  String get toolKbArchive => 'Archive';
+  String get toolKbArchive => '보관함';
 
   @override
-  String get toolKbNasaPublicDomain => 'NASA Public Domain';
+  String get toolKbNasaPublicDomain => 'NASA 퍼블릭 도메인';
 
   @override
-  String get toolKbEditEntryTooltip => 'Edit Entry';
+  String get toolKbEditEntryTooltip => '항목 편집';
 
   @override
-  String get toolKbDeleteEntryTooltip => 'Delete Entry';
+  String get toolKbDeleteEntryTooltip => '항목 삭제';
 
   @override
-  String get toolKbDeleteEntryTitle => 'Delete Knowledgebase Entry?';
+  String get toolKbDeleteEntryTitle => '지식베이스 항목을 삭제하시겠습니까?';
 
   @override
   String toolKbDeleteEntryMessage(Object title) {
-    return 'Delete \"$title\" from your personal Knowledgebase?';
+    return '개인 지식베이스에서 \"$title\"을(를) 삭제하시겠습니까?';
   }
 
   @override
   String toolKbDeletedEntry(Object title) {
-    return 'Deleted \"$title\"';
+    return '\"$title\" 삭제됨';
   }
 
   @override
-  String get toolKbNasaPortal => 'NASA Portal';
+  String get toolKbNasaPortal => 'NASA 포털';
 
   @override
-  String get toolKbSourcePlate => 'Source Plate';
+  String get toolKbSourcePlate => '소스 판';
 
   @override
-  String get toolKbMyContribution => 'MY CONTRIBUTION';
+  String get toolKbMyContribution => '내 기여';
 
   @override
   String toolKbAgeLabel(Object age) {
-    return 'Age $age';
+    return '나이 $age';
   }
 
   @override
-  String get toolKbBirthZero => 'Birth (0)';
+  String get toolKbBirthZero => '출생 (0)';
 
   @override
-  String get toolKbEntryNotesHeading => 'ENTRY NOTES & CONTENT';
+  String get toolKbEntryNotesHeading => '항목 노트 및 내용';
 
   @override
-  String get toolKbPracticalNotesHeading => 'PRACTICAL / STUDY NOTES';
+  String get toolKbPracticalNotesHeading => '실무 / 학습 노트';
 
   @override
-  String get toolKbChartApplicationHeading => 'CHART APPLICATION & STUDY NOTES';
+  String get toolKbChartApplicationHeading => '차트 적용 및 학습 노트';
 
   @override
-  String get toolKbAllLenses => 'All Lenses';
+  String get toolKbAllLenses => '모든 렌즈';
 
   @override
   String get toolKbNoFactoids =>
-      'No tradition factoids yet. Tap \"Add Factoid\" to contribute one under any tradition lens.';
+      '아직 전통 팩토이드가 없습니다. \"팩토이드 추가\"를 탭하여 어떤 전통 렌즈 아래든 기여하세요.';
 
   @override
   String toolKbFactoidsHidden(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count factoid(s) hidden by active tradition lenses.',
+      other: '$count개의 팩토이드가 활성 전통 렌즈에 의해 숨겨졌습니다.',
     );
     return '$_temp0';
   }
 
   @override
-  String get toolKbRunPatternButton => 'RUN THIS PATTERN ACROSS ALL OF TIME';
+  String get toolKbRunPatternButton => '모든 시간에 걸쳐 이 패턴 실행';
 
   @override
-  String get toolKbRelatedHeading => 'RELATED KNOWLEDGEBASE ENTRIES';
+  String get toolKbRelatedHeading => '관련 지식베이스 항목';
 
   @override
-  String get toolKbSourcesHeading => 'SOURCES & ATTRIBUTION';
+  String get toolKbSourcesHeading => '출처 및 저작자 표시';
 
   @override
   String toolKbEnterRange(Object min, Object max) {
-    return 'Enter $min–$max';
+    return '$min–$max 입력';
   }
 
   @override
   String toolKbJumpToAgeHint(Object max) {
-    return 'Jump to Age (0–$max)';
+    return '나이로 이동 (0–$max)';
   }
 
   @override
-  String get toolKbAllSigns360 => 'All Signs (360)';
+  String get toolKbAllSigns360 => '모든 별자리 (360)';
 
   @override
   String toolKbSabianDegreeHint(Object sign) {
-    return 'Degree 1–30 in $sign';
+    return '$sign의 도수 1–30';
   }
 
   @override
-  String get toolKbAboutSabian => 'About Sabian Symbols';
+  String get toolKbAboutSabian => '세이비안 심볼 정보';
 
   @override
-  String get toolKbNoEntriesMatch =>
-      'No entries match the current tradition lenses or filters.';
+  String get toolKbNoEntriesMatch => '현재 전통 렌즈나 필터와 일치하는 항목이 없습니다.';
 
   @override
-  String get toolKbActivateAllLenses => 'Activate All Lenses';
+  String get toolKbActivateAllLenses => '모든 렌즈 활성화';
 
   @override
-  String get toolKbAddCustomEntry => 'Add Custom Entry';
+  String get toolKbAddCustomEntry => '사용자 항목 추가';
 
   @override
-  String get toolKbMyNote => 'MY NOTE';
+  String get toolKbMyNote => '내 노트';
 
   @override
-  String get toolExperimentalBadge => 'EXPERIMENTAL';
+  String get toolExperimentalBadge => '실험적';
 
   @override
   String get toolExpHumanDesignBlurb =>
-      'An experimental lens adds Human Design readings next to the astrology. It is a separate system and is labelled as such.';
+      '실험적 렌즈가 점성술 옆에 휴먼 디자인 리딩을 추가합니다. 별도의 시스템이며 그렇게 표시됩니다.';
 
   @override
-  String get toolExpHumanDesignTurnOn => 'Turn on the Human Design lens';
+  String get toolExpHumanDesignTurnOn => '휴먼 디자인 렌즈 켜기';
 
   @override
-  String get toolExpHumanDesignTurnOff => 'Turn off the Human Design lens';
+  String get toolExpHumanDesignTurnOff => '휴먼 디자인 렌즈 끄기';
 
   @override
-  String get toolExpHumanDesignOnMessage => 'The Human Design lens is on.';
+  String get toolExpHumanDesignOnMessage => '휴먼 디자인 렌즈가 켜졌습니다.';
 
   @override
-  String get toolExpHumanDesignOffMessage => 'The Human Design lens is off.';
+  String get toolExpHumanDesignOffMessage => '휴먼 디자인 렌즈가 꺼졌습니다.';
 
   @override
   String get toolExpTarotBlurb =>
-      'An optional lens adds the Golden Dawn tarot correspondences: tables of the trumps, the 36 decan cards and the court cards, and the matching card on decan, sign and planet articles. Tarot is a separate system and is labelled as such.';
+      '선택적 렌즈가 골든 던 타로 대응 관계를 추가합니다: 트럼프 표, 36 데칸 카드와 코트 카드, 그리고 데칸, 별자리, 행성 항목의 일치 카드. 타로는 별도의 시스템이며 그렇게 표시됩니다.';
 
   @override
-  String get toolExpTarotTurnOn => 'Turn on the Tarot lens';
+  String get toolExpTarotTurnOn => '타로 렌즈 켜기';
 
   @override
-  String get toolExpTarotTurnOff => 'Turn off the Tarot lens';
+  String get toolExpTarotTurnOff => '타로 렌즈 끄기';
 
   @override
-  String get toolExpTarotOnMessage => 'The Tarot lens is on.';
+  String get toolExpTarotOnMessage => '타로 렌즈가 켜졌습니다.';
 
   @override
-  String get toolExpTarotOffMessage => 'The Tarot lens is off.';
+  String get toolExpTarotOffMessage => '타로 렌즈가 꺼졌습니다.';
 
   @override
-  String get chartTabsOpenNewTitle => 'Open New Chart Tab';
+  String get chartTabsOpenNewTitle => '새 차트 탭 열기';
 
   @override
-  String get chartTabsCurrentSkyNow => 'Current Sky (Now)';
+  String get chartTabsCurrentSkyNow => '현재 하늘 (지금)';
 
   @override
-  String get chartTabsCurrentSkyCaseHint =>
-      'Opens unsaved transit/moment tab or save into case';
+  String get chartTabsCurrentSkyCaseHint => '저장되지 않은 통과/순간 탭 열기 또는 케이스에 저장';
 
   @override
-  String get chartTabsCurrentSkyScratchHint =>
-      'Opens in a new unsaved scratch tab';
+  String get chartTabsCurrentSkyScratchHint => '새 저장되지 않은 스크래치 탭에서 열기';
 
   @override
-  String get chartTabsMassImport => 'Mass Import / Paste / AI Extract';
+  String get chartTabsMassImport => '대량 가져오기 / 붙여넣기 / AI 추출';
 
   @override
-  String get chartTabsMassImportHint =>
-      'Import from rival apps, URLs, or text into tabs';
+  String get chartTabsMassImportHint => '경쟁 앱, URL 또는 텍스트에서 탭으로 가져오기';
 
   @override
-  String get chartTabsChartsInCase => 'CHARTS IN THIS CASE';
+  String get chartTabsChartsInCase => '이 케이스의 차트';
 
   @override
   String chartTabsOpenTabsTitle(int count) {
-    return 'Open Chart Tabs ($count)';
+    return '열린 차트 탭 ($count)';
   }
 
   @override
   String chartTabsSavedIn(String caseTitle) {
-    return 'Saved in $caseTitle';
+    return '$caseTitle에 저장됨';
   }
 
   @override
-  String get chartTabsCaseFallback => 'Case';
+  String get chartTabsCaseFallback => '케이스';
 
   @override
-  String get chartTabsUnsavedTab => 'Unsaved chart tab';
+  String get chartTabsUnsavedTab => '저장되지 않은 차트 탭';
 
   @override
-  String get chartTabsCloseTab => 'Close tab';
+  String get chartTabsCloseTab => '탭 닫기';
 
   @override
   String chartTabsCaseSubtitle(String caseTitle) {
-    return 'Case: $caseTitle';
+    return '사례: $caseTitle';
   }
 
   @override
-  String get chartTabsScratchWorkspace => 'Unsaved Scratch Workspace';
+  String get chartTabsScratchWorkspace => '저장되지 않은 스크래치 작업 공간';
 
   @override
-  String get chartTabsTitle => 'Chart Tabs';
+  String get chartTabsTitle => '차트 탭';
 
   @override
-  String get chartTabsMoveAttach => 'Move / Attach / Unattach';
+  String get chartTabsMoveAttach => '이동 / 연결 / 연결 해제';
 
   @override
-  String get chartTabsSaveToCase => 'Save Chart to Case';
+  String get chartTabsSaveToCase => '사례에 차트 저장';
 
   @override
   String chartTabsSwitchTooltip(int count) {
-    return 'Switch open chart tabs ($count)';
+    return '열린 차트 탭 전환 ($count)';
   }
 
   @override
-  String get chartTabsOpenNewTooltip => 'Open new chart tab';
+  String get chartTabsOpenNewTooltip => '새 차트 탭 열기';
 
   @override
-  String get chartTabsNoneOpen => 'No chart tabs open.';
+  String get chartTabsNoneOpen => '열린 차트 탭이 없습니다.';
 
   @override
-  String get chartTabsOpenTab => 'Open Chart Tab';
+  String get chartTabsOpenTab => '차트 탭 열기';
 
   @override
-  String get shellAssignTabGroupTitle => 'Assign Tab Group';
+  String get shellAssignTabGroupTitle => '탭 그룹 할당';
 
   @override
-  String get shellGroupNameLabel => 'Group Name (leave blank to clear)';
+  String get shellGroupNameLabel => '그룹 이름 (비우면 삭제)';
 
   @override
-  String get shellGroupNameHint => 'e.g. Case Study, Transits, Synod';
+  String get shellGroupNameHint => '예: 사례 연구, 전행, 신합';
 
   @override
-  String get shellClearGroup => 'Clear Group';
+  String get shellClearGroup => '그룹 삭제';
 
   @override
-  String get shellApply => 'Apply';
+  String get shellApply => '적용';
 
   @override
-  String get shellBiwheelNeedsAnotherTab =>
-      'Open another chart tab first to compare in a Biwheel.';
+  String get shellBiwheelNeedsAnotherTab => '비휠 비교를 위해 다른 차트 탭을 먼저 여세요.';
 
   @override
   String shellCompareWith(String title) {
-    return 'Compare \"$title\" with...';
+    return '\"$title\"과(와) 비교...';
   }
 
   @override
-  String get shellDuplicateTab => 'Duplicate Tab';
+  String get shellDuplicateTab => '탭 복제';
 
   @override
-  String get shellUnpinTab => 'Unpin Tab';
+  String get shellUnpinTab => '탭 고정 해제';
 
   @override
-  String get shellPinTab => 'Pin Tab';
+  String get shellPinTab => '탭 고정';
 
   @override
-  String get shellEditTabGroup => 'Assign / Edit Tab Group';
+  String get shellEditTabGroup => '탭 그룹 할당 / 편집';
 
   @override
-  String get shellUnlinkEpochSync => 'Unlink Epoch Time Sync';
+  String get shellUnlinkEpochSync => '에포크 시간 동기화 해제';
 
   @override
-  String get shellLinkEpochSync => 'Link Epoch Time Across Panes';
+  String get shellLinkEpochSync => '창 간 에포크 시간 연결';
 
   @override
   String get shellLinkEpochSyncHint =>
-      'Scrubbing/winding one linked chart updates sibling linked charts';
+      '연결된 차트 하나를 스크럽/와인딩하면 연결된 형제 차트도 업데이트됩니다';
 
   @override
-  String get shellOpenInSplitView => 'Open Alongside in Split View';
+  String get shellOpenInSplitView => '분할 뷰로 나란히 열기';
 
   @override
-  String get shellCompareInBiwheel => 'Compare in Biwheel...';
+  String get shellCompareInBiwheel => '비휠 비교...';
 
   @override
-  String get shellPopOutWindow => 'Pop Out to New Desktop Window';
+  String get shellPopOutWindow => '새 데스크톱 창으로 분리';
 
   @override
-  String get shellMoveTabLeft => 'Move Tab Left';
+  String get shellMoveTabLeft => '탭 왼쪽으로 이동';
 
   @override
-  String get shellMoveTabRight => 'Move Tab Right';
+  String get shellMoveTabRight => '탭 오른쪽으로 이동';
 
   @override
-  String get shellCloseTab => 'Close Tab';
+  String get shellCloseTab => '탭 닫기';
 
   @override
-  String get shellCloseOtherTabs => 'Close Other Unpinned Tabs';
+  String get shellCloseOtherTabs => '고정되지 않은 다른 탭 닫기';
 
   @override
   String shellWorkspaceTabsCount(int count) {
-    return 'Workspace Tabs ($count)';
+    return '작업 영역 탭 ($count)';
   }
 
   @override
-  String get shellTabOptions => 'Tab options';
+  String get shellTabOptions => '탭 옵션';
 
   @override
-  String get shellCloseTabTooltip => 'Close tab';
+  String get shellCloseTabTooltip => '탭 닫기';
 
   @override
-  String get shellRecentlyClosedHeading => 'RECENTLY CLOSED';
+  String get shellRecentlyClosedHeading => '최근 닫은 항목';
 
   @override
-  String get shellReopen => 'Reopen';
+  String get shellReopen => '다시 열기';
 
   @override
-  String get shellToggleSplitView => 'Toggle Split View';
+  String get shellToggleSplitView => '분할 뷰 전환';
 
   @override
   String shellAllTabsTooltip(int count) {
-    return 'All Tabs & Recently Closed ($count)';
+    return '모든 탭 및 최근 닫은 항목 ($count)';
   }
 
   @override
-  String get shellOpenNewWindow => 'Open New Desktop Window';
+  String get shellOpenNewWindow => '새 데스크톱 창 열기';
 
   @override
-  String get shellNewWindow => 'New Window';
+  String get shellNewWindow => '새 창';
 
   @override
   String shellSplitBanner(String left, String right) {
-    return 'Split: $left  |  $right';
+    return '분할: $left  |  $right';
   }
 
   @override
-  String get shellBiwheel => 'Biwheel';
+  String get shellBiwheel => '쌍원';
 
   @override
-  String get shellSyncPanesTooltip => 'Sync epoch winding across both panes';
+  String get shellSyncPanesTooltip => '두 창에서 에포크 와인딩 동기화';
 
   @override
-  String get shellSwapPanes => 'Swap Left & Right Panes';
+  String get shellSwapPanes => '왼쪽 및 오른쪽 창 교환';
 
   @override
-  String get shellExitSplitView => 'Exit Split View';
+  String get shellExitSplitView => '분할 뷰 종료';
 
   @override
-  String get shellNewTabLiveSky => 'Live Sky Chart';
+  String get shellNewTabLiveSky => '실시간 하늘 차트';
 
   @override
-  String get shellNewTabLiveSkySub => 'Current UTC sky wheel & transits';
+  String get shellNewTabLiveSkySub => '현재 UTC 하늘 원형 및 통과';
 
   @override
-  String get shellNewTabCastChart => 'Cast New Chart';
+  String get shellNewTabCastChart => '새 차트 작성';
 
   @override
-  String get shellNewTabCastChartSub => 'Natal, event, horary or sparse date';
+  String get shellNewTabCastChartSub => '출생, 사건, 점성 또는 불완전 날짜';
 
   @override
-  String get shellNewTabCasesVault => 'Cases Vault';
+  String get shellNewTabCasesVault => '사례 보관소';
 
   @override
-  String get shellNewTabCasesVaultSub => 'Browse all saved subjects & files';
+  String get shellNewTabCasesVaultSub => '저장된 모든 주제 및 파일 탐색';
 
   @override
-  String get shellNewTabPlanetarium => 'Live Planetarium';
+  String get shellNewTabPlanetarium => '실시간 천체관';
 
   @override
-  String get shellNewTabPlanetariumSub => 'Local horizon, alt/az & bodies';
+  String get shellNewTabPlanetariumSub => '지평선, 고도/방위각 및 천체';
 
   @override
-  String get shellNewTabTimeline => 'Timeline Scrubber';
+  String get shellNewTabTimeline => '타임라인 스크러버';
 
   @override
-  String get shellNewTabTimelineSub => 'Peak ZR, transits & progressions';
+  String get shellNewTabTimelineSub => '최대 ZR, 통과 및 진행';
 
   @override
-  String get shellNewTabSkyCalendarSub =>
-      'Stations, ingresses & Moons by month; export .ics';
+  String get shellNewTabSkyCalendarSub => '정지, 진입 및 월별 달; .ics 내보내기';
 
   @override
-  String get shellNewTabPatternsSub => 'Exact synods, stations & signatures';
+  String get shellNewTabPatternsSub => '정확한 합점, 정지 및 서명';
 
   @override
-  String get shellNewTabMassImportSub =>
-      'Import AAF, Astro.com, Solar Fire, URLs';
+  String get shellNewTabMassImportSub => 'AAF, Astro.com, Solar Fire, URL 가져오기';
 
   @override
-  String get shellNewTabKbSub => 'Houses, dignities, profections & firdaria';
+  String get shellNewTabKbSub => '궁, 위성, 전진 및 피르다리아';
 
   @override
-  String get shellNewTabSiderealSub => 'Precession, ayanamsha & benchmarks';
+  String get shellNewTabSiderealSub => '세차, 아얀암샤 및 기준점';
 
   @override
   String get shellNewTabHeading => 'PARABOLA WORKSPACE • NEW TAB';
 
   @override
-  String get shellRecentlyClosedTabsHeading => 'RECENTLY CLOSED TABS';
+  String get shellRecentlyClosedTabsHeading => '최근 닫은 탭';
 
   @override
-  String get shellRecentCasesHeading => 'RECENT CASES';
+  String get shellRecentCasesHeading => '최근 사례';
 
   @override
   String shellRecentCaseSubtitle(String category, int count) {
@@ -1987,22 +1973,22 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shellOpenCaseInNewWindow => 'Open Case in New Window';
+  String get shellOpenCaseInNewWindow => '새 창에서 사례 열기';
 
   @override
-  String get featCirclesRingInner => 'Inner circle';
+  String get featCirclesRingInner => '내부 원';
 
   @override
-  String get featCirclesRingClose => 'Close';
+  String get featCirclesRingClose => '닫기';
 
   @override
-  String get featCirclesRingWider => 'Wider';
+  String get featCirclesRingWider => '넓게';
 
   @override
-  String get featCirclesUnnamed => 'Unnamed';
+  String get featCirclesUnnamed => '이름 없음';
 
   @override
-  String get featCirclesNobodyYetShort => 'nobody yet';
+  String get featCirclesNobodyYetShort => '아무도 없음';
 
   @override
   String featCirclesRingSummary(Object ring, Object names) {
@@ -2021,77 +2007,76 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String featCirclesSaveFailed(Object name) {
-    return 'Could not save the change to $name.';
+    return '$name에 대한 변경 사항을 저장할 수 없습니다.';
   }
 
   @override
   String featCirclesRemoved(Object name) {
-    return '$name removed from your circles.';
+    return '$name이(가) 서클에서 제거되었습니다.';
   }
 
   @override
   String featCirclesMoved(Object name, Object ring) {
-    return '$name moved to $ring.';
+    return '$name이(가) $ring로 이동되었습니다.';
   }
 
   @override
   String get featCirclesEveryoneAdded =>
-      'Everyone saved is already in your circles. Add a person first.';
+      '저장된 모든 사람이 이미 서클에 있습니다. 먼저 사람을 추가하세요.';
 
   @override
-  String get featCirclesAddTitle => 'Add to your circles';
+  String get featCirclesAddTitle => '서클에 추가';
 
   @override
   String featCirclesWhichCircle(Object name) {
-    return 'Which circle for $name?';
+    return '$name에 대한 서클은 무엇입니까?';
   }
 
   @override
   String featCirclesMoveOrRemove(Object name) {
-    return 'Move or remove $name';
+    return '$name 이동 또는 제거';
   }
 
   @override
   String featCirclesMoveTo(Object ring) {
-    return 'Move to $ring';
+    return '$ring로 이동';
   }
 
   @override
-  String get featCirclesRemove => 'Remove from circles';
+  String get featCirclesRemove => '서클에서 제거';
 
   @override
   String featCirclesYouAnd(Object name) {
-    return 'You and $name';
+    return '당신과 $name';
   }
 
   @override
   String featCirclesCompatibility(Object score, Object verdict) {
-    return 'Compatibility $score/100 — $verdict';
+    return '궁합 $score/100 — $verdict';
   }
 
   @override
-  String get featCirclesWhereCross => 'Where your charts cross';
+  String get featCirclesWhereCross => '두 차트가 만나는 지점';
 
   @override
-  String get featCirclesNoCross => 'No close cross-aspects.';
+  String get featCirclesNoCross => '밀접한 교차 아스펙트가 없습니다.';
 
   @override
   String featCirclesAspectOrb(Object aspect, Object orb) {
-    return '$aspect, orb $orb°';
+    return '$aspect, 오브 $orb°';
   }
 
   @override
-  String get featCirclesDependsOnBirthTime => ' (depends on birth time)';
+  String get featCirclesDependsOnBirthTime => ' (출생 시간에 따라 다름)';
 
   @override
-  String get featCirclesActiveNow => 'Active now for you both';
+  String get featCirclesActiveNow => '두 사람 모두 현재 활성화됨';
 
   @override
-  String get featCirclesNoSharedTransit =>
-      'No transit is touching both charts right now.';
+  String get featCirclesNoSharedTransit => '현재 두 차트를 모두 스치는 전행이 없습니다.';
 
   @override
-  String get featCirclesOpenSynastry => 'Open synastry biwheel';
+  String get featCirclesOpenSynastry => '신애스트리 바이휠 열기';
 
   @override
   String featCirclesSharedTransit(
@@ -2100,383 +2085,382 @@ class AppLocalizationsKo extends AppLocalizations {
     Object theirs,
     Object name,
   ) {
-    return 'Transiting $body: $mine for you, $theirs for $name';
+    return '전행 중인 $body: 당신에게는 $mine, $name에게는 $theirs';
   }
 
   @override
-  String get featCirclesTitle => 'Circles';
+  String get featCirclesTitle => '서클';
 
   @override
-  String get featCirclesAddPerson => 'Add a person';
+  String get featCirclesAddPerson => '사람 추가';
 
   @override
-  String get featCirclesList => 'List';
+  String get featCirclesList => '목록';
 
   @override
-  String get featCirclesDiagram => 'Diagram';
+  String get featCirclesDiagram => '다이어그램';
 
   @override
-  String get featCirclesEmpty =>
-      'Save a chart for yourself and the people you love to start.';
+  String get featCirclesEmpty => '자신과 사랑하는 사람의 차트를 저장하여 시작하세요.';
 
   @override
-  String get featCirclesMeLabel => 'Me (your chart)';
+  String get featCirclesMeLabel => '나 (당신의 차트)';
 
   @override
-  String get featCirclesNobodyYet => 'Nobody yet.';
+  String get featCirclesNobodyYet => '아직 아무도 없습니다.';
 
   @override
-  String get featCirclesMe => 'Me';
+  String get featCirclesMe => '나';
 
   @override
-  String get featCirclesOpensHint => 'Opens how your charts cross';
+  String get featCirclesOpensHint => '두 차트가 만나는 방식을 엽니다';
 
   @override
   String setLanListening(String port, String url) {
-    return 'LAN WebSocket listening on port $port ($url)';
+    return 'LAN WebSocket이 포트 $port ($url)에서 수신 대기 중입니다';
   }
 
   @override
-  String get setLanServerStopped => 'LAN WebSocket server stopped.';
+  String get setLanServerStopped => 'LAN WebSocket 서버가 중지되었습니다.';
 
   @override
   String setLanServerError(String error) {
-    return 'Server error: $error';
+    return '서버 오류: $error';
   }
 
   @override
   String setLanPairingOpen(String code) {
-    return 'Pairing window open for 120s — verification code $code';
+    return '페어링 창이 120초 동안 열려 있습니다 — 인증 코드 $code';
   }
 
   @override
   String setLanPairingOpenFailed(String error) {
-    return 'Could not open pairing window: $error';
+    return '페어링 창을 열 수 없습니다: $error';
   }
 
   @override
   String get setLanPastePairUri =>
-      'Paste a parabola-pair://v1 URI or scan the host QR.';
+      'parabola-pair://v1 URI를 붙여넣거나 호스트 QR 코드를 스캔하세요.';
 
   @override
   String setLanPairedWith(String name, String fingerprint) {
-    return 'Paired with $name ($fingerprint)';
+    return '$name ($fingerprint)와 페어링됨';
   }
 
   @override
   String setLanPairingFailed(String error) {
-    return 'Pairing failed: $error';
+    return '페어링 실패: $error';
   }
 
   @override
   String setLanSyncComplete(String name, String local, String remote) {
-    return '2-Way Sync with $name complete (local +$local cases, remote +$remote cases)';
+    return '$name과의 2방향 동기화 완료 (로컬 +$local건, 원격 +$remote건)';
   }
 
   @override
   String setLanSyncFailed(String error) {
-    return 'Vault sync failed: $error';
+    return '볼트 동기화 실패: $error';
   }
 
   @override
-  String get setLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setLanTitle => 'LAN 동기화 및 무제한 기기 페어링';
 
   @override
-  String get setLanRefreshTooltip => 'Refresh LAN Status';
+  String get setLanRefreshTooltip => 'LAN 상태 새로고침';
 
   @override
-  String get setLanServerTitle => 'Local-Network WebSocket Server';
+  String get setLanServerTitle => '로컬 네트워크 WebSocket 서버';
 
   @override
   String setLanListeningOn(String url) {
-    return 'Listening on $url';
+    return '$url에서 수신 대기 중';
   }
 
   @override
   String get setLanServerStoppedHint =>
-      'Server stopped. Paired devices require this server running to push charts or sync Vaults.';
+      '서버가 중지되었습니다. 페어링된 기기는 차트를 푸시하거나 볼트를 동기화하려면 이 서버가 실행되어야 합니다.';
 
   @override
-  String get setLanDeviceName => 'This Device Name';
+  String get setLanDeviceName => '이 기기 이름';
 
   @override
-  String get setLanWsPort => 'WS Port';
+  String get setLanWsPort => 'WS 포트';
 
   @override
-  String get setLanSettingsSaved => 'Saved LAN device settings.';
+  String get setLanSettingsSaved => 'LAN 기기 설정이 저장되었습니다.';
 
   @override
-  String get setLanAutoStart => 'Auto-start WebSocket server on desktop launch';
+  String get setLanAutoStart => '데스크톱 실행 시 WebSocket 서버 자동 시작';
 
   @override
-  String get setLanPairingTitle => 'Intentional Zero-Trust Device Pairing';
+  String get setLanPairingTitle => '의도적 제로 트러스트 기기 페어링';
 
   @override
   String get setLanPairingClosedHint =>
-      'Pairing is strictly CLOSED unless you explicitly open a temporary single-use window below — preventing unauthorized LAN vault access.';
+      '명시적으로 아래에서 임시 일회성 창을 열지 않는 한 페어링은 엄격히 CLOSED 상태입니다 — 무단 LAN 금고 접근을 방지합니다.';
 
   @override
-  String get setLanPairNewDevice => 'Pair New Device (Open Temporary Window)';
+  String get setLanPairNewDevice => '새 기기 페어링 (임시 창 열기)';
 
   @override
   String setLanCodeLeft(String code, int seconds) {
-    return 'Code: $code • ${seconds}s left';
+    return '코드: $code • $seconds초 남음';
   }
 
   @override
   String setLanCodeOpen(String code) {
-    return 'Code: $code • Open';
+    return '코드: $code • 열림';
   }
 
   @override
-  String get setLanCopiedUri => 'Copied pairing URI';
+  String get setLanCopiedUri => '페어링 URI 복사됨';
 
   @override
-  String get setLanCopyUri => 'Copy URI';
+  String get setLanCopyUri => 'URI 복사';
 
   @override
-  String get setLanCloseWindow => 'Close Window';
+  String get setLanCloseWindow => '창 닫기';
 
   @override
-  String get setLanPairAsClient => 'Pair This Instance as Client';
+  String get setLanPairAsClient => '클라이언트로 이 인스턴스 페어링';
 
   @override
-  String get setLanScanQrTooltip => 'Scan Host QR';
+  String get setLanScanQrTooltip => '호스트 QR 스캔';
 
   @override
-  String get setLanPair => 'Pair';
+  String get setLanPair => '페어링';
 
   @override
   String setLanPairedInstances(int count) {
-    return 'Paired PARABOLA Instances ($count)';
+    return '페어링된 PARABOLA 인스턴스 ($count)';
   }
 
   @override
   String get setLanUnlimitedHint =>
-      'Unlimited paired instances supported — each peer holds its own independent 256-bit XChaCha20-Poly1305 shared key and permissions.';
+      '제한 없는 페어링 인스턴스 지원 — 각 피어는 자체 독립 256비트 XChaCha20-Poly1305 공유 키와 권한을 가집니다.';
 
   @override
-  String get setLanNoPeers => 'No paired instances yet.';
+  String get setLanNoPeers => '아직 페어링된 인스턴스가 없습니다.';
 
   @override
   String setLanKeyFingerprint(String fingerprint, String url) {
-    return 'Key Fingerprint: $fingerprint • $url';
+    return '키 지문: $fingerprint • $url';
   }
 
   @override
-  String get setLanIncomingClient => 'incoming client';
+  String get setLanIncomingClient => '수신 클라이언트';
 
   @override
-  String get setLanRevokeDevice => 'Revoke Device';
+  String get setLanRevokeDevice => '기기 해제';
 
   @override
-  String get setLanAllowRemoteOpen => 'Allow remote open on this screen';
+  String get setLanAllowRemoteOpen => '이 화면에서 원격 열기 허용';
 
   @override
-  String get setLanAllowVaultSync => 'Allow Vault synchronization';
+  String get setLanAllowVaultSync => '금고 동기화 허용';
 
   @override
-  String get setLanTwoWaySync => '2-Way Vault Sync';
+  String get setLanTwoWaySync => '양방향 금고 동기화';
 
   @override
-  String get setLanRoadmapTitle => 'On the roadmap: live collaboration';
+  String get setLanRoadmapTitle => '로드맵: 실시간 협업';
 
   @override
   String get setLanRoadmapBody =>
-      'Paired devices already exchange sealed chart handoffs and Vault snapshots over this session channel. Next it grows into shared live charts, co-edited notes and research boards, and integrated content creation — your observatory, occupied.';
+      '페어링된 기기는 이미 이 세션 채널을 통해 밀봉된 차트 핸드오프와 금고 스냅샷을 교환합니다. 다음 단계는 공유 실시간 차트, 공동 편집 노트 및 리서치 보드, 통합 콘텐츠 제작으로 확장됩니다 — 당신의 천문대, 점유됨.';
 
   @override
-  String get caseSheetUntitled => 'Untitled sheet';
+  String get caseSheetUntitled => '제목 없는 시트';
 
   @override
   String caseSheetChartsTitle(String fields) {
-    return 'Charts: $fields';
+    return '차트: $fields';
   }
 
   @override
-  String get caseSheetColumnsFromCharts => 'Columns from charts';
+  String get caseSheetColumnsFromCharts => '차트에서 열 가져오기';
 
   @override
-  String get caseSheetBuild => 'Build';
+  String get caseSheetBuild => '빌드';
 
   @override
-  String get caseSheetImportCsv => 'Import CSV';
+  String get caseSheetImportCsv => 'CSV 가져오기';
 
   @override
   String get caseSheetCsvHint =>
-      'Paste CSV here. The first row names the columns.\nPrice history from a broker or Yahoo Finance works as is.';
+      '여기에 CSV를 붙여넣으세요. 첫 번째 행이 열 이름을 지정합니다.\n중개인 또는 Yahoo Finance의 가격 기록은 그대로 사용 가능합니다.';
 
   @override
-  String get caseSheetImport => 'Import';
+  String get caseSheetImport => '가져오기';
 
   @override
-  String get caseSheetImported => 'Imported sheet';
+  String get caseSheetImported => '가져온 시트';
 
   @override
-  String get caseSheetNewFromCharts => 'New sheet from charts';
+  String get caseSheetNewFromCharts => '차트에서 새 시트';
 
   @override
-  String get caseSheetBlank => 'Blank sheet';
+  String get caseSheetBlank => '빈 시트';
 
   @override
-  String get caseSheetConnectSource => 'Connect a source';
+  String get caseSheetConnectSource => '소스 연결';
 
   @override
-  String get caseSheetTemplateTooltip => 'Start from a template';
+  String get caseSheetTemplateTooltip => '템플릿에서 시작';
 
   @override
-  String get caseSheetTemplates => 'Templates';
+  String get caseSheetTemplates => '템플릿';
 
   @override
-  String get caseSheetTemplatePriceHistory => 'Price history';
+  String get caseSheetTemplatePriceHistory => '가격 기록';
 
   @override
-  String get caseSheetTemplateTradeLedger => 'Trade ledger';
+  String get caseSheetTemplateTradeLedger => '거래 원장';
 
   @override
-  String get caseSheetTemplateEventLog => 'Event log';
+  String get caseSheetTemplateEventLog => '이벤트 로그';
 
   @override
   String get caseSheetEmptyHint =>
-      'Spreadsheets live inside the case: tabulate your charts, track events, graph a column.';
+      '스프레드시트는 케이스 내에 있습니다: 차트를 표로 정리하고, 이벤트를 추적하고, 열을 그래프로 표시하세요.';
 
   @override
-  String get caseSheetConnectedSemantics => 'Connected sheet';
+  String get caseSheetConnectedSemantics => '연결된 시트';
 
   @override
-  String get caseSheetSemantics => 'Sheet';
+  String get caseSheetSemantics => '시트';
 
   @override
   String caseSheetRowsColumns(int rows, int columns) {
-    return '$rows rows · $columns columns';
+    return '$rows행 · $columns열';
   }
 
   @override
-  String get caseSheetYourLocation => 'Your location';
+  String get caseSheetYourLocation => '현재 위치';
 
   @override
-  String get caseSheetOk => 'OK';
+  String get caseSheetOk => '확인';
 
   @override
-  String get caseSheetSaved => 'Sheet saved';
+  String get caseSheetSaved => '시트 저장됨';
 
   @override
   String caseSheetRefreshed(int count) {
-    return 'Refreshed: $count rows';
+    return '갱신됨: $count행';
   }
 
   @override
   String caseSheetRefreshFailed(String error) {
-    return 'Could not refresh: $error';
+    return '갱신 실패: $error';
   }
 
   @override
   String caseSheetFilled(int count) {
-    return '$count filled';
+    return '$count개 채움';
   }
 
   @override
   String caseSheetStats(String sum, String avg, String min, String max) {
-    return 'Σ $sum · avg $avg · min $min · max $max';
+    return 'Σ $sum · 평균 $avg · 최소 $min · 최대 $max';
   }
 
   @override
-  String get caseSheetRefreshTooltip => 'Refresh from source';
+  String get caseSheetRefreshTooltip => '출처에서 새로고침';
 
   @override
-  String get caseSheetCopyCsvTooltip => 'Copy as CSV';
+  String get caseSheetCopyCsvTooltip => 'CSV로 복사';
 
   @override
-  String get caseSheetCopiedCsv => 'Copied as CSV';
+  String get caseSheetCopiedCsv => 'CSV로 복사됨';
 
   @override
-  String get caseSheetDeleteTooltip => 'Delete sheet';
+  String get caseSheetDeleteTooltip => '시트 삭제';
 
   @override
   String caseSheetConnectedTo(String host, String format) {
-    return 'Connected to $host ($format)';
+    return '$host ($format)에 연결됨';
   }
 
   @override
   String caseSheetFetchedAt(String time) {
-    return ' · fetched $time UTC';
+    return ' · $time UTC에 가져옴';
   }
 
   @override
   String caseSheetCastPlaceTooltip(String place) {
-    return 'Where charts are cast: $place';
+    return '차트 작성 장소: $place';
   }
 
   @override
-  String get caseSheetChartColumn => 'Chart';
+  String get caseSheetChartColumn => '차트';
 
   @override
   String caseSheetCellPrompt(String column, int number) {
-    return '$column · row $number';
+    return '$column · $number행';
   }
 
   @override
   String caseSheetCastTooltip(String date) {
-    return 'Cast $date as a chart';
+    return '$date을(를) 차트로 작성';
   }
 
   @override
-  String get caseSheetAddRow => 'Row';
+  String get caseSheetAddRow => '행';
 
   @override
-  String get caseSheetAddColumn => 'Column';
+  String get caseSheetAddColumn => '열';
 
   @override
-  String get caseSheetRemoveLastRow => 'Last row';
+  String get caseSheetRemoveLastRow => '마지막 행';
 
   @override
-  String get caseSheetColumnsHeading => 'Columns';
+  String get caseSheetColumnsHeading => '열';
 
   @override
-  String get caseSheetRenameColumn => 'Rename column';
+  String get caseSheetRenameColumn => '열 이름 변경';
 
   @override
-  String get caseSheetGraph => 'Graph';
+  String get caseSheetGraph => '그래프';
 
   @override
-  String get caseSheetModeBars => 'Bars';
+  String get caseSheetModeBars => '막대';
 
   @override
-  String get caseSheetModeLine => 'Line';
+  String get caseSheetModeLine => '선';
 
   @override
-  String get caseSheetModeCandles => 'Candles';
+  String get caseSheetModeCandles => '캔들';
 
   @override
-  String get caseSheetSkyEvents => 'Sky events';
+  String get caseSheetSkyEvents => '천문 현상';
 
   @override
-  String get caseSheetSkyStations => 'Stations';
+  String get caseSheetSkyStations => '정역점';
 
   @override
-  String get caseSheetSkyIngresses => 'Ingresses';
+  String get caseSheetSkyIngresses => '궁이동';
 
   @override
-  String get caseSheetSkyLunations => 'New & full Moons';
+  String get caseSheetSkyLunations => '신월 & 보름';
 
   @override
   String caseSheetSkyEventsInRange(int count) {
-    return 'Sky events in this range ($count)';
+    return '이 범위의 천문 현상 ($count)';
   }
 
   @override
   String caseSheetGraphCandles(String column) {
-    return 'Candlestick graph of $column';
+    return '$column 캔들스틱 그래프';
   }
 
   @override
   String caseSheetGraphLine(String column) {
-    return 'Line graph of $column';
+    return '$column 선 그래프';
   }
 
   @override
   String caseSheetGraphBars(String column) {
-    return 'Bar graph of $column';
+    return '$column 막대 그래프';
   }
 
   @override
@@ -2488,312 +2472,305 @@ class AppLocalizationsKo extends AppLocalizations {
     String last,
     String lastValue,
   ) {
-    return '$count periods, $rising closed higher than they opened. From $first at $firstValue to $last at $lastValue.';
+    return '$count개 기간, $rising개는 시가보다 종가가 높음. $first의 $firstValue에서 $last의 $lastValue까지.';
   }
 
   @override
   String caseSheetGraphSkyMarked(int count) {
-    return '$count sky events marked, listed below.';
+    return '$count개의 천문 현상이 표시됨, 아래에 나열됨.';
   }
 
   @override
-  String get caseFeedErrorUnreachable =>
-      'could not reach the address (offline, or the address is wrong)';
+  String get caseFeedErrorUnreachable => '주소에 연결할 수 없음 (오프라인 또는 주소가 잘못됨)';
 
   @override
-  String get caseFeedErrorTimeout => 'the source took too long to answer';
+  String get caseFeedErrorTimeout => '소스 응답 시간이 너무 오래 걸림';
 
   @override
-  String get caseFeedErrorScheme => 'Enter an address starting with https://';
+  String get caseFeedErrorScheme => 'https://로 시작하는 주소를 입력하세요';
 
   @override
   String caseFeedErrorStatus(String status) {
-    return 'The source answered $status';
+    return '소스가 $status로 응답했습니다';
   }
 
   @override
-  String get caseFeedErrorTooLarge => 'The source is larger than 20 MB';
+  String get caseFeedErrorTooLarge => '소스가 20 MB보다 큽니다';
 
   @override
-  String get caseFeedErrorEmpty => 'The source is empty';
+  String get caseFeedErrorEmpty => '소스가 비어 있습니다';
 
   @override
-  String get caseFeedErrorNoItems =>
-      'No items found: is this an RSS or Atom feed?';
+  String get caseFeedErrorNoItems => '아이템을 찾을 수 없습니다: RSS 또는 Atom 피드입니까?';
 
   @override
-  String get caseFeedErrorNoRecords => 'No list of records found in the JSON';
+  String get caseFeedErrorNoRecords => 'JSON에서 레코드 목록을 찾을 수 없습니다';
 
   @override
-  String get caseFeedFormatCsv => 'CSV table';
+  String get caseFeedFormatCsv => 'CSV 테이블';
 
   @override
-  String get caseFeedFormatRss => 'RSS / Atom feed';
+  String get caseFeedFormatRss => 'RSS / Atom 피드';
 
   @override
-  String get caseFeedExampleAlphaName => 'Daily prices (Alpha Vantage, CSV)';
+  String get caseFeedExampleAlphaName => '일일 가격 (Alpha Vantage, CSV)';
 
   @override
   String get caseFeedExampleAlphaHelp =>
-      'The demo key only serves IBM. Get a free key at alphavantage.co, then change symbol= and apikey=. Columns arrive as timestamp, open, high, low, close, volume, so candles and sky events work at once.';
+      '데모 키는 IBM만 제공합니다. alphavantage.co에서 무료 키를 받은 후 symbol=과 apikey=를 변경하세요. 열은 timestamp, open, high, low, close, volume 순으로 도착하므로 캔들과 천체 이벤트가 동시에 작동합니다.';
 
   @override
-  String get caseFeedExampleRssName => 'A news or blog feed (RSS)';
+  String get caseFeedExampleRssName => '뉴스 또는 블로그 피드 (RSS)';
 
   @override
   String get caseFeedExampleRssHelp =>
-      'Any RSS or Atom address (blogs, podcasts, news, YouTube channels). Each item becomes a dated row.';
+      '모든 RSS 또는 Atom 주소 (블로그, 팟캐스트, 뉴스, YouTube 채널). 각 항목이 날짜가 있는 행이 됩니다.';
 
   @override
-  String get caseFeedExampleJsonName => 'A JSON API';
+  String get caseFeedExampleJsonName => 'JSON API';
 
   @override
   String get caseFeedExampleJsonHelp =>
-      'A list of records, or [[timestamp, value], …] pairs; timestamps become dates.';
+      '레코드 목록 또는 [[timestamp, value], …] 쌍; 타임스탬프가 날짜가 됩니다.';
 
   @override
   String get caseSourceIntro =>
-      'A connected sheet loads its rows from an address on the internet and refreshes when you tap Refresh. PARABOLA contacts only the address you enter, and only when you connect or refresh. Anything with dates can be graphed and overlaid with stations, ingresses and lunations.';
+      '연결된 시트는 인터넷 주소에서 행을 불러오고 새로고침을 탭할 때 갱신됩니다. PARABOLA는 입력한 주소에만, 연결하거나 새로고침할 때만 접속합니다. 날짜가 있는 모든 것은 그래프로 그릴 수 있고 스테이션, 인그레스, 루네이션과 오버레이할 수 있습니다.';
 
   @override
-  String get caseSourceAddress => 'Address (https://…)';
+  String get caseSourceAddress => '주소 (https://…)';
 
   @override
-  String get caseSourceSheetName => 'Sheet name (optional)';
+  String get caseSourceSheetName => '시트 이름 (선택 사항)';
 
   @override
-  String get caseSourceDetectFormat => 'Detect format';
+  String get caseSourceDetectFormat => '형식 감지';
 
   @override
   String caseSourceConnectFailed(String error) {
-    return 'Could not connect: $error';
+    return '연결할 수 없습니다: $error';
   }
 
   @override
-  String get caseSourceExamples => 'Examples';
+  String get caseSourceExamples => '예시';
 
   @override
-  String get caseSourceUse => 'Use';
+  String get caseSourceUse => '사용';
 
   @override
   String get caseSourceOwnData =>
-      'Your own data: any address that returns CSV works — a published Google Sheet (File → Share → Publish to web → CSV), a broker or exchange export link, a file on your own server. Addresses that need a login or an API key in a header aren\'t supported; keys passed in the address are.';
+      '자체 데이터: CSV를 반환하는 모든 주소 (게시된 Google 시트 (파일 → 공유 → 웹에 게시 → CSV), 중개인 또는 거래소 내보내기 링크, 자체 서버의 파일). 로그인이나 헤더에 API 키가 필요한 주소는 지원되지 않으며, 주소에 전달된 키는 가능합니다.';
 
   @override
-  String get caseSourceConnect => 'Connect';
+  String get caseSourceConnect => '연결';
 
   @override
-  String get toolKbFactoidTextHint =>
-      'Historical definition, geometric formula, or study note...';
+  String get toolKbFactoidTextHint => '역사적 정의, 기하 공식, 또는 학습 노트...';
 
   @override
-  String get toolKbArticleBodyHint =>
-      'Document definitions, formulas, primary historical citations, or observation notes...';
+  String get toolKbArticleBodyHint => '정의, 공식, 주요 역사 인용, 또는 관찰 노트를 문서화하세요...';
 
   @override
   String toolLibNoArchiveUrl(Object title) {
-    return 'No external archival URL registered for $title.';
+    return '$title에 등록된 외부 보관 URL이 없습니다.';
   }
 
   @override
   String toolLibOpenedArchiveRef(Object title) {
-    return 'Opened archival reference for \"$title\" in browser.';
+    return '브라우저에서 \"$title\"에 대한 보관 참조를 열었습니다.';
   }
 
   @override
   String toolLibBrowserFailed(Object url) {
-    return 'Could not launch external browser for $url.';
+    return '$url에 대한 외부 브라우저를 시작할 수 없습니다.';
   }
 
   @override
-  String get toolLibViewerEpub => 'EPUB Reader';
+  String get toolLibViewerEpub => 'EPUB 리더';
 
   @override
-  String get toolLibViewerPdf => 'PDF / Drive Viewer';
+  String get toolLibViewerPdf => 'PDF / 드라이브 뷰어';
 
   @override
-  String get toolLibViewerBrowser => 'System Browser';
+  String get toolLibViewerBrowser => '시스템 브라우저';
 
   @override
   String toolLibOpenedIn(Object title, Object author, Object viewer) {
-    return 'Opened \"$title\" ($author) in $viewer.';
+    return '$viewer에서 \"$title\" ($author)을(를) 열었습니다.';
   }
 
   @override
   String toolLibOpenedIaRecord(Object title) {
-    return 'Opened Internet Archive record for \"$title\" in browser.';
+    return '브라우저에서 \"$title\"에 대한 인터넷 아카이브 레코드를 열었습니다.';
   }
 
   @override
   String toolLibNoViewer(Object title, Object path) {
-    return 'No configured ebook, PDF, or browser viewer handled \"$title\" (staged at $path).';
+    return '\"$title\" (경로: $path에 스테이징됨)을(를) 처리할 구성된 전자책, PDF, 또는 브라우저 뷰어가 없습니다.';
   }
 
   @override
   String toolLibIntro(Object count) {
-    return 'Opens directly in your configured ebook reader, Google Drive / PDF viewer, or desktop browser ($count offline EPUBs bundled).';
+    return '구성된 전자책 리더, Google Drive / PDF 뷰어, 또는 데스크톱 브라우저에서 직접 엽니다 (오프라인 EPUB $count개 포함).';
   }
 
   @override
   String toolLibEditionLicense(Object edition, Object license) {
-    return 'Edition & License: $edition ($license)';
+    return '판본 & 라이선스: $edition ($license)';
   }
 
   @override
-  String get toolLibOpenInViewer => 'Open in Viewer';
+  String get toolLibOpenInViewer => '뷰어에서 열기';
 
   @override
-  String get toolLibOpenArchive => 'Open Archive';
+  String get toolLibOpenArchive => '보관 열기';
 
   @override
-  String get toolLibOfflineEpub => 'OFFLINE EPUB';
+  String get toolLibOfflineEpub => '오프라인 EPUB';
 
   @override
-  String get toolLibCatalogRef => 'CATALOG REF';
+  String get toolLibCatalogRef => '카탈로그 참조';
 
   @override
-  String get toolLibClassical => 'Classical';
+  String get toolLibClassical => '고전';
 
   @override
-  String get toolLibJyotishSidereal => 'Jyotish & Sidereal';
+  String get toolLibJyotishSidereal => '조티쉬 & 시데리얼';
 
   @override
-  String get toolLibHellenistic => 'Hellenistic';
+  String get toolLibHellenistic => '헬레니즘';
 
   @override
-  String get toolLibMedievalRen => 'Medieval & Ren.';
+  String get toolLibMedievalRen => '중세 & 르네상스';
 
   @override
-  String get toolLibAstronomy => 'Astronomy';
+  String get toolLibAstronomy => '천문학';
 
   @override
-  String get toolLibEarlyModern => 'Early Modern';
+  String get toolLibEarlyModern => '근대 초기';
 
   @override
-  String get toolLibFormatAuto => 'Auto';
+  String get toolLibFormatAuto => '자동';
 
   @override
-  String get toolLibFormatBrowserHtml => 'Browser HTML';
+  String get toolLibFormatBrowserHtml => '브라우저 HTML';
 
   @override
-  String get toolKbAddFactoidTitle => 'Add Factoid or Note';
+  String get toolKbAddFactoidTitle => '팩트 또는 메모 추가';
 
   @override
   String get toolKbAddFactoidIntro =>
-      'Tag this note under a tradition lens so users can filter by it.';
+      '전통 관점으로 이 메모에 태그를 지정하여 사용자가 필터링할 수 있도록 하세요.';
 
   @override
-  String get toolKbCustomTradLabel => 'Or Custom Tradition Tag (optional)';
+  String get toolKbCustomTradLabel => '또는 사용자 정의 전통 태그 (선택 사항)';
 
   @override
-  String get toolKbCustomTradHint => 'e.g. horary, electional';
+  String get toolKbCustomTradHint => '예: 호라리, 일렉셔널';
 
   @override
-  String get toolKbTermLabel => 'Term / Header (optional)';
+  String get toolKbTermLabel => '용어 / 헤더 (선택 사항)';
 
   @override
-  String get toolKbTermHint => 'e.g. Almuten, Nakshatra Lord, 90° Axis';
+  String get toolKbTermHint => '예: 알무텐, 나크샤트라 주재성, 90° 축';
 
   @override
-  String get toolKbFactoidTextLabel => 'Factoid / Knowledge Note *';
+  String get toolKbFactoidTextLabel => '팩트 / 지식 메모 *';
 
   @override
-  String get toolKbTagsLabel => 'Tags (comma separated)';
+  String get toolKbTagsLabel => '태그 (쉼표로 구분)';
 
   @override
-  String get toolKbTagsHint => 'research, historical';
+  String get toolKbTagsHint => '연구, 역사적';
 
   @override
-  String get toolKbSaveFactoid => 'Save Factoid';
+  String get toolKbSaveFactoid => '팩트 저장';
 
   @override
-  String get toolKbEditEntryTitle => 'Edit Knowledgebase Entry';
+  String get toolKbEditEntryTitle => '지식 베이스 항목 편집';
 
   @override
-  String get toolKbContributeTitle => 'Contribute to Knowledgebase';
+  String get toolKbContributeTitle => '지식 베이스에 기여하기';
 
   @override
   String get toolKbStoredInVault =>
-      'Stored in your Vault (knowledge_user.json) and included automatically in all PARABOLA backups.';
+      '보관함(knowledge_user.json)에 저장되며 모든 PARABOLA 백업에 자동으로 포함됩니다.';
 
   @override
-  String get toolKbSymbolLabel => 'Sym';
+  String get toolKbSymbolLabel => '기호';
 
   @override
-  String get toolKbCustomTitleLabel => 'Custom Title *';
+  String get toolKbCustomTitleLabel => '사용자 정의 제목 *';
 
   @override
-  String get toolKbCustomTitleHint => 'e.g. Egyptian Bounds / Profection Notes';
+  String get toolKbCustomTitleHint => '예: 이집트 경계 / 프로펙션 메모';
 
   @override
-  String get toolKbSubtitleLabel => 'Subtitle (optional)';
+  String get toolKbSubtitleLabel => '부제목 (선택 사항)';
 
   @override
-  String get toolKbSubtitleHint => 'Short summary line';
+  String get toolKbSubtitleHint => '짧은 요약 줄';
 
   @override
-  String get toolKbCategoryHeading => 'CATEGORY';
+  String get toolKbCategoryHeading => '카테고리';
 
   @override
-  String get toolKbLensesHeading => 'TRADITION LENSES (SELECT ALL THAT APPLY)';
+  String get toolKbLensesHeading => '전통 렌즈 (해당되는 모든 항목 선택)';
 
   @override
-  String get toolKbCustomTradsLabel =>
-      'Custom Tradition Tag(s) (optional, comma-separated)';
+  String get toolKbCustomTradsLabel => '사용자 정의 전통 태그 (선택 사항, 쉼표로 구분)';
 
   @override
-  String get toolKbCustomTradsHint => 'e.g. horary, electional, cosmobiology';
+  String get toolKbCustomTradsHint => '예: 호라리, 일렉셔널, 코스모바이올로지';
 
   @override
-  String get toolKbKeywordsLabel => 'Keywords / Custom Tags (comma-separated)';
+  String get toolKbKeywordsLabel => '키워드 / 사용자 정의 태그 (쉼표로 구분)';
 
   @override
-  String get toolKbKeywordsHint => 'e.g. dignity, reception, midterm';
+  String get toolKbKeywordsHint => '예: 위엄, 수신, 중기점';
 
   @override
-  String get toolKbArticleBodyLabel => 'Article Content / Notes *';
+  String get toolKbArticleBodyLabel => '기사 내용 / 메모 *';
 
   @override
-  String get toolKbStudyNotesLabel => 'Study / Reference Notes (optional)';
+  String get toolKbStudyNotesLabel => '학습 / 참고 메모 (선택 사항)';
 
   @override
-  String get toolKbTitleBodyRequired =>
-      'Title and article content are required.';
+  String get toolKbTitleBodyRequired => '제목과 기사 내용은 필수입니다.';
 
   @override
-  String get toolKbUpdateEntry => 'Update Entry';
+  String get toolKbUpdateEntry => '항목 업데이트';
 
   @override
-  String get toolKbSaveContribution => 'Save Contribution';
+  String get toolKbSaveContribution => '기여 저장';
 
   @override
-  String get toolLibTitle =>
-      'Public-Domain Classical, Jyotish & Sidereal Library';
+  String get toolLibTitle => '퍼블릭 도메인 고전, 조티쉬 & 시데리얼 라이브러리';
 
   @override
-  String get toolLibViewerHeading => 'VIEWER:';
+  String get toolLibViewerHeading => '뷰어:';
 
   @override
-  String get toolLibMenuTooltip => 'Viewer Format & Share Options';
+  String get toolLibMenuTooltip => '뷰어 형식 및 공유 옵션';
 
   @override
-  String get toolLibOpenAsEpub => 'Open as EPUB (Ebook App)';
+  String get toolLibOpenAsEpub => 'EPUB으로 열기 (전자책 앱)';
 
   @override
-  String get toolLibOpenAsPdf => 'Open as PDF (Google Drive / Preview)';
+  String get toolLibOpenAsPdf => 'PDF로 열기 (Google Drive / 미리보기)';
 
   @override
-  String get toolLibOpenInBrowser => 'Open in Browser (HTML)';
+  String get toolLibOpenInBrowser => '브라우저에서 열기 (HTML)';
 
   @override
-  String get toolLibShareEpub => 'Share / Send EPUB File';
+  String get toolLibShareEpub => 'EPUB 파일 공유 / 전송';
 
   @override
-  String get toolLibOpenArchiveOrg => 'Open Archive.org Source Page';
+  String get toolLibOpenArchiveOrg => 'Archive.org 소스 페이지 열기';
 
   @override
   String chartHouseN(String n) {
-    return 'House $n';
+    return '$n 하우스';
   }
 
   @override
@@ -2827,11 +2804,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chartStageWideDisplay => 'WIDE DISPLAY';
 
   @override
-  String get chartStageClosePreview => 'Close Preview';
+  String get chartStageClosePreview => '미리보기 닫기';
 
   @override
-  String get chartStageZrEmpty =>
-      'Select a chart with location & birth time to display L1 Zodiacal Releasing chapters.';
+  String get chartStageZrEmpty => '위치와 출생 시간이 있는 차트를 선택하여 L1 점성적 방출 장을 표시하세요.';
 
   @override
   String chartStageSpotlight(String name) {
@@ -2839,1585 +2815,1562 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get chartStagePlanetaryPositions => 'PLANETARY POSITIONS';
+  String get chartStagePlanetaryPositions => '행성 위치';
 
   @override
   String chartStageGeometryReady(String where) {
-    return 'Chart geometry ready ($where) • Adjust via phone remote.';
+    return '차트 기하학 준비 완료 ($where) • 전화 리모컨으로 조정하세요.';
   }
 
   @override
-  String get chartStageHouseless => 'Houseless';
+  String get chartStageHouseless => '하우스 없음';
 
   @override
-  String get chartStageBody => 'Body';
+  String get chartStageBody => '천체';
 
   @override
-  String get chartStageKeyAspects => 'KEY ASPECTS';
+  String get chartStageKeyAspects => '주요 아스펙트';
 
   @override
-  String get chartStageHermeticLots => 'HERMETIC LOTS';
+  String get chartStageHermeticLots => '헤르메틱 로트';
 
   @override
-  String get chartStageNoBirthplace => 'No birthplace (sky only)';
+  String get chartStageNoBirthplace => '출생지 없음 (하늘만)';
 
   @override
-  String get chartStageSkyRightNow => 'The sky right now';
+  String get chartStageSkyRightNow => '지금의 하늘';
 
   @override
   String get chartStagePaused => 'PAUSED';
 
   @override
-  String get chartStageSwitchViewsHint => '← → on your phone to switch views';
+  String get chartStageSwitchViewsHint => '전화기에서 ← →로 뷰 전환';
 
   @override
-  String get chartStageBigSun => 'SUN';
+  String get chartStageBigSun => '태양';
 
   @override
-  String get chartStageBigMoon => 'MOON';
+  String get chartStageBigMoon => '달';
 
   @override
-  String get chartStageBigRising => 'RISING';
+  String get chartStageBigRising => 'ASC';
 
   @override
-  String get chartStagePlanets => 'PLANETS';
+  String get chartStagePlanets => '행성';
 
   @override
-  String get chartStageTightestAspects => 'TIGHTEST ASPECTS';
+  String get chartStageTightestAspects => '가장 좁은 아스펙트';
 
   @override
-  String get chartStageTvChart => 'Chart';
+  String get chartStageTvChart => '차트';
 
   @override
-  String get chartStageTvGlobe => 'Globe';
+  String get chartStageTvGlobe => '글로브';
 
   @override
-  String get chartStageTvNightSky => 'Night Sky';
+  String get chartStageTvNightSky => '야간 하늘';
 
   @override
-  String get chartStageTvOrrery => 'Orrery';
+  String get chartStageTvOrrery => '오러리';
 
   @override
-  String get chartStageTvReleasing => 'Releasing';
+  String get chartStageTvReleasing => '방출';
 
   @override
   String shellExportSavedLocally(String path) {
-    return 'Saved locally -> $path';
+    return '로컬에 저장됨 -> $path';
   }
 
   @override
   String shellExportLocalSaveFailed(String error) {
-    return 'Local save failed: $error';
+    return '로컬 저장 실패: $error';
   }
 
   @override
-  String get shellConnectGoogleDrive => 'Connect Google Drive';
+  String get shellConnectGoogleDrive => 'Google Drive 연결';
 
   @override
   String get shellConnectGoogleDriveBody =>
-      'Sign in to Google Drive in Vault Backup & Sync to upload exported files directly into your \"PARABOLA Exports\" folder.';
+      'Vault Backup & Sync에서 Google Drive에 로그인하여 내보낸 파일을 \"PARABOLA Exports\" 폴더에 직접 업로드하세요.';
 
   @override
-  String get shellOpenCloudSync => 'Open Cloud Sync';
+  String get shellOpenCloudSync => '클라우드 동기화 열기';
 
   @override
   String shellUploadedToDrive(String file) {
-    return 'Uploaded to Google Drive -> $file';
+    return 'Google Drive에 업로드됨 -> $file';
   }
 
   @override
   String shellDriveUploadFailed(String error) {
-    return 'Google Drive upload failed: $error';
+    return 'Google Drive 업로드 실패: $error';
   }
 
   @override
   String shellShareOpened(String file) {
-    return 'Opened share sheet for $file';
+    return '$file 공유 시트 열림';
   }
 
   @override
-  String get shellShareUnavailable => 'Share unavailable on this platform.';
+  String get shellShareUnavailable => '이 플랫폼에서는 공유를 사용할 수 없습니다.';
 
   @override
   String shellShareFailed(String error) {
-    return 'Share failed: $error';
+    return '공유 실패: $error';
   }
 
   @override
   String shellSentToPeer(String message) {
-    return 'Sent to peer -> $message';
+    return '피어 전송 -> $message';
   }
 
   @override
-  String get shellDelivered => 'Delivered';
+  String get shellDelivered => '전송 완료';
 
   @override
   String shellLanDeliveryFailed(String error) {
-    return 'LAN delivery failed: $error';
+    return 'LAN 전송 실패: $error';
   }
 
   @override
-  String get shellExportSendTitle => 'Export & Send Document';
+  String get shellExportSendTitle => '문서 내보내기 및 전송';
 
   @override
-  String get shellExportFormatHeading => 'Format (CLI Parity)';
+  String get shellExportFormatHeading => '형식 (CLI Parity)';
 
   @override
-  String get shellFormatText => 'Text';
+  String get shellFormatText => '텍스트';
 
   @override
-  String get shellSaveLocally => 'Save Locally';
+  String get shellSaveLocally => '로컬에 저장';
 
   @override
-  String get shellExportToDrive => 'Export to Google Drive';
+  String get shellExportToDrive => 'Google Drive로 내보내기';
 
   @override
-  String get shellConnectExportToDrive => 'Connect & Export to Drive';
+  String get shellConnectExportToDrive => '연결 및 Drive로 내보내기';
 
   @override
-  String get shellShare => 'Share';
+  String get shellShare => '공유';
 
   @override
-  String get shellSendToPairedHeading => 'Send to Paired Desktop / LAN Device';
+  String get shellSendToPairedHeading => '연결된 데스크톱 / LAN 장치로 전송';
 
   @override
-  String get shellPairManage => 'Pair / Manage';
+  String get shellPairManage => '연결 / 관리';
 
   @override
   String get shellNoPairedPeers =>
-      'No paired PARABOLA instances yet. Tap \"Pair / Manage\" to intentionally pair with desktop over LAN WebSocket.';
+      '아직 연결된 PARABOLA 인스턴스가 없습니다. \"연결 / 관리\"를 탭하여 LAN WebSocket을 통해 데스크톱과 의도적으로 연결하세요.';
 
   @override
-  String get shellDestinationDevice => 'Destination Paired Device';
+  String get shellDestinationDevice => '대상 연결 장치';
 
   @override
-  String get shellOpenImmediately => 'Open immediately on destination screen';
+  String get shellOpenImmediately => '대상 화면에서 즉시 열기';
 
   @override
-  String get shellOpenOnPairedNow => 'Open on Paired Device Now';
+  String get shellOpenOnPairedNow => '연결된 장치에서 지금 열기';
 
   @override
-  String get shellSendToPaired => 'Send to Paired Device';
+  String get shellSendToPaired => '연결된 장치로 전송';
 
   @override
-  String get featMwModeNatal => 'Natal';
+  String get featMwModeNatal => '태생';
 
   @override
-  String get featMwModeTransits => 'Transits';
+  String get featMwModeTransits => '행성運行';
 
   @override
-  String get featMwModeProgressed => 'Progressed';
+  String get featMwModeProgressed => '진행';
 
   @override
-  String get featMwModeSolarReturn => 'Solar Return';
+  String get featMwModeSolarReturn => '태양회귀';
 
   @override
-  String get featMwHereNow => 'Here & Now';
+  String get featMwHereNow => '여기 & 지금';
 
   @override
   String featMwNotCast(Object chart, Object mode, Object date) {
-    return '$chart, $mode wheel, $date. Not cast yet.';
+    return '$chart, $mode 휠, $date. 아직 작성되지 않음.';
   }
 
   @override
   String featMwSummary(Object chart, Object mode, Object date, Object parts) {
-    return '$chart, $mode wheel for $date. $parts. Double tap to open in the full chart view.';
+    return '$chart, $mode 휠, $date 기준. $parts. 전체 차트 보기를 열려면 두 번 탭하세요.';
   }
 
   @override
   String featMwSolarReturnTitle(Object chart) {
-    return '$chart — Solar Return';
+    return '$chart — 태양회귀';
   }
 
   @override
-  String get featMwTitle => 'Multi-Wheel';
+  String get featMwTitle => '멀티휠';
 
   @override
   String featMwWheels(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count wheels',
-      one: '1 wheel',
+      other: '$count개 휠',
+      one: '1개 휠',
     );
     return '$_temp0';
   }
 
   @override
   String featMwBackOne(Object unit) {
-    return 'Back one $unit';
+    return '$unit 뒤로';
   }
 
   @override
   String featMwForwardOne(Object unit) {
-    return 'Forward one $unit';
+    return '$unit 앞으로';
   }
 
   @override
-  String get featMwUnitHour => 'hour';
+  String get featMwUnitHour => '시간';
 
   @override
-  String get featMwUnitDay => 'day';
+  String get featMwUnitDay => '일';
 
   @override
-  String get featMwUnitMonth => 'month';
+  String get featMwUnitMonth => '개월';
 
   @override
-  String get featMwUnitYear => 'year';
+  String get featMwUnitYear => '년';
 
   @override
-  String get featMwHour => 'Hour';
+  String get featMwHour => '시간';
 
   @override
-  String get featMwDay => 'Day';
+  String get featMwDay => '일';
 
   @override
-  String get featMwMonth => 'Month';
+  String get featMwMonth => '월';
 
   @override
-  String get featMwYear => 'Year';
+  String get featMwYear => '년';
 
   @override
   String featMwSharedMoment(Object date) {
-    return 'Shared moment $date';
+    return '공유된 순간 $date';
   }
 
   @override
-  String get featNow => 'Now';
+  String get featNow => '현재';
 
   @override
-  String get featCasting => 'Casting…';
+  String get featCasting => '캐스팅 중…';
 
   @override
-  String get featEngineUnavailable => 'Engine unavailable';
+  String get featEngineUnavailable => '엔진을 사용할 수 없음';
 
   @override
   String setWsSavedSynced(String title) {
-    return 'Saved widget \"$title\" & synced OS timeline.';
+    return '위젯 \"$title\" 저장 및 OS 타임라인 동기화 완료.';
   }
 
   @override
   String setWsPinOpened(String size) {
-    return 'Launcher pin dialog opened for $size widget.';
+    return '$size 위젯 실행기 고정 대화 상자 열림.';
   }
 
   @override
   String get setWsPinUnsupported =>
-      'Launcher pinning not supported here — long-press home screen to add PARABOLA widget.';
+      '여기서 실행기 고정 지원 안 됨 — 홈 화면을 길게 눌러 PARABOLA 위젯 추가.';
 
   @override
-  String get setWsBodiesSheetTitle => 'Bodies on this widget';
+  String get setWsBodiesSheetTitle => '이 위젯의 천체';
 
   @override
-  String get setWsTabPresets => 'Presets';
+  String get setWsTabPresets => '프리셋';
 
   @override
-  String get setWsTabMine => 'My Widgets';
+  String get setWsTabMine => '내 위젯';
 
   @override
-  String get setWsTabCustom => 'Custom Builder';
+  String get setWsTabCustom => '커스텀 빌더';
 
   @override
-  String get setWsTabShare => 'Share & Install';
+  String get setWsTabShare => '공유 및 설치';
 
   @override
-  String get setWsTitle => 'OS Widgets & Custom Studio';
+  String get setWsTitle => 'OS 위젯 및 커스텀 스튜디오';
 
   @override
-  String get setWsSyncAllTooltip => 'Sync all timelines to OS';
+  String get setWsSyncAllTooltip => '모든 타임라인을 OS에 동기화';
 
   @override
   String setWsSyncedTo(String platform) {
-    return 'Widget timelines synced to $platform.';
+    return '위젯 타임라인이 $platform에 동기화됨.';
   }
 
   @override
   String setWsEvaluatedLocally(String platform) {
-    return 'Evaluated timelines locally ($platform).';
+    return '로컬에서 타임라인 평가됨 ($platform).';
   }
 
   @override
-  String get setWsSizeLockInline => 'Lock Inline';
+  String get setWsSizeLockInline => '인라인 고정';
 
   @override
-  String get setWsSizeLockRing => 'Lock Ring';
+  String get setWsSizeLockRing => '링 고정';
 
   @override
-  String get setWsSizeLockRect => 'Lock Rect';
+  String get setWsSizeLockRect => '직사각형 고정';
 
   @override
-  String get setWsSizeSmall => 'Small 2x2';
+  String get setWsSizeSmall => '작음 2x2';
 
   @override
-  String get setWsSizeMedium => 'Medium 4x2';
+  String get setWsSizeMedium => '중간 4x2';
 
   @override
-  String get setWsSizeLarge => 'Large 4x4';
+  String get setWsSizeLarge => '큼 4x4';
 
   @override
   String setWsFilterAll(int count) {
-    return 'All ($count)';
+    return '전체 ($count)';
   }
 
   @override
-  String get setWsTradVedic => 'VEDIC';
+  String get setWsTradVedic => '베다';
 
   @override
-  String get setWsTradTropical => 'TROPICAL';
+  String get setWsTradTropical => '트로피컬';
 
   @override
-  String get setWsTradHybrid => 'HYBRID';
+  String get setWsTradHybrid => '하이브리드';
 
   @override
-  String get setWsTradCustom => 'CUSTOM';
+  String get setWsTradCustom => '커스텀';
 
   @override
-  String get setWsSaveSync => 'Save & Sync';
+  String get setWsSaveSync => '저장 및 동기화';
 
   @override
-  String get setWsCard => 'Card';
+  String get setWsCard => '카드';
 
   @override
-  String get setWsNoSavedTitle => 'No Saved Widgets Yet';
+  String get setWsNoSavedTitle => '저장된 위젯 없음';
 
   @override
   String get setWsNoSavedBody =>
-      'Save any preset or craft your own mix of 26 Vedic/Tropical slots or PowerGlove formulas.';
+      '프리셋을 저장하거나 26개 베다/트로피컬 슬롯 또는 PowerGlove 공식으로 직접 만들어 보세요.';
 
   @override
-  String get setWsDeleteWidget => 'Delete widget';
+  String get setWsDeleteWidget => '위젯 삭제';
 
   @override
-  String get setWsDeleteSavedWidget => 'Delete saved widget';
+  String get setWsDeleteSavedWidget => '저장된 위젯 삭제';
 
   @override
   String setWsWallpaperLabel(String name) {
-    return 'Widget wallpaper: $name';
+    return '위젯 배경화면: $name';
   }
 
   @override
-  String get setWsWallpaperHeader => 'WALLPAPER';
+  String get setWsWallpaperHeader => '배경화면';
 
   @override
-  String get setWsTheme => 'Theme';
+  String get setWsTheme => '테마';
 
   @override
-  String get setWsModeSlots => 'No-Code Modular Slots';
+  String get setWsModeSlots => '노코드 모듈러 슬롯';
 
   @override
-  String get setWsModeFormula => 'Custom PowerGlove Formula';
+  String get setWsModeFormula => '커스텀 파워글러브 공식';
 
   @override
-  String get setWsWidgetTitle => 'Widget Title';
+  String get setWsWidgetTitle => '위젯 제목';
 
   @override
-  String get setWsPrivacyRedact => 'Redact Personal if Locked';
+  String get setWsPrivacyRedact => '잠금 시 개인정보 가림';
 
   @override
-  String get setWsPrivacyNatal => 'Show Linked Natal Always';
+  String get setWsPrivacyNatal => '연결된 출생도 항상 표시';
 
   @override
-  String get setWsPrivacySky => 'Sky Only';
+  String get setWsPrivacySky => '하늘만';
 
   @override
-  String get setWsLinkedCase => 'Optional Linked Case (Dasha / Transits / ZR)';
+  String get setWsLinkedCase => '선택 연결 케이스 (다샤 / 트랜짓 / ZR)';
 
   @override
-  String get setWsNoneSkyOnly => 'None (Sky Only)';
+  String get setWsNoneSkyOnly => '없음 (하늘만)';
 
   @override
   String setWsPickSlots(int count) {
-    return 'Pick up to 6 calculation metrics ($count/6 selected):';
+    return '최대 6개 계산 항목 선택 ($count/6 선택됨):';
   }
 
   @override
-  String get setWsBodies => 'Bodies';
+  String get setWsBodies => '천체';
 
   @override
-  String get setWsMidpoint => 'Midpoint';
+  String get setWsMidpoint => '중점';
 
   @override
-  String get setWsFormulaHeader =>
-      'Sandboxed PowerGlove Formula (max 512 evaluation steps, offline & deterministic):';
+  String get setWsFormulaHeader => '샌드박스 파워글러브 공식 (최대 512 평가 단계, 오프라인 및 결정론적):';
 
   @override
-  String get setWsEvaluateFormula => 'Evaluate Formula';
+  String get setWsEvaluateFormula => '공식 평가';
 
   @override
-  String get setWsLivePreview => 'LIVE PREVIEW';
+  String get setWsLivePreview => '라이브 미리보기';
 
   @override
-  String get setWsSaveCustom => 'Save Custom Widget & Sync OS';
+  String get setWsSaveCustom => '커스텀 위젯 저장 및 OS 동기화';
 
   @override
   String setWsCustomItem(String title) {
-    return 'Custom: $title';
+    return '커스텀: $title';
   }
 
   @override
-  String get setWsExportTarget => 'Widget to Export / Pin';
+  String get setWsExportTarget => '내보내기/고정할 위젯';
 
   @override
-  String get setWsShareCardHeader =>
-      'Social / Stories PNG Share Card (Offline Rasterizer)';
+  String get setWsShareCardHeader => '소셜/스토리 PNG 공유 카드 (오프라인 래스터라이저)';
 
   @override
-  String get setWsAspectStory => '9:16 Story';
+  String get setWsAspectStory => '9:16 스토리';
 
   @override
-  String get setWsAspectSquare => '1:1 Square';
+  String get setWsAspectSquare => '1:1 정사각형';
 
   @override
-  String get setWsAspectWide => '16:9 Wide';
+  String get setWsAspectWide => '16:9 와이드';
 
   @override
-  String get setWsRenderCard => 'Render Card PNG';
+  String get setWsRenderCard => '카드 PNG 렌더링';
 
   @override
-  String get setWsShareCard => 'Share / Save PNG';
+  String get setWsShareCard => 'PNG 공유/저장';
 
   @override
   String setWsPlatformInstall(String platform) {
-    return 'Platform Installation ($platform)';
+    return '플랫폼 설치 ($platform)';
   }
 
   @override
   String get setWsSupportsSummary =>
-      'Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.';
+      'Android AppWidgets (소형/중형/대형), iOS/macOS WidgetKit 앱 그룹, Windows 적응형 카드, Web <parabola-widget> 지원.';
 
   @override
-  String get setWsPinAndroidSmall => 'Pin Android Small';
+  String get setWsPinAndroidSmall => 'Android 소형 고정';
 
   @override
-  String get setWsPinMedium => 'Medium';
+  String get setWsPinMedium => '중형';
 
   @override
-  String get setWsPinLarge => 'Large';
+  String get setWsPinLarge => '대형';
 
   @override
-  String get setWsCopyAdaptive => 'Copy Windows 11 Adaptive Card v1.5 JSON';
+  String get setWsCopyAdaptive => 'Windows 11 적응형 카드 v1.5 JSON 복사';
 
   @override
-  String get setWsCopyAdaptiveTooltip => 'Copy Adaptive Card JSON';
+  String get setWsCopyAdaptiveTooltip => '적응형 카드 JSON 복사';
 
   @override
-  String get setWsCopiedAdaptive => 'Copied Adaptive Card v1.5 JSON.';
+  String get setWsCopiedAdaptive => '적응형 카드 v1.5 JSON 복사됨.';
 
   @override
-  String get setWsCopyEmbed => 'Copy Web <parabola-widget> Embed Snippet';
+  String get setWsCopyEmbed => 'Web <parabola-widget> 임베드 스니펫 복사';
 
   @override
-  String get setWsCopyEmbedTooltip => 'Copy HTML snippet';
+  String get setWsCopyEmbedTooltip => 'HTML 스니펫 복사';
 
   @override
-  String get setWsCopiedEmbed => 'Copied <parabola-widget> HTML snippet.';
+  String get setWsCopiedEmbed => '<parabola-widget> HTML 스니펫 복사됨.';
 
   @override
   String featLibResults(int count, String query) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results for \"$query\"',
-      one: '1 result for \"$query\"',
-      zero: 'No results for \"$query\"',
+      other: '$count개 결과 \"$query\"',
+      one: '결과 1개 \"$query\"',
+      zero: '결과 없음 \"$query\"',
     );
     return '$_temp0';
   }
 
   @override
   String featLibFirst200(Object query) {
-    return 'First 200 results for \"$query\"';
+    return '\"$query\" 결과 처음 200개';
   }
 
   @override
   String featLibDownloaded(Object title) {
-    return '$title downloaded';
+    return '$title 다운로드 완료';
   }
 
   @override
   String featLibDownloadFailed(Object error) {
-    return 'Download failed: $error';
+    return '다운로드 실패: $error';
   }
 
   @override
   String featLibDownloadOfFailed(Object title) {
-    return 'Download of $title failed';
+    return '$title 다운로드 실패';
   }
 
   @override
   String featLibRemoved(Object title) {
-    return '$title removed';
+    return '$title 제거됨';
   }
 
   @override
-  String get featLibTitle => 'Resource Library';
+  String get featLibTitle => '자료 라이브러리';
 
   @override
-  String get featLibSearchLabel => 'Search all downloaded texts';
+  String get featLibSearchLabel => '다운로드한 모든 텍스트 검색';
 
   @override
-  String get featSearch => 'Search';
+  String get featSearch => '검색';
 
   @override
   String get featLibIntro =>
-      'Classic texts in the public domain. Downloads come straight from Project Gutenberg or the Internet Archive into this device; nothing passes through PARABOLA.';
+      '퍼블릭 도메인의 고전 텍스트입니다. 다운로드는 Project Gutenberg 또는 Internet Archive에서 이 기기로 직접 이루어지며, PARABOLA를 거치지 않습니다.';
 
   @override
   String featLibByline(Object author, Object translator) {
-    return '$author, trans. $translator';
+    return '$author, 번역: $translator';
   }
 
   @override
-  String get featLibLicencePg =>
-      'Public domain in the USA (Project Gutenberg).';
+  String get featLibLicencePg => '미국 퍼블릭 도메인 (Project Gutenberg).';
 
   @override
   String get featLibLicenceIa =>
-      'Published before 1929: public domain in the USA. OCR text from the scan; expect typos.';
+      '1929년 이전에 출판됨: 미국 퍼블릭 도메인. 스캔 이미지의 OCR 텍스트이며 오타가 있을 수 있습니다.';
 
   @override
-  String get featLibDownloadedState => 'Downloaded';
+  String get featLibDownloadedState => '다운로드됨';
 
   @override
-  String get featLibRead => 'Read';
+  String get featLibRead => '읽기';
 
   @override
-  String get featLibRemove => 'Remove';
+  String get featLibRemove => '제거';
 
   @override
-  String get featLibDownloading => 'Downloading…';
+  String get featLibDownloading => '다운로드 중…';
 
   @override
   String featLibDownload(Object size) {
-    return 'Download ($size)';
+    return '다운로드 ($size)';
   }
 
   @override
-  String get featLibFrontMatter => 'Front matter';
+  String get featLibFrontMatter => '머리말';
 
   @override
   String featLibPart(Object n) {
-    return 'Part $n';
+    return '파트 $n';
   }
 
   @override
-  String get featLibBookmarkAdded => 'Bookmark added';
+  String get featLibBookmarkAdded => '북마크 추가됨';
 
   @override
-  String get featLibBookmarkRemoved => 'Bookmark removed';
+  String get featLibBookmarkRemoved => '북마크 제거됨';
 
   @override
-  String get featLibCitationCopied => 'Citation copied';
+  String get featLibCitationCopied => '인용 복사됨';
 
   @override
-  String get featLibBookmarks => 'Bookmarks';
+  String get featLibBookmarks => '북마크';
 
   @override
-  String get featLibContents => 'Contents';
+  String get featLibContents => '목차';
 
   @override
-  String get featLibBookmarked => 'Bookmarked';
+  String get featLibBookmarked => '북마크됨';
 
   @override
-  String get featLibCurrent => 'Current';
+  String get featLibCurrent => '현재';
 
   @override
-  String get featLibNotDownloaded => 'This text is not downloaded.';
+  String get featLibNotDownloaded => '이 텍스트는 다운로드되지 않았습니다.';
 
   @override
-  String get featLibContentsTooltip => 'Contents and bookmarks';
+  String get featLibContentsTooltip => '목차 및 북마크';
 
   @override
-  String get featLibRemoveBookmark => 'Remove bookmark';
+  String get featLibRemoveBookmark => '북마크 제거';
 
   @override
-  String get featLibBookmarkSection => 'Bookmark this section';
+  String get featLibBookmarkSection => '이 섹션 북마크하기';
 
   @override
-  String get featLibSmallerText => 'Smaller text';
+  String get featLibSmallerText => '텍스트 작게';
 
   @override
-  String get featLibLargerText => 'Larger text';
+  String get featLibLargerText => '텍스트 크게';
 
   @override
-  String get featLibCopyCitation => 'Copy citation';
+  String get featLibCopyCitation => '인용 복사';
 
   @override
   String featLibSectionOf(int n, int total) {
-    return 'Section $n of $total';
+    return '섹션 $n / $total';
   }
 
   @override
-  String get featLibShowFromStart => 'Show from the start of this section';
+  String get featLibShowFromStart => '섹션 시작부터 표시';
 
   @override
-  String get featLibPrevSection => 'Previous section';
+  String get featLibPrevSection => '이전 섹션';
 
   @override
-  String get featLibNextSection => 'Next section';
+  String get featLibNextSection => '다음 섹션';
 
   @override
-  String get chartActualSkyUnavailable =>
-      'The actual sky is not available for this chart.';
+  String get chartActualSkyUnavailable => '이 차트에 대한 실제 하늘을 사용할 수 없습니다.';
 
   @override
   String chartDashaAlertsSubscribed(String system) {
-    return 'Subscribed to $system Dasha alerts for this chart.';
+    return '이 차트에 대한 $system 다샤 알림을 구독했습니다.';
   }
 
   @override
-  String get chartDashaAlertsUnsubscribed =>
-      'Unsubscribed from Dasha alerts for this chart.';
+  String get chartDashaAlertsUnsubscribed => '이 차트에 대한 다샤 알림 구독을 취소했습니다.';
 
   @override
   String chartDashaAlertsError(String error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return '다샤 알림 구독을 업데이트할 수 없습니다: $error';
   }
 
   @override
   String chartOuterRingAdded(String utc) {
-    return 'Added $utc as outer transit ring on original chart';
+    return '원본 차트에 외부 통과 고리 $utc 추가됨';
   }
 
   @override
-  String get chartSaved => 'Saved';
+  String get chartSaved => '저장됨';
 
   @override
   String chartOuterRingSaved(String label) {
-    return 'Saved outer transit ring \"$label\" to Case';
+    return '외부 통과 고리 \"$label\"을(를) Case에 저장함';
   }
 
   @override
   String chartVargaSaved(String varga) {
-    return 'Saved $varga to chart';
+    return '$varga 차트에 저장됨';
   }
 
   @override
-  String get chartOpenDesktopWindow => 'Open in New Desktop Window';
+  String get chartOpenDesktopWindow => '새 데스크톱 창에서 열기';
 
   @override
-  String get chartSpokenBriefingTooltip =>
-      'Spoken Chart Briefing & Clock-Face Wheel';
+  String get chartSpokenBriefingTooltip => '음성 차트 브리핑 & 시계 얼굴 휠';
 
   @override
-  String get chartCastTooltip => 'Cast / Wide TV Stage';
+  String get chartCastTooltip => '캐스트 / 와이드 TV 스테이지';
 
   @override
-  String get chartTechniquesTooltip => 'Astrological Techniques';
+  String get chartTechniquesTooltip => '점성술 기법';
 
   @override
-  String get chartTechZr => 'Zodiacal Releasing';
+  String get chartTechZr => '조디악 릴리징';
 
   @override
-  String get chartTechDashas => 'Vedic Dashas (Vimshottari)';
+  String get chartTechDashas => '베다 다샤 (빔쇼타리)';
 
   @override
-  String get chartTechAcg => 'Astrocartography';
+  String get chartTechAcg => '아스트로카토그래피';
 
   @override
-  String get chartTechLunations => 'Lunations & Eclipses';
+  String get chartTechLunations => '루네이션 & 일식/월식';
 
   @override
-  String get chartTechPlanetarium => 'Live Planetarium';
+  String get chartTechPlanetarium => '라이브 플라네타리움';
 
   @override
-  String get chartTechPatterns => 'Pattern & Aspect Search';
+  String get chartTechPatterns => '패턴 & 아스펙트 검색';
 
   @override
-  String get chartTechTimeline => 'Full Timeline Scrubber';
+  String get chartTechTimeline => '전체 타임라인 스크러버';
 
   @override
-  String get chartTechSidereal => 'Sidereal Observatory';
+  String get chartTechSidereal => '항성점 천문대';
 
   @override
-  String get chartTechYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get chartTechYearEphemeris => '연도 천문력 (최후의 수단)';
 
   @override
-  String get chartTechExport => 'Export / Send to Drive or LAN';
+  String get chartTechExport => '내보내기 / 드라이브 또는 LAN으로 전송';
 
   @override
-  String get chartTechHumanDesign => 'Human Design';
+  String get chartTechHumanDesign => '휴먼 디자인';
 
   @override
-  String get chartMoreMenuTooltip => 'Chart Style, Lenses & Options';
+  String get chartMoreMenuTooltip => '차트 스타일, 렌즈 및 옵션';
 
   @override
-  String get chartMenuWallpaper => 'Wallpaper & Frosted Glass';
+  String get chartMenuWallpaper => '배경화면 & 글래스 모피즘';
 
   @override
-  String get chartMenuContributeKb => 'Contribute to KB';
+  String get chartMenuContributeKb => 'KB에 기여하기';
 
   @override
-  String get chartMenuHideLots => 'Hide Lots (Fortune/Spirit)';
+  String get chartMenuHideLots => '로트 숨기기 (행운/정신)';
 
   @override
-  String get chartMenuShowLots => 'Show Lots (Fortune/Spirit)';
+  String get chartMenuShowLots => '로트 표시 (행운/정신)';
 
   @override
-  String get chartMenuHideArabicParts => 'Hide Arabic Parts Catalog';
+  String get chartMenuHideArabicParts => '아랍 파트 카탈로그 숨기기';
 
   @override
-  String get chartMenuShowArabicParts => 'Arabic Parts Catalog (150+)';
+  String get chartMenuShowArabicParts => '아랍 파트 카탈로그 (150+)';
 
   @override
-  String get chartMenuHideFixedStars => 'Hide Fixed Stars on Wheel';
+  String get chartMenuHideFixedStars => '휠의 고정별 숨기기';
 
   @override
-  String get chartMenuShowFixedStars => 'Show Fixed Stars on Wheel';
+  String get chartMenuShowFixedStars => '휠의 고정별 표시';
 
   @override
-  String get chartMenuHideMidpoints => 'Hide All Midpoints';
+  String get chartMenuHideMidpoints => '모든 미드포인트 숨기기';
 
   @override
-  String get chartMenuShowMidpoints => 'Show All Midpoints';
+  String get chartMenuShowMidpoints => '모든 미드포인트 표시';
 
   @override
-  String get chartMenuHideAspectLines => 'Hide Aspect Lines';
+  String get chartMenuHideAspectLines => '아스펙트 라인 숨기기';
 
   @override
-  String get chartMenuShowAspectLines => 'Show Aspect Lines';
+  String get chartMenuShowAspectLines => '아스펙트 라인 표시';
 
   @override
-  String get chartHideTransits => 'Hide Transits';
+  String get chartHideTransits => '행성運行 숨기기';
 
   @override
-  String get chartShowTransits => 'Show Transits';
+  String get chartShowTransits => '행성運行 표시';
 
   @override
-  String get chartMenuAddWoundRing => 'Add Wound as Outer Transit Ring';
+  String get chartMenuAddWoundRing => '외부 통과 링으로 상처 추가';
 
   @override
-  String get chartMenuSaveWound => 'Save Wound Chart to Case / Tab';
+  String get chartMenuSaveWound => '상처 차트를 케이스/탭에 저장';
 
   @override
-  String get chartMenuShareQr => 'Share via QR';
+  String get chartMenuShareQr => 'QR로 공유';
 
   @override
-  String get chartMenuHouseZodiac => 'House & Zodiac Settings';
+  String get chartMenuHouseZodiac => '하우스 & 조디악 설정';
 
   @override
-  String get chartMenuOpenNewTab => 'Open in New Tab';
+  String get chartMenuOpenNewTab => '새 탭에서 열기';
 
   @override
-  String get chartMenuDefaultSettings => 'Default Chart Settings (35+)';
+  String get chartMenuDefaultSettings => '기본 차트 설정 (35+)';
 
   @override
-  String get chartMenuAlertsRole => 'Alerts, Client Role & Contact';
+  String get chartMenuAlertsRole => '알림, 클라이언트 역할 및 연락처';
 
   @override
   String chartToggleShown(String what) {
-    return '$what shown';
+    return '$what 표시됨';
   }
 
   @override
   String chartToggleHidden(String what) {
-    return '$what hidden';
+    return '$what 숨김';
   }
 
   @override
-  String get chartAnnounceNow => 'Now';
+  String get chartAnnounceNow => '현재';
 
   @override
-  String get chartToggleLots => 'Lots';
+  String get chartToggleLots => 'Parts';
 
   @override
-  String get chartToggleAsteroids => 'Asteroids';
+  String get chartToggleAsteroids => '소행성';
 
   @override
-  String get chartToggleFixedStars => 'Fixed stars';
+  String get chartToggleFixedStars => '고정별';
 
   @override
-  String get chartToggleMidpoints => 'Midpoints';
+  String get chartToggleMidpoints => '중점';
 
   @override
   String chartUncertaintyWindow(String hours) {
-    return 'TIME UNCERTAINTY WINDOW (±${hours}h)';
+    return '시간 불확실성 범위 (±${hours}h)';
   }
 
   @override
   String chartHouselessWindow(String hours) {
-    return 'HOUSELESS CHART • ±${hours}h WINDOW';
+    return '하우스 없는 차트 • ±${hours}h 범위';
   }
 
   @override
   String chartBiwheelBanner(String inner, String outer) {
-    return 'BIWHEEL: $inner × $outer';
+    return '쌍원차트: $inner × $outer';
   }
 
   @override
-  String get chartSwap => 'Swap';
+  String get chartSwap => '교환';
 
   @override
   String chartOuterRingBanner(String inner, String utc) {
-    return 'OUTER TRANSIT RING: $inner × $utc';
+    return '외부 통과 고리: $inner × $utc';
   }
 
   @override
   String chartOuterRingsBanner(int count, String inner) {
-    return '$count OUTER RINGS • $inner';
+    return '$count 외부 고리 • $inner';
   }
 
   @override
-  String get chartClearAll => 'Clear All';
+  String get chartClearAll => '모두 지우기';
 
   @override
-  String get chartRingOuter => 'Outer';
+  String get chartRingOuter => '외부';
 
   @override
   String chartRingN(int n) {
-    return 'Ring $n';
+    return '고리 $n';
   }
 
   @override
-  String get chartRingOpenTooltip => 'Open transit ring in standalone tab';
+  String get chartRingOpenTooltip => '독립 탭에서 통과 고리 열기';
 
   @override
-  String get chartRingRemoveTooltip => 'Remove outer transit ring';
+  String get chartRingRemoveTooltip => '외부 통과 고리 제거';
 
   @override
   String chartLiveTransitsRing(String utc) {
-    return 'Live Transits Ring: $utc';
+    return '실시간 통과 고리: $utc';
   }
 
   @override
-  String get chartHideLive => 'Hide Live';
+  String get chartHideLive => '실시간 숨기기';
 
   @override
   String chartRingLive(String moment) {
-    return 'Live $moment';
+    return '실시간 $moment';
   }
 
   @override
-  String get toolObsSectionOverview => 'Overview';
+  String get toolObsSectionOverview => '개요';
 
   @override
-  String get toolObsSectionVargaExplorer => 'Varga Explorer (D1–D150)';
+  String get toolObsSectionVargaExplorer => '바르가 탐색기 (D1–D150)';
 
   @override
-  String get toolObsSectionShadbala => 'Shadbala & Avasthas';
+  String get toolObsSectionShadbala => '샤드발라 & 아바스타';
 
   @override
-  String get toolObsSectionAshtakavarga => 'Ashtakavarga & Kakshyas';
+  String get toolObsSectionAshtakavarga => '아슈타카발라 & 캑샤';
 
   @override
-  String get toolObsSectionYogas => 'Classical Yogas';
+  String get toolObsSectionYogas => '고전 요가';
 
   @override
-  String get toolObsSectionSpecialLagnas => 'Special Lagnas & Upagrahas';
+  String get toolObsSectionSpecialLagnas => '특수 라그나 & 우파그라하';
 
   @override
-  String get toolObsSectionDashaExplorer => 'Dasha Explorer';
+  String get toolObsSectionDashaExplorer => '다샤 탐색기';
 
   @override
-  String get toolObsSectionJaimini => 'Jaimini Sutras';
+  String get toolObsSectionJaimini => '자이미니 수트라';
 
   @override
-  String get toolObsSectionNakshatra => 'Nakshatra & Ashtakoota';
+  String get toolObsSectionNakshatra => 'nakshatra & 아슈타쿠타';
 
   @override
-  String get toolObsSectionPanchanga => 'Daily Panchanga';
+  String get toolObsSectionPanchanga => '일일 판차앙가';
 
   @override
-  String get toolObsSectionMuhurta => 'Electional Muhurta';
+  String get toolObsSectionMuhurta => '선거적 무후르타';
 
   @override
-  String get toolObsSectionVarshaphala => 'Varshaphala & KP 249';
+  String get toolObsSectionVarshaphala => '바르샤팔라 & KP 249';
 
   @override
-  String get toolObsSectionDignities => 'Dignities & Bounds';
+  String get toolObsSectionDignities => '존엄성 & 경계';
 
   @override
-  String get toolObsSectionMasterOfNativity => 'Master of the Nativity';
+  String get toolObsSectionMasterOfNativity => '출생의 주인';
 
   @override
-  String get toolObsSectionAntiscia => 'Antiscia & Mirrors';
+  String get toolObsSectionAntiscia => '안티스키아 & 미러';
 
   @override
-  String get toolObsSectionOverlays => 'Chart Overlays Control';
+  String get toolObsSectionOverlays => '차트 오버레이 제어';
 
   @override
-  String get toolObsSectionZr => 'Zodiacal Releasing Bridge';
+  String get toolObsSectionZr => '황도 방출 브리지';
 
   @override
-  String get toolObsSectionProfections => 'Profections & Firdaria';
+  String get toolObsSectionProfections => '프로펙션 & 피르다리아';
 
   @override
-  String get toolObsSectionDirections => 'Distributions & Directions';
+  String get toolObsSectionDirections => '분배 & 방향';
 
   @override
-  String get toolObsSectionTropicalCharts => 'Returns, Harmonics & 90° Dial';
+  String get toolObsSectionTropicalCharts => '리턴, 하모닉 & 90° 다이얼';
 
   @override
-  String get toolObsSectionProgressions => 'Progressions, Solar Arc & Returns';
+  String get toolObsSectionProgressions => '프로그레션, 솔라 아크 & 리턴';
 
   @override
-  String get toolObsSectionElectional => 'Electional, Horary & Hours';
+  String get toolObsSectionElectional => '선거점성, 호라리 및 시간';
 
   @override
-  String get toolObsSectionTemporalLab => 'Temporal Query Lab';
+  String get toolObsSectionTemporalLab => '시간 질의 실험실';
 
   @override
-  String get toolObsLiveResearchEpoch => 'Live Research Epoch';
+  String get toolObsLiveResearchEpoch => '실시간 연구 에포크';
 
   @override
-  String get toolObsChartFallback => 'Observatory Chart';
+  String get toolObsChartFallback => '관측 차트';
 
   @override
-  String get toolObsBothTraditions => 'Both';
+  String get toolObsBothTraditions => '모두';
 
   @override
-  String get toolObsNativeActive => 'DE441 Native Active';
+  String get toolObsNativeActive => 'DE441 네이티브 활성';
 
   @override
-  String get toolObsOfflinePreview => 'Offline / Test Preview';
+  String get toolObsOfflinePreview => '오프라인 / 테스트 미리보기';
 
   @override
-  String get toolObsComputationNotice => 'Computation Notice';
+  String get toolObsComputationNotice => '계산 안내';
 
   @override
-  String get toolObsQueryBuilderTitle => 'Smith-Rule Temporal Query Builder';
+  String get toolObsQueryBuilderTitle => '스미스-룰 시간 질의 빌더';
 
   @override
   String get toolObsQueryBuilderSubtitle =>
-      'Combines Dasha, ZR, Firdaria, Profection & Hermite DE441 Transits';
+      '다샤, ZR, 피르다리아, 프로페이션 및 허미트 DE441 통과 결합';
 
   @override
-  String get toolObsProfectionCondition => 'Profection House Condition:';
+  String get toolObsProfectionCondition => '프로페이션 하우스 조건:';
 
   @override
-  String get toolObsTraceTitle =>
-      'Query Execution Trace (Smith-Rule Cost Pushdown)';
+  String get toolObsTraceTitle => '질의 실행 추적 (스미스-룰 비용 푸시다운)';
 
   @override
-  String get toolObsColPredicate => 'Predicate';
+  String get toolObsColPredicate => '술어';
 
   @override
-  String get toolObsColSmithCost => 'Smith Cost';
+  String get toolObsColSmithCost => '스미스 비용';
 
   @override
-  String get toolObsColInput => 'Input (d)';
+  String get toolObsColInput => '입력 (d)';
 
   @override
-  String get toolObsColOut => 'Out (d)';
+  String get toolObsColOut => '출력 (d)';
 
   @override
-  String get toolObsColIntervals => 'Intervals';
+  String get toolObsColIntervals => '간격';
 
   @override
   String toolObsMatchingIntervals(Object count) {
-    return 'Matching Time Intervals ($count)';
+    return '일치하는 시간 간격 ($count)';
   }
 
   @override
   String toolObsTapRunQuery(Object button) {
-    return 'Tap \"$button\" to compute matching intervals.';
+    return '\"$button\"을 탭하여 일치하는 간격을 계산하세요.';
   }
 
   @override
-  String get toolObsExportedCsv => 'Exported CSV (Copied to Clipboard)';
+  String get toolObsExportedCsv => '내보낸 CSV (클립보드에 복사됨)';
 
   @override
   String get caseCreateLocationDetectFailed =>
-      'Could not detect your location. Try setting it manually in Settings.';
+      '위치를 감지할 수 없습니다. 설정에서 수동으로 설정해 보세요.';
 
   @override
-  String get caseCreateDiscardMessage =>
-      'You have unsaved chart details that have not been saved yet.';
+  String get caseCreateDiscardMessage => '저장되지 않은 차트 세부 정보가 있습니다.';
 
   @override
-  String get caseCreateDiscardConfirm => 'Discard Changes';
+  String get caseCreateDiscardConfirm => '변경 사항 삭제';
 
   @override
-  String get caseCreateAddChartHeading => 'ADD CHART TO CASE';
+  String get caseCreateAddChartHeading => '사례에 차트 추가';
 
   @override
-  String get caseCreateCaseTypeSection => 'CASE TYPE';
+  String get caseCreateCaseTypeSection => '사례 유형';
 
   @override
-  String get caseCreateTypeNatal => 'NATAL CHART';
+  String get caseCreateTypeNatal => '출생 차트';
 
   @override
-  String get caseCreateTypeCelebrity => 'CELEBRITY';
+  String get caseCreateTypeCelebrity => '유명인';
 
   @override
-  String get caseCreateTypeEvent => 'EVENT CHART';
+  String get caseCreateTypeEvent => '사건 차트';
 
   @override
-  String get caseCreateTypeElection => 'ELECTION';
+  String get caseCreateTypeElection => '선거';
 
   @override
-  String get caseCreateTypeRelationship => 'RELATIONSHIP';
+  String get caseCreateTypeRelationship => '관계';
 
   @override
-  String get caseCreateTypeInvestigation => 'INVESTIGATION';
+  String get caseCreateTypeInvestigation => '수사';
 
   @override
-  String get caseCreateChartRoleSection => 'CHART ROLE IN CASE';
+  String get caseCreateChartRoleSection => '사례 내 차트 역할';
 
   @override
-  String get caseCreateRoleNatal => 'Natal';
+  String get caseCreateRoleNatal => '출생';
 
   @override
-  String get caseCreateRolePartner => 'Partner';
+  String get caseCreateRolePartner => '파트너';
 
   @override
-  String get caseCreateRoleEvent => 'Event';
+  String get caseCreateRoleEvent => '사건';
 
   @override
-  String get caseCreateRoleTransit => 'Transit';
+  String get caseCreateRoleTransit => '통과';
 
   @override
-  String get caseCreateRoleYearProfile => 'Year Profile';
+  String get caseCreateRoleYearProfile => '연간 프로필';
 
   @override
-  String get caseCreateElectionTitle => 'ELECTION TITLE';
+  String get caseCreateElectionTitle => '선거 제목';
 
   @override
-  String get caseCreateEventTitle => 'EVENT TITLE';
+  String get caseCreateEventTitle => '사건 제목';
 
   @override
-  String get caseCreateNativeName => 'NATIVE NAME';
+  String get caseCreateNativeName => '네이티브 이름';
 
   @override
-  String get caseCreateChartLabelHint => 'e.g. Partner Natal or Solar Return';
+  String get caseCreateChartLabelHint => '예: 파트너 출생도, 솔라 리턴';
 
   @override
-  String get caseCreateElectionHint => 'e.g. Shop opening';
+  String get caseCreateElectionHint => '예: 매장 오픈';
 
   @override
-  String get caseCreateEventHint => 'e.g. Solar Eclipse';
+  String get caseCreateEventHint => '예: 일식';
 
   @override
-  String get caseCreateNameHint => 'e.g. Aileen';
+  String get caseCreateNameHint => '예: Aileen';
 
   @override
-  String get caseCreatePronounsLabel => 'PRONOUNS (OPTIONAL)';
+  String get caseCreatePronounsLabel => '대명사 (선택 사항)';
 
   @override
-  String get caseCreatePronounsHint => 'e.g. she/her, he/him, they/them';
+  String get caseCreatePronounsHint => '예: she/her, he/him, they/them';
 
   @override
-  String get caseCreateDesignationSection => 'SUBJECT DESIGNATION & ALERTS';
+  String get caseCreateDesignationSection => '주체 지정 및 알림';
 
   @override
-  String get caseCreateAlertsSelf => 'Auto-receive personal guidance alerts';
+  String get caseCreateAlertsSelf => '개인 안내 알림 자동 수신';
 
   @override
-  String get caseCreateAlertsClient =>
-      'Opt-in to client check-in alerts (e.g. Saturn Return)';
+  String get caseCreateAlertsClient => '고객 체크인 알림 수신 동의 (예: 새턴 리턴)';
 
   @override
-  String get caseCreateAlertsOther =>
-      'Opt-in to transit & return alerts for this chart';
+  String get caseCreateAlertsOther => '이 차트에 대한 통과 및 리턴 알림 수신 동의';
 
   @override
-  String get caseCreateContactSection => 'CONTACT INFO & ADDRESS (OPTIONAL)';
+  String get caseCreateContactSection => '연락처 및 주소 (선택 사항)';
 
   @override
-  String get caseCreateContactSubtitle =>
-      'Phone, email, mailing address & OS Contacts / .vcf import';
+  String get caseCreateContactSubtitle => '전화, 이메일, 우편 주소 및 OS 연락처 / .vcf 가져오기';
 
   @override
-  String get caseCreateImportOsContacts => 'Import from OS Contacts';
+  String get caseCreateImportOsContacts => 'OS 연락처에서 가져오기';
 
   @override
-  String get caseCreateImportVcf => 'Import .vcf Card';
+  String get caseCreateImportVcf => '.vcf 카드 가져오기';
 
   @override
-  String get caseCreateFullContactName => 'Full Contact Name';
+  String get caseCreateFullContactName => '전체 연락처 이름';
 
   @override
-  String get caseCreateEmptyFolder =>
-      'Create empty case folder first (add charts later)';
+  String get caseCreateEmptyFolder => '빈 사례 폴더 먼저 생성 (나중에 차트 추가)';
 
   @override
-  String get caseCreateDatePrecisionSection => 'DATE PRECISION';
+  String get caseCreateDatePrecisionSection => '날짜 정밀도';
 
   @override
-  String get caseCreateDateFull => 'Full Date';
+  String get caseCreateDateFull => '전체 날짜';
 
   @override
-  String get caseCreateDateYearMonth => 'Year + Month';
+  String get caseCreateDateYearMonth => '연도 + 월';
 
   @override
-  String get caseCreateDateYearOnly => 'Year Only';
+  String get caseCreateDateYearOnly => '연도만';
 
   @override
-  String get caseCreateTimePrecisionSection => 'TIME PRECISION';
+  String get caseCreateTimePrecisionSection => '시간 정밀도';
 
   @override
-  String get caseCreateTimeExact => 'Exact Time';
+  String get caseCreateTimeExact => '정확한 시간';
 
   @override
-  String get caseCreateTimeSunrise => 'Sunrise';
+  String get caseCreateTimeSunrise => '일출';
 
   @override
-  String get caseCreateTimeNoon => 'Noon';
+  String get caseCreateTimeNoon => '정오';
 
   @override
-  String get caseCreateTimeUnknown => 'Unknown';
+  String get caseCreateTimeUnknown => '알 수 없음';
 
   @override
-  String get caseCreateYearSection => 'YEAR (YYYY)';
+  String get caseCreateYearSection => '연도 (YYYY)';
 
   @override
-  String get caseCreateYearMonthSection => 'YEAR & MONTH (YYYY-MM)';
+  String get caseCreateYearMonthSection => '연도 및 월 (YYYY-MM)';
 
   @override
-  String get caseCreateLocalDateTimeSection => 'LOCAL DATE & TIME';
+  String get caseCreateLocalDateTimeSection => '현지 날짜 및 시간';
 
   @override
-  String get caseCreateYearHint => 'e.g. 1995';
+  String get caseCreateYearHint => '예: 1995';
 
   @override
-  String get caseCreateMonthHint => 'e.g. July 1995';
+  String get caseCreateMonthHint => '예: 1995년 7월';
 
   @override
-  String get caseCreateDateTimeHint => 'e.g. Jul 14 1995 6:12 pm';
+  String get caseCreateDateTimeHint => '예: 1995년 7월 14일 오후 6:12';
 
   @override
-  String get caseCreateDateHint => 'e.g. Jul 14 1995';
+  String get caseCreateDateHint => '예: 1995년 7월 14일';
 
   @override
-  String get caseCreatePickDate => 'Pick Date';
+  String get caseCreatePickDate => '날짜 선택';
 
   @override
-  String get caseCreatePickTime => 'Pick Time';
+  String get caseCreatePickTime => '시간 선택';
 
   @override
-  String get caseCreateLocationSection =>
-      'LOCATION (OPTIONAL — BLANK FOR HOUSELESS)';
+  String get caseCreateLocationSection => '위치 (선택 사항 — 비워두면 하우스 없음)';
 
   @override
-  String get caseCreateLocationHint => 'City, State, Country (or leave blank)';
+  String get caseCreateLocationHint => '도, 주, 국가 (또는 비워두기)';
 
   @override
-  String get caseCreateDetectLocationTooltip => 'Use Current Detected Location';
+  String get caseCreateDetectLocationTooltip => '현재 감지된 위치 사용';
 
   @override
-  String get caseCreateClearLocationTooltip => 'Clear location';
+  String get caseCreateClearLocationTooltip => '위치 지우기';
 
   @override
   String caseCreateUseManualLocation(String name) {
-    return 'Use Manual Location ($name)';
+    return '수동 위치 사용 ($name)';
   }
 
   @override
-  String get caseCreateManualLocationSet => 'set';
+  String get caseCreateManualLocationSet => '설정됨';
 
   @override
-  String get caseCreateUseCurrentLocation => 'Use My Current Location';
+  String get caseCreateUseCurrentLocation => '내 현재 위치 사용';
 
   @override
-  String get caseCreateYearOnlyNote =>
-      'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.';
+  String get caseCreateYearOnlyNote => '연도만 입력하면 12개월 천문표 분석과 희소 행성 범위가 생성됩니다.';
 
   @override
-  String get caseCreateMonthOnlyNote =>
-      'Month-only entries produce a houseless sparse chart with uncertainty arcs.';
+  String get caseCreateMonthOnlyNote => '월만 입력하면 하우스 없는 희소 차트와 불확실성 호가 생성됩니다.';
 
   @override
   String get caseCreateBlankLocationNote =>
-      'Blank location computes a houseless chart with ±12h timezone uncertainty.';
+      '위치 비우면 ±12h 시간대 불확실성으로 하우스 없는 차트가 계산됩니다.';
 
   @override
   String get caseCreateResolvedLocationNote =>
-      'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.';
+      '해결된 좌표가 플라시두스/전체 별자리 하우스와 지역 하늘을 고정합니다.';
 
   @override
-  String get caseCreateHouseSystemSection => 'HOUSE SYSTEM';
+  String get caseCreateHouseSystemSection => '하우스 시스템';
 
   @override
-  String get caseCreateSelectHouseSystem => 'Select house system';
+  String get caseCreateSelectHouseSystem => '하우스 시스템 선택';
 
   @override
-  String get caseCreateZodiacSection => 'ZODIAC SYSTEM';
+  String get caseCreateZodiacSection => '황도대 시스템';
 
   @override
-  String get caseCreateWorkspaceButton => 'CREATE CASE WORKSPACE';
+  String get caseCreateWorkspaceButton => '사례 작업 공간 생성';
 
   @override
-  String get caseCreateSaveChangesButton => 'SAVE CHANGES';
+  String get caseCreateSaveChangesButton => '변경 사항 저장';
 
   @override
-  String get caseCreateCalculateButton => 'CALCULATE CHART';
+  String get caseCreateCalculateButton => '차트 계산';
 
   @override
   String caseCreateReadAs(String when) {
-    return 'Read as $when';
+    return '$when으로 읽기';
   }
 
   @override
-  String get caseCreateFormatYear => 'a year, like 1995';
+  String get caseCreateFormatYear => '연도, 예: 1995';
 
   @override
-  String get caseCreateFormatMonth => 'a month and year, like July 1995';
+  String get caseCreateFormatMonth => '월과 연도, 예: 1995년 7월';
 
   @override
-  String get caseCreateFormatDateTime =>
-      'a date and time, like Jul 14, 1995 6:12 PM';
+  String get caseCreateFormatDateTime => '날짜와 시간, 예: 1995년 7월 14일 오후 6:12';
 
   @override
-  String get caseCreateFormatDate => 'a date, like Jul 14, 1995';
+  String get caseCreateFormatDate => '날짜, 예: 1995년 7월 14일';
 
   @override
   String caseCreateTryFormat(String format) {
-    return 'Try $format';
+    return '$format 사용해 보기';
   }
 
   @override
   String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason. Try $format';
+    return '$reason. $format 사용해 보기';
   }
 
   @override
   String caseCreateCreateFailed(String error) {
-    return 'Could not create case: $error';
+    return '사례 생성 실패: $error';
   }
 
   @override
   String caseCreateEnterDateAs(String format) {
-    return 'Enter the date & time as $format';
+    return '날짜와 시간을 $format 형식으로 입력하세요';
   }
 
   @override
   String caseCreateLocationNotFound(String place) {
-    return 'Could not find \"$place\" — select from city suggestions';
+    return '\"$place\"을(를) 찾을 수 없습니다 — 도시 추천에서 선택하세요';
   }
 
   @override
   String caseCreateLocationNotFoundOrBlank(String place) {
-    return 'Could not find \"$place\" — select from city suggestions or leave blank';
+    return '\"$place\"을(를) 찾을 수 없습니다 — 도시 추천에서 선택하거나 비워 두세요';
   }
 
   @override
   String caseCreateSaveFailed(String error) {
-    return 'Could not save case: $error';
+    return '사례 저장 실패: $error';
   }
 
   @override
   String setNotifUpdateFailed(String error) {
-    return 'Could not update alert settings: $error';
+    return '알림 설정 업데이트 실패: $error';
   }
 
   @override
-  String get setNotifCaseLoadFailed =>
-      'Case could not be loaded (check lock status).';
+  String get setNotifCaseLoadFailed => '사례를 불러올 수 없습니다(잠금 상태 확인).';
 
   @override
-  String get setNotifTitle => 'Notification Bus & Client Alerts';
+  String get setNotifTitle => '알림 버스 및 클라이언트 알림';
 
   @override
-  String get setNotifEvaluateTooltip => 'Evaluate Transits & Alerts Now';
+  String get setNotifEvaluateTooltip => '지금 전행 및 알림 평가';
 
   @override
   String setNotifTabAlerts(int count) {
-    return 'Alerts ($count)';
+    return '알림 ($count)';
   }
 
   @override
-  String get setNotifTabSettings => 'Subscriptions & Settings';
+  String get setNotifTabSettings => '구독 및 설정';
 
   @override
   String get setNotifBlocked =>
-      'System notifications are off for PARABOLA. Alerts are kept here until you allow them.';
+      'PARABOLA의 시스템 알림이 꺼져 있습니다. 허용할 때까지 알림이 여기에 보관됩니다.';
 
   @override
-  String get setNotifAllow => 'Allow';
+  String get setNotifAllow => '허용';
 
   @override
-  String get setNotifLoadFailed => 'Failed loading notifications';
+  String get setNotifLoadFailed => '알림 불러오기 실패';
 
   @override
-  String get setNotifEmptyTitle => 'No upcoming alerts in the current window.';
+  String get setNotifEmptyTitle => '현재 기간에 예정된 알림이 없습니다.';
 
   @override
   String get setNotifEmptyBody =>
-      'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.';
+      '자신의 탐구 차트는 선택 해제하지 않는 한 자동으로 모니터링됩니다. 다른 사람 및 클라이언트 차트는 선택 시 여기에 표시됩니다.';
 
   @override
-  String get setNotifToday => 'Today';
+  String get setNotifToday => '오늘';
 
   @override
   String setNotifInDays(int days) {
-    return 'In ${days}d';
+    return '${days}d 후';
   }
 
   @override
   String setNotifDaysAgo(int days) {
-    return '${days}d ago';
+    return '${days}d 전';
   }
 
   @override
-  String get setNotifBadgeClient => 'CLIENT CHECK-IN';
+  String get setNotifBadgeClient => '클라이언트 체크인';
 
   @override
-  String get setNotifBadgePersonal => 'PERSONAL';
+  String get setNotifBadgePersonal => '개인';
 
   @override
-  String get setNotifBadgeDasha => 'DASHA';
+  String get setNotifBadgeDasha => '다샤';
 
   @override
-  String get setNotifAlertActions => 'Alert actions';
+  String get setNotifAlertActions => '알림 동작';
 
   @override
-  String get setNotifSnooze24h => 'Snooze 24 hours';
+  String get setNotifSnooze24h => '24시간 미루기';
 
   @override
-  String get setNotifSnooze3d => 'Snooze 3 days';
+  String get setNotifSnooze3d => '3일 미루기';
 
   @override
-  String get setNotifSnooze7d => 'Snooze 7 days';
+  String get setNotifSnooze7d => '7일 미루기';
 
   @override
-  String get setNotifDismissAlert => 'Dismiss alert';
+  String get setNotifDismissAlert => '알림 해제';
 
   @override
   String setNotifHouse(int n) {
-    return 'House $n';
+    return '하우스 $n';
   }
 
   @override
-  String get setNotifDismiss => 'Dismiss';
+  String get setNotifDismiss => '해제';
 
   @override
-  String get setNotifBehavior => 'Notification Bus Behavior';
+  String get setNotifBehavior => '알림 버스 동작';
 
   @override
-  String get setNotifEnable => 'Enable Proactive Notification Bus';
+  String get setNotifEnable => '사전 알림 버스 사용';
 
   @override
   String get setNotifEnableSubtitle =>
-      'Evaluate upcoming lunations, transits, lifecycle returns, and ZR shifts in the background.';
+      '다가오는 합삭·보름, 통과, 주기 회귀, ZR 변화를 백그라운드에서 평가합니다.';
 
   @override
-  String get setNotifInvestigatorAuto => 'Auto-Alert on Investigator Chart';
+  String get setNotifInvestigatorAuto => '조사 차트 자동 알림';
 
   @override
   String get setNotifInvestigatorAutoSubtitle =>
-      'Your own chart receives advance alerts automatically unless you opt out here (or override per chart below).';
+      '본인의 차트는 여기서 선택 해제하지 않는 한(또는 아래에서 차트별로 재정의하지 않는 한) 자동으로 사전 알림을 받습니다.';
 
   @override
-  String get setNotifAdvanceLead => 'Advance Lead';
+  String get setNotifAdvanceLead => '사전 알림 기간';
 
   @override
-  String get setNotifSameDay => 'Same day';
+  String get setNotifSameDay => '당일';
 
   @override
   String setNotifDaysBefore(int days) {
-    return '$days days before';
+    return '$days일 전';
   }
 
   @override
-  String get setNotifScanHorizon => 'Scan Horizon';
+  String get setNotifScanHorizon => '지평선 스캔';
 
   @override
   String setNotifNextDays(int days) {
-    return 'Next $days days';
+    return '다음 $days일';
   }
 
   @override
-  String get setNotifCheckCadence => 'Check Cadence';
+  String get setNotifCheckCadence => '확인 주기';
 
   @override
   String setNotifEveryHours(int hours) {
-    return 'Every ${hours}h';
+    return '$hours시간마다';
   }
 
   @override
   String setNotifEveryMinutes(int minutes) {
-    return 'Every ${minutes}m';
+    return '$minutes분마다';
   }
 
   @override
   String setNotifQuietHours(String start, String end) {
-    return 'Quiet Hours ($start:00–$end:00)';
+    return '방해 금지 시간 ($start:00–$end:00)';
   }
 
   @override
-  String get setNotifExtraPoints => 'Extra Natal Points';
+  String get setNotifExtraPoints => '추가 출생 점';
 
   @override
   String get setNotifExtraPointsBody =>
-      'Outer-planet transit alerts watch natal Sun, Moon, Venus, Mars and the angles. Add any other points you want watched: planets, asteroids, lots or midpoints.';
+      '외행성 통과 알림은 출생 태양, 달, 금성, 화성과 각도를 감시합니다. 추가로 감시할 점을 선택하세요: 행성, 소행성, 점, 중간점.';
 
   @override
-  String get setNotifWatchMidpoint => 'Watch a midpoint';
+  String get setNotifWatchMidpoint => '중간점 감시';
 
   @override
-  String get setNotifChoosePoints => 'Choose points';
+  String get setNotifChoosePoints => '점 선택';
 
   @override
-  String get setNotifExtraPointsSheet => 'Extra natal points to watch';
+  String get setNotifExtraPointsSheet => '감시할 추가 출생 점';
 
   @override
-  String get setNotifCategories => 'Alert Categories & Zodiacal Releasing Lots';
+  String get setNotifCategories => '알림 카테고리 및 황도방출 점';
 
   @override
-  String get setNotifCatLunations => 'New & Full Moons (with natal house)';
+  String get setNotifCatLunations => '신월 & 보름 (출생 하우스 포함)';
 
   @override
-  String get setNotifCatEclipses => 'Solar & Lunar Eclipses';
+  String get setNotifCatEclipses => '일식 & 월식';
 
   @override
-  String get setNotifCatReturns =>
-      'Lifecycle Returns (Saturn, Jupiter, Uranus Opposition, Chiron, Nodal)';
+  String get setNotifCatReturns => '주기 회귀 (토성, 목성, 천왕성 반대, 키론, 교점)';
 
   @override
-  String get setNotifCatTransits =>
-      'Major Outer-to-Inner Transits & Profection Time Lord Hits';
+  String get setNotifCatTransits => '주요 외행성-내행성 통과 및 연대기 시간주인 적중';
 
   @override
-  String get setNotifCatZr => 'Major Zodiacal Releasing L1 / L2 Chapter Shifts';
+  String get setNotifCatZr => '주요 황도방출 L1 / L2 장 전환';
 
   @override
-  String get setNotifCatStations => 'Planetary Retrograde & Direct Stations';
+  String get setNotifCatStations => '행성 역행 및 순행 정지점';
 
   @override
-  String get setNotifCatWatches => 'Custom Celestial Pattern Watches';
+  String get setNotifCatWatches => '사용자 정의 천체 패턴 감시';
 
   @override
-  String get setNotifCatDashas => 'Vedic Dasha Transitions (MD / AD / PD)';
+  String get setNotifCatDashas => '베다 다샤 전환 (MD / AD / PD)';
 
   @override
-  String get setNotifCatElections =>
-      'Custom Election Reminders (Electional Lab / CLI)';
+  String get setNotifCatElections => '사용자 정의 선거 알림 (선거 점성 연구실 / CLI)';
 
   @override
-  String get setNotifZrLots => 'Monitored ZR Lots:';
+  String get setNotifZrLots => '모니터링 ZR 점:';
 
   @override
-  String get setNotifLotFortune => 'Fortune';
+  String get setNotifLotFortune => '행운';
 
   @override
-  String get setNotifLotSpirit => 'Spirit';
+  String get setNotifLotSpirit => '정신';
 
   @override
-  String get setNotifLotEros => 'Eros';
+  String get setNotifLotEros => '에로스';
 
   @override
-  String get setNotifLotNecessity => 'Necessity';
+  String get setNotifLotNecessity => '필연';
 
   @override
-  String get setNotifLotCourage => 'Courage';
+  String get setNotifLotCourage => '용기';
 
   @override
-  String get setNotifLotVictory => 'Victory';
+  String get setNotifLotVictory => '승리';
 
   @override
-  String get setNotifLotNemesis => 'Nemesis';
+  String get setNotifLotNemesis => '네메시스';
 
   @override
-  String get setNotifDashaSystem => 'Dasha Alert System';
+  String get setNotifDashaSystem => '다샤 알림 시스템';
 
   @override
-  String get setNotifDashaYogini => 'Yogini (36y)';
+  String get setNotifDashaYogini => '요기니 (36년)';
 
   @override
-  String get setNotifDashaBoth => 'Both (Vimshottari + Yogini)';
+  String get setNotifDashaBoth => '모두 (빔쇼타리 + 요기니)';
 
   @override
-  String get setNotifDashaVimshottari => 'Vimshottari (120y)';
+  String get setNotifDashaVimshottari => '빔쇼타리 (120년)';
 
   @override
-  String get setNotifDashaDepth => 'Dasha Alert Depth';
+  String get setNotifDashaDepth => '다샤 알림 깊이';
 
   @override
-  String get setNotifDashaL1 => 'Mahadasha Only (L1)';
+  String get setNotifDashaL1 => '마하 다샤만 (L1)';
 
   @override
-  String get setNotifDashaL2 => 'Mahadasha + Antardasha (L1–L2)';
+  String get setNotifDashaL2 => '마하 다샤 + 안타르 다샤 (L1–L2)';
 
   @override
-  String get setNotifDashaL3 => 'Down to Pratyantardasha (L1–L3)';
+  String get setNotifDashaL3 => '프랴얀타르 다샤까지 (L1–L3)';
 
   @override
-  String get setNotifDashaYearBasis => 'Dasha Year Basis';
+  String get setNotifDashaYearBasis => '다샤 연도 기준';
 
   @override
-  String get setNotifYearJulian => '365.25d Julian';
+  String get setNotifYearJulian => '365.25일 율리우스';
 
   @override
-  String get setNotifYearSidereal => '365.2564d Sidereal';
+  String get setNotifYearSidereal => '365.2564일 항성';
 
   @override
-  String get setNotifYearSavana => '360d Savana';
+  String get setNotifYearSavana => '360일 사바나';
 
   @override
-  String get setNotifYearSolar => '365.2422d Solar (BPHS)';
+  String get setNotifYearSolar => '365.2422일 태양 (BPHS)';
 
   @override
-  String get setNotifSubscriptions =>
-      'Chart Subscriptions (Client & Other Charts are Opt-In)';
+  String get setNotifSubscriptions => '차트 구독 (고객 및 기타 차트는 선택 가입)';
 
   @override
-  String get setNotifNoCharts => 'No unlocked charts found in the Vault.';
+  String get setNotifNoCharts => '금고에 잠금 해제된 차트가 없습니다.';
 
   @override
   String setNotifPeopleIn(String caseTitle) {
-    return 'People in $caseTitle';
+    return '$caseTitle의 사람들';
   }
 
   @override
-  String get setNotifBadgeSelf => 'SELF';
+  String get setNotifBadgeSelf => '자기';
 
   @override
-  String get setNotifChartLocked =>
-      'Chart is locked — unlock to evaluate alerts.';
+  String get setNotifChartLocked => '차트가 잠겨 있습니다. 잠금을 해제하여 알림을 평가하세요.';
 
   @override
   String setNotifClientPrompt(String name) {
-    return 'Opt-in practitioner prompt (e.g. \"$name\'s Saturn Return is coming up; check in?\")';
+    return '실무자 선택 가입 프롬프트 (예: \"$name님의 토성 귀환이 다가오고 있습니다. 확인하시겠습니까?\")';
   }
 
   @override
-  String get setNotifAutoPersonal =>
-      'Automatic personal actionable alerts (unless opted out).';
+  String get setNotifAutoPersonal => '자동 개인 실행 가능 알림 (선택 해제하지 않는 한).';
 
   @override
-  String get setNotifOptInPersonal => 'Opt-in personal chart tracking.';
+  String get setNotifOptInPersonal => '개인 차트 추적 선택 가입.';
 
   @override
   String setNotifAlertTypesFor(String name) {
-    return 'Alert types for $name';
+    return '$name의 알림 유형';
   }
 
   @override
-  String get setNotifWatchesTitle => 'Transit Watches — Any Upcoming Aspect';
+  String get setNotifWatchesTitle => '통과 감시 — 임박한 모든 아스펙트';
 
   @override
   String get setNotifWatchesBody =>
-      'Watch any transit you want, with or without a saved chart. Sky-only watches compare two moving bodies, or a body crossing a fixed zodiac degree, so you can track Jupiter trine Saturn, Mars entering Aries, or anything else. Chart-linked watches are created from Pattern Search.';
+      '저장된 차트 여부와 관계없이 원하는 통과를 감시하세요. 하늘 전용 감시는 두 개의 움직이는 천체 또는 천체가 고정된 황도 도를 지나는 것을 비교하므로 목성 삼각 토성, 화성 양자리 진입 등을 추적할 수 있습니다. 차트 연결 감시는 패턴 검색에서 생성됩니다.';
 
   @override
-  String get setNotifNoWatches => 'No transit watches yet.';
+  String get setNotifNoWatches => '아직 통과 감시가 없습니다.';
 
   @override
-  String get setNotifNewTransitAlert => 'New transit alert';
+  String get setNotifNewTransitAlert => '새 통과 알림';
 
   @override
-  String get setNotifChartBadge => 'Chart';
+  String get setNotifChartBadge => '차트';
 
   @override
   String setNotifLookaheadDays(int days) {
-    return 'Lookahead $days days';
+    return '$days일 미리 보기';
   }
 
   @override
-  String get setNotifDeleteWatch => 'Delete watch';
+  String get setNotifDeleteWatch => '감시 삭제';
 
   @override
-  String get setNotifNoClauses => 'No clauses';
+  String get setNotifNoClauses => '조항 없음';
 
   @override
-  String get setNotifBody => 'Body';
+  String get setNotifBody => '천체';
 
   @override
-  String get setNotifFixedDegree => 'fixed degree';
+  String get setNotifFixedDegree => '고정 도';
 
   @override
   String setNotifMoreClauses(int count) {
-    return ' +$count more';
+    return ' +$count개 더';
   }
 
   @override
@@ -4428,452 +4381,439 @@ class AppLocalizationsKo extends AppLocalizations {
     String orb,
     String extra,
   ) {
-    return '$a $aspect $b (orb $orb°)$extra';
+    return '$a $aspect $b (오브 $orb°)$extra';
   }
 
   @override
-  String get setNotifTransitSaved => 'Transit alert saved.';
+  String get setNotifTransitSaved => '통과 알림이 저장되었습니다.';
 
   @override
   String setNotifTransitSaveFailed(String error) {
-    return 'Could not save transit alert: $error';
+    return '통과 알림을 저장할 수 없습니다: $error';
   }
 
   @override
   String setNotifTransitUpdateFailed(String error) {
-    return 'Could not update transit alert: $error';
+    return '행성 이동 알림 업데이트 실패: $error';
   }
 
   @override
   String setNotifTransitDeleteFailed(String error) {
-    return 'Could not delete transit alert: $error';
+    return '행성 이동 알림 삭제 실패: $error';
   }
 
   @override
-  String get setNotifErrAngle => 'Enter an aspect angle between 0° and 360°.';
+  String get setNotifErrAngle => '0°에서 360° 사이의 아스펙트 각도를 입력하세요.';
 
   @override
-  String get setNotifErrOrb => 'Enter an orb between 0° and 30°.';
+  String get setNotifErrOrb => '0°에서 30° 사이의 오브를 입력하세요.';
 
   @override
-  String get setNotifErrDegree => 'Enter a degree from 0 to 29.999°.';
+  String get setNotifErrDegree => '0에서 29.999° 사이의 도수를 입력하세요.';
 
   @override
-  String get setNotifDialogTitle => 'New Transit Alert';
+  String get setNotifDialogTitle => '새 행성 이동 알림';
 
   @override
-  String get setNotifAlertName => 'Alert name (optional)';
+  String get setNotifAlertName => '알림 이름 (선택 사항)';
 
   @override
-  String get setNotifTransitingBody => 'Transiting body';
+  String get setNotifTransitingBody => '행성 이동 천체';
 
   @override
-  String get setNotifAspectAngle => 'Aspect angle (°)';
+  String get setNotifAspectAngle => '아스펙트 각도 (°)';
 
   @override
-  String get setNotifTarget => 'Target';
+  String get setNotifTarget => '대상';
 
   @override
-  String get setNotifTargetSky => 'Another sky body';
+  String get setNotifTargetSky => '다른 하늘 천체';
 
   @override
-  String get setNotifTargetFixed => 'Fixed zodiac degree';
+  String get setNotifTargetFixed => '고정 황도도';
 
   @override
-  String get setNotifTargetBody => 'Target body';
+  String get setNotifTargetBody => '대상 천체';
 
   @override
-  String get setNotifSign => 'Sign';
+  String get setNotifSign => '별자리';
 
   @override
-  String get setNotifDegreeField => 'Degree 0–29.999';
+  String get setNotifDegreeField => '도수 0–29.999';
 
   @override
-  String get setNotifOrb => 'Orb (°)';
+  String get setNotifOrb => '오브 (°)';
 
   @override
-  String get setNotifLookahead => 'Lookahead';
+  String get setNotifLookahead => '미리 보기 기간';
 
   @override
   String setNotifDaysN(int days) {
-    return '$days days';
+    return '$days일';
   }
 
   @override
-  String get setNotifOneYear => '1 year';
+  String get setNotifOneYear => '1년';
 
   @override
-  String get setNotifTwoYears => '2 years';
+  String get setNotifTwoYears => '2년';
 
   @override
-  String get setNotifEnabled => 'Enabled';
+  String get setNotifEnabled => '사용';
 
   @override
-  String get setNotifSaveAlert => 'Save alert';
+  String get setNotifSaveAlert => '알림 저장';
 
   @override
   String shellCastingTo(String device) {
-    return 'Casting to $device';
+    return '$device로 전송 중';
   }
 
   @override
-  String get shellWideDisplay => 'Wide Display';
+  String get shellWideDisplay => '와이드 디스플레이';
 
   @override
-  String get shellRemote => 'Remote';
+  String get shellRemote => '원격';
 
   @override
-  String get shellUnfreeze => 'Unfreeze';
+  String get shellUnfreeze => '잠금 해제';
 
   @override
-  String get shellFreeze => 'Freeze';
+  String get shellFreeze => '정지';
 
   @override
-  String get shellDisconnectCast => 'Disconnect cast';
+  String get shellDisconnectCast => '전송 해제';
 
   @override
   String get shellParabolaWideDisplay => 'PARABOLA Wide Display';
 
   @override
-  String get shellPeekPhoneUi => 'Peek Phone UI';
+  String get shellPeekPhoneUi => '전화 UI 미리 보기';
 
   @override
-  String get shellUnfreezeTv => 'Unfreeze TV';
+  String get shellUnfreezeTv => 'TV 잠금 해제';
 
   @override
-  String get shellFreezeTv => 'Freeze TV';
+  String get shellFreezeTv => 'TV 정지';
 
   @override
-  String get shellHideCases => 'Hide Cases';
+  String get shellHideCases => '사례 숨기기';
 
   @override
-  String get shellLoadCase => 'Load Case';
+  String get shellLoadCase => '사례 불러오기';
 
   @override
-  String get shellDisconnect => 'Disconnect';
+  String get shellDisconnect => '연결 해제';
 
   @override
   String get shellVaultCasesOnStage => 'VAULT CASES ON STAGE';
 
   @override
-  String get shellCast3dGlobe => '3D Globe';
+  String get shellCast3dGlobe => '3D 지구본';
 
   @override
-  String get shellCastNightSky => 'Night Sky';
+  String get shellCastNightSky => '밤하늘';
 
   @override
-  String get shellCastOrrery => 'Orrery';
+  String get shellCastOrrery => '오러리';
 
   @override
   String get shellTvStageView => 'TV STAGE VIEW';
 
   @override
-  String get shellPrevious => 'Previous';
+  String get shellPrevious => '이전';
 
   @override
-  String get shellNext => 'Next';
+  String get shellNext => '다음';
 
   @override
-  String get shellStageTrackpad => 'STAGE TRACKPAD';
+  String get shellStageTrackpad => '스테이지 트랙패드';
 
   @override
-  String get shellTrackpadHint => 'Drag to rotate TV Globe or Sky camera';
+  String get shellTrackpadHint => '드래그하여 TV 글로브 또는 하늘 카메라 회전';
 
   @override
-  String get shellZoomOut => 'Zoom Out';
+  String get shellZoomOut => '축소';
 
   @override
-  String get shellZoomIn => 'Zoom In';
+  String get shellZoomIn => '확대';
 
   @override
-  String get shellTimeWinding => 'TIME WINDING';
+  String get shellTimeWinding => '시간 되감기';
 
   @override
-  String get shellPlanetSpotlight => 'PLANET SPOTLIGHT & OVERLAYS';
+  String get shellPlanetSpotlight => '행성 스포트라이트 및 오버레이';
 
   @override
-  String get shellLots => 'Lots';
+  String get shellLots => '로트';
 
   @override
-  String get shellSpotlightEmpty =>
-      'Step time or load a chart to spotlight planetary telemetry.';
+  String get shellSpotlightEmpty => '시간을 진행하거나 차트를 불러와 행성 원격측정을 스포트라이트하세요.';
 
   @override
-  String get shellCastPickerOpened =>
-      'System cast / wireless display picker opened.';
+  String get shellCastPickerOpened => '시스템 캐스트/무선 디스플레이 선택기가 열렸습니다.';
 
   @override
   String get shellCastPickerMissing =>
-      'No native OS cast picker returned — use the LAN Smart-TV URL or Simulated TV Stage below.';
+      '네이티브 OS 캐스트 선택기가 반환되지 않았습니다. LAN 스마트 TV URL 또는 아래 시뮬레이티드 TV 스테이지를 사용하세요.';
 
   @override
-  String get shellCastStageTitle => 'WIDE DISPLAY & TV CAST STAGE';
+  String get shellCastStageTitle => '와이드 디스플레이 및 TV 캐스트 스테이지';
 
   @override
-  String get shellCastStageSubtitle =>
-      'Cast full desktop view to a TV/Monitor & use your phone as a remote';
+  String get shellCastStageSubtitle => '전체 데스크톱 뷰를 TV/모니터로 캐스트하고 전화를 리모컨으로 사용';
 
   @override
-  String get shellCastSystemDisplay => 'Chromecast / AirPlay / System Display';
+  String get shellCastSystemDisplay => 'Chromecast / AirPlay / 시스템 디스플레이';
 
   @override
-  String get shellCastReceiversHeading => 'WIFI CHROMECAST & AIRPLAY RECEIVERS';
+  String get shellCastReceiversHeading => 'Wi-Fi Chromecast 및 AirPlay 수신기';
 
   @override
-  String get shellCastScanTooltip => 'Scan LAN for Chromecast & AirPlay TVs';
+  String get shellCastScanTooltip => 'LAN에서 Chromecast 및 AirPlay TV 검색';
 
   @override
   String get shellCastScanning =>
-      'Scanning subnet (mDNS _googlecast._tcp & _airplay._tcp)...';
+      '서브넷 스캔 중 (mDNS _googlecast._tcp 및 _airplay._tcp)...';
 
   @override
   String get shellCastNoDevices =>
-      'No mDNS TVs answered yet. Tap Refresh or ensure phone & TV share one Wi-Fi subnet, or open the LAN TV URL below.';
+      '응답한 mDNS TV가 없습니다. 새로고침을 탭하거나 전화와 TV가 동일한 Wi-Fi 서브넷에 있는지 확인하거나 아래 LAN TV URL을 엽니다.';
 
   @override
   String shellCastConnecting(String device) {
-    return 'Connecting to $device...';
+    return '$device에 연결 중...';
   }
 
   @override
-  String get shellCast => 'Cast';
+  String get shellCast => '캐스트';
 
   @override
-  String get shellStopLanReceiver => 'Stop LAN Smart-TV Web Receiver';
+  String get shellStopLanReceiver => 'LAN 스마트 TV 웹 수신기 중지';
 
   @override
-  String get shellStartLanReceiver => 'Start LAN Smart-TV Web Receiver (FOSS)';
+  String get shellStartLanReceiver => 'LAN 스마트 TV 웹 수신기 시작 (FOSS)';
 
   @override
   String get shellLanUrlHint =>
-      'Open or scan in any Smart TV, Chromecast Google-TV browser, or Desktop on Wi-Fi:';
+      'Wi-Fi에서 모든 스마트 TV, Chromecast Google-TV 브라우저 또는 데스크톱에서 열거나 스캔:';
 
   @override
   String shellConnectedWebTvs(int count) {
-    return 'Connected Web TVs: $count';
+    return '연결된 웹 TV: $count';
   }
 
   @override
-  String get shellCopyUrl => 'Copy URL';
+  String get shellCopyUrl => 'URL 복사';
 
   @override
   String shellCopiedUrl(String url) {
-    return 'Copied $url';
+    return '$url 복사됨';
   }
 
   @override
-  String get shellRemoteMode => 'Remote Mode';
+  String get shellRemoteMode => '리모컨 모드';
 
   @override
-  String get shellSimulateTv => 'Simulate TV + Remote';
+  String get shellSimulateTv => 'TV + 리모컨 시뮬레이트';
 
   @override
-  String get shellPreviewTvStage => 'Preview TV Stage';
+  String get shellPreviewTvStage => 'TV 스테이지 미리보기';
 
   @override
-  String get shellDisconnectStage => 'Disconnect Active Stage';
+  String get shellDisconnectStage => '활성 스테이지 연결 해제';
 
   @override
-  String get shellPairWsUrlLabel => 'Pair Receiver WebSocket URL (optional)';
+  String get shellPairWsUrlLabel => '수신기 WebSocket URL 페어링 (선택 사항)';
 
   @override
   String shellConnectedAsRemote(String url) {
-    return 'Connected as remote to $url';
+    return '$url에 리모컨으로 연결됨';
   }
 
   @override
   String shellCouldNotReach(String url) {
-    return 'Could not reach $url';
+    return '$url에 연결할 수 없음';
   }
 
   @override
-  String get shellPair => 'Pair';
+  String get shellPair => '페어링';
 
   @override
-  String get chartHubTitle => 'Computation Hub';
+  String get chartHubTitle => '계산 허브';
 
   @override
-  String get chartHubSubtitle =>
-      'Releasing · Dashas · ACG · Lunations · Planetarium · Ephemeris';
+  String get chartHubSubtitle => '릴리스 · 다샤스 · ACG · 루네이션스 · 플라네타리움 · 에페메리스';
 
   @override
-  String get chartHubZrSubtitle =>
-      'L1–L8 periods, loosing of the bond and peak years';
+  String get chartHubZrSubtitle => 'L1–L8 기간, 결속 해제 및 피크 연도';
 
   @override
-  String get chartHubDashas => 'Dashas';
+  String get chartHubDashas => '다샤스';
 
   @override
-  String get chartHubDashasSubtitle =>
-      'Vimshottari and other life-period timelines';
+  String get chartHubDashasSubtitle => 'vimshottari 및 기타 생명 주기 타임라인';
 
   @override
-  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC lines and spherical parans';
+  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC 라인과 구형 파란스';
 
   @override
-  String get chartHubLunations => 'Lunations';
+  String get chartHubLunations => '월식';
 
   @override
-  String get chartHubLunationsSubtitle =>
-      'New and full moons, eclipses, void-of-course windows';
+  String get chartHubLunationsSubtitle => '신월과 보름, 일월식, 공망 구간';
 
   @override
-  String get chartHubPlanetarium => 'Planetarium';
+  String get chartHubPlanetarium => '천문관';
 
   @override
-  String get chartHubPlanetariumSubtitle =>
-      'Local sky dome and 3D heliocentric orbit view';
+  String get chartHubPlanetariumSubtitle => '현지 천구 돔과 3D 태양중심 궤도 뷰';
 
   @override
-  String get chartHubYearEphemeris => 'Year Ephemeris';
+  String get chartHubYearEphemeris => '연도 천문력';
 
   @override
-  String get chartHubYearEphemerisSubtitle =>
-      'Twelve months of positions for this location';
+  String get chartHubYearEphemerisSubtitle => '이 위치에 대한 12개월 위치';
 
   @override
-  String get chartHubPatternSearch => 'Pattern Search';
+  String get chartHubPatternSearch => '패턴 검색';
 
   @override
-  String get chartHubPatternSearchSubtitle =>
-      'Multi-condition temporal research queries';
+  String get chartHubPatternSearchSubtitle => '다중 조건 시간 연구 쿼리';
 
   @override
-  String get chartHubTimeline => 'Timeline Scrubber';
+  String get chartHubTimeline => '타임라인 스크러버';
 
   @override
-  String get chartHubTimelineSubtitle =>
-      'Scrub epochs and broadcast them across linked tabs';
+  String get chartHubTimelineSubtitle => '연대를 스크럽하고 연결된 탭으로 브로드캐스트';
 
   @override
-  String get chartStyleWheel => 'Wheel';
+  String get chartStyleWheel => '휠';
 
   @override
-  String get chartStyleWheelSemantic => 'Wheel chart';
+  String get chartStyleWheelSemantic => '휠 차트';
 
   @override
-  String get chartStyleNorthSq => 'North Sq';
+  String get chartStyleNorthSq => '북인도 사각형';
 
   @override
-  String get chartStyleNorthSqSemantic => 'North Indian square chart';
+  String get chartStyleNorthSqSemantic => '북인도 사각형 차트';
 
   @override
-  String get chartStyleSouthSq => 'South Sq';
+  String get chartStyleSouthSq => '남인도 사각형';
 
   @override
-  String get chartStyleSouthSqSemantic => 'South Indian square chart';
+  String get chartStyleSouthSqSemantic => '남인도 사각형 차트';
 
   @override
-  String get chartStyleSky => 'Sky';
+  String get chartStyleSky => '하늘';
 
   @override
-  String get chartStyleSkySemantic =>
-      'Actual sky, constellations along the ecliptic';
+  String get chartStyleSkySemantic => '실제 하늘, 황도대 별자리';
 
   @override
-  String get chartNakshatras => 'Nakshatras';
+  String get chartNakshatras => '나크샤트라';
 
   @override
-  String get chartVedicLabelAbbr => 'Planet abbreviations';
+  String get chartVedicLabelAbbr => '행성 약어';
 
   @override
-  String get chartVedicLabelGlyphs => 'Planet glyphs';
+  String get chartVedicLabelGlyphs => '행성 글리프';
 
   @override
-  String get chartVedicLabelBoth => 'Glyphs and abbreviations';
+  String get chartVedicLabelBoth => '글리프와 약어';
 
   @override
-  String get chartVargaBackToD1 => 'Back to the birth chart, D1';
+  String get chartVargaBackToD1 => '출생 차트 D1로 돌아가기';
 
   @override
   String chartVargaCurrentSemantic(String code, String name) {
-    return 'Divisional chart $code, $name. Choose another';
+    return '분할 차트 $code, $name. 다른 것 선택';
   }
 
   @override
-  String get chartVargaChooseSemantic =>
-      'Choose a divisional chart, D1 to D150';
+  String get chartVargaChooseSemantic => '분할 차트 선택, D1부터 D150까지';
 
   @override
   String chartDashaBalance(String balance) {
-    return 'Balance: $balance';
+    return '잔여: $balance';
   }
 
   @override
-  String get chartLahiriSidereal => 'Lahiri Sidereal';
+  String get chartLahiriSidereal => '라히리 항성점성술';
 
   @override
-  String get featAudioToneEarthDay => 'Earth day';
+  String get featAudioToneEarthDay => '지구일';
 
   @override
-  String get featAudioToneEarthYear => 'Earth year (Sun)';
+  String get featAudioToneEarthYear => '지구년 (태양)';
 
   @override
   String featAudioBasisSolarDay(Object value) {
-    return 'mean solar day, $value';
+    return '평균 태양일, $value';
   }
 
   @override
   String featAudioBasisTropicalYear(Object value) {
-    return 'tropical year, $value';
+    return '회귀년, $value';
   }
 
   @override
   String featAudioBasisSynodicMonth(Object value) {
-    return 'synodic month, $value';
+    return '삭망월, $value';
   }
 
   @override
   String featAudioBasisSiderealOrbit(Object value) {
-    return 'sidereal orbit, $value';
+    return '항성 주기, $value';
   }
 
   @override
   String featAudioClipRange(Object start, Object end) {
-    return '$start to $end';
+    return '$start부터 $end까지';
   }
 
   @override
   String featAudioGain(Object value) {
-    return 'gain $value';
+    return '게인 $value';
   }
 
   @override
   String featAudioFadeInSec(Object value) {
-    return 'fade in $value s';
+    return '페이드인 $value초';
   }
 
   @override
   String featAudioFadeOutSec(Object value) {
-    return 'fade out $value s';
+    return '페이드아웃 $value초';
   }
 
   @override
   String featAudioOverlaidAt(Object time) {
-    return 'overlaid at $time';
+    return '$time에 오버레이';
   }
 
   @override
   String featAudioClipLabel(int n, int count, String label, String details) {
-    return 'Clip $n of $count: $label, $details';
+    return '클립 $n / $count: $label, $details';
   }
 
   @override
   String featAudioSineLabel(Object hz, Object length) {
-    return 'Sine tone at $hz Hz, $length long';
+    return '$hz Hz 사인 톤, 길이 $length';
   }
 
   @override
   String featAudioWaveLoading(Object length) {
-    return 'Waveform loading, source $length long';
+    return '파형 로드 중, 소스 길이 $length';
   }
 
   @override
-  String get featAudioSilent => 'silent';
+  String get featAudioSilent => '무음';
 
   @override
   String featAudioPeakDbfs(Object value) {
-    return 'peak $value dBFS';
+    return '피크 $value dBFS';
   }
 
   @override
@@ -4883,200 +4823,199 @@ class AppLocalizationsKo extends AppLocalizations {
     Object start,
     Object end,
   ) {
-    return 'Waveform: source $length long, $level, keeping $start to $end';
+    return '파형: 소스 길이 $length, $level, $start부터 $end까지 유지';
   }
 
   @override
-  String get featAudioKeySpace => 'Space';
+  String get featAudioKeySpace => '스페이스바';
 
   @override
-  String get featAudioKeyDelete => 'Delete / Backspace';
+  String get featAudioKeyDelete => '삭제 / 백스페이스';
 
   @override
-  String get featAudioKeyRedo => 'Ctrl+Shift+Z or Ctrl+Y';
+  String get featAudioKeyRedo => 'Ctrl+Shift+Z 또는 Ctrl+Y';
 
   @override
-  String get featAudioKeyLeftRight => 'Left / Right';
+  String get featAudioKeyLeftRight => '왼쪽 / 오른쪽';
 
   @override
-  String get featAudioKeyDownUp => 'Down / Up';
+  String get featAudioKeyDownUp => '아래 / 위';
 
   @override
-  String get featAudioKeyShiftArrows => 'Shift + arrows';
+  String get featAudioKeyShiftArrows => 'Shift + 화살표';
 
   @override
-  String get featAudioKeyAltUpDown => 'Alt+Up / Alt+Down';
+  String get featAudioKeyAltUpDown => 'Alt+위 / Alt+아래';
 
   @override
-  String get featAudioKeyF1 => 'F1 or ?';
+  String get featAudioKeyF1 => 'F1 또는 ?';
 
   @override
-  String get featAudioDoPlay =>
-      'Play or stop (Enter activates the focused button)';
+  String get featAudioDoPlay => '재생 또는 중지 (Enter는 포커스된 버튼 활성화)';
 
   @override
-  String get featAudioDoSplit => 'Split the clip under the playhead';
+  String get featAudioDoSplit => '재생 헤드 아래 클립 분할';
 
   @override
-  String get featAudioDoDelete => 'Delete the selected clip';
+  String get featAudioDoDelete => '선택한 클립 삭제';
 
   @override
-  String get featAudioDoUndo => 'Undo';
+  String get featAudioDoUndo => '실행 취소';
 
   @override
-  String get featAudioDoRedo => 'Redo';
+  String get featAudioDoRedo => '다시 실행';
 
   @override
-  String get featAudioDoIn => 'Move the in-point 0.1 s earlier / later';
+  String get featAudioDoIn => '인 포인트를 0.1초 앞당기기 / 뒤로 미루기';
 
   @override
-  String get featAudioDoOut => 'Move the out-point 0.1 s earlier / later';
+  String get featAudioDoOut => '아웃 포인트를 0.1초 앞당기기 / 뒤로 미루기';
 
   @override
-  String get featAudioDoNudge => 'Nudge by 1 s instead';
+  String get featAudioDoNudge => '1초 단위로 이동';
 
   @override
-  String get featAudioDoMove => 'Move the selected clip up / down';
+  String get featAudioDoMove => '선택한 클립 위 / 아래로 이동';
 
   @override
-  String get featAudioDoTab => 'Go to the next clip or control';
+  String get featAudioDoTab => '다음 클립 또는 컨트롤로 이동';
 
   @override
-  String get featAudioDoHelp => 'Show this list';
+  String get featAudioDoHelp => '이 목록 표시';
 
   @override
-  String get featAudioUntitled => 'Untitled';
+  String get featAudioUntitled => '제목 없음';
 
   @override
-  String get featAudioNothingUndo => 'Nothing to undo';
+  String get featAudioNothingUndo => '실행 취소할 항목 없음';
 
   @override
-  String get featAudioUndone => 'Undone';
+  String get featAudioUndone => '실행 취소됨';
 
   @override
-  String get featAudioNothingRedo => 'Nothing to redo';
+  String get featAudioNothingRedo => '다시 실행할 항목 없음';
 
   @override
-  String get featAudioRedone => 'Redone';
+  String get featAudioRedone => '다시 실행됨';
 
   @override
   String featAudioAddedLong(Object label, Object length) {
-    return 'Added $label, $length long';
+    return '$label 추가됨, 길이 $length';
   }
 
   @override
   String featAudioCouldNotAdd(Object path, Object error) {
-    return 'Could not add $path: $error';
+    return '$path 추가 실패: $error';
   }
 
   @override
   String featAudioAdded(Object label) {
-    return 'Added $label';
+    return '$label 추가됨';
   }
 
   @override
   String featAudioNoClipAt(Object time) {
-    return 'No clip under the playhead at $time';
+    return '$time에 재생 헤드 아래 클립 없음';
   }
 
   @override
   String featAudioSplitAt(Object label, Object time) {
-    return 'Split $label at $time';
+    return '$label을(를) $time에서 분할';
   }
 
   @override
   String featAudioDeleted(Object label) {
-    return 'Deleted $label';
+    return '$label 삭제됨';
   }
 
   @override
   String featAudioDuplicated(Object label) {
-    return 'Duplicated $label';
+    return '$label 복제됨';
   }
 
   @override
   String featAudioMovedTo(int n, int count) {
-    return 'Moved to position $n of $count';
+    return '위치 $n / $count로 이동';
   }
 
   @override
   String featAudioIn(Object time) {
-    return 'In $time';
+    return '인 $time';
   }
 
   @override
   String featAudioOut(Object time) {
-    return 'Out $time';
+    return '아웃 $time';
   }
 
   @override
-  String get featAudioSaveProject => 'Save project';
+  String get featAudioSaveProject => '프로젝트 저장';
 
   @override
-  String get featAudioProjectName => 'Project name';
+  String get featAudioProjectName => '프로젝트 이름';
 
   @override
   String featAudioSavedTo(Object name, Object path) {
-    return 'Saved \"$name\" to $path';
+    return '\"$name\"을(를) $path에 저장했습니다';
   }
 
   @override
   String featAudioCouldNotSave(Object error) {
-    return 'Could not save: $error';
+    return '저장할 수 없습니다: $error';
   }
 
   @override
-  String get featAudioSavedProjects => 'Saved audio projects';
+  String get featAudioSavedProjects => '저장된 오디오 프로젝트';
 
   @override
-  String get featAudioNoSaved => 'No saved projects yet. Use Save to keep one.';
+  String get featAudioNoSaved => '아직 저장된 프로젝트가 없습니다. 저장 버튼을 사용해 보관하세요.';
 
   @override
   String featAudioSavedAt(Object when) {
-    return 'Saved $when';
+    return '$when에 저장됨';
   }
 
   @override
   String featAudioOpened(String name, int count) {
-    return 'Opened \"$name\", $count clips';
+    return '\"$name\" 열림, 클립 $count개';
   }
 
   @override
   String featAudioCouldNotOpen(Object error) {
-    return 'Could not open: $error';
+    return '열 수 없습니다: $error';
   }
 
   @override
   String featAudioStoppedAt(Object time) {
-    return 'Stopped at $time';
+    return '$time에서 중지됨';
   }
 
   @override
   String featAudioPlayingFrom(Object time) {
-    return 'Playing from $time';
+    return '$time에서 재생 중';
   }
 
   @override
   String featAudioCouldNotPlay(Object error) {
-    return 'Could not play: $error';
+    return '재생할 수 없습니다: $error';
   }
 
   @override
   String featAudioExported(Object length, Object peak, Object path) {
-    return 'Exported $length, peak $peak dBFS, to $path';
+    return '$length 내보내기, 피크 $peak dBFS, $path로 저장';
   }
 
   @override
   String featAudioExportFailed(Object error) {
-    return 'Export failed: $error';
+    return '내보내기 실패: $error';
   }
 
   @override
-  String get featAudioShortcuts => 'Keyboard shortcuts';
+  String get featAudioShortcuts => '키보드 단축키';
 
   @override
   String get featAudioShortcutsNote =>
-      'Shortcuts work when a text field is not focused. Arrow keys act on the selected clip.';
+      '텍스트 필드가 포커스되지 않았을 때 단축키가 작동합니다. 화살표 키는 선택된 클립에 적용됩니다.';
 
   @override
   String featAudioTitle(Object name) {
@@ -5084,40 +5023,39 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get featAudioUndoTip => 'Undo (Ctrl+Z)';
+  String get featAudioUndoTip => '실행 취소 (Ctrl+Z)';
 
   @override
-  String get featAudioRedoTip => 'Redo (Ctrl+Shift+Z)';
+  String get featAudioRedoTip => '다시 실행 (Ctrl+Shift+Z)';
 
   @override
-  String get featAudioOpenSaved => 'Open saved project';
+  String get featAudioOpenSaved => '저장된 프로젝트 열기';
 
   @override
-  String get featAudioShortcutsTip => 'Keyboard shortcuts (F1)';
+  String get featAudioShortcutsTip => '키보드 단축키 (F1)';
 
   @override
-  String get featAudioNoClips =>
-      'No clips yet. Add an audio file, a tone or a planetary tone.';
+  String get featAudioNoClips => '아직 클립이 없습니다. 오디오 파일, 음색 또는 행성 음색을 추가하세요.';
 
   @override
-  String get featAudioAddAudio => 'Add audio';
+  String get featAudioAddAudio => '오디오 추가';
 
   @override
-  String get featAudioFilePath => 'Audio file path';
+  String get featAudioFilePath => '오디오 파일 경로';
 
   @override
-  String get featAudioAdd => 'Add';
+  String get featAudioAdd => '추가';
 
   @override
-  String get featAudioBrowse => 'Browse…';
+  String get featAudioBrowse => '찾아보기…';
 
   @override
   String featAudioToneLabel(Object hz) {
-    return 'Tone $hz Hz';
+    return '음색 $hz Hz';
   }
 
   @override
-  String get featAudioAddTone => 'Add tone';
+  String get featAudioAddTone => '음색 추가';
 
   @override
   String featAudioToneMenu(
@@ -5126,174 +5064,170 @@ class AppLocalizationsKo extends AppLocalizations {
     Object octaves,
     Object basis,
   ) {
-    return '$name · $hz Hz · $octaves octaves above 1 / $basis';
+    return '$name · $hz Hz · 1/$basis보다 $octaves 옥타브 위';
   }
 
   @override
-  String get featAudioAddPlanetary => 'Add planetary tone';
+  String get featAudioAddPlanetary => '행성 음색 추가';
 
   @override
-  String get featAudioRecent => 'Recent renders';
+  String get featAudioRecent => '최근 렌더링';
 
   @override
   String featAudioAddAsClip(Object path) {
-    return 'Add $path as a clip';
+    return '$path을(를) 클립으로 추가';
   }
 
   @override
-  String get featAudioPlayback => 'Playback';
+  String get featAudioPlayback => '재생';
 
   @override
-  String get featAudioStopTip => 'Stop (Space)';
+  String get featAudioStopTip => '중지 (스페이스바)';
 
   @override
-  String get featAudioPlayTip => 'Play (Space)';
+  String get featAudioPlayTip => '재생 (스페이스바)';
 
   @override
   String featAudioPlayhead(Object time, Object total) {
-    return 'Playhead $time of $total';
+    return '재생 헤드 $time / $total';
   }
 
   @override
-  String get featAudioSplitBtn => 'Split at playhead (S)';
+  String get featAudioSplitBtn => '재생 헤드에서 분할 (S)';
 
   @override
-  String get featAudioWorking => 'Working';
+  String get featAudioWorking => '처리 중';
 
   @override
-  String get featAudioNoPlayback =>
-      'Playback is not available here; export the file to play it.';
+  String get featAudioNoPlayback => '여기서 재생할 수 없습니다. 파일을 내보낸 후 재생하세요.';
 
   @override
   String featAudioAt(Object time) {
-    return 'at $time';
+    return '$time에서';
   }
 
   @override
-  String get featAudioOverlay => ' (overlay)';
+  String get featAudioOverlay => ' (오버레이)';
 
   @override
-  String get featAudioMoveUp => 'Move up';
+  String get featAudioMoveUp => '위로 이동';
 
   @override
-  String get featAudioMoveDown => 'Move down';
+  String get featAudioMoveDown => '아래로 이동';
 
   @override
-  String get featAudioDuplicate => 'Duplicate';
+  String get featAudioDuplicate => '복제';
 
   @override
-  String get featAudioToneHz => 'Tone (Hz)';
+  String get featAudioToneHz => '음정 (Hz)';
 
   @override
-  String get featAudioStartS => 'Start (s)';
+  String get featAudioStartS => '시작 (s)';
 
   @override
-  String get featAudioInS => 'In (s)';
+  String get featAudioInS => '페이드인 (s)';
 
   @override
-  String get featAudioEndS => 'End (s)';
+  String get featAudioEndS => '끝 (s)';
 
   @override
-  String get featAudioOutS => 'Out (s)';
+  String get featAudioOutS => '페이드아웃 (s)';
 
   @override
-  String get featAudioOverlayAtS => 'Overlay at (s)';
+  String get featAudioOverlayAtS => '오버레이 (s)';
 
   @override
-  String get featAudioAppendHint => 'append';
+  String get featAudioAppendHint => '이어붙이기';
 
   @override
-  String get featAudioGainLabel => 'Gain';
+  String get featAudioGainLabel => '게인';
 
   @override
-  String get featAudioFadeIn => 'Fade in';
+  String get featAudioFadeIn => '페이드인';
 
   @override
-  String get featAudioFadeOut => 'Fade out';
+  String get featAudioFadeOut => '페이드아웃';
 
   @override
-  String get featAudioProject => 'Project';
+  String get featAudioProject => '프로젝트';
 
   @override
-  String get featAudioNormalize => 'Normalize to −1 dBFS';
+  String get featAudioNormalize => '−1 dBFS로 정규화';
 
   @override
-  String get featAudioMasterGain => 'Master gain';
+  String get featAudioMasterGain => '마스터 게인';
 
   @override
   String featAudioLength(Object length) {
-    return 'Length $length (limit 2 hours)';
+    return '길이 $length (제한 2시간)';
   }
 
   @override
-  String get featAudioExport => 'Export';
+  String get featAudioExport => '내보내기';
 
   @override
   String featAudioNeedsFfmpeg(Object format) {
-    return '$format (needs ffmpeg)';
+    return '$format (ffmpeg 필요)';
   }
 
   @override
   String featAudioExportSavedTo(Object path) {
-    return 'Saved to $path';
+    return '$path에 저장됨';
   }
 
   @override
   String get featAudioNoPlayer =>
-      'No audio player found. Install pulseaudio-utils (paplay), pipewire (pw-play) or alsa-utils (aplay), or export the file to play it.';
+      '오디오 플레이어를 찾을 수 없습니다. pulseaudio-utils (paplay), pipewire (pw-play) 또는 alsa-utils (aplay)를 설치하거나 파일을 내보내어 재생하세요.';
 
   @override
-  String get chartWheelNotesOnTooltip =>
-      'Wheel notes appear when you point at or tap the wheel — tap to hide them';
+  String get chartWheelNotesOnTooltip => '휠 노트는 휠을 가리키거나 탭하면 표시됩니다 — 탭하여 숨기기';
 
   @override
-  String get chartWheelNotesOffTooltip =>
-      'Wheel notes are hidden — tap to show them';
+  String get chartWheelNotesOffTooltip => '휠 노트가 숨겨져 있습니다 — 탭하여 표시하기';
 
   @override
-  String get chartWheelNotes => 'Wheel notes';
+  String get chartWheelNotes => '휠 노트';
 
   @override
-  String get chartWheelNotesOff => 'Wheel notes off';
+  String get chartWheelNotesOff => '휠 노트 끄기';
 
   @override
   String chartSettingsSourceReceivedTooltip(String source) {
-    return '$source active — tap to preview with My Defaults';
+    return '$source 활성화됨 — 내 기본값으로 미리 보려면 탭';
   }
 
   @override
   String chartSettingsSourceMineTooltip(String source) {
-    return 'Using My Defaults — tap to restore $source';
+    return '내 기본값 사용 중 — $source 복원하려면 탭';
   }
 
   @override
-  String get chartSettingsReceived => 'Received';
+  String get chartSettingsReceived => '수신됨';
 
   @override
-  String get chartSettingsMyDefaults => 'My Defaults';
+  String get chartSettingsMyDefaults => '내 기본값';
 
   @override
-  String get chartSettingsReceivedDefaults => 'Received Defaults';
+  String get chartSettingsReceivedDefaults => '수신된 기본값';
 
   @override
-  String get chartTransitsHideTooltip =>
-      'Hide transits to view clean primary chart';
+  String get chartTransitsHideTooltip => '전행 숨기기 — 기본 차트만 보기';
 
   @override
-  String get chartTransitsShowTooltip => 'Show transits on natal chart';
+  String get chartTransitsShowTooltip => '출생 차트에 전행 표시';
 
   @override
-  String get chartTransits => 'Transits';
+  String get chartTransits => '전행';
 
   @override
   String chartQuickSettingsSemantic(String houses, String zodiac, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bodies',
-      one: '1 body',
+      other: '$count개 천체',
+      one: '1개 천체',
     );
-    return 'Chart settings: $houses houses, $zodiac, $_temp0';
+    return '차트 설정: $houses 하우스, $zodiac, $_temp0';
   }
 
   @override
@@ -5301,299 +5235,293 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bodies',
-      one: '1 body',
+      other: '$count개 천체',
+      one: '1개 천체',
     );
     return '$_temp0';
   }
 
   @override
   String toolObsStrongestWeakest(Object strongest, Object weakest) {
-    return 'Strongest: $strongest • Weakest: $weakest';
+    return '가장 강함: $strongest • 가장 약함: $weakest';
   }
 
   @override
   String toolObsSavTotal(Object total) {
-    return 'SAV Total: $total';
+    return 'SAV 합계: $total';
   }
 
   @override
   String toolObsSarvaChancha(Object value) {
-    return 'Sarva Chancha (with Lagna): $value';
+    return '사르바 찬차 (라그나 포함): $value';
   }
 
   @override
   String toolObsActiveYogas(Object count) {
-    return 'Active Yogas detected: $count';
+    return '감지된 활성 요가: $count';
   }
 
   @override
   String toolObsPada(Object pada) {
-    return 'Pada $pada';
+    return '파다 $pada';
   }
 
   @override
   String toolObsYearsShort(Object years) {
-    return '$years yrs';
+    return '$years 년';
   }
 
   @override
   String toolObsActivePartnerMoon(Object active, Object partner) {
-    return 'Active Moon: $active° • Partner/Target Moon: $partner°';
+    return '활성 달: $active° • 파트너/대상 달: $partner°';
   }
 
   @override
-  String get toolObsWaterSide => 'water side';
+  String get toolObsWaterSide => '수성';
 
   @override
-  String get toolObsFireSide => 'fire side';
+  String get toolObsFireSide => '화성';
 
   @override
   String toolObsOutsideJunctionOrb(Object name) {
-    return '$name (outside junction orb)';
+    return '$name (합점 오브 밖)';
   }
 
   @override
   String toolObsPartnerMoonDeg(Object deg) {
-    return 'Partner Moon (°): $deg°';
+    return '파트너 달 (°): $deg°';
   }
 
   @override
-  String get toolObsMuhurtaGeneral => 'general_auspicious';
+  String get toolObsMuhurtaGeneral => '일반 길일';
 
   @override
-  String get toolObsMuhurtaTravel => 'travel';
+  String get toolObsMuhurtaTravel => '여행';
 
   @override
-  String get toolObsMuhurtaMarriage => 'marriage';
+  String get toolObsMuhurtaMarriage => '결혼';
 
   @override
-  String get toolObsMuhurtaBusiness => 'business';
+  String get toolObsMuhurtaBusiness => '사업';
 
   @override
-  String get toolObsSixFoldShadbalaVirupas => 'Six-Fold Shadbala Virupas';
+  String get toolObsSixFoldShadbalaVirupas => '6중 샤드발라 비루파스';
 
   @override
   String get toolObsComputeWithTheNativeLaminarOneCoreForExact6F =>
-      'Compute with the native Laminar One core for exact 6-fold planetary Virupas.';
+      '정확한 6중 행성 비루파를 위해 네이티브 Laminar One 코어로 계산합니다.';
 
   @override
-  String get toolObsTotal => 'Total';
+  String get toolObsTotal => '합계';
 
   @override
   String get toolObsSarvashtakavargaSav12RashiBindus =>
-      'Sarvashtakavarga (SAV) — 12 Rashi Bindus';
+      '사르바슈타카바르가 (SAV) — 12 라시 빈두스';
 
   @override
   String get toolObsAshtakavargaMatrixEvaluates7PlanetsAcross12S =>
-      'Ashtakavarga matrix evaluates 7 planets across 12 signs (337 Bindus).';
+      '아슈타카바르가 매트릭스는 12개 라시에서 7개 행성을 평가합니다 (337 빈두스).';
 
   @override
-  String get toolObsBhinnashtakavargaShodhanaPinda =>
-      'Bhinnashtakavarga & Shodhana Pinda';
+  String get toolObsBhinnashtakavargaShodhanaPinda => '빈나슈타카바르가 & 쇼다나 핀다';
 
   @override
-  String get toolObsClassicalParashariNabhasaYogas =>
-      'Classical Parashari & Nabhasa Yogas';
+  String get toolObsClassicalParashariNabhasaYogas => '고전 파라샤리 & 나바사 요가';
 
   @override
   String get toolObsEvaluatesPanchaMahapurushaRajayogaDhanaKemad =>
-      'Evaluates Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa combinations natively.';
+      '판차-마하푸루샤, 라자요가, 다나, 케마드루마, 가자케사리 & 나바사 조합을 네이티브로 평가합니다.';
 
   @override
   String get toolObsSpecialLagnasUpagrahasArudhaPadas =>
-      'Special Lagnas, Upagrahas & Arudha Padas';
+      '특별 라그나, 우파그라하 & 아르다 파다';
 
   @override
-  String get toolObsPoint => 'Point';
+  String get toolObsPoint => '점';
 
   @override
-  String get toolObsSign => 'Sign';
+  String get toolObsSign => '궁';
 
   @override
-  String get toolObsDeg => 'Deg';
+  String get toolObsDeg => '도';
 
   @override
   String get toolObsEvaluatesHoraGhatiBhavaVarnadaInduLagnaGulik =>
-      'Evaluates Hora, Ghati, Bhava, Varnada, Indu Lagna, Gulika/Mandi and A1..A12 natively.';
+      '호라, 가티, 바바, 바르나다, 인두 라그나, 굴리카/만디 및 A1..A12를 네이티브로 평가합니다.';
 
   @override
-  String get toolObsKalachakraVimshottariDashaExplorer =>
-      'Kalachakra & Vimshottari Dasha Explorer';
+  String get toolObsKalachakraVimshottariDashaExplorer => '칼라차크라 & 빔쇼타리 다샤 탐색기';
 
   @override
   String get toolObsRashiBasedKalachakra5LevelVimshottariYogini =>
-      'Rashi-based Kalachakra & 5-level Vimshottari / Yogini';
+      '라시 기반 칼라차크라 & 5단계 빔쇼타리 / 요기니';
 
   @override
-  String get toolObsDehaSign => 'Deha Sign';
+  String get toolObsDehaSign => '데하 궁';
 
   @override
-  String get toolObsJeevaSign => 'Jeeva Sign';
+  String get toolObsJeevaSign => '지바 궁';
 
   @override
-  String get toolObsYears => 'Years';
+  String get toolObsYears => '년';
 
   @override
-  String get toolObsStart => 'Start';
+  String get toolObsStart => '시작';
 
   @override
-  String get toolObsEnd => 'End';
+  String get toolObsEnd => '끝';
 
   @override
   String get toolObsJaiminiCharaKarakasKarakamshaCharaDasha =>
-      'Jaimini Chara Karakas, Karakamsha & Chara Dasha';
+      '자이미니 차라 카라카스, 카라캄샤 & 차라 다샤';
 
   @override
   String get toolObsCharaKarakasArudhaPadasRashiDashas =>
-      'Chara Karakas, Arudha Padas & Rashi Dashas';
+      '차라 카라카스, 아르다 파다 & 라시 다샤스';
 
   @override
   String get toolObsComputes78CharaKarakasAkDkAlUlArudhasAndChar =>
-      'Computes 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, and Chara Dasha spans natively.';
+      '7/8 차라 카라카스 (AK..DK), AL/UL 아르다스, 및 차라 다샤 범위를 네이티브로 계산합니다.';
 
   @override
-  String get toolObsRole => 'Role';
+  String get toolObsRole => '역할';
 
   @override
-  String get toolObsDegInSign => 'Deg in Sign';
+  String get toolObsDegInSign => '궁 내 도';
 
   @override
-  String get toolObsSthiraFixedKarakas => 'Sthira (fixed) karakas';
+  String get toolObsSthiraFixedKarakas => '스티라 (고정) 카라카스';
 
   @override
-  String get toolObsSignifies => 'Signifies';
+  String get toolObsSignifies => '의미하는 것';
 
   @override
-  String get toolObsNaisargikaNaturalKarakas => 'Naisargika (natural) karakas';
+  String get toolObsNaisargikaNaturalKarakas => '나이샤르기카 (자연적) 카라카스';
 
   @override
-  String get toolObsBhavaHouseKarakas => 'Bhava (house) karakas';
+  String get toolObsBhavaHouseKarakas => '바바 (하우스) 카라카스';
 
   @override
-  String get toolObsHouse => 'House';
+  String get toolObsHouse => '하우스';
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'nakshatra 마이크로 메트릭스 & 36점 아슈타쿠타';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => '활성 항성월';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => '아슈타쿠타 점수';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => '나디 도샤 (취소됨)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => '나디 도샤 존재';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => '나디 도샤 없음';
 
   @override
-  String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+  String get toolObsCompareWithVaultChartMoon => '볼트 차트 달과 비교';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => '점수';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => '최대';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => '참고';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => '일일 판차앙가 & 림브';
 
   @override
-  String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+  String get toolObsTraditional5LimbSiderealEphemeris => '전통 5림브 항성력';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => '바라 / 지배자';
 
   @override
-  String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+  String get toolObsElectionalMuhurtaScanner7DayWindow => '선거적 무후르타 스캐너 (7일 창)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'UTC 시작';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => '점수';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      '판차앙가 림브, 아비지트/라후 칼람 & 타라발라를 깔끔하게 평가합니다.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'KP 249 서브 로드 & 타지카 바르샤팔라';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'KP 프라슈나 시드 (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => '차트 작성';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => '태양 회귀 (타지카)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => '쿠스프';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => '스타 로드';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => '서브 로드';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => '서브-서브';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => '총 발라';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => '강도';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => '바이휠 크로스 애스펙트';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects => '외부 통과 링 애스펙트';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => '관련 통과 & 주기';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects => '활성 애스펙트 & 지식 베이스';
 
   @override
-  String get chartPanelAddTransits => '+ Transits';
+  String get chartPanelAddTransits => '+ 통과';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => '카드 또는 링크 탭';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return '오브 내 타이트한 크로스 애스펙트 없음 ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return '명확한 기하학적 지평선 ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      '타임라인에서 강조된 스파이크를 스크럽하거나 아래에서 행성 주기를 탐색하세요.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => '행성 주기';
 
   @override
   String chartTransitingToNatal(
@@ -5602,457 +5530,452 @@ class AppLocalizationsKo extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return '통과 $bodyA $aspect 출생 $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return '바이휠 통과 타임라인 • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return '항성력 타임라인 • $title';
   }
 
   @override
-  String get chartTimelineSaveMomentSemantic => 'Save this moment to the case';
+  String get chartTimelineSaveMomentSemantic => '사례에 이 순간 저장';
 
   @override
-  String get chartTimelineOpenMomentSemantic => 'Open this moment in a new tab';
+  String get chartTimelineOpenMomentSemantic => '새 탭에서 이 순간 열기';
 
   @override
   String chartTimelineMomentLabel(String moment) {
-    return 'Timeline $moment';
+    return '타임라인 $moment';
   }
 
   @override
-  String get chartTimelineSaveMoment => '+ Save Moment';
+  String get chartTimelineSaveMoment => '+ 순간 저장';
 
   @override
-  String get chartTimelineAddTab => '+ Tab';
+  String get chartTimelineAddTab => '+ 탭';
 
   @override
-  String get chartTimelineExpand => 'Expand Timeline Scrubber';
+  String get chartTimelineExpand => '타임라인 스크러버 확장';
 
   @override
-  String get chartTimelineCollapse => 'Collapse Timeline Scrubber';
+  String get chartTimelineCollapse => '타임라인 스크러버 축소';
 
   @override
   String chartTimelineHorizonChip(int years) {
-    return '±${years}Y Horizon';
+    return '±${years}Y 지평선';
   }
 
   @override
   String chartTimelineCycleMapChip(int years) {
-    return '${years}Y Cycle Map ▾';
+    return '${years}Y 순환 지도 ▾';
   }
 
   @override
-  String get chartTimelineFullEphemeris => 'Full Ephemeris';
+  String get chartTimelineFullEphemeris => '전체 천문력';
 
   @override
-  String get chartTimelineBiwheelTransits => 'Biwheel Transits';
+  String get chartTimelineBiwheelTransits => '쌍바퀴 통과';
 
   @override
-  String get chartTimelineDirectWheel => 'Direct Wheel';
+  String get chartTimelineDirectWheel => '직접 바퀴';
 
   @override
-  String get chartHorizonDialogTitle => 'Transit Horizon Window';
+  String get chartHorizonDialogTitle => '통과 지평선 창';
 
   @override
-  String get chartHorizonDialogBody =>
-      'Center the symmetric orbital track around today with your chosen half-width.';
+  String get chartHorizonDialogBody => '선택한 반폭을 기준으로 오늘을 중심으로 대칭 궤도 트랙을 배치합니다.';
 
   @override
-  String get chartApply => 'Apply';
+  String get chartApply => '적용';
 
   @override
-  String get chartCycleMapTitle => 'Orbital Cycle Map';
+  String get chartCycleMapTitle => '궤도 순환 지도';
 
   @override
-  String get chartCycleMapAdjustTitle => 'Adjust Orbital Cycle Map';
+  String get chartCycleMapAdjustTitle => '궤도 순환 지도 조정';
 
   @override
   String get chartCycleMapBody =>
-      'Plots slow planetary orbital returns (Saturn ~29.5y, Chiron ~50y, Uranus ~84y) across a selectable astronomical window from this chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      '이 차트에서 선택 가능한 천문 창에 걸쳐 느린 행성 궤도 회귀(토성 ~29.5년, 키론 ~50년, 천왕성 ~84년)를 표시합니다. 이는 엄밀히 기하학적 순환 지도이며 수명 추정이나 카운트다운이 아닙니다. 언제든지 중심 ±5년 지평선으로 돌아갈 수 있습니다.';
 
   @override
-  String get chartCycleMapCustomYears => 'Custom Years (1 - 200)';
+  String get chartCycleMapCustomYears => '사용자 지정 년수 (1 - 200)';
 
   @override
-  String get chartCycleMapOpen => 'Open Cycle Map';
+  String get chartCycleMapOpen => '순환 지도 열기';
 
   @override
   String get chartGlyphSemanticHint =>
-      'Double tap for its card. Swipe up or down to wind it one degree; more winding in the actions rotor.';
+      '두 번 탭하여 카드 열기. 위아래로 스와이프하여 1도씩 회전; 더 많은 회전은 작업 로터에서.';
 
   @override
-  String get chartActionWindForward10 => 'Wind forward 10 degrees';
+  String get chartActionWindForward10 => '10도 앞으로 회전';
 
   @override
-  String get chartActionWindBack10 => 'Wind back 10 degrees';
+  String get chartActionWindBack10 => '10도 뒤로 회전';
 
   @override
-  String get chartActionWindNextSign => 'Wind into the next sign';
+  String get chartActionWindNextSign => '다음 별자리로 회전';
 
   @override
-  String get chartActionWindPrevSign => 'Wind into the previous sign';
+  String get chartActionWindPrevSign => '이전 별자리로 회전';
 
   @override
-  String get chartActionBackToNow => 'Back to now';
+  String get chartActionBackToNow => '지금으로 돌아가기';
 
   @override
-  String get chartActionReadChart => 'Read the whole chart';
+  String get chartActionReadChart => '전체 차트 읽기';
 
   @override
   String chartHouseLower(String n) {
-    return 'house $n';
+    return '$n궁';
   }
 
   @override
-  String get chartRoleDialogTitle => 'Chart Role, Alerts & Contact';
+  String get chartRoleDialogTitle => '차트 역할, 알림 및 연락처';
 
   @override
-  String get chartRoleSelf => 'Self (Investigator)';
+  String get chartRoleSelf => '자기 (조사자)';
 
   @override
-  String get chartRolePersonal => 'Personal';
+  String get chartRolePersonal => '개인';
 
   @override
-  String get chartRoleClient => 'Client';
+  String get chartRoleClient => '의뢰인';
 
   @override
-  String get chartRoleEvent => 'Event';
+  String get chartRoleEvent => '사건';
 
   @override
-  String get chartRoleClientAlerts => 'Opt-in to Client Check-In Alerts';
+  String get chartRoleClientAlerts => '의뢰인 체크인 알림 수신 동의';
 
   @override
-  String get chartRoleEnableAlerts => 'Enable Alerts for this Chart';
+  String get chartRoleEnableAlerts => '이 차트에 대한 알림 사용';
 
   @override
-  String get chartRoleContactInfo => 'Contact Info';
+  String get chartRoleContactInfo => '연락처 정보';
 
   @override
   String chartRolePhone(String value) {
-    return 'Phone: $value';
+    return '전화: $value';
   }
 
   @override
   String chartRoleEmail(String value) {
-    return 'Email: $value';
+    return '이메일: $value';
   }
 
   @override
   String chartRoleAddress(String value) {
-    return 'Address: $value';
+    return '주소: $value';
   }
 
   @override
-  String get chartRoleExportVcf => 'Export .vcf';
+  String get chartRoleExportVcf => '.vcf 내보내기';
 
   @override
-  String get shellAllLenses => 'All Lenses';
+  String get shellAllLenses => '모든 렌즈';
 
   @override
-  String get shellCustomize => 'Customize';
+  String get shellCustomize => '사용자화';
 
   @override
-  String get shellLensAstronomyOnly => 'Astronomy Only';
+  String get shellLensAstronomyOnly => '천문학 전용';
 
   @override
-  String get shellLensHellenistic => 'Hellenistic + Astronomy';
+  String get shellLensHellenistic => '헬레니즘 + 천문학';
 
   @override
-  String get shellLensVedic => 'Vedic + Astronomy';
+  String get shellLensVedic => '베다 + 천문학';
 
   @override
-  String get shellLensModern => 'Modern + Uranian';
+  String get shellLensModern => '현대 + 우라니안';
 
   @override
-  String get shellAdjacentSystems => 'Adjacent Systems';
+  String get shellAdjacentSystems => '인접 체계';
 
   @override
   String shellLensCounts(String description, int articles, int notes) {
-    return '$description ($articles entries • $notes notes)';
+    return '$description ($articles 항목 • $notes 메모)';
   }
 
   @override
   String get shellAdjacentSystemsNote =>
-      'Neighbouring systems such as Human Design and tarot are labelled separately from astrology and stay off until you switch them on from their article under Traditions in the Knowledgebase.';
+      '휴먼 디자인, 타로와 같은 인접 체계는 별도로 라벨링되며, 지식베이스의 전통에서 해당 문서를 통해 켜기 전까지는 꺼져 있습니다.';
 
   @override
-  String get shellWallpaperSheetTitle => 'Chart Wallpaper & Frosted Glass';
+  String get shellWallpaperSheetTitle => '차트 배경화면 & 유광 유리';
 
   @override
-  String get shellReset => 'Reset';
+  String get shellReset => '재설정';
 
   @override
   String get shellWallpaperIntro =>
-      'Set a NASA sky backdrop or personal photo behind charts with optional iOS frosted-glass blur inside the chart wheel.';
+      '차트 뒤에 NASA 하늘 배경이나 개인 사진을 설정하고, 차트 휠 내부에 선택적 iOS 유광 유리 흐림 효과를 적용할 수 있습니다.';
 
   @override
-  String get shellWallpaperPresets => 'COSMIC & STUDIO PRESETS';
+  String get shellWallpaperPresets => '코스믹 & 스튜디오 프리셋';
 
   @override
-  String get shellYourWallpapers => 'YOUR WALLPAPERS';
+  String get shellYourWallpapers => '내 배경화면';
 
   @override
-  String get shellRemoveWallpaperTitle => 'Remove wallpaper';
+  String get shellRemoveWallpaperTitle => '배경화면 제거';
 
   @override
   String shellRemoveWallpaperMessage(String name) {
-    return 'Remove \"$name\" from your wallpaper library?';
+    return '\"$name\"을(를) 배경화면 라이브러리에서 제거하시겠습니까?';
   }
 
   @override
-  String get shellRemove => 'Remove';
+  String get shellRemove => '제거';
 
   @override
-  String get shellAddWallpaper => 'Add wallpaper';
+  String get shellAddWallpaper => '배경화면 추가';
 
   @override
-  String get shellFrostedGlassHeader => 'Frosted Glass Wheel & Readability';
+  String get shellFrostedGlassHeader => '유광 유리 휠 및 가독성';
 
   @override
-  String get shellFrostedGlassBlur => 'Frosted Glass Wheel Blur';
+  String get shellFrostedGlassBlur => '유광 유리 휠 흐림';
 
   @override
-  String get shellFrostedGlassBlurSub =>
-      'Applies live Gaussian glass blur behind chart wheel geometry';
+  String get shellFrostedGlassBlurSub => '차트 휠 기하학 뒤에 실시간 가우스 유리 흐림을 적용합니다.';
 
   @override
-  String get shellGlassBlurRadius => 'Glass Blur Radius';
+  String get shellGlassBlurRadius => '유리 흐림 반경';
 
   @override
-  String get shellWheelSurfaceTint => 'Wheel Surface Tint';
+  String get shellWheelSurfaceTint => '휠 표면 틴트';
 
   @override
-  String get shellWallpaperDimming => 'Wallpaper Dimming';
+  String get shellWallpaperDimming => '배경화면 어둡게';
 
   @override
-  String get shellGlyphSheetTitle => 'Planet Glyphs & Colors';
+  String get shellGlyphSheetTitle => '행성 글리프 및 색상';
 
   @override
-  String get shellResetAll => 'Reset all';
+  String get shellResetAll => '모두 재설정';
 
   @override
   String get shellGlyphIntro =>
-      'Keep the classic symbols, type any Unicode or emoji character, or import your own artwork (PNG, JPG, WebP, SVG). Colours, phases and sunrise/sunset stay live on the wheel; glyph hit targets never move.';
+      '클래식 기호를 유지하거나, 유니코드 또는 이모지 문자를 입력하거나, 직접 아트워크를 가져오세요(PNG, JPG, WebP, SVG). 색상, 위상, 일출/일몰은 휠에 실시간으로 유지되며, 글리프 히트 타겟은 이동하지 않습니다.';
 
   @override
-  String get shellGlyphPackHeader => 'GLYPH PACK';
+  String get shellGlyphPackHeader => '글리프 팩';
 
   @override
-  String get shellGlyphClassic => 'Classic Symbols';
+  String get shellGlyphClassic => '클래식 기호';
 
   @override
-  String get shellGlyphClassicSub => 'Unicode planets, aspects and nodes';
+  String get shellGlyphClassicSub => '유니코드 행성, 아스펙트, 노드';
 
   @override
-  String get shellGlyphEmojiPack => 'Emoji Pack';
+  String get shellGlyphEmojiPack => '이모지 팩';
 
   @override
-  String get shellGlyphEmojiPackSub =>
-      '🦜 Mercury · 🔪 Mars · 🐲 Rahu · 🐍 Ketu';
+  String get shellGlyphEmojiPackSub => '🦜 수성 · 🔪 화성 · 🐲 라후 · 🐍 케투';
 
   @override
-  String get shellGlyphEmojiPaired => 'Emoji + Glyphs';
+  String get shellGlyphEmojiPaired => '이모지 + 글리프';
 
   @override
-  String get shellGlyphEmojiPairedSub =>
-      'Classic symbols in their emoji\'s colour, emoji beside them';
+  String get shellGlyphEmojiPairedSub => '이모지 색상의 클래식 기호, 옆에 이모지 표시';
 
   @override
-  String get shellDynamicSunMoonHeader => 'DYNAMIC SUN & MOON';
+  String get shellDynamicSunMoonHeader => '동적 태양 & 달';
 
   @override
-  String get shellDynamicSunMoon => 'Phase-aware Moon · horizon-aware Sun';
+  String get shellDynamicSunMoon => '위상 인식 달 · 지평선 인식 태양';
 
   @override
   String get shellDynamicSunMoonSub =>
-      'Moon waxes and wanes from the true Sun–Moon angle. The Sun shows sunrise/sunset glyphs within ±6° of the horizon.';
+      '달은 실제 태양-달 각도에 따라 차고 기웁니다. 태양은 지평선 ±6° 이내에서 일출/일몰 기호를 표시합니다.';
 
   @override
-  String get shellBodyGlyphsHeader => 'CELESTIAL BODY GLYPHS';
+  String get shellBodyGlyphsHeader => '천체 글리프';
 
   @override
   String get shellIcons8Credit =>
-      'Sunrise and sunset glyphs © Icons8 (icons8.com), used under the Icons8 free licence with attribution in Open Source Licenses.';
+      '일출 및 일몰 기호 © Icons8 (icons8.com), Icons8 무료 라이선스에 따라 사용되며 오픈 소스 라이선스에 출처가 명시되어 있습니다.';
 
   @override
   String shellGlyphSymbolValue(String symbol) {
-    return 'Symbol $symbol';
+    return '기호 $symbol';
   }
 
   @override
-  String get shellGlyphCustomArtwork => 'Custom artwork';
+  String get shellGlyphCustomArtwork => '사용자 지정 아트워크';
 
   @override
-  String get shellGlyphCustomColour => 'Custom colour';
+  String get shellGlyphCustomColour => '사용자 지정 색상';
 
   @override
-  String get shellGlyphClassicOne => 'Classic glyph';
+  String get shellGlyphClassicOne => '클래식 글리프';
 
   @override
-  String get shellGlyphEmojiOne => 'Emoji pack';
+  String get shellGlyphEmojiOne => '이모지 팩';
 
   @override
-  String get shellGlyphPairedOne => 'Glyph + emoji';
+  String get shellGlyphPairedOne => '글리프 + 이모지';
 
   @override
-  String get shellGlyphTypeSymbol => 'Type a symbol or emoji';
+  String get shellGlyphTypeSymbol => '기호 또는 이모지 입력';
 
   @override
-  String get shellGlyphImport => 'Import PNG or SVG';
+  String get shellGlyphImport => 'PNG 또는 SVG 가져오기';
 
   @override
-  String get shellGlyphResetBody => 'Reset this body';
+  String get shellGlyphResetBody => '이 천체 재설정';
 
   @override
-  String get shellGlyphColourTitle => 'Glyph Colour';
+  String get shellGlyphColourTitle => '글리프 색상';
 
   @override
-  String get shellUseThemeColour => 'Use theme colour';
+  String get shellUseThemeColour => '테마 색상 사용';
 
   @override
-  String get shellGlyphSymbolTitle => 'Glyph Symbol';
+  String get shellGlyphSymbolTitle => '글리프 기호';
 
   @override
-  String get shellGlyphSymbolLabel => 'Unicode character, emoji or short text';
+  String get shellGlyphSymbolLabel => '유니코드 문자, 이모지 또는 짧은 텍스트';
 
   @override
-  String get shellGlyphArtworkPathTitle => 'Glyph Artwork Path';
+  String get shellGlyphArtworkPathTitle => '글리프 아트워크 경로';
 
   @override
-  String get shellGlyphArtworkPathLabel =>
-      'Path to .png / .jpg / .webp / .svg artwork';
+  String get shellGlyphArtworkPathLabel => '.png / .jpg / .webp / .svg 아트워크 경로';
 
   @override
-  String get shellUseArtwork => 'Use Artwork';
+  String get shellUseArtwork => '아트워크 사용';
 
   @override
-  String get shellWallpaperPathTitle => 'Custom Wallpaper Image Path';
+  String get shellWallpaperPathTitle => '사용자 지정 배경화면 이미지 경로';
 
   @override
-  String get shellWallpaperPathLabel => 'Path to .jpg / .png / .webp image';
+  String get shellWallpaperPathLabel => '.jpg / .png / .webp 이미지 경로';
 
   @override
-  String get shellUsePhoto => 'Use Photo';
+  String get shellUsePhoto => '사진 사용';
 
   @override
-  String get shellMoveToRecoveryBin => 'Move to Recovery Bin';
+  String get shellMoveToRecoveryBin => '복구함으로 이동';
 
   @override
-  String get chartFallbackChart => 'Chart';
+  String get chartFallbackChart => '차트';
 
   @override
-  String get chartFallbackNatal => 'Natal Chart';
+  String get chartFallbackNatal => '출생 차트';
 
   @override
-  String get chartFallbackInner => 'Inner';
+  String get chartFallbackInner => '내부';
 
   @override
-  String get featAstDownloading => 'Downloading';
+  String get featAstDownloading => '다운로드 중';
 
   @override
-  String get featAstVerifying => 'Verifying and installing';
+  String get featAstVerifying => '확인 및 설치 중';
 
   @override
   String featAstCompiled(Object date) {
-    return ' · compiled $date';
+    return ' · 컴파일됨 $date';
   }
 
   @override
-  String get featAstTitle => 'Every Known Asteroid';
+  String get featAstTitle => '모든 알려진 소행성';
 
   @override
   String featAstInstalled(Object count, Object built) {
-    return '$count minor planets from the Minor Planet Center$built. Search any of them in a chart\'s Asteroids tab and pin it to the wheel.';
+    return '$count개의 소행성 (소행성 센터)$built. 차트의 소행성 탭에서 검색하고 휠에 고정하세요.';
   }
 
   @override
   String featAstAbout(Object mb) {
-    return 'About 1.6 million minor planets from the Minor Planet Center: TNOs, centaurs, near-Earth objects, every named asteroid. Positions are integrated under the planets\' gravity, within about an arcsecond of JPL for 1950–2050. $mb MB download.';
+    return '약 160만 개의 소행성 (소행성 센터): TNO, 켄타우루스, 근지구 천체, 모든 명명된 소행성. 위치는 행성의 중력 아래 통합되며 1950~2050년 기준 JPL에서 약 1초각 이내입니다. $mb MB 다운로드.';
   }
 
   @override
   String featAstPhaseLabel(Object phase) {
-    return '$phase asteroid catalogue';
+    return '$phase 소행성 카탈로그';
   }
 
   @override
   String featPercent(int n) {
-    return '$n percent';
+    return '$n 퍼센트';
   }
 
   @override
   String featAstDownload(Object mb) {
-    return 'Download ($mb MB)';
+    return '다운로드 ($mb MB)';
   }
 
   @override
-  String get featAstRemove => 'Remove download';
+  String get featAstRemove => '다운로드 제거';
 
   @override
-  String get chartTechniquesShort => 'Techniques';
+  String get chartTechniquesShort => '기법';
 
   @override
-  String get chartClientBadge => 'CLIENT';
+  String get chartClientBadge => '의뢰인';
 
   @override
-  String get chartDashaExplorer => 'Explorer';
+  String get chartDashaExplorer => '탐색기';
 
   @override
-  String get toolObsLotOfFortune => 'Lot of Fortune';
+  String get toolObsLotOfFortune => '행운의 점';
 
   @override
-  String get toolObsLotOfSpirit => 'Lot of Spirit';
+  String get toolObsLotOfSpirit => '정신의 점';
 
   @override
-  String get toolObsLotOfEros => 'Lot of Eros';
+  String get toolObsLotOfEros => '에로스의 점';
 
   @override
-  String get toolObsLotOfNecessity => 'Lot of Necessity';
+  String get toolObsLotOfNecessity => '필연의 점';
 
   @override
-  String get toolObsLotOfCourage => 'Lot of Courage';
+  String get toolObsLotOfCourage => '용기의 점';
 
   @override
-  String get toolObsLotOfVictory => 'Lot of Victory';
+  String get toolObsLotOfVictory => '승리의 점';
 
   @override
-  String get toolObsLotOfNemesis => 'Lot of Nemesis';
+  String get toolObsLotOfNemesis => '네메시스의 점';
 
   @override
   String toolObsDisqualifications(Object count) {
-    return 'Disqualifications & Transfers ($count)';
+    return '실격 및 이양 ($count)';
   }
 
   @override
   String toolObsSub(Object name) {
-    return 'Sub: $name';
+    return '하위: $name';
   }
 
   @override
   String toolObsHouses(Object hsys) {
-    return '$hsys houses';
+    return '$hsys 하우스';
   }
 
   @override
   String toolObsBestElection(Object category) {
-    return 'Best election ($category)';
+    return '최적 선거 ($category)';
   }
 
   @override
   String toolObsAlertNote(Object lead) {
-    return 'Auto-saved from Electional Lab with $lead lead time.';
+    return '선거 실험실에서 자동 저장됨, 선행 시간 $lead.';
   }
 
   @override
   String toolObsAlertSaved(Object lead) {
-    return 'Election alert saved ($lead lead).';
+    return '선거 알림 저장됨 ($lead 선행).';
   }
 
   @override
@@ -6060,17 +5983,17 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count candidate(s)',
+      other: '$count개 후보',
     );
-    return '$charts charts scanned • $_temp0';
+    return '$charts개 차트 스캔됨 • $_temp0';
   }
 
   @override
-  String get toolObsPolarRegime => 'Polar regime — hours undefined';
+  String get toolObsPolarRegime => '극지 체제 — 시간 미정의';
 
   @override
   String toolObsDayRulerSunrise(Object ruler) {
-    return 'Day ruler: $ruler • sunrise-anchored';
+    return '일주인: $ruler • 일출 기준';
   }
 
   @override
@@ -6080,111 +6003,105 @@ class AppLocalizationsKo extends AppLocalizations {
     Object eighth,
     Object twelfth,
   ) {
-    return 'Severity: $severity • 6th lord $sixth • 8th lord $eighth • 12th lord $twelfth';
+    return '중증도: $severity • 6궁 주인 $sixth • 8궁 주인 $eighth • 12궁 주인 $twelfth';
   }
 
   @override
   String toolObsAlertsSaved(Object count) {
-    return '$count saved • lead time configurable per alert';
+    return '$count개 저장됨 • 알림별 선행 시간 설정 가능';
   }
 
   @override
   String toolObsLeadMinutes(Object minutes) {
-    return 'lead ${minutes}m';
+    return '선행 $minutes분';
   }
 
   @override
   String get toolObsDecennialsSubtitle =>
-      'Valens\' 129-month periods, the Persian annual orb lord, and diurnal-arc sectors';
+      '발렌스의 129개월 주기, 페르시아 연간 오브 주신, 일주 호 섹터';
 
   @override
   String toolObsBirthHour(Object hour) {
-    return 'Birth hour: $hour';
+    return '출생 시간: $hour';
   }
 
   @override
-  String get toolObsSubLordHyphen => 'Sub-lord';
+  String get toolObsSubLordHyphen => '하위 주인';
 
   @override
-  String get toolObsUnifiedEpochBrief => 'Unified Epoch Brief';
+  String get toolObsUnifiedEpochBrief => '통합 시대 요약';
 
   @override
   String get toolObsSiderealPanchangaCrossSystemAnchors =>
-      'Sidereal Panchanga + Cross-System Anchors';
+      '회귀점 판차앙가 + 교차 시스템 앵커';
 
   @override
-  String get toolObsTithiPhase => 'Tithi / Phase';
+  String get toolObsTithiPhase => '티티 / 위상';
 
   @override
-  String get toolObsJanmaActiveNakshatra => 'Janma / Active Nakshatra';
+  String get toolObsJanmaActiveNakshatra => '잔마 / 활성 나크샤트라';
 
   @override
-  String get toolObsVaraHoraLord => 'Vara / Hora Lord';
+  String get toolObsVaraHoraLord => '바라 / 호라 주인';
 
   @override
-  String get toolObsMainGraphicalChart => 'Main Graphical Chart';
+  String get toolObsMainGraphicalChart => '메인 그래픽 차트';
 
   @override
-  String get toolObsDashaTimeline => 'Dasha Timeline';
+  String get toolObsDashaTimeline => '다샤 타임라인';
 
   @override
-  String get toolObsZodiacalReleasing => 'Zodiacal Releasing';
+  String get toolObsZodiacalReleasing => '황도대 방출';
 
   @override
   String get toolObsLiveChartWheelVedicSquareOverlays =>
-      'Live Chart Wheel & Vedic Square Overlays';
+      '라이브 차트 휠 & 베다 정사각형 오버레이';
 
   @override
   String get toolObsPersistedCleanlyInsideDefaultChartSettings =>
-      'Persisted cleanly inside Default Chart Settings';
+      '기본 차트 설정에 깨끗하게 저장됨';
 
   @override
-  String get toolObsAntisciaMirrorChords180 =>
-      'Antiscia Mirror Chords (180° − λ)';
+  String get toolObsAntisciaMirrorChords180 => '안티스키아 미러 코드 (180° − λ)';
 
   @override
-  String get toolObsContraAntisciaReflections360 =>
-      'Contra-Antiscia Reflections (360° − λ)';
+  String get toolObsContraAntisciaReflections360 => '콘트라-안티스키아 반사 (360° − λ)';
 
   @override
-  String get toolObsEgyptianBoundsTermsTickRing =>
-      'Egyptian Bounds / Terms Tick Ring';
+  String get toolObsEgyptianBoundsTermsTickRing => '이집트 바운드 / 틱 링';
 
   @override
-  String get toolObsSpecialLagnasUpagrahaMarkers =>
-      'Special Lagnas & Upagraha Markers';
+  String get toolObsSpecialLagnasUpagrahaMarkers => '특별 라그나 & 우파그라하 마커';
 
   @override
-  String get toolObsJaiminiArudhaPadasAlUl => 'Jaimini Arudha Padas (AL / UL)';
+  String get toolObsJaiminiArudhaPadasAlUl => '자이미니 아르다 파다 (AL / UL)';
 
   @override
-  String get toolObsMasterAlmutenHighlightRing =>
-      'Master / Almuten Highlight Ring';
+  String get toolObsMasterAlmutenHighlightRing => '마스터 / 알무텐 하이라이트 링';
 
   @override
-  String get toolObsEssentialDignitiesBoundsSect =>
-      'Essential Dignities, Bounds & Sect';
+  String get toolObsEssentialDignitiesBoundsSect => '본질적 존엄, 바운드 & 섹트';
 
   @override
-  String get toolObsPlanet => 'Planet';
+  String get toolObsPlanet => '행성';
 
   @override
-  String get toolObsPeregrine => 'Peregrine';
+  String get toolObsPeregrine => '방랑 행성';
 
   @override
-  String get toolObsBoundsConvention => 'Bounds Convention';
+  String get toolObsBoundsConvention => '바운드 관례';
 
   @override
   String get toolObsMasterOfTheNativityOikodespotesAlmutenFiguri =>
-      'Master of the Nativity (Oikodespotes / Almuten Figuris / Kurios)';
+      '탄생의 주인 (오이코데스포테스 / 알무텐 피구리스 / 쿠리오스)';
 
   @override
   String get toolObsModernOuterCoRulersOptedInUranusNeptunePluto =>
-      'Modern outer co-rulers opted in (Uranus/Neptune/Pluto) — Sun is never Master';
+      '현대 외부 공동 주신 선택됨 (천왕성/해왕성/명왕성) — 태양은 절대 마스터 아님';
 
   @override
   String get toolObsClassicalStewardSelectionSunIsNeverMasterOfT =>
-      'Classical steward selection — Sun is never Master of the Nativity';
+      '고전적 관리자 선택 — 태양은 절대 탄생의 주인이 아님';
 
   @override
   String get toolObsPorphyryAntiochus => 'Porphyry / Antiochus';
@@ -6193,15 +6110,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolObsValensBound => 'Valens Bound';
 
   @override
-  String get toolObsStrict5PlanetRuleExcludeSunMoon =>
-      'Strict 5-Planet Rule (Exclude Sun & Moon)';
+  String get toolObsStrict5PlanetRuleExcludeSunMoon => '엄격한 5행성 규칙 (태양 및 달 제외)';
 
   @override
-  String get toolObsAllowModernOuters => 'Allow Modern Outers (♅ ♆ ♇)';
+  String get toolObsAllowModernOuters => '현대 외행성 허용 (♅ ♆ ♇)';
 
   @override
   String get toolObsModernOuterCoRulersEnabledUranusNeptunePluto =>
-      'Modern outer co-rulers enabled (Uranus/Neptune/Pluto)';
+      '현대 외행성 공동 주권자 활성화 (Uranus/Neptune/Pluto)';
 
   @override
   String get toolObsMasterOfTheNativity => 'Master of the Nativity';
@@ -6227,17 +6143,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get toolObsSolsticeAxisMirrorsDeclinationalParallels =>
-      'Solstice axis mirrors & declinational parallels';
+      '하지 축 미러 및 적위 평행';
 
   @override
   String get toolObsComputesAntisciaMirrorsContraAntisciaCloseOr =>
-      'Computes Antiscia mirrors, Contra-Antiscia & close orb contacts natively.';
+      'Antiscia 미러, Contra-Antiscia 및 근접 오브 접촉을 기본적으로 계산합니다.';
 
   @override
-  String get toolObsBody => 'Body';
+  String get toolObsBody => '천체';
 
   @override
-  String get toolObsLongitude => 'Longitude';
+  String get toolObsLongitude => '황경';
 
   @override
   String get toolObsAntiscion => 'Antiscion';
@@ -6246,16 +6162,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolObsContraAntiscion => 'Contra-Antiscion';
 
   @override
-  String get toolObsBodyA => 'Body A';
+  String get toolObsBodyA => '천체 A';
 
   @override
-  String get toolObsKind => 'Kind';
+  String get toolObsKind => '종류';
 
   @override
-  String get toolObsBodyB => 'Body B';
+  String get toolObsBodyB => '천체 B';
 
   @override
-  String get toolObsOrb => 'Orb';
+  String get toolObsOrb => '오브';
 
   @override
   String get toolObsZodiacalReleasingHellenisticTimeLords =>
@@ -6263,7 +6179,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get toolObsOpensHellenisticL1L8ZodiacalReleasingWithLoo =>
-      'Opens Hellenistic L1–L8 Zodiacal Releasing with Loosing of the Bond detection.';
+      'Hellenistic L1–L8 Zodiacal Releasing 및 Loosing of the Bond 감지를 엽니다.';
 
   @override
   String get toolObsLoosingOfBond => 'Loosing of Bond';
@@ -6285,10 +6201,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolObsMajor => 'Major';
 
   @override
-  String get toolObsStartAge => 'Start Age';
+  String get toolObsStartAge => '시작 연령';
 
   @override
-  String get toolObsEndAge => 'End Age';
+  String get toolObsEndAge => '종료 연령';
 
   @override
   String get toolObsPrimaryDirectionsDistributionsThroughBounds =>
@@ -6298,16 +6214,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolObsSignificator => 'Significator';
 
   @override
-  String get toolObsAspect => 'Aspect';
+  String get toolObsAspect => '아스펙트';
 
   @override
   String get toolObsPromissor => 'Promissor';
 
   @override
-  String get toolObsArc => 'Arc';
+  String get toolObsArc => '호';
 
   @override
-  String get toolObsAge => 'Age';
+  String get toolObsAge => '나이';
 
   @override
   String get toolObsObliqueAscensionDescensionPrimaryDirectionsP =>
@@ -6317,855 +6233,833 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolObsBoundLord => 'Bound Lord';
 
   @override
-  String get toolObsAges => 'Ages';
+  String get toolObsAges => '시대';
 
   @override
   String get toolObsAddeyHarmonicsLocalSpaceAzimuths90Dial =>
-      'Addey Harmonics, Local Space Azimuths & 90° Dial';
+      '애디 하모닉스, 로컬 스페이스 방위각 & 90° 다이얼';
 
   @override
-  String get toolObsHarmonic => 'Harmonic';
+  String get toolObsHarmonic => '하모닉';
 
   @override
-  String get toolObsStrengthSN => 'Strength S(n)';
+  String get toolObsStrengthSN => '강도 S(n)';
 
   @override
-  String get toolObsAzimuth => 'Azimuth';
+  String get toolObsAzimuth => '방위각';
 
   @override
-  String get toolObsAltitude => 'Altitude';
+  String get toolObsAltitude => '고도';
 
   @override
-  String get toolObsCardinalBearing => 'Cardinal Bearing';
+  String get toolObsCardinalBearing => '기수 방위';
 
   @override
-  String get toolObsEntry => 'Entry';
+  String get toolObsEntry => '입장';
 
   @override
-  String get toolObs90Dial => '90° Dial';
+  String get toolObs90Dial => '90° 다이얼';
 
   @override
-  String get toolObsModulusAxis => 'Modulus / Axis';
+  String get toolObsModulusAxis => '모듈러스 / 축';
 
   @override
   String get toolObsComputesH1H12HarmonicResonanceTopocentricHor =>
-      'Computes H1–H12 harmonic resonance, topocentric horizon azimuths & Uranian 90° dial midpoints natively.';
+      'H1–H12 하모닉 공명, 지중심 수평선 방위각 및 우라니안 90° 다이얼 중점을 기본적으로 계산합니다.';
 
   @override
-  String get toolObsUnavailableForThisChartMoment =>
-      'Unavailable for this chart moment.';
+  String get toolObsUnavailableForThisChartMoment => '이 차트 순간에는 사용할 수 없습니다.';
 
   @override
-  String get toolObsEpochUtc => 'Epoch (UTC)';
+  String get toolObsEpochUtc => '역기점 (UTC)';
 
   @override
-  String get toolObsDignity => 'Dignity';
+  String get toolObsDignity => '존엄';
 
   @override
-  String get toolObsNoReturnFoundInTheSearchWindow =>
-      'No return found in the search window.';
+  String get toolObsNoReturnFoundInTheSearchWindow => '검색 창에서 회귀를 찾을 수 없습니다.';
 
   @override
-  String get toolObsExplicitReturnInstantNotApproximate =>
-      'Explicit return instant (not approximate)';
+  String get toolObsExplicitReturnInstantNotApproximate => '명시적 회귀 순간 (근사치 아님)';
 
   @override
-  String get toolObsReturnUtc => 'Return UTC';
+  String get toolObsReturnUtc => '회귀 UTC';
 
   @override
-  String get toolObsNatalTarget => 'Natal Target';
+  String get toolObsNatalTarget => '네이탈 타겟';
 
   @override
-  String get toolObsSecondaryProgressionDayForAYear =>
-      'Secondary Progression (day-for-a-year)';
+  String get toolObsSecondaryProgressionDayForAYear => '이차 진전 (일-년법)';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneYearOfLife =>
-      'One ephemeris day after birth maps to one year of life';
+      '출생 후 천문력 하루는 인생의 한 해에 해당합니다';
 
   @override
-  String get toolObsTertiaryProgressionDayForAMonth =>
-      'Tertiary Progression (day-for-a-month)';
+  String get toolObsTertiaryProgressionDayForAMonth => '삼차 진전 (일-월법)';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneSiderealMo =>
-      'One ephemeris day after birth maps to one sidereal month of life';
+      '출생 후 천문력 하루는 인생의 한 항성월에 해당합니다';
 
   @override
-  String get toolObsMinorProgressionMonthForAYear =>
-      'Minor Progression (month-for-a-year)';
+  String get toolObsMinorProgressionMonthForAYear => '소진전 (월-년법)';
 
   @override
   String get toolObsOneSiderealMonthAfterBirthMapsToOneYearOfLif =>
-      'One sidereal month after birth maps to one year of life';
+      '출생 후 한 항성월은 인생의 한 해에 해당합니다';
 
   @override
-  String get toolObsSolarArcDirections => 'Solar Arc Directions';
+  String get toolObsSolarArcDirections => '태양 호 방향';
 
   @override
   String get toolObsArcOfTheProgressedSunAppliedToEveryBody =>
-      'Arc of the progressed Sun applied to every body';
+      '진전된 태양의 호를 모든 천체에 적용';
 
   @override
-  String get toolObsSolarReturn => 'Solar Return';
+  String get toolObsSolarReturn => '태양 회귀';
 
   @override
-  String get toolObsLunarReturn => 'Lunar Return';
+  String get toolObsLunarReturn => '달 회귀';
 
   @override
-  String get toolObsElectionalSearchFitnessRankedWindows =>
-      'Electional Search — Fitness-Ranked Windows';
+  String get toolObsElectionalSearchFitnessRankedWindows => '선거점 검색 — 적합도 순위 창';
 
   @override
   String get toolObsNoWindowClearedThe55100ThresholdShowingBestA =>
-      'No window cleared the 55/100 threshold — showing best available instead';
+      '55/100 임계값을 통과한 창이 없습니다 — 대신 가장 좋은 것을 표시합니다';
 
   @override
   String get toolObsNoCandidateScoredAboveTheThresholdWidenTheDa =>
-      'No candidate scored above the threshold. Widen the date range, lower the score threshold, or relax the void-of-course veto in the CLI.';
+      '임계값 이상을 득점한 후보가 없습니다. 날짜 범위를 넓히거나, 점수 임계값을 낮추거나, CLI에서 공허 코스 거부 조건을 완화하세요.';
 
   @override
-  String get toolObsGrade => 'Grade';
+  String get toolObsGrade => '등급';
 
   @override
-  String get toolObsDayRuler => 'Day Ruler';
+  String get toolObsDayRuler => '요일 주재성';
 
   @override
-  String get toolObsHourRuler => 'Hour Ruler';
+  String get toolObsHourRuler => '시간 주재성';
 
   @override
-  String get toolObsMoon => 'Moon';
+  String get toolObsMoon => '달';
 
   @override
-  String get toolObsPhase => 'Phase';
+  String get toolObsPhase => '위상';
 
   @override
-  String get toolObsAlert2hBeforeBest => 'Alert 2h before best';
+  String get toolObsAlert2hBeforeBest => '최적 2시간 전 알림';
 
   @override
-  String get toolObsAlert1hBefore => 'Alert 1h before';
+  String get toolObsAlert1hBefore => '1시간 전 알림';
 
   @override
-  String get toolObsAlert1DayBefore => 'Alert 1 day before';
+  String get toolObsAlert1DayBefore => '1일 전 알림';
 
   @override
-  String get toolObsUnequalPlanetaryHours => 'Unequal Planetary Hours';
+  String get toolObsUnequalPlanetaryHours => '불등시 행성 시간';
 
   @override
   String get toolObsPlanetaryHoursAreUndefinedAtThisLatitudeDate =>
-      'Planetary hours are undefined at this latitude/date (Sun does not rise or set).';
+      '이 위도/날짜에서는 행성 시간이 정의되지 않습니다 (태양이 뜨지 않거나 지지 않음).';
 
   @override
-  String get toolObsDayNight => 'Day/Night';
+  String get toolObsDayNight => '낮/밤';
 
   @override
-  String get toolObsRuler => 'Ruler';
+  String get toolObsRuler => '지배 행성';
 
   @override
-  String get toolObsStartUtc => 'Start UTC';
+  String get toolObsStartUtc => '시작 UTC';
 
   @override
-  String get toolObsEndUtc => 'End UTC';
+  String get toolObsEndUtc => '종료 UTC';
 
   @override
-  String get toolObsDay => 'Day';
+  String get toolObsDay => '낮';
 
   @override
-  String get toolObsNight => 'Night';
+  String get toolObsNight => '밤';
 
   @override
-  String get toolObsMundaneCycles => 'Mundane Cycles';
+  String get toolObsMundaneCycles => '문다인 주기';
 
   @override
-  String get toolObsYear => 'Year';
+  String get toolObsYear => '연도';
 
   @override
-  String get toolObsIngressUtc => 'Ingress UTC';
+  String get toolObsIngressUtc => '인그레스 UTC';
 
   @override
-  String get toolObsIngressSign => 'Ingress Sign';
+  String get toolObsIngressSign => '인그레스 별자리';
 
   @override
-  String get toolObsCycle => 'Cycle';
+  String get toolObsCycle => '주기';
 
   @override
-  String get toolObsTrigonShift => 'Trigon Shift';
+  String get toolObsTrigonShift => '트리곤 시프트';
 
   @override
   String get toolObsNoAriesIngressOrJupiterSaturnConjunctionInsi =>
-      'No Aries ingress or Jupiter–Saturn conjunction inside the searched window.';
+      '검색된 기간 내 양자리 인그레스 또는 목성-토성 합이 없습니다.';
 
   @override
-  String get toolObsDecumbitureCrisisDays => 'Decumbiture — Crisis Days';
+  String get toolObsDecumbitureCrisisDays => '데쿰비처 — 위기일';
 
   @override
   String get toolObsNoDecumbitureReportForThisMoment =>
-      'No decumbiture report for this moment';
+      '이 순간에 대한 데쿰비처 보고서가 없습니다';
 
   @override
   String get toolObsCastAChartToReadTheIllnessSignificatorsAndTh =>
-      'Cast a chart to read the illness significators and the septenary crisis days.';
+      '질병 의미자와 칠원 위기일을 읽으려면 차트를 작성하세요.';
 
   @override
-  String get toolObsSavedElectionAlerts => 'Saved Election Alerts';
+  String get toolObsSavedElectionAlerts => '저장된 선거 알림';
 
   @override
   String get toolObsSaveACandidateAboveOrUseParabolaElectionsAle =>
-      'Save a candidate above, or use `parabola elections alert-set` from the CLI.';
+      '위에서 후보를 저장하거나 CLI에서 `parabola elections alert-set`을 사용하세요.';
 
   @override
-  String get toolObsDeleteAlert => 'Delete alert';
+  String get toolObsDeleteAlert => '알림 삭제';
 
   @override
   String get toolObsDecennialsLordOfTheOrbGauquelinSectors =>
-      'Decennials, Lord of the Orb & Gauquelin Sectors';
+      '데케니얼, 오브의 지배자 & 고켈린 섹터';
 
   @override
-  String get toolObsDecennialLordNow => 'Decennial lord now';
+  String get toolObsDecennialLordNow => '현재 데케니얼 지배자';
 
   @override
-  String get toolObsLordOfTheOrbThisYear => 'Lord of the orb this year';
+  String get toolObsLordOfTheOrbThisYear => '올해 오브의 지배자';
 
   @override
-  String get toolObsSector => 'Sector';
+  String get toolObsSector => '섹터';
 
   @override
-  String get toolObsPlusZone => 'Plus zone';
+  String get toolObsPlusZone => '플러스 존';
 
   @override
-  String get setCdFilterHouses => 'Filter 22 house systems...';
+  String get setCdFilterHouses => '22개 하우스 시스템 필터...';
 
   @override
-  String get setCdFilterAyanamsas =>
-      'Filter ayanamsas (Lahiri, Fagan, Rohini...)';
+  String get setCdFilterAyanamsas => '아얀삼사 필터 (라히리, 파간, 로히니...)';
 
   @override
-  String get setCdCustomBodySet => 'Custom Celestial Body Set';
+  String get setCdCustomBodySet => '사용자 정의 천체 세트';
 
   @override
-  String get setCdApply => 'Apply';
+  String get setCdApply => '적용';
 
   @override
-  String get setCdTitle => 'DEFAULT CHART SETTINGS';
+  String get setCdTitle => '기본 차트 설정';
 
   @override
-  String get setCdReset => 'Reset';
+  String get setCdReset => '초기화';
 
   @override
-  String get setCdTagClockwise => 'Clockwise';
+  String get setCdTagClockwise => '시계 방향';
 
   @override
-  String get setCdTagDeclinations => 'Declinations';
+  String get setCdTagDeclinations => '적위';
 
   @override
   String get setCdFilterOptions =>
-      'Filter 35+ chart options (e.g. harmonic, uranian, bounds, clockwise)...';
+      '35개 이상의 차트 옵션 필터 (예: 하모닉, 우라니언, 바운드, 시계 방향)...';
 
   @override
-  String get setCdClearSearch => 'Clear search';
+  String get setCdClearSearch => '검색 지우기';
 
   @override
-  String get setCdSecHouses => '1. HOUSES & ZODIAC SYSTEM';
+  String get setCdSecHouses => '1. 하우스 및 별자리 시스템';
 
   @override
-  String get setCdHouseSystem => 'House System (22 Systems)';
+  String get setCdHouseSystem => '하우스 시스템 (22개 시스템)';
 
   @override
-  String get setCdZodiacMode => 'Zodiac Mode';
+  String get setCdZodiacMode => '별자리 모드';
 
   @override
-  String get setCdTropical => 'Tropical';
+  String get setCdTropical => '황도';
 
   @override
-  String get setCdSidereal => 'Sidereal';
+  String get setCdSidereal => '항성도';
 
   @override
-  String get setCdDraconic => 'Draconic (0°♈ = Node)';
+  String get setCdDraconic => '드라코닉 (0°♈ = 노드)';
 
   @override
-  String get setCdCustomOffset => 'Custom Offset °';
+  String get setCdCustomOffset => '사용자 오프셋 °';
 
   @override
-  String get setCdActualSky => 'Actual sky';
+  String get setCdActualSky => '실제 하늘';
 
   @override
-  String get setCdAyanamsa => 'Ayanamsa (47 Built-in Choices)';
+  String get setCdAyanamsa => '아얀삼사 (47개 내장 선택지)';
 
   @override
-  String get setCdPrecessionPreset => 'Precession & Reference Frame Preset';
+  String get setCdPrecessionPreset => '세차 및 기준 프레임 프리셋';
 
   @override
-  String get setCdSecFrame => '2. ASTRONOMICAL FRAME & ODD MECHANICS';
+  String get setCdSecFrame => '2. 천문 프레임 및 특이 메커니즘';
 
   @override
-  String get setCdObserverCenter => 'Observer Coordinate Center';
+  String get setCdObserverCenter => '관측자 좌표 중심';
 
   @override
-  String get setCdGeocentric => 'Geocentric';
+  String get setCdGeocentric => '지중심';
 
   @override
-  String get setCdTopocentric => 'Topocentric (Surface)';
+  String get setCdTopocentric => '토포센트릭 (표면)';
 
   @override
-  String get setCdHeliocentric => 'Heliocentric (Sun Center)';
+  String get setCdHeliocentric => '태양중심 (태양 중심)';
 
   @override
-  String get setCdBarycentric => 'Solar Barycentric';
+  String get setCdBarycentric => '태양계 질량중심';
 
   @override
-  String get setCdPositionCalc => 'Position Calculation & Plane';
+  String get setCdPositionCalc => '위치 계산 및 평면';
 
   @override
-  String get setCdApparent => 'Apparent (Light-Time + Aberr)';
+  String get setCdApparent => '표시 (광시간 + 수차)';
 
   @override
-  String get setCdTrueGeometric => 'True Geometric (SEFLG_TRUEPOS)';
+  String get setCdTrueGeometric => '실제 기하 (SEFLG_TRUEPOS)';
 
   @override
-  String get setCdAstrometric => 'Astrometric J2000-style';
+  String get setCdAstrometric => '천체측량 J2000 스타일';
 
   @override
-  String get setCdEclipticLon => 'Ecliptic Longitude';
+  String get setCdEclipticLon => '황경';
 
   @override
-  String get setCdEquatorialRa => 'Equatorial Right Ascension';
+  String get setCdEquatorialRa => '적경';
 
   @override
-  String get setCdDecreaseHarmonic => 'Decrease harmonic number';
+  String get setCdDecreaseHarmonic => '조화수 감소';
 
   @override
-  String get setCdIncreaseHarmonic => 'Increase harmonic number';
+  String get setCdIncreaseHarmonic => '조화수 증가';
 
   @override
-  String get setCdNutation => 'Include Nutation (True Equinox)';
+  String get setCdNutation => '진동 포함 (진 춘분점)';
 
   @override
-  String get setCdNutationSub => 'Disable for Mean Equinox (SEFLG_NONUT)';
+  String get setCdNutationSub => '평균 춘분점용 비활성화 (SEFLG_NONUT)';
 
   @override
-  String get setCdLunarParallax => 'Topocentric Lunar Parallax';
+  String get setCdLunarParallax => '토포센트릭 달 시차';
 
   @override
-  String get setCdLunarParallaxSub =>
-      'Adjust Moon longitude for surface parallax (Jyotish/Observatory)';
+  String get setCdLunarParallaxSub => '표면 시차에 따른 달 황경 조정 (조티시/천문대)';
 
   @override
-  String get setCdBodyCollection => 'Default Body Collection';
+  String get setCdBodyCollection => '기본 천체 컬렉션';
 
   @override
-  String get setCdBodiesStandard => 'Standard (Sun–Pluto + Chiron)';
+  String get setCdBodiesStandard => '표준 (태양–명왕성 + 키론)';
 
   @override
-  String get setCdBodiesClassical => 'Classical 7 Only';
+  String get setCdBodiesClassical => '고전 7개만';
 
   @override
-  String get setCdBodiesModern => 'Modern + 4 Asteroids';
+  String get setCdBodiesModern => '현대 + 소행성 4개';
 
   @override
-  String get setCdBodiesUranian => 'Uranian (8 Hamburg TNPs)';
+  String get setCdBodiesUranian => '우라니안 (8개 함부르크 TNP)';
 
   @override
-  String get setCdBodiesMax => 'Maximalist (28 Points)';
+  String get setCdBodiesMax => '최대주의 (28개 점)';
 
   @override
-  String get setCdBodiesCustom => 'Custom Checklist...';
+  String get setCdBodiesCustom => '사용자 체크리스트...';
 
   @override
-  String get setCdNodesLilith => 'Lunar Nodes & Black Moon Lilith Flavor';
+  String get setCdNodesLilith => '월교점 및 블랙문 리리스 종류';
 
   @override
-  String get setCdTrueNode => 'True Node';
+  String get setCdTrueNode => '진교점';
 
   @override
-  String get setCdMeanNode => 'Mean Node';
+  String get setCdMeanNode => '평균교점';
 
   @override
-  String get setCdNoLilith => 'No Lilith';
+  String get setCdNoLilith => '리리스 없음';
 
   @override
-  String get setCdMeanLilith => 'Mean Lilith';
+  String get setCdMeanLilith => '평균 리리스';
 
   @override
-  String get setCdTrueLilith => 'True/Osc. Lilith';
+  String get setCdTrueLilith => '진/변동 리리스';
 
   @override
-  String get setCdInterpLilith => 'Interp. Lilith';
+  String get setCdInterpLilith => '보간 리리스';
 
   @override
-  String get setCdMidpoints => 'Midpoints';
+  String get setCdMidpoints => '중점';
 
   @override
-  String get setCdAdd => 'Add';
+  String get setCdAdd => '추가';
 
   @override
-  String get setCdSouthNode => 'Include South Node (Ketu ☋)';
+  String get setCdSouthNode => '남교점 포함 (케투 ☋)';
 
   @override
-  String get setCdMajorAsteroids =>
-      'Include Major Asteroids (Ceres, Pallas, Juno, Vesta)';
+  String get setCdMajorAsteroids => '주요 소행성 포함 (세레스, 팔라스, 주노, 베스타)';
 
   @override
-  String get setCdPholus => 'Include Centaur Pholus (Φ)';
+  String get setCdPholus => '켄타우루스 포륵 포함 (Φ)';
 
   @override
-  String get setCdSelena => 'Include White Moon Selena (☾)';
+  String get setCdSelena => '화이트 문 셀레나 포함 (☾)';
 
   @override
-  String get setCdTnps =>
-      'Include All 8 Hamburg School TNPs (Cupido..Poseidon)';
+  String get setCdTnps => '함부르크 학파 TNP 8종 포함 (쿠피도..포세이돈)';
 
   @override
-  String get setCdAsteroidRim =>
-      'Show NASA 300-Asteroid Rim Overlay by Default';
+  String get setCdAsteroidRim => '기본값으로 NASA 300 소행성 림 오버레이 표시';
 
   @override
   String get setCdAsteroidRimSub =>
-      'Computes minor planet positions from NAIF codes_300ast_20100725.';
+      'NAIF 코드_300ast_20100725를 기반으로 소행성 위치를 계산합니다.';
 
   @override
-  String get setCdAsteroidTier => 'NASA 300-Asteroid Tier';
+  String get setCdAsteroidTier => 'NASA 300 소행성 티어';
 
   @override
-  String get setCdTierGoddess => 'Goddess 4';
+  String get setCdTierGoddess => '여신 4';
 
   @override
-  String get setCdTierClassic => 'Classic 16';
+  String get setCdTierClassic => '클래식 16';
 
   @override
-  String get setCdTierExtended => 'Extended 50';
+  String get setCdTierExtended => '확장 50';
 
   @override
-  String get setCdTierAll => 'All 300';
+  String get setCdTierAll => '전체 300';
 
   @override
-  String get setCdAsteroidOrb => 'Asteroid Orb';
+  String get setCdAsteroidOrb => '소행성 오브';
 
   @override
-  String get setCdAsteroidConjOnly => 'Conjunctions Only for Rim Asteroids';
+  String get setCdAsteroidConjOnly => '림 소행성은 합만 적용';
 
   @override
-  String get setCdSecAspects => '4. ASPECTS, ORBS & DECLINATIONS';
+  String get setCdSecAspects => '4. 아스펙트, 오브 및 적위';
 
   @override
-  String get setCdAspectSet => 'Aspect Tradition Set';
+  String get setCdAspectSet => '아스펙트 전통 세트';
 
   @override
-  String get setCdAspPtolemaic => 'Ptolemaic (5 Major)';
+  String get setCdAspPtolemaic => '토레미 (5대 아스펙트)';
 
   @override
-  String get setCdAspStandard => 'Standard (+ Quincunx)';
+  String get setCdAspStandard => '표준 (+ 이퀀쿤스)';
 
   @override
-  String get setCdAspModern => 'Modern (+ 30°/45°/135°)';
+  String get setCdAspModern => '현대 (+ 30°/45°/135°)';
 
   @override
-  String get setCdAspKepler => 'Kepler Harmonics (Q/S/N/D)';
+  String get setCdAspKepler => '케플러 하모닉스 (Q/S/N/D)';
 
   @override
-  String get setCdAspWholeSign => 'Whole-Sign Hellenistic';
+  String get setCdAspWholeSign => '전체 별자리 헬레니즘';
 
   @override
-  String get setCdAspUranian => 'Uranian Hard (8th Harmonic)';
+  String get setCdAspUranian => '우라니안 하드 (8배수)';
 
   @override
-  String get setCdOrbProfile => 'Orb Tolerance Profile';
+  String get setCdOrbProfile => '오브 허용치 프로필';
 
   @override
-  String get setCdOrbStandard => 'Standard';
+  String get setCdOrbStandard => '표준';
 
   @override
-  String get setCdOrbTight => 'Tight (0.6×)';
+  String get setCdOrbTight => '타이트 (0.6×)';
 
   @override
-  String get setCdOrbWide => 'Wide (1.35×)';
+  String get setCdOrbWide => '와이드 (1.35×)';
 
   @override
-  String get setCdOrbLuminary => 'Luminary Boost (+2°)';
+  String get setCdOrbLuminary => '광체 보정 (+2°)';
 
   @override
-  String get setCdOrbMoiety => 'Classical Moiety (Planetary Orbs)';
+  String get setCdOrbMoiety => '고전 모이티 (행성 오브)';
 
   @override
-  String get setCdOrbHellenistic => 'Hellenistic Flat 3°';
+  String get setCdOrbHellenistic => '헬레니즘 플랫 3°';
 
   @override
-  String get setCdOrbUranian => 'Uranian Flat 1.5°';
+  String get setCdOrbUranian => '우라니안 플랫 1.5°';
 
   @override
-  String get setCdOrbCustom => 'Custom Scale';
+  String get setCdOrbCustom => '사용자 지정 배율';
 
   @override
-  String get setCdApplyingOnly => 'Applying Aspects Only';
+  String get setCdApplyingOnly => '적용 중인 아스펙트만';
 
   @override
-  String get setCdApplyingOnlySub =>
-      'Hide separating aspects in list & analysis';
+  String get setCdApplyingOnlySub => '목록 및 분석에서 분리 중인 아스펙트 숨김';
 
   @override
-  String get setCdParallels =>
-      'Include Parallel & Contra-Parallel (Declination)';
+  String get setCdParallels => '평행 및 반평행 포함 (적위)';
 
   @override
-  String get setCdSecDoctrines => '5. TRADITIONAL DOCTRINES & TIME-LORDS';
+  String get setCdSecDoctrines => '5. 전통 교리 및 시간주재자';
 
   @override
-  String get setCdLotsSect => 'Hermetic Lots Sect Rule';
+  String get setCdLotsSect => '헤르메틱 롯 섹트 규칙';
 
   @override
-  String get setCdLotsDayNight => 'Day / Night Reverse (Valens)';
+  String get setCdLotsDayNight => '낮 / 밤 반전 (발렌스)';
 
   @override
-  String get setCdLotsAlwaysDay => 'Always Day Formula (Ptolemy)';
+  String get setCdLotsAlwaysDay => '항상 낮 공식 (토레미)';
 
   @override
-  String get setCdLotsAlwaysNight => 'Always Night Formula';
+  String get setCdLotsAlwaysNight => '항상 밤 공식';
 
   @override
-  String get setCdSectBoundary => 'Sect Day / Night Boundary';
+  String get setCdSectBoundary => '섹트 낮 / 밤 경계';
 
   @override
-  String get setCdSectHorizon => 'True Horizon (ASC/DSC)';
+  String get setCdSectHorizon => '진정한 지평선 (ASC/DSC)';
 
   @override
-  String get setCdSectCivil => 'Civil Twilight (-6°)';
+  String get setCdSectCivil => '시민 황혼 (-6°)';
 
   @override
-  String get setCdSectWholeSign => 'Whole-Sign 7H–12H Above';
+  String get setCdSectWholeSign => '전체궁 7H–12H 상단';
 
   @override
-  String get setCdDignitiesFirdaria =>
-      'Planetary Dignities & Night Firdaria Rule';
+  String get setCdDignitiesFirdaria => '행성 위신 및 야간 피르다리아 규칙';
 
   @override
-  String get setCdRulersTraditional => 'Traditional Rulers (7)';
+  String get setCdRulersTraditional => '전통 주관성 (7)';
 
   @override
-  String get setCdRulersModern => 'Modern Outers First';
+  String get setCdRulersModern => '현대 외부 행성 우선';
 
   @override
-  String get setCdRulersBoth => 'Co-Rulership (Both)';
+  String get setCdRulersBoth => '공동 주관성 (모두)';
 
   @override
-  String get setCdFirdariaAbuMashar => 'Firdaria: Abu Ma\'shar Nodes';
+  String get setCdFirdariaAbuMashar => '피르다리아: 아부 마샤르 노드';
 
   @override
-  String get setCdFirdariaBonatti => 'Firdaria: Bonatti Variant';
+  String get setCdFirdariaBonatti => '피르다리아: 보나티 변형';
 
   @override
-  String get setCdDashaYear => 'Vedic Dasha System & Year Length Basis';
+  String get setCdDashaYear => '베다 다샤 시스템 및 연도 기준';
 
   @override
-  String get setCdVimshottari => 'Vimshottari (120y)';
+  String get setCdVimshottari => '빔쇼타리 (120y)';
 
   @override
-  String get setCdYogini => 'Yogini (36y)';
+  String get setCdYogini => '요기니 (36y)';
 
   @override
-  String get setCdYearSolar => '365.2422d Solar';
+  String get setCdYearSolar => '365.2422d 태양년';
 
   @override
-  String get setCdYearJulian => '365.25d Julian';
+  String get setCdYearJulian => '365.25d 율리우스년';
 
   @override
-  String get setCdYearSidereal => '365.2564d Sidereal';
+  String get setCdYearSidereal => '365.2564d 항성년';
 
   @override
-  String get setCdYearSavana => '360d Savana';
+  String get setCdYearSavana => '360d 사바나년';
 
   @override
-  String get setCdModernMaster =>
-      'Allow modern outer planets as Master of the Nativity';
+  String get setCdModernMaster => '현대 외부 행성을 출생의 주인으로 허용';
 
   @override
   String get setCdModernMasterSub =>
-      'Off by default (traditional). Allows Uranus, Neptune, and Pluto as co-rulers in Almuten, Oikodespotes, and Kurios. The Sun can never be Master.';
+      '기본값은 끔 (전통). 알무텐, 오이코데스포테스, 쿠리오스에서 천왕성, 해왕성, 명왕성을 공동 주관자로 허용. 태양은 주인이 될 수 없음.';
 
   @override
-  String get setCdReadDashas =>
-      'Read Knowledgebase: Vimshottari & Yogini Dashas';
+  String get setCdReadDashas => '지식베이스 읽기: 빔쇼타리 및 요기니 다샤';
 
   @override
-  String get setCdSecWheel => '6. WHEEL GEOMETRY & VISUAL QUIRKS';
+  String get setCdSecWheel => '6. 휠 기하학 및 시각적 특이사항';
 
   @override
-  String get setCdLayoutStyle => 'Chart Layout Style';
+  String get setCdLayoutStyle => '차트 레이아웃 스타일';
 
   @override
-  String get setCdLayoutWheel => 'Circular Wheel';
+  String get setCdLayoutWheel => '원형 휠';
 
   @override
-  String get setCdLayoutNorth => 'North Indian Square';
+  String get setCdLayoutNorth => '북인도식 사각형';
 
   @override
-  String get setCdLayoutSouth => 'South Indian 4×4';
+  String get setCdLayoutSouth => '남인도식 4×4';
 
   @override
-  String get setCdVedicSymbols => 'Vedic Planet Symbols';
+  String get setCdVedicSymbols => '베다 행성 기호';
 
   @override
-  String get setCdVedicAbbr => 'Jyotish Codes (Su, Mo)';
+  String get setCdVedicAbbr => '조티시 코드 (Su, Mo)';
 
   @override
-  String get setCdWesternGlyphs => 'Western Symbols (☉, ☽)';
+  String get setCdWesternGlyphs => '서양 기호 (☉, ☽)';
 
   @override
-  String get setCdBothGlyphs => 'Both (☉Su, ☽Mo)';
+  String get setCdBothGlyphs => '모두 (☉Su, ☽Mo)';
 
   @override
-  String get setCdVargaDefault => 'Default Vedic Varga Division (D1–D150)';
+  String get setCdVargaDefault => '기본 베다 바르가 분할 (D1–D150)';
 
   @override
-  String get setCdReadSquare =>
-      'Read Knowledgebase: North & South Indian Square Charts';
+  String get setCdReadSquare => '지식베이스 읽기: 북인도 및 남인도 사각형 차트';
 
   @override
-  String get setCdAnchor => 'Wheel Anchor Orientation';
+  String get setCdAnchor => '휠 고정 방향';
 
   @override
-  String get setCdAscLeft => 'ASC at Left (Standard)';
+  String get setCdAscLeft => 'ASC 왼쪽 (표준)';
 
   @override
-  String get setCdAriesLeft => '0° Aries at Left';
+  String get setCdAriesLeft => '0° 양좌 왼쪽';
 
   @override
-  String get setCdMcTop => 'MC at 12 O\'Clock';
+  String get setCdMcTop => 'MC 12시 방향';
 
   @override
-  String get setCdAscTop => 'ASC at Top';
+  String get setCdAscTop => 'ASC 상단';
 
   @override
-  String get setCdSouthUp => 'Astronomical South-Up';
+  String get setCdSouthUp => '천문학적 남쪽 상단';
 
   @override
-  String get setCdCustomRotation => 'Custom Rotation °';
+  String get setCdCustomRotation => '사용자 지정 회전 °';
 
   @override
-  String get setCdClockwise => 'Clockwise Zodiac Direction';
+  String get setCdClockwise => '시계 방향 황도대 방향';
 
   @override
-  String get setCdClockwiseSub =>
-      'Invert wheel progression so signs advance clockwise';
+  String get setCdClockwiseSub => '별자리 진행을 시계 방향으로 반전';
 
   @override
-  String get setCdRingStyle => 'Zodiac Ring Subdivisions & Style';
+  String get setCdRingStyle => '황도대 원 세분화 및 스타일';
 
   @override
-  String get setCdRingStandard => 'Standard 5° Ticks';
+  String get setCdRingStandard => '표준 5° 눈금';
 
   @override
-  String get setCdRingElement => 'Element Tints';
+  String get setCdRingElement => '원소 색상';
 
   @override
-  String get setCdRingDecans => '36 Decans (10°)';
+  String get setCdRingDecans => '36 데칸 (10°)';
 
   @override
-  String get setCdRingBounds => 'Egyptian Terms / Bounds';
+  String get setCdRingBounds => '이집트 테름 / 바운드';
 
   @override
-  String get setCdRingNakshatras => '27 Nakshatras (13°20\')';
+  String get setCdRingNakshatras => '27 나크샤트라 (13°20\')';
 
   @override
-  String get setCdWhatDecans => 'What are Decans?';
+  String get setCdWhatDecans => '데칸이란 무엇인가요?';
 
   @override
-  String get setCdDegreeFormat => 'On-Chart Degree Format';
+  String get setCdDegreeFormat => '차트 내 도수 형식';
 
   @override
-  String get setCdDegWhole => '15° Whole';
+  String get setCdDegWhole => '15° 전체';
 
   @override
-  String get setCdDegDecimal => '15.50° Decimal';
+  String get setCdDegDecimal => '15.50° 소수점';
 
   @override
-  String get setCdShowAspectLines => 'Show Aspect Lines on New Charts';
+  String get setCdShowAspectLines => '새 차트에 아스펙트 선 표시';
 
   @override
-  String get setCdShowLots => 'Show Hermetic Lots on New Charts';
+  String get setCdShowLots => '새 차트에 허메틱 로트 표시';
 
   @override
-  String get setCdShowTransits => 'Show Transits by Default on Natal Charts';
+  String get setCdShowTransits => '내태 차트에 기본으로 통과 표시';
 
   @override
   String get setCdShowTransitsSub =>
-      'Off by default so natal charts open clean; toggle Transits anytime on the chart.';
+      '기본은 꺼져 있어 내태 차트가 깔끔하게 열립니다. 차트에서 언제든 통과를 켤 수 있습니다.';
 
   @override
-  String get setCdShowDegreeRuler => 'Show On-Chart Degree Indicators & Ruler';
+  String get setCdShowDegreeRuler => '차트 내 도수 표시기 및 눈금자 표시';
 
   @override
-  String get setCdShowNakshatras => 'Show 27 Nakshatra Boundaries & Pictograms';
+  String get setCdShowNakshatras => '27 나크샤트라 경계 및 픽토그램 표시';
 
   @override
   String get setCdShowNakshatrasSub =>
-      'Draws exact 13°20\' Nakshatra sectors and pictograms on Circular, North, and South charts.';
+      '원형, 북방, 남방 차트에 정확한 13°20\' 나크샤트라 섹터와 픽토그램을 그립니다.';
 
   @override
-  String get setCdShowRetro => 'Show Retrograde (℞) Badge on Wheel';
+  String get setCdShowRetro => '휠에 역행 (℞) 배지 표시';
 
   @override
-  String get setCdShowOob => 'Show Out-of-Bounds (⁺) Badge on Wheel';
+  String get setCdShowOob => '휠에 범위 밖 (⁺) 배지 표시';
 
   @override
-  String get setCdShowKarakas =>
-      'Show Jaimini Karaka Badges (AK … DK) on Wheel';
+  String get setCdShowKarakas => '휠에 자이미니 카라카 배지 (AK … DK) 표시';
 
   @override
   String get setCdShowKarakasSub =>
-      'Atmakaraka, Darakaraka and the rest, ranked on sidereal degrees. Tap a planet to read about its role.';
+      '아트마카라카, 다라카라카 등, 황도도 순으로 순위 매김. 행성을 탭하여 역할 읽기.';
 
   @override
-  String get setCdKarakaEight => 'Eight Karakas (Rank Rahu Too)';
+  String get setCdKarakaEight => '여덟 카라카 (라후도 순위 매김)';
 
   @override
   String get setCdKarakaEightSub =>
-      'Off: seven karakas, Sun to Saturn. On: eight, with Rahu ranked on its degrees counted back from the end of its sign, adding the Pitrikaraka (father).';
+      '꺼짐: 일곱 카라카, 태양부터 토성까지. 켬: 여덟, 라후를 그 별자리 끝에서 거꾸로 세운 도수로 순위 매김, 피트리카라카 (아버지) 추가.';
 
   @override
-  String get chartKarakasChip => 'Karakas';
+  String get chartKarakasChip => '카라카';
 
   @override
-  String get setCdShowArabicParts => 'Show Arabic Parts Catalog by Default';
+  String get setCdShowArabicParts => '아랍 파트 카탈로그 기본 표시';
 
   @override
   String get setCdShowArabicPartsSub =>
-      'Off by default so charts stay clean; toggle per chart anytime in Lots.';
+      '기본은 꺼져 있어 차트가 깔끔하게 유지됩니다. 로트에서 차트별로 언제든 켤 수 있습니다.';
 
   @override
-  String get setCdShowStars => 'Show Fixed Stars on New Charts';
+  String get setCdShowStars => '새 차트에 고정 항성 표시';
 
   @override
-  String get setCdShowStarsSub =>
-      'Off by default; enable Fixed Stars anytime from the Stars tab or menu.';
+  String get setCdShowStarsSub => '기본은 꺼져 있음. 항성 탭이나 메뉴에서 언제든 고정 항성 사용 가능.';
 
   @override
-  String get setCdStarCatalog => 'Default Fixed Star Catalog';
+  String get setCdStarCatalog => '기본 고정 항성 카탈로그';
 
   @override
-  String get setCdStarsRoyal => 'Royal 4';
+  String get setCdStarsRoyal => '로열 4';
 
   @override
-  String get setCdStarsBehenian => 'Behenian 15';
+  String get setCdStarsBehenian => '베헨리안 15';
 
   @override
-  String get setCdStarsMajor => 'Major 30';
+  String get setCdStarsMajor => '메이저 30';
 
   @override
-  String get setCdStarsAll => 'All Stars';
+  String get setCdStarsAll => '모든 항성';
 
   @override
-  String get setCdStarsConjOnly => 'Fixed Stars: Conjunctions Only by Default';
+  String get setCdStarsConjOnly => '고정 항성: 기본으로 합만 표시';
 
   @override
-  String get setCdStarsConjOnlySub =>
-      'Show only stars tightly conjunct a natal planet or angle within orb.';
+  String get setCdStarsConjOnlySub => '내태 행성이나 각도와 오브 범위 내에 밀접하게 합인 항성만 표시.';
 
   @override
-  String get setCdSecWorkflow => '7. WORKFLOW & INVESTIGATOR PROFILE';
+  String get setCdSecWorkflow => '7. 워크플로우 및 수사관 프로필';
 
   @override
-  String get setCdTimePrecision => 'Default Birth Time Precision';
+  String get setCdTimePrecision => '기본 출생 시간 정밀도';
 
   @override
-  String get setCdTimelineSpan => 'Default Embedded Timeline Span';
+  String get setCdTimelineSpan => '기본 임베디드 타임라인 범위';
 
   @override
-  String get setCdSpan5y => '±5Y Horizon';
+  String get setCdSpan5y => '±5Y 지평선';
 
   @override
-  String get setCdSpan120y => '120Y Cycle Map';
+  String get setCdSpan120y => '120Y 순환 지도';
 
   @override
-  String get setCdSetupProfile => 'Set Up Investigator Profile';
+  String get setCdSetupProfile => '수사관 프로필 설정';
 
   @override
-  String get setCdLinkNatal => 'Link or create your personal natal chart case';
+  String get setCdLinkNatal => '개인 내태 차트 사례 연결 또는 생성';
 
   @override
-  String get setCdResetAll => 'Reset All Chart Defaults to Standard';
+  String get setCdResetAll => '모든 차트 기본값을 표준으로 재설정';
 
   @override
   String toolObsVargaFlips(Object count, Object vargas) {
-    return '$count cusp/planet flips across $vargas';
+    return '$count개의 궁/행성이 $vargas에서 변동';
   }
 
   @override
   String toolObsVargaMatrix(Object count) {
-    return '22-Varga Lagna & Domain Matrix ($count)';
+    return '22-Varga Lagna & 도메인 매트릭스 ($count)';
   }
 
   @override
   String toolObsCliSquareGrid(Object varga) {
-    return '$varga CLI Square Reference Grid';
+    return '$varga CLI 정사각형 참조 그리드';
   }
 
   @override
-  String get toolObsChartStyle => 'Chart Style:';
+  String get toolObsChartStyle => '차트 스타일:';
 
   @override
-  String get toolObsNorthSq => 'North Sq';
+  String get toolObsNorthSq => '북방 정사각형';
 
   @override
-  String get toolObsSouthSq => 'South Sq';
+  String get toolObsSouthSq => '남방 정사각형';
 
   @override
   String get toolObsDetectsSignBoundaryFlipsInFastVargasD60D150 =>
-      'Detects sign boundary flips in fast Vargas (D60–D150)';
+      '빠른 Vargas(D60–D150)에서 궁 경계 변동 감지';
 
   @override
   String get toolObsNoTSensitivityFlipsDetectedYetForTheActiveOf =>
-      'No ±Δt sensitivity flips detected yet for the active offsets.';
+      '활성 오프셋에 대한 ±Δt 민감도 변동이 아직 감지되지 않음';
 
   @override
-  String get toolObsTSec => 'Δt (sec)';
+  String get toolObsTSec => 'Δt (초)';
 
   @override
-  String get toolObsShifted => 'Shifted';
+  String get toolObsShifted => '이동됨';
 
   @override
-  String get toolObsSanskritDomain => 'Sanskrit / Domain';
+  String get toolObsSanskritDomain => '산스크리트 / 도메인';
 
   @override
-  String get toolObsLagnaSign => 'Lagna Sign';
+  String get toolObsLagnaSign => '라그나 궁';
 
   @override
-  String get chartNoLocationGeneralSky => 'No location — general sky';
+  String get chartNoLocationGeneralSky => '위치 없음 — 일반 하늘';
 
   @override
   String chartBirthMoment(String moment) {
-    return 'Birth: $moment';
+    return '출생: $moment';
   }
 
   @override
-  String get chartOuterRingAction => 'Outer ring';
+  String get chartOuterRingAction => '외부 링';
 
   @override
-  String get chartSaveAsTab => 'Save as tab';
+  String get chartSaveAsTab => '탭으로 저장';
 
   @override
-  String get chartNewTab => 'New tab';
+  String get chartNewTab => '새 탭';
 
   @override
-  String get chartNoHouses => 'No houses';
+  String get chartNoHouses => '하우스 없음';
 
   @override
-  String get chartDaySect => 'Day sect';
+  String get chartDaySect => '낮 섹트';
 
   @override
-  String get chartNightSect => 'Night sect';
+  String get chartNightSect => '밤 섹트';
 
   @override
-  String get chartSavedChart => 'Saved chart';
+  String get chartSavedChart => '저장된 차트';
 
   @override
   String chartTapToManage(String status) {
-    return '$status. Tap to manage.';
+    return '$status. 탭하여 관리.';
   }
 
   @override
-  String get chartManageSavedChart => 'Manage saved chart';
+  String get chartManageSavedChart => '저장된 차트 관리';
 
   @override
-  String get chartSaveChart => 'Save chart';
+  String get chartSaveChart => '차트 저장';
 
   @override
   String chartWindingOverlay(String body, String direction, String delta) {
@@ -7173,76 +7067,73 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get chartWindingForward => 'FORWARD';
+  String get chartWindingForward => '정방향';
 
   @override
-  String get chartWindingBackward => 'BACKWARD';
+  String get chartWindingBackward => '역방향';
 
   @override
-  String get chartWindingHint =>
-      'Smooth watch-hand winding · Houses normalize on release';
+  String get chartWindingHint => '부드러운 시계바늘 회전 · 해제 시 하우스 정규화';
 
   @override
   String chartSpeed(String value) {
-    return 'Speed $value°/d';
+    return '속도 $value°/d';
   }
 
   @override
-  String get chartCloseInspector => 'Close inspector';
+  String get chartCloseInspector => '인스펙터 닫기';
 
   @override
   String chartUncertaintyChip(String deg) {
-    return 'UNCERTAINTY ±$deg°';
+    return '불확실성 ±$deg°';
   }
 
   @override
   String chartSignsChip(String signs) {
-    return 'SIGNS: $signs';
+    return '궁: $signs';
   }
 
   @override
-  String get chartRetrogradeBadge => 'RETROGRADE ℞';
+  String get chartRetrogradeBadge => '역행 ℞';
 
   @override
-  String get chartRetrogradeSummary =>
-      'Apparent backward motion from Earth-planet orbital parallax (dλ/dt < 0).';
+  String get chartRetrogradeSummary => '지구-행성 궤도 시차에 의한 겉보기 후진 운동 (dλ/dt < 0).';
 
   @override
-  String get chartOobBadge => 'OUT OF BOUNDS';
+  String get chartOobBadge => '경계 밖';
 
   @override
-  String get chartOobSummary =>
-      'Declination exceeds Earth’s ±23.44° solstice obliquity due to orbital inclination.';
+  String get chartOobSummary => '궤도 경사도로 인해 적위가 지구의 ±23.44° 하지 황도 경사도를 초과함.';
 
   @override
-  String get chartActiveMahadasha => 'ACTIVE MAHADASHA';
+  String get chartActiveMahadasha => '활성 마하 dashA';
 
   @override
-  String get chartActiveAntardasha => 'ACTIVE ANTARDASHA';
+  String get chartActiveAntardasha => '활성 안타 dashA';
 
   @override
-  String get chartActivePratyantardasha => 'ACTIVE PRATYANTARDASHA';
+  String get chartActivePratyantardasha => '활성 프랴얀타 dashA';
 
   @override
-  String get chartPhaseSummary => 'Laminar One optical phase & illumination.';
+  String get chartPhaseSummary => 'Laminar One 광학 위상 및 조명.';
 
   @override
   String chartApparentMag(String value) {
-    return 'Apparent mag: $value';
+    return '겉보기 등급: $value';
   }
 
   @override
   String chartGeocentricDist(String value) {
-    return 'Geocentric dist: $value AU';
+    return '지심 거리: $value AU';
   }
 
   @override
   String get chartApsisSummary =>
-      'Live Keplerian orbital distance position between closest apsis (Periapsis/Perigee) and farthest apsis (Apoapsis/Apogee).';
+      '가장 가까운 근지점(Periapsis/Perigee)과 가장 먼 원지점(Apoapsis/Apogee) 사이의 실시간 케플러 궤도 거리 위치.';
 
   @override
   String get chartSeasonSummary =>
-      'Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.';
+      'Laminar One J2000 적도 벡터 + IAU/NASA 자전축 방향에서 실시간 계산.';
 
   @override
   String chartNasaScience(String body) {
@@ -7251,311 +7142,305 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String chartNasaScienceSummary(String body) {
-    return 'View Full-HD NASA imagery, physical orbital stats, and reference links for $body.';
+    return '$body에 대한 Full-HD NASA 이미지, 물리적 궤도 통계, 참조 링크 보기.';
   }
 
   @override
   String get chartActualSkyNotDefined =>
-      'Sign, decan, nakshatra and dignity are not defined in Actual-Sky mode.';
+      'Actual-Sky 모드에서는 별자리, 데칸, 나크샤트라, 위세가 정의되지 않습니다.';
 
   @override
   String chartDecanPill(String roman, String ruler) {
-    return 'Decan $roman ($ruler)';
+    return '데칸 $roman ($ruler)';
   }
 
   @override
-  String get chartJumpDignities => 'Dignities';
+  String get chartJumpDignities => '위세';
 
   @override
-  String get chartJumpAntiscia => 'Antiscia';
+  String get chartJumpAntiscia => '안티스키아';
 
   @override
-  String get chartJumpMaster => 'Master of Nativity';
+  String get chartJumpMaster => '네이티비티의 마스터';
 
   @override
-  String get chartAspectsToBody => 'ASPECTS TO BODY';
+  String get chartAspectsToBody => '천체에 대한 아스펙트';
 
   @override
-  String get chartStepBackward => 'Step chart backward';
+  String get chartStepBackward => '차트 뒤로 스텝';
 
   @override
   String chartWoundBackwardTo(String moment) {
-    return 'Wound backward to $moment';
+    return '$moment으로 되감기';
   }
 
   @override
-  String get chartStepForward => 'Step chart forward';
+  String get chartStepForward => '차트 앞으로 스텝';
 
   @override
   String chartWoundForwardTo(String moment) {
-    return 'Wound forward to $moment';
+    return '$moment으로 감기';
   }
 
   @override
   String setCdTagBodies(int count) {
-    return '$count bodies';
+    return '$count 천체';
   }
 
   @override
   String setCdCustomShift(String deg) {
-    return 'Custom Zodiac Shift: $deg°';
+    return '사용자 정의 황도 이동: $deg°';
   }
 
   @override
   String setCdElevation(String m) {
-    return 'Observer Elevation Above Sea Level: $m m';
+    return '관측자 해발 고도: $m m';
   }
 
   @override
   String setCdHarmonic(String h) {
-    return 'Harmonic Chart Multiplier: H$h';
+    return '조화 차트 배수: H$h';
   }
 
   @override
   String setCdSecBodies(int count) {
-    return '3. CELESTIAL BODIES & ODD POINTS ($count ACTIVE)';
+    return '3. 천체 및 특이점 ($count 활성)';
   }
 
   @override
   String setCdOrbMultiplier(String x) {
-    return 'Custom Orb Multiplier: $x×';
+    return '사용자 정의 오브 배수: $x×';
   }
 
   @override
   String setCdParallelsSub(String deg) {
-    return 'Detects declination matches within ±$deg°';
+    return '±$deg° 이내의 적위 일치 감지';
   }
 
   @override
   String setCdWheelOffset(String deg) {
-    return 'Custom Wheel Offset: $deg°';
+    return '사용자 정의 휠 오프셋: $deg°';
   }
 
   @override
   String setCdSpread(String deg) {
-    return 'Planet Anti-Collision Spread: $deg°';
+    return '행성 충돌 방지 스프레드: $deg°';
   }
 
   @override
   String setCdStarOrb(String deg) {
-    return 'Fixed Star Orb: $deg°';
+    return '고정 항성 오브: $deg°';
   }
 
   @override
-  String get setCdPrecExact => 'EXACT';
+  String get setCdPrecExact => '정확';
 
   @override
-  String get setCdPrecNoon => 'NOON';
+  String get setCdPrecNoon => '정오';
 
   @override
-  String get setCdPrecSunrise => 'SUNRISE';
+  String get setCdPrecSunrise => '일출';
 
   @override
-  String get setCdPrecUnknown => 'UNKNOWN';
+  String get setCdPrecUnknown => '알 수 없음';
 
   @override
   String setCdInvestigator(String name) {
-    return 'Investigator: $name';
+    return '연구자: $name';
   }
 
   @override
   String setCdTradition(String name) {
-    return 'Tradition: $name';
+    return '전통: $name';
   }
 
   @override
   String featTsQuickTitle(Object code) {
-    return '$code Sky Timeline';
+    return '$code 하늘 타임라인';
   }
 
   @override
-  String get featTsSelectCity => 'Select Observer City';
+  String get featTsSelectCity => '관측 도시 선택';
 
   @override
-  String get featTsSearchCity => 'Search city';
+  String get featTsSearchCity => '도시 검색';
 
   @override
-  String get featTsNoCities => 'No matching cities found';
+  String get featTsNoCities => '일치하는 도시가 없습니다';
 
   @override
-  String get featTsUnknown => 'Unknown';
+  String get featTsUnknown => '알 수 없음';
 
   @override
-  String get featTsCustomTitleDefault => 'Custom Sky Timeline';
+  String get featTsCustomTitleDefault => '사용자 정의 하늘 타임라인';
 
   @override
-  String get featTsCustomSpanTitle => 'Custom Timeline Span';
+  String get featTsCustomSpanTitle => '사용자 정의 타임라인 범위';
 
   @override
   String get featTsCustomHelp =>
-      'Enter ISO dates (2026-01-01), BCE years (500 BCE or -0499-01-01), whole years (1969), JD (2451545), or \"now\".';
+      'ISO 날짜(2026-01-01), BCE 연도(500 BCE 또는 -0499-01-01), 연도(1969), JD(2451545), 또는 \"now\"를 입력하세요.';
 
   @override
-  String get featTsTimelineTitle => 'Timeline Title';
+  String get featTsTimelineTitle => '타임라인 제목';
 
   @override
-  String get featTsStartDate => 'Start Date / Epoch';
+  String get featTsStartDate => '시작 날짜 / 에포크';
 
   @override
-  String get featTsStartHint => 'e.g. 500 BCE or 2020-01-01';
+  String get featTsStartHint => '예: 500 BCE 또는 2020-01-01';
 
   @override
-  String get featTsEndDate => 'End Date / Epoch';
+  String get featTsEndDate => '종료 날짜 / 에포크';
 
   @override
-  String get featTsEndHint => 'e.g. 2026-01-01 or now';
+  String get featTsEndHint => '예: 2026-01-01 또는 now';
 
   @override
   String get featTsParseError =>
-      'Could not parse one or both dates. Try YYYY-MM-DD or \"500 BCE\".';
+      '하나 또는 두 날짜를 파싱할 수 없습니다. YYYY-MM-DD 또는 \"500 BCE\"를 시도하세요.';
 
   @override
-  String get featTsDatesMustDiffer => 'Start and end dates must differ.';
+  String get featTsDatesMustDiffer => '시작 날짜와 종료 날짜는 달라야 합니다.';
 
   @override
-  String get featTsCustomSpan => 'Custom Span';
+  String get featTsCustomSpan => '사용자 지정 범위';
 
   @override
-  String get featTsApplySpan => 'Apply Span';
+  String get featTsApplySpan => '범위 적용';
 
   @override
-  String get featTsPresetYearTitle => 'Current Year Overview';
+  String get featTsPresetYearTitle => '올해 개요';
 
   @override
-  String get featTsPresetYearSub =>
-      'All solar ingresses, stations, and Full/New Moons';
+  String get featTsPresetYearSub => '모든 태양 입궁, 정지, 보름/그믐';
 
   @override
-  String get featTsPresetLunationTitle => 'Lunation Window (32 Days)';
+  String get featTsPresetLunationTitle => '월식 주기 (32일)';
 
   @override
-  String get featTsPresetLunationSub =>
-      'Full synodic lunar cycle around scrubbed date';
+  String get featTsPresetLunationSub => '정화된 날짜 주변의 전체 합삭 주기';
 
   @override
-  String get featTsPresetDecadeTitle => 'Decade Overview (10 Years)';
+  String get featTsPresetDecadeTitle => '10년 개요';
 
   @override
-  String get featTsPresetDecadeSub =>
-      'Outer planet ingresses and major conjunctions';
+  String get featTsPresetDecadeSub => '외행성 입궁 및 주요 합';
 
   @override
-  String get featTsPresetCenturyTitle => 'Century Sweeper (100 Years)';
+  String get featTsPresetCenturyTitle => '세기 스위퍼 (100년)';
 
   @override
-  String get featTsPresetCenturySub =>
-      'Long-wave secular Jupiter-Saturn-Pluto cycles';
+  String get featTsPresetCenturySub => '장기 세속 목성-토성-명왕성 주기';
 
   @override
-  String get featTsPresetSaturnTitle => 'Saturn Return Window';
+  String get featTsPresetSaturnTitle => '토성 회귀 기간';
 
   @override
   String featTsPresetSaturnSub(Object anchor) {
-    return 'Biwheel reference at $anchor across ~29.5y cycle';
+    return '$anchor 기준 이원도, 약 29.5년 주기';
   }
 
   @override
-  String get featTsPresetHorizonTitle => 'Transit Horizon (±5Y Centered)';
+  String get featTsPresetHorizonTitle => '이동 지평선 (±5Y 중심)';
 
   @override
-  String get featTsPresetHorizonSub =>
-      'Symmetric orbital window around current sky without countdown framing';
+  String get featTsPresetHorizonSub => '현재 하늘 주변의 대칭 궤도 창, 카운트다운 프레임 없음';
 
   @override
-  String get featTsPresetFullTitle => 'Full DE441 Ephemeris (~30,000 Years)';
+  String get featTsPresetFullTitle => '전체 DE441 천문표 (~30,000년)';
 
   @override
-  String get featTsPresetFullSub =>
-      'Explore the entire JPL DE441 deep-time horizon';
+  String get featTsPresetFullSub => '전체 JPL DE441 심층 시간 지평선 탐색';
 
   @override
-  String get featTsAnchorCase => 'case chart';
+  String get featTsAnchorCase => '사례 차트';
 
   @override
-  String get featTsAnchorJd => 'scrubbed JD';
+  String get featTsAnchorJd => '정화된 JD';
 
   @override
-  String get featTsAutoTimelines => 'AUTO-GENERATED TIMELINES';
+  String get featTsAutoTimelines => '자동 생성 타임라인';
 
   @override
-  String get featTsCaseMaps => 'CASE ORBITAL CYCLE MAPS';
+  String get featTsCaseMaps => '사례 궤도 주기 맵';
 
   @override
   String featTsCaseMapTitle(Object title) {
-    return '$title — 120Y Orbital Cycle Map';
+    return '$title — 120Y 궤도 주기 맵';
   }
 
   @override
-  String get featTsCaseMapSub => 'Scrub with case chart pinned on outer wheel';
+  String get featTsCaseMapSub => '외륜에 사례 차트 고정 후 스크럽';
 
   @override
-  String get featTsLocation => 'Location';
+  String get featTsLocation => '위치';
 
   @override
-  String get featTsGeneralSky => 'General Sky';
+  String get featTsGeneralSky => '일반 하늘';
 
   @override
-  String get featTsTitle => 'Time Scrubber';
+  String get featTsTitle => '타임 스크러버';
 
   @override
-  String get featTsApply => 'APPLY';
+  String get featTsApply => '적용';
 
   @override
-  String get featTsOpenChart => 'Open full chart at scrubbed time';
+  String get featTsOpenChart => '스크럽된 시간에서 전체 차트 열기';
 
   @override
   String featTsLocationChip(Object place) {
-    return 'Location: $place';
+    return '위치: $place';
   }
 
   @override
-  String get featTsCity => 'City';
+  String get featTsCity => '도시';
 
   @override
-  String get featTsHouseSystem => 'House System';
+  String get featTsHouseSystem => '하우스 시스템';
 
   @override
-  String get featTsWholeSign => 'Whole Sign (W)';
+  String get featTsWholeSign => '전체 별자리 (W)';
 
   @override
-  String get featTsEqual => 'Equal (E)';
+  String get featTsEqual => '등분 (E)';
 
   @override
   String featTsHouses(Object hsys) {
-    return 'Houses: $hsys';
+    return '하우스: $hsys';
   }
 
   @override
-  String get featTsAuto => 'Auto';
+  String get featTsAuto => '자동';
 
   @override
   String featTsQuickSpan(Object code) {
-    return 'Quick span preset $code';
+    return '빠른 범위 프리셋 $code';
   }
 
   @override
-  String get featTsLocatedDial => 'LOCATED DIAL';
+  String get featTsLocatedDial => '위치 다이얼';
 
   @override
-  String get featTsHouselessSky => 'HOUSELESS SKY';
+  String get featTsHouselessSky => '하우스 없는 하늘';
 
   @override
-  String get featTsAspectsOn => 'ASPECTS ON';
+  String get featTsAspectsOn => '관점 켬';
 
   @override
-  String get featTsAspectsOff => 'ASPECTS OFF';
+  String get featTsAspectsOff => '관점 끔';
 
   @override
-  String get featTsScrubHint => 'Scrub timeline to inspect planetary telemetry';
+  String get featTsScrubHint => '타임라인을 스크럽하여 행성 원격측정 검사';
 
   @override
-  String get featTsTelemetry => 'TIMELINE TELEMETRY';
+  String get featTsTelemetry => '타임라인 원격측정';
 
   @override
-  String get featTsRelevant => 'RELEVANT TRANSITS & ASPECTS';
+  String get featTsRelevant => '관련 전행 및 관점';
 
   @override
-  String get featTsBodies => 'BODIES';
+  String get featTsBodies => '천체';
 
   @override
   String featTsHouseAbbr(Object n) {
@@ -7563,457 +7448,453 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get featTsCrossAspects => 'CROSS-ASPECTS TO REFERENCE';
+  String get featTsCrossAspects => '참조 교차 관점';
 
   @override
   String featTsActiveAspects(int count) {
-    return 'ACTIVE ASPECTS ($count)';
+    return '활성 관점 ($count)';
   }
 
   @override
-  String get featTsRefConnector => 'ref ';
+  String get featTsRefConnector => '참조 ';
 
   @override
   String shellCrashPrompt(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'PARABOLA ran into $count problems last time.',
-      one: 'PARABOLA ran into a problem last time.',
+      other: 'PARABOLA가 마지막 실행 시 $count개의 문제가 발생했습니다.',
+      one: 'PARABOLA가 마지막 실행 시 문제가 발생했습니다.',
     );
     return '$_temp0';
   }
 
   @override
-  String get shellReport => 'Report';
+  String get shellReport => '신고';
 
   @override
   String shellNoChartMatches(String query) {
-    return 'No saved chart matches \"$query\".';
+    return '저장된 차트 중 \"$query\"와 일치하는 항목이 없습니다.';
   }
 
   @override
-  String get shellAttachFileTitle => 'Attach Received File to Case';
+  String get shellAttachFileTitle => '사례에 수신 파일 첨부';
 
   @override
-  String get shellAttachCreateNewCase => 'Create new Case for this file';
+  String get shellAttachCreateNewCase => '이 파일에 대한 새 사례 만들기';
 
   @override
-  String get shellAttachNewCaseTitle => 'New Case Title';
+  String get shellAttachNewCaseTitle => '새 사례 제목';
 
   @override
-  String get shellAttachNewCaseHint => 'e.g. Incoming Evidence';
+  String get shellAttachNewCaseHint => '예: 수신 증거';
 
   @override
-  String get shellAttachTargetCase => 'Target Case';
+  String get shellAttachTargetCase => '대상 사례';
 
   @override
-  String get shellAttachCaption => 'Caption (optional)';
+  String get shellAttachCaption => '캡션 (선택 사항)';
 
   @override
-  String get shellAttach => 'Attach';
+  String get shellAttach => '첨부';
 
   @override
   String shellAttachedToCase(String file) {
-    return 'Attached \"$file\" to case';
+    return '사례에 \"$file\" 첨부됨';
   }
 
   @override
-  String get shellThisCase => 'this case';
+  String get shellThisCase => '이 사례';
 
   @override
   String shellMoveCaseToBinTitle(String title) {
-    return 'Move \"$title\" to Recovery Bin?';
+    return '\"$title\"을(를) 복구 휴지통으로 이동하시겠습니까?';
   }
 
   @override
   String get shellMoveCaseToBinMessage =>
-      'This case and its charts, notes, ZR pages, and media will be moved to the Recovery Bin so you can restore them anytime.';
+      '이 사례와 그 차트, 메모, ZR 페이지, 미디어가 복구 휴지통으로 이동되어 언제든지 복원할 수 있습니다.';
 
   @override
   String shellCouldNotDeleteCase(String error) {
-    return 'Could not delete case: $error';
+    return '사례를 삭제할 수 없습니다: $error';
   }
 
   @override
   String shellMovedCaseToBin(String title) {
-    return 'Moved \"$title\" to Recovery Bin.';
+    return '\"$title\"을(를) 복구 휴지통으로 이동했습니다.';
   }
 
   @override
-  String get shellUndo => 'UNDO';
+  String get shellUndo => '실행 취소';
 
   @override
-  String get shellAppearanceTooltip => 'Appearance, Accessibility & Advanced';
+  String get shellAppearanceTooltip => '모양, 접근성 및 고급';
 
   @override
-  String get shellDiagnosticsTooltip => 'System Diagnostics & Intent Bus';
+  String get shellDiagnosticsTooltip => '시스템 진단 및 인텐트 버스';
 
   @override
-  String get shellMoreOptionsTooltip => 'More Options & Lenses';
+  String get shellMoreOptionsTooltip => '추가 옵션 및 렌즈';
 
   @override
-  String get shellMenuCreateShare => 'Create & Share: Stickers, Videos, Posts';
+  String get shellMenuCreateShare => '만들기 및 공유: 스티커, 동영상, 게시물';
 
   @override
-  String get shellMenuReportProblem => 'Report a Problem';
+  String get shellMenuReportProblem => '문제 신고';
 
   @override
-  String get shellSupportParabola => 'Support PARABOLA';
+  String get shellSupportParabola => 'PARABOLA 후원';
 
   @override
-  String get shellMenuQrImport => 'Scan or Import Chart QR';
+  String get shellMenuQrImport => '차트 QR 스캔 또는 가져오기';
 
   @override
-  String get shellMenuMassImport => 'Import Chart Files';
+  String get shellMenuMassImport => '차트 파일 가져오기';
 
   @override
   String get shellMenuCast => 'Cast / Wide TV Stage';
 
   @override
-  String get shellMenuWallpaper => 'Chart Wallpaper & Glass';
+  String get shellMenuWallpaper => '차트 월페이퍼 & 글래스';
 
   @override
-  String get shellMenuContribute => 'Contribute to KB';
+  String get shellMenuContribute => 'KB 기여';
 
   @override
-  String get shellMenuBackup => 'Vault Backup & Sync';
+  String get shellMenuBackup => '볼트 백업 및 동기화';
 
   @override
-  String get shellRecoveryBin => 'Recovery Bin';
+  String get shellRecoveryBin => '복구함';
 
   @override
-  String get shellMenuThemes => 'Themes & Accessibility';
+  String get shellMenuThemes => '테마 및 접근성';
 
   @override
-  String get shellMenuDisableMultiTab => 'Disable Multi-Tab Browser';
+  String get shellMenuDisableMultiTab => '멀티탭 브라우저 사용 안 함';
 
   @override
-  String get shellMenuEnableMultiTab => 'Enable Multi-Tab Browser';
+  String get shellMenuEnableMultiTab => '멀티탭 브라우저 사용';
 
   @override
-  String get shellMenuNewDesktopWindow => 'New Desktop Window';
+  String get shellMenuNewDesktopWindow => '새 데스크톱 창';
 
   @override
   String get shellMenuIntentBus => 'Aphelion Intent Bus';
 
   @override
-  String get shellEmptyVaultTitle => 'Your PARABOLA Vault is Empty';
+  String get shellEmptyVaultTitle => 'PARABOLA 볼트가 비어 있습니다';
 
   @override
   String get shellEmptyVaultBody =>
-      'Create your first natal, event, relationship, or investigation chart — or restore from a .parabola-backup archive.';
+      '첫 번째 출생, 이벤트, 관계 또는 조사 차트를 만들거나 .parabola-backup 아카이브에서 복원하세요.';
 
   @override
-  String get shellCreateFirstChart => 'Create First Chart';
+  String get shellCreateFirstChart => '첫 번째 차트 만들기';
 
   @override
-  String get shellRestoreBackup => 'Restore Backup';
+  String get shellRestoreBackup => '백업 복원';
 
   @override
-  String get shellSetUpProfile => 'Set Up Investigator Profile';
+  String get shellSetUpProfile => '조사자 프로필 설정';
 
   @override
-  String get shellImportRivalCharts => 'Import Rival Charts';
+  String get shellImportRivalCharts => '경쟁 차트 가져오기';
 
   @override
   String shellNoCasesMatch(String query) {
-    return 'No cases match \"$query\".';
+    return '일치하는 사례가 없습니다: \"$query\".';
   }
 
   @override
-  String get shellNavNow => 'Now';
+  String get shellNavNow => '현재';
 
   @override
-  String get shellNewCaseTooltip => 'New case';
+  String get shellNewCaseTooltip => '새 사례';
 
   @override
-  String get shellContributeEntry => 'Contribute Knowledge Entry';
+  String get shellContributeEntry => '지식 항목 기여';
 
   @override
-  String get shellKbArticlesLenses => 'Articles & Lenses';
+  String get shellKbArticlesLenses => '아티클 & 렌즈';
 
   @override
   String get caseImportNativeMissing =>
-      'Native astrology core library is not loaded; build libparabola_cli to import files.';
+      '네이티브 점성술 코어 라이브러리가 로드되지 않았습니다. 파일을 가져오려면 libparabola_cli를 빌드하세요.';
 
   @override
   String caseImportSelectedFiles(int count) {
-    return '$count selected files';
+    return '$count개 파일 선택됨';
   }
 
   @override
-  String get caseImportNoChartsInFiles =>
-      'No valid birth/event charts found in selected file(s).';
+  String get caseImportNoChartsInFiles => '선택한 파일에서 유효한 출생/이벤트 차트를 찾을 수 없습니다.';
 
   @override
   String caseImportPreviewFailed(String error) {
-    return 'Preview failed: $error';
+    return '미리보기 실패: $error';
   }
 
   @override
-  String get caseImportEnterPath => 'Enter a file path or pick a file.';
+  String get caseImportEnterPath => '파일 경로를 입력하거나 파일을 선택하세요.';
 
   @override
-  String get caseImportPasteFirst => 'Paste or extract chart text first.';
+  String get caseImportPasteFirst => '먼저 차트 텍스트를 붙여넣거나 추출하세요.';
 
   @override
-  String get caseImportNoDateRows =>
-      'Could not detect valid birth/event date rows in input.';
+  String get caseImportNoDateRows => '입력에서 유효한 출생/이벤트 날짜 행을 감지할 수 없습니다.';
 
   @override
   String caseImportParseFailed(String error) {
-    return 'Parse failed: $error';
+    return '구문 분석 실패: $error';
   }
 
   @override
-  String get caseImportEnterUrl => 'Enter a webpage URL to fetch.';
+  String get caseImportEnterUrl => '가져올 웹페이지 URL을 입력하세요.';
 
   @override
   String caseImportUrlFailed(String error) {
-    return 'URL extraction failed: $error';
+    return 'URL 추출 실패: $error';
   }
 
   @override
   String caseImportGeminiFailed(String error) {
-    return 'Gemini extraction failed: $error';
+    return 'Gemini 추출 실패: $error';
   }
 
   @override
   String get caseImportPromptCopied =>
-      'Copied Assistant Extraction Prompt! Paste it into Gemini / Apple Intelligence / ChatGPT and paste or share the JSON back.';
+      '비서 추출 프롬프트가 복사되었습니다! Gemini / Apple Intelligence / ChatGPT에 붙여넣고 JSON을 붙여넣거나 공유하세요.';
 
   @override
   String get caseImportDetailsCopied =>
-      'Import details copied. Describe the issue and send the report.';
+      '가져오기 세부정보가 복사되었습니다. 문제를 설명하고 보고서를 보내주세요.';
 
   @override
   String caseImportImported(int count) {
-    return 'Imported $count chart(s)';
+    return '$count개의 차트가 가져왔습니다';
   }
 
   @override
   String caseImportImportedInbox(int count) {
-    return 'Imported $count chart(s) into Inbox for sorting';
+    return '$count개의 차트가 수신함으로 가져와져 정렬 대기 중입니다';
   }
 
   @override
   String caseImportFailed(String error) {
-    return 'Import failed: $error';
+    return '가져오기 실패: $error';
   }
 
   @override
-  String get caseImportTitle => 'RIVAL IMPORT & AI EXTRACT';
+  String get caseImportTitle => '경쟁 가져오기 및 AI 추출';
 
   @override
-  String get caseImportTabFiles => 'Files';
+  String get caseImportTabFiles => '파일';
 
   @override
-  String get caseImportTabPaste => 'Paste';
+  String get caseImportTabPaste => '붙여넣기';
 
   @override
-  String get caseImportTabAi => 'AI & Web';
+  String get caseImportTabAi => 'AI & 웹';
 
   @override
-  String get caseImportFilesHeading => 'Mass-Import Rival Chart Files';
+  String get caseImportFilesHeading => '경쟁 차트 파일 대량 가져오기';
 
   @override
   String get caseImportFilesIntro =>
-      'Pick one or multiple exports from Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, or CSV/TSV/JSON.';
+      'Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / 텍스트), Astro-Seek URL, 또는 CSV/TSV/JSON 내보내기 중 하나 이상을 선택하세요.';
 
   @override
-  String get caseImportPickFiles => 'Pick Rival Files or Exports';
+  String get caseImportPickFiles => '경쟁 파일 또는 내보내기 선택';
 
   @override
-  String get caseImportPathLabel => 'Or enter file path directly';
+  String get caseImportPathLabel => '또는 파일 경로 직접 입력';
 
   @override
-  String get caseImportPreview => 'Preview';
+  String get caseImportPreview => '미리보기';
 
   @override
   String caseImportSelected(String files) {
-    return 'Selected: $files';
+    return '선택됨: $files';
   }
 
   @override
   String caseImportFormatsHeading(int count) {
-    return 'SUPPORTED RIVAL & STANDARD FORMATS ($count)';
+    return '지원되는 경쟁 및 표준 형식 ($count)';
   }
 
   @override
-  String get caseImportFormatAuto => 'Auto-detect any format';
+  String get caseImportFormatAuto => '모든 형식 자동 감지';
 
   @override
-  String get caseImportFormatSmartText => 'Smart Webpage HTML / Natural Text';
+  String get caseImportFormatSmartText => '스마트 웹페이지 HTML / 자연어 텍스트';
 
   @override
-  String get caseImportFormatHintLabel => 'Format Hint';
+  String get caseImportFormatHintLabel => '형식 힌트';
 
   @override
   String get caseImportPasteLabel =>
-      'Paste XML, JSON, QCK, AAF, Astrolog script, Astro-Seek URL(s), or plain text bio';
+      'XML, JSON, QCK, AAF, Astrolog 스크립트, Astro-Seek URL, 또는 일반 텍스트 자기소개를 붙여넣으세요';
 
   @override
-  String get caseImportParsePreview => 'Parse & Preview';
+  String get caseImportParsePreview => '파싱 및 미리보기';
 
   @override
-  String get caseImportUrlHeading =>
-      'Webpage & URL Extractor (Offline Heuristic + AI)';
+  String get caseImportUrlHeading => '웹페이지 및 URL 추출기 (오프라인 휴리스틱 + AI)';
 
   @override
   String get caseImportUrlIntro =>
-      'Fetch an Astro-Seek, Astrotheme, Astrodienst, or Wikipedia bio page and extract birth date, time, and city directly into PARABOLA.';
+      'Astro-Seek, Astrotheme, Astrodienst 또는 Wikipedia 자기소개 페이지를 가져와서 출생일, 시간, 도시를 PARABOLA에 직접 추출하세요.';
 
   @override
-  String get caseImportFetchUrl => 'Fetch URL & Extract Offline';
+  String get caseImportFetchUrl => 'URL 가져오기 및 오프라인 추출';
 
   @override
   String get caseImportAssistantHeading =>
-      'Assistant Task Handoff (Gemini / Apple Intelligence / Siri)';
+      '어시스턴트 작업 이관 (Gemini / Apple Intelligence / Siri)';
 
   @override
   String get caseImportAssistantIntro =>
-      'Ask Gemini, Apple Intelligence, or Siri Shortcuts to read what is on your screen using our structured `parabola-extract-v1` task prompt, or highlight text on Android and choose \"Cast in PARABOLA\".';
+      '구조화된 `parabola-extract-v1` 작업 프롬프트를 사용하여 Gemini, Apple Intelligence 또는 Siri 단축어가 화면 내용을 읽게 하거나, Android에서 텍스트를 강조 표시하고 \"Cast in PARABOLA\"를 선택하세요.';
 
   @override
-  String get caseImportCopyPrompt => 'Copy Task Prompt for Assistant';
+  String get caseImportCopyPrompt => '어시스턴트용 작업 프롬프트 복사';
 
   @override
-  String get caseImportGeminiHeading =>
-      'Direct Gemini Vision / Text Extraction (BYOK)';
+  String get caseImportGeminiHeading => '직접 Gemini 비전 / 텍스트 추출 (BYOK)';
 
   @override
-  String get caseImportGeminiKey => 'Gemini API Key (stored locally only)';
+  String get caseImportGeminiKey => 'Gemini API 키 (로컬에만 저장)';
 
   @override
-  String get caseImportRememberKey => 'Remember key locally';
+  String get caseImportRememberKey => '키를 로컬에 저장';
 
   @override
-  String get caseImportGeminiModel => 'Gemini Model';
+  String get caseImportGeminiModel => 'Gemini 모델';
 
   @override
-  String get caseImportGeminiFast => 'gemini-2.5-flash (Fast Multimodal)';
+  String get caseImportGeminiFast => 'gemini-2.5-flash (빠른 멀티모달)';
 
   @override
-  String get caseImportGeminiPro => 'gemini-2.5-pro (High Precision)';
+  String get caseImportGeminiPro => 'gemini-2.5-pro (고정밀)';
 
   @override
-  String get caseImportPickScreenshot => 'Pick Screenshot';
+  String get caseImportPickScreenshot => '스크린샷 선택';
 
   @override
-  String get caseImportExtractGemini => 'Extract with Gemini';
+  String get caseImportExtractGemini => 'Gemini로 추출';
 
   @override
-  String get caseImportEditSource => 'Edit Source';
+  String get caseImportEditSource => '소스 편집';
 
   @override
   String caseImportPreviewCount(int count, String format) {
-    return '$count chart(s) • $format';
+    return '$count개 차트 • $format';
   }
 
   @override
-  String get caseImportDetected => 'detected';
+  String get caseImportDetected => '감지됨';
 
   @override
-  String get caseImportDestinationMode => 'Destination Mode';
+  String get caseImportDestinationMode => '대상 모드';
 
   @override
   String get caseImportModeSmart =>
-      'Smart (1 opens unsaved • 2+ saves to Import Inbox)';
+      '스마트 (1개는 저장되지 않은 탭으로 열기 • 2개 이상은 가져오기 수신함에 저장)';
 
   @override
-  String get caseImportModeInbox => 'Always Import into Inbox Case for Sorting';
+  String get caseImportModeInbox => '항상 가져오기 수신함 케이스에 저장하여 정렬';
 
   @override
-  String get caseImportModeExisting => 'Add All to Existing Case';
+  String get caseImportModeExisting => '기존 케이스에 모두 추가';
 
   @override
-  String get caseImportModeSeparate => 'Create Separate Case per Chart';
+  String get caseImportModeSeparate => '차트별 개별 케이스 생성';
 
   @override
-  String get caseImportTargetCase => 'Target Case';
+  String get caseImportTargetCase => '대상 케이스';
 
   @override
-  String get caseImportCaseFallback => 'Case';
+  String get caseImportCaseFallback => '케이스';
 
   @override
-  String get caseImportInboxTitle => 'Optional Import Inbox Case Title';
+  String get caseImportInboxTitle => '선택 사항 가져오기 수신함 케이스 제목';
 
   @override
-  String get caseImportOpenNow => 'Open Chart Now (Unsaved Tab)';
+  String get caseImportOpenNow => '차트 지금 열기 (저장되지 않은 탭)';
 
   @override
   String caseImportCommit(int count) {
-    return 'Import $count Chart(s)';
+    return '$count개 차트 가져오기';
   }
 
   @override
-  String get caseImportReportIssue => 'Report an Import Issue';
+  String get caseImportReportIssue => '가져오기 문제 신고';
 
   @override
-  String get caseImportChartFallback => 'Chart';
+  String get caseImportChartFallback => '차트';
 
   @override
-  String get caseImportLocationUnknown => 'Location Unknown';
+  String get caseImportLocationUnknown => '위치 불명';
 
   @override
   String caseImportMoreCharts(int count) {
-    return '+ $count more charts in batch…';
+    return '+ $count개 차트 일괄 가져오기…';
   }
 
   @override
-  String get chartUnpinFromWheel => 'Unpin from wheel';
+  String get chartUnpinFromWheel => '휠에서 고정 해제';
 
   @override
   String chartTabPlanets(int count) {
-    return 'Planets ($count)';
+    return '행성 ($count)';
   }
 
   @override
-  String get chartTabHouses => 'Houses';
+  String get chartTabHouses => '하우스';
 
   @override
   String chartTabLots(int count) {
-    return 'Lots ($count)';
+    return '로트 ($count)';
   }
 
   @override
   String chartTabAspects(int count) {
-    return 'Aspects ($count)';
+    return '아스펙트 ($count)';
   }
 
   @override
   String chartTabMidpoints(int count) {
-    return 'Midpoints ($count)';
+    return '미드포인트 ($count)';
   }
 
   @override
   String chartTabStarsCount(int count) {
-    return 'Stars ($count)';
+    return '별 ($count)';
   }
 
   @override
-  String get chartTabStars => 'Stars';
+  String get chartTabStars => '별';
 
   @override
   String chartTabAsteroidsCount(int count) {
-    return 'Asteroids ($count)';
+    return '소행성 ($count)';
   }
 
   @override
   String get chartLotsNotInActualSky =>
-      'Lots are not defined in Actual-Sky mode: they are read by 30° sign.';
+      '로트는 실제 하늘 모드에서 정의되지 않으며, 30° 별표로 읽힙니다.';
 
   @override
   String get chartDashasNotInActualSky =>
-      'Dashas are not defined in Actual-Sky mode: they are counted from nakshatras.';
+      '대시는 실제 하늘 모드에서 정의되지 않으며, 나크샤트라에서 계산됩니다.';
 
   @override
   String get chartDashaTabEmpty =>
-      'Open the full Vimshottari & Yogini Dasha Explorer or wait for Sidereal ephemeris analysis.';
+      '전체 Vimshottari & Yogini Dasha Explorer를 열거나, 항성점력표 분석을 기다리세요.';
 
   @override
-  String get chartOpenDashaExplorer => 'Open Dasha Explorer (L1–L5)';
+  String get chartOpenDashaExplorer => 'Dasha Explorer 열기 (L1–L5)';
 
   @override
   String chartBakedDasha(String system) {
@@ -8021,17 +7902,17 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get chartDashaAlertsActive => 'Dasha Alerts Active';
+  String get chartDashaAlertsActive => 'Dasha 알림 활성화됨';
 
   @override
-  String get chartDashaAlertsSubscribe => 'Subscribe Dasha Alerts';
+  String get chartDashaAlertsSubscribe => 'Dasha 알림 구독';
 
   @override
-  String get chartDashaGuideTooltip => 'Vimshottari Dasha Guide';
+  String get chartDashaGuideTooltip => 'Vimshottari Dasha 가이드';
 
   @override
   String chartNakshatraPadaLord(String nakshatra, String pada, String lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (Pada $pada) • 주신: $lord';
   }
 
   @override
@@ -8041,861 +7922,826 @@ class AppLocalizationsKo extends AppLocalizations {
     String lord,
     String ayanamsa,
   ) {
-    return '$nakshatra (Pada $pada) • Lord: $lord • Ayanamsa: $ayanamsa';
+    return '$nakshatra (Pada $pada) • 주신: $lord • 아얀암사: $ayanamsa';
   }
 
   @override
   String chartBirthBalanceActive(String balance, String active) {
-    return 'Birth Balance: $balance • Active: $active';
+    return '출생 균형: $balance • 활성: $active';
   }
 
   @override
-  String get chartOpenFullDashaExplorer => 'Open Full Dasha Explorer (L1–L5)';
+  String get chartOpenFullDashaExplorer => '전체 Dasha Explorer 열기 (L1–L5)';
 
   @override
-  String get chartDashaBalanceSuffix => ' (bal)';
+  String get chartDashaBalanceSuffix => ' (잔여)';
 
   @override
-  String get chartActiveBadge => 'ACTIVE';
+  String get chartActiveBadge => '활성';
 
   @override
-  String get chartNoPlanetaryData => 'No planetary data.';
+  String get chartNoPlanetaryData => '행성 데이터 없음.';
 
   @override
   String get chartActualSkyPlanetsNote =>
-      'Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart\'s place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.';
+      '실제 하늘: 각 천체는 IAU 별자리에 위치하며, 차트 장소에서 본 적경과 적위로 배치됩니다. 아스펙트와 별 접촉은 하늘의 실제 각도입니다. 별자리, 위엄, 주관권, 경계, 데칸, 나크샤트라는 실제 하늘 모드에서 정의되지 않습니다.';
 
   @override
   String chartDegFrom(String deg, String name) {
-    return '$deg° from $name';
+    return '$name에서 $deg°';
   }
 
   @override
   String chartSignsList(String signs) {
-    return 'Signs: $signs';
+    return '별자리: $signs';
   }
 
   @override
-  String get chartHousesOmitted => 'Omitted (Houseless)';
+  String get chartHousesOmitted => '생략됨 (하우스 없음)';
 
   @override
-  String get chartMetaZodiac => 'Zodiac';
+  String get chartMetaZodiac => '황도대';
 
   @override
-  String get chartMetaAyanamsa => 'Ayanamsa';
+  String get chartMetaAyanamsa => '아얀암사';
 
   @override
-  String get chartMetaObliquity => 'Obliquity';
+  String get chartMetaObliquity => '황도경사';
 
   @override
   String get chartHouselessNote =>
-      'House cusps and local horizon angles (Ascendant, Midheaven) are omitted because exact birth time or geographic coordinates are unknown. Planetary longitudes reflect the uncertain window.';
+      '정확한 출생 시간이나 지리 좌표를 알 수 없어 하우스 꼭짓점과 국지 지평선 각도(ASC, MC)가 생략됩니다. 행성 경도는 불확실한 기간을 반영합니다.';
 
   @override
-  String get chartAngleAsc => 'Ascendant (ASC)';
+  String get chartAngleAsc => 'ASC (ASC)';
 
   @override
-  String get chartAngleMc => 'Midheaven (MC)';
+  String get chartAngleMc => 'MC (MC)';
 
   @override
-  String get chartAngleDsc => 'Descendant (DSC)';
+  String get chartAngleDsc => 'DSC (DSC)';
 
   @override
-  String get chartAngleIc => 'Imum Coeli (IC)';
+  String get chartAngleIc => 'IC (IC)';
 
   @override
-  String get chartMetaSect => 'Sect';
+  String get chartMetaSect => '성좌';
 
   @override
-  String get chartSectDay => 'Day';
+  String get chartSectDay => '낮';
 
   @override
-  String get chartSectNight => 'Night';
+  String get chartSectNight => '밤';
 
   @override
-  String get chartCardinalAngles => 'CARDINAL ANGLES';
+  String get chartCardinalAngles => '사각';
 
   @override
-  String get chartHouseCusps => 'HOUSE CUSPS';
+  String get chartHouseCusps => '궁두';
 
   @override
-  String get chartSiderealFingerprint => 'SIDEREAL REPRODUCIBILITY FINGERPRINT';
+  String get chartSiderealFingerprint => '항성좌 재현 지문';
 
   @override
-  String get chartObservatoryButton => 'OBSERVATORY';
+  String get chartObservatoryButton => '천문대';
 
   @override
-  String get chartLotsUnavailable =>
-      'Hermetic Lots unavailable (requires Sun & classical planets).';
+  String get chartLotsUnavailable => '헤르메스 로트 사용할 수 없음 (태양 및 고전 행성 필요).';
 
   @override
   String chartLotOf(String name, String house) {
-    return 'Lot of $name (H$house)';
+    return '$name의 로트 (H$house)';
   }
 
   @override
-  String get chartLotFortune => 'Fortune';
+  String get chartLotFortune => '행운';
 
   @override
-  String get chartLotSpirit => 'Spirit';
+  String get chartLotSpirit => '정신';
 
   @override
-  String get chartLotEros => 'Eros';
+  String get chartLotEros => '에로스';
 
   @override
-  String get chartLotNecessity => 'Necessity';
+  String get chartLotNecessity => '필연';
 
   @override
-  String get chartLotCourage => 'Courage';
+  String get chartLotCourage => '용기';
 
   @override
-  String get chartLotVictory => 'Victory';
+  String get chartLotVictory => '승리';
 
   @override
-  String get chartLotNemesis => 'Nemesis';
+  String get chartLotNemesis => '네메시스';
 
   @override
-  String get toolPlanSearchCityLabel =>
-      'Search city (changes elevation & skyline)';
+  String get toolPlanSearchCityLabel => '도시 검색 (고도 및 스카이라인 변경)';
 
   @override
-  String get toolPlanCase => 'Case';
+  String get toolPlanCase => '사례';
 
   @override
   String toolPlanSuperimposedAnnounce(Object label) {
-    return '$label superimposed on the sky.';
+    return '$label이(하) 하늘에 중첩됨.';
   }
 
   @override
   String toolPlanSkyOfAnnounce(Object label, Object moment) {
-    return 'Sky of $label, $moment.';
+    return '$label, $moment의 하늘.';
   }
 
   @override
-  String get toolPlanTitle => 'PLANETARIUM';
+  String get toolPlanTitle => '플라네타륨';
 
   @override
-  String get toolPlanObserver => 'Observer';
+  String get toolPlanObserver => '관측자';
 
   @override
-  String get toolPlanGeocentric => 'Geocentric Ephemeris';
+  String get toolPlanGeocentric => '지중 천문표';
 
   @override
   String toolPlanWindingTo(Object label) {
-    return 'Winding to $label';
+    return '$label으로 되감기';
   }
 
   @override
-  String get toolPlanTranslucentGround => 'Translucent Ground';
+  String get toolPlanTranslucentGround => '반투명 지면';
 
   @override
-  String get toolPlanRaDecDome => 'RA/Dec Dome • Equator Horizontal';
+  String get toolPlanRaDecDome => '적경/적위 돔 • 적도 수평';
 
   @override
   String toolPlanOrreryPitch(Object deg) {
-    return 'Orrery Pitch $deg°';
+    return '오러리 피치 $deg°';
   }
 
   @override
-  String get toolPlanLogAu => 'Log AU';
+  String get toolPlanLogAu => '로그 AU';
 
   @override
-  String get toolPlanLinearAu => 'Linear AU';
+  String get toolPlanLinearAu => '선형 AU';
 
   @override
   String toolPlanWindBackTo(Object label) {
-    return 'Wind back to $label';
+    return '$label으로 되돌리기';
   }
 
   @override
   String toolPlanWindForwardTo(Object label) {
-    return 'Wind forward to $label';
+    return '$label으로 앞으로 감기';
   }
 
   @override
-  String get toolPlanPause => 'Pause';
+  String get toolPlanPause => '일시정지';
 
   @override
-  String get toolPlanAnimate => 'Animate';
+  String get toolPlanAnimate => '애니메이션';
 
   @override
-  String get toolPlanWind => 'Wind';
+  String get toolPlanWind => '되감기';
 
   @override
   String toolPlanSuperimpose(Object label) {
-    return 'Superimpose $label';
+    return '$label 중첩';
   }
 
   @override
   String toolPlanFromCentre(Object offset) {
-    return '$offset from the centre moment';
+    return '중심 시점의 $offset';
   }
 
   @override
-  String get toolPlanChartsHeading => 'CHARTS IN THIS CASE';
+  String get toolPlanChartsHeading => '이 사례의 차트';
 
   @override
-  String get toolPlanObserverHorizonLocation => 'Observer Horizon Location';
+  String get toolPlanObserverHorizonLocation => '관측자 지평선 위치';
 
   @override
   String get toolPlanTypeACityNameEGDenverTokyoZermatt =>
-      'Type a city name (e.g. Denver, Tokyo, Zermatt)';
+      '도시 이름 입력 (예: 덴버, 도쿄, 체르마트)';
 
   @override
-  String get toolPlanTapToSetObserverHorizonLocation =>
-      'Tap to set Observer Horizon Location';
+  String get toolPlanTapToSetObserverHorizonLocation => '관측자 지평선 위치 설정하려면 탭';
 
   @override
-  String get toolPlanCastPlanetariumToWideDisplay =>
-      'Cast Planetarium to Wide Display';
+  String get toolPlanCastPlanetariumToWideDisplay => '천문관을 광대형 디스플레이로 전송';
 
   @override
-  String get toolPlanChartsInThisCase => 'Charts in this case';
+  String get toolPlanChartsInThisCase => '이 케이스의 차트';
 
   @override
-  String get toolPlanResetCameraView => 'Reset Camera View';
+  String get toolPlanResetCameraView => '카메라 뷰 초기화';
 
   @override
-  String get toolPlanNightSky => 'NIGHT SKY';
+  String get toolPlanNightSky => '야간 하늘';
 
   @override
-  String get toolPlanSolarSystem => 'SOLAR SYSTEM';
+  String get toolPlanSolarSystem => '태양계';
 
   @override
-  String get toolPlanArCamera => 'AR CAMERA';
+  String get toolPlanArCamera => 'AR 카메라';
 
   @override
-  String get toolPlanZenith => 'Zenith';
+  String get toolPlanZenith => '천정';
 
   @override
-  String get toolPlanTop => 'Top';
+  String get toolPlanTop => '상단';
 
   @override
-  String get toolPlanOblique => 'Oblique';
+  String get toolPlanOblique => '사선';
 
   @override
-  String get toolPlanEdge => 'Edge';
+  String get toolPlanEdge => '가장자리';
 
   @override
-  String get toolPlanClickToInspect => 'Click to inspect';
+  String get toolPlanClickToInspect => '클릭하여 검사';
 
   @override
-  String get toolPlanClearSelection => 'Clear selection';
+  String get toolPlanClearSelection => '선택 해제';
 
   @override
-  String get toolPlanNoEarlierChartInThisCase =>
-      'No earlier chart in this case';
+  String get toolPlanNoEarlierChartInThisCase => '이 케이스에 이전 차트 없음';
 
   @override
-  String get toolPlanWindTheSkyBackward => 'Wind the sky backward';
+  String get toolPlanWindTheSkyBackward => '하늘을 거꾸로 되감기';
 
   @override
-  String get toolPlanNow => 'Now';
+  String get toolPlanNow => '현재';
 
   @override
-  String get toolPlanChartTime => 'Chart Time';
+  String get toolPlanChartTime => '차트 시간';
 
   @override
-  String get toolPlanNoLaterChartInThisCase => 'No later chart in this case';
+  String get toolPlanNoLaterChartInThisCase => '이 케이스에 이후 차트 없음';
 
   @override
   String get toolPlanTranslucentGroundEnabledBelowHorizonPlanetsA =>
-      'Translucent ground enabled. Below-horizon planets are visible underfoot.';
+      '반투명 지면 활성화. 지평선 아래 행성이 발밑에 보임.';
 
   @override
-  String get toolPlanOpaqueDarkSkyHorizonRestored =>
-      'Opaque dark-sky horizon restored.';
+  String get toolPlanOpaqueDarkSkyHorizonRestored => '불투명 어두운 하늘 지평선 복원됨.';
 
   @override
-  String get toolPlanConstellations => 'Constellations';
+  String get toolPlanConstellations => '별자리';
 
   @override
-  String get toolPlanStarLabels => 'Star Labels';
+  String get toolPlanStarLabels => '별 레이블';
 
   @override
-  String get toolPlanEcliptic => 'Ecliptic';
+  String get toolPlanEcliptic => '황도';
 
   @override
-  String get toolPlanEquator => 'Equator';
+  String get toolPlanEquator => '적도';
 
   @override
-  String get toolPlanHorizon => 'Horizon';
+  String get toolPlanHorizon => '지평선';
 
   @override
-  String get toolPlanHouses => 'Houses';
+  String get toolPlanHouses => '하우스';
 
   @override
-  String get toolPlanDarkSky => 'Dark Sky';
+  String get toolPlanDarkSky => '어두운 하늘';
 
   @override
-  String get toolPlanAnglesVertex => 'Angles & Vertex';
+  String get toolPlanAnglesVertex => '각도 및 정점';
 
   @override
-  String get toolPlanLots => 'Lots';
+  String get toolPlanLots => '로트';
 
   @override
-  String get toolPlanAtlasFigures => 'Atlas Figures';
+  String get toolPlanAtlasFigures => '아틀라스 도형';
 
   @override
-  String get toolPlanSignFigures => 'Sign Figures';
+  String get toolPlanSignFigures => '궁 도형';
 
   @override
-  String get toolPlanNakshatras => 'Nakshatras';
+  String get toolPlanNakshatras => 'nakshatras';
 
   @override
-  String get toolPlanOrbits => 'Orbits';
+  String get toolPlanOrbits => '궤도';
 
   @override
-  String get toolPlanZodiacSightline => 'Zodiac Sightline';
+  String get toolPlanZodiacSightline => '황도대 시선';
 
   @override
-  String get toolPlanScrubWindow => 'Scrub window';
+  String get toolPlanScrubWindow => '스크럽 창';
 
   @override
-  String get toolPlanSuperimposeThisChartOnTheSky =>
-      'Superimpose this chart on the sky';
+  String get toolPlanSuperimposeThisChartOnTheSky => '이 차트를 하늘에 중첩';
 
   @override
-  String get shellAllTraditionsShown => 'All traditions shown';
+  String get shellAllTraditionsShown => '모든 전통 표시';
 
   @override
   String shellLensesActive(int count) {
-    return '$count tradition lenses active';
+    return '$count개의 전통 렌즈 활성화';
   }
 
   @override
-  String get shellToolsEphemerisHeader => 'EPHEMERIS & SKY TOOLS';
+  String get shellToolsEphemerisHeader => '천문표 및 하늘 도구';
 
   @override
-  String get shellToolHereNow => 'Here & Now Sky Chart';
+  String get shellToolHereNow => '현재 위치 하늘 차트';
 
   @override
-  String get shellToolHereNowSub =>
-      'Open real-time sky ephemeris with Timeline Scrubber';
+  String get shellToolHereNowSub => '타임라인 스크러버와 함께 실시간 하늘 천문표 열기';
 
   @override
-  String get shellToolPlanetariumSub =>
-      'Sky positions, altitude/azimuth & NASA body cards';
+  String get shellToolPlanetariumSub => '하늘 위치, 고도/방위각 및 NASA 천체 카드';
 
   @override
-  String get shellToolTimelineSub =>
-      'Scrub arbitrary time spans with transit activity spikes';
+  String get shellToolTimelineSub => '임의 시간 범위 스크러빙 및 통과 활동 스파이크';
 
   @override
-  String get shellToolPatterns => 'Aspect & Pattern Search';
+  String get shellToolPatterns => '관성 및 패턴 검색';
 
   @override
-  String get shellToolPatternsSub =>
-      'Find exact synods, retrogrades & harmonic aspects';
+  String get shellToolPatternsSub => '정확한 합성점, 역행 및 조화 관성 찾기';
 
   @override
-  String get shellToolSidereal => 'Sidereal Observatory';
+  String get shellToolSidereal => '항성점 천문대';
 
   @override
-  String get shellToolSiderealSub =>
-      'Precession, ayanamsha models & fixed star alignment';
+  String get shellToolSiderealSub => '세차, 아얀삼사 모델 및 고정별 정렬';
 
   @override
-  String get shellToolObservatory =>
-      'Advanced Observatory Hub (Jyotish & Tropical)';
+  String get shellToolObservatory => '고급 천문대 허브 (조티쉬 및 트로피컬)';
 
   @override
   String get shellToolObservatorySub =>
-      'Shodashavarga D1–D150, Shadbala, Ashtakavarga, Jaimini, KP, Almuten & Query Lab';
+      '쇼다샤바르가 D1–D150, 샤드발라, 아슈타카바르가, 자이미니, KP, 알무텐 및 쿼리 랩';
 
   @override
-  String get shellToolCreateShare => 'Create & Share';
+  String get shellToolCreateShare => '만들기 및 공유';
 
   @override
-  String get shellToolCreateShareSub =>
-      'Sticker Studio, scripted chart videos, carousels & share defaults';
+  String get shellToolCreateShareSub => '스티커 스튜디오, 스크립트 차트 비디오, 캐러셀 및 공유 기본값';
 
   @override
-  String get shellToolWidgets => 'OS Widgets & Custom Studio';
+  String get shellToolWidgets => 'OS 위젯 및 커스텀 스튜디오';
 
   @override
-  String get shellToolWidgetsSub =>
-      'Vedic & Tropical widgets, custom slots, PowerGlove & PNG cards';
+  String get shellToolWidgetsSub => '베다 및 트로피컬 위젯, 커스텀 슬롯, 파워글러브 및 PNG 카드';
 
   @override
-  String get shellToolCircles => 'Circles';
+  String get shellToolCircles => '서클';
 
   @override
-  String get shellToolCirclesSub =>
-      'The people closest to you, and how your charts cross';
+  String get shellToolCirclesSub => '가장 가까운 사람들과 차트가 교차하는 방식';
 
   @override
-  String get shellToolMultiWheel => 'Multi-Wheel Workspace';
+  String get shellToolMultiWheel => '멀티휠 작업 공간';
 
   @override
-  String get shellToolMultiWheelSub =>
-      'Up to six wheels on one shared timeline';
+  String get shellToolMultiWheelSub => '하나의 공유 타임라인에 최대 6개의 휠';
 
   @override
-  String get shellToolYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get shellToolYearEphemeris => '연도 천문력 (최후의 수단)';
 
   @override
-  String get shellToolYearEphemerisSub =>
-      'Fallback table when exact birth time is unavailable';
+  String get shellToolYearEphemerisSub => '정확한 출생 시간을 사용할 수 없을 때 대체 표';
 
   @override
-  String get shellToolLanSync => 'LAN Sync & Unlimited Device Pairing';
+  String get shellToolLanSync => 'LAN 동기화 및 무제한 기기 페어링';
 
   @override
   String shellToolLanServing(int count) {
-    return 'Serving • $count paired';
+    return '서빙 중 • $count 페어링됨';
   }
 
   @override
-  String get shellToolLanSyncSub =>
-      'Pair unlimited PARABOLA devices over local WebSocket';
+  String get shellToolLanSyncSub => '로컬 WebSocket을 통해 무제한 PARABOLA 기기 페어링';
 
   @override
-  String get shellToolsKnowledgeHeader => 'KNOWLEDGE & PERSONALIZATION';
+  String get shellToolsKnowledgeHeader => '지식 및 개인화';
 
   @override
-  String get shellToolContributeSub =>
-      'Add custom articles & tradition-tagged notes to Vault';
+  String get shellToolContributeSub => '커스텀 기사 및 전통 태그 노트를 볼트에 추가';
 
   @override
   String shellFrostedWheelOn(String wallpaper) {
-    return '$wallpaper • Frosted Wheel ON';
+    return '$wallpaper • 프로스티드 휠 켬';
   }
 
   @override
-  String get shellToolIntentBus => 'Aphelion System Intent Bus';
+  String get shellToolIntentBus => '아펠리온 시스템 인텐트 버스';
 
   @override
-  String get shellToolIntentBusSub =>
-      'Execute CLI / daemon intent commands directly';
+  String get shellToolIntentBusSub => 'CLI / 데몬 인텐트 명령 직접 실행';
 
   @override
-  String get shellToolPowerGlove => 'PARABOLA PowerGlove Studio';
+  String get shellToolPowerGlove => 'PARABOLA 파워글러브 스튜디오';
 
   @override
-  String get shellToolPowerGloveSub =>
-      'Run multi-century queries & save `.pcalc.json` into Cases';
+  String get shellToolPowerGloveSub => '다세기 쿼리 실행 및 `.pcalc.json`을 케이스에 저장';
 
   @override
-  String get shellToolPowerGloveGuide => 'PARABOLA PowerGlove Guide';
+  String get shellToolPowerGloveGuide => 'PARABOLA 파워글러브 가이드';
 
   @override
-  String get shellToolPowerGloveGuideSub =>
-      'Syntax reference, predicates & example recipes';
+  String get shellToolPowerGloveGuideSub => '구문 참조, 술어 및 예제 레시피';
 
   @override
-  String get shellEclectic => 'ECLECTIC';
+  String get shellEclectic => '다양한';
 
   @override
-  String get shellMyCase => 'My Case';
+  String get shellMyCase => '내 케이스';
 
   @override
-  String get shellEditProfile => 'Edit Profile';
+  String get shellEditProfile => '프로필 편집';
 
   @override
-  String get setApTitle => 'APPEARANCE & ACCESSIBILITY';
+  String get setApTitle => '모양 및 접근성';
 
   @override
-  String get setApTabThemes => 'Themes';
+  String get setApTabThemes => '테마';
 
   @override
-  String get setApTabCustom => 'Custom Theme';
+  String get setApTabCustom => '커스텀 테마';
 
   @override
-  String get setApTabReader => 'Screen Reader';
+  String get setApTabReader => '화면 낭독기';
 
   @override
-  String get setApWallpaperHeader => 'CHART WALLPAPER & FROSTED GLASS';
+  String get setApWallpaperHeader => '차트 배경화면 및 프로스티드 글래스';
 
   @override
-  String get setApFrosted => 'Frosted Glass Chart Wheel';
+  String get setApFrosted => '프로스티드 글래스 차트 휠';
 
   @override
-  String get setApFrostedSub =>
-      'Translucent iOS BackdropFilter blur behind the chart wheel.';
+  String get setApFrostedSub => '차트 휠 뒤의 반투명 iOS BackdropFilter 블러.';
 
   @override
-  String get setApWallpaperControls => 'Wallpaper, Photo & Blur Controls';
+  String get setApWallpaperControls => '배경화면, 사진 및 블러 컨트롤';
 
   @override
-  String get setApGlyphs => 'Planet Glyphs & Colors';
+  String get setApGlyphs => '행성 글리프 및 색상';
 
   @override
-  String get setApGlyphsDefault => 'Theme symbols • Dynamic Sun & Moon on';
+  String get setApGlyphsDefault => '테마 심볼 • 동적 태양 및 달 켬';
 
   @override
-  String get setApLensesHeader => 'KNOWLEDGEBASE TRADITION LENSES';
+  String get setApLensesHeader => '지식베이스 전통 렌즈';
 
   @override
-  String get setApLenses => 'Active Tradition Lenses';
+  String get setApLenses => '활성화된 전통 렌즈';
 
   @override
-  String get setApLensesAll => 'Showing all traditions & terms';
+  String get setApLensesAll => '모든 전통 및 용어 표시';
 
   @override
-  String get setApTypeface => 'Typeface';
+  String get setApTypeface => '서체';
 
   @override
-  String get setApSystem => 'System';
+  String get setApSystem => '시스템';
 
   @override
-  String get setApColorblindSafe => 'Colorblind Safe';
+  String get setApColorblindSafe => '색약 안전';
 
   @override
-  String get setApAspectDash => 'Aspect Dash Geometry';
+  String get setApAspectDash => '관계 대시 기하학';
 
   @override
-  String get setApDashPatterns => 'Geometric Aspect Line Patterns';
+  String get setApDashPatterns => '기하학적 관계선 패턴';
 
   @override
   String get setApDashPatternsSub =>
-      'Draws solid, dashed, dotted & dot-dash geometry on aspect chords so color is never the sole indicator.';
+      '관계 현에 실선, 점선, 점선 및 점-대시 기하학을 그려 색상이 유일한 표시자가 되지 않도록 합니다.';
 
   @override
-  String get setApDashOn => 'Geometric aspect dash patterns enabled';
+  String get setApDashOn => '기하학적 관계 대시 패턴 사용';
 
   @override
-  String get setApDashDefault =>
-      'Geometric aspect dash patterns set to theme default';
+  String get setApDashDefault => '기하학적 관계 대시 패턴을 테마 기본값으로 설정';
 
   @override
-  String get setApSelectTheme => 'SELECT THEME';
+  String get setApSelectTheme => '테마 선택';
 
   @override
-  String get setApBadgeDefault => 'DEFAULT';
+  String get setApBadgeDefault => '기본값';
 
   @override
-  String get setApBadgeLiquid => 'LIQUID GLASS';
+  String get setApBadgeLiquid => '액체 유리';
 
   @override
-  String get setApBadgeFrosted => 'FROSTED GLASS';
+  String get setApBadgeFrosted => '무광 유리';
 
   @override
-  String get setApBadgeTerminal => 'TERMINAL';
+  String get setApBadgeTerminal => '터미널';
 
   @override
-  String get setApBadgeColorblind => 'COLORBLIND';
+  String get setApBadgeColorblind => '색약';
 
   @override
-  String get setApBadgeCustom => 'CUSTOM';
+  String get setApBadgeCustom => '사용자 정의';
 
   @override
-  String get setApDeleteThemeTitle => 'Delete Custom Theme?';
+  String get setApDeleteThemeTitle => '사용자 정의 테마를 삭제하시겠습니까?';
 
   @override
-  String get setApDeleteTheme => 'Delete Theme';
+  String get setApDeleteTheme => '테마 삭제';
 
   @override
-  String get setApDuplicate => 'Duplicate Active Theme Into Custom Studio';
+  String get setApDuplicate => '활성 테마를 커스텀 스튜디오로 복제';
 
   @override
-  String get setApBackup =>
-      'Backup & Cloud Sync (Manual File / iCloud / Drive)';
+  String get setApBackup => '백업 및 클라우드 동기화 (수동 파일 / iCloud / Drive)';
 
   @override
-  String get setApContrastAudit => 'LIVE WCAG 2.1 CONTRAST AUDIT';
+  String get setApContrastAudit => '실시간 WCAG 2.1 대비 검사';
 
   @override
-  String get setApAaaPass => 'AAA PASS';
+  String get setApAaaPass => 'AAA 통과';
 
   @override
-  String get setApAaPass => 'AA PASS';
+  String get setApAaPass => 'AA 통과';
 
   @override
-  String get setApCheckContrast => 'CHECK CONTRAST';
+  String get setApCheckContrast => '대비 확인';
 
   @override
-  String get setApThemeName => 'Theme Display Name';
+  String get setApThemeName => '테마 표시 이름';
 
   @override
-  String get setApThemeSlug => 'Theme ID Slug';
+  String get setApThemeSlug => '테마 ID 슬러그';
 
   @override
-  String get setApThemeSlugHint => 'e.g. midnight_amber';
+  String get setApThemeSlugHint => '예: midnight_amber';
 
   @override
-  String get setApDarkMode => 'Dark Brightness Mode';
+  String get setApDarkMode => '다크 밝기 모드';
 
   @override
-  String get setApColorblindDash => 'Colorblind Safe & Aspect Dash Geometry';
+  String get setApColorblindDash => '색약 안전 및 관계 대시 기하학';
 
   @override
-  String get setApSurfaceStyle => 'Surface Material Style';
+  String get setApSurfaceStyle => '표면 재질 스타일';
 
   @override
-  String get setApSurfApple => 'Apple Frosted';
+  String get setApSurfApple => 'Apple 무광';
 
   @override
-  String get setApSurfLiquid => 'Liquid Glass (Specular)';
+  String get setApSurfLiquid => '액체 유리 (광택)';
 
   @override
-  String get setApSurfHeavy => 'Frosted Glass (Heavy)';
+  String get setApSurfHeavy => '무광 유리 (강함)';
 
   @override
-  String get setApSurfTerminal => 'Terminal / Matrix';
+  String get setApSurfTerminal => '터미널 / 매트릭스';
 
   @override
-  String get setApSurfClassic => 'Classic Observatory';
+  String get setApSurfClassic => '클래식 천문대';
 
   @override
-  String get setApSurfFlat => 'Flat High Contrast';
+  String get setApSurfFlat => '평면 고대비';
 
   @override
-  String get setApColBackground => 'Background';
+  String get setApColBackground => '배경';
 
   @override
-  String get setApColSurface => 'Card Surface';
+  String get setApColSurface => '카드 표면';
 
   @override
-  String get setApColHighlight => 'Highlight Surface';
+  String get setApColHighlight => '강조 표면';
 
   @override
-  String get setApColPrimary => 'Primary Accent';
+  String get setApColPrimary => '기본 강조색';
 
   @override
-  String get setApColSecondary => 'Secondary Accent';
+  String get setApColSecondary => '보조 강조색';
 
   @override
-  String get setApColText => 'Body Text';
+  String get setApColText => '본문 텍스트';
 
   @override
-  String get setApColMuted => 'Muted Text';
+  String get setApColMuted => '흐린 텍스트';
 
   @override
-  String get setApColFire => 'Fire Element';
+  String get setApColFire => '불 요소';
 
   @override
-  String get setApColWater => 'Water Element';
+  String get setApColWater => '물 요소';
 
   @override
-  String get setApSaveActivate => 'Save & Activate Custom Theme';
+  String get setApSaveActivate => '저장 및 사용자 테마 적용';
 
   @override
-  String get setApCopiedJson => 'Copied custom theme JSON';
+  String get setApCopiedJson => '사용자 테마 JSON 복사됨';
 
   @override
-  String get setApExportJson => 'Export JSON';
+  String get setApExportJson => 'JSON 내보내기';
 
   @override
-  String get setApDisplayReading => 'DISPLAY & READING';
+  String get setApDisplayReading => '디스플레이 및 읽기';
 
   @override
   String get setApDisplayReadingSub =>
-      'Saved on this device. These add to your phone\'s own text and display size settings.';
+      '이 기기에 저장됩니다. 휴대폰 자체의 텍스트 및 디스플레이 크기 설정에 추가됩니다.';
 
   @override
-  String get setApHighVis => 'High visibility';
+  String get setApHighVis => '고시인성';
 
   @override
   String get setApHighVisSub =>
-      'Solid surfaces instead of glass, stronger text and borders, bigger icons and tap targets, and line patterns on aspects.';
+      '유리 대신 단단한 표면, 더 진한 텍스트와 테두리, 더 큰 아이콘과 탭 대상, 그리고 애스펙트의 선 패턴.';
 
   @override
-  String get setApSystemContrastOn =>
-      'System (on: phone asks for more contrast)';
+  String get setApSystemContrastOn => '시스템 (켜짐: 휴대폰이 더 높은 대비 요청)';
 
   @override
-  String get setApSystemContrast => 'System (follows phone contrast)';
+  String get setApSystemContrast => '시스템 (휴대폰 대비 따르기)';
 
   @override
-  String get setApOn => 'On';
+  String get setApOn => '켬';
 
   @override
-  String get setApOff => 'Off';
+  String get setApOff => '끔';
 
   @override
-  String get setApIntelMono => 'Intel One Mono typeface';
+  String get setApIntelMono => 'Intel One Mono 글꼴';
 
   @override
-  String get setApIntelMonoSub =>
-      'Monospaced letters with very distinct shapes: Il1 O0 rn m';
+  String get setApIntelMonoSub => '매우 독특한 형태의 고정폭 문자: Il1 O0 rn m';
 
   @override
-  String get setApDisplaySizeSub =>
-      'Enlarges everything: icons, buttons, spacing and text.';
+  String get setApDisplaySizeSub => '아이콘, 버튼, 간격, 텍스트 등 모든 것을 확대합니다.';
 
   @override
-  String get setApClock => 'Clock';
+  String get setApClock => '시계';
 
   @override
-  String get setApClockPhone => 'Phone setting';
+  String get setApClockPhone => '휴대폰 설정';
 
   @override
-  String get setApClock12 => '12-hour (6:12 PM)';
+  String get setApClock12 => '12시간제 (오후 6:12)';
 
   @override
-  String get setApClock24 => '24-hour (18:12)';
+  String get setApClock24 => '24시간제 (18:12)';
 
   @override
-  String get setApResetDisplay => 'Reset display & reading';
+  String get setApResetDisplay => '디스플레이 및 읽기 재설정';
 
   @override
-  String get setApBlindHeader => 'BLIND & SCREEN-READER ASTROLOGY';
+  String get setApBlindHeader => '시각장애인 및 스크린 리더 점성술';
 
   @override
   String get setApBlindIntro =>
-      'Spoken narration converts zodiac/planet symbols (☉ ♄ △ ℞) and degrees into natural speech, maps chart wheels onto a 12-hour analog clock (9 o\'clock = Ascendant), and exposes live planetarium targets to VoiceOver, TalkBack, Orca & NVDA.';
+      '음성 안내가 황도/행성 기호(☉ ♄ △ ℞)와 도수를 자연스러운 음성으로 변환하고, 차트 원을 12시간 아날로그 시계에 매핑합니다(9시 = 상승점). 또한 실시간 천체관측 대상을 VoiceOver, TalkBack, Orca 및 NVDA에 노출합니다.';
 
   @override
-  String get setApReaderMode => 'Screen Reader Astrology Mode';
+  String get setApReaderMode => '스크린 리더 점성술 모드';
 
   @override
-  String get setApReaderModeSub =>
-      'Enables full semantic trees on charts, wheels, globes & planetarium domes.';
+  String get setApReaderModeSub => '차트, 원, 지구본 및 천체관측 돔에 대한 전체 의미 트리를 활성화합니다.';
 
   @override
-  String get setApReaderModeOn => 'Screen reader astrology mode enabled.';
+  String get setApReaderModeOn => '스크린 리더 점성술 모드가 활성화되었습니다.';
 
   @override
-  String get setApReaderModeOff => 'Screen reader astrology mode disabled.';
+  String get setApReaderModeOff => '스크린 리더 점성술 모드가 비활성화되었습니다.';
 
   @override
-  String get setApClockFace => '12-Hour Clock-Face Wheel Orientation';
+  String get setApClockFace => '12시간 시계판 휠 방향';
 
   @override
-  String get setApClockFaceSub =>
-      'Speaks wheel position as clock hours (9 o\'clock rising, 12 o\'clock meridian).';
+  String get setApClockFaceSub => '휠 위치를 시계 시간으로 말합니다(9시 상승점, 12시 중천).';
 
   @override
-  String get setApAnnounceWinding => 'Announce Time Winding & Planet Changes';
+  String get setApAnnounceWinding => '시간 감기 및 행성 변경 알림';
 
   @override
-  String get setApHoverTooltips => 'Wheel Hover Tooltips';
+  String get setApHoverTooltips => '휠 호버 툴팁';
 
   @override
   String get setApHoverTooltipsSub =>
-      'Show planet, sign and decan notes when you point at or tap the wheel. Turn off for a clean chart.';
+      '휠을 가리키거나 탭할 때 행성, 별자리 및 데칸 메모를 표시합니다. 깨끗한 차트를 보려면 끄십시오.';
 
   @override
-  String get setApReduceMotion => 'Reduce Motion Animations';
+  String get setApReduceMotion => '움직임 애니메이션 줄이기';
 
   @override
-  String get setApVerbosity => 'Spoken Narration Verbosity';
+  String get setApVerbosity => '음성 안내 상세도';
 
   @override
-  String get setApConcise => 'Concise';
+  String get setApConcise => '간결함';
 
   @override
-  String get setApStandard => 'Standard';
+  String get setApStandard => '표준';
 
   @override
-  String get setApDetailed => 'Detailed';
+  String get setApDetailed => '상세함';
 
   @override
   String get setApTestAnnouncementText =>
-      'PARABOLA Screen Reader test: Sun at 10 degrees 28 minutes Capricorn, in the 10th House, at 12 o\'clock on the wheel.';
+      'PARABOLA 화면 낭독기 테스트: 염소자리 10도 28분에 위치한 태양, 10궁, 휠의 12시 방향.';
 
   @override
-  String get setApTestSent => 'Sent test screen-reader announcement';
+  String get setApTestSent => '테스트 화면 낭독기 알림 전송됨';
 
   @override
-  String get setApTestAnnouncement => 'Test Screen Reader Announcement';
+  String get setApTestAnnouncement => '화면 낭독기 테스트 알림';
 
   @override
-  String get setApDevOptions => 'Developer Options';
+  String get setApDevOptions => '개발자 옵션';
 
   @override
   String get setApDevIntro =>
-      'Developer tools are hidden by default to keep everyday charts uncluttered. Enable Developer Options to inspect the Aphelion Daemon IPC console, intent bus logs, and sidereal benchmarks.';
+      '일반 차트를 깔끔하게 유지하기 위해 개발자 도구는 기본적으로 숨겨져 있습니다. 개발자 옵션을 활성화하여 Aphelion Daemon IPC 콘솔, 인텐트 버스 로그, 항성점 기준 벤치마크를 확인하세요.';
 
   @override
-  String get setApDevOptionsSub =>
-      'Show System Diagnostics, Aphelion Intent Console, and advanced debug tools.';
+  String get setApDevOptionsSub => '시스템 진단, Aphelion 인텐트 콘솔 및 고급 디버그 도구 표시.';
 
   @override
-  String get setApDiagnostics => 'DIAGNOSTICS & BENCHMARKS';
+  String get setApDiagnostics => '진단 및 벤치마크';
 
   @override
-  String get setApOpenDiagnostics => 'Open System Diagnostics & Intent Bus';
+  String get setApOpenDiagnostics => '시스템 진단 및 인텐트 버스 열기';
 
   @override
-  String get setApOpenStudio => 'Open PARABOLA PowerGlove Studio';
+  String get setApOpenStudio => 'PARABOLA PowerGlove Studio 열기';
 
   @override
-  String get setApOpenGuide => 'Open PARABOLA PowerGlove Language Guide';
+  String get setApOpenGuide => 'PARABOLA PowerGlove 언어 가이드 열기';
 
   @override
-  String get setApOpenSidereal => 'Open Sidereal Diagnostics & Benchmarks';
+  String get setApOpenSidereal => '항성점 기준 진단 및 벤치마크 열기';
 
   @override
-  String get setApTabsHeader => 'BROWSER TABS & DESKTOP WINDOWS';
+  String get setApTabsHeader => '브라우저 탭 및 데스크톱 창';
 
   @override
-  String get setApMultiTab => 'Multi-Tab Browser Mode';
+  String get setApMultiTab => '멀티탭 브라우저 모드';
 
   @override
-  String get setApMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs with Split View & epoch sync.';
+  String get setApMultiTabSub => '분할 뷰 및 에포크 동기화로 차트, 사례, 도구를 병렬 탭에서 엽니다.';
 
   @override
-  String get setApMultiWindow => 'Multiple Desktop Windows';
+  String get setApMultiWindow => '다중 데스크톱 창';
 
   @override
-  String get setApMultiWindowSub =>
-      'Allow popping tabs, charts, and cases into independent desktop OS windows.';
+  String get setApMultiWindowSub => '탭, 차트, 사례를 독립적인 데스크톱 OS 창으로 분리할 수 있습니다.';
 
   @override
-  String get setApLocationHeader => 'LOCATION & TIMEZONE';
+  String get setApLocationHeader => '위치 및 시간대';
 
   @override
-  String get setApCurrentLocation => 'Current Location';
+  String get setApCurrentLocation => '현재 위치';
 
   @override
-  String get setApLocationUnavailable => 'Location not available';
+  String get setApLocationUnavailable => '위치를 사용할 수 없음';
 
   @override
-  String get setApDetectFailed =>
-      'Could not detect location. Try setting it manually below.';
+  String get setApDetectFailed => '위치를 감지할 수 없습니다. 아래에서 수동으로 설정해 보세요.';
 
   @override
-  String get setApResetLocationTitle => 'Reset Location to Auto-Detect?';
+  String get setApResetLocationTitle => '자동 감지로 위치를 재설정하시겠습니까?';
 
   @override
-  String get setApResetAuto => 'Reset to Auto-Detect';
+  String get setApResetAuto => '자동 감지로 재설정';
 
   @override
-  String get setApEditManual => 'Edit Manual Location';
+  String get setApEditManual => '수동 위치 편집';
 
   @override
-  String get setApSetManual => 'Set Manual Location';
+  String get setApSetManual => '수동 위치 설정';
 
   @override
-  String get setApLocName => 'Location Name (e.g. Brooklyn, NY)';
+  String get setApLocName => '위치 이름 (예: Brooklyn, NY)';
 
   @override
-  String get setApLatitude => 'Latitude';
+  String get setApLatitude => '위도';
 
   @override
-  String get setApLongitude => 'Longitude';
+  String get setApLongitude => '경도';
 
   @override
-  String get setApTimezone => 'Timezone (e.g. America/New_York)';
+  String get setApTimezone => '시간대 (예: America/New_York)';
 
   @override
-  String get setApErrName => 'Please enter a location name.';
+  String get setApErrName => '위치 이름을 입력하세요.';
 
   @override
-  String get setApErrLat => 'Enter a valid latitude (-90 to 90).';
+  String get setApErrLat => '유효한 위도를 입력하세요 (-90 ~ 90).';
 
   @override
-  String get setApErrLon => 'Enter a valid longitude (-180 to 180).';
+  String get setApErrLon => '유효한 경도를 입력하세요 (-180 ~ 180).';
 
   @override
-  String get setApErrTz => 'Please enter a timezone.';
+  String get setApErrTz => '시간대를 입력하세요.';
 
   @override
-  String get setApManualSaved => 'Manual location saved.';
+  String get setApManualSaved => '수동 위치가 저장되었습니다.';
 
   @override
   String get setApHex => 'Hex (#RRGGBB)';
 
   @override
   String toolSidComparisonError(Object error) {
-    return 'Comparison error: $error';
+    return '비교 오류: $error';
   }
 
   @override
-  String get toolSidBody => 'Body';
+  String get toolSidBody => '천체';
 
   @override
   String toolSidOps(Object count) {
@@ -8903,289 +8749,275 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get toolSidSiderealObservatory => 'SIDEREAL OBSERVATORY';
+  String get toolSidSiderealObservatory => '항성시 천문대';
 
   @override
-  String get toolSidReload => 'Reload';
+  String get toolSidReload => '다시 불러오기';
 
   @override
-  String get toolSidCompare => 'Compare';
+  String get toolSidCompare => '비교';
 
   @override
-  String get toolSidDrift => 'Drift';
+  String get toolSidDrift => '편차';
 
   @override
-  String get toolSidDiagnostics => 'Diagnostics';
+  String get toolSidDiagnostics => '진단';
 
   @override
-  String get toolSidBenchmarks => 'Benchmarks';
+  String get toolSidBenchmarks => '벤치마크';
 
   @override
-  String get toolSidComparedConfigurations => 'COMPARED CONFIGURATIONS';
+  String get toolSidComparedConfigurations => '비교된 구성';
 
   @override
   String get toolSidNativeLibparabolaSoNotLoadedShowingPreviewSa =>
-      'Native libparabola.so not loaded — showing preview sample coordinates.';
+      '네이티브 libparabola.so가 로드되지 않았습니다 — 미리보기 샘플 좌표를 표시합니다.';
 
   @override
-  String get toolSidEpochSweepHorizon => 'EPOCH SWEEP HORIZON';
+  String get toolSidEpochSweepHorizon => '에폭 스윕 지평선';
 
   @override
-  String get toolSidModern18002200 => 'Modern (1800–2200)';
+  String get toolSidModern18002200 => '현대 (1800–2200)';
 
   @override
-  String get toolSidHistorical10002500 => 'Historical (-1000–2500)';
+  String get toolSidHistorical10002500 => '역사 (-1000–2500)';
 
   @override
-  String get toolSidDeepTime50005000 => 'Deep Time (-5000–5000)';
+  String get toolSidDeepTime50005000 => '심층 시간 (-5000–5000)';
 
   @override
-  String get toolSidNoDriftSeriesLoaded => 'No drift series loaded.';
+  String get toolSidNoDriftSeriesLoaded => '불러온 편차 시리즈가 없습니다.';
 
   @override
   String get toolSidAyanamshaProgressionPrecessionalDivergence =>
-      'AYANAMSHA PROGRESSION & PRECESSIONAL DIVERGENCE';
+      '아얀암샤 진행 및 세차 분산';
 
   @override
-  String get toolSidReproducibilityFingerprint => 'REPRODUCIBILITY FINGERPRINT';
+  String get toolSidReproducibilityFingerprint => '재현성 지문';
 
   @override
-  String get toolSidCopyFingerprint => 'Copy Fingerprint';
+  String get toolSidCopyFingerprint => '지문 복사';
 
   @override
-  String get toolSidFingerprintCopied => 'Fingerprint copied';
+  String get toolSidFingerprintCopied => '지문 복사됨';
 
   @override
-  String get toolSidEphemeris => 'Ephemeris';
+  String get toolSidEphemeris => '천문표';
 
   @override
-  String get toolSidDeSpan => 'DE Span';
+  String get toolSidDeSpan => 'DE 범위';
 
   @override
-  String get toolSidPrecession => 'Precession';
+  String get toolSidPrecession => '세차';
 
   @override
-  String get toolSidCitation => 'Citation';
+  String get toolSidCitation => '인용';
 
   @override
-  String get toolSidNutation => 'Nutation';
+  String get toolSidNutation => '영동';
 
   @override
-  String get toolSidFrameBias => 'Frame Bias';
+  String get toolSidFrameBias => '프레임 편향';
 
   @override
-  String get toolSidRefFrame => 'Ref Frame';
+  String get toolSidRefFrame => '참조 프레임';
 
   @override
-  String get toolSidProjection => 'Projection';
+  String get toolSidProjection => '투영';
 
   @override
-  String get toolSidValidSpan => 'Valid Span';
+  String get toolSidValidSpan => '유효 범위';
 
   @override
-  String get toolSidOrthogonality => 'Orthogonality';
+  String get toolSidOrthogonality => '직교성';
 
   @override
-  String get toolSidFlags => 'Flags';
+  String get toolSidFlags => '플래그';
 
   @override
-  String get toolSidRunning7WorkloadSuite => 'RUNNING 7-WORKLOAD SUITE...';
+  String get toolSidRunning7WorkloadSuite => '7개 워크로드 제품군 실행 중...';
 
   @override
-  String get toolSidRun7WorkloadSiderealBenchmark =>
-      'RUN 7-WORKLOAD SIDEREAL BENCHMARK';
+  String get toolSidRun7WorkloadSiderealBenchmark => '7개 워크로드 항성시 벤치마크 실행';
 
   @override
   String get toolSidMeasuresTlsCachedSingleTransforms10BodyChart =>
-      'Measures TLS-cached single transforms, 10-body charts, 1k & 1M parallel Rayon 3D frame batches, multi-epoch DE441 sweeps, 6,000-day ayanamsha evaluations, and 5x5 matrix comparisons.';
+      'TLS 캐싱 단일 변환, 10천체 차트, 1k 및 1M 병렬 Rayon 3D 프레임 배치, 다중 에폭 DE441 스윕, 6,000일 아얀암샤 평가, 5x5 행렬 비교를 측정합니다.';
 
   @override
-  String get shellCustomPhoto => 'Custom Photo';
+  String get shellCustomPhoto => '사용자 사진';
 
   @override
-  String get shellSettingsHomeHeader => 'HOME';
+  String get shellSettingsHomeHeader => '홈';
 
   @override
-  String get shellSetKeyboard => 'Keyboard Shortcuts';
+  String get shellSetKeyboard => '키보드 단축키';
 
   @override
   String get shellSetKeyboardSub =>
-      'Every action, rebindable; export and import your keys (press ? anywhere)';
+      '모든 작업 재할당 가능; 키 내보내기 및 가져오기 (어디서든 ? 키 누르기)';
 
   @override
   String get shellSetLink => 'PARABOLA Link';
 
   @override
   String get shellSetLinkSub =>
-      'Let your scripts and apps use PARABOLA on this device: data in, astrology out';
+      '이 기기에서 스크립트와 앱이 PARABOLA를 사용하도록 허용: 데이터 입력, 점성 결과 출력';
 
   @override
-  String get shellSetHomeNow => 'Open to Here & Now';
+  String get shellSetHomeNow => '지금 여기로 열기';
 
   @override
-  String get shellSetHomeNowSub =>
-      'Start on the live chart of this moment where you are; cases get their own tab';
+  String get shellSetHomeNowSub => '지금 이 순간, 현재 위치의 실시간 차트로 시작; 각 사례는 자체 탭';
 
   @override
-  String get shellSettingsAppearanceHeader => 'APPEARANCE & CHART GLASS';
+  String get shellSettingsAppearanceHeader => '외관 및 차트 글래스';
 
   @override
-  String get shellSetThemes => 'Themes, Accessibility & Screen Reader';
+  String get shellSetThemes => '테마, 접근성 및 화면 낭독기';
 
   @override
-  String get shellSetThemesSub =>
-      'Palettes, custom colors, high contrast & spoken wheel';
+  String get shellSetThemesSub => '팔레트, 사용자 색상, 고대비 및 음성 휠';
 
   @override
   String shellWallpaperBlurSummary(String wallpaper, int blur) {
-    return '$wallpaper • Blur $blur';
+    return '$wallpaper • 블러 $blur';
   }
 
   @override
-  String get shellSettingsKnowledgeHeader => 'KNOWLEDGE & ALERTS';
+  String get shellSettingsKnowledgeHeader => '지식 및 알림';
 
   @override
-  String get shellAllLensesEnabled => 'All lenses enabled';
+  String get shellAllLensesEnabled => '모든 렌즈 활성화';
 
   @override
-  String get shellSetOpenKb => 'Open Knowledgebase Screen';
+  String get shellSetOpenKb => '지식베이스 화면 열기';
 
   @override
-  String get shellSetOpenKbSub =>
-      'Browse NASA reference, traditions & custom articles';
+  String get shellSetOpenKbSub => 'NASA 참조, 전통 및 맞춤 문서 탐색';
 
   @override
-  String get shellSetNotifications => 'Notification Bus & Client Alerts';
+  String get shellSetNotifications => '알림 버스 및 클라이언트 알림';
 
   @override
-  String get shellSetNotificationsSub =>
-      'Advance transits, lunations, ZR shifts & opt-in client check-ins';
+  String get shellSetNotificationsSub => '사전 통과, 월식, ZR 이동 및 선택적 클라이언트 체크인';
 
   @override
-  String get shellSetBackup => 'Vault Backup, Encryption & Sync';
+  String get shellSetBackup => '볼트 백업, 암호화 및 동기화';
 
   @override
-  String get shellSetBackupSub =>
-      'Full-vault or selective encryption, encrypted backups & Recovery Bin';
+  String get shellSetBackupSub => '전체 볼트 또는 선택적 암호화, 암호화된 백업 및 복구 휴지통';
 
   @override
-  String get shellSetRecoveryBinSub =>
-      'Restore deleted cases, notes, media & overwritten chart revisions';
+  String get shellSetRecoveryBinSub => '삭제된 사례, 노트, 미디어 및 덮어쓴 차트 수정본 복원';
 
   @override
-  String get shellSettingsDevHeader => 'DEVELOPER & DIAGNOSTICS';
+  String get shellSettingsDevHeader => '개발자 및 진단';
 
   @override
-  String get shellSetDevOptions => 'Developer Options';
+  String get shellSetDevOptions => '개발자 옵션';
 
   @override
-  String get shellSetDevOptionsSub =>
-      'Show daemon & ephemeris diagnostic controls';
+  String get shellSetDevOptionsSub => '데몬 및 천문표 진단 컨트롤 표시';
 
   @override
   String get shellSetIntentConsole => 'Aphelion Intent Bus Console';
 
   @override
-  String get shellSetIntentConsoleSub => 'Run raw daemon intent commands';
+  String get shellSetIntentConsoleSub => '원시 데몬 인텐트 명령 실행';
 
   @override
   String get shellSetPowerGlove => 'PARABOLA PowerGlove Studio & Guide';
 
   @override
-  String get shellSetPowerGloveSub =>
-      'Complex cross-time queries & `.pcalc.json` Case scripts';
+  String get shellSetPowerGloveSub => '복합 시차 쿼리 및 `.pcalc.json` 사례 스크립트';
 
   @override
-  String get shellSettingsInvestigatorHeader => 'INVESTIGATOR & CHART DEFAULTS';
+  String get shellSettingsInvestigatorHeader => '조사관 및 차트 기본값';
 
   @override
-  String get shellProfile => 'Profile';
+  String get shellProfile => '프로필';
 
   @override
-  String get shellSetProfileSub => 'Set up your personal profile & natal case';
+  String get shellSetProfileSub => '개인 프로필 및 출생 차트 사례 설정';
 
   @override
-  String get shellSetLocation => 'Here & Now Location';
+  String get shellSetLocation => '현재 위치';
 
   @override
-  String get shellSettingsWorkspaceHeader => 'WORKSPACE, TABS & WINDOWS';
+  String get shellSettingsWorkspaceHeader => '작업 공간, 탭 및 창';
 
   @override
-  String get shellSetMultiTab => 'Multi-Tab Browser Mode';
+  String get shellSetMultiTab => '멀티탭 브라우저 모드';
 
   @override
-  String get shellSetMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs & Split View';
+  String get shellSetMultiTabSub => '차트, 사례 및 도구를 병렬 탭 및 분할 보기로 열기';
 
   @override
-  String get shellSetMultiWindow => 'Multiple Desktop Windows';
+  String get shellSetMultiWindow => '다중 데스크톱 창';
 
   @override
-  String get shellSetMultiWindowSub =>
-      'Pop charts & cases into independent OS windows on desktop';
+  String get shellSetMultiWindowSub => '데스크톱에서 차트 및 사례를 독립 OS 창으로 분리';
 
   @override
-  String get shellSetReopenTabs => 'Reopen Tabs on Startup';
+  String get shellSetReopenTabs => '시작 시 탭 다시 열기';
 
   @override
-  String get shellSetReopenTabsSub =>
-      'Restore saved workspace tabs between sessions';
+  String get shellSetReopenTabsSub => '세션 간 저장된 작업 공간 탭 복원';
 
   @override
-  String get shellSetTabBarPosition => 'Tab Bar Position';
+  String get shellSetTabBarPosition => '탭 바 위치';
 
   @override
-  String get shellTop => 'Top';
+  String get shellTop => '상단';
 
   @override
-  String get shellBottom => 'Bottom';
+  String get shellBottom => '하단';
 
   @override
-  String get shellSetNewWindowSub =>
-      'Launch an independent PARABOLA workspace window';
+  String get shellSetNewWindowSub => '독립 PARABOLA 작업 공간 창 실행';
 
   @override
-  String get shellSettingsAboutHeader => 'ABOUT & OPEN SOURCE';
+  String get shellSettingsAboutHeader => '정보 및 오픈 소스';
 
   @override
-  String get shellSetSupportSub => 'Voluntary sponsorships & community links';
+  String get shellSetSupportSub => '자발적 후원 및 커뮤니티 링크';
 
   @override
-  String get shellSetReport => 'Report a Problem or Idea';
+  String get shellSetReport => '문제 또는 아이디어 신고';
 
   @override
-  String get shellSetReportSub =>
-      'Goes to the developer. Anonymous unless you add your email.';
+  String get shellSetReportSub => '개발자에게 전송됩니다. 이메일을 추가하지 않는 한 익명입니다.';
 
   @override
-  String get shellVersion => 'Version';
+  String get shellVersion => '버전';
 
   @override
-  String get shellSetLicenses => 'Open-Source Licenses & Attributions';
+  String get shellSetLicenses => '오픈소스 라이선스 및 저작자 표시';
 
   @override
   String setApCustomImageDim(int percent) {
-    return 'Custom image • Dim $percent%';
+    return '사용자 이미지 • 어둡게 $percent%';
   }
 
   @override
   String setApPresetBlur(String name, String blur) {
-    return '$name • Blur $blur';
+    return '$name • 블러 $blur';
   }
 
   @override
   String setApGlyphsCustomOn(int count) {
-    return '$count customised • Dynamic Sun & Moon on';
+    return '$count개 사용자 지정 • 동적 태양 및 달 켬';
   }
 
   @override
   String setApGlyphsCustomOff(int count) {
-    return '$count customised • Dynamic Sun & Moon off';
+    return '$count개 사용자 지정 • 동적 태양 및 달 끔';
   }
 
   @override
   String setApLensesActive(int count, String names) {
-    return '$count lenses active ($names)';
+    return '$count개 렌즈 활성화됨 ($names)';
   }
 
   @override
@@ -9200,141 +9032,141 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String setApLowContrast(String ratio) {
-    return 'Low Contrast ($ratio:1)';
+    return '낮은 대비 ($ratio:1)';
   }
 
   @override
   String setApThemeCardActive(String name, String subtitle) {
-    return '$name theme. $subtitle. Currently active.';
+    return '$name 테마. $subtitle. 현재 활성화됨.';
   }
 
   @override
   String setApThemeCardInactive(String name, String subtitle) {
-    return '$name theme. $subtitle. Double tap to activate.';
+    return '$name 테마. $subtitle. 두 번 탭하여 활성화.';
   }
 
   @override
   String setApThemeActivated(String name) {
-    return 'Activated $name theme.';
+    return '$name 테마가 활성화되었습니다.';
   }
 
   @override
   String setApDeleteThemeTooltip(String name) {
-    return 'Delete custom theme $name';
+    return '사용자 테마 $name 삭제';
   }
 
   @override
   String setApDeleteThemeBody(String name) {
-    return 'Delete custom theme \"$name\" from your Vault?';
+    return '보관함에서 사용자 테마 \"$name\"을(를) 삭제하시겠습니까?';
   }
 
   @override
   String setApAuditTextBg(String ratio) {
-    return 'Text/Bg $ratio:1';
+    return '텍스트/배경 $ratio:1';
   }
 
   @override
   String setApAuditTextCard(String ratio) {
-    return 'Text/Card $ratio:1';
+    return '텍스트/카드 $ratio:1';
   }
 
   @override
   String setApAuditMuted(String ratio) {
-    return 'Muted $ratio:1';
+    return '음소거 $ratio:1';
   }
 
   @override
   String setApThemeSavedAnnounce(String name) {
-    return 'Saved and activated custom theme $name.';
+    return '사용자 테마 $name이(가) 저장되고 활성화되었습니다.';
   }
 
   @override
   String setApThemeSavedSnack(String name) {
-    return 'Saved & activated \"$name\"';
+    return '저장 및 활성화됨 \"$name\"';
   }
 
   @override
   String setApTextSize(int percent) {
-    return 'Text size: $percent%';
+    return '텍스트 크기: $percent%';
   }
 
   @override
   String setApDisplaySize(int percent) {
-    return 'Display size: $percent%';
+    return '화면 크기: $percent%';
   }
 
   @override
   String setApPercentSpoken(int percent) {
-    return '$percent percent';
+    return '$percent퍼센트';
   }
 
   @override
   String setApDisplayCapped(String max, String applied) {
-    return 'This screen fits up to $max%, so $applied% is used here. Larger screens use the full size.';
+    return '이 화면은 최대 $max%까지 지원하므로 $applied%가 적용됩니다. 더 큰 화면은 전체 크기를 사용합니다.';
   }
 
   @override
   String setApLocSource(String source) {
-    return 'Source: $source';
+    return '출처: $source';
   }
 
   @override
-  String get setApLocFallback => ' (fallback)';
+  String get setApLocFallback => ' (대체)';
 
   @override
-  String get setApLocManualActive => ' • Manual override active';
+  String get setApLocManualActive => ' • 수동 재정의 활성화됨';
 
   @override
-  String get setApDetecting => 'Detecting…';
+  String get setApDetecting => '감지 중…';
 
   @override
-  String get setApUseCurrent => 'Use Current Location';
+  String get setApUseCurrent => '현재 위치 사용';
 
   @override
   String get setApResetLocationBody =>
-      'This will clear your manual location override and let PARABOLA detect your location automatically again.';
+      '수동 위치 재정의를 지우고 PARABOLA가 위치를 자동으로 다시 감지하도록 합니다.';
 
   @override
   String get setApManualNote =>
-      'The manual override is used for “Here & Now” skies and as the default location when creating new charts. Auto-detection is resumed when you clear the override.';
+      '수동 재정의는 “지금 여기” 하늘과 새 차트 생성 시 기본 위치에 사용됩니다. 재정의를 지우면 자동 감지가 재개됩니다.';
 
   @override
   String get setApManualDialogIntro =>
-      'Enter your location coordinates. PARABOLA will use this instead of auto-detected GPS for “Here & Now” charts.';
+      '위치 좌표를 입력하세요. PARABOLA는 “지금 여기” 차트에 자동 감지 GPS 대신 이 위치를 사용합니다.';
 
   @override
   String setApSetLocationFailed(String error) {
-    return 'Failed to set location: $error';
+    return '위치 설정 실패: $error';
   }
 
   @override
   String setApPickColor(String name) {
-    return 'Pick $name Color';
+    return '$name 색상 선택';
   }
 
   @override
-  String get featPsPhaseNewMoon => 'New Moon';
+  String get featPsPhaseNewMoon => '신월';
 
   @override
-  String get featPsPhaseWaxingCrescent => 'Waxing Crescent';
+  String get featPsPhaseWaxingCrescent => '초승달';
 
   @override
-  String get featPsPhaseFirstQuarter => 'First Quarter';
+  String get featPsPhaseFirstQuarter => '상현달';
 
   @override
-  String get featPsPhaseWaxingGibbous => 'Waxing Gibbous';
+  String get featPsPhaseWaxingGibbous => '거의 보름달';
 
   @override
-  String get featPsPhaseFullMoon => 'Full Moon';
+  String get featPsPhaseFullMoon => '보름달';
 
   @override
-  String get featPsPhaseWaningGibbous => 'Waning Gibbous';
+  String get featPsPhaseWaningGibbous => '거의 그믐달';
 
   @override
-  String get featPsPhaseLastQuarter => 'Last Quarter';
+  String get featPsPhaseLastQuarter => '하현달';
 
   @override
-  String get featPsPhaseWaningCrescent => 'Waning Crescent';
+  String get featPsPhaseWaningCrescent => '그믐달';
 
   @override
   String get featPsEngineUnavailable =>
@@ -9468,462 +9300,454 @@ class AppLocalizationsKo extends AppLocalizations {
       'TIME HORIZON & SCAN ORDER (DE441 FULL 30,390-YEAR RANGE)';
 
   @override
-  String get featPsAllTime => 'All Time (13,200 BCE – 17,191 CE)';
+  String get featPsAllTime => '전체 (기원전 13,200년 – 서기 17,191년)';
 
   @override
-  String get featPsPm500 => '±500 Years';
+  String get featPsPm500 => '±500년';
 
   @override
-  String get featPsCustomYears => 'Custom Years';
+  String get featPsCustomYears => '사용자 지정 연도';
 
   @override
-  String get featPsStartYear => 'Start Year (neg = BCE)';
+  String get featPsStartYear => '시작 연도 (음수 = 기원전)';
 
   @override
-  String get featPsEndYear => 'End Year';
+  String get featPsEndYear => '종료 연도';
 
   @override
-  String get featPsNearest => 'Nearest';
+  String get featPsNearest => '가까운 순';
 
   @override
-  String get featPsChronological => 'Chronological';
+  String get featPsChronological => '연대순';
 
   @override
-  String get featPsReverse => 'Reverse';
+  String get featPsReverse => '역순';
 
   @override
   String featPsMax(int n) {
-    return 'Max $n';
+    return '최대 $n개';
   }
 
   @override
-  String get featPsScanning => 'SCANNING DE441...';
+  String get featPsScanning => 'DE441 스캔 중...';
 
   @override
-  String get featPsSearchTime => 'SEARCH ACROSS TIME';
+  String get featPsSearchTime => '시간 검색';
 
   @override
-  String get featPsSaveWatch => 'Save Alert Watch';
+  String get featPsSaveWatch => '알림 감시 저장';
 
   @override
   String featPsMatchesBanner(Object count, Object ms, Object evals) {
-    return '$count MATCHES  •  $ms ms  •  $evals evals';
+    return '$count개 일치  •  $ms ms  •  $evals회 평가';
   }
 
   @override
   String featPsGroupLabel(Object phase, Object count) {
-    return '$phase lunar phase, $count matches';
+    return '$phase 달의 위상, $count개 일치';
   }
 
   @override
   String featPsReadGuide(Object phase) {
-    return 'Read $phase Knowledgebase Guide';
+    return '$phase 지식베이스 가이드 읽기';
   }
 
   @override
-  String get featPsNoPhaseMatches => 'No matches in this lunar phase.';
+  String get featPsNoPhaseMatches => '이 달의 위상에 일치하는 항목이 없습니다.';
 
   @override
-  String get featPsMidpoint => 'Midpoint…';
+  String get featPsMidpoint => '중점…';
 
   @override
-  String get featPsNatalFixed => 'Natal/Fixed°';
+  String get featPsNatalFixed => '출생/고정°';
 
   @override
-  String get featPsSkyBody => 'Sky Body';
+  String get featPsSkyBody => '천체';
 
   @override
-  String get featPsLon => 'Lon °';
+  String get featPsLon => '경도 °';
 
   @override
-  String get featPsOrb => 'Orb °';
+  String get featPsOrb => '오브 °';
 
   @override
-  String get featPsApplyingOnly => 'Applying Only';
+  String get featPsApplyingOnly => '적용 중만';
 
   @override
-  String get featPsRemoveClause => 'Remove clause';
+  String get featPsRemoveClause => '조건 제거';
 
   @override
   String featPsEclipse(Object kind) {
-    return 'ECLIPSE: $kind';
+    return '일식/월식: $kind';
   }
 
   @override
   String featPsWindow(Object start, Object end, Object days, Object orb) {
-    return 'Window: $start  →  $end  (${days}d, peak orb $orb°)';
+    return '기간: $start → $end ($days일, 정점 오브 $orb°)';
   }
 
   @override
-  String get featPsApplying => 'applying';
+  String get featPsApplying => '적용 중';
 
   @override
-  String get featPsSeparating => 'separating';
+  String get featPsSeparating => '분리 중';
 
   @override
   String featPsPass(Object n, Object date) {
-    return 'Pass $n: $date';
+    return '통과 $n: $date';
   }
 
   @override
-  String get featPsOpenChart => 'Open Chart';
+  String get featPsOpenChart => '차트 열기';
 
   @override
-  String get featPsUpcoming =>
-      'UPCOMING LIFECYCLE RETURNS & PUSH NOTIFICATIONS';
+  String get featPsUpcoming => '다가오는 라이프사이클 리턴 및 푸시 알림';
 
   @override
   String get featPsUpcomingSub =>
-      'Automatically scans saved Vault Cases for approaching Saturn Returns (5° applying orb), Saturn Oppositions/Squares, Jupiter Returns, Uranus Oppositions, Nodal/Chiron Returns, plus custom Watch Rules—each linked to Knowledgebase preparation guides.';
+      '저장된 볼트 케이스를 자동으로 스캔하여 다가오는 새턴 리턴(5° 적용 오브), 새턴 반대/사각, 목성 리턴, 우라누스 반대, 노드/키론 리턴, 그리고 사용자 지정 감시 규칙을 감지합니다—각각은 지식베이스 준비 가이드와 연결됩니다.';
 
   @override
-  String get featPsNext30d => 'Next 30 days';
+  String get featPsNext30d => '향후 30일';
 
   @override
-  String get featPsNext6m => 'Next 6 months';
+  String get featPsNext6m => '향후 6개월';
 
   @override
-  String get featPsNext1y => 'Next 1 year';
+  String get featPsNext1y => '향후 1년';
 
   @override
-  String get featPsNext2y => 'Next 2 years';
+  String get featPsNext2y => '향후 2년';
 
   @override
-  String get featPsNext5y => 'Next 5 years';
+  String get featPsNext5y => '향후 5년';
 
   @override
-  String get featPsScanAlerts => 'Scan Alerts';
+  String get featPsScanAlerts => '알림 스캔';
 
   @override
   String get featPsNoAlerts =>
-      'No lifecycle returns or custom watches fall inside the selected lookahead window. Increase lookahead (e.g. 2–5 years) or save a custom Pattern Watch.';
+      '선택한 전망 기간 내에 라이프사이클 리턴이나 사용자 지정 감시 항목이 없습니다. 전망 기간을 늘리세요(예: 2~5년) 또는 사용자 지정 패턴 감시를 저장하세요.';
 
   @override
-  String get featPsAboutToBegin => 'ABOUT TO BEGIN';
+  String get featPsAboutToBegin => '곧 시작';
 
   @override
-  String get featPsExactImminent => 'EXACT IMMINENT';
+  String get featPsExactImminent => '정확 임박';
 
   @override
-  String get featPsActiveWindow => 'ACTIVE WINDOW';
+  String get featPsActiveWindow => '활성 창';
 
   @override
   String featPsAlertDates(Object start, Object peak, Object end) {
-    return 'Enters orb: $start  •  Peak: $peak  •  Exits: $end';
+    return '진입: $start  •  정점: $peak  •  종료: $end';
   }
 
   @override
-  String get featPsSendPush => 'Send Push Notification';
+  String get featPsSendPush => '푸시 알림 보내기';
 
   @override
-  String get featPsSavedRules => 'SAVED CUSTOM PATTERN WATCH RULES';
+  String get featPsSavedRules => '저장된 커스텀 패턴 감시 규칙';
 
   @override
-  String get featPsWatch => 'Watch';
+  String get featPsWatch => '감시';
 
   @override
   String featPsLookahead(int days) {
-    return 'Lookahead: $days days';
+    return '앞으로 보기: $days일';
   }
 
   @override
-  String get featPsDeleteWatch => 'Delete saved watch';
+  String get featPsDeleteWatch => '저장된 감시 삭제';
 
   @override
-  String get shellRefreshSky => 'Refresh Current Sky';
+  String get shellRefreshSky => '현재 하늘 새로고침';
 
   @override
-  String get shellOpenLiveSkyWheel => 'Open Live Sky Chart Wheel';
+  String get shellOpenLiveSkyWheel => '라이브 하늘 차트 휠 열기';
 
   @override
   String shellLiveTransitMoment(String place) {
-    return '$place • Live Transit Moment';
+    return '$place • 실시간 통과 순간';
   }
 
   @override
-  String get shellInspectTransitsHint =>
-      'Inspect transits, angles & exact positions now.';
+  String get shellInspectTransitsHint => '지금 통과, 각도 및 정확한 위치를 확인하세요.';
 
   @override
-  String get shellPlanetariumCardHint => 'Sky dome, altitude & horizon view';
+  String get shellPlanetariumCardHint => '천구돔, 고도 및 지평선 뷰';
 
   @override
-  String get shellPlanetariumButton => 'PLANETARIUM';
+  String get shellPlanetariumButton => '천체관';
 
   @override
-  String get shellExploreKbSubBooks => 'NASA science & books';
+  String get shellExploreKbSubBooks => 'NASA 과학 및 도서';
 
   @override
-  String get shellExploreKbSub => 'NASA science & concepts';
+  String get shellExploreKbSub => 'NASA 과학 및 개념';
 
   @override
-  String get shellExploreLibrary => 'Resource Library';
+  String get shellExploreLibrary => '자료실';
 
   @override
-  String get shellExploreLibrarySub => 'Classic texts, public domain';
+  String get shellExploreLibrarySub => '고전 텍스트, 퍼블릭 도메인';
 
   @override
-  String get shellExploreTimeScrubber => 'Time Scrubber';
+  String get shellExploreTimeScrubber => '시간 스크러버';
 
   @override
-  String get shellExploreTimeScrubberSub => 'Deep-time dial';
+  String get shellExploreTimeScrubberSub => '심층 시간 다이얼';
 
   @override
-  String get shellExploreAspectSearch => 'Aspect Search';
+  String get shellExploreAspectSearch => '아스펙트 검색';
 
   @override
-  String get shellExploreAspectSearchSub => 'All-time patterns';
+  String get shellExploreAspectSearchSub => '전 시간대 패턴';
 
   @override
-  String get shellExploreBackupSub => 'Cloud & vault';
+  String get shellExploreBackupSub => '클라우드 및 볼트';
 
   @override
-  String get shellExploreAppearanceSub => 'Themes & accessibility';
+  String get shellExploreAppearanceSub => '테마 및 접근성';
 
   @override
-  String get shellExploreMassImportSub => 'From other apps';
+  String get shellExploreMassImportSub => '다른 앱에서 가져오기';
 
   @override
-  String get shellExploreHeader => 'EXPLORE & TOOLS';
+  String get shellExploreHeader => '탐색 및 도구';
 
   @override
-  String get chartPinOntoWheel => 'Pin onto wheel';
+  String get chartPinOntoWheel => '휠에 고정';
 
   @override
-  String get chartPinStar => 'Pin star onto wheel';
+  String get chartPinStar => '별을 휠에 고정';
 
   @override
   String chartPinNamed(String name) {
-    return 'Pin $name onto the wheel';
+    return '$name을(를) 휠에 고정';
   }
 
   @override
-  String get chartPinAsteroid => 'Pin asteroid onto wheel';
+  String get chartPinAsteroid => '소행성을 휠에 고정';
 
   @override
-  String get chartArabicPartsTitle => 'Arabic Parts Catalog (150+ Parts)';
+  String get chartArabicPartsTitle => '아랍식 점 부분 카탈로그 (150개 이상)';
 
   @override
   String get chartArabicPartsSubtitle =>
-      'Off by default to keep charts uncluttered; browse & pin parts to the wheel.';
+      '기본적으로 꺼져 있어 차트를 깔끔하게 유지합니다. 부분을 탐색하고 휠에 고정하세요.';
 
   @override
   String chartArabicPartsPlotPinned(int count) {
-    return 'Plot Pinned Parts on Wheel ($count)';
+    return '고정된 부분을 휠에 표시 ($count)';
   }
 
   @override
   String get chartArabicPartsPinHint =>
-      'Tap any pin icon below to toggle its ◇ diamond marker on the chart.';
+      '아래의 핀 아이콘 중 하나를 탭하여 차트에서 ◇ 다이아몬드 마커를 토글하세요.';
 
   @override
-  String get chartArabicPartsSearchHint =>
-      'Search Arabic parts, formulas, topics...';
+  String get chartArabicPartsSearchHint => '아랍식 점, 공식, 주제 검색...';
 
   @override
-  String get chartArabicPartsTraditional => 'Traditional';
+  String get chartArabicPartsTraditional => '전통 방식';
 
   @override
   String chartArabicPartsShowing(int count) {
-    return 'Showing $count parts';
+    return '$count개 부분 표시 중';
   }
 
   @override
   String chartArabicPartsShowingOf(int count, int total) {
-    return 'Showing $count of $total parts';
+    return '$total개 중 $count개 부분 표시 중';
   }
 
   @override
-  String get chartArabicPartsDayFormulas => ' • Day formulas';
+  String get chartArabicPartsDayFormulas => ' • 낮 공식';
 
   @override
-  String get chartArabicPartsNightFormulas => ' • Night formulas';
+  String get chartArabicPartsNightFormulas => ' • 밤 공식';
 
   @override
-  String get chartArabicPartsNoMatch => 'No Arabic parts match this filter.';
+  String get chartArabicPartsNoMatch => '이 필터와 일치하는 아랍식 점이 없습니다.';
 
   @override
-  String get chartArabicCatAll => 'All';
+  String get chartArabicCatAll => '전체';
 
   @override
-  String get chartArabicCatHermetic => 'Hermetic';
+  String get chartArabicCatHermetic => '헤르메스';
 
   @override
-  String get chartArabicCatLove => 'Love & Family';
+  String get chartArabicCatLove => '사랑 & 가족';
 
   @override
-  String get chartArabicCatCareer => 'Career & Wealth';
+  String get chartArabicCatCareer => '직업 & 재물';
 
   @override
-  String get chartArabicCatMind => 'Mind & Spirit';
+  String get chartArabicCatMind => '정신 & 영성';
 
   @override
-  String get chartArabicCatHealth => 'Health & Crisis';
+  String get chartArabicCatHealth => '건강 & 위기';
 
   @override
-  String get chartArabicCatTravel => 'Travel & Destiny';
+  String get chartArabicCatTravel => '여행 & 운명';
 
   @override
-  String get chartArabicCatGeneral => 'General';
+  String get chartArabicCatGeneral => '일반';
 
   @override
   String chartStarsCatalogSubtitle(int count) {
-    return 'Precessed J2000 catalog ($count stars); off by default.';
+    return '세차 보정된 J2000 카탈로그 ($count개 항성); 기본값은 비활성화.';
   }
 
   @override
-  String get chartStarsPreset => 'Star Catalog Preset';
+  String get chartStarsPreset => '별 카탈로그 프리셋';
 
   @override
-  String get chartStarsAll => 'All Stars';
+  String get chartStarsAll => '모든 항성';
 
   @override
-  String get chartStarsConjunctionOrb => 'Conjunction Orb';
+  String get chartStarsConjunctionOrb => '합성 오브';
 
   @override
   String chartConjunctionsOnly(String deg) {
-    return 'Conjunctions Only (≤ $deg°)';
+    return '합성만 표시 (≤ $deg°)';
   }
 
   @override
-  String get chartStarsPinnedHint =>
-      'Pinned stars remain visible even without a tight contact.';
+  String get chartStarsPinnedHint => '고정된 항성은 밀접한 접촉 없이도 표시됩니다.';
 
   @override
-  String get chartStarsFilterHint =>
-      'Filter stars, Bayer designation, nature...';
+  String get chartStarsFilterHint => '항성, 바이어 명명법, 성질 등으로 필터링...';
 
   @override
   String chartStarsNoneWithinOrb(String deg) {
-    return 'No fixed stars within $deg° of planets or angles. Turn off Conjunctions Only or widen orb to browse all stars.';
+    return '행성이나 각도에서 $deg° 이내에 고정 항성이 없습니다. 합성만 표시를 끄거나 오브를 넓혀 모든 항성을 탐색하세요.';
   }
 
   @override
-  String get chartStarsNoMatch => 'No fixed stars match the current search.';
+  String get chartStarsNoMatch => '현재 검색과 일치하는 고정 항성이 없습니다.';
 
   @override
-  String get chartRoyalStarPrefix => 'Royal Star • ';
+  String get chartRoyalStarPrefix => '왕실 항성 • ';
 
   @override
   String chartMag(String value) {
-    return 'Mag $value';
+    return '등급 $value';
   }
 
   @override
-  String get chartNoAspectsWithinOrb => 'No major aspects within orb.';
+  String get chartNoAspectsWithinOrb => '오브 내 주요 아스펙트 없음.';
 
   @override
-  String get chartApplying => 'Applying';
+  String get chartApplying => '적용 중';
 
   @override
-  String get chartSeparating => 'Separating';
+  String get chartSeparating => '분리 중';
 
   @override
   String chartAspectInfoTooltip(String aspect) {
-    return '$aspect angle geometry & astronomy info';
+    return '$aspect 각도 기하학 및 천문학 정보';
   }
 
   @override
-  String get chartAspectCertain => 'CERTAIN';
+  String get chartAspectCertain => '확실함';
 
   @override
   String chartAspectTimeDependent(int percent) {
-    return 'TIME-DEP $percent%';
+    return '시간 의존 $percent%';
   }
 
   @override
-  String get chartApplyingShort => 'APP';
+  String get chartApplyingShort => '적용';
 
   @override
-  String get chartSeparatingShort => 'SEP';
+  String get chartSeparatingShort => '분리';
 
   @override
-  String get chartNoMidpoints => 'No midpoints available.';
+  String get chartNoMidpoints => '사용 가능한 중점이 없습니다.';
 
   @override
   String chartMidpointSemantic(String pair, int deg, int min, String sign) {
-    return '$pair midpoint at $deg degrees $min minutes $sign';
+    return '$pair 중점 $deg도 $min분 $sign';
   }
 
   @override
-  String get chartAsteroidsShowOnWheel => 'Show Asteroids on Wheel';
+  String get chartAsteroidsShowOnWheel => '휠에 소행성 표시';
 
   @override
   String chartAsteroidsFullCatalog(int count) {
-    return 'Every known minor planet: $count from the Minor Planet Center, with JPL fits for the largest 300.';
+    return '모든 알려진 소행성: 소행성 센터의 $count개, 가장 큰 300개에 대한 JPL 피팅 포함.';
   }
 
   @override
   String get chartAsteroids300Catalog =>
-      'NASA/JPL NAIF 300-Asteroid Ephemeris (300 bodies). Get the full catalogue in Chart Defaults.';
+      'NASA/JPL NAIF 300 소행성 천문력 (300개 천체). 전체 카탈로그는 차트 기본값에서 확인하세요.';
 
   @override
-  String get chartAsteroidsTier => 'Asteroid Catalog Tier';
+  String get chartAsteroidsTier => '소행성 카탈로그 등급';
 
   @override
-  String get chartAsteroidsAll300 => 'All 300';
+  String get chartAsteroidsAll300 => '전체 300개';
 
   @override
   String chartAsteroidsAspectOrb(String deg) {
-    return 'Aspect Orb ($deg°)';
+    return '아스펙트 오브 ($deg°)';
   }
 
   @override
   String chartAsteroidsSearchAll(int count) {
-    return 'Search $count minor planets by name, number or designation…';
+    return '이름, 번호 또는 지정으로 $count개 소행성 검색…';
   }
 
   @override
-  String get chartAsteroidsFilterHint =>
-      'Filter by name, MPC number, or orbit class...';
+  String get chartAsteroidsFilterHint => '이름, MPC 번호 또는 궤도 클래스로 필터링...';
 
   @override
-  String get chartAsteroidsAddFromCatalogue => 'Add from the catalogue';
+  String get chartAsteroidsAddFromCatalogue => '카탈로그에서 추가';
 
   @override
   String chartAsteroidsNoneWithinOrb(String deg) {
-    return 'No asteroid conjunctions within $deg°. Turn off Conjunctions Only or widen orb to browse.';
+    return '$deg° 이내에 소행성 합성 없음. 합성만 표시를 끄거나 오브를 넓혀 탐색하세요.';
   }
 
   @override
-  String get chartAsteroidsEnableHint =>
-      'Enable asteroids or widen catalog tier to inspect positions.';
+  String get chartAsteroidsEnableHint => '소행성을 활성화하거나 카탈로그 등급을 넓혀 위치를 확인하세요.';
 
   @override
-  String get chartAsteroid => 'Asteroid';
+  String get chartAsteroid => '소행성';
 
   @override
-  String get shellSearchCasesHint => 'Search cases by name, city, or date...';
+  String get shellSearchCasesHint => '이름, 도시, 날짜로 사례 검색...';
 
   @override
   String shellFilterAll(int count) {
-    return 'All ($count)';
+    return '전체 ($count)';
   }
 
   @override
   String shellFilterNatal(int count) {
-    return 'Natal ($count)';
+    return '출생 ($count)';
   }
 
   @override
   String shellFilterEvent(int count) {
-    return 'Event ($count)';
+    return '이벤트 ($count)';
   }
 
   @override
   String get shellClientBadge => 'CLIENT';
 
   @override
-  String get shellLockedCaseHint =>
-      'Encrypted & Locked Case • Tap to unlock inside workspace';
+  String get shellLockedCaseHint => '암호화 및 잠긴 사례 • 워크스페이스 내에서 탭하여 잠금 해제';
 
   @override
   String shellChartCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count charts',
-      one: '$count chart',
+      other: '$count 차트',
+      one: '$count 차트',
     );
     return '$_temp0';
   }
@@ -9933,8 +9757,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count notes',
-      one: '$count note',
+      other: '$count 메모',
+      one: '$count 메모',
     );
     return '$_temp0';
   }
@@ -9946,134 +9770,131 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String shellMediaCount(int count) {
-    return '$count media';
+    return '$count 미디어';
   }
 
   @override
-  String get shellOpenPrimaryChart => 'Open Primary Chart Wheel';
+  String get shellOpenPrimaryChart => '기본 차트 휠 열기';
 
   @override
-  String get shellOpenCaseWorkspace => 'Open Case Workspace';
+  String get shellOpenCaseWorkspace => '사례 워크스페이스 열기';
 
   @override
-  String get shellOpenInBrowserTab => 'Open in Browser Tab';
+  String get shellOpenInBrowserTab => '브라우저 탭에서 열기';
 
   @override
-  String get shellOpenInNewWindow => 'Open in New Window';
+  String get shellOpenInNewWindow => '새 창에서 열기';
 
   @override
-  String get shellAddChartToCase => 'Add Chart to Case';
+  String get shellAddChartToCase => '사례에 차트 추가';
 
   @override
-  String get shellShareViaQr => 'Share via QR Code';
+  String get shellShareViaQr => 'QR 코드로 공유';
 
   @override
-  String get shellEditLegacyEntry => 'Edit Legacy Entry';
+  String get shellEditLegacyEntry => '레거시 항목 편집';
 
   @override
   String toolDashaFailed(Object error) {
-    return 'Failed to compute Dashas: $error';
+    return '다샤 계산 실패: $error';
   }
 
   @override
   String toolDashaSubscribed(Object system) {
-    return 'Subscribed to $system Dasha transition alerts for this chart.';
+    return '이 차트에 대한 $system 다샤 전환 알림을 구독했습니다.';
   }
 
   @override
   String toolDashaSubscribeFailed(Object error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return '다샤 알림 구독 업데이트 실패: $error';
   }
 
   @override
   String toolDashaNakLine(Object nakshatra, Object pada, Object lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (Pada $pada) • 주인: $lord';
   }
 
   @override
   String toolDashaTraversed(Object pct) {
-    return '$pct% trav.';
+    return '$pct% 진행';
   }
 
   @override
   String toolDashaBirthBalance(Object balance) {
-    return 'Birth Balance: $balance';
+    return '출생 균형: $balance';
   }
 
   @override
   String toolDashaActive(Object summary) {
-    return 'ACTIVE DASHA: $summary';
+    return '활성 다샤: $summary';
   }
 
   @override
   String toolDashaNextAd(Object lord) {
-    return 'Next AD -> $lord';
+    return '다음 AD -> $lord';
   }
 
   @override
   String toolDashaNextMd(Object lord) {
-    return 'Next MD -> $lord';
+    return '다음 MD -> $lord';
   }
 
   @override
   String toolDashaDrillHint(Object level) {
-    return 'TAP ANY PERIOD TO DRILL DOWN TO L$level (PRANADASHA)';
+    return 'L$level(프라나다샤)로 드릴다운하려면 기간 탭';
   }
 
   @override
-  String get toolDashaBalanceBadge => 'BALANCE';
+  String get toolDashaBalanceBadge => '균형';
 
   @override
-  String get toolDashaActiveBadge => 'ACTIVE';
+  String get toolDashaActiveBadge => '활성';
 
   @override
   String get toolDashaCouldNotComputeDashaPeriodsForThisChart =>
-      'Could not compute Dasha periods for this chart.';
+      '이 차트에 대한 다샤 기간을 계산할 수 없습니다.';
 
   @override
   String get toolDashaParabolaCoreEngineUnavailableInThisEnvironme =>
-      'PARABOLA core engine unavailable in this environment.';
+      '이 환경에서 PARABOLA 코어 엔진을 사용할 수 없습니다.';
 
   @override
   String get toolDashaUnsubscribedFromDashaAlertsForThisChart =>
-      'Unsubscribed from Dasha alerts for this chart.';
+      '이 차트에 대한 다샤 알림 구독을 취소했습니다.';
 
   @override
-  String get toolDashaJumpToActiveDashaNow => 'Jump to Active Dasha (Now)';
+  String get toolDashaJumpToActiveDashaNow => '활성 다샤로 이동 (현재)';
 
   @override
-  String get toolDashaDashaTransitionAlertsEnabled =>
-      'Dasha Transition Alerts Enabled';
+  String get toolDashaDashaTransitionAlertsEnabled => '다샤 전환 알림 사용';
 
   @override
-  String get toolDashaSubscribeToDashaTransitionAlerts =>
-      'Subscribe to Dasha Transition Alerts';
+  String get toolDashaSubscribeToDashaTransitionAlerts => '다샤 전환 알림 구독';
 
   @override
-  String get toolDashaExportDashaTimeline => 'Export Dasha Timeline';
+  String get toolDashaExportDashaTimeline => '다샤 타임라인 내보내기';
 
   @override
-  String get toolDashaVimshottari120y => 'Vimshottari (120y)';
+  String get toolDashaVimshottari120y => 'vimshottari (120y)';
 
   @override
-  String get toolDashaYogini36y => 'Yogini (36y)';
+  String get toolDashaYogini36y => 'yogini (36y)';
 
   @override
-  String get toolDashaMoon => 'Moon';
+  String get toolDashaMoon => '달';
 
   @override
-  String get toolDashaYearLengthBasis => 'Year Length Basis';
+  String get toolDashaYearLengthBasis => '연도 길이 기준';
 
   @override
-  String get toolDashaBphsGuide => 'BPHS Guide';
+  String get toolDashaBphsGuide => 'BPHS 가이드';
 
   @override
-  String get toolDashaLahiriSiderealAutoApplied =>
-      'Lahiri Sidereal Auto-Applied';
+  String get toolDashaLahiriSiderealAutoApplied => '라히리 황도 고정 자동 적용';
 
   @override
   String get toolDashaVimshottariYoginiDashasAlwaysRequireSidereal =>
-      'Vimshottari/Yogini Dashas always require sidereal Nakshatras; Lahiri (SE_SIDM_LAHIRI=1) is automatically applied on tropical charts.';
+      'vimshottari/yogini dashas는 항상 황도 고정 nakshatras를 필요로 합니다; 라히리 (SE_SIDM_LAHIRI=1)는 황도 이동 차트에 자동으로 적용됩니다.';
 
   @override
   String get chartApplyingLetter => 'A';
@@ -10082,1744 +9903,1700 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chartSeparatingLetter => 'S';
 
   @override
-  String get chartZodiacSystemHeading => 'ZODIAC SYSTEM';
+  String get chartZodiacSystemHeading => '황도 체계';
 
   @override
   String chartFilterAyanamsas(int count) {
-    return 'Filter $count ayanamsas...';
+    return '$count개 ayanamsas 필터링...';
   }
 
   @override
-  String get chartTrackedBodies => 'TRACKED BODIES';
+  String get chartTrackedBodies => '추적 천체';
 
   @override
   String get chartTrackedBodiesHint =>
-      'Tap a category to show or hide it. Long-press it to show only that category, or long-press a body to sort it into your own.';
+      '카테고리를 탭하여 표시하거나 숨기세요. 길게 누르면 해당 카테고리만 표시되거나, 천체를 길게 누르면 직접 분류할 수 있습니다.';
 
   @override
-  String get chartFewerPoints => 'Fewer points';
+  String get chartFewerPoints => '점수 줄이기';
 
   @override
-  String get chartAdvancedPoints => 'Advanced points: angles, lots, asteroids…';
+  String get chartAdvancedPoints => '고급 점수: 각도, 로트, 소행성…';
 
   @override
   String get chartMidpointsHint =>
-      'Add only the midpoints you work with; each one then shows on the wheel, in aspects, ACG and everywhere this chart is used.';
+      '사용하는 중점만 추가하세요. 그러면 휠, 아스펙트, ACG 및 이 차트가 사용되는 모든 곳에서 표시됩니다.';
 
   @override
-  String get chartAddMidpoint => 'Add midpoint';
+  String get chartAddMidpoint => '중점 추가';
 
   @override
   String chartConjunctionOrbValue(String deg) {
-    return 'Conjunction Orb: $deg°';
+    return '합 아스펙트 오브: $deg°';
   }
 
   @override
-  String get chartOverlayAntiscia => 'Antiscia (180° − λ)';
+  String get chartOverlayAntiscia => '안티스키아 (180° − λ)';
 
   @override
-  String get chartOverlayContraAntiscia => 'Contra-Antiscia';
+  String get chartOverlayContraAntiscia => '콘트라-안티스키아';
 
   @override
-  String get chartOverlayBounds => 'Bounds Ring';
+  String get chartOverlayBounds => '바운드 링';
 
   @override
-  String get chartOverlaySpecialLagnas => 'Special Lagnas';
+  String get chartOverlaySpecialLagnas => '특별 라그나';
 
   @override
-  String get chartOverlayArudha => 'Arudha Padas';
+  String get chartOverlayArudha => '아루다 파다';
 
   @override
-  String get chartOverlayAlmuten => 'Almuten Ring';
+  String get chartOverlayAlmuten => '알무텐 링';
 
   @override
   String toolZrLotSpan(Object lot, Object years) {
-    return 'Lot of $lot (${years}y)';
+    return '$lot 로트 (${years}y)';
   }
 
   @override
   String toolZrSavedPage(Object title) {
-    return 'Saved ZR page \"$title\" to case.';
+    return '저장된 ZR 페이지 \"$title\"을(를) 케이스에 저장했습니다.';
   }
 
   @override
   String get toolZrComputeUnavailable =>
-      'Could not compute Zodiacal Releasing — houses/Ascendant or classical planets unavailable for this chart.';
+      '황도 방출을 계산할 수 없습니다 — 이 차트에는 하우스/ASC 또는 고전 행성이 사용할 수 없습니다.';
 
   @override
   String toolZrComputeFailed(Object error) {
-    return 'Failed to compute Zodiacal Releasing: $error';
+    return '황도 방출 계산 실패: $error';
   }
 
   @override
   String toolZrSubperiodsFailed(Object error) {
-    return 'Failed to load subperiods: $error';
+    return '서브피리어드 로드 실패: $error';
   }
 
   @override
   String toolZrExpandFailed(Object error) {
-    return 'Could not expand active period: $error';
+    return '활성 기간 확장 실패: $error';
   }
 
   @override
   String toolZrDrillHint(String lot, int level) {
-    return 'LOT OF $lot • TAP TO DRILL DOWN TO L$level';
+    return '$lot 로트 • 탭하여 L$level로 드릴 다운';
   }
 
   @override
   String toolZrRuledBy(Object ruler) {
-    return 'ruled by $ruler';
+    return '$ruler 지배';
   }
 
   @override
   String get toolZrVaultStorageRequiresNativeCoreLibrary =>
-      'Vault storage requires native core library.';
+      '볼트 저장소는 네이티브 코어 라이브러리가 필요합니다.';
 
   @override
-  String get toolZrSaveZrInvestigationToCase => 'Save ZR Investigation to Case';
+  String get toolZrSaveZrInvestigationToCase => 'ZR 조사를 케이스에 저장';
 
   @override
-  String get toolZrTargetCaseChart => 'Target Case & Chart';
+  String get toolZrTargetCaseChart => '대상 케이스 및 차트';
 
   @override
-  String get toolZrCreateCaseFirst => 'Create Case First';
+  String get toolZrCreateCaseFirst => '먼저 케이스 생성';
 
   @override
-  String get toolZrBookmarkTitle => 'Bookmark Title';
+  String get toolZrBookmarkTitle => '북마크 제목';
 
   @override
-  String get toolZrResearchNotesOptional => 'Research Notes (Optional)';
+  String get toolZrResearchNotesOptional => '연구 메모 (선택 사항)';
 
   @override
-  String get toolZrSaveToCase => 'Save to Case';
+  String get toolZrSaveToCase => '케이스에 저장';
 
   @override
-  String get toolZrFailedToSaveZrPage => 'Failed to save ZR page.';
+  String get toolZrFailedToSaveZrPage => 'ZR 페이지 저장 실패.';
 
   @override
-  String get toolZrNoChartSelected => 'No chart selected.';
+  String get toolZrNoChartSelected => '선택된 차트가 없습니다.';
 
   @override
   String get toolZrCurrentDateIsOutsideThis100YearZrSpan =>
-      'Current date is outside this 100-year ZR span.';
+      '현재 날짜는 이 100년 ZR 범위 밖에 있습니다.';
 
   @override
-  String get toolZrZodiacalReleasing => 'ZODIACAL RELEASING';
+  String get toolZrZodiacalReleasing => '황도 방출';
 
   @override
-  String get toolZrExportZrReport => 'Export ZR Report';
+  String get toolZrExportZrReport => 'ZR 리포트 내보내기';
 
   @override
-  String get toolZrNoPeriodsComputed => 'No periods computed.';
+  String get toolZrNoPeriodsComputed => '계산된 기간이 없습니다.';
 
   @override
-  String get toolZrActive => 'ACTIVE';
+  String get toolZrActive => '활성';
 
   @override
-  String get caseWsNativeUnavailable =>
-      'Parabola native library is unavailable.';
+  String get caseWsNativeUnavailable => 'Parabola 네이티브 라이브러리를 사용할 수 없습니다.';
 
   @override
   String caseWsLoadFailed(String caseId) {
-    return 'Could not load case \"$caseId\".';
+    return '사례 \"$caseId\"을(를) 불러올 수 없습니다.';
   }
 
   @override
-  String get caseWsMoveToBin => 'Move to Recovery Bin';
+  String get caseWsMoveToBin => '복구함으로 이동';
 
   @override
   String caseWsMovedToBin(String label) {
-    return 'Moved \"$label\" to Recovery Bin.';
+    return '\"$label\"을(를) 복구함으로 이동했습니다.';
   }
 
   @override
-  String get caseWsUndo => 'UNDO';
+  String get caseWsUndo => '실행 취소';
 
   @override
-  String get caseWsCaseTitleLabel => 'Case Title';
+  String get caseWsCaseTitleLabel => '사례 제목';
 
   @override
-  String get caseWsCategoryLabel => 'Category';
+  String get caseWsCategoryLabel => '카테고리';
 
   @override
-  String get caseWsTagsLabel => 'Tags (comma separated)';
+  String get caseWsTagsLabel => '태그 (쉼표로 구분)';
 
   @override
-  String get caseWsTagsHint => 'client, synastry, career';
+  String get caseWsTagsHint => '클라이언트, 신스트리, 경력';
 
   @override
-  String get caseWsSummaryLabel => 'Summary / Research Question';
+  String get caseWsSummaryLabel => '요약 / 연구 질문';
 
   @override
-  String get caseWsAttachMediaTitle => 'Attach Case Media / Document';
+  String get caseWsAttachMediaTitle => '사례 미디어 / 문서 첨부';
 
   @override
-  String get caseWsChooseFiles => 'Choose Files from Device';
+  String get caseWsChooseFiles => '기기에서 파일 선택';
 
   @override
-  String get caseWsRemoveAttachment => 'Remove attachment';
+  String get caseWsRemoveAttachment => '첨부 파일 제거';
 
   @override
-  String get caseWsCaptionLabel => 'Caption / Description';
+  String get caseWsCaptionLabel => '캡션 / 설명';
 
   @override
-  String get caseWsCaptionHint => 'e.g. Birth certificate scan';
+  String get caseWsCaptionHint => '예: 출생 증명서 스캔';
 
   @override
-  String get caseWsHideManualPath => 'Hide manual path';
+  String get caseWsHideManualPath => '수동 경로 숨기기';
 
   @override
-  String get caseWsShowManualPath => 'Or enter local file path manually';
+  String get caseWsShowManualPath => '또는 로컬 파일 경로 직접 입력';
 
   @override
-  String get caseWsSourcePathLabel => 'Source File Path';
+  String get caseWsSourcePathLabel => '소스 파일 경로';
 
   @override
-  String get caseWsSelectFileOrPath => 'Select a file or enter a path.';
+  String get caseWsSelectFileOrPath => '파일을 선택하거나 경로를 입력하세요.';
 
   @override
-  String get caseWsFileMissing => 'File does not exist on disk.';
+  String get caseWsFileMissing => '디스크에 파일이 존재하지 않습니다.';
 
   @override
-  String get caseWsAttach => 'Attach';
+  String get caseWsAttach => '첨부';
 
   @override
-  String get caseWsOpenPlanetarium => 'Open in Planetarium';
+  String get caseWsOpenPlanetarium => '천체관에서 열기';
 
   @override
-  String get caseWsOpenNewWindow => 'Open Case in New Window';
+  String get caseWsOpenNewWindow => '새 창에서 사례 열기';
 
   @override
-  String get caseWsShareMenuTooltip => 'Share, Wallpaper & Lenses';
+  String get caseWsShareMenuTooltip => '공유, 배경화면 및 렌즈';
 
   @override
-  String get caseWsMenuShareCase => 'Share Case (QR / Quick Share / AirDrop)';
+  String get caseWsMenuShareCase => '사례 공유 (QR / 빠른 공유 / AirDrop)';
 
   @override
-  String get caseWsMenuExportCase => 'Export Case / Send to Drive / LAN';
+  String get caseWsMenuExportCase => '사례 내보내기 / 드라이브 전송 / LAN';
 
   @override
-  String get caseWsMenuImportQr => 'Import QR or .parabola Bundle';
+  String get caseWsMenuImportQr => 'QR 또는 .parabola 번들 가져오기';
 
   @override
-  String get caseWsMenuMassImport => 'Mass Import Rival Charts';
+  String get caseWsMenuMassImport => '경쟁 차트 대량 가져오기';
 
   @override
-  String get caseWsMenuMakePost => 'Make a Post (Media Studio)';
+  String get caseWsMenuMakePost => '게시물 작성 (미디어 스튜디오)';
 
   @override
-  String get caseWsMenuAlerts => 'Alerts for People in This Case';
+  String get caseWsMenuAlerts => '이 사례의 인물 알림';
 
   @override
-  String get caseWsMenuCast => 'Cast to Wide Display';
+  String get caseWsMenuCast => '광역 디스플레이로 전송';
 
   @override
-  String get caseWsMenuWallpaper => 'Wallpaper & Glass';
+  String get caseWsMenuWallpaper => '배경화면 및 글래스';
 
   @override
-  String get caseWsMenuLenses => 'Tradition Lenses';
+  String get caseWsMenuLenses => '전통 렌즈';
 
   @override
-  String get caseWsMenuImportContact => 'Import Contact / .vcf Card';
+  String get caseWsMenuImportContact => '연락처 / .vcf 카드 가져오기';
 
   @override
-  String get caseWsMenuUnlockCase => 'Unlock Encrypted Case';
+  String get caseWsMenuUnlockCase => '암호화된 사례 잠금 해제';
 
   @override
-  String get caseWsMenuManageEncryption => 'Manage Case Encryption / Lock';
+  String get caseWsMenuManageEncryption => '사례 암호화 / 잠금 관리';
 
   @override
-  String get caseWsMenuEncryptCase => 'Encrypt Case Alone';
+  String get caseWsMenuEncryptCase => '사례 단독 암호화';
 
   @override
-  String get caseWsEditDetailsTooltip => 'Edit Case Details';
+  String get caseWsEditDetailsTooltip => '사례 세부정보 수정';
 
   @override
-  String get caseWsAddChartButton => 'ADD CHART';
+  String get caseWsAddChartButton => '차트 추가';
 
   @override
-  String get caseWsTabCompare => 'Compare';
+  String get caseWsTabCompare => '비교';
 
   @override
   String caseWsTabNotes(int count) {
-    return 'Notes & Docs ($count)';
+    return '노트 및 문서 ($count)';
   }
 
   @override
   String caseWsTabZr(int count) {
-    return 'ZR Pages ($count)';
+    return 'ZR 페이지 ($count)';
   }
 
   @override
   String caseWsTabMedia(int count) {
-    return 'Media ($count)';
+    return '미디어 ($count)';
   }
 
   @override
-  String get caseWsTabFamily => 'Family Tree';
+  String get caseWsTabFamily => '가족도';
 
   @override
   String caseWsTabSheets(int count) {
-    return 'Sheets ($count)';
+    return '시트 ($count)';
   }
 
   @override
   String caseWsTabCalculations(int count) {
-    return 'Calculations ($count)';
+    return '계산 ($count)';
   }
 
   @override
   String caseWsCategoryChartCount(String category, int count) {
-    return '$category • $count chart(s)';
+    return '$category • $count개의 차트';
   }
 
   @override
-  String get caseWsThisCase => 'This Case';
+  String get caseWsThisCase => '이 사례';
 
   @override
   String caseWsLockedTitle(String title) {
-    return '$title is Encrypted & Locked';
+    return '$title은(는) 암호화 및 잠금 처리됨';
   }
 
   @override
   String get caseWsLockedSubtitle =>
-      'Authenticate with your device lock or item passphrase to decrypt charts, notes, ZR sessions, and media.';
+      '기기 잠금 또는 항목 비밀번호로 인증하여 차트, 노트, ZR 세션 및 미디어를 해독하세요.';
 
   @override
-  String get caseWsNoCharts => 'This case does not have any charts yet.';
+  String get caseWsNoCharts => '이 사례에는 아직 차트가 없습니다.';
 
   @override
-  String get caseWsNoChartsHint =>
-      'Add a natal chart, partner chart, event, or year-only profile.';
+  String get caseWsNoChartsHint => '태생 차트, 파트너 차트, 이벤트 또는 연도별 프로필을 추가하세요.';
 
   @override
-  String get caseWsAddFirstChart => 'Add First Chart';
+  String get caseWsAddFirstChart => '첫 번째 차트 추가';
 
   @override
   String caseWsChartCount(int count) {
-    return '$count chart(s)';
+    return '$count개의 차트';
   }
 
   @override
   String caseWsMoveSelected(int count) {
-    return 'Move ($count)';
+    return '이동 ($count)';
   }
 
   @override
-  String get caseWsBulkSort => 'Bulk Sort';
+  String get caseWsBulkSort => '일괄 정렬';
 
   @override
   String get caseWsEncryptedChartSubtitle =>
-      'Encrypted chart — unlock to view chart wheel or details.';
+      '암호화된 차트 — 차트 휠 또는 세부정보를 보려면 잠금 해제하세요.';
 
   @override
-  String get caseWsPrimaryChart => 'Primary Chart';
+  String get caseWsPrimaryChart => '기본 차트';
 
   @override
-  String get caseWsSetPrimaryChart => 'Set as Primary Chart';
+  String get caseWsSetPrimaryChart => '기본 차트로 설정';
 
   @override
-  String get caseWsHouseless => 'HOUSELESS';
+  String get caseWsHouseless => '하우스 없음';
 
   @override
   String caseWsDateLine(String date, String precision) {
-    return 'Date: $date ($precision)';
+    return '날짜: $date ($precision)';
   }
 
   @override
   String caseWsTimeLine(String time) {
-    return 'Time: $time';
+    return '시간: $time';
   }
 
   @override
   String caseWsLocationLine(String place) {
-    return 'Location: $place';
+    return '위치: $place';
   }
 
   @override
-  String get caseWsCoordinates => 'Coordinates';
+  String get caseWsCoordinates => '좌표';
 
   @override
-  String get caseWsLocationUnknown => 'Location: Unknown';
+  String get caseWsLocationUnknown => '위치: 알 수 없음';
 
   @override
-  String get caseWsActionChartWheel => 'Chart Wheel';
+  String get caseWsActionChartWheel => '차트 휠';
 
   @override
-  String get caseWsActionInTab => 'In Tab';
+  String get caseWsActionInTab => '탭에서';
 
   @override
-  String get caseWsActionYearEphemeris => 'Year Ephemeris';
+  String get caseWsActionYearEphemeris => '연도 별표';
 
   @override
-  String get caseWsActionSky => 'Sky';
+  String get caseWsActionSky => '하늘';
 
   @override
-  String get caseWsActionPatternSearch => 'Pattern Search & Returns';
+  String get caseWsActionPatternSearch => '패턴 검색 및 리턴';
 
   @override
-  String get caseWsActionMove => 'Move / New Case';
+  String get caseWsActionMove => '이동 / 새 사례';
 
   @override
-  String get caseWsClientAlertsOn => 'Client • Alerts ON';
+  String get caseWsClientAlertsOn => '클라이언트 • 알림 켬';
 
   @override
-  String get caseWsClient => 'Client';
+  String get caseWsClient => '클라이언트';
 
   @override
-  String get caseWsAlertsOn => 'Alerts ON';
+  String get caseWsAlertsOn => '알림 켬';
 
   @override
-  String get caseWsDesignationAlerts => 'Designation & Alerts';
+  String get caseWsDesignationAlerts => '지정 및 알림';
 
   @override
-  String get caseWsContact => 'Contact';
+  String get caseWsContact => '연락처';
 
   @override
-  String get caseWsAddContact => 'Add Contact';
+  String get caseWsAddContact => '연락처 추가';
 
   @override
-  String get caseWsLockDecrypt => 'Lock / Decrypt';
+  String get caseWsLockDecrypt => '잠금 / 해독';
 
   @override
-  String get caseWsEncrypt => 'Encrypt';
+  String get caseWsEncrypt => '암호화';
 
   @override
-  String get caseWsDeleteChartTooltip => 'Delete Chart';
+  String get caseWsDeleteChartTooltip => '차트 삭제';
 
   @override
   String caseWsDeleteChartTitle(String label) {
-    return 'Move chart \"$label\" to Recovery Bin?';
+    return '차트 \"$label\"을(를) 복구함으로 이동할까요?';
   }
 
   @override
-  String get caseWsDeleteChartMessage =>
-      'You can restore this chart or any of its earlier revisions from the Recovery Bin.';
+  String get caseWsDeleteChartMessage => '이 차트와 이전 수정본을 복구함에서 복원할 수 있습니다.';
 
   @override
-  String get caseWsCompareNeedsChart =>
-      'Add at least one chart to run Bi-Wheel comparison.';
+  String get caseWsCompareNeedsChart => '비호환 비교를 실행하려면 차트를 최소 한 개 추가하세요.';
 
   @override
-  String get caseWsCurrentSkyLive => 'Current Sky (Live Transits)';
+  String get caseWsCurrentSkyLive => '현재 하늘 (실시간 통과)';
 
   @override
-  String get caseWsMultiWheelHeading =>
-      'MULTI-WHEEL RINGS (CONCENTRIC + LIVE TRANSIT SCRUB)';
+  String get caseWsMultiWheelHeading => '멀티휠 링 (동심 + 실시간 통과 스크럽)';
 
   @override
-  String get caseWsInnerWheel => 'Inner Wheel (A)';
+  String get caseWsInnerWheel => '내부 휠 (A)';
 
   @override
-  String get caseWsOuterWheel => 'Outer Wheel (B)';
+  String get caseWsOuterWheel => '외부 휠 (B)';
 
   @override
-  String get caseWsComparing => 'Comparing...';
+  String get caseWsComparing => '비교 중...';
 
   @override
   String caseWsInnerLegend(String label) {
-    return 'Inner: $label';
+    return '내부: $label';
   }
 
   @override
   String caseWsRingLegend(String label) {
-    return 'Ring: $label';
+    return '링: $label';
   }
 
   @override
   String caseWsOuterTransitLegend(String moment) {
-    return 'Outer Transit: $moment';
+    return '외부 통과: $moment';
   }
 
   @override
-  String get caseWsSpanHorizon => '±5Y Horizon';
+  String get caseWsSpanHorizon => '±5Y 지평선';
 
   @override
-  String get caseWsSpanCycleMap => 'Cycle Map 120Y';
+  String get caseWsSpanCycleMap => '주기 지도 120Y';
 
   @override
   String caseWsSpanCycleMapYears(int years) {
-    return 'Cycle Map ${years}Y';
+    return '주기 지도 ${years}Y';
   }
 
   @override
-  String get caseWsSpanFull => 'Full Ephem';
+  String get caseWsSpanFull => '전체 천문력';
 
   @override
   String caseWsCrossAspects(int count) {
-    return 'CROSS-ASPECTS ($count)';
+    return '교차 아스펙트 ($count)';
   }
 
   @override
-  String get caseWsNoCrossAspects => 'No exact cross-aspects within orb.';
+  String get caseWsNoCrossAspects => '오브 내 정확한 교차 아스펙트가 없습니다.';
 
   @override
-  String get caseWsCertain => 'CERTAIN';
+  String get caseWsCertain => '확실함';
 
   @override
-  String get caseWsTimeDependent => 'TIME-DEP';
+  String get caseWsTimeDependent => '시간 의존';
 
   @override
-  String get caseWsOuterInInner => 'OUTER (B) PLANETS IN INNER (A) HOUSES';
+  String get caseWsOuterInInner => '외부 (B) 행성, 내부 (A) 하우스에 위치';
 
   @override
-  String get caseWsInnerInOuter => 'INNER (A) PLANETS IN OUTER (B) HOUSES';
+  String get caseWsInnerInOuter => '내부 (A) 행성, 외부 (B) 하우스에 위치';
 
   @override
-  String get caseWsCycleMapTitle => 'Orbital Cycle Map';
+  String get caseWsCycleMapTitle => '궤도 주기 지도';
 
   @override
   String get caseWsCycleMapBody =>
-      'Plots slow planetary orbital returns across a selectable window from the primary chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      '기본 차트에서 선택 가능한 기간 동안 느린 행성 궤도 회귀를 표시합니다. 이는 엄밀히 기하학적 주기 지도이며, 수명 추정이나 카운트다운이 아닙니다. 언제든지 중심 ±5Y 지평선으로 돌아갈 수 있습니다.';
 
   @override
-  String get caseWsOpenCycleMap => 'Open Cycle Map';
+  String get caseWsOpenCycleMap => '주기 지도 열기';
 
   @override
-  String get caseWsNotesLockedTitle => 'Case Notes are Locked';
+  String get caseWsNotesLockedTitle => '사례 노트가 잠금됨';
 
   @override
-  String get caseWsNotesLockedSubtitle =>
-      'Unlock this encrypted case to read or add notes.';
+  String get caseWsNotesLockedSubtitle => '이 암호화된 사례를 잠금 해제하여 노트를 읽거나 추가하세요.';
 
   @override
-  String get caseWsNotesHeading => 'INVESTIGATION NOTES & SYNTHESIS';
+  String get caseWsNotesHeading => '수사 노트 및 종합';
 
   @override
-  String get caseWsNewDocument => 'New Document';
+  String get caseWsNewDocument => '새 문서';
 
   @override
-  String get caseWsJournalEntry => 'Journal Entry';
+  String get caseWsJournalEntry => '일지 항목';
 
   @override
-  String get caseWsNoNotes => 'No notes saved in this case yet.';
+  String get caseWsNoNotes => '이 사례에 저장된 노트가 아직 없습니다.';
 
   @override
   String caseWsEncryptedNote(String title) {
-    return '$title (Encrypted Note)';
+    return '$title (암호화된 노트)';
   }
 
   @override
-  String get caseWsEncryptNote => 'Encrypt Note Alone';
+  String get caseWsEncryptNote => '노트만 암호화';
 
   @override
-  String get caseWsManageNoteEncryption => 'Manage Note Encryption / Lock';
+  String get caseWsManageNoteEncryption => '노트 암호화 / 잠금 관리';
 
   @override
-  String get caseWsEditNote => 'Edit Note';
+  String get caseWsEditNote => '노트 편집';
 
   @override
-  String get caseWsDeleteNote => 'Delete Note';
+  String get caseWsDeleteNote => '노트 삭제';
 
   @override
   String caseWsDeleteNoteTitle(String title) {
-    return 'Move note \"$title\" to Recovery Bin?';
+    return '노트 \"$title\"을(를) 복구함으로 이동할까요?';
   }
 
   @override
-  String get caseWsDeleteNoteMessage =>
-      'The note will be kept safely in the Recovery Bin until you restore or purge it.';
+  String get caseWsDeleteNoteMessage => '노트는 복원하거나 삭제할 때까지 복구함에 안전하게 보관됩니다.';
 
   @override
-  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
+  String get caseWsZrLockedTitle => '저장된 ZR 세션 잠금';
 
   @override
-  String get caseWsZrLockedSubtitle =>
-      'Unlock this encrypted case to view Zodiacal Releasing studies.';
+  String get caseWsZrLockedSubtitle => '암호화된 케이스를 잠금 해제하여 황도방출 연구를 보세요.';
 
   @override
   String get caseWsNoZr =>
-      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
+      '북마크된 황도방출 페이지가 없습니다.\n차트의 ZR 타임라인을 열고 \"사례에 저장\"을 탭하세요.';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (Encrypted ZR Study)';
+    return '$title (암호화된 ZR 연구)';
   }
 
   @override
-  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
+  String get caseWsEncryptZr => 'ZR 연구만 암호화';
 
   @override
-  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
+  String get caseWsManageZrEncryption => 'ZR 암호화 / 잠금 관리';
 
   @override
-  String get caseWsDeleteZr => 'Delete ZR Page';
+  String get caseWsDeleteZr => 'ZR 페이지 삭제';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return 'Move ZR page \"$title\" to Recovery Bin?';
+    return 'ZR 페이지 \"$title\"을(를) 복구함으로 이동할까요?';
   }
 
   @override
-  String get caseWsDeleteZrMessage =>
-      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
+  String get caseWsDeleteZrMessage => '저장된 황도방출 연구를 언제든지 복구함에서 복원할 수 있습니다.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return 'No viewer found for \"$filename\" — try Share to send to another app.';
+    return '\"$filename\"에 대한 뷰어 없음 — 다른 앱으로 공유를 시도하세요.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'Case Media is Locked';
+  String get caseWsMediaLockedTitle => '케이스 미디어 잠금';
 
   @override
-  String get caseWsMediaLockedSubtitle =>
-      'Unlock this encrypted case to view encrypted attachments.';
+  String get caseWsMediaLockedSubtitle => '암호화된 케이스를 잠금 해제하여 암호화된 첨부 파일을 보세요.';
 
   @override
-  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
+  String get caseWsMediaHeading => '사례 증거, 문서 및 이미지';
 
   @override
-  String get caseWsAttachFile => 'Attach File';
+  String get caseWsAttachFile => '파일 첨부';
 
   @override
-  String get caseWsNoMedia => 'No media files attached to this case yet.';
+  String get caseWsNoMedia => '이 사례에 첨부된 미디어 파일이 없습니다.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (Encrypted Media)';
+    return '$filename (암호화된 미디어)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • Encrypted';
+  String get caseWsEncryptedSuffix => ' • 암호화됨';
 
   @override
-  String get caseWsShare => 'Share';
+  String get caseWsShare => '공유';
 
   @override
-  String get caseWsEncryptMedia => 'Encrypt Media Alone';
+  String get caseWsEncryptMedia => '미디어만 암호화';
 
   @override
-  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
+  String get caseWsManageMediaEncryption => '미디어 암호화 / 잠금 관리';
 
   @override
-  String get caseWsShareFile => 'Share File';
+  String get caseWsShareFile => '파일 공유';
 
   @override
-  String get caseWsRemoveMedia => 'Remove Media';
+  String get caseWsRemoveMedia => '미디어 제거';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return 'Move media \"$filename\" to Recovery Bin?';
+    return '미디어 \"$filename\"을(를) 복구함으로 이동할까요?';
   }
 
   @override
-  String get caseWsDeleteMediaMessage =>
-      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
+  String get caseWsDeleteMediaMessage => '첨부 파일과 캡션 메타데이터 모두 복구함에서 복구 가능합니다.';
 
   @override
-  String get caseWsUnlock => 'Unlock';
+  String get caseWsUnlock => '잠금 해제';
 
   @override
-  String get caseWsUnlockItem => 'Unlock Item';
+  String get caseWsUnlockItem => '항목 잠금 해제';
 
   @override
-  String get caseWsNoKeyringKey =>
-      'No legacy Linux Keyring key found for this item.';
+  String get caseWsNoKeyringKey => '이 항목에 대한 레거시 Linux 키링 키를 찾을 수 없습니다.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return '잠금 해제 실패: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return 'Unlock $label';
+    return '$label 잠금 해제';
   }
 
   @override
-  String get caseWsItemPassphrase => 'Item Passphrase';
+  String get caseWsItemPassphrase => '항목 패스프레이즈';
 
   @override
   String caseWsUnlockReason(String label) {
-    return 'Unlock \"$label\"';
+    return '\"$label\" 잠금 해제';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return 'Protect \"$label\" with your device lock';
+    return '기기 잠금으로 \"$label\" 보호';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'Encryption failed: $error';
+    return '암호화 실패: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'Security: $label';
+    return '보안: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'This $scope is encrypted and currently unlocked in memory.';
+    return '이 $scope는 암호화되어 있으며 현재 메모리에서 잠금 해제된 상태입니다.';
   }
 
   @override
-  String get caseWsLockNow => 'Lock Now';
+  String get caseWsLockNow => '지금 잠금';
 
   @override
-  String get caseWsRemoveEncryption => 'Remove Encryption';
+  String get caseWsRemoveEncryption => '암호화 제거';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'Could not remove encryption: $error';
+    return '암호화를 제거할 수 없습니다: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
+  String get caseWsClientAlertsOptIn => '클라이언트 체크인 알림 수신 동의';
 
   @override
-  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
+  String get caseWsChartAlertsOptIn => '이 차트에 대한 사전 알림 사용';
 
   @override
-  String get caseWsAlertsDescription =>
-      'Sends upcoming lunations, transits & lifecycle returns.';
+  String get caseWsAlertsDescription => '다가오는 합삭, 통과 및 생애 주기 회귀를 전송합니다.';
 
   @override
-  String get caseWsImportOsContact => 'Import OS Contact';
+  String get caseWsImportOsContact => 'OS 연락처 가져오기';
 
   @override
-  String get caseWsContactExported => 'Exported contact to device Contacts.';
+  String get caseWsContactExported => '기기 연락처에 내보냈습니다.';
 
   @override
-  String get caseWsContactExportFailed => 'Could not export contact to device.';
+  String get caseWsContactExportFailed => '기기 연락처에 내보내지 못했습니다.';
 
   @override
-  String get caseWsExportToContacts => 'Export to Contacts';
+  String get caseWsExportToContacts => '연락처로 내보내기';
 
   @override
-  String get caseWsExportVcf => 'Export .vcf';
+  String get caseWsExportVcf => '.vcf 내보내기';
 
   @override
-  String get caseWsSaveContact => 'Save Contact';
+  String get caseWsSaveContact => '연락처 저장';
 
   @override
-  String get caseWsCalcLockedTitle => 'Case Calculations are Locked';
+  String get caseWsCalcLockedTitle => '사례 계산이 잠겼습니다.';
 
   @override
   String get caseWsCalcLockedSubtitle =>
-      'Unlock this encrypted Case to inspect `.pcalc.json` calculation artifacts.';
+      '이 암호화된 사례의 잠금을 해제하여 `.pcalc.json` 계산 아티팩트를 확인하세요.';
 
   @override
   String caseWsCalcHeading(int count) {
-    return 'SAVED `.pcalc.json` SCRIPT CALCULATIONS ($count)';
+    return '저장된 `.pcalc.json` 스크립트 계산 ($count)';
   }
 
   @override
-  String get caseWsNewCalculation => 'New Calculation';
+  String get caseWsNewCalculation => '새 계산';
 
   @override
   String get caseWsNoCalcsPowerGlove =>
-      'No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.';
+      '이 사례에는 `.pcalc.json` 계산이 아직 없습니다. PowerGlove Studio에서 쿼리를 실행하여 여기에 결과를 연결하세요.';
 
   @override
-  String get caseWsNoCalcs => 'No saved calculations in this Case.';
+  String get caseWsNoCalcs => '이 사례에 저장된 계산이 없습니다.';
 
   @override
-  String get caseWsCalcLocked => 'Encrypted `.pcalc.json` item is locked.';
+  String get caseWsCalcLocked => '암호화된 `.pcalc.json` 항목이 잠겨 있습니다.';
 
   @override
-  String get caseWsEncryptCalc => 'Encrypt Calculation';
+  String get caseWsEncryptCalc => '계산 암호화';
 
   @override
-  String get caseWsManageEncryption => 'Manage Encryption';
+  String get caseWsManageEncryption => '암호화 관리';
 
   @override
-  String get caseWsExportCalc => 'Export / Send Calculation';
+  String get caseWsExportCalc => '계산 내보내기 / 전송';
 
   @override
-  String get caseWsMoveCalcToBin => 'Move Calculation to Recovery Bin';
+  String get caseWsMoveCalcToBin => '계산을 복구 휴지통으로 이동';
 
   @override
-  String get caseWsRerunPowerGlove => 'Re-run in PowerGlove Studio';
+  String get caseWsRerunPowerGlove => 'PowerGlove Studio에서 다시 실행';
 
   @override
-  String get setBkPackaging => 'Packaging & computing BLAKE3 digest...';
+  String get setBkPackaging => '패키징 및 BLAKE3 다이제스트 계산 중...';
 
   @override
-  String get setBkExportFailed => 'Manual backup export failed';
+  String get setBkExportFailed => '수동 백업 내보내기 실패';
 
   @override
-  String get setBkSaveArchive => 'Save Backup Archive';
+  String get setBkSaveArchive => '백업 아카이브 저장';
 
   @override
-  String get setBkDestPath => 'Destination .parabola-backup File Path';
+  String get setBkDestPath => '대상 .parabola-backup 파일 경로';
 
   @override
-  String get setBkSaveBackup => 'Save Backup';
+  String get setBkSaveBackup => '백업 저장';
 
   @override
-  String get setBkPreparingShare => 'Preparing shareable archive...';
+  String get setBkPreparingShare => '공유 가능한 아카이브 준비 중...';
 
   @override
-  String get setBkShareFailed => 'Share failed';
+  String get setBkShareFailed => '공유 실패';
 
   @override
-  String get setBkSharedBackup => 'Shared Backup';
+  String get setBkSharedBackup => '공유된 백업';
 
   @override
-  String get setBkShareTitle => 'Share PARABOLA Vault Backup';
+  String get setBkShareTitle => 'PARABOLA Vault 백업 공유';
 
   @override
-  String get setBkShareOpened => 'Opened OS share sheet for backup archive.';
+  String get setBkShareOpened => '백업 아카이브에 대한 OS 공유 시트가 열렸습니다.';
 
   @override
-  String get setBkOpenFile => 'Open Backup File';
+  String get setBkOpenFile => '백업 파일 열기';
 
   @override
-  String get setBkArchivePath => 'Path to .parabola-backup archive';
+  String get setBkArchivePath => '.parabola-backup 아카이브 경로';
 
   @override
-  String get setBkInspect => 'Inspect Backup';
+  String get setBkInspect => '백업 검사';
 
   @override
-  String get setBkVerifying =>
-      'Verifying BLAKE3 checksum & archive structure...';
+  String get setBkVerifying => 'BLAKE3 체크섬 및 아카이브 구조 확인 중...';
 
   @override
-  String get setBkDecrypting => 'Decrypting and verifying encrypted backup...';
+  String get setBkDecrypting => '암호화된 백업 복호화 및 확인 중...';
 
   @override
-  String get setBkVerified => 'Verified Vault Backup';
+  String get setBkVerified => 'Vault 백업 확인됨';
 
   @override
-  String get setBkStrategy => 'Restore Strategy';
+  String get setBkStrategy => '복원 전략';
 
   @override
-  String get setBkMerge => 'Merge (Safe)';
+  String get setBkMerge => '병합 (안전함)';
 
   @override
-  String get setBkReplace => 'Replace All (Snapshots First)';
+  String get setBkReplace => '모두 교체 (스냅샷 우선)';
 
   @override
-  String get setBkMergeSub =>
-      'Keeps your existing Cases & custom themes and merges non-colliding entries from the backup.';
+  String get setBkMergeSub => '기존 사례와 커스텀 테마를 유지하고 백업의 충돌하지 않는 항목을 병합합니다.';
 
   @override
   String get setBkReplaceSub =>
-      'Saves a local pre-restore safety snapshot first, then replaces your Vault with the backup contents.';
+      '로컬 사전 복원 안전 스냅샷을 먼저 저장한 후, 백업 내용으로 Vault를 교체합니다.';
 
   @override
-  String get setBkRestoreVault => 'Restore Vault';
+  String get setBkRestoreVault => '금고 복원';
 
   @override
-  String get setBkCreatingSnapshot => 'Creating local Vault snapshot...';
+  String get setBkCreatingSnapshot => '로컬 금고 스냅샷 생성 중...';
 
   @override
-  String get setBkSnapshotFailed => 'Snapshot failed';
+  String get setBkSnapshotFailed => '스냅샷 실패';
 
   @override
-  String get setBkUploadingIcloud => 'Uploading Vault backup to iCloud...';
+  String get setBkUploadingIcloud => 'iCloud에 금고 백업 업로드 중...';
 
   @override
-  String get setBkIcloudUnavailable => 'iCloud backup unavailable';
+  String get setBkIcloudUnavailable => 'iCloud 백업 사용 불가';
 
   @override
-  String get setBkBackedUpIcloud => 'Backed up Vault to Apple iCloud.';
+  String get setBkBackedUpIcloud => 'Apple iCloud에 금고 백업 완료.';
 
   @override
-  String get setBkSetDriveFolder => 'Set Google Drive Sync Folder';
+  String get setBkSetDriveFolder => 'Google Drive 동기화 폴더 설정';
 
   @override
-  String get setBkDriveFolderPath => 'Local Google Drive / Sync Directory Path';
+  String get setBkDriveFolderPath => '로컬 Google Drive / 동기화 디렉터리 경로';
 
   @override
-  String get setBkLinkFolder => 'Link Folder';
+  String get setBkLinkFolder => '폴더 연결';
 
   @override
-  String get setBkWritingFolder => 'Writing backup to Drive sync folder...';
+  String get setBkWritingFolder => 'Drive 동기화 폴더에 백업 작성 중...';
 
   @override
-  String get setBkFolderSyncFailed => 'Folder sync failed';
+  String get setBkFolderSyncFailed => '폴더 동기화 실패';
 
   @override
-  String get setBkSavedSaf =>
-      'Saved backup to Android Storage Access Framework folder.';
+  String get setBkSavedSaf => 'Android 저장소 접근 프레임워크 폴더에 백업 저장됨.';
 
   @override
   String get setBkEnterClientId =>
-      'Enter your Google OAuth 2.0 Client ID or use \"Paste OAuth Token\" / Sync Folder.';
+      'Google OAuth 2.0 클라이언트 ID를 입력하거나 \"OAuth 토큰 붙여넣기\" / 동기화 폴더를 사용하세요.';
 
   @override
-  String get setBkWaitingGoogle =>
-      'Waiting for Google Drive browser authorization...';
+  String get setBkWaitingGoogle => 'Google Drive 브라우저 인증 대기 중...';
 
   @override
-  String get setBkGoogleSignInFailed => 'Google Drive sign-in failed';
+  String get setBkGoogleSignInFailed => 'Google Drive 로그인 실패';
 
   @override
-  String get setBkGoogleConnected =>
-      'Connected Google Drive via OAuth 2.0 PKCE.';
+  String get setBkGoogleConnected => 'OAuth 2.0 PKCE로 Google Drive 연결됨.';
 
   @override
-  String get setBkPasteTokenTitle => 'Paste Google Drive OAuth Access Token';
+  String get setBkPasteTokenTitle => 'Google Drive OAuth 액세스 토큰 붙여넣기';
 
   @override
-  String get setBkBearerToken => 'Bearer Access Token (ya29...)';
+  String get setBkBearerToken => 'Bearer 액세스 토큰 (ya29...)';
 
   @override
-  String get setBkConnect => 'Connect';
+  String get setBkConnect => '연결';
 
   @override
-  String get setBkTokenConnected => 'Connected Google Drive session token.';
+  String get setBkTokenConnected => 'Google Drive 세션 토큰 연결됨.';
 
   @override
-  String get setBkUploadingDrive => 'Uploading Vault backup to Google Drive...';
+  String get setBkUploadingDrive => 'Google Drive에 금고 백업 업로드 중...';
 
   @override
-  String get setBkDriveUploadFailed => 'Google Drive upload failed';
+  String get setBkDriveUploadFailed => 'Google Drive 업로드 실패';
 
   @override
   String get setBkInventory => 'PARABOLA VAULT INVENTORY';
 
   @override
-  String get setBkIncludes =>
-      'Includes cases, charts, themes, tradition lenses, wallpapers & custom Knowledgebase entries.';
+  String get setBkIncludes => '사례, 차트, 테마, 전통 렌즈, 배경화면 및 맞춤 지식베이스 항목 포함.';
 
   @override
-  String get setBkIncludeMedia => 'Include Case Media Attachments';
+  String get setBkIncludeMedia => '사례 미디어 첨부파일 포함';
 
   @override
-  String get setBkIncludeMediaSub =>
-      'Turn off for fast chart/theme-only archives.';
+  String get setBkIncludeMediaSub => '빠른 차트/테마 전용 아카이브를 위해 끄기.';
 
   @override
-  String get setBkOfflineHeader => 'OFFLINE MANUAL FILE BACKUP';
+  String get setBkOfflineHeader => '오프라인 수동 파일 백업';
 
   @override
   String get setBkOfflineIntro =>
-      'Export your entire Vault—Cases, charts, notes, ZR logs, custom themes, pattern watches, and optional media—to a single BLAKE3-verified .parabola-backup file with zero cloud account required.';
+      '전체 금고—사례, 차트, 메모, ZR 로그, 맞춤 테마, 패턴 감시, 선택적 미디어—를 단일 BLAKE3 검증 .parabola-backup 파일로 내보내기, 클라우드 계정 불필요.';
 
   @override
-  String get setBkExportFile => 'Export Backup to File';
+  String get setBkExportFile => '파일로 백업 내보내기';
 
   @override
-  String get setBkRestoreFile => 'Restore from File';
+  String get setBkRestoreFile => '파일에서 복원';
 
   @override
-  String get setBkQuickSnapshot => 'Quick Local Snapshot';
+  String get setBkQuickSnapshot => '빠른 로컬 스냅샷';
 
   @override
-  String get setBkLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setBkLanTitle => 'LAN 동기화 및 무제한 기기 페어링';
 
   @override
   String get setBkNoSnapshots =>
-      'No local snapshots yet. Tap \"Export Backup to File\" or \"Quick Local Snapshot\".';
+      '아직 로컬 스냅샷이 없습니다. \"파일로 백업 내보내기\" 또는 \"빠른 로컬 스냅샷\"을 탭하세요.';
 
   @override
-  String get setBkRestore => 'Restore';
+  String get setBkRestore => '복원';
 
   @override
-  String get setBkShare => 'Share';
+  String get setBkShare => '공유';
 
   @override
-  String get setBkDeleteSnapshotTitle => 'Delete Local Snapshot?';
+  String get setBkDeleteSnapshotTitle => '로컬 스냅샷 삭제하시겠습니까?';
 
   @override
-  String get setBkDeletePermanently => 'Delete Permanently';
+  String get setBkDeletePermanently => '영구 삭제';
 
   @override
-  String get setBkDelete => 'Delete';
+  String get setBkDelete => '삭제';
 
   @override
   String get setBkIcloudHeader => 'APPLE ICLOUD DRIVE';
 
   @override
-  String get setBkAvailable => 'Available';
+  String get setBkAvailable => '사용 가능';
 
   @override
-  String get setBkPickerFallback => 'Picker Fallback';
+  String get setBkPickerFallback => '선택기 대체';
 
   @override
-  String get setBkAppleOrFolder => 'Apple Devices / Sync Folder';
+  String get setBkAppleOrFolder => 'Apple 기기 / 동기화 폴더';
 
   @override
   String get setBkIcloudNoEntitlement =>
-      'On iOS/macOS without a provisioned iCloud entitlement, backing up opens the native Files / iCloud Drive Save sheet directly.';
+      'iOS/macOS에서 프로비저닝된 iCloud 권한이 없는 경우 백업 시 기본 파일/iCloud Drive 저장 시트가 직접 열립니다.';
 
   @override
   String get setBkIcloudNonApple =>
-      'On non-Apple OSes you can mirror backups to an exported .parabola-backup file or configure PARABOLA_ICLOUD_DIR, then restore seamlessly on iOS/macOS.';
+      '비 Apple OS에서는 내보낸 .parabola-backup 파일에 백업을 미러링하거나 PARABOLA_ICLOUD_DIR을 구성한 후 iOS/macOS에서 원활하게 복원할 수 있습니다.';
 
   @override
-  String get setBkPreferIcloud => 'Prefer iCloud as Auto-Backup Destination';
+  String get setBkPreferIcloud => '자동 백업 대상으로 iCloud 우선 사용';
 
   @override
-  String get setBkBackupIcloudNow => 'Back Up Vault to iCloud Now';
+  String get setBkBackupIcloudNow => '지금 iCloud에 볼트 백업';
 
   @override
-  String get setBkNoIcloud => 'No iCloud backups listed yet.';
+  String get setBkNoIcloud => '아직 나열된 iCloud 백업이 없습니다.';
 
   @override
-  String get setBkDownloadRestore => 'Download & Restore';
+  String get setBkDownloadRestore => '다운로드 및 복원';
 
   @override
-  String get setBkDeleteIcloud => 'Delete iCloud Archive';
+  String get setBkDeleteIcloud => 'iCloud 아카이브 삭제';
 
   @override
-  String get setBkDeleteIcloudTitle => 'Delete iCloud Archive?';
+  String get setBkDeleteIcloudTitle => 'iCloud 아카이브를 삭제하시겠습니까?';
 
   @override
-  String get setBkSyncFolderHeader =>
-      'SYNC FOLDER (SAF / NEXTCLOUD / DRIVE — FOSS)';
+  String get setBkSyncFolderHeader => '동기화 폴더 (SAF / NEXTCLOUD / DRIVE — FOSS)';
 
   @override
   String get setBkSafSub =>
-      'Uses standard Android Storage Access Framework (F-Droid compliant). Select \"My Drive\" in Google Drive or any cloud provider folder.';
+      '표준 Android 저장소 접근 프레임워크를 사용합니다(F-Droid 준수). Google Drive에서 \"내 드라이브\" 또는 다른 클라우드 제공업체 폴더를 선택하세요.';
 
   @override
   String get setBkDesktopFolderSub =>
-      'Works automatically with Google Drive for Desktop, Nextcloud, Syncthing, or any synced directory.';
+      'Google Drive for Desktop, Nextcloud, Syncthing 또는 모든 동기화 디렉터리와 자동으로 작동합니다.';
 
   @override
-  String get setBkChooseFolder => 'Choose Drive / Sync Folder';
+  String get setBkChooseFolder => '드라이브/동기화 폴더 선택';
 
   @override
-  String get setBkSyncNow => 'Sync to Folder Now';
+  String get setBkSyncNow => '지금 폴더에 동기화';
 
   @override
-  String get setBkGdriveHeader => 'DIRECT GOOGLE DRIVE API (OAUTH 2.0 PKCE)';
+  String get setBkGdriveHeader => '직접 Google Drive API (OAuth 2.0 PKCE)';
 
   @override
-  String get setBkConnected => 'Connected';
+  String get setBkConnected => '연결됨';
 
   @override
-  String get setBkDisconnected => 'Disconnected';
+  String get setBkDisconnected => '연결 해제됨';
 
   @override
-  String get setBkClientId => 'Google OAuth 2.0 Client ID (Desktop / Loopback)';
+  String get setBkClientId => 'Google OAuth 2.0 클라이언트 ID (데스크톱 / 루프백)';
 
   @override
-  String get setBkAppData => 'Use Hidden App Data Folder (drive.appdata)';
+  String get setBkAppData => '숨겨진 앱 데이터 폴더 사용 (drive.appdata)';
 
   @override
   String get setBkAppDataSub =>
-      'Off = stores inside visible \"PARABOLA Backups\" Drive folder (drive.file).';
+      '끔 = 표시되는 \"PARABOLA Backups\" 드라이브 폴더에 저장 (drive.file).';
 
   @override
-  String get setBkConnectDrive => 'Connect Google Drive';
+  String get setBkConnectDrive => 'Google Drive 연결';
 
   @override
-  String get setBkPasteToken => 'Paste OAuth Token';
+  String get setBkPasteToken => 'OAuth 토큰 붙여넣기';
 
   @override
-  String get setBkUploadDrive => 'Upload Vault to Google Drive';
+  String get setBkUploadDrive => '볼트를 Google Drive에 업로드';
 
   @override
-  String get setBkRefreshList => 'Refresh List';
+  String get setBkRefreshList => '목록 새로고침';
 
   @override
-  String get setBkDisconnect => 'Disconnect';
+  String get setBkDisconnect => '연결 해제';
 
   @override
-  String get setBkNoRemote => 'No remote backups found yet.';
+  String get setBkNoRemote => '아직 원격 백업이 없습니다.';
 
   @override
-  String get setBkDeleteRemote => 'Delete Remote Backup';
+  String get setBkDeleteRemote => '원격 백업 삭제';
 
   @override
-  String get setBkDeleteRemoteTitle => 'Delete Remote Backup?';
+  String get setBkDeleteRemoteTitle => '원격 백업을 삭제하시겠습니까?';
 
   @override
-  String get setBkKindCase => 'CASE';
+  String get setBkKindCase => '사례';
 
   @override
-  String get setBkKindChart => 'CHART';
+  String get setBkKindChart => '차트';
 
   @override
-  String get setBkKindRevision => 'REVISION';
+  String get setBkKindRevision => '수정본';
 
   @override
-  String get setBkKindNote => 'NOTE';
+  String get setBkKindNote => '메모';
 
   @override
   String get setBkKindZr => 'ZR';
 
   @override
-  String get setBkKindMedia => 'MEDIA';
+  String get setBkKindMedia => '미디어';
 
   @override
-  String get setBkPurgeFailed => 'Purge failed';
+  String get setBkPurgeFailed => '정리 실패';
 
   @override
-  String get setBkEmptyBinTitle => 'Empty Recovery Bin permanently?';
+  String get setBkEmptyBinTitle => '복구 휴지통을 영구적으로 비우시겠습니까?';
 
   @override
-  String get setBkEmptyPermanently => 'Empty Permanently';
+  String get setBkEmptyPermanently => '영구적으로 비우기';
 
   @override
-  String get setBkEmptyBinFailed => 'Empty Bin failed';
+  String get setBkEmptyBinFailed => '휴지통 비우기 실패';
 
   @override
-  String get setBkBinTitle => 'Vault Recovery Bin';
+  String get setBkBinTitle => '볼트 복구 휴지통';
 
   @override
-  String get setBkEmptyBin => 'Empty Bin';
+  String get setBkEmptyBin => '휴지통 비우기';
 
   @override
   String get setBkBinIntro =>
-      'Deleted cases, charts, notes, ZR pages, and media are moved here instead of being erased. Overwritten charts also keep up to 50 automatic prior revisions.';
+      '삭제된 사례, 차트, 메모, ZR 페이지, 미디어는 삭제 대신 이곳으로 이동됩니다. 덮어쓴 차트는 최대 50개의 자동 이전 버전도 유지합니다.';
 
   @override
-  String get setBkBinEmpty => 'Recovery Bin is Empty';
+  String get setBkBinEmpty => '복구함이 비어 있습니다';
 
   @override
-  String get setBkBinEmptySub =>
-      'Deleted charts, notes, and pre-overwrite chart revisions will appear here automatically.';
+  String get setBkBinEmptySub => '삭제된 차트, 메모, 덮어쓰기 전 차트 버전이 여기에 자동으로 나타납니다.';
 
   @override
-  String get setBkPriorRevision => 'Prior revision snapshot';
+  String get setBkPriorRevision => '이전 버전 스냅샷';
 
   @override
-  String get setBkSoftDeleted => 'Soft-deleted';
+  String get setBkSoftDeleted => '소프트 삭제됨';
 
   @override
-  String get setBkPurge => 'Purge';
+  String get setBkPurge => '완전 삭제';
 
   @override
-  String get setBkTitle => 'BACKUP & CLOUD SYNC';
+  String get setBkTitle => '백업 및 클라우드 동기화';
 
   @override
-  String get setBkTabManual => 'Manual File';
+  String get setBkTabManual => '수동 파일';
 
   @override
-  String get setBkTabSyncFolder => 'Sync Folder';
+  String get setBkTabSyncFolder => '동기화 폴더';
 
   @override
-  String get setBkRecoveryBin => 'Recovery Bin';
+  String get setBkRecoveryBin => '복구함';
 
   @override
-  String get setBkPlatformLock => 'Platform Lock';
+  String get setBkPlatformLock => '플랫폼 잠금';
 
   @override
-  String get setBkUnencrypted => 'Unencrypted (Plaintext Vault)';
+  String get setBkUnencrypted => '암호화되지 않음 (일반 텍스트 볼트)';
 
   @override
-  String get setBkCustomPassphrase =>
-      'Custom Passphrase (Argon2id + XChaCha20)';
+  String get setBkCustomPassphrase => '사용자 지정 비밀번호 (Argon2id + XChaCha20)';
 
   @override
-  String get setBkSecurityHeader => 'VAULT ENCRYPTION & SECURITY';
+  String get setBkSecurityHeader => '볼트 암호화 및 보안';
 
   @override
-  String get setBkUnlocked => 'UNLOCKED';
+  String get setBkUnlocked => '잠금 해제됨';
 
   @override
-  String get setBkLocked => 'LOCKED';
+  String get setBkLocked => '잠금됨';
 
   @override
-  String get setBkOff => 'OFF';
+  String get setBkOff => '끔';
 
   @override
   String get setBkEncryptPassphraseOnly =>
-      'Encrypt the full Vault using a custom passphrase (Argon2id + XChaCha20-Poly1305), or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+      '사용자 지정 비밀번호 (Argon2id + XChaCha20-Poly1305)로 볼트 전체를 암호화하거나, 모든 작업 공간 내 개별 사례, 차트, 메모, 계산, ZR 페이지, 미디어를 암호화하세요.';
 
   @override
-  String get setBkEnableEncryption => 'Enable Vault Encryption';
+  String get setBkEnableEncryption => '볼트 암호화 사용';
 
   @override
-  String get setBkLockNow => 'Lock Vault Now';
+  String get setBkLockNow => '볼트 지금 잠그기';
 
   @override
-  String get setBkChangePassphrase => 'Change Passphrase / Mode';
+  String get setBkChangePassphrase => '비밀번호 / 모드 변경';
 
   @override
-  String get setBkDisableEncryption => 'Disable Encryption';
+  String get setBkDisableEncryption => '암호화 사용 안 함';
 
   @override
-  String get setBkLock => 'Lock';
+  String get setBkLock => '잠금';
 
   @override
-  String get setBkUnlock => 'Unlock';
+  String get setBkUnlock => '잠금 해제';
 
   @override
-  String get setBkArchiveHeader =>
-      'ARCHIVE ENCRYPTION & SELECTIVE BACKUP SCOPE';
+  String get setBkArchiveHeader => '아카이브 암호화 및 선택적 백업 범위';
 
   @override
-  String get setBkEncryptBackups =>
-      'Encrypt Created Backups (.parabola-backup)';
+  String get setBkEncryptBackups => '생성된 백업 암호화 (.parabola-backup)';
 
   @override
   String get setBkEncryptBackupsSub =>
-      'Seals archive contents with XChaCha20-Poly1305 and strips plaintext case titles.';
+      'XChaCha20-Poly1305로 아카이브 내용을 밀봉하고 일반 텍스트 사례 제목을 제거합니다.';
 
   @override
-  String get setBkUseVaultKey => 'Use Vault Key';
+  String get setBkUseVaultKey => '볼트 키 사용';
 
   @override
-  String get setBkBackupPassphrase => 'Backup Passphrase';
+  String get setBkBackupPassphrase => '백업 비밀번호';
 
   @override
-  String get setBkChange => 'Change';
+  String get setBkChange => '변경';
 
   @override
-  String get setBkSelective =>
-      'Selective Backup (Specific Cases, Charts, Notes or ZR)';
+  String get setBkSelective => '선택적 백업 (특정 사례, 차트, 메모 또는 ZR)';
 
   @override
-  String get setBkFullVault => 'Currently backing up the complete Vault.';
+  String get setBkFullVault => '현재 볼트 전체를 백업 중입니다.';
 
   @override
-  String get setBkIncludeThemes =>
-      'Include UI themes, knowledge & pattern watches';
+  String get setBkIncludeThemes => 'UI 테마, 지식 및 패턴 워치 포함';
 
   @override
-  String get setBkNoUnlockedCases =>
-      'No unlocked cases available for selection.';
+  String get setBkNoUnlockedCases => '선택 가능한 잠금 해제된 사례가 없습니다.';
 
   @override
-  String get setBkUnlockToSelect =>
-      'Unlock case to select individual charts/notes/ZR pages.';
+  String get setBkUnlockToSelect => '개별 차트/메모/ZR 페이지를 선택하려면 사례 잠금을 해제하세요.';
 
   @override
   String get setBkSelectAtLeastOne =>
-      'Select at least one case, chart, note, or ZR page for selective backup (or turn off Selective Backup).';
+      '선택적 백업을 위해 최소 하나의 사례, 차트, 메모 또는 ZR 페이지를 선택하세요 (또는 선택적 백업을 끄세요).';
 
   @override
-  String get setBkAuthEncrypt =>
-      'Authenticate to encrypt this PARABOLA backup archive';
+  String get setBkAuthEncrypt => '이 PARABOLA 백업 아카이브를 암호화하려면 인증하세요';
 
   @override
-  String get setBkDeviceLockCancelled =>
-      'Device lock authentication was cancelled.';
+  String get setBkDeviceLockCancelled => '기기 잠금 인증이 취소되었습니다.';
 
   @override
-  String get setBkPassphrase => 'Passphrase';
+  String get setBkPassphrase => '비밀번호';
 
   @override
-  String get setBkUsePassphrase => 'Use Passphrase';
+  String get setBkUsePassphrase => '패스프레이즈 사용';
 
   @override
-  String get setBkUnlockEncrypted => 'Unlock Encrypted Backup';
+  String get setBkUnlockEncrypted => '암호화된 백업 잠금 해제';
 
   @override
-  String get setBkDecryptArchive => 'Decrypt Archive';
+  String get setBkDecryptArchive => '아카이브 복호화';
 
   @override
-  String get setBkDecryptReason => 'Decrypt PARABOLA backup archive';
+  String get setBkDecryptReason => 'PARABOLA 백업 아카이브 복호화';
 
   @override
-  String get setBkDeviceAuthWasCancelled =>
-      'Device authentication was cancelled.';
+  String get setBkDeviceAuthWasCancelled => '기기 인증이 취소되었습니다.';
 
   @override
-  String get setBkBindReason =>
-      'Bind PARABOLA Vault encryption key to your device lock';
+  String get setBkBindReason => 'PARABOLA Vault 암호화 키를 기기 잠금에 연결';
 
   @override
-  String get setBkDeviceAuthCancelled => 'Device authentication cancelled.';
+  String get setBkDeviceAuthCancelled => '기기 인증 취소됨.';
 
   @override
-  String get setBkEncrypting => 'Encrypting PARABOLA Vault at rest...';
+  String get setBkEncrypting => 'PARABOLA Vault 암호화 중...';
 
   @override
-  String get setBkEncryptionEnabled => 'Full-Vault encryption enabled.';
+  String get setBkEncryptionEnabled => '전체 Vault 암호화 사용 설정됨.';
 
   @override
-  String get setBkUpdatingPolicy => 'Updating Vault passphrase & policy...';
+  String get setBkUpdatingPolicy => 'Vault 패스프레이즈 및 정책 업데이트 중...';
 
   @override
-  String get setBkUpdatedSecurity => 'Updated Vault security settings.';
+  String get setBkUpdatedSecurity => 'Vault 보안 설정 업데이트됨.';
 
   @override
-  String get setBkPassphraseRequired =>
-      'Vault passphrase is required to decrypt.';
+  String get setBkPassphraseRequired => '복호화하려면 Vault 패스프레이즈가 필요합니다.';
 
   @override
-  String get setBkVerifyDisable =>
-      'Verify device lock to disable Vault encryption';
+  String get setBkVerifyDisable => 'Vault 암호화 해제하려면 기기 잠금 인증';
 
   @override
-  String get setBkStillEncrypted =>
-      'Device authentication cancelled; Vault remains encrypted.';
+  String get setBkStillEncrypted => '기기 인증 취소됨; Vault는 계속 암호화된 상태입니다.';
 
   @override
-  String get setBkNoKeyring =>
-      'No Linux Keyring key found and Vault session is locked.';
+  String get setBkNoKeyring => 'Linux Keyring 키를 찾을 수 없고 Vault 세션이 잠겨 있습니다.';
 
   @override
-  String get setBkDecryptingFiles =>
-      'Verifying & decrypting Vault files to plaintext...';
+  String get setBkDecryptingFiles => 'Vault 파일을 평문으로 확인 및 복호화 중...';
 
   @override
-  String get setBkEncryptionDisabled => 'Disabled Vault encryption.';
+  String get setBkEncryptionDisabled => 'Vault 암호화 사용 중지됨.';
 
   @override
-  String get setBkItemPassphrase => 'Item Passphrase';
+  String get setBkItemPassphrase => '아이템 패스프레이즈';
 
   @override
   String chartPhotoOf(String title) {
-    return 'Photo: $title';
+    return '사진: $title';
   }
 
   @override
-  String get chartGoDeeper => 'Go deeper';
+  String get chartGoDeeper => '더 알아보기';
 
   @override
-  String get chartFullArticle => 'Full article';
+  String get chartFullArticle => '전체 기사';
 
   @override
   String chartHouseOrdinal(String ordinal) {
-    return '$ordinal house';
+    return '$ordinal 하우스';
   }
 
   @override
-  String get chartRetrogradeWord => 'retrograde';
+  String get chartRetrogradeWord => '역행';
 
   @override
-  String get chartWhatItMeans => 'What it means';
+  String get chartWhatItMeans => '의미하는 바';
 
   @override
-  String get chartInThisChart => 'In this chart';
+  String get chartInThisChart => '이 차트에서';
 
   @override
   String chartInSign(String sign) {
-    return 'In $sign';
+    return '$sign에 위치';
   }
 
   @override
   String chartInHouseOrdinal(String ordinal) {
-    return 'In the $ordinal house';
+    return '$ordinal 하우스에 위치';
   }
 
   @override
-  String get chartJaiminiKaraka => 'Jaimini karaka';
+  String get chartJaiminiKaraka => '자이미니 카라카';
 
   @override
   String chartBodyAspectsIntro(String body) {
-    return 'How $body works with other bodies here, tightest first.';
+    return '$body가 다른 천체와 작용하는 방식, 가장 밀접한 것부터.';
   }
 
   @override
   String chartDignityDomicile(String body) {
-    return '$body is at home here (domicile): its nature flows freely.';
+    return '$body는 여기서 본궁(domicile)에 있습니다: 본성이 자유롭게 흐릅니다.';
   }
 
   @override
   String chartDignityExaltation(String body) {
-    return '$body is exalted here: honoured and at its best.';
+    return '$body는 여기서 고귀함(exaltation)에 있습니다: 존중받으며 최상의 상태입니다.';
   }
 
   @override
   String chartDignityDetriment(String body) {
-    return '$body is in detriment here: working against the sign\'s grain.';
+    return '$body는 여기서 쇠약(detriment) 상태입니다: 별자리의 성질에 반하여 작용합니다.';
   }
 
   @override
   String chartDignityFall(String body) {
-    return '$body is in fall here: its expression is muted.';
+    return '$body는 여기서 몰락(fall) 상태입니다: 표현력이 약화됩니다.';
   }
 
   @override
   String chartDignityPeregrine(String body, String sign, String ruler) {
-    return '$body acts through $sign\'s style, guided by its ruler $ruler.';
+    return '$body는 $sign의 스타일을 통해 작용하며, 주관 행성 $ruler의 안내를 받습니다.';
   }
 
   @override
-  String get chartElementFire => 'Fire';
+  String get chartElementFire => '불';
 
   @override
-  String get chartElementEarth => 'Earth';
+  String get chartElementEarth => '흙';
 
   @override
-  String get chartElementAir => 'Air';
+  String get chartElementAir => '바람';
 
   @override
-  String get chartElementWater => 'Water';
+  String get chartElementWater => '물';
 
   @override
-  String get chartModalityCardinal => 'Cardinal';
+  String get chartModalityCardinal => '활동궁';
 
   @override
-  String get chartModalityFixed => 'Fixed';
+  String get chartModalityFixed => '고정궁';
 
   @override
-  String get chartModalityMutable => 'Mutable';
+  String get chartModalityMutable => '가변';
 
   @override
   String chartRuledBy(String ruler) {
-    return 'ruled by $ruler';
+    return '$ruler 지배';
   }
 
   @override
   String chartRuledByModern(String ruler, String modern) {
-    return 'ruled by $ruler (modern: $modern)';
+    return '$ruler 지배 (현대: $modern)';
   }
 
   @override
-  String get chartArticleUnavailable => 'This article is not available.';
+  String get chartArticleUnavailable => '이 문서는 사용할 수 없습니다.';
 
   @override
-  String get chartKeyIdeas => 'Key ideas';
+  String get chartKeyIdeas => '핵심 아이디어';
 
   @override
-  String get chartTagEmpty => 'Nothing else is filed under this tag yet.';
+  String get chartTagEmpty => '이 태그에 분류된 항목이 아직 없습니다.';
 
   @override
-  String get chartTagArticles => 'Articles that mention it:';
+  String get chartTagArticles => '언급된 글:';
 
   @override
   String get caseWsActionZr => 'ZR';
 
   @override
-  String get chartCustomizeLenses => 'Customize Lenses';
+  String get chartCustomizeLenses => '렌즈 사용자 지정';
 
   @override
   String get chartNoLensNotes =>
-      'No notes match active tradition lenses. Tap \"Customize Lenses\" to enable more.';
+      '활성 전통 렌즈와 일치하는 메모가 없습니다. \"렌즈 사용자 지정\"을 탭하여 더 많은 항목을 활성화하세요.';
 
   @override
-  String get chartOpenArticle => 'Open Article';
+  String get chartOpenArticle => '글 열기';
 
   @override
   String chartOrbValue(String deg) {
-    return 'Orb $deg°';
+    return '오브 $deg°';
   }
 
   @override
-  String get chartKbLinks => 'KNOWLEDGEBASE LINKS';
+  String get chartKbLinks => '지식베이스 링크';
 
   @override
-  String get chartTransitContextFallback =>
-      'Astronomical transit geometry & ephemeris context';
+  String get chartTransitContextFallback => '천문학적 통과 기하학 및 천문력 맥락';
 
   @override
   String toolAcgKbLink(Object slug) {
-    return 'Knowledgebase Link: $slug';
+    return '지식베이스 링크: $slug';
   }
 
   @override
-  String get toolAcgAstrocartography => 'Astrocartography';
+  String get toolAcgAstrocartography => '별자리지도';
 
   @override
   String toolAcgOrb(Object deg) {
-    return 'Orb $deg°';
+    return '오브 $deg°';
   }
 
   @override
   String toolAcgCitiesTab(Object count) {
-    return 'Cities ($count)';
+    return '도시 ($count)';
   }
 
   @override
   String toolAcgParansTab(Object count) {
-    return 'Parans ($count)';
+    return '파란스 ($count)';
   }
 
   @override
   String toolAcgLinesTab(Object count) {
-    return 'Lines ($count)';
+    return '라인 ($count)';
   }
 
   @override
   String toolAcgNear(Object place) {
-    return 'near $place';
+    return '$place 근처';
   }
 
   @override
   String toolAcgBand(Object band) {
-    return 'Band: $band';
+    return '대역: $band';
   }
 
   @override
-  String get toolAcgZenith => 'Zenith';
+  String get toolAcgZenith => '천정';
 
   @override
   String toolAcgAngleExplainer(Object angle) {
-    return '$angle Explainer';
+    return '$angle 설명';
   }
 
   @override
   String get toolAcgFailedToComputeAstrocartographyLines =>
-      'Failed to compute astrocartography lines.';
+      '별자리지도 라인을 계산하지 못했습니다.';
 
   @override
-  String get toolAcgAstronomicalMechanics => 'Astronomical Mechanics';
+  String get toolAcgAstronomicalMechanics => '천문 역학';
 
   @override
-  String get toolAcgAstrologicalInterpretation => 'Astrological Interpretation';
+  String get toolAcgAstrologicalInterpretation => '점성학적 해석';
 
   @override
   String get toolAcgFullLongFormEssaysAndRelocatedChartCaseStudi =>
-      'Full long-form essays and relocated chart case studies will link directly to this URI once the compiled PARABOLA Knowledgebase is bundled.';
+      '전체 장문의 에세이와 재배치 차트 사례 연구는 컴파일된 PARABOLA 지식베이스가 번들링되면 이 URI에 직접 연결됩니다.';
 
   @override
-  String get toolAcgChooseBodies => 'Choose Bodies';
+  String get toolAcgChooseBodies => '천체 선택';
 
   @override
-  String get toolAcgBodiesOnTheMap => 'Bodies on the map';
+  String get toolAcgBodiesOnTheMap => '지도 위의 천체';
 
   @override
-  String get toolAcgCast3dGlobeToWideDisplay => 'Cast 3D Globe to Wide Display';
+  String get toolAcgCast3dGlobeToWideDisplay => '3D 지구본을 광역 디스플레이에 투사';
 
   @override
-  String get toolAcgExportAcgReport => 'Export ACG Report';
+  String get toolAcgExportAcgReport => 'ACG 보고서 내보내기';
 
   @override
-  String get toolAcgRecomputeLinesParans => 'Recompute Lines & Parans';
+  String get toolAcgRecomputeLinesParans => '라인 및 파란스 재계산';
 
   @override
   String get toolAcgInteractive3dSphericalGlobeHoverClickLinesOr =>
-      'Interactive 3D Spherical Globe • Hover & Click Lines or Parans';
+      '대화형 3D 구형 지구본 • 호버 및 클릭 라인 또는 파란스';
 
   @override
   String get toolAcg2dEquirectangularMapGlobalLatitudeBands =>
-      '2D Equirectangular Map • Global Latitude Bands';
+      '2D 적도 원통도법 지도 • 전 세계 위도 대역';
 
   @override
-  String get toolAcgMore => 'More';
+  String get toolAcgMore => '더보기';
 
   @override
   String get toolAcgOpenOrComputeANatalChartFirstToProjectPlanet =>
-      'Open or compute a natal chart first to project planetary lines, Parans, and zeniths onto the 3D globe.';
+      '행성 라인, 파란스, 천정을 3D 지구본에 투사하려면 먼저 출생 차트를 열거나 계산하세요.';
 
   @override
-  String get toolAcg3dGlobe => '3D GLOBE';
+  String get toolAcg3dGlobe => '3D 지구본';
 
   @override
-  String get toolAcg2dMap => '2D MAP';
+  String get toolAcg2dMap => '2D 지도';
 
   @override
-  String get toolAcgAllPlanets => 'All Planets';
+  String get toolAcgAllPlanets => '모든 행성';
 
   @override
-  String get toolAcgZoomInOrMouseWheelPinch =>
-      'Zoom In (or mouse wheel / pinch)';
+  String get toolAcgZoomInOrMouseWheelPinch => '확대 (마우스 휠 / 핀치)';
 
   @override
-  String get toolAcgZoomOut => 'Zoom Out';
+  String get toolAcgZoomOut => '축소';
 
   @override
-  String get toolAcgCenterGlobeOnBirthLocation =>
-      'Center Globe on Birth Location';
+  String get toolAcgCenterGlobeOnBirthLocation => '출생지 기준으로 지구본 중앙 배치';
 
   @override
-  String get toolAcgPauseAutoSpin => 'Pause Auto-Spin';
+  String get toolAcgPauseAutoSpin => '자동 회전 일시정지';
 
   @override
-  String get toolAcgAutoSpinEarthGlobe => 'Auto-Spin Earth Globe';
+  String get toolAcgAutoSpinEarthGlobe => '지구본 자동 회전';
 
   @override
-  String get toolAcgClickToPin => 'Click to pin';
+  String get toolAcgClickToPin => '클릭하여 고정';
 
   @override
-  String get toolAcgCenterGlobe => 'Center Globe';
+  String get toolAcgCenterGlobe => '지구본 중앙 배치';
 
   @override
-  String get toolAcgFilterCitiesLinesOrLatitudeBands =>
-      'Filter cities, lines, or latitude bands...';
+  String get toolAcgFilterCitiesLinesOrLatitudeBands => '도시, 선, 위도 대역 필터...';
 
   @override
-  String get toolAcgNoCityMarkersWithinOrbFilter =>
-      'No city markers within orb/filter.';
+  String get toolAcgNoCityMarkersWithinOrbFilter => '오브/필터 범위 내 도시 마커 없음.';
 
   @override
-  String get toolAcgNoSphericalParansMatchFilter =>
-      'No spherical parans match filter.';
+  String get toolAcgNoSphericalParansMatchFilter => '필터와 일치하는 구형 파란 없음.';
 
   @override
   String setBkExported(String hash, String dest) {
-    return 'Exported backup (BLAKE3 $hash) to $dest';
+    return '백업 내보내기 (BLAKE3 $hash) → $dest';
   }
 
   @override
   String setBkSnapshotSavedCancelled(String hash) {
-    return 'Local snapshot saved (BLAKE3 $hash); external Save-As cancelled.';
+    return '로컬 스냅샷 저장됨 (BLAKE3 $hash); 외부 저장 취소됨.';
   }
 
   @override
   String setBkSavedSnapshotAt(String path) {
-    return 'Saved snapshot at $path';
+    return '$path에 스냅샷 저장됨';
   }
 
   @override
   String setBkCasesIncluded(String cases) {
-    return 'Cases included: $cases';
+    return '포함된 사례: $cases';
   }
 
   @override
   String setBkRestoring(String mode) {
-    return 'Restoring Vault data ($mode mode)...';
+    return 'Vault 데이터 복원 중 ($mode 모드)...';
   }
 
   @override
   String setBkRestored(String cases, String charts, String kb, String mode) {
-    return 'Restored $cases cases, $charts charts & $kb custom KB entries ($mode mode).';
+    return '복원됨: $cases건 사례, $charts개 차트, $kb개 맞춤 KB 항목 ($mode 모드).';
   }
 
   @override
   String setBkFetchingIcloud(String name) {
-    return 'Fetching \"$name\" from iCloud...';
+    return 'iCloud에서 \"$name\" 가져오는 중...';
   }
 
   @override
   String setBkLinkedFolder(String path) {
-    return 'Linked sync folder: $path';
+    return '연결된 동기화 폴더: $path';
   }
 
   @override
   String setBkUploadedDrive(String name, String hash) {
-    return 'Uploaded $name to Google Drive ($hash).';
+    return 'Google Drive에 \"$name\" 업로드됨 ($hash).';
   }
 
   @override
-  String get setBkVerifiedWord => 'verified';
+  String get setBkVerifiedWord => '확인됨';
 
   @override
   String setBkDownloadingDrive(String name) {
-    return 'Downloading \"$name\" from Google Drive...';
+    return 'Google Drive에서 \"$name\" 다운로드 중...';
   }
 
   @override
   String setBkPillCases(int count) {
-    return '$count Cases';
+    return '$count건 사례';
   }
 
   @override
   String setBkPillCharts(int count) {
-    return '$count Charts';
+    return '$count개 차트';
   }
 
   @override
   String setBkPillNotes(int count) {
-    return '$count Notes';
+    return '$count개 메모';
   }
 
   @override
   String setBkPillMedia(int count) {
-    return '$count Media Files';
+    return '$count개 미디어 파일';
   }
 
   @override
   String setBkPillThemes(String themes, String watches) {
-    return '$themes Themes • $watches Watches';
+    return '$themes개 테마 • $watches개 워치';
   }
 
   @override
   String setBkPillKb(String kb, String notes) {
-    return '$kb Custom KB • $notes KB Notes';
+    return '$kb개 맞춤 KB • $notes개 KB 메모';
   }
 
   @override
   String setBkLastBackup(String time, String provider) {
-    return 'Last backup: $time ($provider)';
+    return '마지막 백업: $time ($provider)';
   }
 
   @override
   String setBkLocalSnapshots(int count) {
-    return 'LOCAL SNAPSHOTS ($count)';
+    return '로컬 스냅샷 ($count)';
   }
 
   @override
   String setBkDeleteSnapshotBody(String name) {
-    return 'Permanently delete backup archive \"$name\"?';
+    return '백업 아카이브 \"$name\"을(를) 영구 삭제하시겠습니까?';
   }
 
   @override
   String setBkIcloudActive(String path) {
-    return 'Private iCloud container active ($path). Backups sync automatically across your signed-in iPhone, iPad, and Mac.';
+    return '개인 iCloud 컨테이너 활성화됨 ($path). 로그인한 iPhone, iPad, Mac 간에 백업이 자동으로 동기화됩니다.';
   }
 
   @override
   String setBkIcloudArchives(int count) {
-    return 'ICLOUD ARCHIVES ($count)';
+    return 'iCloud 아카이브 ($count)';
   }
 
   @override
   String setBkDeleteIcloudBody(String name) {
-    return 'Permanently delete \"$name\" from iCloud Drive?';
+    return 'iCloud Drive에서 \"$name\"을(를) 영구 삭제하시겠습니까?';
   }
 
   @override
   String setBkLinkedFolderLabel(String path) {
-    return 'Linked Folder: $path';
+    return '연결된 폴더: $path';
   }
 
   @override
   String setBkRemoteBackups(int count) {
-    return 'REMOTE GOOGLE DRIVE BACKUPS ($count)';
+    return '원격 Google Drive 백업 ($count)';
   }
 
   @override
   String setBkDeleteRemoteBody(String name) {
-    return 'Permanently delete \"$name\" from Google Drive?';
+    return 'Google Drive에서 \"$name\"을(를) 영구 삭제하시겠습니까?';
   }
 
   @override
   String setBkRestoredItem(String name) {
-    return 'Restored \"$name\" back into the Vault.';
+    return '\"$name\"을(를) Vault에 복원했습니다.';
   }
 
   @override
   String setBkPurgeTitle(String name) {
-    return 'Delete \"$name\" Permanently?';
+    return '\"$name\"을(를) 영구 삭제하시겠습니까?';
   }
 
   @override
   String setBkPurgeBody(String name) {
-    return 'This removes \"$name\" from the Recovery Bin permanently and cannot be undone.';
+    return '이 작업은 \"$name\"을(를) 복구함에서 영구 제거하며 되돌릴 수 없습니다.';
   }
 
   @override
   String setBkEmptyBinBody(int count) {
-    return 'Permanently erase all $count item(s) currently stored in the Recovery Bin? This cannot be undone.';
+    return '복구함에 저장된 모든 $count개 항목을 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.';
   }
 
   @override
   String setBkBinEmptied(int count) {
-    return 'Emptied Recovery Bin ($count item(s)).';
+    return '복원함 비움 ($count개 항목)';
   }
 
   @override
   String setBkCaseLabel(String title) {
-    return 'Case: $title';
+    return '사례: $title';
   }
 
   @override
   String setBkRecoveryBinCount(int count) {
-    return 'Recovery Bin ($count)';
+    return '복원함 ($count)';
   }
 
   @override
   String setBkPlatformPlusPassphrase(String platform) {
-    return '$platform + Custom Passphrase';
+    return '$platform + 사용자 비밀번호';
   }
 
   @override
   String setBkModeAutoLockOff(String mode) {
-    return 'Mode: $mode • Auto-lock: Off';
+    return '모드: $mode • 자동 잠금: 해제';
   }
 
   @override
   String setBkModeAutoLock(String mode, int minutes) {
-    return 'Mode: $mode • Auto-lock: ${minutes}m';
+    return '모드: $mode • 자동 잠금: ${minutes}m';
   }
 
   @override
   String setBkEncryptWithPlatform(String platform) {
-    return 'Encrypt the full Vault using $platform and/or a custom passphrase, or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+    return '$platform 및/또는 사용자 비밀번호로 금고 전체를 암호화하거나, 작업 공간 내 개별 사례, 차트, 메모, 계산, ZR 페이지, 미디어를 선택적으로 암호화할 수 있습니다.';
   }
 
   @override
   String setBkEncryptedItems(int count) {
-    return 'Selectively Encrypted Items ($count)';
+    return '선택적 암호화 항목 ($count)';
   }
 
   @override
-  String get setBkUnlockedInSession => 'Unlocked in session';
+  String get setBkUnlockedInSession => '세션 중 잠금 해제';
 
   @override
-  String get setBkLockedWord => 'Locked';
+  String get setBkLockedWord => '잠금';
 
   @override
   String setBkPassphraseSetHint(String hint) {
-    return 'Passphrase set (hint: $hint)';
+    return '비밀번호 설정됨 (힌트: $hint)';
   }
 
   @override
-  String get setBkPassphraseSetNoHint => 'Passphrase set (no hint)';
+  String get setBkPassphraseSetNoHint => '비밀번호 설정됨 (힌트 없음)';
 
   @override
   String setBkSelectedSummary(
@@ -11828,119 +11605,119 @@ class AppLocalizationsKo extends AppLocalizations {
     String notes,
     String zr,
   ) {
-    return '$cases cases, $charts charts, $notes notes, $zr ZR selected';
+    return '$cases개 사례, $charts개 차트, $notes개 메모, $zr개 ZR 선택됨';
   }
 
   @override
   String setBkDisableFailed(String error) {
-    return 'Could not disable encryption: $error';
+    return '암호화 해제 실패: $error';
   }
 
   @override
   String setBkUnlockItem(String name) {
-    return 'Unlock $name';
+    return '$name 잠금 해제';
   }
 
   @override
   String setBkAuthUnavailable(String name) {
-    return 'Authentication unavailable or cancelled for $name.';
+    return '$name에 대한 인증을 사용할 수 없거나 취소되었습니다.';
   }
 
   @override
   String setBkDecryptingItem(String name) {
-    return 'Decrypting $name...';
+    return '$name 복호화 중...';
   }
 
   @override
   String setBkUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return '잠금 해제 실패: $error';
   }
 
   @override
   String setBkVerifyFailed(String error) {
-    return 'Backup verification failed: $error';
+    return '백업 검증 실패: $error';
   }
 
   @override
   String setBkRestoreFailed(String error) {
-    return 'Restore failed: $error';
+    return '복원 실패: $error';
   }
 
   @override
   String setBkIcloudDownloadFailed(String error) {
-    return 'Could not download iCloud backup: $error';
+    return 'iCloud 백업 다운로드 실패: $error';
   }
 
   @override
   String setBkDriveDownloadFailed(String error) {
-    return 'Google Drive download failed: $error';
+    return 'Google Drive 다운로드 실패: $error';
   }
 
   @override
   String setBkEnableFailed(String error) {
-    return 'Failed enabling Vault encryption: $error';
+    return '금고 암호화 활성화 실패: $error';
   }
 
   @override
   String setBkUpdateFailed(String error) {
-    return 'Update failed: $error';
+    return '업데이트 실패: $error';
   }
 
   @override
   String chartWheelAscAt9(String pos) {
-    return 'Ascendant at 9 o\'clock ($pos)';
+    return 'ASC가 9시 방향 ($pos)';
   }
 
   @override
-  String get chartWheelHouselessDial => 'Houseless dial';
+  String get chartWheelHouselessDial => '하우스 없는 다이얼';
 
   @override
   String chartWheelMcNear12(String pos) {
-    return ', Midheaven near 12 o\'clock ($pos)';
+    return ', MC가 12시 방향 근처 ($pos)';
   }
 
   @override
   String chartWheelSemantic(int count, String angles) {
-    return 'Astrological chart wheel with $count celestial bodies. $angles.';
+    return '$count개 천체가 있는 점성술 차트 휠. $angles.';
   }
 
   @override
-  String get chartWheelAxisAsc => 'Ascendant (9 o\'clock left horizon)';
+  String get chartWheelAxisAsc => 'ASC (왼쪽 지평선, 9시 방향)';
 
   @override
-  String get chartWheelAxisMc => 'Midheaven (top meridian)';
+  String get chartWheelAxisMc => 'MC (상단 자오선)';
 
   @override
-  String get chartWheelAxisDsc => 'Descendant (3 o\'clock right horizon)';
+  String get chartWheelAxisDsc => 'DSC (오른쪽 지평선, 3시 방향)';
 
   @override
-  String get chartWheelAxisIc => 'Imum Coeli (bottom meridian)';
+  String get chartWheelAxisIc => 'IC (하단 자오선)';
 
   @override
-  String get toolHdNoChart => 'The core returned no Human Design chart.';
+  String get toolHdNoChart => '코어에서 휴먼 디자인 차트를 반환하지 않았습니다.';
 
   @override
   String toolHdTitle(Object name) {
-    return 'Human Design · $name';
+    return '휴먼 디자인 · $name';
   }
 
   @override
-  String get toolHdType => 'Type';
+  String get toolHdType => '타입';
 
   @override
-  String get toolHdAuthority => 'Authority';
+  String get toolHdAuthority => '권위';
 
   @override
-  String get toolHdProfile => 'Profile';
+  String get toolHdProfile => '프로필';
 
   @override
-  String get toolHdDefinition => 'Definition';
+  String get toolHdDefinition => '정의';
 
   @override
-  String get toolHdIncarnationCross => 'Incarnation cross';
+  String get toolHdIncarnationCross => '인카네이션 크로스';
 
   @override
-  String get toolHdGates => 'gates';
+  String get toolHdGates => '게이트';
 
   @override
   String toolHdGateLineSemantics(Object gate, Object line) {
@@ -11948,158 +11725,156 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get toolHdPersonalityBirth => 'Personality (birth)';
+  String get toolHdPersonalityBirth => '성격 (출생)';
 
   @override
-  String get toolHdDesignSun88Earlier => 'Design (Sun 88° earlier)';
+  String get toolHdDesignSun88Earlier => '디자인 (태양 88° 이전)';
 
   @override
   String get toolHdHumanDesignIsAModernSynthesisNotATraditional =>
-      'Human Design is a modern synthesis, not a traditional astrological technique.';
+      '휴먼 디자인은 현대적 종합이며, 전통적인 점성술 기법이 아닙니다.';
 
   @override
-  String get toolHdAboutHumanDesign => 'About Human Design';
+  String get toolHdAboutHumanDesign => '휴먼 디자인 소개';
 
   @override
-  String get toolStudioMake => 'MAKE';
+  String get toolStudioMake => '만들기';
 
   @override
-  String get toolStudioShareDefaults => 'SHARE DEFAULTS';
+  String get toolStudioShareDefaults => '공유 기본값';
 
   @override
-  String get toolStudioCreateShare => 'Create & Share';
+  String get toolStudioCreateShare => '만들기 및 공유';
 
   @override
-  String get toolStudioStickerStudio => 'Sticker Studio';
+  String get toolStudioStickerStudio => '스티커 스튜디오';
 
   @override
   String get toolStudioRetrogradeAspectAndVibeStickersWithYourOwnWo =>
-      'Retrograde, aspect and vibe stickers with your own words, icon and colour';
+      '자신의 단어, 아이콘, 색상으로 역행, 아스펙트, 바이브 스티커 만들기';
 
   @override
-  String get toolStudioMotionStudio => 'Motion Studio';
+  String get toolStudioMotionStudio => '모션 스튜디오';
 
   @override
   String get toolStudioScriptOrRecordChartVideosTooltipsPopUpOnTheP =>
-      'Script or record chart videos: tooltips pop up on the planets you pick';
+      '차트 영상 스크립트 또는 녹화: 선택한 행성에 툴팁 표시';
 
   @override
-  String get toolStudioCarouselStudio => 'Carousel Studio';
+  String get toolStudioCarouselStudio => '캐러셀 스튜디오';
 
   @override
   String get toolStudioTurnAChartIntoA916SlideCarouselToPost =>
-      'Turn a chart into a 9:16 slide carousel to post';
+      '차트를 9:16 슬라이드 캐러셀로 변환하여 게시';
 
   @override
-  String get toolStudioAudioStudio => 'Audio Studio';
+  String get toolStudioAudioStudio => '오디오 스튜디오';
 
   @override
   String get toolStudioCutFadeAndMixNarrationMusicBedsAndPlanetaryT =>
-      'Cut, fade and mix narration, music beds and planetary tones';
+      '내레이션, 배경 음악, 행성 톤 편집, 페이드, 믹싱';
 
   @override
-  String get toolStudioWidgetsCards => 'Widgets & Cards';
+  String get toolStudioWidgetsCards => '위젯 및 카드';
 
   @override
-  String get toolStudioHomeScreenWidgetsAndPngCards =>
-      'Home-screen widgets and PNG cards';
+  String get toolStudioHomeScreenWidgetsAndPngCards => '홈 화면 위젯 및 PNG 카드';
 
   @override
   String get toolStudioEveryShareSheetStartsWithTheseYouCanStillCha =>
-      'Every share sheet starts with these. You can still change them each time.';
+      '모든 공유 시트는 이 항목들로 시작합니다. 매번 변경할 수 있습니다.';
 
   @override
-  String get toolStudioShowTheChartCodeFirst => 'Show the chart code first';
+  String get toolStudioShowTheChartCodeFirst => '차트 코드 먼저 표시';
 
   @override
   String get toolStudioAShortCodePeopleCanTypeBeforeTheQr =>
-      'A short code people can type, before the QR';
+      'QR 코드 전에 입력할 수 있는 짧은 코드';
 
   @override
-  String get toolStudioIncludeNotes => 'Include notes';
+  String get toolStudioIncludeNotes => '메모 포함';
 
   @override
-  String get toolStudioIncludeZodiacalReleasingPages =>
-      'Include Zodiacal Releasing pages';
+  String get toolStudioIncludeZodiacalReleasingPages => '조디악 릴리징 페이지 포함';
 
   @override
-  String get toolStudioDieCutStickers => 'Die-cut stickers';
+  String get toolStudioDieCutStickers => '다이컷 스티커';
 
   @override
   String get toolStudioTransparentBackgroundWithAWhitePeelOffEdge =>
-      'Transparent background with a white peel-off edge';
+      '흰색 제거 가장자리가 있는 투명 배경';
 
   @override
-  String get toolStudioQrStyle => 'QR style';
+  String get toolStudioQrStyle => 'QR 스타일';
 
   @override
-  String get featLunSolarEclipse => 'Solar Eclipse';
+  String get featLunSolarEclipse => '일식';
 
   @override
-  String get featLunLunarEclipse => 'Lunar Eclipse';
+  String get featLunLunarEclipse => '월식';
 
   @override
-  String get featLunPrenatal => 'Prenatal Syzygy';
+  String get featLunPrenatal => '태내 시지지';
 
   @override
-  String get featLunCycleNew => 'Cycle New Moon';
+  String get featLunCycleNew => '주기 신월';
 
   @override
-  String get featLunCycleFull => 'Cycle Full Moon';
+  String get featLunCycleFull => '주기 보름달';
 
   @override
-  String get featLunPrevEclipse => 'Previous Eclipse';
+  String get featLunPrevEclipse => '이전 일월식';
 
   @override
-  String get featLunPrevSameSign => 'Previous Same-Sign';
+  String get featLunPrevSameSign => '이전 동궁';
 
   @override
-  String get featLunNoChart => 'No chart selected.';
+  String get featLunNoChart => '선택된 차트가 없습니다.';
 
   @override
-  String get featLunScanFailed => 'Could not scan lunations.';
+  String get featLunScanFailed => '루네이션을 스캔할 수 없습니다.';
 
   @override
   String featLunScanError(Object error) {
-    return 'Failed to scan lunations: $error';
+    return '루네이션 스캔 실패: $error';
   }
 
   @override
-  String get featLunTitle => 'LUNATIONS & FORENSICS';
+  String get featLunTitle => '루네이션 및 포렌식';
 
   @override
-  String get featLunWindow => 'WINDOW:';
+  String get featLunWindow => '창:';
 
   @override
   String featLunDaysShort(Object n) {
-    return '${n}d';
+    return '$n일';
   }
 
   @override
   String featLunTimeline(int days, int count) {
-    return 'TIMELINE (±$days DAYS • $count EVENTS · TAP TO OPEN CHART)';
+    return '타임라인 (±$days일 • $count개 이벤트 · 탭하여 차트 열기)';
   }
 
   @override
-  String get featLunNone => 'No lunations found in range.';
+  String get featLunNone => '범위에 해당하는 월식이 없습니다.';
 
   @override
-  String get featLunVoc => 'MOON VOID OF COURSE';
+  String get featLunVoc => '달 공전 중';
 
   @override
-  String get featLunInCourse => 'MOON IN COURSE';
+  String get featLunInCourse => '달 운행 중';
 
   @override
-  String get featLunLinks => 'LUNATION CONTEXT LINKS';
+  String get featLunLinks => '월식 맥락 링크';
 
   @override
   String featLunOrbDays(Object n) {
-    return '${n}d orb';
+    return '${n}d 오브';
   }
 
   @override
   String featLunNode(Object orb) {
-    return 'Node $orb°';
+    return '교점 $orb°';
   }
 
   @override
@@ -12151,65 +11926,57 @@ class AppLocalizationsKo extends AppLocalizations {
   String get setPalEmberNoirName => 'Ember Noir';
 
   @override
-  String get setPalCupertinoDarkSub =>
-      'Default Apple HIG dark surfaces, system blue & translucent chrome';
+  String get setPalCupertinoDarkSub => '기본 Apple HIG 다크 표면, 시스템 블루 및 반투명 크롬';
 
   @override
   String get setPalCupertinoLightSub =>
-      'Apple HIG light grouped cards, crisp graphite typography & vibrancy';
+      'Apple HIG 라이트 그룹 카드, 선명한 그래파이트 타이포그래피 및 생동감';
 
   @override
   String get setPalColorblindOkabeItoSub =>
-      'Deuteranopia, protanopia & tritanopia safe palette + distinct aspect dash geometry';
+      '적록색약, 적청색맹 및 청황색맹 안전 팔레트 + 독특한 애스펙트 대시 기하학';
 
   @override
   String get setPalHighContrastAaaSub =>
-      'Maximum 21:1 text contrast, crisp borders & aspect geometry for low vision';
+      '최대 21:1 텍스트 대비, 선명한 테두리 및 저시력을 위한 애스펙트 기하학';
 
   @override
-  String get setPalObsidianClassicSub =>
-      'Original PARABOLA deep obsidian observatory aesthetic';
+  String get setPalObsidianClassicSub => '오리지널 PARABOLA 심층 흑요석 천문대 미학';
 
   @override
-  String get setPalLiquidGlassSub =>
-      'Refractive specular glass panels, floating luminous chrome & deep prism backdrop';
+  String get setPalLiquidGlassSub => '굴절 사양 유리 패널, 떠다니는 발광 크롬 및 심층 프리즘 배경';
 
   @override
   String get setPalFrostedGlassSub =>
-      'Heavy satin frosted acrylic panes, soft diffused blur & airy glacial surfaces';
+      '헤비 새틴 프스티드 아크릴 패널, 부드러운 확산 블러 및 공기 같은 빙하 표면';
 
   @override
-  String get setPalNeonHackerSub =>
-      'Ultra-dark cyber console, glowing phosphor neon green & sharp terminal geometry';
+  String get setPalNeonHackerSub => '초다크 사이버 콘솔, 발광 인광 네온 그린 및 선명한 터미널 기하학';
 
   @override
   String get setPalKawaiiBlossomSub =>
-      'Gentle Material 3 pink, rounded sakura cards, soft plum type & candy accents';
+      '부드러운 Material 3 핑크, 둥근 벚꽃 카드, 부드러운 자두 타입 및 캔디 악센트';
 
   @override
-  String get setPalGentleVioletSub =>
-      'Soft lavender dusk, low-glare violet surfaces & warm moonlit accents';
+  String get setPalGentleVioletSub => '부드러운 라벤더 황혼, 저광채 바이올렛 표면 및 따뜻한 달빛 악센트';
 
   @override
-  String get setPalLilacHazeSub =>
-      'Soft lilac paper, deep plum ink & lavender light';
+  String get setPalLilacHazeSub => '부드러운 라일락 종이, 심층 자두 잉크 및 라벤더 빛';
 
   @override
-  String get setPalLilacNightSub => 'Aubergine dusk with pink-lilac starlight';
+  String get setPalLilacNightSub => '가지빛 황혼에 핑크-라일락 별빛';
 
   @override
-  String get setPalSageGardenSub =>
-      'Warm cream, muted sage & pressed-leaf greens';
+  String get setPalSageGardenSub => '따뜻한 크림, 무채색 세이지 및 프레스드 리프 그린';
 
   @override
-  String get setPalOceanDepthsSub =>
-      'Midnight navy, bioluminescent teal & sea glass';
+  String get setPalOceanDepthsSub => '심야 네이비, 생물발광 틸 및 시 글래스';
 
   @override
-  String get setPalDesertDawnSub => 'Sunlit sand, terracotta & apricot sky';
+  String get setPalDesertDawnSub => '햇빛 모래, 테라코타 및 살구색 하늘';
 
   @override
-  String get setPalEmberNoirSub => 'Charcoal hearth, glowing embers & smoke';
+  String get setPalEmberNoirSub => '숯불 화로, 빛나는 숯불 및 연기';
 
   @override
   String get setWpNone => 'Clean Canvas';
@@ -12218,187 +11985,185 @@ class AppLocalizationsKo extends AppLocalizations {
   String get setWpDeepSky => 'Deep Sky';
 
   @override
-  String get setWpGalacticCenter => 'Galactic Core';
+  String get setWpGalacticCenter => '은하핵';
 
   @override
-  String get setWpLunarEclipse => 'Blood Moon';
+  String get setWpLunarEclipse => '블러드 문';
 
   @override
-  String get setWpSolarEclipse => 'Solar Corona';
+  String get setWpSolarEclipse => '태양 코로나';
 
   @override
-  String get setWpSaturn => 'Saturn Rings';
+  String get setWpSaturn => '토성 고리';
 
   @override
-  String get setWpEarthOrbit => 'Earth Orbit';
+  String get setWpEarthOrbit => '지구 궤도';
 
   @override
-  String get setWpDesertJoshuaTree => 'Desert Milky Way';
+  String get setWpDesertJoshuaTree => '사막 은하수';
 
   @override
-  String get setWpCanyonGrandCanyon => 'Canyon Rim';
+  String get setWpCanyonGrandCanyon => '협곡 가장자리';
 
   @override
-  String get setWpStarTrailsArches => 'Star Trails';
+  String get setWpStarTrailsArches => '별자리 궤적';
 
   @override
-  String get setWpLakeMcdonald => 'Lake Night';
+  String get setWpLakeMcdonald => '호수 밤';
 
   @override
-  String get setWpPrairieGlacier => 'Prairie Galaxy';
+  String get setWpPrairieGlacier => '초원 은하';
 
   @override
-  String get setWpMoonsetYellowstone => 'Moonset';
+  String get setWpMoonsetYellowstone => '월몰';
 
   @override
-  String get setWpAuroraMoonGlacierBay => 'Aurora & Moon';
+  String get setWpAuroraMoonGlacierBay => '오로라 & 달';
 
   @override
-  String get setWpAuroraBorealForest => 'Boreal Aurora';
+  String get setWpAuroraBorealForest => '북방 오로라';
 
   @override
   String get setWpMidnightAurora => 'Cupertino Twilight';
 
   @override
-  String get setWpNoneSub => 'Theme background';
+  String get setWpNoneSub => '테마 배경';
 
   @override
-  String get setWpSolarEclipseSub => 'Totality corona';
+  String get setWpSolarEclipseSub => '개기일식 코로나';
 
   @override
-  String get setWpMidnightAuroraSub => 'Ambient gradient';
+  String get setWpMidnightAuroraSub => '앰비언트 그라데이션';
 
   @override
-  String get toolGuideTitle => 'PARABOLA PowerGlove Guide';
+  String get toolGuideTitle => 'PARABOLA PowerGlove 가이드';
 
   @override
   String get toolGuideNeedsDevOptions =>
-      'Enable Developer Options to access the PowerGlove Guide.';
+      'PowerGlove 가이드에 접근하려면 개발자 옵션을 활성화하세요.';
 
   @override
-  String get toolGuideSearchHint => 'Search syntax, predicates, or recipes...';
+  String get toolGuideSearchHint => '구문, 술어 또는 레시피 검색...';
 
   @override
   String toolGuideOverview(Object count) {
-    return 'Language Overview ($count)';
+    return '언어 개요 ($count)';
   }
 
   @override
   String toolGuideFunctions(Object count) {
-    return 'Built-In Predicates & Functions ($count)';
+    return '내장 술어 및 함수 ($count)';
   }
 
   @override
   String toolGuideRecipes(Object count) {
-    return 'Ready-To-Run Recipes ($count)';
+    return '즉시 실행 가능한 레시피 ($count)';
   }
 
   @override
-  String get toolGuideLoadInPowergloveStudio => 'Load in PowerGlove Studio';
+  String get toolGuideLoadInPowergloveStudio => 'PowerGlove Studio에서 불러오기';
 
   @override
   String featYeActivityTitle(Object year) {
-    return '$year Activity Timeline';
+    return '$year 활동 타임라인';
   }
 
   @override
-  String get featYeObserverLocation => 'Observer Location';
+  String get featYeObserverLocation => '관측자 위치';
 
   @override
-  String get featYeLibUnavailable =>
-      'LaminarOne ephemeris library is unavailable in this environment.';
+  String get featYeLibUnavailable => '이 환경에서 LaminarOne 천문표 라이브러리를 사용할 수 없습니다.';
 
   @override
   String featYeComputeFailed(Object year) {
-    return 'Failed to compute ephemeris breakdown for $year.';
+    return '$year 천문표 분석 계산에 실패했습니다.';
   }
 
   @override
   String featYeLoadError(Object year, Object error) {
-    return 'Error loading $year ephemeris: $error';
+    return '$year 천문표 로드 중 오류 발생: $error';
   }
 
   @override
-  String get featYeSelectYear => 'Select Ephemeris Year';
+  String get featYeSelectYear => '천문표 연도 선택';
 
   @override
-  String get featYeYearLabel => 'Year (YYYY)';
+  String get featYeYearLabel => '연도 (YYYY)';
 
   @override
-  String get featYeYearHint => 'e.g. 1998 or 2026';
+  String get featYeYearHint => '예: 1998 또는 2026';
 
   @override
-  String get featYeLoadYear => 'Load Year';
+  String get featYeLoadYear => '연도 로드';
 
   @override
   String featYeMonthProfile(Object month, Object year) {
-    return '$month $year Profile';
+    return '$month $year 프로필';
   }
 
   @override
   String featYeAddedMonth(Object month, Object year, Object caseTitle) {
-    return 'Added $month $year profile to $caseTitle.';
+    return '$month $year 프로필을 $caseTitle에 추가했습니다.';
   }
 
   @override
-  String get featYeAddMonthFailed => 'Could not add month profile to case.';
+  String get featYeAddMonthFailed => '사례에 월 프로필을 추가할 수 없습니다.';
 
   @override
-  String get featYeObserverHorizon => 'Observer Horizon';
+  String get featYeObserverHorizon => '관측자 지평선';
 
   @override
-  String get featYeTropical => 'Tropical';
+  String get featYeTropical => '황도';
 
   @override
-  String get featYeSidereal => 'Sidereal';
+  String get featYeSidereal => '항성도';
 
   @override
   String featYeTitle(Object year) {
-    return '$year EPHEMERIS';
+    return '$year 천문표';
   }
 
   @override
-  String get featYePrevYear => 'Previous Year';
+  String get featYePrevYear => '이전 연도';
 
   @override
-  String get featYeNextYear => 'Next Year';
+  String get featYeNextYear => '다음 연도';
 
   @override
-  String get featYeExport => 'Export Year Ephemeris';
+  String get featYeExport => '연도 천문력 내보내기';
 
   @override
   String featYeExportTitle(Object year) {
-    return 'Year Ephemeris $year';
+    return '연도 천문력 $year';
   }
 
   @override
-  String get featYeToSidereal => 'Switch to Sidereal (Lahiri)';
+  String get featYeToSidereal => '항성점도법 (라히리)로 전환';
 
   @override
-  String get featYeToTropical => 'Switch to Tropical';
+  String get featYeToTropical => '회귀점도법으로 전환';
 
   @override
-  String get featYeNoData => 'No ephemeris data available.';
+  String get featYeNoData => '사용 가능한 천문력 데이터가 없습니다.';
 
   @override
-  String get featYeResidencies => 'ANNUAL PLANETARY RESIDENCIES & RETROGRADES';
+  String get featYeResidencies => '연간 행성 체류 및 역행';
 
   @override
   String featYeMonthByMonth(Object year) {
-    return 'MONTH-BY-MONTH EPHEMERIS ($year)';
+    return '월별 천문력 ($year)';
   }
 
   @override
-  String get featYeNoMonthly =>
-      'No monthly breakdown records generated for this year.';
+  String get featYeNoMonthly => '이 연도에 대한 월별 분석 기록이 생성되지 않았습니다.';
 
   @override
   String featYeActivityHeader(Object year) {
-    return 'YEAR ACTIVITY & SCRUBBABLE TIMELINE ($year)';
+    return '연도 활동 및 스크러블 타임라인 ($year)';
   }
 
   @override
-  String get featYeFallbackBadge => 'MINIMAL-DATA FALLBACK • YEAR ONLY';
+  String get featYeFallbackBadge => '최소 데이터 폴백 • 연도만';
 
   @override
   String featYeCounts(
@@ -12407,266 +12172,262 @@ class AppLocalizationsKo extends AppLocalizations {
     Object lunations,
     Object aspects,
   ) {
-    return '$ingresses ingresses • $stations stations • $lunations lunations • $aspects aspects';
+    return '$ingresses개 입궁 • $stations개 정지 • $lunations개 합삭 • $aspects개 아스펙트';
   }
 
   @override
   String get featYeLastResort =>
-      'Last-resort annual ephemeris for charts with only a year (no month, day, or birth time). Scrub the activity curve below or inspect sign residencies and retrograde intervals across all 12 months.';
+      '연도만 있는 차트를 위한 최후의 연간 천문력입니다 (월, 일, 출생 시간 없음). 아래 활동 곡선을 스크러브하거나 12개월 동안의 별자리 체류 및 역행 구간을 확인하세요.';
 
   @override
-  String get featYeGlobalProfile =>
-      'Global Geocentric Profile (No Specific Horizon)';
+  String get featYeGlobalProfile => '전역 지중심 프로필 (특정 지평선 없음)';
 
   @override
-  String get featYeYearWheel => 'YEAR CHART WHEEL';
+  String get featYeYearWheel => '연도 차트 휠';
 
   @override
   String featYeSparseProfile(Object year) {
-    return '$year Sparse Profile';
+    return '$year 희소 프로필';
   }
 
   @override
-  String get featYeOpenScrubbed => 'OPEN SCRUBBED MOMENT';
+  String get featYeOpenScrubbed => '스크러브된 순간 열기';
 
   @override
   String featYeMomentChart(Object date) {
-    return '$date Chart';
+    return '$date 차트';
   }
 
   @override
-  String get featYePlanetarium => 'PLANETARIUM';
+  String get featYePlanetarium => '천체관';
 
   @override
   String featYeSky(Object year) {
-    return '$year Sky';
+    return '$year 하늘';
   }
 
   @override
   String featYeSpan(Object min, Object max) {
-    return 'Span $min°–$max°';
+    return '범위 $min°–$max°';
   }
 
   @override
-  String get featYeAllEvents => 'All Events';
+  String get featYeAllEvents => '모든 이벤트';
 
   @override
-  String get featYeLunationsEclipses => 'Lunations & Eclipses';
+  String get featYeLunationsEclipses => '합삭 및 일식';
 
   @override
-  String get featYeOuterAspects => 'Outer Aspects';
+  String get featYeOuterAspects => '외부 아스펙트';
 
   @override
-  String get featYeAddMonthChart => 'Add Month Chart';
+  String get featYeAddMonthChart => '월 차트 추가';
 
   @override
-  String get featYeHouseless => 'Houseless';
+  String get featYeHouseless => '궁 없음';
 
   @override
-  String get featYeSparseWheel => 'Sparse Wheel';
+  String get featYeSparseWheel => '희소 휠';
 
   @override
-  String get featYeNoMonthEvents => 'No major filtered events in this month.';
+  String get featYeNoMonthEvents => '이 달에 주요 필터링된 이벤트가 없습니다.';
 
   @override
-  String get featYeSky2 => 'Sky →';
+  String get featYeSky2 => '하늘 →';
 
   @override
-  String get toolStickerColourCyan => 'Cyan';
+  String get toolStickerColourCyan => '시안';
 
   @override
-  String get toolStickerColourViolet => 'Violet';
+  String get toolStickerColourViolet => '바이올렛';
 
   @override
-  String get toolStickerColourPink => 'Pink';
+  String get toolStickerColourPink => '핑크';
 
   @override
-  String get toolStickerColourRose => 'Rose';
+  String get toolStickerColourRose => '로즈';
 
   @override
-  String get toolStickerColourEmber => 'Ember';
+  String get toolStickerColourEmber => '엠버';
 
   @override
-  String get toolStickerColourGold => 'Gold';
+  String get toolStickerColourGold => '골드';
 
   @override
-  String get toolStickerColourMint => 'Mint';
+  String get toolStickerColourMint => '민트';
 
   @override
-  String get toolStickerColourPeriwinkle => 'Periwinkle';
+  String get toolStickerColourPeriwinkle => '페리윙클';
 
   @override
-  String get toolStickerShareOpened => 'Opened the share sheet.';
+  String get toolStickerShareOpened => '공유 시트를 열었습니다.';
 
   @override
-  String get toolStickerShareFailed => 'Couldn\'t open a share target.';
+  String get toolStickerShareFailed => '공유 대상을 열 수 없습니다.';
 
   @override
   String toolStickerPackFull(Object max) {
-    return 'Your pack is full ($max). Remove one first.';
+    return '팩이 가득 찼습니다 ($max). 먼저 하나를 제거하세요.';
   }
 
   @override
-  String get toolStickerAdded => 'Added to your sticker pack.';
+  String get toolStickerAdded => '스티커 팩에 추가되었습니다.';
 
   @override
-  String get toolStickerSavedPhoneSync =>
-      'Saved. The keyboard pack syncs on a phone.';
+  String get toolStickerSavedPhoneSync => '저장됨. 키보드 팩은 휴대폰에서 동기화됩니다.';
 
   @override
-  String get toolStickerRemoved => 'Removed from your sticker pack.';
+  String get toolStickerRemoved => '스티커 팩에서 제거되었습니다.';
 
   @override
-  String get toolStickerBigText => 'Big text';
+  String get toolStickerBigText => '큰 텍스트';
 
   @override
-  String get toolStickerLeaveEmpty => 'Leave empty for the original';
+  String get toolStickerLeaveEmpty => '원본을 유지하려면 비워 두세요';
 
   @override
-  String get toolStickerAllowedChars =>
-      'Letters, numbers and basic punctuation';
+  String get toolStickerAllowedChars => '문자, 숫자 및 기본 구두점';
 
   @override
-  String get toolStickerSmallText => 'Small text';
+  String get toolStickerSmallText => '작은 텍스트';
 
   @override
-  String get toolStickerOriginal => 'Original';
+  String get toolStickerOriginal => '원본';
 
   @override
   String toolStickerMyPack(Object count) {
-    return 'MY PACK ($count)';
+    return '내 팩 ($count)';
   }
 
   @override
   String toolStickerColourSemantics(Object name) {
-    return '$name colour';
+    return '$name 색상';
   }
 
   @override
-  String get toolStickerStartFrom => 'START FROM';
+  String get toolStickerStartFrom => '시작점';
 
   @override
-  String get toolStickerWords => 'WORDS';
+  String get toolStickerWords => '단어';
 
   @override
-  String get toolStickerIcon => 'ICON';
+  String get toolStickerIcon => '아이콘';
 
   @override
-  String get toolStickerColour => 'COLOUR';
+  String get toolStickerColour => '색상';
 
   @override
-  String get toolStickerStickerStudio => 'Sticker Studio';
+  String get toolStickerStickerStudio => '스티커 스튜디오';
 
   @override
   String get toolStickerStickersNeedTheParabolaCore =>
-      'Stickers need the PARABOLA core.';
+      '스티커는 PARABOLA 코어가 필요합니다.';
 
   @override
-  String get toolStickerShare => 'Share';
+  String get toolStickerShare => '공유';
 
   @override
-  String get toolStickerAddToMyStickerPack => 'Add to my sticker pack';
+  String get toolStickerAddToMyStickerPack => '내 스티커 팩에 추가';
 
   @override
   String get toolStickerStickersYouAddShowUpInYourKeyboardAndMessage =>
-      'Stickers you add show up in your keyboard and Messages sticker pack.';
+      '추가한 스티커는 키보드와 메시지 스티커 팩에 표시됩니다.';
 
   @override
-  String get toolStickerRemoveFromPack => 'Remove from pack';
+  String get toolStickerRemoveFromPack => '팩에서 제거';
 
   @override
   String toolMediaComputeFailed(Object name) {
-    return 'Couldn\'t compute $name\'s chart.';
+    return '$name의 차트를 계산할 수 없습니다.';
   }
 
   @override
   String toolMediaSlidesReady(Object count) {
-    return '$count slides ready. Post caption copied.';
+    return '$count개의 슬라이드 준비 완료. 게시물 캡션이 복사되었습니다.';
   }
 
   @override
   String toolMediaSlidesSaved(Object path) {
-    return 'Slides saved to $path. Post caption copied.';
+    return '슬라이드가 $path에 저장되었습니다. 게시물 캡션이 복사되었습니다.';
   }
 
   @override
   String toolMediaExportFailed(Object error) {
-    return 'Export failed: $error';
+    return '내보내기 실패: $error';
   }
 
   @override
-  String get toolMediaWhoAbout => 'Who is it about?';
+  String get toolMediaWhoAbout => '누구를 위한 것인가요?';
 
   @override
   String toolMediaPickTwo(Object count) {
-    return 'Pick two people ($count/2)';
+    return '두 명을 선택하세요 ($count/2)';
   }
 
   @override
   String get toolMediaSaveChartFirst =>
-      'Save a birth chart first (yours, a friend\'s or a celebrity\'s), then come back.';
+      '먼저 출생 차트를 저장하세요 (본인, 친구 또는 유명인),然后 다시 돌아오세요.';
 
   @override
-  String get toolMediaMakeSlides => 'Make slides';
+  String get toolMediaMakeSlides => '슬라이드 만들기';
 
   @override
-  String get toolMediaChooseTemplate => 'Choose a template and who it\'s about';
+  String get toolMediaChooseTemplate => '템플릿과 대상을 선택하세요';
 
   @override
-  String get toolMediaYouBadge => 'YOU';
+  String get toolMediaYouBadge => '본인';
 
   @override
-  String get toolMediaCelebrityBadge => 'CELEBRITY';
+  String get toolMediaCelebrityBadge => '유명인';
 
   @override
   String toolMediaSlideSemantics(Object index, Object total, Object alt) {
-    return 'Slide $index of $total: $alt';
+    return '슬라이드 $index / $total: $alt';
   }
 
   @override
   String toolMediaShareSlides(Object count) {
-    return 'Share $count slides';
+    return '$count개의 슬라이드 공유';
   }
 
   @override
-  String get toolMediaEditText => 'Edit text';
+  String get toolMediaEditText => '텍스트 편집';
 
   @override
-  String get toolMediaShareYourSlides => 'Share your slides';
+  String get toolMediaShareYourSlides => '슬라이드 공유';
 
   @override
-  String get toolMediaMediaStudio => 'Media Studio';
+  String get toolMediaMediaStudio => '미디어 스튜디오';
 
   @override
-  String get toolMediaWhatAreYouMaking => 'What are you making?';
+  String get toolMediaWhatAreYouMaking => '무엇을 만들고 있나요?';
 
   @override
-  String get toolMediaShowBirthDateTimePlace => 'Show birth date, time & place';
+  String get toolMediaShowBirthDateTimePlace => '출생일, 시간 및 장소 표시';
 
   @override
   String get toolMediaOffByDefaultToProtectPrivacy =>
-      'Off by default to protect privacy';
+      '개인 정보 보호를 위해 기본적으로 꺼져 있음';
 
   @override
-  String get toolMediaPublicForCelebrities => 'Public for celebrities';
+  String get toolMediaPublicForCelebrities => '유명인 공개';
 
   @override
-  String get toolMediaAddASmallParabolaTag => 'Add a small PARABOLA tag';
+  String get toolMediaAddASmallParabolaTag => '작은 PARABOLA 태그 추가';
 
   @override
-  String get toolMediaMakingImages => 'Making images…';
+  String get toolMediaMakingImages => '이미지 생성 중…';
 
   @override
-  String get toolMotionNoCore =>
-      'The PARABOLA core isn\'t available here, so scripts can\'t be compiled.';
+  String get toolMotionNoCore => 'PARABOLA 코어를 사용할 수 없어 스크립트를 컴파일할 수 없습니다.';
 
   @override
   String get toolMotionNoCompiler =>
-      'This build of the PARABOLA core has no motion script compiler yet.';
+      '이 PARABOLA 코어 빌드에는 모션 스크립트 컴파일러가 아직 없습니다.';
 
   @override
   String toolMotionScriptError(Object message) {
-    return 'Script error. $message';
+    return '스크립트 오류. $message';
   }
 
   @override
@@ -12674,187 +12435,182 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       warnings,
       locale: localeName,
-      other: ', $warnings warnings.',
+      other: ', $warnings개 경고.',
       zero: '.',
     );
-    return 'Compiled. $duration long, $overlays overlays$_temp0';
+    return '컴파일 완료. $duration 길이, $overlays 오버레이$_temp0';
   }
 
   @override
   String toolMotionAddedTooltip(Object body, Object time) {
-    return 'Added $body tooltip at $time';
+    return '$time에 $body 툴팁 추가';
   }
 
   @override
   String toolMotionAddedCaption(Object time) {
-    return 'Added caption at $time';
+    return '$time에 캡션 추가';
   }
 
   @override
-  String get toolMotionRecordingAnnounce =>
-      'Recording. Tap planets on the preview to add tooltips.';
+  String get toolMotionRecordingAnnounce => '녹화 중. 미리보기에서 행성을 탭하여 툴팁 추가.';
 
   @override
-  String get toolMotionRecordingStopped => 'Recording stopped.';
+  String get toolMotionRecordingStopped => '녹화 중지됨.';
 
   @override
-  String get toolMotionExportingAnnounce =>
-      'Exporting video. This can take a minute.';
+  String get toolMotionExportingAnnounce => '비디오 내보내기 중. 최대 1분 소요될 수 있습니다.';
 
   @override
   String toolMotionSavedTo(Object path) {
-    return 'Saved to $path';
+    return '$path에 저장됨';
   }
 
   @override
   String toolMotionExportFailed(Object error) {
-    return 'Export failed: $error';
+    return '내보내기 실패: $error';
   }
 
   @override
   String toolMotionReady(Object duration) {
-    return 'Ready · $duration';
+    return '준비됨 · $duration';
   }
 
   @override
   String toolMotionLine(Object line) {
-    return 'Line $line';
+    return '줄 $line';
   }
 
   @override
   String toolMotionGoToLine(Object line) {
-    return 'Go to line $line in the script';
+    return '스크립트의 $line줄로 이동';
   }
 
   @override
   String toolMotionPositionOf(Object position, Object duration) {
-    return '$position of $duration';
+    return '$duration 중 $position';
   }
 
   @override
-  String get toolMotionFieldSign => 'Sign';
+  String get toolMotionFieldSign => '궁';
 
   @override
-  String get toolMotionFieldDegree => 'Degree';
+  String get toolMotionFieldDegree => '도';
 
   @override
-  String get toolMotionFieldHouse => 'House';
+  String get toolMotionFieldHouse => '궁';
 
   @override
-  String get toolMotionFieldRetrograde => 'Retrograde';
+  String get toolMotionFieldRetrograde => '역행';
 
   @override
-  String get toolMotionFieldSpeed => 'Speed';
+  String get toolMotionFieldSpeed => '속도';
 
   @override
-  String get toolMotionFieldAspect => 'Aspect';
+  String get toolMotionFieldAspect => '아스펙트';
 
   @override
-  String get toolMotionFieldOrb => 'Orb';
+  String get toolMotionFieldOrb => '오브';
 
   @override
   String get toolMotionScreenRecorderHint =>
-      'To save a video, start your phone\'s screen recorder, then tap Play clean.';
+      '비디오를 저장하려면 휴대폰 화면 녹화를 시작한 후 \'깨끗하게 재생\'을 탭하세요.';
 
   @override
-  String get toolMotionBackToStart => 'Back to start';
+  String get toolMotionBackToStart => '시작으로 돌아가기';
 
   @override
-  String get toolMotionTheCompilerReturnedNothing =>
-      'The compiler returned nothing.';
+  String get toolMotionTheCompilerReturnedNothing => '컴파일러가 아무것도 반환하지 않았습니다.';
 
   @override
   String get toolMotionTheCompilerReturnedNoVideoSpec =>
-      'The compiler returned no video spec.';
+      '컴파일러가 비디오 사양을 반환하지 않았습니다.';
 
   @override
-  String get toolMotionYourCaption => 'Your caption';
+  String get toolMotionYourCaption => '사용자 캡션';
 
   @override
   String get toolMotionMotionStudio => 'Motion Studio';
 
   @override
-  String get toolMotionMotionScript => 'Motion script';
+  String get toolMotionMotionScript => '모션 스크립트';
 
   @override
-  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enter compiles';
+  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enter로 컴파일';
 
   @override
-  String get toolMotionCompile => 'Compile';
+  String get toolMotionCompile => '컴파일';
 
   @override
-  String get toolMotionScriptCheatSheet => 'Script cheat-sheet';
+  String get toolMotionScriptCheatSheet => '스크립트 치트시트';
 
   @override
-  String get toolMotionCompileTheScriptToPreviewIt =>
-      'Compile the script to preview it.';
+  String get toolMotionCompileTheScriptToPreviewIt => '미리보기하려면 스크립트를 컴파일하세요.';
 
   @override
   String get toolMotionPreviewRecordingPlanetsAreButtonsThatAddTool =>
-      'Preview, recording. Planets are buttons that add tooltips.';
+      '미리보기, 녹화. 행성은 툴팁을 추가하는 버튼입니다.';
 
   @override
-  String get toolMotionVideoPreview => 'Video preview';
+  String get toolMotionVideoPreview => '비디오 미리보기';
 
   @override
-  String get toolMotionPause => 'Pause';
+  String get toolMotionPause => '일시정지';
 
   @override
-  String get toolMotionPlay => 'Play';
+  String get toolMotionPlay => '재생';
 
   @override
-  String get toolMotionLoopOn => 'Loop on';
+  String get toolMotionLoopOn => '반복 켬';
 
   @override
-  String get toolMotionLoopOff => 'Loop off';
+  String get toolMotionLoopOff => '반복 끔';
 
   @override
-  String get toolMotionStopRecording => 'Stop recording';
+  String get toolMotionStopRecording => '녹화 중지';
 
   @override
-  String get toolMotionRecord => 'Record';
+  String get toolMotionRecord => '녹화';
 
   @override
-  String get toolMotionCaptionAtNow => 'Caption at now';
+  String get toolMotionCaptionAtNow => '현재 캡션';
 
   @override
   String get toolMotionTapPlanetsOnThePreviewToAddTooltipsAtTheCurr =>
-      'Tap planets on the preview to add tooltips at the current time.';
+      '미리보기에서 행성을 탭하여 현재 시간에 툴팁 추가';
 
   @override
   String get toolMotionRecordPlaysFromTheStartEachPlanetYouTapAddsA =>
-      'Record plays from the start; each planet you tap adds a 3-second tooltip.';
+      '녹화는 시작부터 재생됩니다. 탭한 행성마다 3초 툴팁이 추가됩니다.';
 
   @override
-  String get toolMotionFactsRecordedTooltipsShow =>
-      'Facts recorded tooltips show';
+  String get toolMotionFactsRecordedTooltipsShow => '기록된 사실 툴팁 표시';
 
   @override
-  String get toolMotionCustomTextOptional => 'Custom text (optional)';
+  String get toolMotionCustomTextOptional => '사용자 텍스트 (선택 사항)';
 
   @override
   String get toolMotionUsedInsteadOfTheFactsAboveAndForCaptions =>
-      'Used instead of the facts above, and for captions';
+      '위 사실 대신 사용되며 캡션에도 사용됨';
 
   @override
-  String get toolMotionPlayClean => 'Play clean';
+  String get toolMotionPlayClean => '깨끗하게 재생';
 
   @override
-  String get toolMotionExporting => 'Exporting…';
+  String get toolMotionExporting => '내보내는 중…';
 
   @override
-  String get toolMotionExportVideo => 'Export video';
+  String get toolMotionExportVideo => '비디오 내보내기';
 
   @override
   String get toolMotionCleanPlaybackStartsIn3TapAnywhereToExit =>
-      'Clean playback starts in 3. Tap anywhere to exit.';
+      '깨끗한 재생이 3초 후에 시작됩니다. 종료하려면 아무 곳이나 탭하세요.';
 
   @override
-  String get toolMotionCleanPlaybackTapToExit => 'Clean playback. Tap to exit.';
+  String get toolMotionCleanPlaybackTapToExit => '깨끗한 재생. 종료하려면 탭하세요.';
 
   @override
   String toolConsoleSyntaxValid(Object steps) {
-    return 'Syntax valid • Est. steps: $steps';
+    return '구문 유효 • 예상 단계: $steps';
   }
 
   @override
@@ -12862,84 +12618,80 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count diagnostic(s)',
+      other: '$count개 진단',
     );
-    return '$_temp0 • Est. steps: $steps';
+    return '$_temp0 • 예상 단계: $steps';
   }
 
   @override
   String toolConsoleFlightRecorder(Object count) {
-    return 'Flight Recorder ($count)';
+    return '비행 기록기 ($count)';
   }
 
   @override
-  String get toolConsoleDeveloperConsole => 'Developer Console';
+  String get toolConsoleDeveloperConsole => '개발자 콘솔';
 
   @override
-  String get toolConsoleDeveloperOptionsRequired =>
-      'Developer Options Required';
+  String get toolConsoleDeveloperOptionsRequired => '개발자 옵션 필요';
 
   @override
   String get toolConsoleEnableDeveloperOptionsInThemesAccessibilityA =>
-      'Enable Developer Options in Themes & Accessibility -> Advanced to unlock Aphelion Intent Bus Debugging and PARABOLA PowerGlove Studio.';
+      '테마 및 접근성 > 고급에서 개발자 옵션을 활성화하여 Aphelion Intent Bus 디버깅 및 PARABOLA PowerGlove Studio를 잠금 해제하세요.';
 
   @override
-  String get toolConsoleAphelionDeveloperConsole =>
-      'Aphelion Developer Console';
+  String get toolConsoleAphelionDeveloperConsole => 'Aphelion 개발자 콘솔';
 
   @override
-  String get toolConsoleLanguageGuide => 'Language Guide';
+  String get toolConsoleLanguageGuide => '언어 가이드';
 
   @override
-  String get toolConsoleIntentBusDebug => 'Intent Bus & Debug';
+  String get toolConsoleIntentBusDebug => '인텐트 버스 및 디버그';
 
   @override
-  String get toolConsoleConnectedApheliond => 'Connected: apheliond';
+  String get toolConsoleConnectedApheliond => '연결됨: apheliond';
 
   @override
-  String get toolConsoleInProcessFfi => 'In-Process FFI';
+  String get toolConsoleInProcessFfi => '프로세스 내 FFI';
 
   @override
-  String get toolConsoleRefreshDiagnostics => 'Refresh Diagnostics';
+  String get toolConsoleRefreshDiagnostics => '진단 새로고침';
 
   @override
   String get toolConsoleAphelionIntentExpressionOrJsonCommand =>
-      'Aphelion Intent Expression or JSON Command';
+      'Aphelion 인텐트 표현식 또는 JSON 명령';
 
   @override
-  String get toolConsoleExecuteIntent => 'Execute Intent';
+  String get toolConsoleExecuteIntent => '인텐트 실행';
 
   @override
-  String get toolConsoleRuntimeMetrics => 'Runtime Metrics';
+  String get toolConsoleRuntimeMetrics => '런타임 메트릭';
 
   @override
-  String get toolConsoleClearRecorder => 'Clear Recorder';
+  String get toolConsoleClearRecorder => '기록기 지우기';
 
   @override
-  String get toolConsoleLoadRecipeExample => 'Load Recipe Example';
+  String get toolConsoleLoadRecipeExample => '레시피 예제 로드';
 
   @override
-  String get toolConsoleQuickSyntaxTokensMobileFriendly =>
-      'Quick Syntax Tokens (Mobile-Friendly)';
+  String get toolConsoleQuickSyntaxTokensMobileFriendly => '빠른 구문 토큰 (모바일 친화적)';
 
   @override
-  String get toolConsoleTargetCasePcalcJson => 'Target Case (.pcalc.json)';
+  String get toolConsoleTargetCasePcalcJson => '대상 케이스 (.pcalc.json)';
 
   @override
-  String get toolConsoleCreateNewCaseAutomatically =>
-      'Create New Case Automatically';
+  String get toolConsoleCreateNewCaseAutomatically => '새 케이스 자동 생성';
 
   @override
-  String get toolConsoleTitleOpt => 'Title (opt)';
+  String get toolConsoleTitleOpt => '제목 (선택)';
 
   @override
-  String get toolConsoleDryRunPreview => 'Dry Run Preview';
+  String get toolConsoleDryRunPreview => '드라이 런 미리보기';
 
   @override
-  String get toolConsoleCalculating => 'Calculating...';
+  String get toolConsoleCalculating => '계산 중...';
 
   @override
-  String get toolConsoleRunOpenInCase => 'Run & Open in Case';
+  String get toolConsoleRunOpenInCase => '실행 및 케이스에서 열기';
 
   @override
   String chartKarakaSentence(
@@ -12948,16 +12700,16 @@ class AppLocalizationsKo extends AppLocalizations {
     String code,
     String meaning,
   ) {
-    return '$body is the $karaka ($code): $meaning';
+    return '$body는 $karaka ($code): $meaning';
   }
 
   @override
   String get setBkLanBlurb =>
-      'Pair any number of devices with PARABOLA installed — phones, tablets, desktops and servers — over local WebSocket for remote chart open and two-way Vault sync. Coming next: live collaboration and integrated content creation across paired devices.';
+      'PARABOLA가 설치된 기기를 여러 대 페어링하세요 — 휴대폰, 태블릿, 데스크톱, 서버 — 로컬 WebSocket을 통해 원격 차트 열기 및 양방향 Vault 동기화. 다음 기능: 페어링된 기기 간 실시간 협업 및 통합 콘텐츠 제작.';
 
   @override
   String setApCustomDerived(String name) {
-    return 'Custom theme derived from $name';
+    return '$name에서 파생된 커스텀 테마';
   }
 
   @override
@@ -12967,208 +12719,205 @@ class AppLocalizationsKo extends AppLocalizations {
     String degree,
     String sign,
   ) {
-    return '$body stations $direction at $degree° $sign';
+    return '$body가 $degree° $sign에서 $direction 정지';
   }
 
   @override
   String astroEventIngress(String body, String sign) {
-    return '$body enters $sign';
+    return '$body가 $sign에 진입';
   }
 
   @override
   String astroEventIngressRx(String body, String sign) {
-    return '$body enters $sign (retrograde)';
+    return '$body가 $sign에 진입 (역행)';
   }
 
   @override
   String astroEventNewMoon(String sign) {
-    return 'New Moon in $sign';
+    return '$sign 신월';
   }
 
   @override
   String astroEventFullMoon(String sign) {
-    return 'Full Moon in $sign';
+    return '$sign 보름달';
   }
 
   @override
   String astroEventStationDirection(String direction) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': '역행',
+      'other': '직행',
     });
     return '$_temp0';
   }
 
   @override
-  String get adsHidePlacement => 'Hide this placement';
+  String get adsHidePlacement => '이 배치 숨기기';
 
   @override
-  String get adsHideForNow => 'Hide for now';
+  String get adsHideForNow => '일시 숨기기';
 
   @override
-  String get adsTurnOffPlacements => 'Turn off sponsor placements';
+  String get adsTurnOffPlacements => '스폰서 배치 끄기';
 
   @override
   String get adsPlacementsTurnedOff =>
-      'Sponsor placements are off. You can turn them back on in Support PARABOLA.';
+      '스폰서 배치가 꺼졌습니다. Support PARABOLA에서 다시 켤 수 있습니다.';
 
   @override
-  String get adsShowPlacementsTitle => 'Show sponsor placements';
+  String get adsShowPlacementsTitle => '스폰서 배치 표시';
 
   @override
   String get adsShowPlacementsSubtitle =>
-      'Off unless you turn it on. When off, no ad network is contacted.';
+      '사용하지 않으면 꺼져 있습니다. 꺼져 있으면 광고 네트워크에 연결되지 않습니다.';
 
   @override
-  String get photoAdd => 'Add photo';
+  String get photoAdd => '사진 추가';
 
   @override
-  String get photoChange => 'Change photo';
+  String get photoChange => '사진 변경';
 
   @override
-  String get photoEditDescription => 'Edit description';
+  String get photoEditDescription => '설명 수정';
 
   @override
-  String get photoRemove => 'Remove photo';
+  String get photoRemove => '사진 삭제';
 
   @override
   String photoOf(String label) {
-    return 'Photo of $label';
+    return '$label 사진';
   }
 
   @override
-  String get photoLocked => 'Photo locked';
+  String get photoLocked => '사진 잠금';
 
   @override
   String photoOptionsFor(String label) {
-    return 'Photo options for $label';
+    return '$label 사진 옵션';
   }
 
   @override
-  String get photoDescribeTitle => 'Describe this photo';
+  String get photoDescribeTitle => '이 사진 설명하기';
 
   @override
-  String get photoDescribeLabel => 'Description for screen readers';
+  String get photoDescribeLabel => '화면 낭독기용 설명';
 
   @override
-  String get photoDescribeHint =>
-      'What would someone see? For example: Ada smiling on a beach at sunset.';
+  String get photoDescribeHint => '누가 볼까요? 예: 해변에서 일몰 시간에 웃고 있는 Ada.';
 
   @override
   String photoAddedFor(String label) {
-    return 'Photo added for $label';
+    return '$label에 사진 추가됨';
   }
 
   @override
-  String get photoDescriptionUpdated => 'Photo description updated';
+  String get photoDescriptionUpdated => '사진 설명이 업데이트되었습니다.';
 
   @override
-  String get photoRemoved => 'Photo removed';
+  String get photoRemoved => '사진이 삭제되었습니다.';
 
   @override
   String photoFailed(String error) {
-    return 'Couldn\'t update the photo: $error';
+    return '사진을 업데이트할 수 없습니다: $error';
   }
 
   @override
   String get numerologyUnlockBlurb =>
-      'An optional lens adds Pythagorean and Indian number meanings: a Life Path, a birthday number and, if you type a name, a name number, on a small card in the chart view, plus articles on each number. Numerology is a symbolic practice, not a predictive one, and you will be asked to read a short note before it turns on.';
+      '선택 사항인 렌즈로 피타고라스 및 인도 숫자 의미를 추가합니다: 생명 경로 번호, 생일 번호, 이름을 입력하면 이름 번호가 차트 뷰의 작은 카드에 표시되며 각 숫자에 대한 글도 제공됩니다. 점성술은 상징적 관행이지 예측적 관행이 아니며, 켜기 전에 짧은 안내문을 읽어야 합니다.';
 
   @override
-  String get numerologyUnlockTurnOn => 'Turn on the Numerology lens';
+  String get numerologyUnlockTurnOn => '수비학 렌즈 켜기';
 
   @override
-  String get numerologyUnlockTurnOff => 'Turn off the Numerology lens';
+  String get numerologyUnlockTurnOff => '수비학 렌즈 끄기';
 
   @override
-  String get numerologyUnlockOnMessage => 'The Numerology lens is on.';
+  String get numerologyUnlockOnMessage => '수비학 렌즈가 켜졌습니다.';
 
   @override
-  String get numerologyUnlockOffMessage => 'The Numerology lens is off.';
+  String get numerologyUnlockOffMessage => '수비학 렌즈가 꺼졌습니다.';
 
   @override
-  String get numerologyDisclaimerTitle => 'Before you turn on numerology';
+  String get numerologyDisclaimerTitle => '수비학 켜기 전';
 
   @override
   String get numerologyDisclaimerBody =>
-      'Numbers are everywhere: dates, times, prices, number plates. If you look for patterns among them you will always find some. That is how attention works, not a sign that the numbers mean something.\n\nNumerology is a symbolic, cultural practice with a long history. It is not a science and it cannot predict anything.\n\nPlease don\'t make decisions about your health, money, relationships or safety from numbers alone.\n\nIf numbers start to feel like they are sending you messages, or you notice you keep checking them and find it hard to stop, step away from them for a while and talk to someone you trust or to a professional.';
+      '숫자는 어디에나 있습니다: 날짜, 시간, 가격, 번호판. 그 사이에서 패턴을 찾으면 항상 찾을 수 있습니다. 그것이 주의가 작동하는 방식이지, 숫자가 무엇을 의미한다는 신호는 아닙니다.\n\n수비학은 오랜 역사를 가진 상징적, 문화적 관행입니다. 과학이 아니며 아무것도 예측할 수 없습니다.\n\n건강, 돈, 관계, 안전 등에 대한 결정을 숫자만으로 내리지 마십시오.\n\n숫자가 메시지를 보내는 것처럼 느껴지거나, 계속 확인하고 멈추기 어렵다면 잠시 숫자에서 멀어지고 신뢰하는 사람이나 전문가와 상담하십시오.';
 
   @override
-  String get numerologyDisclaimerAccept => 'I understand';
+  String get numerologyDisclaimerAccept => '알겠습니다';
 
   @override
-  String get numerologyDisclaimerCancel => 'Cancel';
+  String get numerologyDisclaimerCancel => '취소';
 
   @override
-  String get numerologyDisclaimerClose => 'Close';
+  String get numerologyDisclaimerClose => '닫기';
 
   @override
-  String get numerologyReminder =>
-      'Symbolic, not predictive. Don\'t decide anything from numbers alone.';
+  String get numerologyReminder => '상징적이지 예측적이지 않습니다. 숫자만으로 아무것도 결정하지 마십시오.';
 
   @override
-  String get numerologyReminderOpen => 'Read the full note';
+  String get numerologyReminderOpen => '전체 안내문 읽기';
 
   @override
-  String get numerologyCardTitle => 'Numerology';
+  String get numerologyCardTitle => '수비학';
 
   @override
-  String get numerologyCardBadge => 'ADJACENT SYSTEM';
+  String get numerologyCardBadge => '인접 시스템';
 
   @override
-  String get numerologyTraditionWestern => 'Western';
+  String get numerologyTraditionWestern => '서양';
 
   @override
-  String get numerologyTraditionHindu => 'Hindu';
+  String get numerologyTraditionHindu => '힌두';
 
   @override
-  String get numerologyTraditionSemantic => 'Numerology tradition';
+  String get numerologyTraditionSemantic => '수비학 전통';
 
   @override
-  String get numerologyNameLabel => 'Name (optional)';
+  String get numerologyNameLabel => '이름 (선택 사항)';
 
   @override
-  String get numerologyNameHint => 'Type a name to add a name number';
+  String get numerologyNameHint => '이름 번호를 추가하려면 이름을 입력하세요';
 
   @override
-  String get numerologyCompute => 'Compute';
+  String get numerologyCompute => '계산';
 
   @override
-  String get numerologyRecompute => 'Recompute';
+  String get numerologyRecompute => '다시 계산';
 
   @override
-  String get numerologySave => 'Save to chart';
+  String get numerologySave => '차트에 저장';
 
   @override
-  String get numerologyRemove => 'Remove from chart';
+  String get numerologyRemove => '차트에서 제거';
 
   @override
-  String get numerologySavedMessage => 'Numerology saved with this chart.';
+  String get numerologySavedMessage => '이 차트에 수비학이 저장되었습니다.';
 
   @override
-  String get numerologyRemovedMessage => 'Numerology removed from this chart.';
+  String get numerologyRemovedMessage => '이 차트에서 수비학이 제거되었습니다.';
 
   @override
-  String get numerologyStoredNote => 'Saved with this chart.';
+  String get numerologyStoredNote => '이 차트에 저장됨';
 
   @override
-  String get numerologyAdHocNote =>
-      'This chart is not in a case, so the numbers can\'t be saved with it.';
+  String get numerologyAdHocNote => '이 차트는 케이스에 속해 있지 않아 숫자를 저장할 수 없습니다.';
 
   @override
-  String get numerologyLifePath => 'Life Path';
+  String get numerologyLifePath => '라이프 패스';
 
   @override
-  String get numerologyBirthday => 'Birthday number';
+  String get numerologyBirthday => '생일 번호';
 
   @override
-  String get numerologyNameNumber => 'Name number';
+  String get numerologyNameNumber => '이름 번호';
 
   @override
-  String get numerologyMulank => 'Mulank (birth-day number)';
+  String get numerologyMulank => '무란크 (생일 번호)';
 
   @override
-  String get numerologyBhagyank => 'Bhagyank (destiny number)';
+  String get numerologyBhagyank => '바기얀크 (운명 번호)';
 
   @override
   String numerologyRowSemantic(String label, int number, String meaning) {
@@ -13182,89 +12931,88 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get numerologyNeedsExactDate =>
-      'Numerology needs a full birth date. This chart records only part of it, so no numbers are shown rather than a guess.';
+      '수비학에는 전체 출생일이 필요합니다. 이 차트는 일부만 기록하므로 추측 대신 숫자가 표시되지 않습니다.';
 
   @override
-  String get numerologyNameNoLetters =>
-      'That name has no letters from A to Z to count, so there is no name number for it.';
+  String get numerologyNameNoLetters => '그 이름에는 A부터 Z까지의 문자가 없으므로 이름 번호가 없습니다.';
 
   @override
   String numerologyFailed(String reason) {
-    return 'Couldn\'t compute: $reason';
+    return '계산할 수 없음: $reason';
   }
 
   @override
-  String get photoShareIncludeInFile => 'Include photos in the file';
+  String get photoShareIncludeInFile => '파일에 사진 포함';
 
   @override
   String get photoShareIncludeHint =>
-      'Photos travel in the shared file, AirDrop and Quick Share, not in the QR code.';
+      '사진은 공유 파일, AirDrop, Quick Share에 포함되며 QR 코드에는 포함되지 않습니다.';
 
   @override
-  String get adsOptInTitle => 'Show sponsor placements?';
+  String get adsOptInTitle => '스폰서 배치를 표시할까요?';
 
   @override
   String get adsOptInBody =>
-      'This copy of PARABOLA can show small sponsor placements. They stay off unless you turn them on, and you can change this at any time in Support PARABOLA. Every feature works the same either way.';
+      '이 PARABOLA 사본은 작은 스폰서 배치를 표시할 수 있습니다. 켜기 전까지는 꺼져 있으며 Support PARABOLA에서 언제든지 변경할 수 있습니다. 모든 기능은 동일하게 작동합니다.';
 
   @override
   String get adsOptInMobileData =>
-      'If you say yes, ads come from Google AdMob. Google\'s consent form asks for your choice first where the law requires it, and AdMob may collect device identifiers and ad interactions. Nothing from your charts or vault is ever shared.';
+      '예라고 하면 광고는 Google AdMob에서 제공됩니다. 법이 요구하는 곳에서 Google 동의 양식이 먼저 선택을 묻고, AdMob은 기기 식별자와 광고 상호작용을 수집할 수 있습니다. 차트나 금고의 내용은 절대 공유되지 않습니다.';
 
   @override
   String get adsOptInDesktopData =>
-      'If you say yes, ads come from Flutter Ads (Voyant Networks), which receives a random ID made only for this app, your platform, your device type and the app\'s name. No cross-app tracking, and nothing from your charts or vault is ever shared.';
+      '예라고 하면 광고는 Flutter Ads (Voyant Networks)에서 제공되며, 이 앱 전용 무작위 ID, 플랫폼, 기기 유형, 앱 이름을 수신합니다. 앱 간 추적은 없으며 차트나 금고의 내용은 절대 공유되지 않습니다.';
 
   @override
   String get adsOptInHouseData =>
-      'On this platform the only placement is a card from the Department, which loads nothing from the internet.';
+      '이 플랫폼에서는 인터넷에서 아무것도 로드하지 않는 Department 카드만 배치가 됩니다.';
 
   @override
   String get adsOptInNoData =>
-      'If you say no, no ad code runs and nothing is sent to any ad network.';
+      '아니오라고 하면 광고 코드가 실행되지 않으며 어떤 광고 네트워크에도 전송되지 않습니다.';
 
   @override
-  String get adsOptInDecline => 'Keep off';
+  String get adsOptInDecline => '끄기 유지';
 
   @override
-  String get adsOptInAccept => 'Turn on';
+  String get adsOptInAccept => '켜기';
 
   @override
   String get adsOptInAccepted =>
-      'Sponsor placements are on. You can turn them off at any time in Support PARABOLA.';
+      '스폰서 배치가 켜졌습니다. Support PARABOLA에서 언제든지 끌 수 있습니다.';
 
   @override
-  String get adsWhyAdsTitle => 'Why ads?';
+  String get adsWhyAdsTitle => '왜 광고인가요?';
 
   @override
-  String get adsWhyAdsSubtitle => 'Opens deptoftheunseen.science';
+  String get adsWhyAdsSubtitle => 'deptoftheunseen.science 열기';
 
   @override
-  String get calAddToCalendar => 'Add to calendar';
+  String get calAddToCalendar => '캘린더에 추가';
 
   @override
-  String get calTransitsMenu => 'Transits to calendar';
+  String get calTransitsMenu => '캘린더로 통과';
 
   @override
   String calTransitsTitle(String name) {
-    return 'Transits to $name';
+    return '$name에 대한 전행';
   }
 
   @override
   String get calTransitsSubtitle =>
-      'Every exact transit from the Sun to Pluto to this chart over twelve months. Choose one to add it to your calendar.';
+      '태양부터 명왕성까지 이 차트에 대한 모든 정확한 전행을 12개월 동안 보여줍니다. 하나를 선택해 캘린더에 추가하세요.';
 
   @override
   String calFrom(String date) {
-    return 'From $date';
+    return '$date부터';
   }
 
   @override
-  String get calNoTransits => 'No exact transits in these twelve months.';
+  String get calNoTransits => '이 12개월 동안 정확한 전행이 없습니다.';
 
   @override
   String calLoadFailed(String reason) {
-    return 'Couldn\'t find transits: $reason';
+    return '전행을 찾을 수 없습니다: $reason';
   }
 
   @override
@@ -13274,26 +13022,26 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String calTransitDescription(String transit, String name) {
-    return '$transit for $name, exact at this time.';
+    return '$name에 대한 $transit, 이 시간에 정확함.';
   }
 
   @override
-  String get calOpened => 'Opened in your calendar. Save it there to keep it.';
+  String get calOpened => '캘린더에서 열렸습니다. 저장하려면 거기에서 저장하세요.';
 
   @override
-  String get calNotOpened => 'Couldn\'t open a calendar app.';
+  String get calNotOpened => '캘린더 앱을 열 수 없습니다.';
 
   @override
-  String get calElectionPick => 'Choose a window to add';
+  String get calElectionPick => '추가할 기간을 선택하세요';
 
   @override
   String calElectionScore(String score, String grade) {
-    return 'Score $score · grade $grade';
+    return '점수 $score · 등급 $grade';
   }
 
   @override
   String calElectionEventTitle(String category) {
-    return 'Election: $category';
+    return '선거: $category';
   }
 
   @override
@@ -13303,20 +13051,20 @@ class AppLocalizationsKo extends AppLocalizations {
     String moon,
     String phase,
   ) {
-    return 'Day ruler $day · hour ruler $hour · Moon in $moon, $phase';
+    return '일주 $day · 시주 $hour · 달이 $moon, $phase';
   }
 
   @override
-  String get sourcesReadButton => 'Read traditional sources';
+  String get sourcesReadButton => '전통 출처 읽기';
 
   @override
   String sourcesButtonSemantics(String topic, int passages, int books) {
-    return 'Read traditional sources about $topic: $passages passages in $books bundled books';
+    return '$topic에 대한 전통 출처 읽기: $books권의 묶음 도서에서 $passages개 구절';
   }
 
   @override
   String sourcesPickerTitle(String topic) {
-    return 'Read about $topic in';
+    return '$topic에 대해 읽기';
   }
 
   @override
@@ -13324,8 +13072,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count passages',
-      one: '1 passage',
+      other: '$count개 구절',
+      one: '1개 구절',
     );
     return '$_temp0';
   }
@@ -13337,12 +13085,12 @@ class AppLocalizationsKo extends AppLocalizations {
     int count,
     String topic,
   ) {
-    return '$title, $author: $count passages about $topic';
+    return '$title, $author: $topic에 대한 $count개 구절';
   }
 
   @override
   String sourcesPassageOf(int index, int total, String topic) {
-    return 'Passage $index of $total about $topic';
+    return '$topic에 대한 구절 $index / $total';
   }
 
   @override
@@ -13353,281 +13101,274 @@ class AppLocalizationsKo extends AppLocalizations {
     String book,
     String location,
   ) {
-    return 'Passage $index of $total about $topic, $book, $location';
+    return '$topic에 대한 구절 $index / $total, $book, $location';
   }
 
   @override
-  String get sourcesPrevPassage => 'Previous passage';
+  String get sourcesPrevPassage => '이전 구절';
 
   @override
-  String get sourcesNextPassage => 'Next passage';
+  String get sourcesNextPassage => '다음 구절';
 
   @override
   String sourcesMoreInBook(String topic) {
-    return 'More about $topic in this book';
+    return '이 도서에서 $topic에 대한 더 보기';
   }
 
   @override
   String get sourcesRankedNote =>
-      'Ranked by how much each passage says about the topic; chapter headings that name it count most.';
+      '각 구절이 주제에 대해 얼마나 많이 말하는지에 따라 순위 매김됨; 주제를 명시한 장 제목이 가장 많이 반영됨.';
 
   @override
   String sourcesOpenFailed(String title) {
-    return 'Couldn\'t open $title';
+    return '$title을(를) 열 수 없습니다.';
   }
 
   @override
-  String get shellSetConnectionsHeader => 'CONNECTIONS & SHARING';
+  String get shellSetConnectionsHeader => '연결 및 공유';
 
   @override
-  String get connSheetTitle => 'Connections & Sharing';
+  String get connSheetTitle => '연결 및 공유';
 
   @override
-  String get connToolsSub => 'Share, cast and pair devices in one place';
+  String get connToolsSub => '한 곳에서 공유, 전송 및 기기 페어링';
 
   @override
-  String get connShareTitle => 'Share';
+  String get connShareTitle => '공유';
 
   @override
-  String get connShareSub =>
-      'Share your profile from Home, or the chart or case you have open';
+  String get connShareSub => '홈에서 프로필을 공유하거나, 열려 있는 차트나 사례를 공유하세요.';
 
   @override
-  String get connCastSub => 'Send the chart to a TV or wide display';
+  String get connCastSub => '차트를 TV나 넓은 디스플레이로 전송';
 
   @override
-  String get shellSetAutoReconnect => 'Reconnect Paired Devices Automatically';
+  String get shellSetAutoReconnect => '페어링된 기기 자동 재연결';
 
   @override
   String get shellSetAutoReconnectSub =>
-      'Retry a silent authenticated connection when a paired device comes back online; no new pairing code';
+      '페어링된 기기가 다시 온라인 상태가 되면 silenz 인증 연결 재시도; 새로운 페어링 코드 없음';
 
   @override
-  String get connManagePeers => 'Manage Paired Devices';
+  String get connManagePeers => '페어링된 기기 관리';
 
   @override
-  String get connManagePeersSub =>
-      'See paired devices, permissions and sync addresses';
+  String get connManagePeersSub => '페어링된 기기, 권한 및 동기화 주소 보기';
 
   @override
-  String get connOpenSettings => 'Connection Settings';
+  String get connOpenSettings => '연결 설정';
 
   @override
-  String get connOpenSettingsSub =>
-      'Choose which share, cast and pairing controls appear';
+  String get connOpenSettingsSub => '표시할 공유, 전송 및 페어링 컨트롤 선택';
 
   @override
-  String get connAllHidden =>
-      'Share, cast and LAN sync are all hidden. Turn one back on in Settings.';
+  String get connAllHidden => '공유, 전송 및 LAN 동기화가 모두 숨겨짐. 설정에서 하나를 다시 켜세요.';
 
   @override
   String connPeersPaired(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count paired devices',
-      one: '1 paired device',
-      zero: 'No paired devices',
+      other: '$count개의 페어링된 기기',
+      one: '페어링된 기기 1개',
+      zero: '페어링된 기기 없음',
     );
     return '$_temp0';
   }
 
   @override
-  String get printAction => 'Print';
+  String get printAction => '인쇄';
 
   @override
-  String get printTitle => 'Print preview';
+  String get printTitle => '인쇄 미리보기';
 
   @override
-  String get printNothingHere =>
-      'There is nothing to print on this screen yet.';
+  String get printNothingHere => '이 화면에 인쇄할 내용이 없습니다.';
 
   @override
-  String get printPreparing => 'Preparing pages…';
+  String get printPreparing => '페이지 준비 중…';
 
   @override
   String printFailed(String error) {
-    return 'Could not prepare the document: $error';
+    return '문서를 준비할 수 없습니다: $error';
   }
 
   @override
   String printFooter(String date, int page, int pages) {
-    return 'PARABOLA · $date · Page $page of $pages';
+    return 'PARABOLA · $date · 페이지 $page / $pages';
   }
 
   @override
   String printPageOf(int page, int pages) {
-    return 'Page $page of $pages';
+    return '페이지 $page / $pages';
   }
 
   @override
   String printPreparingPages(int done, int total) {
-    return 'Preparing page $done of $total';
+    return '페이지 준비 중 $done / $total';
   }
 
   @override
-  String get printOpenedInViewer =>
-      'Opened in your PDF viewer. Print from there.';
+  String get printOpenedInViewer => 'PDF 뷰어에서 열렸습니다. 거기서 인쇄하세요.';
 
   @override
-  String get printUnavailable =>
-      'This device has no way to print. Save the PDF instead.';
+  String get printUnavailable => '이 기기에서 인쇄할 수 없습니다. PDF로 저장하세요.';
 
   @override
   String printSaved(String path) {
-    return 'Saved to $path';
+    return '$path에 저장됨';
   }
 
   @override
-  String get printSavePdf => 'Save as PDF';
+  String get printSavePdf => 'PDF로 저장';
 
   @override
-  String get printPaper => 'Paper';
+  String get printPaper => '용지';
 
   @override
-  String get printPortrait => 'Portrait';
+  String get printPortrait => '세로';
 
   @override
-  String get printLandscape => 'Landscape';
+  String get printLandscape => '가로';
 
   @override
-  String get printBlackAndWhite => 'Black and white';
+  String get printBlackAndWhite => '흑백';
 
   @override
-  String get printInclude => 'Include';
+  String get printInclude => '포함';
 
   @override
-  String get printNothingIncluded => 'Choose at least one part to print.';
+  String get printNothingIncluded => '인쇄할 항목을 하나 이상 선택하세요.';
 
   @override
-  String get printScreenPicture => 'Picture of the screen';
+  String get printScreenPicture => '화면 사진';
 
   @override
-  String get printSecChart => 'Chart';
+  String get printSecChart => '차트';
 
   @override
-  String get printSecBirth => 'Birth data';
+  String get printSecBirth => '출생 데이터';
 
   @override
-  String get printSecPositions => 'Positions';
+  String get printSecPositions => '위치';
 
   @override
-  String get printSecMap => 'Map';
+  String get printSecMap => '지도';
 
   @override
-  String get printSecFamily => 'Family tree';
+  String get printSecFamily => '가계도';
 
   @override
-  String get printSecPeople => 'People';
+  String get printSecPeople => '사람';
 
   @override
-  String get printMajorPeriods => 'Major periods';
+  String get printMajorPeriods => '주요 기간';
 
   @override
-  String get printSubPeriods => 'Sub-periods';
+  String get printSubPeriods => '부 기간';
 
   @override
-  String get printResults => 'Results';
+  String get printResults => '결과';
 
   @override
-  String get printScript => 'Script';
+  String get printScript => '스크립트';
 
   @override
-  String get printCalculation => 'Calculation';
+  String get printCalculation => '계산';
 
   @override
-  String get printRun => 'Calculated';
+  String get printRun => '계산됨';
 
   @override
-  String get printHits => 'Hits';
+  String get printHits => '히트';
 
   @override
-  String get printDate => 'Date';
+  String get printDate => '날짜';
 
   @override
-  String get printTime => 'Time';
+  String get printTime => '시간';
 
   @override
-  String get printPlace => 'Place';
+  String get printPlace => '장소';
 
   @override
-  String get printCoordinates => 'Coordinates';
+  String get printCoordinates => '좌표';
 
   @override
-  String get printUniversalTime => 'Universal time';
+  String get printUniversalTime => '세계시';
 
   @override
-  String get printHouseSystem => 'House system';
+  String get printHouseSystem => '하우스 체계';
 
   @override
-  String get printSystem => 'System';
+  String get printSystem => '체계';
 
   @override
-  String get printZodiac => 'Zodiac';
+  String get printZodiac => '황도대';
 
   @override
-  String get printAyanamsa => 'Ayanamsa';
+  String get printAyanamsa => '아얀삼사';
 
   @override
-  String get printNakshatra => 'Nakshatra';
+  String get printNakshatra => 'nakshatra';
 
   @override
-  String get printNakshatraLord => 'Nakshatra lord';
+  String get printNakshatraLord => 'nakshatra lord';
 
   @override
-  String get printBirthBalance => 'Balance at birth';
+  String get printBirthBalance => '출생 시 균형';
 
   @override
-  String get printNow => 'now';
+  String get printNow => '현재';
 
   @override
-  String get printColPosition => 'Position';
+  String get printColPosition => '위치';
 
   @override
-  String get printColMotion => 'Motion';
+  String get printColMotion => '운동';
 
   @override
-  String get printColDeclination => 'Declination';
+  String get printColDeclination => '적위';
 
   @override
-  String get printColCusp => 'Cusp';
+  String get printColCusp => '하우스 끝';
 
   @override
-  String get printColFormula => 'Formula';
+  String get printColFormula => '공식';
 
   @override
-  String get printColLevel => 'Level';
+  String get printColLevel => '레벨';
 
   @override
-  String get printColNotes => 'Notes';
+  String get printColNotes => '메모';
 
   @override
-  String get printColPeriod => 'Period';
+  String get printColPeriod => '기간';
 
   @override
-  String get printColYears => 'Years';
+  String get printColYears => '년';
 
   @override
-  String get printColAngle => 'Angle';
+  String get printColAngle => '각도';
 
   @override
-  String get printColCountry => 'Country';
+  String get printColCountry => '국가';
 
   @override
-  String get printColDistance => 'Distance';
+  String get printColDistance => '거리';
 
   @override
-  String get printColLatitude => 'Latitude';
+  String get printColLatitude => '위도';
 
   @override
-  String get printColNear => 'Near';
+  String get printColNear => '근처';
 
   @override
-  String get printColDetails => 'Details';
+  String get printColDetails => '상세';
 
   @override
   String printDegPerDay(String speed) {
-    return '$speed°/day';
+    return '$speed°/일';
   }
 
   @override
@@ -13636,381 +13377,370 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get printOutOfBounds => 'out of bounds';
+  String get printOutOfBounds => '경계 밖';
 
   @override
-  String get printZrPeak => 'peak';
+  String get printZrPeak => '정점';
 
   @override
-  String get printZrPrePeak => 'before the peak';
+  String get printZrPrePeak => '정점 전';
 
   @override
-  String get printZrPostPeak => 'after the peak';
+  String get printZrPostPeak => '정점 후';
 
   @override
-  String get printZrForeshadowing => 'foreshadowing';
+  String get printZrForeshadowing => '예감';
 
   @override
-  String get printZrLoosing => 'loosing of the bond';
+  String get printZrLoosing => '유대의 해제';
 
   @override
-  String get printWheelLabel => 'Chart wheel';
+  String get printWheelLabel => '차트 휠';
 
   @override
   String printBiwheelCaption(String outer) {
-    return 'Inner wheel: natal. Outer wheel: $outer.';
+    return '내부 휠: 출생 차트. 외부 휠: $outer.';
   }
 
   @override
   String printPhotoOf(String name) {
-    return 'Photo of $name';
+    return '$name 사진';
   }
 
   @override
-  String get printLocked => 'Locked. Unlock the vault to print this.';
+  String get printLocked => '잠금됨. 이 내용을 인쇄하려면 금고를 잠금 해제하세요.';
 
   @override
-  String get printAcgMapLabel => 'World map with planetary lines';
+  String get printAcgMapLabel => '행성 라인이 있는 세계 지도';
 
   @override
   String get printAcgLegend =>
-      'Solid lines: Midheaven and Ascendant. Dashed lines: Imum Coeli and Descendant. Small circles mark where each planet was overhead. The double ring marks the birthplace.';
+      '실선: 중천과 상승점. 점선: 천저점과 하강점. 작은 원은 각 행성이 천정 위에 있었던 지점을 표시합니다. 이중 고리는 출생지를 표시합니다.';
 
   @override
-  String get printAcgPerPlanet => 'One map per planet';
+  String get printAcgPerPlanet => '행성별 지도';
 
   @override
-  String get printAcgCities => 'Cities near the lines';
+  String get printAcgCities => '라인 근처 도시';
 
   @override
-  String get printAcgParans => 'Parans';
+  String get printAcgParans => '파란';
 
   @override
   String printFamilyTitle(String name) {
-    return '$name — family tree';
+    return '$name — 가계도';
   }
 
   @override
   String printFamilyLabel(int count) {
-    return 'Family tree of $count people';
+    return '$count명 가계도';
   }
 
   @override
-  String get printFamilyLegend =>
-      'Lines down: parent to child. Double lines: partners. Dashed lines: siblings.';
+  String get printFamilyLegend => '아래로 가는 선: 부모에서 자녀로. 이중 선: 배우자. 점선: 형제자매.';
 
   @override
-  String get printParents => 'Parents';
+  String get printParents => '부모';
 
   @override
-  String get printPartners => 'Partners';
+  String get printPartners => '파트너';
 
   @override
-  String get printChildren => 'Children';
+  String get printChildren => '자녀';
 
   @override
-  String get progTitle => 'Progressions & solar arc';
+  String get progTitle => '진행 및 태양 호';
 
   @override
-  String get progSubtitle =>
-      'Where the chart has moved to, next to where it began';
+  String get progSubtitle => '차트가 이동한 위치와 시작점';
 
   @override
-  String get progSecondary => 'Secondary';
+  String get progSecondary => '이차';
 
   @override
-  String get progSolarArc => 'Solar arc';
+  String get progSolarArc => '태양 호';
 
   @override
-  String get progTertiary => 'Tertiary';
+  String get progTertiary => '삼차';
 
   @override
-  String get progMinor => 'Minor';
+  String get progMinor => '소진행';
 
   @override
-  String get progSecondaryFull => 'Secondary progressions';
+  String get progSecondaryFull => '이차 진행';
 
   @override
-  String get progSolarArcFull => 'Solar arc directions';
+  String get progSolarArcFull => '태양 호 방향';
 
   @override
-  String get progTertiaryFull => 'Tertiary progressions';
+  String get progTertiaryFull => '삼차 진행';
 
   @override
-  String get progMinorFull => 'Minor progressions';
+  String get progMinorFull => '소진행';
 
   @override
-  String get progSecondaryHelp =>
-      'One day after birth stands for one year of life.';
+  String get progSecondaryHelp => '출생 후 하루가 인생 1년에 해당합니다.';
 
   @override
-  String get progSolarArcHelp =>
-      'Every point moves by the distance the progressed Sun has travelled, about one degree a year.';
+  String get progSolarArcHelp => '모든 점은 진행된 태양이 이동한 거리만큼 움직이며, 연간 약 1도입니다.';
 
   @override
-  String get progTertiaryHelp =>
-      'One day after birth stands for one lunar month of life.';
+  String get progTertiaryHelp => '출생 후 하루가 인생 1음력월에 해당합니다.';
 
   @override
-  String get progMinorHelp =>
-      'One lunar month after birth stands for one year of life.';
+  String get progMinorHelp => '출생 후 1음력월이 인생 1년에 해당합니다.';
 
   @override
-  String get progDate => 'Date';
+  String get progDate => '날짜';
 
   @override
   String progAgeValue(String age) {
-    return 'Age $age';
+    return '나이 $age';
   }
 
   @override
-  String get progArc => 'Arc';
+  String get progArc => '호';
 
   @override
-  String get progProgressedDay => 'Progressed moment';
+  String get progProgressedDay => '진행된 순간';
 
   @override
-  String get progAYearBack => 'One year back';
+  String get progAYearBack => '1년 전';
 
   @override
-  String get progAYearOn => 'One year on';
+  String get progAYearOn => '1년 후';
 
   @override
-  String get progAMonthBack => 'One month back';
+  String get progAMonthBack => '1개월 전';
 
   @override
-  String get progAMonthOn => 'One month on';
+  String get progAMonthOn => '1개월 후';
 
   @override
-  String get progToday => 'Today';
+  String get progToday => '오늘';
 
   @override
-  String get progPickDate => 'Choose a date';
+  String get progPickDate => '날짜 선택';
 
   @override
-  String get progContacts => 'Contacts to the natal chart';
+  String get progContacts => '내태 차트와의 접촉';
 
   @override
-  String get progNoContacts =>
-      'No exact contacts within one degree on this date.';
+  String get progNoContacts => '이 날짜에 1도 이내의 정확한 접촉이 없습니다.';
 
   @override
-  String get progNatalHouse => 'Natal house';
+  String get progNatalHouse => '내태궁';
 
   @override
-  String get progLunations => 'Progressed new and full moons';
+  String get progLunations => '진행된 신월과 보름달';
 
   @override
-  String get progNewMoon => 'Progressed new moon';
+  String get progNewMoon => '진행된 신월';
 
   @override
-  String get progFullMoon => 'Progressed full moon';
+  String get progFullMoon => '진행된 보름달';
 
   @override
-  String get progOpenInChart => 'Open in the full chart view';
+  String get progOpenInChart => '전체 차트 보기에서 열기';
 
   @override
-  String get progRelated => 'More timing techniques';
+  String get progRelated => '더 많은 시점 기법';
 
   @override
-  String get progTransits => 'Transits timeline';
+  String get progTransits => '통과 타임라인';
 
   @override
-  String get progProfections => 'Profections';
+  String get progProfections => '프로펙션';
 
   @override
-  String get progPrimary => 'Primary directions';
+  String get progPrimary => '일차 방향';
 
   @override
-  String get progReturns => 'Solar and lunar returns';
+  String get progReturns => '태양 및 달 회귀';
 
   @override
-  String get progZr => 'Zodiacal releasing';
+  String get progZr => '황도 방출';
 
   @override
-  String get progNeedsChart =>
-      'Choose a chart to see its progressions and solar arc.';
+  String get progNeedsChart => '진행과 태양 호를 보려면 차트를 선택하세요.';
 
   @override
-  String get progNoHouses =>
-      'This chart has no exact time or place, so houses and angles are left out.';
+  String get progNoHouses => '정확한 시간과 장소가 없어 하우스와 각도는 제외되었습니다.';
 
   @override
   String progFailed(String error) {
-    return 'Could not calculate this date: $error';
+    return '이 날짜를 계산할 수 없습니다: $error';
   }
 
   @override
-  String get progCardHint =>
-      'Secondary, solar arc, tertiary and minor, for any date';
+  String get progCardHint => '세컨더리, 솔라 아크, 터셔리, 마이너, 모든 날짜';
 
   @override
-  String get printArabicParts => 'Arabic parts';
+  String get printArabicParts => '아랍 점';
 
   @override
-  String get printFixedStars => 'Fixed stars';
+  String get printFixedStars => '고정 항성';
 
   @override
-  String get printAsteroids => 'Asteroids';
+  String get printAsteroids => '소행성';
 
   @override
-  String get printOrPdf => 'Print or save as PDF';
+  String get printOrPdf => '인쇄 또는 PDF로 저장';
 
   @override
   String progExactAround(String date) {
-    return 'exact around $date';
+    return '$date 경에 정확함';
   }
 
   @override
-  String get printYearSigns => 'Signs through the year';
+  String get printYearSigns => '년간 별자리';
 
   @override
-  String get printPeak => 'Exact (UTC)';
+  String get printPeak => '정확 (UTC)';
 
   @override
-  String get printDateUtc => 'Date (UTC)';
+  String get printDateUtc => '날짜 (UTC)';
 
   @override
-  String get printStartUtc => 'Start (UTC)';
+  String get printStartUtc => '시작 (UTC)';
 
   @override
-  String get printEndUtc => 'End (UTC)';
+  String get printEndUtc => '종료 (UTC)';
 
   @override
   String chartShowBodyAspectLines(String body) {
-    return 'Show $body\'s aspect lines';
+    return '$body의 아스펙트 라인 표시';
   }
 
   @override
-  String get caseCreateTypeFamily => 'Family';
+  String get caseCreateTypeFamily => '가족';
 
   @override
-  String get chartLinkAddExisting => 'Add existing chart…';
+  String get chartLinkAddExisting => '기존 차트 추가…';
 
   @override
-  String get chartLinkAddExistingTitle => 'Add a chart from your vault';
+  String get chartLinkAddExistingTitle => '보관함에서 차트 추가';
 
   @override
   String get chartLinkAddExistingIntro =>
-      'The chart stays in its own case and shows here too. Edits made in either case change the same chart.';
+      '차트는 자체 케이스에 유지되며 여기에도 표시됩니다. 어느 쪽에서든 편집하면 동일한 차트가 변경됩니다.';
 
   @override
-  String get chartLinkSearchLabel => 'Search charts by name, case or date';
+  String get chartLinkSearchLabel => '이름, 케이스 또는 날짜로 차트 검색';
 
   @override
-  String get chartLinkNoCharts => 'No other charts to add yet.';
+  String get chartLinkNoCharts => '아직 추가할 다른 차트가 없습니다.';
 
   @override
   String chartLinkNoMatch(String query) {
-    return 'Nothing matches “$query”.';
+    return '“$query”와 일치하는 항목이 없습니다.';
   }
 
   @override
   String chartLinkPickSubtitle(String caseTitle, String date) {
-    return 'In $caseTitle · $date';
+    return '$caseTitle · $date';
   }
 
   @override
   String chartLinkAdded(String chart, String caseTitle) {
-    return '$chart added to $caseTitle';
+    return '$chart이(가) $caseTitle에 추가되었습니다.';
   }
 
   @override
   String chartLinkFailed(String error) {
-    return 'Could not add the chart: $error';
+    return '차트를 추가할 수 없습니다: $error';
   }
 
   @override
-  String get chartLinkAlsoAdd => 'Also add to…';
+  String get chartLinkAlsoAdd => '또한 추가…';
 
   @override
   String chartLinkAlsoAddTitle(String chart) {
-    return 'Also show $chart in another case';
+    return '$chart을(를) 다른 케이스에도 표시';
   }
 
   @override
-  String get chartLinkCaseSearchLabel => 'Search cases';
+  String get chartLinkCaseSearchLabel => '케이스 검색';
 
   @override
-  String get chartLinkNoCases => 'There is no other case to add it to.';
+  String get chartLinkNoCases => '추가할 다른 케이스가 없습니다.';
 
   @override
-  String get chartLinkBadge => 'Linked';
+  String get chartLinkBadge => '연결됨';
 
   @override
   String chartLinkedFrom(String caseTitle) {
-    return 'Linked from case $caseTitle';
+    return '케이스 $caseTitle에서 연결됨';
   }
 
   @override
   String chartLinkRemove(String chart, String caseTitle) {
-    return 'Remove $chart from this case (it stays in $caseTitle)';
+    return '이 케이스에서 $chart 제거 (이 차트는 $caseTitle에 유지됨)';
   }
 
   @override
   String chartLinkRemoved(String chart) {
-    return '$chart removed from this case';
+    return '$chart이(가) 이 케이스에서 제거되었습니다.';
   }
 
   @override
-  String get familyAddMember => 'Add family member';
+  String get familyAddMember => '가족 구성원 추가';
 
   @override
-  String get familyNewPerson => 'New person';
+  String get familyNewPerson => '새 사람';
 
   @override
   String get familyMemberHint =>
-      'Add people from any case in your vault, or create a new chart, then connect them with relationships.';
+      '보관함의 모든 케이스에서 사람을 추가하거나 새 차트를 만든 후 관계를 연결하세요.';
 
   @override
-  String get globePickerTitle => 'Pick a place on the globe';
+  String get globePickerTitle => '지구본에서 장소 선택';
 
   @override
-  String get globePickerAction => 'Pick on globe';
+  String get globePickerAction => '지구본에서 선택';
 
   @override
-  String get globePickerButtonTooltip => 'Find the place on a globe';
+  String get globePickerButtonTooltip => '지구본에서 장소 찾기';
 
   @override
   String get globePickerIntro =>
-      'Drag to turn the globe, pinch or scroll to zoom, tap to drop a pin. You can also search for a city or type coordinates.';
+      '지구본을 회전하려면 드래그, 핀치 또는 스크롤로 확대/축소, 핀을 놓으려면 탭하세요. 도시를 검색하거나 좌표를 입력할 수도 있습니다.';
 
   @override
-  String get globePickerSearchLabel => 'Search for a city';
+  String get globePickerSearchLabel => '도시 검색';
 
   @override
   String globePickerNoMatch(String query) {
-    return 'No city matches “$query”. Tap the globe or type coordinates instead.';
+    return '“$query”에 해당하는 도시가 없습니다. 지구본을 탭하거나 좌표를 입력하세요.';
   }
 
   @override
   String get globePickerGlobeLabel =>
-      'Globe. Arrow keys move the pin, plus and minus zoom, Enter confirms.';
+      '지구본. 화살표 키로 핀 이동, 플러스/마이너스로 확대, Enter로 확인.';
 
   @override
-  String get globePickerNoPin => 'No pin yet';
+  String get globePickerNoPin => '핀 없음';
 
   @override
-  String get globePickerNoPinHint =>
-      'Tap the globe, search for a city, or type coordinates.';
+  String get globePickerNoPinHint => '지구본을 탭하거나 도시를 검색하거나 좌표를 입력하세요.';
 
   @override
-  String get globePickerLatLabel => 'Latitude (degrees)';
+  String get globePickerLatLabel => '위도 (도)';
 
   @override
-  String get globePickerLonLabel => 'Longitude (degrees)';
+  String get globePickerLonLabel => '경도 (도)';
 
   @override
-  String get globePickerNorth => 'north';
+  String get globePickerNorth => '북쪽';
 
   @override
-  String get globePickerSouth => 'south';
+  String get globePickerSouth => '남쪽';
 
   @override
-  String get globePickerEast => 'east';
+  String get globePickerEast => '동쪽';
 
   @override
-  String get globePickerWest => 'west';
+  String get globePickerWest => '서쪽';
 
   @override
   String get globePickerHemiN => 'N';
@@ -14025,38 +13755,37 @@ class AppLocalizationsKo extends AppLocalizations {
   String get globePickerHemiW => 'W';
 
   @override
-  String get globePickerApplyCoords => 'Go to coordinates';
+  String get globePickerApplyCoords => '좌표로 이동';
 
   @override
-  String get globePickerBadCoords =>
-      'Latitude must be 0–90 and longitude 0–180.';
+  String get globePickerBadCoords => '위도는 0–90, 경도는 0–180이어야 합니다.';
 
   @override
-  String get globePickerNudgeNorth => 'Move pin north';
+  String get globePickerNudgeNorth => '핀을 북쪽으로 이동';
 
   @override
-  String get globePickerNudgeSouth => 'Move pin south';
+  String get globePickerNudgeSouth => '핀을 남쪽으로 이동';
 
   @override
-  String get globePickerNudgeEast => 'Move pin east';
+  String get globePickerNudgeEast => '핀을 동쪽으로 이동';
 
   @override
-  String get globePickerNudgeWest => 'Move pin west';
+  String get globePickerNudgeWest => '핀을 서쪽으로 이동';
 
   @override
-  String get globePickerZoomIn => 'Zoom in';
+  String get globePickerZoomIn => '확대';
 
   @override
-  String get globePickerZoomOut => 'Zoom out';
+  String get globePickerZoomOut => '축소';
 
   @override
   String globePickerNear(String city, String km) {
-    return 'Near $city, $km km';
+    return '$city 근처, $km km';
   }
 
   @override
   String globePickerTimezone(String tz) {
-    return 'Time zone: $tz';
+    return '시간대: $tz';
   }
 
   @override
@@ -14065,544 +13794,529 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get globePickerUse => 'Use this place';
+  String get globePickerUse => '이 장소 사용';
 
   @override
-  String get globePickerCancel => 'Cancel';
+  String get globePickerCancel => '취소';
 
   @override
-  String get lwTitle => 'Desktop chart widgets';
+  String get lwTitle => '데스크톱 차트 위젯';
 
   @override
-  String get lwStudioEntry => 'Desktop chart widget';
+  String get lwStudioEntry => '데스크톱 차트 위젯';
 
   @override
-  String get lwIntro =>
-      'A live chart wheel that sits on your desktop. Each widget runs in its own small window.';
+  String get lwIntro => '데스크톱에 띄우는 실시간 차트 휠입니다. 각 위젯은 별도의 작은 창에서 실행됩니다.';
 
   @override
-  String get lwAdd => 'Add widget';
+  String get lwAdd => '위젯 추가';
 
   @override
-  String get lwEdit => 'Edit widget';
+  String get lwEdit => '위젯 편집';
 
   @override
-  String get lwEmpty => 'No desktop widgets yet.';
+  String get lwEmpty => '데스크톱 위젯이 없습니다.';
 
   @override
-  String get lwSkyNow => 'Sky now';
+  String get lwSkyNow => '현재 하늘';
 
   @override
-  String get lwChart => 'Chart';
+  String get lwChart => '차트';
 
   @override
-  String get lwWidgetName => 'Name';
+  String get lwWidgetName => '이름';
 
   @override
-  String get lwTransits => 'Show transits on an outer ring';
+  String get lwTransits => '외부 고리에 전이 표시';
 
   @override
-  String get lwAspects => 'Show aspect lines';
+  String get lwAspects => '아스펙트 라인 표시';
 
   @override
   String lwSize(int px) {
-    return 'Size: $px px';
+    return '크기: $px px';
   }
 
   @override
   String lwOpacity(int percent) {
-    return 'Opacity: $percent%';
+    return '불투명도: $percent%';
   }
 
   @override
-  String get lwRefresh => 'Refresh';
+  String get lwRefresh => '새로고침';
 
   @override
-  String get lwRefreshLive => 'Live (whenever something visibly moves)';
+  String get lwRefreshLive => '실시간 (화면에 보이는 것이 움직일 때마다)';
 
   @override
-  String get lwEvery10s => 'Every 10 seconds';
+  String get lwEvery10s => '10초마다';
 
   @override
-  String get lwEvery30s => 'Every 30 seconds';
+  String get lwEvery30s => '30초마다';
 
   @override
-  String get lwEvery1m => 'Every minute';
+  String get lwEvery1m => '1분마다';
 
   @override
-  String get lwEvery5m => 'Every 5 minutes';
+  String get lwEvery5m => '5분마다';
 
   @override
-  String get lwEvery15m => 'Every 15 minutes';
+  String get lwEvery15m => '15분마다';
 
   @override
-  String get lwEvery1h => 'Every hour';
+  String get lwEvery1h => '1시간마다';
 
   @override
-  String get lwPosition => 'Position';
+  String get lwPosition => '위치';
 
   @override
-  String get lwAnchorTopLeft => 'Top left';
+  String get lwAnchorTopLeft => '왼쪽 상단';
 
   @override
-  String get lwAnchorTopRight => 'Top right';
+  String get lwAnchorTopRight => '오른쪽 상단';
 
   @override
-  String get lwAnchorBottomLeft => 'Bottom left';
+  String get lwAnchorBottomLeft => '왼쪽 하단';
 
   @override
-  String get lwAnchorBottomRight => 'Bottom right';
+  String get lwAnchorBottomRight => '오른쪽 하단';
 
   @override
-  String get lwAnchorCenter => 'Center';
+  String get lwAnchorCenter => '가운데';
 
   @override
   String lwMarginX(int px) {
-    return 'Distance from the side: $px px';
+    return '측면 거리: $px px';
   }
 
   @override
   String lwMarginY(int px) {
-    return 'Distance from the top or bottom: $px px';
+    return '상단 또는 하단 거리: $px px';
   }
 
   @override
-  String get lwMonitor => 'Screen';
+  String get lwMonitor => '화면';
 
   @override
-  String get lwMonitorPrimary => 'Main screen';
+  String get lwMonitorPrimary => '주 화면';
 
   @override
   String lwMonitorN(int n) {
-    return 'Screen $n';
+    return '화면 $n';
   }
 
   @override
-  String get lwSave => 'Save';
+  String get lwSave => '저장';
 
   @override
-  String get lwCancel => 'Cancel';
+  String get lwCancel => '취소';
 
   @override
-  String get lwStart => 'Show on desktop';
+  String get lwStart => '데스크톱에 표시';
 
   @override
-  String get lwStop => 'Close widget';
+  String get lwStop => '위젯 닫기';
 
   @override
-  String get lwDelete => 'Delete';
+  String get lwDelete => '삭제';
 
   @override
-  String get lwNotRunning => 'Not running';
+  String get lwNotRunning => '실행 중 아님';
 
   @override
   String lwRunningMode(String mode) {
-    return 'Running: $mode';
+    return '실행 중: $mode';
   }
 
   @override
-  String get lwModeLayerShell => 'on the desktop layer';
+  String get lwModeLayerShell => '데스크톱 레이어에서';
 
   @override
-  String get lwModeKeepBelow => 'borderless window kept below others';
+  String get lwModeKeepBelow => '다른 창 아래에 고정된 테두리 없는 창';
 
   @override
-  String get lwModeUnpositioned =>
-      'borderless window kept below others (this desktop chooses where it goes)';
+  String get lwModeUnpositioned => '다른 창 아래에 고정된 테두리 없는 창 (이 데스크톱이 위치를 선택함)';
 
   @override
-  String get lwModeDesktopLevel => 'on the desktop level';
+  String get lwModeDesktopLevel => '데스크톱 수준에서';
 
   @override
-  String get lwModeToolWindow =>
-      'borderless window at the bottom, no taskbar button';
+  String get lwModeToolWindow => '아래쪽에 고정된 테두리 없는 창, 작업 표시줄 버튼 없음';
 
   @override
-  String get lwModeUnknown => 'window';
+  String get lwModeUnknown => '창';
 
   @override
-  String get lwAutostart => 'Start with my session';
+  String get lwAutostart => '세션 시작 시 실행';
 
   @override
   String lwAutostartWritten(String path) {
-    return 'Added to session startup: $path';
+    return '세션 시작 항목에 추가됨: $path';
   }
 
   @override
-  String get lwAutostartRemoved => 'Removed from session startup.';
+  String get lwAutostartRemoved => '세션 시작 항목에서 제거됨.';
 
   @override
   String get lwSupportLayerShell =>
-      'Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.';
+      '사용 중인 데스크톱이 데스크톱 레이어 위젯을 지원합니다 (wlr-layer-shell, KDE Plasma, Sway, Hyprland, niri, COSMIC 등): 위젯이 창 아래에 유지됩니다.';
 
   @override
   String get lwSupportGnome =>
-      'GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.';
+      'GNOME은 앱이 데스크톱 레이어에 창을 배치하는 것을 허용하지 않으므로, 위젯은 다른 창 아래에 고정된 테두리 없는 창으로 열립니다.';
 
   @override
-  String get lwSupportX11 =>
-      'On X11 the widget opens as a borderless window kept below others.';
+  String get lwSupportX11 => 'X11에서 위젯은 다른 창 아래에 고정된 테두리 없는 창으로 열립니다.';
 
   @override
   String get lwSupportWindows =>
-      'On Windows the widget is a borderless window with no taskbar button, kept below other windows.';
+      'Windows에서 위젯은 작업 표시줄 버튼이 없는 테두리 없는 창이며 다른 창 아래에 유지됩니다.';
 
   @override
   String get lwSupportMac =>
-      'On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.';
+      'macOS에서 위젯은 모든 Space의 데스크톱 수준에 위치하며 Dock과 앱 전환기에 표시되지 않습니다.';
 
   @override
-  String get lwDesktopOnly =>
-      'Desktop widgets are available on Linux, Windows and macOS.';
+  String get lwDesktopOnly => '데스크톱 위젯은 Linux, Windows, macOS에서 사용할 수 있습니다.';
 
   @override
-  String get lwMenuRefresh => 'Refresh now';
+  String get lwMenuRefresh => '지금 새로고침';
 
   @override
-  String get lwMenuTransitsOn => 'Show transits';
+  String get lwMenuTransitsOn => '행성運行 표시';
 
   @override
-  String get lwMenuTransitsOff => 'Hide transits';
+  String get lwMenuTransitsOff => '행성運行 숨기기';
 
   @override
-  String get lwMenuOpen => 'Open in PARABOLA';
+  String get lwMenuOpen => 'PARABOLA에서 열기';
 
   @override
-  String get lwMenuSettings => 'Widget settings';
+  String get lwMenuSettings => '위젯 설정';
 
   @override
-  String get lwMenuClose => 'Close widget';
+  String get lwMenuClose => '위젯 닫기';
 
   @override
-  String get lwWheelHint =>
-      'Press Enter for the widget menu, R to refresh, T to show or hide transits.';
+  String get lwWheelHint => 'Enter를 눌러 위젯 메뉴를 열고, R로 새로고침, T로 행성運行 표시/숨기기.';
 
   @override
-  String get lwLoading => 'Loading chart…';
+  String get lwLoading => '차트 로드 중…';
 
   @override
   String lwError(String reason) {
-    return 'Couldn\'t draw the chart: $reason';
+    return '차트를 그릴 수 없습니다: $reason';
   }
 
   @override
   String lwStartFailed(String reason) {
-    return 'Couldn\'t start the widget: $reason';
+    return '위젯을 시작할 수 없습니다: $reason';
   }
 
   @override
-  String get wwTitle => 'Home screen chart wheel';
+  String get wwTitle => '홈 화면 차트 휠';
 
   @override
   String get wwIntro =>
-      'A big chart wheel for your home screen. Add it from your home screen\'s widget list, then choose here what it shows.';
+      '홈 화면에 띄우는 큰 차트 휠입니다. 홈 화면 위젯 목록에서 추가한 후, 여기서 표시할 내용을 선택하세요.';
 
   @override
   String get wwLiveAndroid =>
-      'The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.';
+      '화면이 켜진 동안 휠에 보이는 것이 움직일 때마다 다시 그려집니다. PARABOLA를 닫아도 작동합니다.';
 
   @override
   String get wwLiveIos =>
-      'PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.';
+      'PARABOLA를 열 때마다 앞으로 12시간分の 휠을 준비합니다. 최신 상태를 유지하려면 하루에 최소 두 번 앱을 여세요.';
 
   @override
-  String get wwPrivacy =>
-      'When the vault is locked, the widget shows the sky now, without names.';
+  String get wwPrivacy => '금고가 잠겨 있으면 위젯은 이름 없이 현재 하늘을 보여줍니다.';
 
   @override
-  String get wwPreview => 'Preview';
+  String get wwPreview => '미리보기';
 
   @override
-  String get wwSave => 'Save and update widget';
+  String get wwSave => '저장하고 위젯 업데이트';
 
   @override
-  String get wwSaved => 'Chart wheel widget updated.';
+  String get wwSaved => '차트 휠 위젯이 업데이트되었습니다.';
 
   @override
-  String get wwSaveFailed => 'The widget could not be updated. Try again.';
+  String get wwSaveFailed => '위젯을 업데이트할 수 없습니다. 다시 시도하세요.';
 
   @override
-  String get toolPlanStandInside => 'Stand inside this sky';
+  String get toolPlanStandInside => '이 하늘 안에 서기';
 
   @override
-  String get toolPlanSkyAppMissing =>
-      'PARABOLA Sky is not installed on this device.';
+  String get toolPlanSkyAppMissing => '이 기기에 PARABOLA Sky가 설치되어 있지 않습니다.';
 
   @override
   String setLanRevokeConfirm(Object name) {
-    return '$name stops syncing until you pair it again.';
+    return '$name은(는) 다시 연결할 때까지 동기화를 중지합니다.';
   }
 
   @override
-  String get setLinkRevoke => 'Revoke';
+  String get setLinkRevoke => '취소';
 
   @override
   String get setLinkRevokeConfirm =>
-      'Apps that use this token lose access at once. It can\'t be restored; you would make a new one.';
+      '이 토큰을 사용하는 앱은 즉시 접근 권한을 잃습니다. 복구할 수 없으며, 새 토큰을 만들어야 합니다.';
 
   @override
-  String get setLinkSeriesConfirm =>
-      'All its data points are deleted. This can\'t be undone.';
+  String get setLinkSeriesConfirm => '모든 데이터 포인트가 삭제됩니다. 되돌릴 수 없습니다.';
 
   @override
-  String get shellRemoved => 'Removed';
+  String get shellRemoved => '제거됨';
 
   @override
   String shellRemovedNamed(Object name) {
-    return '$name removed';
+    return '$name 제거됨';
   }
 
   @override
-  String get shellResetDone => 'Back to the defaults';
+  String get shellResetDone => '기본값으로 복원';
 
   @override
   String dashUnpinNamed(Object name) {
-    return 'Unpin $name';
+    return '$name 고정 해제';
   }
 
   @override
-  String get shellUndoFailed => 'Couldn\'t bring that back';
+  String get shellUndoFailed => '돌릴 수 없습니다';
 
   @override
   String toolZrAge(int from, int to) {
-    return 'Age $from–$to';
+    return '나이 $from–$to';
   }
 
   @override
-  String get sessTitle => 'Live session';
+  String get sessTitle => '라이브 세션';
 
   @override
-  String get sessEntrySub => 'Look at charts together, or record a video';
+  String get sessEntrySub => '함께 차트를 보거나 동영상을 녹화하세요';
 
   @override
   String get sessIntro =>
-      'Look at a chart together: you share the chart and the moment, everyone points and talks over it, and you can record it with your face in the corner. For now guests join on this device; joining from other devices comes next.';
+      '함께 차트를 보세요: 차트와 순간을 공유하고, 모두가 가리키며 이야기하며, 구석에 얼굴을 담아 녹화할 수 있습니다. 현재는 게스트가 이 기기에서 참여하며, 다른 기기에서의 참여는 추후 지원됩니다.';
 
   @override
   String sessHostingSub(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people are here.',
-      one: '1 person is here.',
-      zero: 'Nobody has joined yet.',
+      other: '$count명이 참여 중입니다.',
+      one: '1명이 참여 중입니다.',
+      zero: '아직 참여한 사람이 없습니다.',
     );
-    return 'You\'re hosting. $_temp0';
+    return '호스팅 중입니다. $_temp0';
   }
 
   @override
   String get sessGuestSub =>
-      'You\'re following the host\'s chart. Your pointer and notes are shared with everyone here.';
+      '호스트의 차트를 따라보고 있습니다. 귀하의 포인터와 메모는 여기에 있는 모든 사람과 공유됩니다.';
 
   @override
-  String get sessEnded => 'This session has ended.';
+  String get sessEnded => '이 세션은 종료되었습니다.';
 
   @override
-  String get sessHostHeader => 'Host a session';
+  String get sessHostHeader => '세션 호스팅';
 
   @override
-  String get sessTitleLabel => 'Session name';
+  String get sessTitleLabel => '세션 이름';
 
   @override
-  String get sessTitleHint => 'Tuesday class, Saturn return chat…';
+  String get sessTitleHint => '화요일 수업, 토성 회귀 채팅…';
 
   @override
-  String get sessStart => 'Start session';
+  String get sessStart => '세션 시작';
 
   @override
-  String get sessJoinHeader => 'Join a session';
+  String get sessJoinHeader => '세션 참여';
 
   @override
-  String get sessInviteLabel => 'Invite link';
+  String get sessInviteLabel => '초대 링크';
 
   @override
-  String get sessYourName => 'Your name';
+  String get sessYourName => '이름';
 
   @override
-  String get sessConsentTitle => 'I agree to be recorded';
+  String get sessConsentTitle => '녹화에 동의합니다';
 
   @override
   String get sessConsentSub =>
-      'The host can record only when everyone here has agreed. You can change your mind at any time.';
+      '참석자 모두가 동의했을 때만 호스트가 녹화할 수 있습니다. 언제든지 동의 철회가 가능합니다.';
 
   @override
-  String get sessConsentWithdrawSub =>
-      'Turning this off stops any recording at once.';
+  String get sessConsentWithdrawSub => '끄면 즉시 녹화가 중지됩니다.';
 
   @override
-  String get sessJoin => 'Join';
+  String get sessJoin => '참여';
 
   @override
-  String get sessGuest => 'Guest';
+  String get sessGuest => '게스트';
 
   @override
-  String get sessInviteHeader => 'Invite someone';
+  String get sessInviteHeader => '초대하기';
 
   @override
-  String get sessGuestNameLabel => 'Their name';
+  String get sessGuestNameLabel => '상대 이름';
 
   @override
-  String get sessMakeInvite => 'Make invite';
+  String get sessMakeInvite => '초대 생성';
 
   @override
-  String get sessInviteCopied =>
-      'Invite link copied. It works for this one person until the session ends.';
+  String get sessInviteCopied => '초대 링크가 복사되었습니다. 세션이 끝날 때까지 한 사람만 사용할 수 있습니다.';
 
   @override
-  String get sessCopyInvite => 'Copy invite link';
+  String get sessCopyInvite => '초대 링크 복사';
 
   @override
   String get sessInviteNote =>
-      'Each invite is for one person and stops working when the session ends. For now, guests join on this device.';
+      '초대는 한 사람만 사용할 수 있으며 세션이 끝나면 만료됩니다. 현재 게스트는 이 기기에서 참여합니다.';
 
   @override
-  String get sessPeopleHeader => 'People';
+  String get sessPeopleHeader => '참석자';
 
   @override
-  String get sessNobodyYet => 'Nobody invited yet.';
+  String get sessNobodyYet => '아직 초대된 사람이 없습니다.';
 
   @override
-  String get sessHere => 'Here';
+  String get sessHere => '참석 중';
 
   @override
-  String get sessInvited => 'Invited';
+  String get sessInvited => '초대됨';
 
   @override
-  String get sessAgreedToRecording => 'Agreed to recording';
+  String get sessAgreedToRecording => '녹화 동의';
 
   @override
   String sessRemoveNamed(String name) {
-    return 'Remove $name';
+    return '$name 제거';
   }
 
   @override
   String sessWaitingConsent(String names) {
-    return 'Recording waits for a yes from $names.';
+    return '$names의 동의가 있을 때까지 녹화 대기 중입니다.';
   }
 
   @override
-  String get sessRecordHeader => 'Record';
+  String get sessRecordHeader => '녹화';
 
   @override
   String get sessRecordSub =>
-      'Records PARABOLA\'s window only, never other apps or notifications. Videos are saved in your vault\'s recordings folder.';
+      'PARABOLA 창만 녹화되며 다른 앱이나 알림은 녹화되지 않습니다. 동영상은 보관함의 녹화 폴더에 저장됩니다.';
 
   @override
   String get sessRecordUnsupported =>
-      'Recording from inside PARABOLA works on computers for now. On a phone, use its own screen recorder.';
+      'PARABOLA 내 녹화는 현재 컴퓨터에서만 지원됩니다. 휴대폰에서는 기기 자체 화면 녹화를 사용하세요.';
 
   @override
-  String get sessFacecam => 'Facecam';
+  String get sessFacecam => '페이스캠';
 
   @override
-  String get sessFacecamSub =>
-      'Your camera in a bubble over the chart. Drag it where you like; it appears in the recording.';
+  String get sessFacecamSub => '차트 위에 카메라 버블이 표시됩니다. 원하는 위치로 드래그하면 녹화에 포함됩니다.';
 
   @override
-  String get sessFacecamLabel => 'Your camera';
+  String get sessFacecamLabel => '내 카메라';
 
   @override
-  String get sessFacecamHint => 'Drag to move';
+  String get sessFacecamHint => '드래그하여 이동';
 
   @override
-  String get sessFacecamSize => 'Facecam size';
+  String get sessFacecamSize => '페이스캠 크기';
 
   @override
   String sessFacecamSizeValue(int px) {
-    return '$px pixels';
+    return '$px 픽셀';
   }
 
   @override
-  String get sessShapeRound => 'Circle';
+  String get sessShapeRound => '원형';
 
   @override
-  String get sessShapeFrame => 'Frame';
+  String get sessShapeFrame => '프레임';
 
   @override
-  String get sessMicrophone => 'Microphone';
+  String get sessMicrophone => '마이크';
 
   @override
-  String get sessRecordSession => 'Record session';
+  String get sessRecordSession => '세션 녹화';
 
   @override
-  String get sessRecord => 'Record';
+  String get sessRecord => '녹화';
 
   @override
-  String get sessStopRecording => 'Stop recording';
+  String get sessStopRecording => '녹화 중지';
 
   @override
   String sessSaved(String path) {
-    return 'Saved to $path';
+    return '$path에 저장됨';
   }
 
   @override
-  String get sessErrNothingRecorded =>
-      'Nothing was recorded. Check that ffmpeg is installed.';
+  String get sessErrNothingRecorded => '녹화된 내용이 없습니다. ffmpeg가 설치되어 있는지 확인하세요.';
 
   @override
   String get sessErrInvalidInvite =>
-      'That isn\'t a PARABOLA invite for this device. Ask the host for a new link.';
+      '이 기기용 PARABOLA 초대가 아닙니다. 호스트에게 새 링크를 요청하세요.';
 
   @override
   String get sessErrNoFfmpeg =>
-      'Recording needs ffmpeg. Install it, for example from your package manager, then try again.';
+      '녹화에는 ffmpeg이 필요합니다. 패키지 관리자 등을 통해 설치한 후 다시 시도하세요.';
 
   @override
   String get sessErrNoCamera =>
-      'No camera found. Plug one in, or check that PARABOLA may use it.';
+      '카메라를 찾을 수 없습니다. 카메라를 연결하거나 PARABOLA가 카메라를 사용할 수 있는지 확인하세요.';
 
   @override
-  String get sessErrCameraStopped =>
-      'The camera stopped. Turn the facecam off and on again.';
+  String get sessErrCameraStopped => '카메라가 중지되었습니다. 페이스캠을 껐다 켜세요.';
 
   @override
-  String get sessErrNotReady =>
-      'PARABOLA isn\'t ready to record yet. Try again in a moment.';
+  String get sessErrNotReady => 'PARABOLA가 아직 녹화 준비가 되지 않았습니다. 잠시 후 다시 시도하세요.';
 
   @override
-  String get sessNotesHeader => 'Notes';
+  String get sessNotesHeader => '노트';
 
   @override
-  String get sessNoNotes => 'Questions and notes from everyone appear here.';
+  String get sessNoNotes => '모두의 질문과 노트가 여기에 표시됩니다.';
 
   @override
-  String get sessNoteLabel => 'Write a note';
+  String get sessNoteLabel => '노트 작성';
 
   @override
-  String get sessSend => 'Send';
+  String get sessSend => '전송';
 
   @override
-  String get sessRaiseHand => '✋ Raise hand';
+  String get sessRaiseHand => '✋ 손 들기';
 
   @override
-  String get sessRaisedHand => '✋ raised a hand';
+  String get sessRaisedHand => '✋ 손 듦';
 
   @override
-  String get sessEnd => 'End session';
+  String get sessEnd => '세션 종료';
 
   @override
-  String get sessLeave => 'Leave session';
+  String get sessLeave => '세션 나가기';
 
   @override
-  String get sessClose => 'Close';
+  String get sessClose => '닫기';
 
   @override
-  String get sessHost => 'Host';
+  String get sessHost => '호스트';
 
   @override
-  String get sessRecordingBadge => 'Recording';
+  String get sessRecordingBadge => '녹화 중';
 
   @override
-  String get sessRecordingStarted => 'Recording started.';
+  String get sessRecordingStarted => '녹화 시작됨.';
 
   @override
-  String get sessRecordingStopped => 'Recording stopped.';
+  String get sessRecordingStopped => '녹화 중지됨.';
 
   @override
   String get sessInviteHint => 'parabola-session://…';
 
   @override
-  String get sessRecordingFileName => 'PARABOLA recording';
+  String get sessRecordingFileName => 'PARABOLA 녹화';
 
   @override
   String sessNoteFrom(String name) {
@@ -14611,34 +14325,34 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shellAboutAstrologyNote =>
-      'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
+      'PARABOLA는 하늘을 정밀하게 계산합니다. 점성술 읽기는 성찰과 즐거움을 위한 것이며 의료, 법적 또는 재정적 결정에는 사용하지 마십시오.';
 
   @override
-  String get kbSectionStarContacts => 'With the planets and angles';
+  String get kbSectionStarContacts => '행성과 각도와 함께';
 
   @override
-  String get kbSectionStarMagic => 'Magic and talismans';
+  String get kbSectionStarMagic => '마법과 부적';
 
   @override
-  String get kbSectionStarMansions => 'Nakshatra and lunar mansion';
+  String get kbSectionStarMansions => 'nakshatra와 달의 별장';
 
   @override
-  String get kbStarMagicStone => 'Stone';
+  String get kbStarMagicStone => '보석';
 
   @override
-  String get kbStarMagicPlant => 'Plant';
+  String get kbStarMagicPlant => '식물';
 
   @override
-  String get kbStarMagicSigil => 'Sigil';
+  String get kbStarMagicSigil => '인장';
 
   @override
-  String get kbStarMagicUse => 'Use';
+  String get kbStarMagicUse => '사용';
 
   @override
-  String get kbStarNakshatra => 'Nakshatra';
+  String get kbStarNakshatra => 'nakshatra';
 
   @override
-  String get kbStarLunarMansion => 'Lunar mansion';
+  String get kbStarLunarMansion => '달의 별장';
 
   @override
   String chartStarContactSemantics(
@@ -14647,14 +14361,14 @@ class AppLocalizationsKo extends AppLocalizations {
     String orb,
     String reading,
   ) {
-    return '$target conjunct $star, orb $orb degrees. $reading Opens the article on $star.';
+    return '$target이(가) $star와 합, 오브 $orb도. $reading $star에 대한 기사를 엽니다.';
   }
 
   @override
-  String get chartStarsRoyalBehenian => 'Royal + Behenian';
+  String get chartStarsRoyalBehenian => '왕성 + 베헨성';
 
   @override
-  String get setCdStarsRoyalBehenian => 'Royal + Behenian';
+  String get setCdStarsRoyalBehenian => '왕성 + 베헨성';
 
   @override
   String chartStarContactHeading(String target, String orb) {
@@ -14662,17 +14376,17 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get caseHowCasesWork => 'How cases work';
+  String get caseHowCasesWork => '사례 작동 방식';
 
   @override
-  String get caseOpenWithoutSaving => 'Open without saving';
+  String get caseOpenWithoutSaving => '저장하지 않고 열기';
 
   @override
-  String get chartMenuSaveAsCase => 'Save as case';
+  String get chartMenuSaveAsCase => '사례로 저장';
 
   @override
   String suggestionDirect(String title) {
-    return 'What about $title?';
+    return '$title은(는) 어떤가요?';
   }
 
   @override
@@ -14681,379 +14395,374 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get suggestionHint => 'Opens the article';
+  String get suggestionHint => '기사 열기';
 
   @override
   String chartSkyVisibleMargin(String mag) {
-    return 'Visible from here, $mag mag above the sky\'s limit';
+    return '여기서 보임, 하늘 한계 $mag 등급 이상';
   }
 
   @override
-  String get chartSkyNotVisible => 'Not visible from here at this moment';
+  String get chartSkyNotVisible => '지금 이 순간 여기서 보이지 않음';
 
   @override
   String chartPhasisLine(String event, String date) {
-    return 'Phasis: $event, $date';
+    return '위상: $event, $date';
   }
 
   @override
   String chartPhasisEvent(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'heliacal_rising': 'heliacal rising',
-      'heliacal_setting': 'heliacal setting',
-      'evening_first': 'first evening appearance',
-      'morning_last': 'last morning appearance',
-      'station_retrograde': 'station, turning retrograde',
-      'station_direct': 'station, turning direct',
-      'other': 'appearance',
+      'heliacal_rising': '헬리악 rising',
+      'heliacal_setting': '헬리악 setting',
+      'evening_first': '첫 저녁 출현',
+      'morning_last': '마지막 아침 출현',
+      'station_retrograde': '정지, 역행 전환',
+      'station_direct': '정지, 직행 전환',
+      'other': '출현',
     });
     return '$_temp0';
   }
 
   @override
   String chartHouseInMundo(String n) {
-    return 'in mundo: house $n';
+    return 'mundo 내: 하우스 $n';
   }
 
   @override
   String chartOrbitElements(String a, String e, String i, String p) {
-    return 'a $a AU • e $e • i $i° • period $p yr';
+    return 'a $a AU • e $e • i $i° • 주기 $p yr';
   }
 
   @override
   String chartOrbitDistance(String min, String max) {
-    return 'Sun distance $min–$max AU';
+    return '태양 거리 $min–$max AU';
   }
 
   @override
-  String get featSkyKindEclipses => 'Eclipses';
+  String get featSkyKindEclipses => '일식 및 월식';
 
   @override
-  String get featSkyKindHeliacal => 'Heliacal risings & settings';
+  String get featSkyKindHeliacal => '헬리악 rising 및 setting';
 
   @override
-  String get featSkyKindOccultations => 'Occultations';
+  String get featSkyKindOccultations => '엄폐';
 
   @override
-  String get featSkyEclipseTotal => 'total';
+  String get featSkyEclipseTotal => '개기';
 
   @override
-  String get featSkyEclipseAnnular => 'annular';
+  String get featSkyEclipseAnnular => '금환';
 
   @override
-  String get featSkyEclipseHybrid => 'hybrid';
+  String get featSkyEclipseHybrid => '혼합';
 
   @override
-  String get featSkyEclipsePartial => 'partial';
+  String get featSkyEclipsePartial => '부분';
 
   @override
-  String get featSkyEclipsePenumbral => 'penumbral';
+  String get featSkyEclipsePenumbral => '반그림자';
 
   @override
   String featSkyEclipseSolar(Object type, Object magnitude) {
-    return 'Solar eclipse ($type), magnitude $magnitude';
+    return '일식 ($type), 식분 $magnitude';
   }
 
   @override
   String featSkyEclipseLunar(Object type, Object magnitude) {
-    return 'Lunar eclipse ($type), magnitude $magnitude';
+    return '월식 ($type), 식분 $magnitude';
   }
 
   @override
   String featSkyEclipseSaros(Object series, Object member) {
-    return 'Saros series $series, member $member';
+    return '사로스 시리즈 $series, 회원 $member';
   }
 
   @override
   String featSkyEclipseSeen(Object time, Object magnitude) {
-    return 'Visible from your place: greatest at $time, magnitude $magnitude';
+    return '귀하의 위치에서 보임: 최대 $time, 식분 $magnitude';
   }
 
   @override
-  String get featSkyEclipseUnseen => 'Not visible from your place';
+  String get featSkyEclipseUnseen => '귀하의 위치에서 보이지 않음';
 
   @override
   String featSkyHeliacalRising(Object body) {
-    return '$body rises heliacally: first seen again before dawn';
+    return '$body 헬리악 rising: 새벽 전에 다시 처음 보임';
   }
 
   @override
   String featSkyHeliacalSetting(Object body) {
-    return '$body sets heliacally: last seen after dusk';
+    return '$body 헬리악 setting: 황혼 후 마지막으로 보임';
   }
 
   @override
   String featSkyHeliacalEveningFirst(Object body) {
-    return '$body first appears in the evening sky';
+    return '$body 저녁 하늘에 처음 출현';
   }
 
   @override
   String featSkyHeliacalMorningLast(Object body) {
-    return '$body is last seen in the morning sky';
+    return '$body 아침 하늘에 마지막으로 보임';
   }
 
   @override
   String featSkyOccults(Object target) {
-    return 'Moon occults $target, visible from your place';
+    return '달이 $target 엄폐, 귀하의 위치에서 보임';
   }
 
   @override
   String featSkyPlaceNote(Object place) {
-    return 'Visibility is computed for $place';
+    return '가시성은 $place 기준 계산됨';
   }
 
   @override
-  String get lotCardAbout => 'About this lot';
+  String get lotCardAbout => '이 로트에 대하여';
 
   @override
-  String get lotCardHowZr => 'How Zodiacal Releasing works';
+  String get lotCardHowZr => '조디악 릴리스 작동 방식';
 
   @override
-  String get lotCardRelease => 'Release from this lot';
+  String get lotCardRelease => '이 로트에서 릴리스';
 
   @override
   String lotCardDay(String formula) {
-    return 'By day: $formula';
+    return '낮: $formula';
   }
 
   @override
   String lotCardNight(String formula) {
-    return 'By night: $formula';
+    return '밤: $formula';
   }
 
   @override
-  String get lotCardTapHint => 'Opens an explanation of this lot';
+  String get lotCardTapHint => '이 로트에 대한 설명 열기';
 
   @override
   String kbReleaseFromLot(String name) {
-    return 'Release from the Lot of $name';
+    return '$name 로트에서 릴리스';
   }
 
   @override
-  String get shellMyChart => 'My chart';
+  String get shellMyChart => '내 차트';
 
   @override
-  String get shellMyChartSetUp => 'My chart: add your birth details';
+  String get shellMyChartSetUp => '내 차트: 출생 정보 추가';
 
   @override
-  String get kbFactsGeneralHeading => 'KEY FACTS';
+  String get kbFactsGeneralHeading => '핵심 사실';
 
   @override
-  String get chartMansions => 'Mansions';
+  String get chartMansions => '만션';
 
   @override
-  String get chartMansionsSemantic => 'Lunar mansions, the Moon\'s 28 stations';
+  String get chartMansionsSemantic => '달의 28역, 달의 28개 정거장';
 
   @override
-  String get chartMansionsEqual => 'Equal';
+  String get chartMansionsEqual => '등분';
 
   @override
-  String get chartMansionsEqualSemantic =>
-      '28 equal mansions counted from 0° Aries';
+  String get chartMansionsEqualSemantic => '0° 양자리부터 계산한 28등분 황도대';
 
   @override
-  String get chartMansionsStars => 'By the stars';
+  String get chartMansionsStars => '별 기준';
 
   @override
-  String get chartMansionsStarsSemantic =>
-      'Mansions measured from their marker stars';
+  String get chartMansionsStarsSemantic => '표식별로부터 측정한 황도대';
 
   @override
-  String get chartMansionsAll => 'All 28';
+  String get chartMansionsAll => '전체 28';
 
   @override
   String chartMansionTitle(String name, String number) {
-    return '$name · mansion $number';
+    return '$name · $number번째 황도대';
   }
 
   @override
   String chartMoonMansion(String name, String number) {
-    return 'Moon in $name, lunar mansion $number';
+    return '달이 $name에 위치, $number번째 황도대';
   }
 
   @override
   String chartMansionSpan(String from, String to) {
-    return 'From $from to $to';
+    return '$from부터 $to까지';
   }
 
   @override
   String chartMansionStar(String star) {
-    return 'Marker star: $star';
+    return '표식별: $star';
   }
 
   @override
-  String get setCdMansions => 'Lunar Mansions on New Charts';
+  String get setCdMansions => '새 차트에 황도대 표시';
 
   @override
-  String get setCdMansionsOff => 'Off';
+  String get setCdMansionsOff => '끔';
 
   @override
-  String get setCdMansionsEqual => '28 equal parts';
+  String get setCdMansionsEqual => '28등분';
 
   @override
-  String get setCdMansionsStars => 'By their stars';
+  String get setCdMansionsStars => '별 기준';
 
   @override
-  String get setCdWhatMansions => 'What are lunar mansions?';
+  String get setCdWhatMansions => '황도대란 무엇인가요?';
 
   @override
-  String get kbSectionMansionNatal => 'Born with the Moon here';
+  String get kbSectionMansionNatal => '이 황도대에 태어난 경우';
 
   @override
-  String get kbSectionMansionTiming => 'Choosing times';
+  String get kbSectionMansionTiming => '시기 선택';
 
   @override
-  String get kbMansionFavours => 'Good for';
+  String get kbMansionFavours => '적합한 일';
 
   @override
-  String get kbMansionAvoid => 'Best avoided';
+  String get kbMansionAvoid => '피하는 것이 좋은 일';
 
   @override
-  String get kbMansionPurpose => 'Purpose';
+  String get kbMansionPurpose => '목적';
 
   @override
-  String get kbMansionImage => 'Image';
+  String get kbMansionImage => '상징';
 
   @override
-  String get kbMansionMaterial => 'Material';
+  String get kbMansionMaterial => '재료';
 
   @override
-  String get kbMansionIncense => 'Incense';
+  String get kbMansionIncense => '향';
 
   @override
-  String get kbMansionSpirit => 'Lord of the mansion';
+  String get kbMansionSpirit => '황도대의 주인';
 
   @override
-  String get skyZodiacHint =>
-      'Real constellations, true positions seen from the place, and the fixed stars.';
+  String get skyZodiacHint => '실제 별자리, 관측지에서의 진정한 위치, 그리고 고정별.';
 
   @override
   String skyBodyIn(String body, String constellation) {
-    return '$body in $constellation';
+    return '$body가 $constellation에 위치';
   }
 
   @override
   String skyNearBoundary(String constellation, String deg) {
-    return 'Near the boundary with $constellation ($deg°)';
+    return '$constellation 경계 근처 ($deg°)';
   }
 
   @override
   String skyFromBoundary(String deg, String constellation) {
-    return '$deg° from the $constellation boundary';
+    return '$constellation 경계에서 $deg°';
   }
 
   @override
   String skySpokenBoundary(String base, String deg, String constellation) {
-    return '$base, $deg degrees from the $constellation boundary';
+    return '$base, $constellation 경계에서 $deg도';
   }
 
   @override
   String skyRaDec(String ra, String dec) {
-    return 'RA $ra, Dec $dec';
+    return '적경 $ra, 적위 $dec';
   }
 
   @override
   String skyEclipticLatitude(String deg) {
-    return '$deg° from the ecliptic';
+    return '황도에서 $deg°';
   }
 
   @override
   String skyStarMag(String mag) {
-    return 'Fixed star, magnitude $mag';
+    return '고정별, 등급 $mag';
   }
 
   @override
   String skyStarSpoken(String star, String constellation, String mag) {
-    return '$star, fixed star in $constellation, magnitude $mag';
+    return '$star, $constellation의 고정별, 등급 $mag';
   }
 
   @override
   String skyOpenStar(String star) {
-    return 'Read about $star';
+    return '$star에 대해 읽기';
   }
 
   @override
   String skyBandSummary(String from, String to, String held) {
-    return 'Actual sky, from $from to $to degrees along the ecliptic. $held.';
+    return '실제 하늘, 황도를 따라 $from도에서 $to도까지. $held.';
   }
 
   @override
   String get skyBandHint =>
-      'Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.';
+      '하늘을 이동하려면 위아래로 스와이프하세요. 드래그로 이동, 핀치로 확대/축소. 다음 명명된 별을 보려면 N을 누르세요.';
 
   @override
   String skyOffLeft(String label) {
-    return '$label, off to the left';
+    return '$label, 왼쪽에 벗어남';
   }
 
   @override
   String skyOffRight(String label) {
-    return '$label, off to the right';
+    return '$label, 오른쪽에 벗어남';
   }
 
   @override
   String skyConstellation(String constellation) {
-    return '$constellation, constellation';
+    return '$constellation, 별자리';
   }
 
   @override
   String skyConstellationHolds(String constellation, String bodies) {
-    return '$constellation, constellation, holds $bodies';
+    return '$constellation, 별자리, $bodies 포함';
   }
 
   @override
-  String get skyAnd => ' and ';
+  String get skyAnd => ' 그리고 ';
 
   @override
-  String get skyLookNorth => 'Look further north';
+  String get skyLookNorth => '더 북쪽을 보세요';
 
   @override
-  String get skyLookSouth => 'Look further south';
+  String get skyLookSouth => '더 남쪽으로 보기';
 
   @override
-  String get almTitle => 'Almanac';
+  String get almTitle => '알마낙';
 
   @override
-  String get almSubtitle => 'Planting by the signs';
+  String get almSubtitle => '별자리 따라 심기';
 
   @override
-  String get almFeatureSub =>
-      'Moon signs, the Man of Signs and best days for garden and farm work';
+  String get almFeatureSub => '달 별자리, 신체 부위별 별자리, 정원과 농장 작업에 좋은 날';
 
   @override
   String get almHeritageNote =>
-      'This is the old almanac way of working by the Moon, kept here as heritage from Appalachian and American farm families. It is folklore, not growing advice: your soil, your weather and your seed packet still have the last word.';
+      '이것은 달에 따라 일하는 오래된 알마낙 방식으로, 애팔래치아와 미국 농장 가문의 유산으로 여기에 보존됩니다. 미신일 뿐 재배 조언은 아닙니다: 토양, 날씨, 씨앗 포장이 여전히 최종 결정권을 가집니다.';
 
   @override
-  String get almReadTradition => 'Planting by the signs';
+  String get almReadTradition => '별자리 따라 심기';
 
   @override
-  String get almReadManOfSigns => 'The Man of Signs';
+  String get almReadManOfSigns => '신체 부위별 별자리';
 
   @override
-  String get almReadLore => 'Almanac lore';
+  String get almReadLore => '알마낙 전승';
 
   @override
   String almPlaceNote(String zone, String place) {
-    return 'Days run midnight to midnight in $zone, for $place.';
+    return '날짜는 $zone 자정부터 자정까지, $place 기준입니다.';
   }
 
   @override
-  String get almZodiacMenu => 'Which signs';
+  String get almZodiacMenu => '어떤 별자리';
 
   @override
-  String get almZodiacTropical => 'Tropical signs, as most almanacs';
+  String get almZodiacTropical => '황도 별자리, 대부분의 알마낙과 동일';
 
   @override
-  String get almZodiacSidereal =>
-      'Sidereal signs, closer to the stars the Moon is among';
+  String get almZodiacSidereal => '항성도 별자리, 달이 머무는 별에 더 가까움';
 
   @override
   String almFertility(String rating) {
     String _temp0 = intl.Intl.selectLogic(rating, {
-      'fruitful': 'Fruitful',
-      'semi_fruitful': 'Fair',
-      'other': 'Barren',
+      'fruitful': '다산',
+      'semi_fruitful': '보통',
+      'other': '불모',
     });
     return '$_temp0';
   }
@@ -15061,10 +14770,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String almElement(String element) {
     String _temp0 = intl.Intl.selectLogic(element, {
-      'fire': 'Fire sign',
-      'earth': 'Earth sign',
-      'air': 'Air sign',
-      'other': 'Water sign',
+      'fire': '불 별자리',
+      'earth': '흙 별자리',
+      'air': '바람 별자리',
+      'other': '물 별자리',
     });
     return '$_temp0';
   }
@@ -15072,45 +14781,45 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String almBodyPart(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
-      'head': 'the head',
-      'neck': 'the neck',
-      'arms': 'the arms',
-      'breast': 'the breast',
-      'heart': 'the heart',
-      'bowels': 'the bowels',
-      'loins': 'the loins',
-      'secrets': 'the secrets',
-      'thighs': 'the thighs',
-      'knees': 'the knees',
-      'legs': 'the legs',
-      'other': 'the feet',
+      'head': '머리',
+      'neck': '목',
+      'arms': '팔',
+      'breast': '가슴',
+      'heart': '심장',
+      'bowels': '창자',
+      'loins': '허리',
+      'secrets': '음부',
+      'thighs': '허벅지',
+      'knees': '무릎',
+      'legs': '다리',
+      'other': '발',
     });
     return '$_temp0';
   }
 
   @override
   String almMoonIn(String sign) {
-    return 'Moon in $sign';
+    return '달이 $sign에 있음';
   }
 
   @override
   String almSignsIn(String part) {
-    return 'The signs are in $part';
+    return '별자리가 $part에 있음';
   }
 
   @override
-  String get almLight => 'Light of the Moon (waxing)';
+  String get almLight => '달의 빛 (증광)';
 
   @override
-  String get almDark => 'Dark of the Moon (waning)';
+  String get almDark => '달의 어둠 (감광)';
 
   @override
   String almQuarter(String quarter) {
     String _temp0 = intl.Intl.selectLogic(quarter, {
-      '1': 'First quarter',
-      '2': 'Second quarter',
-      '3': 'Third quarter',
-      'other': 'Fourth quarter',
+      '1': '상현',
+      '2': '상현 후',
+      '3': '하현 전',
+      'other': '하현',
     });
     return '$_temp0';
   }
@@ -15118,35 +14827,35 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String almPhaseEvent(String kind, String time) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'first_quarter': 'First quarter',
-      'full_moon': 'Full Moon',
-      'other': 'Last quarter',
+      'new_moon': '신월',
+      'first_quarter': '상현',
+      'full_moon': '보름달',
+      'other': '하현',
     });
-    return '$_temp0 at $time';
+    return '$_temp0 $time에';
   }
 
   @override
   String almSignChange(String sign, String time) {
-    return 'The Moon enters $sign at $time';
+    return '달이 $time에 $sign로 이동';
   }
 
   @override
-  String get almGoodFor => 'Good for';
+  String get almGoodFor => '적합';
 
   @override
-  String get almAvoid => 'Better to wait';
+  String get almAvoid => '기다리는 것이 좋음';
 
   @override
-  String get almNothingToday => 'The almanac says nothing either way today.';
+  String get almNothingToday => '오늘 알마낙은 별다른 언급이 없습니다.';
 
   @override
   String almVerdict(String verdict) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Best',
-      'good': 'Good',
-      'neutral': 'Neither',
-      'other': 'Avoid',
+      'best': '최상',
+      'good': '양호',
+      'neutral': '중립',
+      'other': '비추천',
     });
     return '$_temp0';
   }
@@ -15154,23 +14863,23 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String almJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'Plant above-ground crops',
-      'plant_root': 'Plant root crops',
-      'transplant': 'Transplant',
-      'graft': 'Graft',
-      'flowers': 'Plant flowers',
-      'weed': 'Weed, clear and kill pests',
-      'harvest': 'Harvest and store',
-      'can': 'Can and pickle',
-      'kraut': 'Make kraut',
-      'cut_timber': 'Cut timber, posts and shingles',
-      'set_posts': 'Set posts and lay roofs',
-      'hair': 'Cut hair to grow',
-      'wean': 'Wean',
-      'castrate': 'Castrate and dehorn',
-      'butcher': 'Butcher',
-      'set_eggs': 'Set eggs',
-      'other': 'Other work',
+      'plant_above': '지상 작물 심기',
+      'plant_root': '지하 작물 심기',
+      'transplant': '이식',
+      'graft': '접목',
+      'flowers': '꽃 심기',
+      'weed': '제초, 해충 방제',
+      'harvest': '수확 및 저장',
+      'can': '통조림 및 피클',
+      'kraut': '사우어크라우트 만들기',
+      'cut_timber': '목재, 기둥 및 널베기',
+      'set_posts': '기둥 설치 및 지붕 깔기',
+      'hair': '모발 성장 위해 머리 자르기',
+      'wean': '유축 중단',
+      'castrate': '거세 및 뿔 제거',
+      'butcher': '도축',
+      'set_eggs': '알 품기',
+      'other': '기타 작업',
     });
     return '$_temp0';
   }
@@ -15178,9 +14887,9 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String almStance(String stance) {
     String _temp0 = intl.Intl.selectLogic(stance, {
-      'favour': 'In favour',
-      'avoid': 'Against',
-      'other': 'Sources disagree',
+      'favour': '찬성',
+      'avoid': '반대',
+      'other': '출처 불일치',
     });
     return '$_temp0';
   }
@@ -15259,16 +14968,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get almBestDaysTitle => 'Best days for…';
+  String get almBestDaysTitle => '최고의 날…';
 
   @override
   String almBestDaysHint(String days) {
-    return 'The next $days days, best first.';
+    return '다음 $days일, 좋은 날 순서대로.';
   }
 
   @override
   String almBestDaysNone(String days) {
-    return 'No good days for this in the next $days days. The signs come round again; look at a later month.';
+    return '다음 $days일 동안 이 작업에 적합한 날이 없습니다. 별자리는 다시 돌아옵니다; 더 늦은 달을 확인하세요.';
   }
 
   @override
@@ -15278,196 +14987,190 @@ class AppLocalizationsKo extends AppLocalizations {
     String sign,
     String quarter,
   ) {
-    return '$date: $verdict. Moon in $sign, $quarter.';
+    return '$date: $verdict. 달이 $sign에 있음, $quarter.';
   }
 
   @override
   String almCellJob(String verdict, String job) {
-    return '$verdict for $job';
+    return '$job에 $verdict';
   }
 
   @override
-  String get almAlertMe => 'Remind me the evening before the next good day';
+  String get almAlertMe => '다음 좋은 날 전날에 알림';
 
   @override
   String almAlertOn(String job) {
-    return 'Reminder on: $job. It comes the evening before.';
+    return '알림 켬: $job. 전날에 옵니다.';
   }
 
   @override
   String almAlertOff(String job) {
-    return 'Reminder off: $job.';
+    return '알림 끔: $job.';
   }
 
   @override
-  String get almLoading => 'Turning the almanac page…';
+  String get almLoading => '알마낙 페이지를 넘기는 중…';
 
   @override
   String almLoadFailed(String reason) {
-    return 'The almanac page would not open: $reason';
+    return '알마낙 페이지를 열 수 없습니다: $reason';
   }
 
   @override
   String get almLightDarkNote =>
-      'Light and dark follow the almanacs: waxing is the light of the Moon, waning the dark. Some old-timers kept the dark nights for the last three nights before the new Moon.';
+      '빛과 어둠은 알마낙을 따릅니다: 증광은 달의 빛, 감광은 어둠. 일부 노인들은 신월 전 세 밤을 어두운 밤으로 유지했습니다.';
 
   @override
-  String get almNotifCategory => 'Almanac: planting by the signs';
+  String get almNotifCategory => '알마낙: 별자리 따라 심기';
 
   @override
-  String get almNotifJobsHint =>
-      'Remind me the evening before the next good day to:';
+  String get almNotifJobsHint => '다음 좋은 날 전날에 알림 받기:';
 
   @override
-  String get cyclesSectionTitle => 'Cyclic Index';
+  String get cyclesSectionTitle => '순환 지수';
 
   @override
   String get cyclesIntro =>
-      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+      '목성, 토성, 천왕성, 해왕성, 명왕성 사이의 10개 각도를 더합니다. 낮은 총합은 느린 행성들이 하늘의 한 부분에 모여 여러 주기가 함께 다시 시작됨을 의미하며, 높은 총합은 퍼져 있음을 의미합니다. 바르볼은 낮은 시기를 집단적 긴장의 시기로, 높은 시기를 더 조용한 시기로 읽었습니다. 1080°는 상한선으로, 다섯 행성이 최대한 퍼져 있을 때입니다.';
 
   @override
   String cyclesValueOn(String date) {
-    return 'On $date';
+    return '$date 기준';
   }
 
   @override
   String cyclesRising(String from, String to) {
-    return 'Rising, from the $from low toward the $to high';
+    return '상승 중, $from의 저점에서 $to의 고점으로';
   }
 
   @override
   String cyclesFalling(String from, String to) {
-    return 'Falling, from the $from high toward the $to low';
+    return '하락 중, $from의 고점에서 $to의 저점으로';
   }
 
   @override
   String cyclesNextLow(String date, String value) {
-    return 'Next low: $date, $value°';
+    return '다음 저점: $date, $value°';
   }
 
   @override
   String cyclesNextHigh(String date, String value) {
-    return 'Next high: $date, $value°';
+    return '다음 고점: $date, $value°';
   }
 
   @override
   String cyclesChartLabel(String from, String to) {
-    return 'Cyclic index chart, $from to $to';
+    return '순환 지수 차트, $from부터 $to까지';
   }
 
   @override
   String cyclesValueSpoken(String date, String value) {
-    return 'On $date the index is $value degrees';
+    return '$date에 지수는 $value도입니다';
   }
 
   @override
-  String get cyclesScrub => 'Date on the chart';
+  String get cyclesScrub => '차트상의 날짜';
 
   @override
   String cyclesZoomYears(int years) {
-    return '$years years';
+    return '$years년';
   }
 
   @override
-  String get cyclesToday => 'Today';
+  String get cyclesToday => '오늘';
 
   @override
   String cyclesPairsHeader(String date) {
-    return 'The ten pairs on $date';
+    return '$date의 10개 쌍';
   }
 
   @override
   String cyclesSpan(String deg) {
-    return 'All five lie within $deg° of the zodiac';
+    return '모든 다섯 행성이 황도대 내 $deg° 이내에 있음';
   }
 
   @override
-  String get cyclesWaxing => 'waxing';
+  String get cyclesWaxing => '증월';
 
   @override
-  String get cyclesWaning => 'waning';
+  String get cyclesWaning => '감월';
 
   @override
   String cyclesPairSpoken(String a, String b, String deg, String phase) {
-    return '$a and $b, $deg degrees apart, $phase';
+    return '$a와 $b, $deg도 간격, $phase';
   }
 
   @override
-  String get cyclesLoading =>
-      'Adding up three centuries of slow-planet angles…';
+  String get cyclesLoading => '3세기 동안의 느린 행성 각도를 더하는 중…';
 
   @override
-  String get cyclesUnavailable =>
-      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
+  String get cyclesUnavailable => '순환 지수는 행성 역법이 필요하며, 현재 사용할 수 없습니다.';
 
   @override
-  String get stargazeTitle => 'Stargazing';
+  String get stargazeTitle => '별자리 관찰';
 
   @override
-  String get stargazeToolSub =>
-      'Dark nights, planets, the Milky Way and alerts';
+  String get stargazeToolSub => '어두운 밤, 행성, 은하수 및 알림';
 
   @override
-  String get stargazeLensHint =>
-      'Tonight\'s dark hours, planets and the Milky Way';
+  String get stargazeLensHint => '오늘 밤 어두운 시간, 행성 및 은하수';
 
   @override
-  String get stargazeTonightButton => 'Tonight';
+  String get stargazeTonightButton => '오늘 밤';
 
   @override
   String stargazeTonightFrom(String place) {
-    return 'Tonight from $place';
+    return '$place 기준 오늘 밤';
   }
 
   @override
-  String get stargazeChangePlace => 'Change place';
+  String get stargazeChangePlace => '장소 변경';
 
   @override
-  String get stargazeNeedPlaceTitle => 'Where do you look up from?';
+  String get stargazeNeedPlaceTitle => '어디에서 관측하시나요?';
 
   @override
   String get stargazeNeedPlaceBody =>
-      'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.';
+      '장소를 선택하면 PARABOLA가 이 기기에서 직접 여러분만의 어두운 시간, 행성 및 유성우를 계산합니다.';
 
   @override
-  String get stargazeChoosePlace => 'Choose a place';
+  String get stargazeChoosePlace => '장소 선택';
 
   @override
-  String get stargazeLoading => 'Reading tonight\'s sky…';
+  String get stargazeLoading => '오늘 밤 하늘 읽는 중…';
 
   @override
   String stargazeError(String reason) {
-    return 'The sky couldn\'t be worked out: $reason';
+    return '하늘을 계산할 수 없습니다: $reason';
   }
 
   @override
-  String get stargazeRetry => 'Try again';
+  String get stargazeRetry => '다시 시도';
 
   @override
-  String get stargazeSunset => 'Sunset';
+  String get stargazeSunset => '일몰';
 
   @override
-  String get stargazeSunrise => 'Sunrise';
+  String get stargazeSunrise => '일출';
 
   @override
-  String get stargazeDarkFrom => 'Dark from';
+  String get stargazeDarkFrom => '어두움 시작';
 
   @override
-  String get stargazeDarkUntil => 'Dark until';
+  String get stargazeDarkUntil => '어두움 종료';
 
   @override
   String stargazeDuration(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours시간 $minutes분';
   }
 
   @override
   String stargazeDarkHours(String duration) {
-    return '$duration of true darkness';
+    return '$duration의 진정한 어둠';
   }
 
   @override
-  String get stargazeNoDarkness =>
-      'No truly dark sky tonight: twilight or moonlight lasts all night.';
+  String get stargazeNoDarkness => '오늘 밤 진정한 어두운 하늘이 없습니다: 황혼이나 달빛이 밤새 지속됩니다.';
 
   @override
   String stargazeTimelineSemantics(
@@ -15476,59 +15179,59 @@ class AppLocalizationsKo extends AppLocalizations {
     String moon,
     String sunrise,
   ) {
-    return 'Tonight\'s sky from noon to noon. $sunset. $dark. $moon. $sunrise.';
+    return '정오부터 다음 날 정오까지의 오늘 밤 하늘. $sunset. $dark. $moon. $sunrise.';
   }
 
   @override
   String stargazeSunsetAt(String time) {
-    return 'Sunset at $time';
+    return '$time 일몰';
   }
 
   @override
   String stargazeSunriseAt(String time) {
-    return 'Sunrise at $time';
+    return '$time 일출';
   }
 
   @override
-  String get stargazeNoSunset => 'The Sun does not set';
+  String get stargazeNoSunset => '태양이 지지 않음';
 
   @override
-  String get stargazeNoSunrise => 'The Sun does not rise';
+  String get stargazeNoSunrise => '태양이 뜨지 않음';
 
   @override
   String stargazeDarkSpan(String from, String until) {
-    return 'Truly dark from $from to $until';
+    return '$from부터 $until까지 진정한 어둠';
   }
 
   @override
   String stargazeMoonLine(String phase, String percent) {
-    return '$phase, $percent% lit';
+    return '$phase, 조도 $percent%';
   }
 
   @override
   String stargazeMoonrise(String time) {
-    return 'Moonrise $time';
+    return '월출 $time';
   }
 
   @override
   String stargazeMoonset(String time) {
-    return 'Moonset $time';
+    return '월몰 $time';
   }
 
   @override
-  String get stargazeMoonNoRiseSet => 'No moonrise or moonset tonight';
+  String get stargazeMoonNoRiseSet => '오늘 밤 월출 또는 월몰 없음';
 
   @override
-  String get stargazeLegendDark => 'True darkness';
+  String get stargazeLegendDark => '진정한 어둠';
 
   @override
-  String get stargazeLegendMoon => 'Moon up';
+  String get stargazeLegendMoon => '달 떠 있음';
 
   @override
-  String get stargazeLegendCore => 'Milky Way core';
+  String get stargazeLegendCore => '은하수 중심부';
 
   @override
-  String get stargazeMilkyWayTitle => 'Milky Way core';
+  String get stargazeMilkyWayTitle => '은하수 중심부';
 
   @override
   String stargazeCoreWindow(
@@ -15538,26 +15241,26 @@ class AppLocalizationsKo extends AppLocalizations {
     String alt,
     String dir,
   ) {
-    return 'Up in a dark sky $from–$until. Best at $best, $alt° high in the $dir.';
+    return '어두운 하늘에 $from–$until에 떠 있음. $best에 가장 잘 보이며, $dir에서 $alt° 높이.';
   }
 
   @override
   String get stargazeCoreNotTonight =>
-      'Not up in a dark sky tonight. The best nights are listed below.';
+      '오늘 밤 어두운 하늘에 뜨지 않음. 가장 좋은 밤은 아래에 나열되어 있음.';
 
   @override
   String stargazeCoreLow(String alt) {
-    return 'Too low from here: at this latitude the core never climbs above $alt°.';
+    return '여기서 너무 낮음: 이 위도에서 코어는 $alt°를 넘지 않음.';
   }
 
   @override
-  String get stargazeCoreNever => 'The core never rises at this latitude.';
+  String get stargazeCoreNever => '이 위도에서 코어는 절대 뜨지 않음.';
 
   @override
-  String get stargazePlanetsTitle => 'Planets tonight';
+  String get stargazePlanetsTitle => '오늘 밤 행성';
 
   @override
-  String get stargazeNoPlanets => 'No planets in a dark enough sky tonight.';
+  String get stargazeNoPlanets => '오늘 밤 충분히 어두운 하늘에 행성이 없음.';
 
   @override
   String stargazePlanetLine(
@@ -15567,216 +15270,215 @@ class AppLocalizationsKo extends AppLocalizations {
     String dir,
     String mag,
   ) {
-    return '$when. Best at $time, $alt° high in the $dir. Magnitude $mag.';
+    return '$when. $time에 가장 잘 보이며, $dir에서 $alt° 높이. 등급 $mag.';
   }
 
   @override
-  String get stargazeEvening => 'Evening';
+  String get stargazeEvening => '저녁';
 
   @override
-  String get stargazeMorning => 'Before dawn';
+  String get stargazeMorning => '새벽 전';
 
   @override
-  String get stargazeAllNight => 'All night';
+  String get stargazeAllNight => '하루 종일';
 
   @override
-  String get stargazeBinoculars => 'Binoculars';
+  String get stargazeBinoculars => '쌍안경';
 
   @override
-  String get stargazeTelescope => 'Telescope';
+  String get stargazeTelescope => '망원경';
 
   @override
-  String get stargazeDirN => 'north';
+  String get stargazeDirN => '북쪽';
 
   @override
-  String get stargazeDirNE => 'northeast';
+  String get stargazeDirNE => '북동쪽';
 
   @override
-  String get stargazeDirE => 'east';
+  String get stargazeDirE => '동쪽';
 
   @override
-  String get stargazeDirSE => 'southeast';
+  String get stargazeDirSE => '남동쪽';
 
   @override
-  String get stargazeDirS => 'south';
+  String get stargazeDirS => '남쪽';
 
   @override
-  String get stargazeDirSW => 'southwest';
+  String get stargazeDirSW => '남서쪽';
 
   @override
-  String get stargazeDirW => 'west';
+  String get stargazeDirW => '서쪽';
 
   @override
-  String get stargazeDirNW => 'northwest';
+  String get stargazeDirNW => '북서쪽';
 
   @override
-  String get stargazeUpcomingTitle => 'Coming up';
+  String get stargazeUpcomingTitle => '예정';
 
   @override
-  String get stargazeUpcomingLoading => 'Scanning the coming year…';
+  String get stargazeUpcomingLoading => '다가오는 해를 스캔하는 중…';
 
   @override
   String get stargazeUpcomingEmpty =>
-      'Nothing major from here in the coming year. New moons still bring dark nights.';
+      '다가오는 해에 여기에서 주요한 이벤트 없음. 신월도 어두운 밤을 가져옴.';
 
   @override
-  String get stargazeAlertMe => 'Alert me';
+  String get stargazeAlertMe => '알림 받기';
 
   @override
-  String get stargazeAlertSet => 'Alert set';
+  String get stargazeAlertSet => '알림 설정됨';
 
   @override
   String stargazeAlertMeFor(String event) {
-    return 'Alert me: $event';
+    return '알림 받기: $event';
   }
 
   @override
   String stargazeAlertSetFor(String event) {
-    return 'Alert set: $event';
+    return '알림 설정됨: $event';
   }
 
   @override
-  String get stargazeAlertSaved => 'You\'ll get a reminder a few hours before.';
+  String get stargazeAlertSaved => '몇 시간 전에 알림을 받게 됩니다.';
 
   @override
-  String get stargazeAlertRemoved => 'Alert removed.';
+  String get stargazeAlertRemoved => '알림이 삭제되었습니다.';
 
   @override
   String stargazeAlertFailed(String reason) {
-    return 'The alert couldn\'t be saved: $reason';
+    return '알림을 저장할 수 없습니다: $reason';
   }
 
   @override
-  String get stargazeAlertSettings => 'Automatic stargazing alerts';
+  String get stargazeAlertSettings => '자동 별자리 알림';
 
   @override
   String stargazeEvParadeEvening(int count) {
-    return '$count planets in the evening sky';
+    return '저녁 하늘에 $count개의 행성';
   }
 
   @override
   String stargazeEvParadeMorning(int count) {
-    return '$count planets before dawn';
+    return '새벽 전 $count개의 행성';
   }
 
   @override
   String stargazeEvShower(String name) {
-    return '$name peak';
+    return '$name 극대기';
   }
 
   @override
   String stargazeEvShowerSub(String rate, String moon) {
-    return 'Up to $rate meteors an hour. $moon';
+    return '시간당 최대 $rate개의 유성. $moon';
   }
 
   @override
-  String get stargazeMoonNone => 'No Moon in the way.';
+  String get stargazeMoonNone => '달이 방해하지 않음.';
 
   @override
-  String get stargazeMoonSome => 'Some moonlight.';
+  String get stargazeMoonSome => '달빛이 약간 있음.';
 
   @override
-  String get stargazeMoonStrong => 'A bright Moon hides the faint ones.';
+  String get stargazeMoonStrong => '밝은 달이 희미한 천체를 가림.';
 
   @override
-  String get stargazeEvMilkyWay => 'Milky Way core night';
+  String get stargazeEvMilkyWay => '은하수 코어 밤';
 
   @override
   String stargazeEvMilkyWaySub(String duration) {
-    return '$duration with the core up in a dark sky';
+    return '어두운 하늘에 코어가 떠 있는 $duration';
   }
 
   @override
-  String get stargazeEvDarkWeekend => 'New-moon weekend';
+  String get stargazeEvDarkWeekend => '신월 주말';
 
   @override
   String stargazeEvDarkWeekendSub(String duration) {
-    return '$duration of true darkness on Saturday night';
+    return '토요일 밤 $duration 동안 진정한 어둠';
   }
 
   @override
-  String get stargazeEvSolarEclipse => 'Solar eclipse visible here';
+  String get stargazeEvSolarEclipse => '여기서 보이는 일식';
 
   @override
-  String get stargazeEvLunarEclipse => 'Lunar eclipse visible here';
+  String get stargazeEvLunarEclipse => '여기서 보이는 월식';
 
   @override
   String stargazeEvEclipseSub(String type, String mag) {
-    return '$type, magnitude $mag from here';
+    return '$type, 여기서 등급 $mag';
   }
 
   @override
-  String get stargazeEclTotal => 'Total';
+  String get stargazeEclTotal => '개기';
 
   @override
-  String get stargazeEclAnnular => 'Annular';
+  String get stargazeEclAnnular => '금환';
 
   @override
-  String get stargazeEclHybrid => 'Hybrid';
+  String get stargazeEclHybrid => '혼합';
 
   @override
-  String get stargazeEclPartial => 'Partial';
+  String get stargazeEclPartial => '부분';
 
   @override
-  String get stargazeEclPenumbral => 'Penumbral';
+  String get stargazeEclPenumbral => '반그림자';
 
   @override
   String stargazeEvOccultation(String body) {
-    return 'The Moon covers $body';
+    return '달이 $body를 가림';
   }
 
   @override
-  String get stargazeShowerQUA => 'Quadrantids';
+  String get stargazeShowerQUA => '사분자리자리유성우';
 
   @override
-  String get stargazeShowerLYR => 'Lyrids';
+  String get stargazeShowerLYR => '자리별자리유성우';
 
   @override
-  String get stargazeShowerETA => 'Eta Aquariids';
+  String get stargazeShowerETA => '물병자리 에타 유성우';
 
   @override
-  String get stargazeShowerSDA => 'Southern Delta Aquariids';
+  String get stargazeShowerSDA => '남쪽 물병자리 델타 유성우';
 
   @override
-  String get stargazeShowerPER => 'Perseids';
+  String get stargazeShowerPER => '페르세우스자리 유성우';
 
   @override
-  String get stargazeShowerSTA => 'Southern Taurids';
+  String get stargazeShowerSTA => '남쪽 황소자리 유성우';
 
   @override
-  String get stargazeShowerORI => 'Orionids';
+  String get stargazeShowerORI => '오리온자리 유성우';
 
   @override
-  String get stargazeShowerNTA => 'Northern Taurids';
+  String get stargazeShowerNTA => '북쪽 황소자리 유성우';
 
   @override
-  String get stargazeShowerLEO => 'Leonids';
+  String get stargazeShowerLEO => '사자자리 유성우';
 
   @override
-  String get stargazeShowerGEM => 'Geminids';
+  String get stargazeShowerGEM => '쌍둥이자리 유성우';
 
   @override
-  String get stargazeShowerURS => 'Ursids';
+  String get stargazeShowerURS => '곰자리 유성우';
 
   @override
-  String get stargazeCatHeader => 'Stargazing at your saved place';
+  String get stargazeCatHeader => '저장된 장소에서의 별자리 관측';
 
   @override
-  String get stargazeCatHint =>
-      'Off until you switch them on. Events you tap \"Alert me\" on always arrive.';
+  String get stargazeCatHint => '켜기 전까지는 꺼져 있음. \"알림 받기\"를 탭한 이벤트는 항상 도착함.';
 
   @override
-  String get stargazeCatParades => 'Planet parades';
+  String get stargazeCatParades => '행성 퍼레이드';
 
   @override
-  String get stargazeCatMeteors => 'Meteor shower peaks';
+  String get stargazeCatMeteors => '유성우 극대기';
 
   @override
-  String get stargazeCatMilkyWay => 'Milky Way dark nights';
+  String get stargazeCatMilkyWay => '은하수 어두운 밤';
 
   @override
-  String get stargazeCatDarkWeekends => 'New-moon dark weekends';
+  String get stargazeCatDarkWeekends => '신월 어두운 주말';
 
   @override
-  String get stargazeCatEclipses => 'Eclipses visible from your place';
+  String get stargazeCatEclipses => '당신의 장소에서 보이는 일식 및 월식';
 }

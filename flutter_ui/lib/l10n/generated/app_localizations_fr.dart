@@ -211,11 +211,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tout fonctionne sur votre appareil. Aucun compte, aucun suivi, aucune dépendance au cloud. Vos thèmes, notes et recherches restent dans votre coffre — et le code est libre et open source.';
 
   @override
-  String get welcomeImportInviteTitle => 'Bring your charts with you?';
+  String get welcomeImportInviteTitle => 'Importez vos thèmes ?';
 
   @override
   String get welcomeImportInviteBody =>
-      'Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files.';
+      'Importez des thèmes natals depuis Astro Gold, Solar Fire, TimePassages ou d\'autres applications (.sfcht, .chd, .qck, .aaf, .zbs, et plus). Vous pouvez le faire à tout moment depuis le menu › Importer des fichiers de thème.';
 
   @override
   String get profileManageSubtitle =>
@@ -482,7 +482,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'ÉCLAIRCIR LES TERMES';
 
   @override
-  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+  String get kbSectionDisagreements => 'LÀ OÙ LES PRATICIENS SONT EN DÉSACCORD';
 
   @override
   String get kbSectionInDepth => 'EN PROFONDEUR';
@@ -683,16 +683,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navBackToDashboard => 'Tableau de bord';
 
   @override
-  String get astroBodySun => 'Sun';
+  String get astroBodySun => 'Soleil';
 
   @override
-  String get astroBodyMoon => 'Moon';
+  String get astroBodyMoon => 'Lune';
 
   @override
-  String get astroBodyMercury => 'Mercury';
+  String get astroBodyMercury => 'Mercure';
 
   @override
-  String get astroBodyVenus => 'Venus';
+  String get astroBodyVenus => 'Vénus';
 
   @override
   String get astroBodyMars => 'Mars';
@@ -701,7 +701,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get astroBodyJupiter => 'Jupiter';
 
   @override
-  String get astroBodySaturn => 'Saturn';
+  String get astroBodySaturn => 'Saturne';
 
   @override
   String get astroBodyUranus => 'Uranus';
@@ -710,16 +710,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get astroBodyNeptune => 'Neptune';
 
   @override
-  String get astroBodyPluto => 'Pluto';
+  String get astroBodyPluto => 'Pluton';
 
   @override
-  String get astroBodyEarth => 'Earth';
+  String get astroBodyEarth => 'Terre';
 
   @override
   String get astroBodyChiron => 'Chiron';
 
   @override
-  String get astroBodyCeres => 'Ceres';
+  String get astroBodyCeres => 'Cérès';
 
   @override
   String get astroBodyPallas => 'Pallas';
@@ -731,16 +731,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get astroBodyVesta => 'Vesta';
 
   @override
-  String get astroBodyNorthNode => 'North Node';
+  String get astroBodyNorthNode => 'Nœud Nord';
 
   @override
-  String get astroBodySouthNode => 'South Node';
+  String get astroBodySouthNode => 'Nœud Sud';
 
   @override
-  String get astroBodyTrueNode => 'True Node';
+  String get astroBodyTrueNode => 'Vrai Nœud';
 
   @override
-  String get astroBodyMeanNode => 'Mean Node';
+  String get astroBodyMeanNode => 'Nœud Moyen';
 
   @override
   String get astroBodyLilith => 'Lilith';
@@ -749,82 +749,82 @@ class AppLocalizationsFr extends AppLocalizations {
   String get astroBodyAscendant => 'Ascendant';
 
   @override
-  String get astroBodyMidheaven => 'Midheaven';
+  String get astroBodyMidheaven => 'Milieu du Ciel';
 
   @override
   String get astroBodyDescendant => 'Descendant';
 
   @override
-  String get astroBodyImumCoeli => 'Imum Coeli';
+  String get astroBodyImumCoeli => 'Fond du Ciel';
 
   @override
   String get astroBodyVertex => 'Vertex';
 
   @override
-  String get astroBodyFortune => 'Part of Fortune';
+  String get astroBodyFortune => 'Part de Fortune';
 
   @override
-  String get astroSignAries => 'Aries';
+  String get astroSignAries => 'Bélier';
 
   @override
-  String get astroSignTaurus => 'Taurus';
+  String get astroSignTaurus => 'Taureau';
 
   @override
-  String get astroSignGemini => 'Gemini';
+  String get astroSignGemini => 'Gémeaux';
 
   @override
   String get astroSignCancer => 'Cancer';
 
   @override
-  String get astroSignLeo => 'Leo';
+  String get astroSignLeo => 'Lion';
 
   @override
-  String get astroSignVirgo => 'Virgo';
+  String get astroSignVirgo => 'Vierge';
 
   @override
-  String get astroSignLibra => 'Libra';
+  String get astroSignLibra => 'Balance';
 
   @override
-  String get astroSignScorpio => 'Scorpio';
+  String get astroSignScorpio => 'Scorpion';
 
   @override
-  String get astroSignSagittarius => 'Sagittarius';
+  String get astroSignSagittarius => 'Sagittaire';
 
   @override
-  String get astroSignCapricorn => 'Capricorn';
+  String get astroSignCapricorn => 'Capricorne';
 
   @override
-  String get astroSignAquarius => 'Aquarius';
+  String get astroSignAquarius => 'Verseau';
 
   @override
-  String get astroSignPisces => 'Pisces';
+  String get astroSignPisces => 'Poissons';
 
   @override
-  String get astroAspectConjunction => 'Conjunction';
+  String get astroAspectConjunction => 'Conjonction';
 
   @override
   String get astroAspectOpposition => 'Opposition';
 
   @override
-  String get astroAspectTrine => 'Trine';
+  String get astroAspectTrine => 'Trigone';
 
   @override
-  String get astroAspectSquare => 'Square';
+  String get astroAspectSquare => 'Carré';
 
   @override
   String get astroAspectSextile => 'Sextile';
 
   @override
-  String get astroAspectQuincunx => 'Quincunx';
+  String get astroAspectQuincunx => 'Quincunce';
 
   @override
-  String get astroAspectSemisextile => 'Semisextile';
+  String get astroAspectSemisextile => 'Demi-sextile';
 
   @override
-  String get astroAspectSemisquare => 'Semisquare';
+  String get astroAspectSemisquare => 'Demi-carré';
 
   @override
-  String get astroAspectSesquiquadrate => 'Sesquiquadrate';
+  String get astroAspectSesquiquadrate => 'Sesquicarré';
 
   @override
   String get astroAspectQuintile => 'Quintile';
@@ -833,116 +833,116 @@ class AppLocalizationsFr extends AppLocalizations {
   String get astroAspectBiquintile => 'Biquintile';
 
   @override
-  String get caseCoursePresent => 'Present course';
+  String get caseCoursePresent => 'Cours actuel';
 
   @override
   String caseCourseProgress(int done, int total) {
-    return 'Lessons · $done of $total complete';
+    return 'Leçons · $done sur $total terminées';
   }
 
   @override
   String caseCourseMissingDoc(String id) {
-    return 'Missing document ($id)';
+    return 'Document manquant ($id)';
   }
 
   @override
   String caseCourseLessonComplete(int number) {
-    return 'Lesson $number complete';
+    return 'Leçon $number terminée';
   }
 
   @override
-  String get caseFamilyKindParent => 'is a parent of';
+  String get caseFamilyKindParent => 'est un parent de';
 
   @override
-  String get caseFamilyKindChild => 'is a child of';
+  String get caseFamilyKindChild => 'est un enfant de';
 
   @override
-  String get caseFamilyKindPartner => 'is the partner of';
+  String get caseFamilyKindPartner => 'est le partenaire de';
 
   @override
-  String get caseFamilyKindSibling => 'is a sibling of';
+  String get caseFamilyKindSibling => 'est un frère ou une sœur de';
 
   @override
-  String get caseFamilyAddRelationship => 'Add relationship';
+  String get caseFamilyAddRelationship => 'Ajouter une relation';
 
   @override
-  String get caseFamilyAdd => 'Add';
+  String get caseFamilyAdd => 'Ajouter';
 
   @override
-  String get caseFamilyOpenChart => 'Open chart';
+  String get caseFamilyOpenChart => 'Ouvrir le thème';
 
   @override
   String caseFamilyRemoveLink(String relation) {
-    return 'Remove: $relation';
+    return 'Supprimer : $relation';
   }
 
   @override
   String caseFamilyNamesJoin(String first, String second) {
-    return '$first and $second';
+    return '$first et $second';
   }
 
   @override
   String caseFamilyGeneration(int number) {
-    return 'generation $number';
+    return 'génération $number';
   }
 
   @override
   String caseFamilyChildOf(String names) {
-    return 'child of $names';
+    return 'enfant de $names';
   }
 
   @override
   String caseFamilyPartnerOf(String names) {
-    return 'partner of $names';
+    return 'partenaire de $names';
   }
 
   @override
   String caseFamilyParentOf(String names) {
-    return 'parent of $names';
+    return 'parent de $names';
   }
 
   @override
   String get caseFamilyEmptyHint =>
-      'Link this case\'s charts as parents, partners and siblings to see the family tree and what repeats down the generations.';
+      'Liez les thèmes de ce cas en tant que parents, partenaires et frères et sœurs pour voir l\'arbre généalogique et ce qui se répète d\'une génération à l\'autre.';
 
   @override
   String get caseFamilyTapHint =>
-      'Tap a person to open their chart or change their links.';
+      'Appuyez sur une personne pour ouvrir son thème ou modifier ses liens.';
 
   @override
-  String get caseFamilyPatternsHeading => 'Patterns down the generations';
+  String get caseFamilyPatternsHeading => 'Modèles à travers les générations';
 
   @override
   String caseFamilyPatternFallback(String body, String sign) {
-    return '$body in $sign';
+    return '$body en $sign';
   }
 
   @override
-  String get chartTwilightTitle => 'TWILIGHT CHART';
+  String get chartTwilightTitle => 'THÈME DU CRÉPUSCULE';
 
   @override
   String chartTwilightSunAbove(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° above the horizon, $when ($phase).';
+    return 'Thème du crépuscule : le Soleil est à $deg° au-dessus de l\'horizon, $when ($phase).';
   }
 
   @override
   String chartTwilightSunBelow(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° below the horizon, $when ($phase).';
+    return 'Thème du crépuscule : le Soleil est à $deg° en dessous de l\'horizon, $when ($phase).';
   }
 
   @override
-  String get chartTwilightAtSunrise => 'at sunrise';
+  String get chartTwilightAtSunrise => 'au lever du soleil';
 
   @override
-  String get chartTwilightAtSunset => 'at sunset';
+  String get chartTwilightAtSunset => 'au coucher du soleil';
 
   @override
   String chartTwilightBeforeSunrise(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunrise',
-      one: '1 minute before sunrise',
+      other: '$count minutes avant le lever du soleil',
+      one: '1 minute avant le lever du soleil',
     );
     return '$_temp0';
   }
@@ -952,8 +952,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunrise',
-      one: '1 minute after sunrise',
+      other: '$count minutes après le lever du soleil',
+      one: '1 minute après le lever du soleil',
     );
     return '$_temp0';
   }
@@ -963,8 +963,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunset',
-      one: '1 minute before sunset',
+      other: '$count minutes avant le coucher du soleil',
+      one: '1 minute avant le coucher du soleil',
     );
     return '$_temp0';
   }
@@ -974,51 +974,52 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunset',
-      one: '1 minute after sunset',
+      other: '$count minutes après le coucher du soleil',
+      one: '1 minute après le coucher du soleil',
     );
     return '$_temp0';
   }
 
   @override
-  String get chartTwilightPhaseCivil => 'civil twilight';
+  String get chartTwilightPhaseCivil => 'crépuscule civil';
 
   @override
-  String get chartTwilightPhaseNautical => 'nautical twilight';
+  String get chartTwilightPhaseNautical => 'crépuscule nautique';
 
   @override
-  String get chartTwilightPhaseAstronomical => 'astronomical twilight';
+  String get chartTwilightPhaseAstronomical => 'crépuscule astronomique';
 
   @override
-  String get chartTwilightByAltitudeDay => 'By altitude this is a day chart';
+  String get chartTwilightByAltitudeDay =>
+      'Par l\'altitude, c\'est un thème diurne';
 
   @override
   String get chartTwilightByAltitudeNight =>
-      'By altitude this is a night chart';
+      'Par l\'altitude, c\'est un thème nocturne';
 
   @override
   String get chartTwilightAmbiguousTail =>
-      ', but authors disagree this close to the horizon: compare the lots both ways.';
+      ', mais les auteurs ne s\'accordent pas si près de l\'horizon : comparez les parts des deux façons.';
 
   @override
   String chartTwilightSunriseSunset(String sunrise, String sunset) {
-    return 'Sunrise $sunrise · Sunset $sunset';
+    return 'Lever du soleil $sunrise · Coucher du soleil $sunset';
   }
 
   @override
-  String get chartTwilightDawn => 'Dawn';
+  String get chartTwilightDawn => 'Aube';
 
   @override
-  String get chartTwilightDusk => 'Dusk';
+  String get chartTwilightDusk => 'Crépuscule';
 
   @override
-  String get chartTwilightLot => 'Lot';
+  String get chartTwilightLot => 'Part';
 
   @override
-  String get chartTwilightAsDayChart => 'As a day chart';
+  String get chartTwilightAsDayChart => 'Comme un thème diurne';
 
   @override
-  String get chartTwilightAsNightChart => 'As a night chart';
+  String get chartTwilightAsNightChart => 'Comme un thème nocturne';
 
   @override
   String get featSkyKindStations => 'Stations';
@@ -1027,304 +1028,312 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featSkyKindIngresses => 'Ingresses';
 
   @override
-  String get featSkyKindLunations => 'New & full Moons';
+  String get featSkyKindLunations => 'Nouvelles et pleines Lunes';
 
   @override
-  String get featSkyKindMoonIngress => 'Moon sign changes';
+  String get featSkyKindMoonIngress => 'Changements de signe de la Lune';
 
   @override
-  String get featSkyPhaseNew => 'New Moon phase';
+  String get featSkyPhaseNew => 'Phase Nouvelle Lune';
 
   @override
-  String get featSkyPhaseWaxingCrescent => 'waxing crescent Moon';
+  String get featSkyPhaseWaxingCrescent => 'Lune croissante';
 
   @override
-  String get featSkyPhaseFirstQuarter => 'first quarter Moon';
+  String get featSkyPhaseFirstQuarter => 'Premier quartier';
 
   @override
-  String get featSkyPhaseWaxingGibbous => 'waxing gibbous Moon';
+  String get featSkyPhaseWaxingGibbous => 'Lune gibbeuse croissante';
 
   @override
-  String get featSkyPhaseFull => 'Full Moon phase';
+  String get featSkyPhaseFull => 'Phase Pleine Lune';
 
   @override
-  String get featSkyPhaseWaningGibbous => 'waning gibbous Moon';
+  String get featSkyPhaseWaningGibbous => 'Lune gibbeuse décroissante';
 
   @override
-  String get featSkyPhaseLastQuarter => 'last quarter Moon';
+  String get featSkyPhaseLastQuarter => 'Dernier quartier';
 
   @override
-  String get featSkyPhaseWaningCrescent => 'waning crescent Moon';
+  String get featSkyPhaseWaningCrescent => 'Lune décroissante';
 
   @override
   String featSkyJournalEntry(Object entry) {
-    return 'journal entry $entry';
+    return 'entrée de journal $entry';
   }
 
   @override
-  String get featSkyNoEventsShort => 'no events';
+  String get featSkyNoEventsShort => 'aucun événement';
 
   @override
   String featSkyDayLabel(Object date, Object events, Object phase) {
-    return '$date: $events; $phase';
+    return '$date : $events ; $phase';
   }
 
   @override
   String featSkyExportedSnack(int count, String month) {
-    return 'Copied $count events for $month as an .ics calendar';
+    return '$count événements copiés pour $month dans un calendrier .ics';
   }
 
   @override
   String featSkyExportedSavedSuffix(Object path) {
-    return ' and saved to $path — open it to add them to your calendar app';
+    return ' et enregistré dans $path — ouvrez-le pour les ajouter à votre application de calendrier';
   }
 
   @override
-  String get featSkyTitle => 'Sky Calendar';
+  String get featSkyTitle => 'Calendrier du ciel';
 
   @override
-  String get featSkyShowGrid => 'Show month grid';
+  String get featSkyShowGrid => 'Afficher la grille mensuelle';
 
   @override
-  String get featSkyShowAgenda => 'Show agenda list';
+  String get featSkyShowAgenda => 'Afficher la liste d\'agenda';
 
   @override
-  String get featSkyExportTooltip => 'Export .ics (copies to clipboard)';
+  String get featSkyExportTooltip =>
+      'Exporter .ics (copie dans le presse-papiers)';
 
   @override
-  String get featSkyLoading => 'Loading sky events';
+  String get featSkyLoading => 'Chargement des événements du ciel';
 
   @override
-  String get featPreviousMonth => 'Previous month';
+  String get featPreviousMonth => 'Mois précédent';
 
   @override
-  String get featNextMonth => 'Next month';
+  String get featNextMonth => 'Mois suivant';
 
   @override
-  String get featToday => 'Today';
+  String get featToday => 'Aujourd\'hui';
 
   @override
-  String get featSkyNoEventsDay => 'No events this day.';
+  String get featSkyNoEventsDay => 'Aucun événement aujourd\'hui.';
 
   @override
-  String get featSkyNoEventsMonth => 'No events this month.';
+  String get featSkyNoEventsMonth => 'Aucun événement ce mois-ci.';
 
   @override
-  String get featSkyCaseFallback => 'Case';
+  String get featSkyCaseFallback => 'Cas';
 
   @override
   String get featSkyDayPattern => 'EEEE d MMMM y';
 
   @override
-  String get setKeysTitle => 'Keyboard Shortcuts';
+  String get setKeysTitle => 'Raccourcis clavier';
 
   @override
-  String get setKeysExportTooltip => 'Export shortcuts';
+  String get setKeysExportTooltip => 'Exporter les raccourcis';
 
   @override
-  String get setKeysImportTooltip => 'Import shortcuts';
+  String get setKeysImportTooltip => 'Importer les raccourcis';
 
   @override
-  String get setMoreTooltip => 'More';
+  String get setMoreTooltip => 'Plus';
 
   @override
-  String get setKeysResetAllDone => 'All shortcuts reset to their defaults.';
+  String get setKeysResetAllDone =>
+      'Tous les raccourcis ont été réinitialisés à leurs valeurs par défaut.';
 
   @override
-  String get setKeysResetAll => 'Reset all to defaults';
+  String get setKeysResetAll => 'Réinitialiser tout aux valeurs par défaut';
 
   @override
-  String get setKeysChartGroupPrefix => 'Chart · ';
+  String get setKeysChartGroupPrefix => 'Carte du ciel · ';
 
   @override
   String get setKeysIntro =>
-      '\"Mod\" is ⌘ on a Mac and Ctrl elsewhere. Chart shortcuts work while a chart is open; plain keys pause while you type in a text field.';
+      '\"Mod\" est ⌘ sur Mac et Ctrl ailleurs. Les raccourcis de carte du ciel fonctionnent tant qu\'une carte est ouverte ; les touches simples sont en pause pendant que vous saisissez du texte dans un champ.';
 
   @override
   String get setKeysExportedShared =>
-      'Shortcuts exported, and copied to the clipboard.';
+      'Raccourcis exportés et copiés dans le presse-papiers.';
 
   @override
   String get setKeysExportedClipboard =>
-      'Shortcuts copied to the clipboard as JSON.';
+      'Raccourcis copiés dans le presse-papiers au format JSON.';
 
   @override
-  String get setKeysFromFile => 'From a file';
+  String get setKeysFromFile => 'Depuis un fichier';
 
   @override
-  String get setKeysFromClipboard => 'From the clipboard';
+  String get setKeysFromClipboard => 'Depuis le presse-papiers';
 
   @override
-  String get setKeysImported => 'Shortcuts imported.';
+  String get setKeysImported => 'Raccourcis importés.';
 
   @override
-  String get setKeysNoShortcut => 'no shortcut';
+  String get setKeysNoShortcut => 'aucun raccourci';
 
   @override
-  String get setKeysOrSeparator => ', or ';
+  String get setKeysOrSeparator => ', ou ';
 
   @override
   String setKeysRemoveTooltip(String key) {
-    return 'Remove $key';
+    return 'Supprimer $key';
   }
 
   @override
   String setKeysAddTooltip(String action) {
-    return 'Add a shortcut for $action';
+    return 'Ajouter un raccourci pour $action';
   }
 
   @override
   String setKeysResetActionTooltip(String action) {
-    return 'Reset $action to default';
+    return 'Réinitialiser $action à la valeur par défaut';
   }
 
   @override
-  String get setKeysInUseTitle => 'Already in use';
+  String get setKeysInUseTitle => 'Déjà utilisé';
 
   @override
   String setKeysInUseBody(String key, String actions) {
-    return '$key is used by $actions. Use it here too?';
+    return '$key est utilisé par $actions. L\'utiliser ici aussi ?';
   }
 
   @override
-  String get setKeysUseIt => 'Use it';
+  String get setKeysUseIt => 'Utiliser';
 
   @override
   String setKeysAdded(String action, String key) {
-    return '$action: $key added.';
+    return '$action : $key ajouté.';
   }
 
   @override
   String setKeysRecordTitle(String action) {
-    return 'New shortcut for $action';
+    return 'Nouveau raccourci pour $action';
   }
 
   @override
-  String get setKeysPressNow => 'Press the keys now.';
+  String get setKeysPressNow => 'Appuyez sur les touches maintenant.';
 
   @override
-  String get shellMomentSavingAs => 'Saving this moment as';
+  String get shellMomentSavingAs =>
+      'Enregistrement de ce moment sous le nom de';
 
   @override
-  String get shellMomentSaveAsQuestion => 'Save this moment as?';
+  String get shellMomentSaveAsQuestion =>
+      'Enregistrer ce moment sous le nom de ?';
 
   @override
-  String get shellTabNewTab => 'New Tab';
+  String get shellTabNewTab => 'Nouvel onglet';
 
   @override
-  String get shellTabChart => 'Chart';
+  String get shellTabChart => 'Carte du ciel';
 
   @override
-  String get shellTabCase => 'Case';
+  String get shellTabCase => 'Cas';
 
   @override
-  String get shellTabPlanetarium => 'Planetarium';
+  String get shellTabPlanetarium => 'Planétarium';
 
   @override
-  String get shellTabTimeline => 'Timeline';
+  String get shellTabTimeline => 'Chronologie';
 
   @override
-  String get shellTabPatternSearch => 'Pattern Search';
+  String get shellTabPatternSearch => 'Recherche de motifs';
 
   @override
-  String get shellTabSiderealLab => 'Sidereal Lab';
+  String get shellTabSiderealLab => 'Labo sidéral';
 
   @override
-  String get shellTabMassImport => 'Mass Import';
+  String get shellTabMassImport => 'Importation groupée';
 
   @override
-  String get shellTabYearEphemeris => 'Year Ephemeris';
+  String get shellTabYearEphemeris => 'Éphéméride annuelle';
 
   @override
-  String get shellTabZodiacalReleasing => 'Zodiacal Releasing';
+  String get shellTabZodiacalReleasing => 'Relâchement zodiacal';
 
   @override
-  String get shellTabAstrocartography => 'Astrocartography';
+  String get shellTabAstrocartography => 'Astrocartographie';
 
   @override
   String get shellTabLunations => 'Lunations';
 
   @override
-  String get shellTabSkyCalendar => 'Sky Calendar';
+  String get shellTabSkyCalendar => 'Calendrier du ciel';
 
   @override
-  String get shellTabAppearance => 'Appearance';
+  String get shellTabAppearance => 'Apparence';
 
   @override
-  String get shellTabChartDefaults => 'Chart Defaults';
+  String get shellTabChartDefaults => 'Paramètres du thème';
 
   @override
-  String get shellTabBackupSync => 'Backup & Sync';
+  String get shellTabBackupSync => 'Sauvegarde et synchronisation';
 
   @override
   String casePresenterSlideLabel(int number, int total, String heading) {
-    return 'Slide $number of $total: $heading';
+    return 'Diapositive $number sur $total : $heading';
   }
 
   @override
-  String get casePresenterScreenBlanked => 'Screen blanked';
+  String get casePresenterScreenBlanked => 'Écran masqué';
 
   @override
-  String get casePresenterBlankedLabel => 'Screen blanked. Press F to return.';
+  String get casePresenterBlankedLabel =>
+      'Écran masqué. Appuyez sur F pour revenir.';
 
   @override
-  String get casePresenterEmpty => 'This document is empty';
+  String get casePresenterEmpty => 'Ce document est vide';
 
   @override
   String casePresenterElapsed(String clock) {
-    return 'Elapsed $clock';
+    return 'Écoulé $clock';
   }
 
   @override
-  String get casePresenterSpeakerNotes => 'Speaker notes';
+  String get casePresenterSpeakerNotes => 'Notes de l\'orateur';
 
   @override
-  String get casePresenterNoNotes => 'None';
+  String get casePresenterNoNotes => 'Aucune';
 
   @override
-  String get casePresenterLastSlide => 'Last slide';
+  String get casePresenterLastSlide => 'Dernière diapositive';
 
   @override
   String casePresenterNextSlide(String heading) {
-    return 'Next: $heading';
+    return 'Suivant : $heading';
   }
 
   @override
-  String get casePresenterExitTooltip => 'Exit presenter (Esc)';
+  String get casePresenterExitTooltip => 'Quitter le présentateur (Esc)';
 
   @override
-  String get casePresenterPrevTooltip => 'Previous slide (Left arrow)';
+  String get casePresenterPrevTooltip =>
+      'Diapositive précédente (flèche gauche)';
 
   @override
-  String get casePresenterNextTooltip => 'Next slide (Right arrow)';
+  String get casePresenterNextTooltip => 'Diapositive suivante (flèche droite)';
 
   @override
-  String get casePresenterShowTooltip => 'Show slide (F)';
+  String get casePresenterShowTooltip => 'Afficher la diapositive (F)';
 
   @override
-  String get casePresenterBlankTooltip => 'Blank screen (F)';
+  String get casePresenterBlankTooltip => 'Masquer l\'écran (F)';
 
   @override
-  String get chartContextPickerTitle => 'Select Saved Vault Chart';
+  String get chartContextPickerTitle =>
+      'Sélectionner un thème enregistré dans le Coffre';
 
   @override
   String get chartContextPickerEmpty =>
-      'No saved charts in Vault yet. Try Live Sky Now or create a New Case.';
+      'Aucun thème enregistré dans le Coffre pour l\'instant. Essayez Ciel en direct ou créez un Nouveau cas.';
 
   @override
-  String get chartContextCustomTitle => 'Custom Date, Time & City';
+  String get chartContextCustomTitle => 'Date, heure et ville personnalisées';
 
   @override
-  String get chartContextMomentLabel => 'Chart / Moment Label';
+  String get chartContextMomentLabel => 'Libellé du thème / moment';
 
   @override
-  String get chartContextCitySearchLabel => 'Search Offline City (GeoNames)';
+  String get chartContextCitySearchLabel =>
+      'Rechercher une ville hors ligne (GeoNames)';
 
   @override
-  String get chartContextCitySearchHint => 'e.g. Varanasi, Athens, New York';
+  String get chartContextCitySearchHint => 'ex. Varanasi, Athènes, New York';
 
   @override
-  String get chartContextSearchCitiesTooltip => 'Search cities';
+  String get chartContextSearchCitiesTooltip => 'Rechercher des villes';
 
   @override
   String get chartContextLatLabel => 'Lat (°)';
@@ -1333,97 +1342,97 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chartContextLonLabel => 'Lon (°)';
 
   @override
-  String get chartContextApply => 'Apply Context';
+  String get chartContextApply => 'Appliquer le contexte';
 
   @override
-  String get chartContextBadgeVault => 'VAULT';
+  String get chartContextBadgeVault => 'COFFRE';
 
   @override
-  String get chartContextBadgeTab => 'TAB';
+  String get chartContextBadgeTab => 'ONGLET';
 
   @override
-  String get chartContextBadgeLiveSky => 'LIVE SKY';
+  String get chartContextBadgeLiveSky => 'CIEL EN DIRECT';
 
   @override
-  String get chartContextBadgeCustom => 'CUSTOM';
+  String get chartContextBadgeCustom => 'PERSONNALISÉ';
 
   @override
-  String get chartContextBadgeChart => 'CHART';
+  String get chartContextBadgeChart => 'THÈME';
 
   @override
-  String get setLinkNewTokenTitle => 'New access token';
+  String get setLinkNewTokenTitle => 'Nouveau jeton d\'accès';
 
   @override
-  String get setLinkTokenNameLabel => 'Name';
+  String get setLinkTokenNameLabel => 'Nom';
 
   @override
-  String get setLinkTokenNameHint => 'e.g. Bitcoin script';
+  String get setLinkTokenNameHint => 'ex. Script Bitcoin';
 
   @override
-  String get setLinkCreate => 'Create';
+  String get setLinkCreate => 'Créer';
 
   @override
   String get setLinkTokenCreatedAnnounce =>
-      'Token created and copied. It will not be shown again.';
+      'Jeton créé et copié. Il ne sera pas affiché à nouveau.';
 
   @override
-  String get setLinkCopyTokenTitle => 'Copy your token now';
+  String get setLinkCopyTokenTitle => 'Copiez votre jeton maintenant';
 
   @override
   String get setLinkCopyTokenBody =>
-      'It is on your clipboard. PARABOLA keeps only a fingerprint of it, so it cannot show it again.';
+      'Il est dans votre presse-papiers. PARABOLA ne conserve qu\'une empreinte de celui-ci, il ne peut donc pas l\'afficher à nouveau.';
 
   @override
-  String get setLinkHeaderLocalApi => 'LOCAL API';
+  String get setLinkHeaderLocalApi => 'API LOCALE';
 
   @override
   String get setLinkEnabledTitle =>
-      'Let scripts and apps on this device connect';
+      'Autoriser les scripts et applications de cet appareil à se connecter';
 
   @override
   String setLinkEnabledOn(String port) {
-    return 'On at http://127.0.0.1:$port. Nothing outside this device can reach it.';
+    return 'Actif sur http://127.0.0.1:$port. Rien en dehors de cet appareil ne peut y accéder.';
   }
 
   @override
   String get setLinkEnabledOff =>
-      'Off. PARABOLA never connects out; scripts you run send data in.';
+      'Inactif. PARABOLA ne se connecte jamais vers l\'extérieur ; les scripts que vous exécutez envoient des données vers l\'intérieur.';
 
   @override
-  String get setLinkHeaderTokens => 'ACCESS TOKENS';
+  String get setLinkHeaderTokens => 'JETONS D\'ACCÈS';
 
   @override
   String setLinkTokenScopes(String scopes) {
-    return 'Can: $scopes';
+    return 'Peut : $scopes';
   }
 
   @override
   String setLinkRevokeTooltip(String name) {
-    return 'Revoke $name';
+    return 'Révoquer $name';
   }
 
   @override
   String setLinkRevokedAnnounce(String name) {
-    return 'Revoked $name.';
+    return 'Révoqué $name.';
   }
 
   @override
-  String get setLinkNewToken => 'New token';
+  String get setLinkNewToken => 'Nouveau jeton';
 
   @override
   String get setLinkNewTokenSubtitle =>
-      'One per script or app, with only what it needs';
+      'Un par script ou application, avec uniquement ce dont il a besoin';
 
   @override
-  String get setLinkHeaderRules => 'RULES';
+  String get setLinkHeaderRules => 'RÈGLES';
 
   @override
   String setLinkDeleteRuleTooltip(String name) {
-    return 'Delete rule $name';
+    return 'Supprimer la règle $name';
   }
 
   @override
-  String get setLinkHeaderSeries => 'DATA FROM SCRIPTS';
+  String get setLinkHeaderSeries => 'DONNÉES DES SCRIPTS';
 
   @override
   String setLinkSeriesPoints(int count) {
@@ -1432,606 +1441,620 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String setDeleteNamedTooltip(String name) {
-    return 'Delete $name';
+    return 'Supprimer $name';
   }
 
   @override
-  String get setLinkHeaderAlerts => 'RECENT ALERTS';
+  String get setLinkHeaderAlerts => 'ALERTES RÉCENTES';
 
   @override
-  String get setLinkTryIt => 'Try it';
+  String get setLinkTryIt => 'Essayer';
 
   @override
-  String get setLinkCopyExample => 'Copy example';
+  String get setLinkCopyExample => 'Copier l\'exemple';
 
   @override
-  String get setLinkExampleCopied => 'Example copied.';
+  String get setLinkExampleCopied => 'Exemple copié.';
 
   @override
   String get setLinkReference =>
-      'Full reference: docs/LINK_API.md. A Bitcoin example that relates prices to transits to its genesis chart is in examples/link/.';
+      'Référence complète : docs/LINK_API.md. Un exemple Bitcoin qui relie les prix aux transits de son thème de genèse se trouve dans examples/link/.';
 
   @override
-  String get caseDocUntitled => 'Untitled Document';
+  String get caseDocUntitled => 'Document sans titre';
 
   @override
-  String get caseDocHtmlCopied => 'HTML copied to the clipboard';
+  String get caseDocHtmlCopied => 'HTML copié dans le presse-papiers';
 
   @override
   String caseDocHtmlCopiedSaved(String path) {
-    return 'HTML copied and saved to $path';
+    return 'HTML copié et enregistré dans $path';
   }
 
   @override
-  String get caseDocInsertChart => 'Insert chart';
+  String get caseDocInsertChart => 'Insérer un graphique';
 
   @override
-  String get caseDocInsertSheet => 'Insert sheet';
+  String get caseDocInsertSheet => 'Insérer une feuille';
 
   @override
-  String get caseDocInsertDoc => 'Insert doc';
+  String get caseDocInsertDoc => 'Insérer un document';
 
   @override
-  String get caseDocSaveFailed => 'Could not save the document';
+  String get caseDocSaveFailed => 'Impossible d\'enregistrer le document';
 
   @override
-  String get caseDocSaved => 'Document saved';
+  String get caseDocSaved => 'Document enregistré';
 
   @override
   String get caseDocBodyHint =>
-      '# Heading\n\nWrite here. **bold**, *italic*, - lists, > quotes.\nInsert a chart or sheet from the toolbar to embed it.';
+      '# Titre\n\nÉcrivez ici. **gras**, *italique*, - listes, > citations.\nInsérez un graphique ou une feuille depuis la barre d\'outils pour l\'intégrer.';
 
   @override
-  String get caseDocDiscardTitle => 'Discard unsaved changes?';
+  String get caseDocDiscardTitle =>
+      'Annuler les modifications non enregistrées ?';
 
   @override
-  String get caseDocKeepEditing => 'Keep editing';
+  String get caseDocKeepEditing => 'Continuer l\'édition';
 
   @override
-  String get caseDocDiscard => 'Discard';
+  String get caseDocDiscard => 'Annuler';
 
   @override
-  String get caseDocTitleHint => 'Document title';
+  String get caseDocTitleHint => 'Titre du document';
 
   @override
-  String get caseDocUnpinTooltip => 'Unpin from top';
+  String get caseDocUnpinTooltip => 'Détacher du haut';
 
   @override
-  String get caseDocPinTooltip => 'Pin to top';
+  String get caseDocPinTooltip => 'Épingler en haut';
 
   @override
-  String get caseDocPreviewTooltip => 'Preview';
+  String get caseDocPreviewTooltip => 'Aperçu';
 
   @override
-  String get caseDocCopyMarkdownTooltip => 'Copy as Markdown';
+  String get caseDocCopyMarkdownTooltip => 'Copier en Markdown';
 
   @override
-  String get caseDocCopiedMarkdown => 'Copied as Markdown';
+  String get caseDocCopiedMarkdown => 'Copié en Markdown';
 
   @override
-  String get caseDocPresentTooltip => 'Present';
+  String get caseDocPresentTooltip => 'Présent';
 
   @override
-  String get caseDocCourseTooltip => 'Course view';
+  String get caseDocCourseTooltip => 'Vue cours';
 
   @override
-  String get caseDocExportHtmlTooltip => 'Export HTML';
+  String get caseDocExportHtmlTooltip => 'Exporter HTML';
 
   @override
-  String get caseDocToolHeading => 'Heading';
+  String get caseDocToolHeading => 'Titre';
 
   @override
-  String get caseDocToolBold => 'Bold';
+  String get caseDocToolBold => 'Gras';
 
   @override
-  String get caseDocToolItalic => 'Italic';
+  String get caseDocToolItalic => 'Italique';
 
   @override
-  String get caseDocToolBulleted => 'Bulleted list';
+  String get caseDocToolBulleted => 'Liste à puces';
 
   @override
-  String get caseDocToolNumbered => 'Numbered list';
+  String get caseDocToolNumbered => 'Liste numérotée';
 
   @override
-  String get caseDocToolQuote => 'Quote';
+  String get caseDocToolQuote => 'Citation';
 
   @override
-  String get caseDocToolDivider => 'Divider';
+  String get caseDocToolDivider => 'Séparateur';
 
   @override
-  String get caseDocChartButton => 'Chart';
+  String get caseDocChartButton => 'Carte du ciel';
 
   @override
-  String get caseDocSheetButton => 'Sheet';
+  String get caseDocSheetButton => 'Fiche';
 
   @override
-  String get caseDocInsertLesson => 'Insert lesson';
+  String get caseDocInsertLesson => 'Insérer une leçon';
 
   @override
-  String get caseDocUntitledShort => 'Untitled';
+  String get caseDocUntitledShort => 'Sans titre';
 
   @override
   String caseDocWordCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count words',
+      other: '$count mots',
     );
     return '$_temp0';
   }
 
   @override
   String caseDocWordCountUnsaved(String words) {
-    return '$words · unsaved';
+    return '$words · non enregistré';
   }
 
   @override
   String caseDocMissingChart(String id) {
-    return 'Missing chart ($id)';
+    return 'Carte du ciel manquante ($id)';
   }
 
   @override
   String caseDocChartSemantics(String label, String when, String facts) {
-    return 'Chart: $label. $when. $facts';
+    return 'Carte du ciel : $label. $when. $facts';
   }
 
   @override
-  String get caseDocLesson => 'Lesson';
+  String get caseDocLesson => 'Leçon';
 
   @override
   String caseDocMissingSheet(String id) {
-    return 'Missing sheet ($id)';
+    return 'Fiche manquante ($id)';
   }
 
   @override
   String caseDocMoreRows(int count) {
-    return '… $count more rows in the sheet';
+    return '… $count lignes supplémentaires dans la fiche';
   }
 
   @override
-  String get toolKbRemoveFactoidTooltip => 'Remove Contributed Factoid';
+  String get toolKbRemoveFactoidTooltip => 'Supprimer le fait contribué';
 
   @override
   String toolKbPublicDomainPlateCredit(Object credit) {
-    return 'Public Domain Plate • $credit';
+    return 'Domaine public • $credit';
   }
 
   @override
-  String get toolKbCloseFullscreenTooltip => 'Close Fullscreen';
+  String get toolKbCloseFullscreenTooltip => 'Quitter le plein écran';
 
   @override
-  String get toolKbNasaImagery => 'NASA Imagery';
+  String get toolKbNasaImagery => 'Imagerie NASA';
 
   @override
-  String get toolKbPublicDomainPlate => 'Public Domain Plate';
+  String get toolKbPublicDomainPlate => 'Domaine public';
 
   @override
   String toolKbNasaPhotoSemantics(Object title, Object id) {
-    return 'NASA Public Domain photography: $title ($id)';
+    return 'Photographie domaine public NASA : $title ($id)';
   }
 
   @override
   String toolKbIllustrationSemantics(Object title, Object id) {
-    return 'Public Domain illustration: $title ($id)';
+    return 'Illustration domaine public : $title ($id)';
   }
 
   @override
-  String get toolKbArchive => 'Archive';
+  String get toolKbArchive => 'Archiver';
 
   @override
-  String get toolKbNasaPublicDomain => 'NASA Public Domain';
+  String get toolKbNasaPublicDomain => 'Domaine public NASA';
 
   @override
-  String get toolKbEditEntryTooltip => 'Edit Entry';
+  String get toolKbEditEntryTooltip => 'Modifier l\'entrée';
 
   @override
-  String get toolKbDeleteEntryTooltip => 'Delete Entry';
+  String get toolKbDeleteEntryTooltip => 'Supprimer l\'entrée';
 
   @override
-  String get toolKbDeleteEntryTitle => 'Delete Knowledgebase Entry?';
+  String get toolKbDeleteEntryTitle =>
+      'Supprimer l\'entrée de la base de connaissances ?';
 
   @override
   String toolKbDeleteEntryMessage(Object title) {
-    return 'Delete \"$title\" from your personal Knowledgebase?';
+    return 'Supprimer \"$title\" de votre base de connaissances personnelle ?';
   }
 
   @override
   String toolKbDeletedEntry(Object title) {
-    return 'Deleted \"$title\"';
+    return '\"$title\" supprimé';
   }
 
   @override
-  String get toolKbNasaPortal => 'NASA Portal';
+  String get toolKbNasaPortal => 'Portail NASA';
 
   @override
-  String get toolKbSourcePlate => 'Source Plate';
+  String get toolKbSourcePlate => 'Plaque source';
 
   @override
-  String get toolKbMyContribution => 'MY CONTRIBUTION';
+  String get toolKbMyContribution => 'MA CONTRIBUTION';
 
   @override
   String toolKbAgeLabel(Object age) {
-    return 'Age $age';
+    return 'Âge $age';
   }
 
   @override
-  String get toolKbBirthZero => 'Birth (0)';
+  String get toolKbBirthZero => 'Naissance (0)';
 
   @override
-  String get toolKbEntryNotesHeading => 'ENTRY NOTES & CONTENT';
+  String get toolKbEntryNotesHeading => 'NOTES ET CONTENU DE L\'ENTRÉE';
 
   @override
-  String get toolKbPracticalNotesHeading => 'PRACTICAL / STUDY NOTES';
+  String get toolKbPracticalNotesHeading => 'NOTES PRATIQUES / D\'ÉTUDE';
 
   @override
-  String get toolKbChartApplicationHeading => 'CHART APPLICATION & STUDY NOTES';
+  String get toolKbChartApplicationHeading =>
+      'APPLICATION DU THÈME ET NOTES D\'ÉTUDE';
 
   @override
-  String get toolKbAllLenses => 'All Lenses';
+  String get toolKbAllLenses => 'Toutes les lunettes';
 
   @override
   String get toolKbNoFactoids =>
-      'No tradition factoids yet. Tap \"Add Factoid\" to contribute one under any tradition lens.';
+      'Aucun fait traditionnel pour l\'instant. Appuyez sur \"Ajouter un fait\" pour en contribuer un sous n\'importe quelle lentille de tradition.';
 
   @override
   String toolKbFactoidsHidden(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count factoid(s) hidden by active tradition lenses.',
+      other:
+          '$count fait(s) traditionnel(s) masqué(s) par les lentilles de tradition actives.',
     );
     return '$_temp0';
   }
 
   @override
-  String get toolKbRunPatternButton => 'RUN THIS PATTERN ACROSS ALL OF TIME';
+  String get toolKbRunPatternButton => 'EXÉCUTER CE MODÈLE SUR TOUT LE TEMPS';
 
   @override
-  String get toolKbRelatedHeading => 'RELATED KNOWLEDGEBASE ENTRIES';
+  String get toolKbRelatedHeading => 'ENTRÉES DE BASE DE CONNAISSANCES LIÉES';
 
   @override
-  String get toolKbSourcesHeading => 'SOURCES & ATTRIBUTION';
+  String get toolKbSourcesHeading => 'SOURCES ET ATTRIBUTION';
 
   @override
   String toolKbEnterRange(Object min, Object max) {
-    return 'Enter $min–$max';
+    return 'Entrez $min–$max';
   }
 
   @override
   String toolKbJumpToAgeHint(Object max) {
-    return 'Jump to Age (0–$max)';
+    return 'Aller à l\'âge (0–$max)';
   }
 
   @override
-  String get toolKbAllSigns360 => 'All Signs (360)';
+  String get toolKbAllSigns360 => 'Tous les signes (360)';
 
   @override
   String toolKbSabianDegreeHint(Object sign) {
-    return 'Degree 1–30 in $sign';
+    return 'Degré 1–30 dans $sign';
   }
 
   @override
-  String get toolKbAboutSabian => 'About Sabian Symbols';
+  String get toolKbAboutSabian => 'À propos des symboles sabiens';
 
   @override
   String get toolKbNoEntriesMatch =>
-      'No entries match the current tradition lenses or filters.';
+      'Aucune entrée ne correspond aux lentilles de tradition ou filtres actuels.';
 
   @override
-  String get toolKbActivateAllLenses => 'Activate All Lenses';
+  String get toolKbActivateAllLenses => 'Activer toutes les lunettes';
 
   @override
-  String get toolKbAddCustomEntry => 'Add Custom Entry';
+  String get toolKbAddCustomEntry => 'Ajouter une entrée personnalisée';
 
   @override
-  String get toolKbMyNote => 'MY NOTE';
+  String get toolKbMyNote => 'MA NOTE';
 
   @override
-  String get toolExperimentalBadge => 'EXPERIMENTAL';
+  String get toolExperimentalBadge => 'EXPÉRIMENTAL';
 
   @override
   String get toolExpHumanDesignBlurb =>
-      'An experimental lens adds Human Design readings next to the astrology. It is a separate system and is labelled as such.';
+      'Une lentille expérimentale ajoute des lectures de Design Humain à côté de l\'astrologie. C\'est un système séparé et il est étiqueté comme tel.';
 
   @override
-  String get toolExpHumanDesignTurnOn => 'Turn on the Human Design lens';
+  String get toolExpHumanDesignTurnOn => 'Activer la lentille Design Humain';
 
   @override
-  String get toolExpHumanDesignTurnOff => 'Turn off the Human Design lens';
+  String get toolExpHumanDesignTurnOff =>
+      'Désactiver la lentille Design Humain';
 
   @override
-  String get toolExpHumanDesignOnMessage => 'The Human Design lens is on.';
+  String get toolExpHumanDesignOnMessage =>
+      'La lentille Design Humain est activée.';
 
   @override
-  String get toolExpHumanDesignOffMessage => 'The Human Design lens is off.';
+  String get toolExpHumanDesignOffMessage =>
+      'La lentille Design Humain est désactivée.';
 
   @override
   String get toolExpTarotBlurb =>
-      'An optional lens adds the Golden Dawn tarot correspondences: tables of the trumps, the 36 decan cards and the court cards, and the matching card on decan, sign and planet articles. Tarot is a separate system and is labelled as such.';
+      'Une lentille optionnelle ajoute les correspondances du tarot Golden Dawn : tables des lames majeures, les 36 cartes de décans et les cartes de cour, et la carte correspondante sur décan, signe et planète dans les articles. Le tarot est un système séparé et est étiqueté comme tel.';
 
   @override
-  String get toolExpTarotTurnOn => 'Turn on the Tarot lens';
+  String get toolExpTarotTurnOn => 'Activer la lentille Tarot';
 
   @override
-  String get toolExpTarotTurnOff => 'Turn off the Tarot lens';
+  String get toolExpTarotTurnOff => 'Désactiver la lentille Tarot';
 
   @override
-  String get toolExpTarotOnMessage => 'The Tarot lens is on.';
+  String get toolExpTarotOnMessage => 'La lentille Tarot est activée.';
 
   @override
-  String get toolExpTarotOffMessage => 'The Tarot lens is off.';
+  String get toolExpTarotOffMessage => 'La lentille Tarot est désactivée.';
 
   @override
-  String get chartTabsOpenNewTitle => 'Open New Chart Tab';
+  String get chartTabsOpenNewTitle => 'Ouvrir un nouvel onglet de thème';
 
   @override
-  String get chartTabsCurrentSkyNow => 'Current Sky (Now)';
+  String get chartTabsCurrentSkyNow => 'Ciel actuel (Maintenant)';
 
   @override
   String get chartTabsCurrentSkyCaseHint =>
-      'Opens unsaved transit/moment tab or save into case';
+      'Ouvre un onglet de transit/moment non enregistré ou enregistrez dans un cas';
 
   @override
   String get chartTabsCurrentSkyScratchHint =>
-      'Opens in a new unsaved scratch tab';
+      'S\'ouvre dans un nouvel onglet de brouillon non enregistré';
 
   @override
-  String get chartTabsMassImport => 'Mass Import / Paste / AI Extract';
+  String get chartTabsMassImport =>
+      'Importation en masse / Coller / Extraction par IA';
 
   @override
   String get chartTabsMassImportHint =>
-      'Import from rival apps, URLs, or text into tabs';
+      'Importer depuis des applications rivales, des URL ou du texte dans des onglets';
 
   @override
-  String get chartTabsChartsInCase => 'CHARTS IN THIS CASE';
+  String get chartTabsChartsInCase => 'THÈMES DANS CE CAS';
 
   @override
   String chartTabsOpenTabsTitle(int count) {
-    return 'Open Chart Tabs ($count)';
+    return 'Ouvrir les onglets de thème ($count)';
   }
 
   @override
   String chartTabsSavedIn(String caseTitle) {
-    return 'Saved in $caseTitle';
+    return 'Enregistré dans $caseTitle';
   }
 
   @override
-  String get chartTabsCaseFallback => 'Case';
+  String get chartTabsCaseFallback => 'Cas';
 
   @override
-  String get chartTabsUnsavedTab => 'Unsaved chart tab';
+  String get chartTabsUnsavedTab => 'Onglet de thème non enregistré';
 
   @override
-  String get chartTabsCloseTab => 'Close tab';
+  String get chartTabsCloseTab => 'Fermer l\'onglet';
 
   @override
   String chartTabsCaseSubtitle(String caseTitle) {
-    return 'Case: $caseTitle';
+    return 'Dossier : $caseTitle';
   }
 
   @override
-  String get chartTabsScratchWorkspace => 'Unsaved Scratch Workspace';
+  String get chartTabsScratchWorkspace => 'Espace de travail non enregistré';
 
   @override
-  String get chartTabsTitle => 'Chart Tabs';
+  String get chartTabsTitle => 'Onglets de thème';
 
   @override
-  String get chartTabsMoveAttach => 'Move / Attach / Unattach';
+  String get chartTabsMoveAttach => 'Déplacer / Attacher / Détacher';
 
   @override
-  String get chartTabsSaveToCase => 'Save Chart to Case';
+  String get chartTabsSaveToCase => 'Enregistrer le thème dans le dossier';
 
   @override
   String chartTabsSwitchTooltip(int count) {
-    return 'Switch open chart tabs ($count)';
+    return 'Changer d\'onglet de thème ouvert ($count)';
   }
 
   @override
-  String get chartTabsOpenNewTooltip => 'Open new chart tab';
+  String get chartTabsOpenNewTooltip => 'Ouvrir un nouvel onglet de thème';
 
   @override
-  String get chartTabsNoneOpen => 'No chart tabs open.';
+  String get chartTabsNoneOpen => 'Aucun onglet de thème ouvert.';
 
   @override
-  String get chartTabsOpenTab => 'Open Chart Tab';
+  String get chartTabsOpenTab => 'Ouvrir un onglet de thème';
 
   @override
-  String get shellAssignTabGroupTitle => 'Assign Tab Group';
+  String get shellAssignTabGroupTitle => 'Assigner un groupe d\'onglets';
 
   @override
-  String get shellGroupNameLabel => 'Group Name (leave blank to clear)';
+  String get shellGroupNameLabel => 'Nom du groupe (laisser vide pour effacer)';
 
   @override
-  String get shellGroupNameHint => 'e.g. Case Study, Transits, Synod';
+  String get shellGroupNameHint => 'ex. Étude de cas, Transits, Synode';
 
   @override
-  String get shellClearGroup => 'Clear Group';
+  String get shellClearGroup => 'Effacer le groupe';
 
   @override
-  String get shellApply => 'Apply';
+  String get shellApply => 'Appliquer';
 
   @override
   String get shellBiwheelNeedsAnotherTab =>
-      'Open another chart tab first to compare in a Biwheel.';
+      'Ouvrez un autre onglet de thème pour comparer dans une Biwheel.';
 
   @override
   String shellCompareWith(String title) {
-    return 'Compare \"$title\" with...';
+    return 'Comparer \"$title\" avec...';
   }
 
   @override
-  String get shellDuplicateTab => 'Duplicate Tab';
+  String get shellDuplicateTab => 'Dupliquer l\'onglet';
 
   @override
-  String get shellUnpinTab => 'Unpin Tab';
+  String get shellUnpinTab => 'Détacher l\'onglet';
 
   @override
-  String get shellPinTab => 'Pin Tab';
+  String get shellPinTab => 'Épingler l\'onglet';
 
   @override
-  String get shellEditTabGroup => 'Assign / Edit Tab Group';
+  String get shellEditTabGroup => 'Assigner / Modifier le groupe d\'onglets';
 
   @override
-  String get shellUnlinkEpochSync => 'Unlink Epoch Time Sync';
+  String get shellUnlinkEpochSync =>
+      'Dissocier la synchronisation de l\'époque';
 
   @override
-  String get shellLinkEpochSync => 'Link Epoch Time Across Panes';
+  String get shellLinkEpochSync => 'Lier l\'époque entre les panneaux';
 
   @override
   String get shellLinkEpochSyncHint =>
-      'Scrubbing/winding one linked chart updates sibling linked charts';
+      'Le défilement/avancement d\'un thème lié met à jour les thèmes liés associés';
 
   @override
-  String get shellOpenInSplitView => 'Open Alongside in Split View';
+  String get shellOpenInSplitView => 'Ouvrir côte à côte en vue partagée';
 
   @override
-  String get shellCompareInBiwheel => 'Compare in Biwheel...';
+  String get shellCompareInBiwheel => 'Comparer en Biwheel...';
 
   @override
-  String get shellPopOutWindow => 'Pop Out to New Desktop Window';
+  String get shellPopOutWindow => 'Ouvrir dans une nouvelle fenêtre';
 
   @override
-  String get shellMoveTabLeft => 'Move Tab Left';
+  String get shellMoveTabLeft => 'Déplacer l\'onglet vers la gauche';
 
   @override
-  String get shellMoveTabRight => 'Move Tab Right';
+  String get shellMoveTabRight => 'Déplacer l\'onglet vers la droite';
 
   @override
-  String get shellCloseTab => 'Close Tab';
+  String get shellCloseTab => 'Fermer l\'onglet';
 
   @override
-  String get shellCloseOtherTabs => 'Close Other Unpinned Tabs';
+  String get shellCloseOtherTabs => 'Fermer les autres onglets non épinglés';
 
   @override
   String shellWorkspaceTabsCount(int count) {
-    return 'Workspace Tabs ($count)';
+    return 'Onglets de l\'espace de travail ($count)';
   }
 
   @override
-  String get shellTabOptions => 'Tab options';
+  String get shellTabOptions => 'Options de l\'onglet';
 
   @override
-  String get shellCloseTabTooltip => 'Close tab';
+  String get shellCloseTabTooltip => 'Fermer l\'onglet';
 
   @override
-  String get shellRecentlyClosedHeading => 'RECENTLY CLOSED';
+  String get shellRecentlyClosedHeading => 'FERMÉS RÉCEMMENT';
 
   @override
-  String get shellReopen => 'Reopen';
+  String get shellReopen => 'Rouvrir';
 
   @override
-  String get shellToggleSplitView => 'Toggle Split View';
+  String get shellToggleSplitView => 'Basculer la vue partagée';
 
   @override
   String shellAllTabsTooltip(int count) {
-    return 'All Tabs & Recently Closed ($count)';
+    return 'Tous les onglets et récemment fermés ($count)';
   }
 
   @override
-  String get shellOpenNewWindow => 'Open New Desktop Window';
+  String get shellOpenNewWindow => 'Ouvrir une nouvelle fenêtre';
 
   @override
-  String get shellNewWindow => 'New Window';
+  String get shellNewWindow => 'Nouvelle fenêtre';
 
   @override
   String shellSplitBanner(String left, String right) {
-    return 'Split: $left  |  $right';
+    return 'Split : $left  |  $right';
   }
 
   @override
   String get shellBiwheel => 'Biwheel';
 
   @override
-  String get shellSyncPanesTooltip => 'Sync epoch winding across both panes';
+  String get shellSyncPanesTooltip =>
+      'Synchroniser le déroulement de l\'époque sur les deux panneaux';
 
   @override
-  String get shellSwapPanes => 'Swap Left & Right Panes';
+  String get shellSwapPanes => 'Inverser les panneaux gauche et droit';
 
   @override
-  String get shellExitSplitView => 'Exit Split View';
+  String get shellExitSplitView => 'Quitter la vue scindée';
 
   @override
-  String get shellNewTabLiveSky => 'Live Sky Chart';
+  String get shellNewTabLiveSky => 'Ciel en direct';
 
   @override
-  String get shellNewTabLiveSkySub => 'Current UTC sky wheel & transits';
+  String get shellNewTabLiveSkySub => 'Roue du ciel UTC actuelle et transits';
 
   @override
-  String get shellNewTabCastChart => 'Cast New Chart';
+  String get shellNewTabCastChart => 'Établir un thème';
 
   @override
-  String get shellNewTabCastChartSub => 'Natal, event, horary or sparse date';
+  String get shellNewTabCastChartSub =>
+      'Natal, événement, horaire ou date incomplète';
 
   @override
-  String get shellNewTabCasesVault => 'Cases Vault';
+  String get shellNewTabCasesVault => 'Coffre des cas';
 
   @override
-  String get shellNewTabCasesVaultSub => 'Browse all saved subjects & files';
+  String get shellNewTabCasesVaultSub =>
+      'Parcourir tous les sujets et fichiers enregistrés';
 
   @override
-  String get shellNewTabPlanetarium => 'Live Planetarium';
+  String get shellNewTabPlanetarium => 'Planétarium en direct';
 
   @override
-  String get shellNewTabPlanetariumSub => 'Local horizon, alt/az & bodies';
+  String get shellNewTabPlanetariumSub => 'Horizon local, alt/az et astres';
 
   @override
-  String get shellNewTabTimeline => 'Timeline Scrubber';
+  String get shellNewTabTimeline => 'Défilement de la chronologie';
 
   @override
-  String get shellNewTabTimelineSub => 'Peak ZR, transits & progressions';
+  String get shellNewTabTimelineSub =>
+      'ZR culminants, transits et progressions';
 
   @override
   String get shellNewTabSkyCalendarSub =>
-      'Stations, ingresses & Moons by month; export .ics';
+      'Stations, ingresses et Lunes par mois ; export .ics';
 
   @override
-  String get shellNewTabPatternsSub => 'Exact synods, stations & signatures';
+  String get shellNewTabPatternsSub => 'Synodes exacts, stations et signatures';
 
   @override
   String get shellNewTabMassImportSub =>
-      'Import AAF, Astro.com, Solar Fire, URLs';
+      'Importer AAF, Astro.com, Solar Fire, URLs';
 
   @override
-  String get shellNewTabKbSub => 'Houses, dignities, profections & firdaria';
+  String get shellNewTabKbSub => 'Maisons, dignités, profections et firdaria';
 
   @override
-  String get shellNewTabSiderealSub => 'Precession, ayanamsha & benchmarks';
+  String get shellNewTabSiderealSub => 'Précession, ayanamsha et repères';
 
   @override
-  String get shellNewTabHeading => 'PARABOLA WORKSPACE • NEW TAB';
+  String get shellNewTabHeading => 'PARABOLA WORKSPACE • NOUVEL ONGLET';
 
   @override
-  String get shellRecentlyClosedTabsHeading => 'RECENTLY CLOSED TABS';
+  String get shellRecentlyClosedTabsHeading => 'ONGLETS FERMÉS RÉCEMMENT';
 
   @override
-  String get shellRecentCasesHeading => 'RECENT CASES';
+  String get shellRecentCasesHeading => 'CAS RÉCENTS';
 
   @override
   String shellRecentCaseSubtitle(String category, int count) {
-    return '$category • $count chart(s)';
+    return '$category • $count thème(s)';
   }
 
   @override
-  String get shellOpenCaseInNewWindow => 'Open Case in New Window';
+  String get shellOpenCaseInNewWindow =>
+      'Ouvrir le cas dans une nouvelle fenêtre';
 
   @override
-  String get featCirclesRingInner => 'Inner circle';
+  String get featCirclesRingInner => 'Cercle intérieur';
 
   @override
-  String get featCirclesRingClose => 'Close';
+  String get featCirclesRingClose => 'Fermer';
 
   @override
-  String get featCirclesRingWider => 'Wider';
+  String get featCirclesRingWider => 'Élargir';
 
   @override
-  String get featCirclesUnnamed => 'Unnamed';
+  String get featCirclesUnnamed => 'Sans nom';
 
   @override
-  String get featCirclesNobodyYetShort => 'nobody yet';
+  String get featCirclesNobodyYetShort => 'personne encore';
 
   @override
   String featCirclesRingSummary(Object ring, Object names) {
-    return '$ring: $names.';
+    return '$ring : $names.';
   }
 
   @override
@@ -2041,82 +2064,83 @@ class AppLocalizationsFr extends AppLocalizations {
     Object name,
     Object bodyB,
   ) {
-    return 'your $bodyA $aspect $name\'s $bodyB';
+    return 'votre $bodyA $aspect le $bodyB de $name';
   }
 
   @override
   String featCirclesSaveFailed(Object name) {
-    return 'Could not save the change to $name.';
+    return 'Impossible d\'enregistrer la modification apportée à $name.';
   }
 
   @override
   String featCirclesRemoved(Object name) {
-    return '$name removed from your circles.';
+    return '$name retiré de vos cercles.';
   }
 
   @override
   String featCirclesMoved(Object name, Object ring) {
-    return '$name moved to $ring.';
+    return '$name déplacé vers $ring.';
   }
 
   @override
   String get featCirclesEveryoneAdded =>
-      'Everyone saved is already in your circles. Add a person first.';
+      'Tous les enregistrements sont déjà dans vos cercles. Ajoutez une personne d\'abord.';
 
   @override
-  String get featCirclesAddTitle => 'Add to your circles';
+  String get featCirclesAddTitle => 'Ajouter à vos cercles';
 
   @override
   String featCirclesWhichCircle(Object name) {
-    return 'Which circle for $name?';
+    return 'Quel cercle pour $name ?';
   }
 
   @override
   String featCirclesMoveOrRemove(Object name) {
-    return 'Move or remove $name';
+    return 'Déplacer ou retirer $name';
   }
 
   @override
   String featCirclesMoveTo(Object ring) {
-    return 'Move to $ring';
+    return 'Déplacer vers $ring';
   }
 
   @override
-  String get featCirclesRemove => 'Remove from circles';
+  String get featCirclesRemove => 'Retirer des cercles';
 
   @override
   String featCirclesYouAnd(Object name) {
-    return 'You and $name';
+    return 'Vous et $name';
   }
 
   @override
   String featCirclesCompatibility(Object score, Object verdict) {
-    return 'Compatibility $score/100 — $verdict';
+    return 'Compatibilité $score/100 — $verdict';
   }
 
   @override
-  String get featCirclesWhereCross => 'Where your charts cross';
+  String get featCirclesWhereCross => 'Où vos thèmes se croisent';
 
   @override
-  String get featCirclesNoCross => 'No close cross-aspects.';
+  String get featCirclesNoCross => 'Aucun aspect croisé étroit.';
 
   @override
   String featCirclesAspectOrb(Object aspect, Object orb) {
-    return '$aspect, orb $orb°';
+    return '$aspect, orbe $orb°';
   }
 
   @override
-  String get featCirclesDependsOnBirthTime => ' (depends on birth time)';
+  String get featCirclesDependsOnBirthTime =>
+      ' (dépend de l\'heure de naissance)';
 
   @override
-  String get featCirclesActiveNow => 'Active now for you both';
+  String get featCirclesActiveNow => 'Actif maintenant pour vous deux';
 
   @override
   String get featCirclesNoSharedTransit =>
-      'No transit is touching both charts right now.';
+      'Aucun transit ne touche les deux thèmes actuellement.';
 
   @override
-  String get featCirclesOpenSynastry => 'Open synastry biwheel';
+  String get featCirclesOpenSynastry => 'Ouvrir la biroue de synastrie';
 
   @override
   String featCirclesSharedTransit(
@@ -2125,383 +2149,390 @@ class AppLocalizationsFr extends AppLocalizations {
     Object theirs,
     Object name,
   ) {
-    return 'Transiting $body: $mine for you, $theirs for $name';
+    return 'Transit de $body: $mine pour vous, $theirs pour $name';
   }
 
   @override
   String get featCirclesTitle => 'Circles';
 
   @override
-  String get featCirclesAddPerson => 'Add a person';
+  String get featCirclesAddPerson => 'Ajouter une personne';
 
   @override
-  String get featCirclesList => 'List';
+  String get featCirclesList => 'Liste';
 
   @override
-  String get featCirclesDiagram => 'Diagram';
+  String get featCirclesDiagram => 'Diagramme';
 
   @override
   String get featCirclesEmpty =>
-      'Save a chart for yourself and the people you love to start.';
+      'Enregistrez un thème pour vous-même et les personnes que vous aimez pour commencer.';
 
   @override
-  String get featCirclesMeLabel => 'Me (your chart)';
+  String get featCirclesMeLabel => 'Moi (votre thème)';
 
   @override
-  String get featCirclesNobodyYet => 'Nobody yet.';
+  String get featCirclesNobodyYet => 'Personne pour l\'instant.';
 
   @override
-  String get featCirclesMe => 'Me';
+  String get featCirclesMe => 'Moi';
 
   @override
-  String get featCirclesOpensHint => 'Opens how your charts cross';
+  String get featCirclesOpensHint => 'Ouvre comment vos thèmes se croisent';
 
   @override
   String setLanListening(String port, String url) {
-    return 'LAN WebSocket listening on port $port ($url)';
+    return 'Écoute LAN WebSocket sur le port $port ($url)';
   }
 
   @override
-  String get setLanServerStopped => 'LAN WebSocket server stopped.';
+  String get setLanServerStopped => 'Serveur WebSocket LAN arrêté.';
 
   @override
   String setLanServerError(String error) {
-    return 'Server error: $error';
+    return 'Erreur serveur : $error';
   }
 
   @override
   String setLanPairingOpen(String code) {
-    return 'Pairing window open for 120s — verification code $code';
+    return 'Fenêtre d\'appairage ouverte pendant 120s — code de vérification $code';
   }
 
   @override
   String setLanPairingOpenFailed(String error) {
-    return 'Could not open pairing window: $error';
+    return 'Impossible d\'ouvrir la fenêtre d\'appairage : $error';
   }
 
   @override
   String get setLanPastePairUri =>
-      'Paste a parabola-pair://v1 URI or scan the host QR.';
+      'Collez une URI parabola-pair://v1 ou scannez le QR de l\'hôte.';
 
   @override
   String setLanPairedWith(String name, String fingerprint) {
-    return 'Paired with $name ($fingerprint)';
+    return 'Appairé avec $name ($fingerprint)';
   }
 
   @override
   String setLanPairingFailed(String error) {
-    return 'Pairing failed: $error';
+    return 'Échec de l\'appairage : $error';
   }
 
   @override
   String setLanSyncComplete(String name, String local, String remote) {
-    return '2-Way Sync with $name complete (local +$local cases, remote +$remote cases)';
+    return 'Synchronisation bidirectionnelle avec $name terminée (local +$local cas, distant +$remote cas)';
   }
 
   @override
   String setLanSyncFailed(String error) {
-    return 'Vault sync failed: $error';
+    return 'Échec de la synchronisation du coffre : $error';
   }
 
   @override
-  String get setLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setLanTitle =>
+      'Synchronisation LAN et appairage d\'appareils illimité';
 
   @override
-  String get setLanRefreshTooltip => 'Refresh LAN Status';
+  String get setLanRefreshTooltip => 'Actualiser l\'état LAN';
 
   @override
-  String get setLanServerTitle => 'Local-Network WebSocket Server';
+  String get setLanServerTitle => 'Serveur WebSocket réseau local';
 
   @override
   String setLanListeningOn(String url) {
-    return 'Listening on $url';
+    return 'Écoute sur $url';
   }
 
   @override
   String get setLanServerStoppedHint =>
-      'Server stopped. Paired devices require this server running to push charts or sync Vaults.';
+      'Serveur arrêté. Les appareils appairés nécessitent ce serveur en cours d\'exécution pour pousser les thèmes ou synchroniser les coffres.';
 
   @override
-  String get setLanDeviceName => 'This Device Name';
+  String get setLanDeviceName => 'Nom de cet appareil';
 
   @override
-  String get setLanWsPort => 'WS Port';
+  String get setLanWsPort => 'Port WS';
 
   @override
-  String get setLanSettingsSaved => 'Saved LAN device settings.';
+  String get setLanSettingsSaved =>
+      'Paramètres LAN de l\'appareil enregistrés.';
 
   @override
-  String get setLanAutoStart => 'Auto-start WebSocket server on desktop launch';
+  String get setLanAutoStart =>
+      'Démarrage automatique du serveur WebSocket au lancement du bureau';
 
   @override
-  String get setLanPairingTitle => 'Intentional Zero-Trust Device Pairing';
+  String get setLanPairingTitle =>
+      'Appairage d\'appareils Zero-Trust intentionnel';
 
   @override
   String get setLanPairingClosedHint =>
-      'Pairing is strictly CLOSED unless you explicitly open a temporary single-use window below — preventing unauthorized LAN vault access.';
+      'L\'appairage est strictement FERMÉ sauf si vous ouvrez explicitement une fenêtre temporaire à usage unique ci-dessous — empêchant tout accès non autorisé au coffre LAN.';
 
   @override
-  String get setLanPairNewDevice => 'Pair New Device (Open Temporary Window)';
+  String get setLanPairNewDevice =>
+      'Appairer un nouvel appareil (Ouvrir une fenêtre temporaire)';
 
   @override
   String setLanCodeLeft(String code, int seconds) {
-    return 'Code: $code • ${seconds}s left';
+    return 'Code : $code • ${seconds}s restants';
   }
 
   @override
   String setLanCodeOpen(String code) {
-    return 'Code: $code • Open';
+    return 'Code : $code • Ouvert';
   }
 
   @override
-  String get setLanCopiedUri => 'Copied pairing URI';
+  String get setLanCopiedUri => 'URI d\'appairage copiée';
 
   @override
-  String get setLanCopyUri => 'Copy URI';
+  String get setLanCopyUri => 'Copier l\'URI';
 
   @override
-  String get setLanCloseWindow => 'Close Window';
+  String get setLanCloseWindow => 'Fermer la fenêtre';
 
   @override
-  String get setLanPairAsClient => 'Pair This Instance as Client';
+  String get setLanPairAsClient => 'Appairer cette instance en tant que client';
 
   @override
-  String get setLanScanQrTooltip => 'Scan Host QR';
+  String get setLanScanQrTooltip => 'Scanner le QR de l\'hôte';
 
   @override
-  String get setLanPair => 'Pair';
+  String get setLanPair => 'Appairer';
 
   @override
   String setLanPairedInstances(int count) {
-    return 'Paired PARABOLA Instances ($count)';
+    return 'Instances PARABOLA appairées ($count)';
   }
 
   @override
   String get setLanUnlimitedHint =>
-      'Unlimited paired instances supported — each peer holds its own independent 256-bit XChaCha20-Poly1305 shared key and permissions.';
+      'Instances appairées illimitées — chaque pair détient sa propre clé partagée 256-bit XChaCha20-Poly1305 et ses propres permissions.';
 
   @override
-  String get setLanNoPeers => 'No paired instances yet.';
+  String get setLanNoPeers => 'Aucune instance appairée pour le moment.';
 
   @override
   String setLanKeyFingerprint(String fingerprint, String url) {
-    return 'Key Fingerprint: $fingerprint • $url';
+    return 'Empreinte de la clé : $fingerprint • $url';
   }
 
   @override
-  String get setLanIncomingClient => 'incoming client';
+  String get setLanIncomingClient => 'client entrant';
 
   @override
-  String get setLanRevokeDevice => 'Revoke Device';
+  String get setLanRevokeDevice => 'Révoquer l\'appareil';
 
   @override
-  String get setLanAllowRemoteOpen => 'Allow remote open on this screen';
+  String get setLanAllowRemoteOpen =>
+      'Autoriser l\'ouverture à distance sur cet écran';
 
   @override
-  String get setLanAllowVaultSync => 'Allow Vault synchronization';
+  String get setLanAllowVaultSync => 'Autoriser la synchronisation du coffre';
 
   @override
-  String get setLanTwoWaySync => '2-Way Vault Sync';
+  String get setLanTwoWaySync => 'Synchronisation bidirectionnelle du coffre';
 
   @override
-  String get setLanRoadmapTitle => 'On the roadmap: live collaboration';
+  String get setLanRoadmapTitle =>
+      'Sur la feuille de route : collaboration en direct';
 
   @override
   String get setLanRoadmapBody =>
-      'Paired devices already exchange sealed chart handoffs and Vault snapshots over this session channel. Next it grows into shared live charts, co-edited notes and research boards, and integrated content creation — your observatory, occupied.';
+      'Les appareils appairés échangent déjà des transmissions de thèmes scellées et des instantanés du coffre via ce canal de session. Ensuite, cela évolue vers des thèmes en direct partagés, des notes co-éditées et des tableaux de recherche, ainsi que la création de contenu intégrée — votre observatoire, occupé.';
 
   @override
-  String get caseSheetUntitled => 'Untitled sheet';
+  String get caseSheetUntitled => 'Feuille sans titre';
 
   @override
   String caseSheetChartsTitle(String fields) {
-    return 'Charts: $fields';
+    return 'Thèmes : $fields';
   }
 
   @override
-  String get caseSheetColumnsFromCharts => 'Columns from charts';
+  String get caseSheetColumnsFromCharts => 'Colonnes depuis les thèmes';
 
   @override
-  String get caseSheetBuild => 'Build';
+  String get caseSheetBuild => 'Construire';
 
   @override
-  String get caseSheetImportCsv => 'Import CSV';
+  String get caseSheetImportCsv => 'Importer CSV';
 
   @override
   String get caseSheetCsvHint =>
-      'Paste CSV here. The first row names the columns.\nPrice history from a broker or Yahoo Finance works as is.';
+      'Collez le CSV ici. La première ligne nomme les colonnes.\nL\'historique des prix d\'un courtier ou de Yahoo Finance fonctionne tel quel.';
 
   @override
-  String get caseSheetImport => 'Import';
+  String get caseSheetImport => 'Importer';
 
   @override
-  String get caseSheetImported => 'Imported sheet';
+  String get caseSheetImported => 'Feuille importée';
 
   @override
-  String get caseSheetNewFromCharts => 'New sheet from charts';
+  String get caseSheetNewFromCharts => 'Nouvelle feuille depuis les thèmes';
 
   @override
-  String get caseSheetBlank => 'Blank sheet';
+  String get caseSheetBlank => 'Feuille vierge';
 
   @override
-  String get caseSheetConnectSource => 'Connect a source';
+  String get caseSheetConnectSource => 'Connecter une source';
 
   @override
-  String get caseSheetTemplateTooltip => 'Start from a template';
+  String get caseSheetTemplateTooltip => 'Partir d\'un modèle';
 
   @override
-  String get caseSheetTemplates => 'Templates';
+  String get caseSheetTemplates => 'Modèles';
 
   @override
-  String get caseSheetTemplatePriceHistory => 'Price history';
+  String get caseSheetTemplatePriceHistory => 'Historique des prix';
 
   @override
-  String get caseSheetTemplateTradeLedger => 'Trade ledger';
+  String get caseSheetTemplateTradeLedger => 'Livre de trading';
 
   @override
-  String get caseSheetTemplateEventLog => 'Event log';
+  String get caseSheetTemplateEventLog => 'Journal d\'événements';
 
   @override
   String get caseSheetEmptyHint =>
-      'Spreadsheets live inside the case: tabulate your charts, track events, graph a column.';
+      'Les tableurs vivent dans le cas : tabulez vos thèmes, suivez les événements, tracez une colonne.';
 
   @override
-  String get caseSheetConnectedSemantics => 'Connected sheet';
+  String get caseSheetConnectedSemantics => 'Feuille connectée';
 
   @override
-  String get caseSheetSemantics => 'Sheet';
+  String get caseSheetSemantics => 'Feuille';
 
   @override
   String caseSheetRowsColumns(int rows, int columns) {
-    return '$rows rows · $columns columns';
+    return '$rows lignes · $columns colonnes';
   }
 
   @override
-  String get caseSheetYourLocation => 'Your location';
+  String get caseSheetYourLocation => 'Votre position';
 
   @override
   String get caseSheetOk => 'OK';
 
   @override
-  String get caseSheetSaved => 'Sheet saved';
+  String get caseSheetSaved => 'Feuille enregistrée';
 
   @override
   String caseSheetRefreshed(int count) {
-    return 'Refreshed: $count rows';
+    return 'Actualisé : $count lignes';
   }
 
   @override
   String caseSheetRefreshFailed(String error) {
-    return 'Could not refresh: $error';
+    return 'Impossible d\'actualiser : $error';
   }
 
   @override
   String caseSheetFilled(int count) {
-    return '$count filled';
+    return '$count rempli';
   }
 
   @override
   String caseSheetStats(String sum, String avg, String min, String max) {
-    return 'Σ $sum · avg $avg · min $min · max $max';
+    return 'Σ $sum · moy $avg · min $min · max $max';
   }
 
   @override
-  String get caseSheetRefreshTooltip => 'Refresh from source';
+  String get caseSheetRefreshTooltip => 'Actualiser depuis la source';
 
   @override
-  String get caseSheetCopyCsvTooltip => 'Copy as CSV';
+  String get caseSheetCopyCsvTooltip => 'Copier en CSV';
 
   @override
-  String get caseSheetCopiedCsv => 'Copied as CSV';
+  String get caseSheetCopiedCsv => 'Copié en CSV';
 
   @override
-  String get caseSheetDeleteTooltip => 'Delete sheet';
+  String get caseSheetDeleteTooltip => 'Supprimer la feuille';
 
   @override
   String caseSheetConnectedTo(String host, String format) {
-    return 'Connected to $host ($format)';
+    return 'Connecté à $host ($format)';
   }
 
   @override
   String caseSheetFetchedAt(String time) {
-    return ' · fetched $time UTC';
+    return ' · récupéré $time UTC';
   }
 
   @override
   String caseSheetCastPlaceTooltip(String place) {
-    return 'Where charts are cast: $place';
+    return 'Lieu de calcul des thèmes : $place';
   }
 
   @override
-  String get caseSheetChartColumn => 'Chart';
+  String get caseSheetChartColumn => 'Thème';
 
   @override
   String caseSheetCellPrompt(String column, int number) {
-    return '$column · row $number';
+    return '$column · ligne $number';
   }
 
   @override
   String caseSheetCastTooltip(String date) {
-    return 'Cast $date as a chart';
+    return 'Établir le thème de $date';
   }
 
   @override
-  String get caseSheetAddRow => 'Row';
+  String get caseSheetAddRow => 'Ligne';
 
   @override
-  String get caseSheetAddColumn => 'Column';
+  String get caseSheetAddColumn => 'Colonne';
 
   @override
-  String get caseSheetRemoveLastRow => 'Last row';
+  String get caseSheetRemoveLastRow => 'Dernière ligne';
 
   @override
-  String get caseSheetColumnsHeading => 'Columns';
+  String get caseSheetColumnsHeading => 'Colonnes';
 
   @override
-  String get caseSheetRenameColumn => 'Rename column';
+  String get caseSheetRenameColumn => 'Renommer la colonne';
 
   @override
-  String get caseSheetGraph => 'Graph';
+  String get caseSheetGraph => 'Graphique';
 
   @override
-  String get caseSheetModeBars => 'Bars';
+  String get caseSheetModeBars => 'Barres';
 
   @override
-  String get caseSheetModeLine => 'Line';
+  String get caseSheetModeLine => 'Ligne';
 
   @override
-  String get caseSheetModeCandles => 'Candles';
+  String get caseSheetModeCandles => 'Chandeliers';
 
   @override
-  String get caseSheetSkyEvents => 'Sky events';
+  String get caseSheetSkyEvents => 'Événements célestes';
 
   @override
   String get caseSheetSkyStations => 'Stations';
 
   @override
-  String get caseSheetSkyIngresses => 'Ingresses';
+  String get caseSheetSkyIngresses => 'Entrées';
 
   @override
-  String get caseSheetSkyLunations => 'New & full Moons';
+  String get caseSheetSkyLunations => 'Nouvelles et pleines Lunes';
 
   @override
   String caseSheetSkyEventsInRange(int count) {
-    return 'Sky events in this range ($count)';
+    return 'Événements célestes dans cette plage ($count)';
   }
 
   @override
   String caseSheetGraphCandles(String column) {
-    return 'Candlestick graph of $column';
+    return 'Graphique en chandeliers de $column';
   }
 
   @override
   String caseSheetGraphLine(String column) {
-    return 'Line graph of $column';
+    return 'Graphique en ligne de $column';
   }
 
   @override
   String caseSheetGraphBars(String column) {
-    return 'Bar graph of $column';
+    return 'Graphique en barres de $column';
   }
 
   @override
@@ -2513,516 +2544,531 @@ class AppLocalizationsFr extends AppLocalizations {
     String last,
     String lastValue,
   ) {
-    return '$count periods, $rising closed higher than they opened. From $first at $firstValue to $last at $lastValue.';
+    return '$count périodes, $rising clôturées plus haut qu\'elles n\'ont ouvert. De $first à $firstValue à $last à $lastValue.';
   }
 
   @override
   String caseSheetGraphSkyMarked(int count) {
-    return '$count sky events marked, listed below.';
+    return '$count événements célestes marqués, listés ci-dessous.';
   }
 
   @override
   String get caseFeedErrorUnreachable =>
-      'could not reach the address (offline, or the address is wrong)';
+      'impossible d\'atteindre l\'adresse (hors ligne, ou l\'adresse est incorrecte)';
 
   @override
-  String get caseFeedErrorTimeout => 'the source took too long to answer';
+  String get caseFeedErrorTimeout => 'la source a mis trop de temps à répondre';
 
   @override
-  String get caseFeedErrorScheme => 'Enter an address starting with https://';
+  String get caseFeedErrorScheme =>
+      'Entrez une adresse commençant par https://';
 
   @override
   String caseFeedErrorStatus(String status) {
-    return 'The source answered $status';
+    return 'La source a répondu $status';
   }
 
   @override
-  String get caseFeedErrorTooLarge => 'The source is larger than 20 MB';
+  String get caseFeedErrorTooLarge => 'La source dépasse 20 Mo';
 
   @override
-  String get caseFeedErrorEmpty => 'The source is empty';
+  String get caseFeedErrorEmpty => 'La source est vide';
 
   @override
   String get caseFeedErrorNoItems =>
-      'No items found: is this an RSS or Atom feed?';
+      'Aucun élément trouvé : s\'agit-il d\'un flux RSS ou Atom ?';
 
   @override
-  String get caseFeedErrorNoRecords => 'No list of records found in the JSON';
+  String get caseFeedErrorNoRecords =>
+      'Aucune liste d\'enregistrements trouvée dans le JSON';
 
   @override
-  String get caseFeedFormatCsv => 'CSV table';
+  String get caseFeedFormatCsv => 'Tableau CSV';
 
   @override
-  String get caseFeedFormatRss => 'RSS / Atom feed';
+  String get caseFeedFormatRss => 'Flux RSS / Atom';
 
   @override
-  String get caseFeedExampleAlphaName => 'Daily prices (Alpha Vantage, CSV)';
+  String get caseFeedExampleAlphaName =>
+      'Cours quotidiens (Alpha Vantage, CSV)';
 
   @override
   String get caseFeedExampleAlphaHelp =>
-      'The demo key only serves IBM. Get a free key at alphavantage.co, then change symbol= and apikey=. Columns arrive as timestamp, open, high, low, close, volume, so candles and sky events work at once.';
+      'La clé de démo ne fonctionne que pour IBM. Obtenez une clé gratuite sur alphavantage.co, puis modifiez symbol= et apikey=. Les colonnes arrivent sous la forme timestamp, open, high, low, close, volume, donc les chandeliers et les événements célestes fonctionnent immédiatement.';
 
   @override
-  String get caseFeedExampleRssName => 'A news or blog feed (RSS)';
+  String get caseFeedExampleRssName => 'Un flux d\'actualités ou de blog (RSS)';
 
   @override
   String get caseFeedExampleRssHelp =>
-      'Any RSS or Atom address (blogs, podcasts, news, YouTube channels). Each item becomes a dated row.';
+      'Toute adresse RSS ou Atom (blogs, podcasts, actualités, chaînes YouTube). Chaque élément devient une ligne datée.';
 
   @override
-  String get caseFeedExampleJsonName => 'A JSON API';
+  String get caseFeedExampleJsonName => 'Une API JSON';
 
   @override
   String get caseFeedExampleJsonHelp =>
-      'A list of records, or [[timestamp, value], …] pairs; timestamps become dates.';
+      'Une liste d\'enregistrements, ou des paires [[timestamp, value], …] ; les horodatages deviennent des dates.';
 
   @override
   String get caseSourceIntro =>
-      'A connected sheet loads its rows from an address on the internet and refreshes when you tap Refresh. PARABOLA contacts only the address you enter, and only when you connect or refresh. Anything with dates can be graphed and overlaid with stations, ingresses and lunations.';
+      'Une feuille connectée charge ses lignes depuis une adresse internet et se rafraîchit lorsque vous appuyez sur Rafraîchir. PARABOLA ne contacte que l\'adresse que vous saisissez, et uniquement lors de la connexion ou du rafraîchissement. Tout ce qui contient des dates peut être représenté graphiquement et superposé avec les stations, les ingresses et les lunations.';
 
   @override
-  String get caseSourceAddress => 'Address (https://…)';
+  String get caseSourceAddress => 'Adresse (https://…)';
 
   @override
-  String get caseSourceSheetName => 'Sheet name (optional)';
+  String get caseSourceSheetName => 'Nom de la feuille (facultatif)';
 
   @override
-  String get caseSourceDetectFormat => 'Detect format';
+  String get caseSourceDetectFormat => 'Détecter le format';
 
   @override
   String caseSourceConnectFailed(String error) {
-    return 'Could not connect: $error';
+    return 'Impossible de se connecter : $error';
   }
 
   @override
-  String get caseSourceExamples => 'Examples';
+  String get caseSourceExamples => 'Exemples';
 
   @override
-  String get caseSourceUse => 'Use';
+  String get caseSourceUse => 'Utiliser';
 
   @override
   String get caseSourceOwnData =>
-      'Your own data: any address that returns CSV works — a published Google Sheet (File → Share → Publish to web → CSV), a broker or exchange export link, a file on your own server. Addresses that need a login or an API key in a header aren\'t supported; keys passed in the address are.';
+      'Vos propres données : toute adresse retournant du CSV fonctionne — une feuille Google publiée (Fichier → Partager → Publier sur le web → CSV), un lien d\'exportation d\'un courtier ou d\'une bourse, un fichier sur votre propre serveur. Les adresses nécessitant une connexion ou une clé API dans un en-tête ne sont pas prises en charge ; les clés passées dans l\'adresse le sont.';
 
   @override
-  String get caseSourceConnect => 'Connect';
+  String get caseSourceConnect => 'Connecter';
 
   @override
   String get toolKbFactoidTextHint =>
-      'Historical definition, geometric formula, or study note...';
+      'Définition historique, formule géométrique ou note d\'étude...';
 
   @override
   String get toolKbArticleBodyHint =>
-      'Document definitions, formulas, primary historical citations, or observation notes...';
+      'Documenter les définitions, les formules, les citations historiques primaires ou les notes d\'observation...';
 
   @override
   String toolLibNoArchiveUrl(Object title) {
-    return 'No external archival URL registered for $title.';
+    return 'Aucune URL d\'archivage externe enregistrée pour $title.';
   }
 
   @override
   String toolLibOpenedArchiveRef(Object title) {
-    return 'Opened archival reference for \"$title\" in browser.';
+    return 'Référence d\'archivage ouverte pour \"$title\" dans le navigateur.';
   }
 
   @override
   String toolLibBrowserFailed(Object url) {
-    return 'Could not launch external browser for $url.';
+    return 'Impossible de lancer le navigateur externe pour $url.';
   }
 
   @override
-  String get toolLibViewerEpub => 'EPUB Reader';
+  String get toolLibViewerEpub => 'Lecteur EPUB';
 
   @override
-  String get toolLibViewerPdf => 'PDF / Drive Viewer';
+  String get toolLibViewerPdf => 'Visionneuse PDF / Drive';
 
   @override
-  String get toolLibViewerBrowser => 'System Browser';
+  String get toolLibViewerBrowser => 'Navigateur système';
 
   @override
   String toolLibOpenedIn(Object title, Object author, Object viewer) {
-    return 'Opened \"$title\" ($author) in $viewer.';
+    return 'Ouvert \"$title\" ($author) dans $viewer.';
   }
 
   @override
   String toolLibOpenedIaRecord(Object title) {
-    return 'Opened Internet Archive record for \"$title\" in browser.';
+    return 'Ouvert l\'enregistrement Internet Archive pour \"$title\" dans le navigateur.';
   }
 
   @override
   String toolLibNoViewer(Object title, Object path) {
-    return 'No configured ebook, PDF, or browser viewer handled \"$title\" (staged at $path).';
+    return 'Aucun lecteur ebook, PDF ou navigateur configuré n\'a géré \"$title\" (préparé à $path).';
   }
 
   @override
   String toolLibIntro(Object count) {
-    return 'Opens directly in your configured ebook reader, Google Drive / PDF viewer, or desktop browser ($count offline EPUBs bundled).';
+    return 'S\'ouvre directement dans votre lecteur ebook configuré, Google Drive / visionneuse PDF, ou navigateur de bureau ($count EPUB hors ligne inclus).';
   }
 
   @override
   String toolLibEditionLicense(Object edition, Object license) {
-    return 'Edition & License: $edition ($license)';
+    return 'Édition & Licence : $edition ($license)';
   }
 
   @override
-  String get toolLibOpenInViewer => 'Open in Viewer';
+  String get toolLibOpenInViewer => 'Ouvrir dans la visionneuse';
 
   @override
-  String get toolLibOpenArchive => 'Open Archive';
+  String get toolLibOpenArchive => 'Ouvrir l\'archive';
 
   @override
-  String get toolLibOfflineEpub => 'OFFLINE EPUB';
+  String get toolLibOfflineEpub => 'EPUB HORS LIGNE';
 
   @override
-  String get toolLibCatalogRef => 'CATALOG REF';
+  String get toolLibCatalogRef => 'RÉFÉRENCE CATALOGUE';
 
   @override
-  String get toolLibClassical => 'Classical';
+  String get toolLibClassical => 'Classique';
 
   @override
   String get toolLibJyotishSidereal => 'Jyotish & Sidereal';
 
   @override
-  String get toolLibHellenistic => 'Hellenistic';
+  String get toolLibHellenistic => 'Hellénistique';
 
   @override
-  String get toolLibMedievalRen => 'Medieval & Ren.';
+  String get toolLibMedievalRen => 'Médiéval & Ren.';
 
   @override
-  String get toolLibAstronomy => 'Astronomy';
+  String get toolLibAstronomy => 'Astronomie';
 
   @override
-  String get toolLibEarlyModern => 'Early Modern';
+  String get toolLibEarlyModern => 'Époque moderne';
 
   @override
   String get toolLibFormatAuto => 'Auto';
 
   @override
-  String get toolLibFormatBrowserHtml => 'Browser HTML';
+  String get toolLibFormatBrowserHtml => 'HTML navigateur';
 
   @override
-  String get toolKbAddFactoidTitle => 'Add Factoid or Note';
+  String get toolKbAddFactoidTitle => 'Ajouter un fait ou une note';
 
   @override
   String get toolKbAddFactoidIntro =>
-      'Tag this note under a tradition lens so users can filter by it.';
+      'Identifiez cette note sous l\'angle d\'une tradition pour que les utilisateurs puissent filtrer par celle-ci.';
 
   @override
-  String get toolKbCustomTradLabel => 'Or Custom Tradition Tag (optional)';
+  String get toolKbCustomTradLabel =>
+      'Ou étiquette de tradition personnalisée (facultatif)';
 
   @override
-  String get toolKbCustomTradHint => 'e.g. horary, electional';
+  String get toolKbCustomTradHint => 'ex. horaire, élective';
 
   @override
-  String get toolKbTermLabel => 'Term / Header (optional)';
+  String get toolKbTermLabel => 'Terme / En-tête (facultatif)';
 
   @override
-  String get toolKbTermHint => 'e.g. Almuten, Nakshatra Lord, 90° Axis';
+  String get toolKbTermHint => 'ex. Almuten, Seigneur de Nakshatra, Axe 90°';
 
   @override
-  String get toolKbFactoidTextLabel => 'Factoid / Knowledge Note *';
+  String get toolKbFactoidTextLabel => 'Fait / Note de connaissance *';
 
   @override
-  String get toolKbTagsLabel => 'Tags (comma separated)';
+  String get toolKbTagsLabel => 'Étiquettes (séparées par des virgules)';
 
   @override
-  String get toolKbTagsHint => 'research, historical';
+  String get toolKbTagsHint => 'recherche, historique';
 
   @override
-  String get toolKbSaveFactoid => 'Save Factoid';
+  String get toolKbSaveFactoid => 'Enregistrer le fait';
 
   @override
-  String get toolKbEditEntryTitle => 'Edit Knowledgebase Entry';
+  String get toolKbEditEntryTitle =>
+      'Modifier l\'entrée de la base de connaissances';
 
   @override
-  String get toolKbContributeTitle => 'Contribute to Knowledgebase';
+  String get toolKbContributeTitle => 'Contribuer à la base de connaissances';
 
   @override
   String get toolKbStoredInVault =>
-      'Stored in your Vault (knowledge_user.json) and included automatically in all PARABOLA backups.';
+      'Enregistré dans votre Coffre (knowledge_user.json) et inclus automatiquement dans toutes les sauvegardes PARABOLA.';
 
   @override
   String get toolKbSymbolLabel => 'Sym';
 
   @override
-  String get toolKbCustomTitleLabel => 'Custom Title *';
+  String get toolKbCustomTitleLabel => 'Titre personnalisé *';
 
   @override
-  String get toolKbCustomTitleHint => 'e.g. Egyptian Bounds / Profection Notes';
+  String get toolKbCustomTitleHint =>
+      'ex. Bornes égyptiennes / Notes de profection';
 
   @override
-  String get toolKbSubtitleLabel => 'Subtitle (optional)';
+  String get toolKbSubtitleLabel => 'Sous-titre (facultatif)';
 
   @override
-  String get toolKbSubtitleHint => 'Short summary line';
+  String get toolKbSubtitleHint => 'Ligne de résumé courte';
 
   @override
-  String get toolKbCategoryHeading => 'CATEGORY';
+  String get toolKbCategoryHeading => 'CATÉGORIE';
 
   @override
-  String get toolKbLensesHeading => 'TRADITION LENSES (SELECT ALL THAT APPLY)';
+  String get toolKbLensesHeading =>
+      'LENTILLES DE TRADITION (SÉLECTIONNER TOUTES CELLES QUI S\'APPLIQUENT)';
 
   @override
   String get toolKbCustomTradsLabel =>
-      'Custom Tradition Tag(s) (optional, comma-separated)';
+      'Étiquette(s) de tradition personnalisée(s) (facultatif, séparées par des virgules)';
 
   @override
-  String get toolKbCustomTradsHint => 'e.g. horary, electional, cosmobiology';
+  String get toolKbCustomTradsHint => 'ex. horaire, élective, cosmobiologie';
 
   @override
-  String get toolKbKeywordsLabel => 'Keywords / Custom Tags (comma-separated)';
+  String get toolKbKeywordsLabel =>
+      'Mots-clés / Étiquettes personnalisées (séparées par des virgules)';
 
   @override
-  String get toolKbKeywordsHint => 'e.g. dignity, reception, midterm';
+  String get toolKbKeywordsHint => 'ex. dignité, réception, mi-parcours';
 
   @override
-  String get toolKbArticleBodyLabel => 'Article Content / Notes *';
+  String get toolKbArticleBodyLabel => 'Contenu de l\'article / Notes *';
 
   @override
-  String get toolKbStudyNotesLabel => 'Study / Reference Notes (optional)';
+  String get toolKbStudyNotesLabel => 'Notes d\'étude / Référence (facultatif)';
 
   @override
   String get toolKbTitleBodyRequired =>
-      'Title and article content are required.';
+      'Le titre et le contenu de l\'article sont requis.';
 
   @override
-  String get toolKbUpdateEntry => 'Update Entry';
+  String get toolKbUpdateEntry => 'Mettre à jour l\'entrée';
 
   @override
-  String get toolKbSaveContribution => 'Save Contribution';
+  String get toolKbSaveContribution => 'Enregistrer la contribution';
 
   @override
   String get toolLibTitle =>
-      'Public-Domain Classical, Jyotish & Sidereal Library';
+      'Bibliothèque classique, Jyotish & Sidérale du domaine public';
 
   @override
-  String get toolLibViewerHeading => 'VIEWER:';
+  String get toolLibViewerHeading => 'VISUALISEUR :';
 
   @override
-  String get toolLibMenuTooltip => 'Viewer Format & Share Options';
+  String get toolLibMenuTooltip =>
+      'Options de format et de partage du visualiseur';
 
   @override
-  String get toolLibOpenAsEpub => 'Open as EPUB (Ebook App)';
+  String get toolLibOpenAsEpub => 'Ouvrir en EPUB (Application livre)';
 
   @override
-  String get toolLibOpenAsPdf => 'Open as PDF (Google Drive / Preview)';
+  String get toolLibOpenAsPdf => 'Ouvrir en PDF (Google Drive / Aperçu)';
 
   @override
-  String get toolLibOpenInBrowser => 'Open in Browser (HTML)';
+  String get toolLibOpenInBrowser => 'Ouvrir dans le navigateur (HTML)';
 
   @override
-  String get toolLibShareEpub => 'Share / Send EPUB File';
+  String get toolLibShareEpub => 'Partager / Envoyer le fichier EPUB';
 
   @override
-  String get toolLibOpenArchiveOrg => 'Open Archive.org Source Page';
+  String get toolLibOpenArchiveOrg => 'Ouvrir la page source Archive.org';
 
   @override
   String chartHouseN(String n) {
-    return 'House $n';
+    return 'Maison $n';
   }
 
   @override
-  String get chartStageModeAcgGlobe => 'ASTROCARTOGRAPHY GLOBE';
+  String get chartStageModeAcgGlobe => 'GLOBE ASTROCARTOGRAPHIQUE';
 
   @override
-  String get chartStageModeNightSky => 'NIGHT SKY PLANETARIUM';
+  String get chartStageModeNightSky => 'PLANÉTARIUM CIEL DE NUIT';
 
   @override
-  String get chartStageModeOrrery => 'SOLAR SYSTEM ORRERY';
+  String get chartStageModeOrrery => 'ORRÉRY DU SYSTÈME SOLAIRE';
 
   @override
-  String get chartStageModeSynastry => 'SYNASTRY STAGE';
+  String get chartStageModeSynastry => 'SCÈNE DE SYNASTRIE';
 
   @override
-  String get chartStageModeZr => 'ZODIACAL RELEASING';
+  String get chartStageModeZr => 'RELÂCHEMENT ZODIACAL';
 
   @override
-  String get chartStageModeYearEphemeris => 'ANNUAL EPHEMERIS';
+  String get chartStageModeYearEphemeris => 'ÉPHÉMÉRIDE ANNUELLE';
 
   @override
-  String get chartStageModeWheel => 'NATAL & TRANSIT WHEEL';
+  String get chartStageModeWheel => 'ROUE NATAL ET TRANSITS';
 
   @override
-  String get chartStageDefaultTitle => 'PARABOLA STAGE';
+  String get chartStageDefaultTitle => 'SCÈNE PARABOLA';
 
   @override
-  String get chartStageFrozen => 'FROZEN';
+  String get chartStageFrozen => 'GELÉ';
 
   @override
-  String get chartStageWideDisplay => 'WIDE DISPLAY';
+  String get chartStageWideDisplay => 'AFFICHAGE LARGE';
 
   @override
-  String get chartStageClosePreview => 'Close Preview';
+  String get chartStageClosePreview => 'Fermer l\'aperçu';
 
   @override
   String get chartStageZrEmpty =>
-      'Select a chart with location & birth time to display L1 Zodiacal Releasing chapters.';
+      'Sélectionnez un thème avec lieu et heure de naissance pour afficher les chapitres L1 Relâchement zodiacal.';
 
   @override
   String chartStageSpotlight(String name) {
-    return 'SPOTLIGHT: $name';
+    return 'PROJECTEUR : $name';
   }
 
   @override
-  String get chartStagePlanetaryPositions => 'PLANETARY POSITIONS';
+  String get chartStagePlanetaryPositions => 'POSITIONS PLANÉTAIRES';
 
   @override
   String chartStageGeometryReady(String where) {
-    return 'Chart geometry ready ($where) • Adjust via phone remote.';
+    return 'Géométrie du thème prête ($where) • Ajustez via la télécommande du téléphone.';
   }
 
   @override
-  String get chartStageHouseless => 'Houseless';
+  String get chartStageHouseless => 'Sans maisons';
 
   @override
-  String get chartStageBody => 'Body';
+  String get chartStageBody => 'Corps';
 
   @override
-  String get chartStageKeyAspects => 'KEY ASPECTS';
+  String get chartStageKeyAspects => 'ASPECTS MAJEURS';
 
   @override
-  String get chartStageHermeticLots => 'HERMETIC LOTS';
+  String get chartStageHermeticLots => 'LOTS HERMÉTIQUES';
 
   @override
-  String get chartStageNoBirthplace => 'No birthplace (sky only)';
+  String get chartStageNoBirthplace =>
+      'Pas de lieu de naissance (ciel uniquement)';
 
   @override
-  String get chartStageSkyRightNow => 'The sky right now';
+  String get chartStageSkyRightNow => 'Le ciel maintenant';
 
   @override
-  String get chartStagePaused => 'PAUSED';
+  String get chartStagePaused => 'EN PAUSE';
 
   @override
-  String get chartStageSwitchViewsHint => '← → on your phone to switch views';
+  String get chartStageSwitchViewsHint =>
+      '← → sur votre téléphone pour changer de vue';
 
   @override
-  String get chartStageBigSun => 'SUN';
+  String get chartStageBigSun => 'SOLEIL';
 
   @override
-  String get chartStageBigMoon => 'MOON';
+  String get chartStageBigMoon => 'LUNE';
 
   @override
-  String get chartStageBigRising => 'RISING';
+  String get chartStageBigRising => 'ASCENDANT';
 
   @override
-  String get chartStagePlanets => 'PLANETS';
+  String get chartStagePlanets => 'PLANÈTES';
 
   @override
-  String get chartStageTightestAspects => 'TIGHTEST ASPECTS';
+  String get chartStageTightestAspects => 'ASPECTS LES PLUS SERRÉS';
 
   @override
-  String get chartStageTvChart => 'Chart';
+  String get chartStageTvChart => 'Thème';
 
   @override
   String get chartStageTvGlobe => 'Globe';
 
   @override
-  String get chartStageTvNightSky => 'Night Sky';
+  String get chartStageTvNightSky => 'Ciel de nuit';
 
   @override
-  String get chartStageTvOrrery => 'Orrery';
+  String get chartStageTvOrrery => 'Orréry';
 
   @override
-  String get chartStageTvReleasing => 'Releasing';
+  String get chartStageTvReleasing => 'Relâchement';
 
   @override
   String shellExportSavedLocally(String path) {
-    return 'Saved locally -> $path';
+    return 'Enregistré localement -> $path';
   }
 
   @override
   String shellExportLocalSaveFailed(String error) {
-    return 'Local save failed: $error';
+    return 'Échec de l\'enregistrement local : $error';
   }
 
   @override
-  String get shellConnectGoogleDrive => 'Connect Google Drive';
+  String get shellConnectGoogleDrive => 'Connecter Google Drive';
 
   @override
   String get shellConnectGoogleDriveBody =>
-      'Sign in to Google Drive in Vault Backup & Sync to upload exported files directly into your \"PARABOLA Exports\" folder.';
+      'Connectez-vous à Google Drive dans Vault Backup & Sync pour importer directement les fichiers exportés dans votre dossier \"PARABOLA Exports\".';
 
   @override
-  String get shellOpenCloudSync => 'Open Cloud Sync';
+  String get shellOpenCloudSync => 'Ouvrir Cloud Sync';
 
   @override
   String shellUploadedToDrive(String file) {
-    return 'Uploaded to Google Drive -> $file';
+    return 'Importé sur Google Drive -> $file';
   }
 
   @override
   String shellDriveUploadFailed(String error) {
-    return 'Google Drive upload failed: $error';
+    return 'Échec de l\'importation sur Google Drive : $error';
   }
 
   @override
   String shellShareOpened(String file) {
-    return 'Opened share sheet for $file';
+    return 'Feuille de partage ouverte pour $file';
   }
 
   @override
-  String get shellShareUnavailable => 'Share unavailable on this platform.';
+  String get shellShareUnavailable =>
+      'Partage indisponible sur cette plateforme.';
 
   @override
   String shellShareFailed(String error) {
-    return 'Share failed: $error';
+    return 'Échec du partage : $error';
   }
 
   @override
   String shellSentToPeer(String message) {
-    return 'Sent to peer -> $message';
+    return 'Envoyé au pair -> $message';
   }
 
   @override
-  String get shellDelivered => 'Delivered';
+  String get shellDelivered => 'Livré';
 
   @override
   String shellLanDeliveryFailed(String error) {
-    return 'LAN delivery failed: $error';
+    return 'Échec de la livraison LAN : $error';
   }
 
   @override
-  String get shellExportSendTitle => 'Export & Send Document';
+  String get shellExportSendTitle => 'Exporter et envoyer le document';
 
   @override
-  String get shellExportFormatHeading => 'Format (CLI Parity)';
+  String get shellExportFormatHeading => 'Format (parité CLI)';
 
   @override
-  String get shellFormatText => 'Text';
+  String get shellFormatText => 'Texte';
 
   @override
-  String get shellSaveLocally => 'Save Locally';
+  String get shellSaveLocally => 'Enregistrer localement';
 
   @override
-  String get shellExportToDrive => 'Export to Google Drive';
+  String get shellExportToDrive => 'Exporter vers Google Drive';
 
   @override
-  String get shellConnectExportToDrive => 'Connect & Export to Drive';
+  String get shellConnectExportToDrive => 'Connecter et exporter vers Drive';
 
   @override
-  String get shellShare => 'Share';
+  String get shellShare => 'Partager';
 
   @override
-  String get shellSendToPairedHeading => 'Send to Paired Desktop / LAN Device';
+  String get shellSendToPairedHeading =>
+      'Envoyer vers un ordinateur de bureau ou un appareil LAN appairé';
 
   @override
-  String get shellPairManage => 'Pair / Manage';
+  String get shellPairManage => 'Appairer / Gérer';
 
   @override
   String get shellNoPairedPeers =>
-      'No paired PARABOLA instances yet. Tap \"Pair / Manage\" to intentionally pair with desktop over LAN WebSocket.';
+      'Aucune instance PARABOLA appairée pour le moment. Appuyez sur \"Appairer / Gérer\" pour appairer intentionnellement avec un ordinateur via WebSocket LAN.';
 
   @override
-  String get shellDestinationDevice => 'Destination Paired Device';
+  String get shellDestinationDevice => 'Appareil de destination appairé';
 
   @override
-  String get shellOpenImmediately => 'Open immediately on destination screen';
+  String get shellOpenImmediately =>
+      'Ouvrir immédiatement sur l\'écran de destination';
 
   @override
-  String get shellOpenOnPairedNow => 'Open on Paired Device Now';
+  String get shellOpenOnPairedNow =>
+      'Ouvrir sur l\'appareil appairé maintenant';
 
   @override
-  String get shellSendToPaired => 'Send to Paired Device';
+  String get shellSendToPaired => 'Envoyer vers l\'appareil appairé';
 
   @override
   String get featMwModeNatal => 'Natal';
@@ -3031,692 +3077,707 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featMwModeTransits => 'Transits';
 
   @override
-  String get featMwModeProgressed => 'Progressed';
+  String get featMwModeProgressed => 'Progressé';
 
   @override
-  String get featMwModeSolarReturn => 'Solar Return';
+  String get featMwModeSolarReturn => 'Révolution solaire';
 
   @override
-  String get featMwHereNow => 'Here & Now';
+  String get featMwHereNow => 'Ici et maintenant';
 
   @override
   String featMwNotCast(Object chart, Object mode, Object date) {
-    return '$chart, $mode wheel, $date. Not cast yet.';
+    return '$chart, $mode roue, $date. Non calculée pour le moment.';
   }
 
   @override
   String featMwSummary(Object chart, Object mode, Object date, Object parts) {
-    return '$chart, $mode wheel for $date. $parts. Double tap to open in the full chart view.';
+    return '$chart, $mode roue pour $date. $parts. Double-cliquez pour ouvrir dans la vue complète du thème.';
   }
 
   @override
   String featMwSolarReturnTitle(Object chart) {
-    return '$chart — Solar Return';
+    return '$chart — Révolution solaire';
   }
 
   @override
-  String get featMwTitle => 'Multi-Wheel';
+  String get featMwTitle => 'Multi-roue';
 
   @override
   String featMwWheels(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count wheels',
-      one: '1 wheel',
+      other: '$count roues',
+      one: '1 roue',
     );
     return '$_temp0';
   }
 
   @override
   String featMwBackOne(Object unit) {
-    return 'Back one $unit';
+    return 'Revenir d\'une $unit';
   }
 
   @override
   String featMwForwardOne(Object unit) {
-    return 'Forward one $unit';
+    return 'Avancer d\'une $unit';
   }
 
   @override
-  String get featMwUnitHour => 'hour';
+  String get featMwUnitHour => 'heure';
 
   @override
-  String get featMwUnitDay => 'day';
+  String get featMwUnitDay => 'jour';
 
   @override
-  String get featMwUnitMonth => 'month';
+  String get featMwUnitMonth => 'mois';
 
   @override
-  String get featMwUnitYear => 'year';
+  String get featMwUnitYear => 'année';
 
   @override
-  String get featMwHour => 'Hour';
+  String get featMwHour => 'Heure';
 
   @override
-  String get featMwDay => 'Day';
+  String get featMwDay => 'Jour';
 
   @override
-  String get featMwMonth => 'Month';
+  String get featMwMonth => 'Mois';
 
   @override
-  String get featMwYear => 'Year';
+  String get featMwYear => 'Année';
 
   @override
   String featMwSharedMoment(Object date) {
-    return 'Shared moment $date';
+    return 'Moment partagé $date';
   }
 
   @override
-  String get featNow => 'Now';
+  String get featNow => 'Maintenant';
 
   @override
-  String get featCasting => 'Casting…';
+  String get featCasting => 'Tirage…';
 
   @override
-  String get featEngineUnavailable => 'Engine unavailable';
+  String get featEngineUnavailable => 'Moteur indisponible';
 
   @override
   String setWsSavedSynced(String title) {
-    return 'Saved widget \"$title\" & synced OS timeline.';
+    return 'Widget \"$title\" enregistré et timeline OS synchronisée.';
   }
 
   @override
   String setWsPinOpened(String size) {
-    return 'Launcher pin dialog opened for $size widget.';
+    return 'Boîte de dialogue d\'épinglage du lanceur ouverte pour le widget $size.';
   }
 
   @override
   String get setWsPinUnsupported =>
-      'Launcher pinning not supported here — long-press home screen to add PARABOLA widget.';
+      'Épinglage du lanceur non pris en charge ici — appuyez longuement sur l\'écran d\'accueil pour ajouter le widget PARABOLA.';
 
   @override
-  String get setWsBodiesSheetTitle => 'Bodies on this widget';
+  String get setWsBodiesSheetTitle => 'Corps sur ce widget';
 
   @override
-  String get setWsTabPresets => 'Presets';
+  String get setWsTabPresets => 'Préréglages';
 
   @override
-  String get setWsTabMine => 'My Widgets';
+  String get setWsTabMine => 'Mes widgets';
 
   @override
-  String get setWsTabCustom => 'Custom Builder';
+  String get setWsTabCustom => 'Constructeur personnalisé';
 
   @override
-  String get setWsTabShare => 'Share & Install';
+  String get setWsTabShare => 'Partager et installer';
 
   @override
-  String get setWsTitle => 'OS Widgets & Custom Studio';
+  String get setWsTitle => 'Widgets OS et Studio personnalisé';
 
   @override
-  String get setWsSyncAllTooltip => 'Sync all timelines to OS';
+  String get setWsSyncAllTooltip =>
+      'Synchroniser toutes les timelines avec l\'OS';
 
   @override
   String setWsSyncedTo(String platform) {
-    return 'Widget timelines synced to $platform.';
+    return 'Timelines du widget synchronisées avec $platform.';
   }
 
   @override
   String setWsEvaluatedLocally(String platform) {
-    return 'Evaluated timelines locally ($platform).';
+    return 'Timelines évaluées localement ($platform).';
   }
 
   @override
-  String get setWsSizeLockInline => 'Lock Inline';
+  String get setWsSizeLockInline => 'Verrouiller Inline';
 
   @override
-  String get setWsSizeLockRing => 'Lock Ring';
+  String get setWsSizeLockRing => 'Verrouiller Ring';
 
   @override
-  String get setWsSizeLockRect => 'Lock Rect';
+  String get setWsSizeLockRect => 'Verrouiller Rect';
 
   @override
-  String get setWsSizeSmall => 'Small 2x2';
+  String get setWsSizeSmall => 'Petit 2x2';
 
   @override
-  String get setWsSizeMedium => 'Medium 4x2';
+  String get setWsSizeMedium => 'Moyen 4x2';
 
   @override
-  String get setWsSizeLarge => 'Large 4x4';
+  String get setWsSizeLarge => 'Grand 4x4';
 
   @override
   String setWsFilterAll(int count) {
-    return 'All ($count)';
+    return 'Tous ($count)';
   }
 
   @override
-  String get setWsTradVedic => 'VEDIC';
+  String get setWsTradVedic => 'VÉDIQUE';
 
   @override
-  String get setWsTradTropical => 'TROPICAL';
+  String get setWsTradTropical => 'TROPICALE';
 
   @override
-  String get setWsTradHybrid => 'HYBRID';
+  String get setWsTradHybrid => 'HYBRIDE';
 
   @override
-  String get setWsTradCustom => 'CUSTOM';
+  String get setWsTradCustom => 'PERSONNALISÉ';
 
   @override
-  String get setWsSaveSync => 'Save & Sync';
+  String get setWsSaveSync => 'Enregistrer et synchroniser';
 
   @override
-  String get setWsCard => 'Card';
+  String get setWsCard => 'Carte';
 
   @override
-  String get setWsNoSavedTitle => 'No Saved Widgets Yet';
+  String get setWsNoSavedTitle => 'Aucun widget enregistré pour l\'instant';
 
   @override
   String get setWsNoSavedBody =>
-      'Save any preset or craft your own mix of 26 Vedic/Tropical slots or PowerGlove formulas.';
+      'Enregistrez n\'importe quel préréglage ou créez votre propre mélange de 26 emplacements Védique/Tropicale ou de formules PowerGlove.';
 
   @override
-  String get setWsDeleteWidget => 'Delete widget';
+  String get setWsDeleteWidget => 'Supprimer le widget';
 
   @override
-  String get setWsDeleteSavedWidget => 'Delete saved widget';
+  String get setWsDeleteSavedWidget => 'Supprimer le widget enregistré';
 
   @override
   String setWsWallpaperLabel(String name) {
-    return 'Widget wallpaper: $name';
+    return 'Fond d\'écran du widget : $name';
   }
 
   @override
-  String get setWsWallpaperHeader => 'WALLPAPER';
+  String get setWsWallpaperHeader => 'FOND D\'ÉCRAN';
 
   @override
-  String get setWsTheme => 'Theme';
+  String get setWsTheme => 'Thème';
 
   @override
-  String get setWsModeSlots => 'No-Code Modular Slots';
+  String get setWsModeSlots => 'Slots modulaires No-Code';
 
   @override
-  String get setWsModeFormula => 'Custom PowerGlove Formula';
+  String get setWsModeFormula => 'Formule PowerGlove personnalisée';
 
   @override
-  String get setWsWidgetTitle => 'Widget Title';
+  String get setWsWidgetTitle => 'Titre du widget';
 
   @override
-  String get setWsPrivacyRedact => 'Redact Personal if Locked';
+  String get setWsPrivacyRedact =>
+      'Masquer les données personnelles si verrouillé';
 
   @override
-  String get setWsPrivacyNatal => 'Show Linked Natal Always';
+  String get setWsPrivacyNatal => 'Afficher toujours le thème natal lié';
 
   @override
-  String get setWsPrivacySky => 'Sky Only';
+  String get setWsPrivacySky => 'Ciel uniquement';
 
   @override
-  String get setWsLinkedCase => 'Optional Linked Case (Dasha / Transits / ZR)';
+  String get setWsLinkedCase => 'Cas lié optionnel (Dasha / Transits / ZR)';
 
   @override
-  String get setWsNoneSkyOnly => 'None (Sky Only)';
+  String get setWsNoneSkyOnly => 'Aucun (Ciel uniquement)';
 
   @override
   String setWsPickSlots(int count) {
-    return 'Pick up to 6 calculation metrics ($count/6 selected):';
+    return 'Choisir jusqu\'à 6 métriques de calcul ($count/6 sélectionnées) :';
   }
 
   @override
-  String get setWsBodies => 'Bodies';
+  String get setWsBodies => 'Corps célestes';
 
   @override
-  String get setWsMidpoint => 'Midpoint';
+  String get setWsMidpoint => 'Point médian';
 
   @override
   String get setWsFormulaHeader =>
-      'Sandboxed PowerGlove Formula (max 512 evaluation steps, offline & deterministic):';
+      'Formule PowerGlove en bac à sable (max 512 étapes d\'évaluation, hors ligne et déterministe) :';
 
   @override
-  String get setWsEvaluateFormula => 'Evaluate Formula';
+  String get setWsEvaluateFormula => 'Évaluer la formule';
 
   @override
-  String get setWsLivePreview => 'LIVE PREVIEW';
+  String get setWsLivePreview => 'APERÇU EN DIRECT';
 
   @override
-  String get setWsSaveCustom => 'Save Custom Widget & Sync OS';
+  String get setWsSaveCustom =>
+      'Enregistrer le widget personnalisé et synchroniser l\'OS';
 
   @override
   String setWsCustomItem(String title) {
-    return 'Custom: $title';
+    return 'Personnalisé : $title';
   }
 
   @override
-  String get setWsExportTarget => 'Widget to Export / Pin';
+  String get setWsExportTarget => 'Widget à exporter / épingler';
 
   @override
   String get setWsShareCardHeader =>
-      'Social / Stories PNG Share Card (Offline Rasterizer)';
+      'Carte de partage Social / Stories PNG (Rasteriseur hors ligne)';
 
   @override
-  String get setWsAspectStory => '9:16 Story';
+  String get setWsAspectStory => 'Story 9:16';
 
   @override
-  String get setWsAspectSquare => '1:1 Square';
+  String get setWsAspectSquare => 'Carré 1:1';
 
   @override
-  String get setWsAspectWide => '16:9 Wide';
+  String get setWsAspectWide => 'Large 16:9';
 
   @override
-  String get setWsRenderCard => 'Render Card PNG';
+  String get setWsRenderCard => 'Rendre la carte PNG';
 
   @override
-  String get setWsShareCard => 'Share / Save PNG';
+  String get setWsShareCard => 'Partager / Enregistrer PNG';
 
   @override
   String setWsPlatformInstall(String platform) {
-    return 'Platform Installation ($platform)';
+    return 'Installation sur la plateforme ($platform)';
   }
 
   @override
   String get setWsSupportsSummary =>
-      'Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.';
+      'Prend en charge les Android AppWidgets (Petit/Moyen/Grand), les groupes d\'apps iOS/macOS WidgetKit, les cartes adaptatives Windows et Web <parabola-widget>.';
 
   @override
-  String get setWsPinAndroidSmall => 'Pin Android Small';
+  String get setWsPinAndroidSmall => 'Épingler Android Petit';
 
   @override
-  String get setWsPinMedium => 'Medium';
+  String get setWsPinMedium => 'Moyen';
 
   @override
-  String get setWsPinLarge => 'Large';
+  String get setWsPinLarge => 'Grand';
 
   @override
-  String get setWsCopyAdaptive => 'Copy Windows 11 Adaptive Card v1.5 JSON';
+  String get setWsCopyAdaptive =>
+      'Copier le JSON de la carte adaptative Windows 11 v1.5';
 
   @override
-  String get setWsCopyAdaptiveTooltip => 'Copy Adaptive Card JSON';
+  String get setWsCopyAdaptiveTooltip =>
+      'Copier le JSON de la carte adaptative';
 
   @override
-  String get setWsCopiedAdaptive => 'Copied Adaptive Card v1.5 JSON.';
+  String get setWsCopiedAdaptive => 'JSON de la carte adaptative v1.5 copié.';
 
   @override
-  String get setWsCopyEmbed => 'Copy Web <parabola-widget> Embed Snippet';
+  String get setWsCopyEmbed =>
+      'Copier le fragment d\'intégration Web <parabola-widget>';
 
   @override
-  String get setWsCopyEmbedTooltip => 'Copy HTML snippet';
+  String get setWsCopyEmbedTooltip => 'Copier le fragment HTML';
 
   @override
-  String get setWsCopiedEmbed => 'Copied <parabola-widget> HTML snippet.';
+  String get setWsCopiedEmbed => 'Fragment HTML <parabola-widget> copié.';
 
   @override
   String featLibResults(int count, String query) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results for \"$query\"',
-      one: '1 result for \"$query\"',
-      zero: 'No results for \"$query\"',
+      other: '$count résultats pour \"$query\"',
+      one: '1 résultat pour \"$query\"',
+      zero: 'Aucun résultat pour \"$query\"',
     );
     return '$_temp0';
   }
 
   @override
   String featLibFirst200(Object query) {
-    return 'First 200 results for \"$query\"';
+    return 'Premiers 200 résultats pour \"$query\"';
   }
 
   @override
   String featLibDownloaded(Object title) {
-    return '$title downloaded';
+    return '$title téléchargé';
   }
 
   @override
   String featLibDownloadFailed(Object error) {
-    return 'Download failed: $error';
+    return 'Échec du téléchargement : $error';
   }
 
   @override
   String featLibDownloadOfFailed(Object title) {
-    return 'Download of $title failed';
+    return 'Échec du téléchargement de $title';
   }
 
   @override
   String featLibRemoved(Object title) {
-    return '$title removed';
+    return '$title supprimé';
   }
 
   @override
-  String get featLibTitle => 'Resource Library';
+  String get featLibTitle => 'Bibliothèque de ressources';
 
   @override
-  String get featLibSearchLabel => 'Search all downloaded texts';
+  String get featLibSearchLabel =>
+      'Rechercher dans tous les textes téléchargés';
 
   @override
-  String get featSearch => 'Search';
+  String get featSearch => 'Rechercher';
 
   @override
   String get featLibIntro =>
-      'Classic texts in the public domain. Downloads come straight from Project Gutenberg or the Internet Archive into this device; nothing passes through PARABOLA.';
+      'Textes classiques du domaine public. Les téléchargements proviennent directement de Project Gutenberg ou d\'Internet Archive sur cet appareil ; rien ne transite par PARABOLA.';
 
   @override
   String featLibByline(Object author, Object translator) {
-    return '$author, trans. $translator';
+    return '$author, trad. $translator';
   }
 
   @override
   String get featLibLicencePg =>
-      'Public domain in the USA (Project Gutenberg).';
+      'Domaine public aux États-Unis (Project Gutenberg).';
 
   @override
   String get featLibLicenceIa =>
-      'Published before 1929: public domain in the USA. OCR text from the scan; expect typos.';
+      'Publié avant 1929 : domaine public aux États-Unis. Texte OCR issu du scan ; des coquilles sont possibles.';
 
   @override
-  String get featLibDownloadedState => 'Downloaded';
+  String get featLibDownloadedState => 'Téléchargé';
 
   @override
-  String get featLibRead => 'Read';
+  String get featLibRead => 'Lire';
 
   @override
-  String get featLibRemove => 'Remove';
+  String get featLibRemove => 'Supprimer';
 
   @override
-  String get featLibDownloading => 'Downloading…';
+  String get featLibDownloading => 'Téléchargement…';
 
   @override
   String featLibDownload(Object size) {
-    return 'Download ($size)';
+    return 'Télécharger ($size)';
   }
 
   @override
-  String get featLibFrontMatter => 'Front matter';
+  String get featLibFrontMatter => 'Préliminaires';
 
   @override
   String featLibPart(Object n) {
-    return 'Part $n';
+    return 'Partie $n';
   }
 
   @override
-  String get featLibBookmarkAdded => 'Bookmark added';
+  String get featLibBookmarkAdded => 'Marque-page ajouté';
 
   @override
-  String get featLibBookmarkRemoved => 'Bookmark removed';
+  String get featLibBookmarkRemoved => 'Marque-page supprimé';
 
   @override
-  String get featLibCitationCopied => 'Citation copied';
+  String get featLibCitationCopied => 'Citation copiée';
 
   @override
-  String get featLibBookmarks => 'Bookmarks';
+  String get featLibBookmarks => 'Marque-pages';
 
   @override
-  String get featLibContents => 'Contents';
+  String get featLibContents => 'Sommaire';
 
   @override
-  String get featLibBookmarked => 'Bookmarked';
+  String get featLibBookmarked => 'Marqué';
 
   @override
-  String get featLibCurrent => 'Current';
+  String get featLibCurrent => 'Actuel';
 
   @override
-  String get featLibNotDownloaded => 'This text is not downloaded.';
+  String get featLibNotDownloaded => 'Ce texte n\'est pas téléchargé.';
 
   @override
-  String get featLibContentsTooltip => 'Contents and bookmarks';
+  String get featLibContentsTooltip => 'Sommaire et marque-pages';
 
   @override
-  String get featLibRemoveBookmark => 'Remove bookmark';
+  String get featLibRemoveBookmark => 'Supprimer le marque-page';
 
   @override
-  String get featLibBookmarkSection => 'Bookmark this section';
+  String get featLibBookmarkSection => 'Marquer cette section';
 
   @override
-  String get featLibSmallerText => 'Smaller text';
+  String get featLibSmallerText => 'Texte plus petit';
 
   @override
-  String get featLibLargerText => 'Larger text';
+  String get featLibLargerText => 'Texte plus grand';
 
   @override
-  String get featLibCopyCitation => 'Copy citation';
+  String get featLibCopyCitation => 'Copier la citation';
 
   @override
   String featLibSectionOf(int n, int total) {
-    return 'Section $n of $total';
+    return 'Section $n sur $total';
   }
 
   @override
-  String get featLibShowFromStart => 'Show from the start of this section';
+  String get featLibShowFromStart =>
+      'Afficher depuis le début de cette section';
 
   @override
-  String get featLibPrevSection => 'Previous section';
+  String get featLibPrevSection => 'Section précédente';
 
   @override
-  String get featLibNextSection => 'Next section';
+  String get featLibNextSection => 'Section suivante';
 
   @override
   String get chartActualSkyUnavailable =>
-      'The actual sky is not available for this chart.';
+      'Le ciel réel n\'est pas disponible pour ce thème.';
 
   @override
   String chartDashaAlertsSubscribed(String system) {
-    return 'Subscribed to $system Dasha alerts for this chart.';
+    return 'Abonné aux alertes Dasha $system pour ce thème.';
   }
 
   @override
   String get chartDashaAlertsUnsubscribed =>
-      'Unsubscribed from Dasha alerts for this chart.';
+      'Désabonné des alertes Dasha pour ce thème.';
 
   @override
   String chartDashaAlertsError(String error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return 'Impossible de mettre à jour l\'abonnement aux alertes Dasha : $error';
   }
 
   @override
   String chartOuterRingAdded(String utc) {
-    return 'Added $utc as outer transit ring on original chart';
+    return '$utc ajouté comme anneau de transit extérieur sur le thème original';
   }
 
   @override
-  String get chartSaved => 'Saved';
+  String get chartSaved => 'Enregistré';
 
   @override
   String chartOuterRingSaved(String label) {
-    return 'Saved outer transit ring \"$label\" to Case';
+    return 'Anneau de transit extérieur \"$label\" enregistré dans le Dossier';
   }
 
   @override
   String chartVargaSaved(String varga) {
-    return 'Saved $varga to chart';
+    return '$varga enregistré dans le thème';
   }
 
   @override
-  String get chartOpenDesktopWindow => 'Open in New Desktop Window';
+  String get chartOpenDesktopWindow =>
+      'Ouvrir dans une nouvelle fenêtre de bureau';
 
   @override
   String get chartSpokenBriefingTooltip =>
-      'Spoken Chart Briefing & Clock-Face Wheel';
+      'Briefing oral du thème et roue en cadran';
 
   @override
   String get chartCastTooltip => 'Cast / Wide TV Stage';
 
   @override
-  String get chartTechniquesTooltip => 'Astrological Techniques';
+  String get chartTechniquesTooltip => 'Techniques astrologiques';
 
   @override
-  String get chartTechZr => 'Zodiacal Releasing';
+  String get chartTechZr => 'Relâchement zodiacal';
 
   @override
-  String get chartTechDashas => 'Vedic Dashas (Vimshottari)';
+  String get chartTechDashas => 'Dashas védiques (Vimshottari)';
 
   @override
-  String get chartTechAcg => 'Astrocartography';
+  String get chartTechAcg => 'Astrocartographie';
 
   @override
-  String get chartTechLunations => 'Lunations & Eclipses';
+  String get chartTechLunations => 'Lunaisons et éclipses';
 
   @override
-  String get chartTechPlanetarium => 'Live Planetarium';
+  String get chartTechPlanetarium => 'Planétarium en direct';
 
   @override
-  String get chartTechPatterns => 'Pattern & Aspect Search';
+  String get chartTechPatterns => 'Recherche de motifs et d\'aspects';
 
   @override
-  String get chartTechTimeline => 'Full Timeline Scrubber';
+  String get chartTechTimeline => 'Défilement complet de la chronologie';
 
   @override
-  String get chartTechSidereal => 'Sidereal Observatory';
+  String get chartTechSidereal => 'Observatoire sidéral';
 
   @override
-  String get chartTechYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get chartTechYearEphemeris => 'Éphéméride annuelle (dernier recours)';
 
   @override
-  String get chartTechExport => 'Export / Send to Drive or LAN';
+  String get chartTechExport => 'Exporter / Envoyer à Drive ou LAN';
 
   @override
   String get chartTechHumanDesign => 'Human Design';
 
   @override
-  String get chartMoreMenuTooltip => 'Chart Style, Lenses & Options';
+  String get chartMoreMenuTooltip => 'Style du thème, lentilles et options';
 
   @override
-  String get chartMenuWallpaper => 'Wallpaper & Frosted Glass';
+  String get chartMenuWallpaper => 'Fond d\'écran et verre dépoli';
 
   @override
-  String get chartMenuContributeKb => 'Contribute to KB';
+  String get chartMenuContributeKb => 'Contribuer à la KB';
 
   @override
-  String get chartMenuHideLots => 'Hide Lots (Fortune/Spirit)';
+  String get chartMenuHideLots => 'Masquer les Lots (Fortune/Esprit)';
 
   @override
-  String get chartMenuShowLots => 'Show Lots (Fortune/Spirit)';
+  String get chartMenuShowLots => 'Afficher les Lots (Fortune/Esprit)';
 
   @override
-  String get chartMenuHideArabicParts => 'Hide Arabic Parts Catalog';
+  String get chartMenuHideArabicParts =>
+      'Masquer le catalogue des Parts arabes';
 
   @override
-  String get chartMenuShowArabicParts => 'Arabic Parts Catalog (150+)';
+  String get chartMenuShowArabicParts => 'Catalogue des Parts arabes (150+)';
 
   @override
-  String get chartMenuHideFixedStars => 'Hide Fixed Stars on Wheel';
+  String get chartMenuHideFixedStars => 'Masquer les étoiles fixes sur la roue';
 
   @override
-  String get chartMenuShowFixedStars => 'Show Fixed Stars on Wheel';
+  String get chartMenuShowFixedStars =>
+      'Afficher les étoiles fixes sur la roue';
 
   @override
-  String get chartMenuHideMidpoints => 'Hide All Midpoints';
+  String get chartMenuHideMidpoints => 'Masquer toutes les mi-points';
 
   @override
-  String get chartMenuShowMidpoints => 'Show All Midpoints';
+  String get chartMenuShowMidpoints => 'Afficher toutes les mi-points';
 
   @override
-  String get chartMenuHideAspectLines => 'Hide Aspect Lines';
+  String get chartMenuHideAspectLines => 'Masquer les lignes d\'aspects';
 
   @override
-  String get chartMenuShowAspectLines => 'Show Aspect Lines';
+  String get chartMenuShowAspectLines => 'Afficher les lignes d\'aspects';
 
   @override
-  String get chartHideTransits => 'Hide Transits';
+  String get chartHideTransits => 'Masquer les transits';
 
   @override
-  String get chartShowTransits => 'Show Transits';
+  String get chartShowTransits => 'Afficher les transits';
 
   @override
-  String get chartMenuAddWoundRing => 'Add Wound as Outer Transit Ring';
+  String get chartMenuAddWoundRing =>
+      'Ajouter la blessure comme anneau de transit extérieur';
 
   @override
-  String get chartMenuSaveWound => 'Save Wound Chart to Case / Tab';
+  String get chartMenuSaveWound =>
+      'Enregistrer le thème de blessure dans le cas / l\'onglet';
 
   @override
-  String get chartMenuShareQr => 'Share via QR';
+  String get chartMenuShareQr => 'Partager via QR';
 
   @override
-  String get chartMenuHouseZodiac => 'House & Zodiac Settings';
+  String get chartMenuHouseZodiac => 'Maisons et paramètres du zodiaque';
 
   @override
-  String get chartMenuOpenNewTab => 'Open in New Tab';
+  String get chartMenuOpenNewTab => 'Ouvrir dans un nouvel onglet';
 
   @override
-  String get chartMenuDefaultSettings => 'Default Chart Settings (35+)';
+  String get chartMenuDefaultSettings => 'Paramètres par défaut du thème (35+)';
 
   @override
-  String get chartMenuAlertsRole => 'Alerts, Client Role & Contact';
+  String get chartMenuAlertsRole => 'Alertes, rôle client et contact';
 
   @override
   String chartToggleShown(String what) {
-    return '$what shown';
+    return '$what affiché';
   }
 
   @override
   String chartToggleHidden(String what) {
-    return '$what hidden';
+    return '$what masqué';
   }
 
   @override
-  String get chartAnnounceNow => 'Now';
+  String get chartAnnounceNow => 'Maintenant';
 
   @override
   String get chartToggleLots => 'Lots';
 
   @override
-  String get chartToggleAsteroids => 'Asteroids';
+  String get chartToggleAsteroids => 'Astéroïdes';
 
   @override
-  String get chartToggleFixedStars => 'Fixed stars';
+  String get chartToggleFixedStars => 'Étoiles fixes';
 
   @override
-  String get chartToggleMidpoints => 'Midpoints';
+  String get chartToggleMidpoints => 'Milieux';
 
   @override
   String chartUncertaintyWindow(String hours) {
-    return 'TIME UNCERTAINTY WINDOW (±${hours}h)';
+    return 'FENÊTRE D\'INCERTITUDE TEMPORELLE (±${hours}h)';
   }
 
   @override
   String chartHouselessWindow(String hours) {
-    return 'HOUSELESS CHART • ±${hours}h WINDOW';
+    return 'CARTE SANS MAISONS • FENÊTRE ±${hours}h';
   }
 
   @override
   String chartBiwheelBanner(String inner, String outer) {
-    return 'BIWHEEL: $inner × $outer';
+    return 'BIROUE : $inner × $outer';
   }
 
   @override
-  String get chartSwap => 'Swap';
+  String get chartSwap => 'Inverser';
 
   @override
   String chartOuterRingBanner(String inner, String utc) {
-    return 'OUTER TRANSIT RING: $inner × $utc';
+    return 'ANNEAU DE TRANSIT EXTÉRIEUR : $inner × $utc';
   }
 
   @override
   String chartOuterRingsBanner(int count, String inner) {
-    return '$count OUTER RINGS • $inner';
+    return '$count ANNEAUX EXTÉRIEURS • $inner';
   }
 
   @override
-  String get chartClearAll => 'Clear All';
+  String get chartClearAll => 'Tout effacer';
 
   @override
-  String get chartRingOuter => 'Outer';
+  String get chartRingOuter => 'Extérieur';
 
   @override
   String chartRingN(int n) {
-    return 'Ring $n';
+    return 'Anneau $n';
   }
 
   @override
-  String get chartRingOpenTooltip => 'Open transit ring in standalone tab';
+  String get chartRingOpenTooltip =>
+      'Ouvrir l\'anneau de transit dans un onglet indépendant';
 
   @override
-  String get chartRingRemoveTooltip => 'Remove outer transit ring';
+  String get chartRingRemoveTooltip =>
+      'Supprimer l\'anneau de transit extérieur';
 
   @override
   String chartLiveTransitsRing(String utc) {
-    return 'Live Transits Ring: $utc';
+    return 'Anneau de transits en direct : $utc';
   }
 
   @override
-  String get chartHideLive => 'Hide Live';
+  String get chartHideLive => 'Masquer le direct';
 
   @override
   String chartRingLive(String moment) {
-    return 'Live $moment';
+    return 'Direct $moment';
   }
 
   @override
-  String get toolObsSectionOverview => 'Overview';
+  String get toolObsSectionOverview => 'Aperçu';
 
   @override
-  String get toolObsSectionVargaExplorer => 'Varga Explorer (D1–D150)';
+  String get toolObsSectionVargaExplorer => 'Explorateur Varga (D1–D150)';
 
   @override
   String get toolObsSectionShadbala => 'Shadbala & Avasthas';
@@ -3725,43 +3786,43 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolObsSectionAshtakavarga => 'Ashtakavarga & Kakshyas';
 
   @override
-  String get toolObsSectionYogas => 'Classical Yogas';
+  String get toolObsSectionYogas => 'Yogas classiques';
 
   @override
-  String get toolObsSectionSpecialLagnas => 'Special Lagnas & Upagrahas';
+  String get toolObsSectionSpecialLagnas => 'Lagnas spéciaux & Upagrahas';
 
   @override
-  String get toolObsSectionDashaExplorer => 'Dasha Explorer';
+  String get toolObsSectionDashaExplorer => 'Explorateur Dasha';
 
   @override
-  String get toolObsSectionJaimini => 'Jaimini Sutras';
+  String get toolObsSectionJaimini => 'Sutras de Jaimini';
 
   @override
   String get toolObsSectionNakshatra => 'Nakshatra & Ashtakoota';
 
   @override
-  String get toolObsSectionPanchanga => 'Daily Panchanga';
+  String get toolObsSectionPanchanga => 'Panchanga quotidien';
 
   @override
-  String get toolObsSectionMuhurta => 'Electional Muhurta';
+  String get toolObsSectionMuhurta => 'Muhurta électoral';
 
   @override
   String get toolObsSectionVarshaphala => 'Varshaphala & KP 249';
 
   @override
-  String get toolObsSectionDignities => 'Dignities & Bounds';
+  String get toolObsSectionDignities => 'Dignités & Termes';
 
   @override
-  String get toolObsSectionMasterOfNativity => 'Master of the Nativity';
+  String get toolObsSectionMasterOfNativity => 'Seigneur de la Nativité';
 
   @override
-  String get toolObsSectionAntiscia => 'Antiscia & Mirrors';
+  String get toolObsSectionAntiscia => 'Antiscia & Miroirs';
 
   @override
-  String get toolObsSectionOverlays => 'Chart Overlays Control';
+  String get toolObsSectionOverlays => 'Contrôle des superpositions de thème';
 
   @override
-  String get toolObsSectionZr => 'Zodiacal Releasing Bridge';
+  String get toolObsSectionZr => 'Pont de Relâchement Zodiacal';
 
   @override
   String get toolObsSectionProfections => 'Profections & Firdaria';
@@ -3770,679 +3831,700 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolObsSectionDirections => 'Distributions & Directions';
 
   @override
-  String get toolObsSectionTropicalCharts => 'Returns, Harmonics & 90° Dial';
+  String get toolObsSectionTropicalCharts =>
+      'Révolutions, Harmoniques & Cadran 90°';
 
   @override
-  String get toolObsSectionProgressions => 'Progressions, Solar Arc & Returns';
+  String get toolObsSectionProgressions =>
+      'Progressions, Arc Solaire & Révolutions';
 
   @override
-  String get toolObsSectionElectional => 'Electional, Horary & Hours';
+  String get toolObsSectionElectional => 'Élection, Horaire & Heures';
 
   @override
-  String get toolObsSectionTemporalLab => 'Temporal Query Lab';
+  String get toolObsSectionTemporalLab => 'Labo de requêtes temporelles';
 
   @override
-  String get toolObsLiveResearchEpoch => 'Live Research Epoch';
+  String get toolObsLiveResearchEpoch => 'Époque de recherche en direct';
 
   @override
-  String get toolObsChartFallback => 'Observatory Chart';
+  String get toolObsChartFallback => 'Carte de l\'observatoire';
 
   @override
-  String get toolObsBothTraditions => 'Both';
+  String get toolObsBothTraditions => 'Les deux';
 
   @override
-  String get toolObsNativeActive => 'DE441 Native Active';
+  String get toolObsNativeActive => 'DE441 Natif Actif';
 
   @override
-  String get toolObsOfflinePreview => 'Offline / Test Preview';
+  String get toolObsOfflinePreview => 'Aperçu hors ligne / test';
 
   @override
-  String get toolObsComputationNotice => 'Computation Notice';
+  String get toolObsComputationNotice => 'Avis de calcul';
 
   @override
-  String get toolObsQueryBuilderTitle => 'Smith-Rule Temporal Query Builder';
+  String get toolObsQueryBuilderTitle =>
+      'Constructeur de requêtes temporelles Smith-Rule';
 
   @override
   String get toolObsQueryBuilderSubtitle =>
-      'Combines Dasha, ZR, Firdaria, Profection & Hermite DE441 Transits';
+      'Combine Dasha, ZR, Firdaria, Profection & Transits Hermite DE441';
 
   @override
-  String get toolObsProfectionCondition => 'Profection House Condition:';
+  String get toolObsProfectionCondition =>
+      'Condition de la maison de profection :';
 
   @override
   String get toolObsTraceTitle =>
-      'Query Execution Trace (Smith-Rule Cost Pushdown)';
+      'Trace d\'exécution de requête (Smith-Rule Cost Pushdown)';
 
   @override
-  String get toolObsColPredicate => 'Predicate';
+  String get toolObsColPredicate => 'Prédicat';
 
   @override
-  String get toolObsColSmithCost => 'Smith Cost';
+  String get toolObsColSmithCost => 'Coût Smith';
 
   @override
-  String get toolObsColInput => 'Input (d)';
+  String get toolObsColInput => 'Entrée (d)';
 
   @override
-  String get toolObsColOut => 'Out (d)';
+  String get toolObsColOut => 'Sortie (d)';
 
   @override
-  String get toolObsColIntervals => 'Intervals';
+  String get toolObsColIntervals => 'Intervalles';
 
   @override
   String toolObsMatchingIntervals(Object count) {
-    return 'Matching Time Intervals ($count)';
+    return 'Intervalles de temps correspondants ($count)';
   }
 
   @override
   String toolObsTapRunQuery(Object button) {
-    return 'Tap \"$button\" to compute matching intervals.';
+    return 'Appuyez sur \"$button\" pour calculer les intervalles correspondants.';
   }
 
   @override
-  String get toolObsExportedCsv => 'Exported CSV (Copied to Clipboard)';
+  String get toolObsExportedCsv => 'CSV exporté (Copié dans le presse-papiers)';
 
   @override
   String get caseCreateLocationDetectFailed =>
-      'Could not detect your location. Try setting it manually in Settings.';
+      'Impossible de détecter votre position. Essayez de la définir manuellement dans les Réglages.';
 
   @override
   String get caseCreateDiscardMessage =>
-      'You have unsaved chart details that have not been saved yet.';
+      'Vous avez des détails de carte non enregistrés qui n\'ont pas encore été sauvegardés.';
 
   @override
-  String get caseCreateDiscardConfirm => 'Discard Changes';
+  String get caseCreateDiscardConfirm => 'Annuler les modifications';
 
   @override
-  String get caseCreateAddChartHeading => 'ADD CHART TO CASE';
+  String get caseCreateAddChartHeading => 'AJOUTER UNE CARTE AU DOSSIER';
 
   @override
-  String get caseCreateCaseTypeSection => 'CASE TYPE';
+  String get caseCreateCaseTypeSection => 'TYPE DE DOSSIER';
 
   @override
-  String get caseCreateTypeNatal => 'NATAL CHART';
+  String get caseCreateTypeNatal => 'CARTE NATAL';
 
   @override
-  String get caseCreateTypeCelebrity => 'CELEBRITY';
+  String get caseCreateTypeCelebrity => 'CÉLÉBRITÉ';
 
   @override
-  String get caseCreateTypeEvent => 'EVENT CHART';
+  String get caseCreateTypeEvent => 'CARTE D\'ÉVÉNEMENT';
 
   @override
-  String get caseCreateTypeElection => 'ELECTION';
+  String get caseCreateTypeElection => 'ÉLECTION';
 
   @override
-  String get caseCreateTypeRelationship => 'RELATIONSHIP';
+  String get caseCreateTypeRelationship => 'RELATION';
 
   @override
-  String get caseCreateTypeInvestigation => 'INVESTIGATION';
+  String get caseCreateTypeInvestigation => 'ENQUÊTE';
 
   @override
-  String get caseCreateChartRoleSection => 'CHART ROLE IN CASE';
+  String get caseCreateChartRoleSection => 'RÔLE DE LA CARTE DANS LE DOSSIER';
 
   @override
   String get caseCreateRoleNatal => 'Natal';
 
   @override
-  String get caseCreateRolePartner => 'Partner';
+  String get caseCreateRolePartner => 'Partenaire';
 
   @override
-  String get caseCreateRoleEvent => 'Event';
+  String get caseCreateRoleEvent => 'Événement';
 
   @override
   String get caseCreateRoleTransit => 'Transit';
 
   @override
-  String get caseCreateRoleYearProfile => 'Year Profile';
+  String get caseCreateRoleYearProfile => 'Profil annuel';
 
   @override
-  String get caseCreateElectionTitle => 'ELECTION TITLE';
+  String get caseCreateElectionTitle => 'TITRE DE L\'ÉLECTION';
 
   @override
-  String get caseCreateEventTitle => 'EVENT TITLE';
+  String get caseCreateEventTitle => 'TITRE DE L\'ÉVÉNEMENT';
 
   @override
-  String get caseCreateNativeName => 'NATIVE NAME';
+  String get caseCreateNativeName => 'NOM DU NATIF';
 
   @override
-  String get caseCreateChartLabelHint => 'e.g. Partner Natal or Solar Return';
+  String get caseCreateChartLabelHint =>
+      'ex. Thème natal du partenaire ou Révolution solaire';
 
   @override
-  String get caseCreateElectionHint => 'e.g. Shop opening';
+  String get caseCreateElectionHint => 'ex. Ouverture de boutique';
 
   @override
-  String get caseCreateEventHint => 'e.g. Solar Eclipse';
+  String get caseCreateEventHint => 'ex. Éclipse solaire';
 
   @override
-  String get caseCreateNameHint => 'e.g. Aileen';
+  String get caseCreateNameHint => 'ex. Aileen';
 
   @override
-  String get caseCreatePronounsLabel => 'PRONOUNS (OPTIONAL)';
+  String get caseCreatePronounsLabel => 'PRONOMS (FACULTATIF)';
 
   @override
-  String get caseCreatePronounsHint => 'e.g. she/her, he/him, they/them';
+  String get caseCreatePronounsHint => 'ex. elle/elle, il/lui, iel/iels';
 
   @override
-  String get caseCreateDesignationSection => 'SUBJECT DESIGNATION & ALERTS';
+  String get caseCreateDesignationSection => 'DÉSIGNATION DU SUJET ET ALERTES';
 
   @override
-  String get caseCreateAlertsSelf => 'Auto-receive personal guidance alerts';
+  String get caseCreateAlertsSelf =>
+      'Recevoir automatiquement les alertes de guidance personnelle';
 
   @override
   String get caseCreateAlertsClient =>
-      'Opt-in to client check-in alerts (e.g. Saturn Return)';
+      'Activer les alertes de suivi client (ex. Retour de Saturne)';
 
   @override
   String get caseCreateAlertsOther =>
-      'Opt-in to transit & return alerts for this chart';
+      'Activer les alertes de transits et de révolutions pour ce thème';
 
   @override
-  String get caseCreateContactSection => 'CONTACT INFO & ADDRESS (OPTIONAL)';
+  String get caseCreateContactSection =>
+      'INFORMATIONS DE CONTACT ET ADRESSE (FACULTATIF)';
 
   @override
   String get caseCreateContactSubtitle =>
-      'Phone, email, mailing address & OS Contacts / .vcf import';
+      'Téléphone, email, adresse postale et importation depuis les contacts du système / .vcf';
 
   @override
-  String get caseCreateImportOsContacts => 'Import from OS Contacts';
+  String get caseCreateImportOsContacts =>
+      'Importer depuis les contacts du système';
 
   @override
-  String get caseCreateImportVcf => 'Import .vcf Card';
+  String get caseCreateImportVcf => 'Importer la carte .vcf';
 
   @override
-  String get caseCreateFullContactName => 'Full Contact Name';
+  String get caseCreateFullContactName => 'Nom complet du contact';
 
   @override
   String get caseCreateEmptyFolder =>
-      'Create empty case folder first (add charts later)';
+      'Créer d\'abord un dossier de cas vide (ajouter les thèmes plus tard)';
 
   @override
-  String get caseCreateDatePrecisionSection => 'DATE PRECISION';
+  String get caseCreateDatePrecisionSection => 'PRÉCISION DE LA DATE';
 
   @override
-  String get caseCreateDateFull => 'Full Date';
+  String get caseCreateDateFull => 'Date complète';
 
   @override
-  String get caseCreateDateYearMonth => 'Year + Month';
+  String get caseCreateDateYearMonth => 'Année + Mois';
 
   @override
-  String get caseCreateDateYearOnly => 'Year Only';
+  String get caseCreateDateYearOnly => 'Année uniquement';
 
   @override
-  String get caseCreateTimePrecisionSection => 'TIME PRECISION';
+  String get caseCreateTimePrecisionSection => 'PRÉCISION DE L\'HEURE';
 
   @override
-  String get caseCreateTimeExact => 'Exact Time';
+  String get caseCreateTimeExact => 'Heure exacte';
 
   @override
-  String get caseCreateTimeSunrise => 'Sunrise';
+  String get caseCreateTimeSunrise => 'Lever du soleil';
 
   @override
-  String get caseCreateTimeNoon => 'Noon';
+  String get caseCreateTimeNoon => 'Midi';
 
   @override
-  String get caseCreateTimeUnknown => 'Unknown';
+  String get caseCreateTimeUnknown => 'Inconnu';
 
   @override
-  String get caseCreateYearSection => 'YEAR (YYYY)';
+  String get caseCreateYearSection => 'ANNÉE (AAAA)';
 
   @override
-  String get caseCreateYearMonthSection => 'YEAR & MONTH (YYYY-MM)';
+  String get caseCreateYearMonthSection => 'ANNÉE & MOIS (AAAA-MM)';
 
   @override
-  String get caseCreateLocalDateTimeSection => 'LOCAL DATE & TIME';
+  String get caseCreateLocalDateTimeSection => 'DATE ET HEURE LOCALES';
 
   @override
-  String get caseCreateYearHint => 'e.g. 1995';
+  String get caseCreateYearHint => 'ex. 1995';
 
   @override
-  String get caseCreateMonthHint => 'e.g. July 1995';
+  String get caseCreateMonthHint => 'ex. Juillet 1995';
 
   @override
-  String get caseCreateDateTimeHint => 'e.g. Jul 14 1995 6:12 pm';
+  String get caseCreateDateTimeHint => 'ex. 14 juil. 1995 18:12';
 
   @override
-  String get caseCreateDateHint => 'e.g. Jul 14 1995';
+  String get caseCreateDateHint => 'ex. 14 juil. 1995';
 
   @override
-  String get caseCreatePickDate => 'Pick Date';
+  String get caseCreatePickDate => 'Choisir la date';
 
   @override
-  String get caseCreatePickTime => 'Pick Time';
+  String get caseCreatePickTime => 'Choisir l\'heure';
 
   @override
   String get caseCreateLocationSection =>
-      'LOCATION (OPTIONAL — BLANK FOR HOUSELESS)';
+      'LOCATION (FACULTATIF — VIDE POUR SANS MAISONS)';
 
   @override
-  String get caseCreateLocationHint => 'City, State, Country (or leave blank)';
+  String get caseCreateLocationHint => 'Ville, État, Pays (ou laisser vide)';
 
   @override
-  String get caseCreateDetectLocationTooltip => 'Use Current Detected Location';
+  String get caseCreateDetectLocationTooltip =>
+      'Utiliser la position actuelle détectée';
 
   @override
-  String get caseCreateClearLocationTooltip => 'Clear location';
+  String get caseCreateClearLocationTooltip => 'Effacer la localisation';
 
   @override
   String caseCreateUseManualLocation(String name) {
-    return 'Use Manual Location ($name)';
+    return 'Utiliser la localisation manuelle ($name)';
   }
 
   @override
-  String get caseCreateManualLocationSet => 'set';
+  String get caseCreateManualLocationSet => 'définie';
 
   @override
-  String get caseCreateUseCurrentLocation => 'Use My Current Location';
+  String get caseCreateUseCurrentLocation => 'Utiliser ma position actuelle';
 
   @override
   String get caseCreateYearOnlyNote =>
-      'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.';
+      'Les entrées année seule génèrent une Éphéméride sur 12 mois et des plages planétaires éparses.';
 
   @override
   String get caseCreateMonthOnlyNote =>
-      'Month-only entries produce a houseless sparse chart with uncertainty arcs.';
+      'Les entrées mois seule produisent un thème sans maisons avec arcs d\'incertitude.';
 
   @override
   String get caseCreateBlankLocationNote =>
-      'Blank location computes a houseless chart with ±12h timezone uncertainty.';
+      'Emplacement blanc calcule un thème sans maisons avec une incertitude de fuseau horaire de ±12h.';
 
   @override
   String get caseCreateResolvedLocationNote =>
-      'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.';
+      'Les coordonnées résolues ancrent les maisons Placidus/Whole Sign et le ciel local.';
 
   @override
-  String get caseCreateHouseSystemSection => 'HOUSE SYSTEM';
+  String get caseCreateHouseSystemSection => 'SYSTÈME DE MAISONS';
 
   @override
-  String get caseCreateSelectHouseSystem => 'Select house system';
+  String get caseCreateSelectHouseSystem =>
+      'Sélectionner le système de maisons';
 
   @override
-  String get caseCreateZodiacSection => 'ZODIAC SYSTEM';
+  String get caseCreateZodiacSection => 'SYSTÈME DU ZODIAQUE';
 
   @override
-  String get caseCreateWorkspaceButton => 'CREATE CASE WORKSPACE';
+  String get caseCreateWorkspaceButton => 'CRÉER UN ESPACE DE CAS';
 
   @override
-  String get caseCreateSaveChangesButton => 'SAVE CHANGES';
+  String get caseCreateSaveChangesButton => 'ENREGISTRER LES MODIFICATIONS';
 
   @override
-  String get caseCreateCalculateButton => 'CALCULATE CHART';
+  String get caseCreateCalculateButton => 'CALCULER LE THÈME';
 
   @override
   String caseCreateReadAs(String when) {
-    return 'Read as $when';
+    return 'Lire comme $when';
   }
 
   @override
-  String get caseCreateFormatYear => 'a year, like 1995';
+  String get caseCreateFormatYear => 'une année, comme 1995';
 
   @override
-  String get caseCreateFormatMonth => 'a month and year, like July 1995';
+  String get caseCreateFormatMonth =>
+      'un mois et une année, comme juillet 1995';
 
   @override
   String get caseCreateFormatDateTime =>
-      'a date and time, like Jul 14, 1995 6:12 PM';
+      'une date et une heure, comme 14 juil. 1995 18:12';
 
   @override
-  String get caseCreateFormatDate => 'a date, like Jul 14, 1995';
+  String get caseCreateFormatDate => 'une date, comme 14 juil. 1995';
 
   @override
   String caseCreateTryFormat(String format) {
-    return 'Try $format';
+    return 'Essayez $format';
   }
 
   @override
   String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason. Try $format';
+    return '$reason. Essayez $format';
   }
 
   @override
   String caseCreateCreateFailed(String error) {
-    return 'Could not create case: $error';
+    return 'Impossible de créer le cas : $error';
   }
 
   @override
   String caseCreateEnterDateAs(String format) {
-    return 'Enter the date & time as $format';
+    return 'Entrez la date et l\'heure au format $format';
   }
 
   @override
   String caseCreateLocationNotFound(String place) {
-    return 'Could not find \"$place\" — select from city suggestions';
+    return 'Impossible de trouver \"$place\" — sélectionnez parmi les suggestions de villes';
   }
 
   @override
   String caseCreateLocationNotFoundOrBlank(String place) {
-    return 'Could not find \"$place\" — select from city suggestions or leave blank';
+    return 'Impossible de trouver \"$place\" — sélectionnez parmi les suggestions de villes ou laissez vide';
   }
 
   @override
   String caseCreateSaveFailed(String error) {
-    return 'Could not save case: $error';
+    return 'Impossible d\'enregistrer le cas : $error';
   }
 
   @override
   String setNotifUpdateFailed(String error) {
-    return 'Could not update alert settings: $error';
+    return 'Impossible de mettre à jour les paramètres d\'alerte : $error';
   }
 
   @override
   String get setNotifCaseLoadFailed =>
-      'Case could not be loaded (check lock status).';
+      'Le cas n\'a pas pu être chargé (vérifiez le statut de verrouillage).';
 
   @override
-  String get setNotifTitle => 'Notification Bus & Client Alerts';
+  String get setNotifTitle => 'Bus de notifications et alertes client';
 
   @override
-  String get setNotifEvaluateTooltip => 'Evaluate Transits & Alerts Now';
+  String get setNotifEvaluateTooltip =>
+      'Évaluer les transits et alertes maintenant';
 
   @override
   String setNotifTabAlerts(int count) {
-    return 'Alerts ($count)';
+    return 'Alertes ($count)';
   }
 
   @override
-  String get setNotifTabSettings => 'Subscriptions & Settings';
+  String get setNotifTabSettings => 'Abonnements et paramètres';
 
   @override
   String get setNotifBlocked =>
-      'System notifications are off for PARABOLA. Alerts are kept here until you allow them.';
+      'Les notifications système sont désactivées pour PARABOLA. Les alertes sont conservées ici jusqu\'à ce que vous les autorisiez.';
 
   @override
-  String get setNotifAllow => 'Allow';
+  String get setNotifAllow => 'Autoriser';
 
   @override
-  String get setNotifLoadFailed => 'Failed loading notifications';
+  String get setNotifLoadFailed => 'Échec du chargement des notifications';
 
   @override
-  String get setNotifEmptyTitle => 'No upcoming alerts in the current window.';
+  String get setNotifEmptyTitle =>
+      'Aucune alerte à venir dans la fenêtre actuelle.';
 
   @override
   String get setNotifEmptyBody =>
-      'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.';
+      'Votre propre thème d\'investigateur est surveillé automatiquement sauf désinscription. Les autres thèmes humains et clients apparaissent ici lorsque vous y êtes inscrit.';
 
   @override
-  String get setNotifToday => 'Today';
+  String get setNotifToday => 'Aujourd\'hui';
 
   @override
   String setNotifInDays(int days) {
-    return 'In ${days}d';
+    return 'Dans $days j';
   }
 
   @override
   String setNotifDaysAgo(int days) {
-    return '${days}d ago';
+    return 'Il y a $days j';
   }
 
   @override
-  String get setNotifBadgeClient => 'CLIENT CHECK-IN';
+  String get setNotifBadgeClient => 'POINTAGE CLIENT';
 
   @override
-  String get setNotifBadgePersonal => 'PERSONAL';
+  String get setNotifBadgePersonal => 'PERSONNEL';
 
   @override
   String get setNotifBadgeDasha => 'DASHA';
 
   @override
-  String get setNotifAlertActions => 'Alert actions';
+  String get setNotifAlertActions => 'Actions de l\'alerte';
 
   @override
-  String get setNotifSnooze24h => 'Snooze 24 hours';
+  String get setNotifSnooze24h => 'Rappeler dans 24 h';
 
   @override
-  String get setNotifSnooze3d => 'Snooze 3 days';
+  String get setNotifSnooze3d => 'Rappeler dans 3 jours';
 
   @override
-  String get setNotifSnooze7d => 'Snooze 7 days';
+  String get setNotifSnooze7d => 'Rappeler dans 7 jours';
 
   @override
-  String get setNotifDismissAlert => 'Dismiss alert';
+  String get setNotifDismissAlert => 'Rejeter l\'alerte';
 
   @override
   String setNotifHouse(int n) {
-    return 'House $n';
+    return 'Maison $n';
   }
 
   @override
-  String get setNotifDismiss => 'Dismiss';
+  String get setNotifDismiss => 'Rejeter';
 
   @override
-  String get setNotifBehavior => 'Notification Bus Behavior';
+  String get setNotifBehavior => 'Comportement du Bus de notifications';
 
   @override
-  String get setNotifEnable => 'Enable Proactive Notification Bus';
+  String get setNotifEnable => 'Activer le Bus de notifications proactif';
 
   @override
   String get setNotifEnableSubtitle =>
-      'Evaluate upcoming lunations, transits, lifecycle returns, and ZR shifts in the background.';
+      'Évalue en arrière-plan les lunations à venir, les transits, les retours de cycle et les changements de ZR.';
 
   @override
-  String get setNotifInvestigatorAuto => 'Auto-Alert on Investigator Chart';
+  String get setNotifInvestigatorAuto =>
+      'Alerte automatique sur le thème Investigator';
 
   @override
   String get setNotifInvestigatorAutoSubtitle =>
-      'Your own chart receives advance alerts automatically unless you opt out here (or override per chart below).';
+      'Votre propre thème reçoit des alertes anticipées automatiquement, sauf si vous désactivez cette option (ou si vous remplacez par thème ci-dessous).';
 
   @override
-  String get setNotifAdvanceLead => 'Advance Lead';
+  String get setNotifAdvanceLead => 'Délai d\'avance';
 
   @override
-  String get setNotifSameDay => 'Same day';
+  String get setNotifSameDay => 'Le jour même';
 
   @override
   String setNotifDaysBefore(int days) {
-    return '$days days before';
+    return '$days jours avant';
   }
 
   @override
-  String get setNotifScanHorizon => 'Scan Horizon';
+  String get setNotifScanHorizon => 'Analyser l\'horizon';
 
   @override
   String setNotifNextDays(int days) {
-    return 'Next $days days';
+    return 'Les $days prochains jours';
   }
 
   @override
-  String get setNotifCheckCadence => 'Check Cadence';
+  String get setNotifCheckCadence => 'Fréquence de vérification';
 
   @override
   String setNotifEveryHours(int hours) {
-    return 'Every ${hours}h';
+    return 'Toutes les ${hours}h';
   }
 
   @override
   String setNotifEveryMinutes(int minutes) {
-    return 'Every ${minutes}m';
+    return 'Toutes les ${minutes}m';
   }
 
   @override
   String setNotifQuietHours(String start, String end) {
-    return 'Quiet Hours ($start:00–$end:00)';
+    return 'Heures de silence ($start:00–$end:00)';
   }
 
   @override
-  String get setNotifExtraPoints => 'Extra Natal Points';
+  String get setNotifExtraPoints => 'Points natals supplémentaires';
 
   @override
   String get setNotifExtraPointsBody =>
-      'Outer-planet transit alerts watch natal Sun, Moon, Venus, Mars and the angles. Add any other points you want watched: planets, asteroids, lots or midpoints.';
+      'Les alertes de transit des planètes externes surveillent le Soleil natal, la Lune, Vénus, Mars et les angles. Ajoutez tout autre point à surveiller : planètes, astéroïdes, lots ou points médians.';
 
   @override
-  String get setNotifWatchMidpoint => 'Watch a midpoint';
+  String get setNotifWatchMidpoint => 'Surveiller un point médian';
 
   @override
-  String get setNotifChoosePoints => 'Choose points';
+  String get setNotifChoosePoints => 'Choisir les points';
 
   @override
-  String get setNotifExtraPointsSheet => 'Extra natal points to watch';
+  String get setNotifExtraPointsSheet =>
+      'Points natals supplémentaires à surveiller';
 
   @override
-  String get setNotifCategories => 'Alert Categories & Zodiacal Releasing Lots';
+  String get setNotifCategories =>
+      'Catégories d\'alertes et Lots de Relâchement Zodiacal';
 
   @override
-  String get setNotifCatLunations => 'New & Full Moons (with natal house)';
+  String get setNotifCatLunations =>
+      'Nouvelles et Pleines Lunes (avec maison natale)';
 
   @override
-  String get setNotifCatEclipses => 'Solar & Lunar Eclipses';
+  String get setNotifCatEclipses => 'Éclipses solaires et lunaires';
 
   @override
   String get setNotifCatReturns =>
-      'Lifecycle Returns (Saturn, Jupiter, Uranus Opposition, Chiron, Nodal)';
+      'Retours de cycle (Saturne, Jupiter, Opposition d\'Uranus, Chiron, Nodaux)';
 
   @override
   String get setNotifCatTransits =>
-      'Major Outer-to-Inner Transits & Profection Time Lord Hits';
+      'Transits majeurs Extérieur-Intérieur et Coups du Seigneur de l\'Année';
 
   @override
-  String get setNotifCatZr => 'Major Zodiacal Releasing L1 / L2 Chapter Shifts';
+  String get setNotifCatZr =>
+      'Changements de chapitre majeurs L1 / L2 du Relâchement Zodiacal';
 
   @override
-  String get setNotifCatStations => 'Planetary Retrograde & Direct Stations';
+  String get setNotifCatStations =>
+      'Stations Rétrogrades et Directes des planètes';
 
   @override
-  String get setNotifCatWatches => 'Custom Celestial Pattern Watches';
+  String get setNotifCatWatches =>
+      'Surveillances personnalisées de motifs célestes';
 
   @override
-  String get setNotifCatDashas => 'Vedic Dasha Transitions (MD / AD / PD)';
+  String get setNotifCatDashas => 'Transitions de Dasha védique (MD / AD / PD)';
 
   @override
   String get setNotifCatElections =>
-      'Custom Election Reminders (Electional Lab / CLI)';
+      'Rappels d\'élection personnalisés (Lab d\'Élection / CLI)';
 
   @override
-  String get setNotifZrLots => 'Monitored ZR Lots:';
+  String get setNotifZrLots => 'Lots ZR surveillés :';
 
   @override
   String get setNotifLotFortune => 'Fortune';
 
   @override
-  String get setNotifLotSpirit => 'Spirit';
+  String get setNotifLotSpirit => 'Esprit';
 
   @override
-  String get setNotifLotEros => 'Eros';
+  String get setNotifLotEros => 'Éros';
 
   @override
-  String get setNotifLotNecessity => 'Necessity';
+  String get setNotifLotNecessity => 'Nécessité';
 
   @override
   String get setNotifLotCourage => 'Courage';
 
   @override
-  String get setNotifLotVictory => 'Victory';
+  String get setNotifLotVictory => 'Victoire';
 
   @override
-  String get setNotifLotNemesis => 'Nemesis';
+  String get setNotifLotNemesis => 'Némésis';
 
   @override
-  String get setNotifDashaSystem => 'Dasha Alert System';
+  String get setNotifDashaSystem => 'Système d\'alertes Dasha';
 
   @override
-  String get setNotifDashaYogini => 'Yogini (36y)';
+  String get setNotifDashaYogini => 'Yogini (36 ans)';
 
   @override
-  String get setNotifDashaBoth => 'Both (Vimshottari + Yogini)';
+  String get setNotifDashaBoth => 'Les deux (Vimshottari + Yogini)';
 
   @override
-  String get setNotifDashaVimshottari => 'Vimshottari (120y)';
+  String get setNotifDashaVimshottari => 'Vimshottari (120 ans)';
 
   @override
-  String get setNotifDashaDepth => 'Dasha Alert Depth';
+  String get setNotifDashaDepth => 'Profondeur des alertes Dasha';
 
   @override
-  String get setNotifDashaL1 => 'Mahadasha Only (L1)';
+  String get setNotifDashaL1 => 'Mahadasha uniquement (L1)';
 
   @override
   String get setNotifDashaL2 => 'Mahadasha + Antardasha (L1–L2)';
 
   @override
-  String get setNotifDashaL3 => 'Down to Pratyantardasha (L1–L3)';
+  String get setNotifDashaL3 => 'Jusqu\'au Pratyantardasha (L1–L3)';
 
   @override
-  String get setNotifDashaYearBasis => 'Dasha Year Basis';
+  String get setNotifDashaYearBasis => 'Base de l\'année Dasha';
 
   @override
-  String get setNotifYearJulian => '365.25d Julian';
+  String get setNotifYearJulian => '365,25j julienne';
 
   @override
-  String get setNotifYearSidereal => '365.2564d Sidereal';
+  String get setNotifYearSidereal => '365,2564j sidérale';
 
   @override
-  String get setNotifYearSavana => '360d Savana';
+  String get setNotifYearSavana => '360j Savana';
 
   @override
-  String get setNotifYearSolar => '365.2422d Solar (BPHS)';
+  String get setNotifYearSolar => '365,2422j solaire (BPHS)';
 
   @override
   String get setNotifSubscriptions =>
-      'Chart Subscriptions (Client & Other Charts are Opt-In)';
+      'Abonnements aux thèmes (les thèmes des clients et autres thèmes sont en option)';
 
   @override
-  String get setNotifNoCharts => 'No unlocked charts found in the Vault.';
+  String get setNotifNoCharts =>
+      'Aucun thème déverrouillé trouvé dans le Coffre.';
 
   @override
   String setNotifPeopleIn(String caseTitle) {
-    return 'People in $caseTitle';
+    return 'Personnes dans $caseTitle';
   }
 
   @override
-  String get setNotifBadgeSelf => 'SELF';
+  String get setNotifBadgeSelf => 'SOI';
 
   @override
   String get setNotifChartLocked =>
-      'Chart is locked — unlock to evaluate alerts.';
+      'Thème verrouillé — déverrouillez pour évaluer les alertes.';
 
   @override
   String setNotifClientPrompt(String name) {
-    return 'Opt-in practitioner prompt (e.g. \"$name\'s Saturn Return is coming up; check in?\")';
+    return 'Invitation praticien en option (par exemple \"$name\'s Saturn Return is coming up; check in?\")';
   }
 
   @override
   String get setNotifAutoPersonal =>
-      'Automatic personal actionable alerts (unless opted out).';
+      'Alertes personnelles automatiques exploitables (sauf désinscription).';
 
   @override
-  String get setNotifOptInPersonal => 'Opt-in personal chart tracking.';
+  String get setNotifOptInPersonal => 'Suivi du thème personnel en option.';
 
   @override
   String setNotifAlertTypesFor(String name) {
-    return 'Alert types for $name';
+    return 'Types d\'alertes pour $name';
   }
 
   @override
-  String get setNotifWatchesTitle => 'Transit Watches — Any Upcoming Aspect';
+  String get setNotifWatchesTitle => 'Veilles de transit — Tout aspect à venir';
 
   @override
   String get setNotifWatchesBody =>
-      'Watch any transit you want, with or without a saved chart. Sky-only watches compare two moving bodies, or a body crossing a fixed zodiac degree, so you can track Jupiter trine Saturn, Mars entering Aries, or anything else. Chart-linked watches are created from Pattern Search.';
+      'Surveillez n\'importe quel transit, avec ou sans thème enregistré. Les veilles ciel uniquement comparent deux corps en mouvement, ou un corps franchissant un degré zodiacal fixe, pour suivre par exemple Jupiter trigone Saturne, Mars entrant en Bélier, ou autre chose. Les veilles liées au thème sont créées depuis la Recherche de motifs.';
 
   @override
-  String get setNotifNoWatches => 'No transit watches yet.';
+  String get setNotifNoWatches => 'Aucune veille de transit pour l\'instant.';
 
   @override
-  String get setNotifNewTransitAlert => 'New transit alert';
+  String get setNotifNewTransitAlert => 'Nouvelle alerte de transit';
 
   @override
-  String get setNotifChartBadge => 'Chart';
+  String get setNotifChartBadge => 'Thème';
 
   @override
   String setNotifLookaheadDays(int days) {
-    return 'Lookahead $days days';
+    return 'Anticipation $days jours';
   }
 
   @override
-  String get setNotifDeleteWatch => 'Delete watch';
+  String get setNotifDeleteWatch => 'Supprimer la veille';
 
   @override
-  String get setNotifNoClauses => 'No clauses';
+  String get setNotifNoClauses => 'Aucune clause';
 
   @override
-  String get setNotifBody => 'Body';
+  String get setNotifBody => 'Corps';
 
   @override
-  String get setNotifFixedDegree => 'fixed degree';
+  String get setNotifFixedDegree => 'degré fixe';
 
   @override
   String setNotifMoreClauses(int count) {
-    return ' +$count more';
+    return ' +$count de plus';
   }
 
   @override
@@ -4457,158 +4539,159 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get setNotifTransitSaved => 'Transit alert saved.';
+  String get setNotifTransitSaved => 'Alerte de transit enregistrée.';
 
   @override
   String setNotifTransitSaveFailed(String error) {
-    return 'Could not save transit alert: $error';
+    return 'Impossible d\'enregistrer l\'alerte de transit : $error';
   }
 
   @override
   String setNotifTransitUpdateFailed(String error) {
-    return 'Could not update transit alert: $error';
+    return 'Impossible de mettre à jour l\'alerte de transit : $error';
   }
 
   @override
   String setNotifTransitDeleteFailed(String error) {
-    return 'Could not delete transit alert: $error';
+    return 'Impossible de supprimer l\'alerte de transit : $error';
   }
 
   @override
-  String get setNotifErrAngle => 'Enter an aspect angle between 0° and 360°.';
+  String get setNotifErrAngle => 'Entrez un angle d\'aspect entre 0° et 360°.';
 
   @override
-  String get setNotifErrOrb => 'Enter an orb between 0° and 30°.';
+  String get setNotifErrOrb => 'Entrez un orbe entre 0° et 30°.';
 
   @override
-  String get setNotifErrDegree => 'Enter a degree from 0 to 29.999°.';
+  String get setNotifErrDegree => 'Entrez un degré de 0 à 29.999°.';
 
   @override
-  String get setNotifDialogTitle => 'New Transit Alert';
+  String get setNotifDialogTitle => 'Nouvelle alerte de transit';
 
   @override
-  String get setNotifAlertName => 'Alert name (optional)';
+  String get setNotifAlertName => 'Nom de l\'alerte (facultatif)';
 
   @override
-  String get setNotifTransitingBody => 'Transiting body';
+  String get setNotifTransitingBody => 'Corps en transit';
 
   @override
-  String get setNotifAspectAngle => 'Aspect angle (°)';
+  String get setNotifAspectAngle => 'Angle d\'aspect (°)';
 
   @override
-  String get setNotifTarget => 'Target';
+  String get setNotifTarget => 'Cible';
 
   @override
-  String get setNotifTargetSky => 'Another sky body';
+  String get setNotifTargetSky => 'Autre corps céleste';
 
   @override
-  String get setNotifTargetFixed => 'Fixed zodiac degree';
+  String get setNotifTargetFixed => 'Degré zodiacal fixe';
 
   @override
-  String get setNotifTargetBody => 'Target body';
+  String get setNotifTargetBody => 'Corps cible';
 
   @override
-  String get setNotifSign => 'Sign';
+  String get setNotifSign => 'Signe';
 
   @override
-  String get setNotifDegreeField => 'Degree 0–29.999';
+  String get setNotifDegreeField => 'Degré 0–29.999';
 
   @override
-  String get setNotifOrb => 'Orb (°)';
+  String get setNotifOrb => 'Orbe (°)';
 
   @override
-  String get setNotifLookahead => 'Lookahead';
+  String get setNotifLookahead => 'Anticipation';
 
   @override
   String setNotifDaysN(int days) {
-    return '$days days';
+    return '$days jours';
   }
 
   @override
-  String get setNotifOneYear => '1 year';
+  String get setNotifOneYear => '1 an';
 
   @override
-  String get setNotifTwoYears => '2 years';
+  String get setNotifTwoYears => '2 ans';
 
   @override
-  String get setNotifEnabled => 'Enabled';
+  String get setNotifEnabled => 'Activé';
 
   @override
-  String get setNotifSaveAlert => 'Save alert';
+  String get setNotifSaveAlert => 'Enregistrer l\'alerte';
 
   @override
   String shellCastingTo(String device) {
-    return 'Casting to $device';
+    return 'Diffusion vers $device';
   }
 
   @override
-  String get shellWideDisplay => 'Wide Display';
+  String get shellWideDisplay => 'Grand écran';
 
   @override
-  String get shellRemote => 'Remote';
+  String get shellRemote => 'À distance';
 
   @override
-  String get shellUnfreeze => 'Unfreeze';
+  String get shellUnfreeze => 'Dégeler';
 
   @override
-  String get shellFreeze => 'Freeze';
+  String get shellFreeze => 'Geler';
 
   @override
-  String get shellDisconnectCast => 'Disconnect cast';
+  String get shellDisconnectCast => 'Déconnecter la diffusion';
 
   @override
-  String get shellParabolaWideDisplay => 'PARABOLA Wide Display';
+  String get shellParabolaWideDisplay => 'PARABOLA Grand écran';
 
   @override
-  String get shellPeekPhoneUi => 'Peek Phone UI';
+  String get shellPeekPhoneUi => 'Aperçu interface téléphone';
 
   @override
-  String get shellUnfreezeTv => 'Unfreeze TV';
+  String get shellUnfreezeTv => 'Dégeler TV';
 
   @override
-  String get shellFreezeTv => 'Freeze TV';
+  String get shellFreezeTv => 'Geler TV';
 
   @override
-  String get shellHideCases => 'Hide Cases';
+  String get shellHideCases => 'Masquer les dossiers';
 
   @override
-  String get shellLoadCase => 'Load Case';
+  String get shellLoadCase => 'Charger le dossier';
 
   @override
-  String get shellDisconnect => 'Disconnect';
+  String get shellDisconnect => 'Déconnecter';
 
   @override
-  String get shellVaultCasesOnStage => 'VAULT CASES ON STAGE';
+  String get shellVaultCasesOnStage => 'DOSSIERS COFFRE SUR SCÈNE';
 
   @override
-  String get shellCast3dGlobe => '3D Globe';
+  String get shellCast3dGlobe => 'Globe 3D';
 
   @override
-  String get shellCastNightSky => 'Night Sky';
+  String get shellCastNightSky => 'Ciel nocturne';
 
   @override
   String get shellCastOrrery => 'Orrery';
 
   @override
-  String get shellTvStageView => 'TV STAGE VIEW';
+  String get shellTvStageView => 'VUE SCÈNE TV';
 
   @override
-  String get shellPrevious => 'Previous';
+  String get shellPrevious => 'Précédent';
 
   @override
-  String get shellNext => 'Next';
+  String get shellNext => 'Suivant';
 
   @override
   String get shellStageTrackpad => 'STAGE TRACKPAD';
 
   @override
-  String get shellTrackpadHint => 'Drag to rotate TV Globe or Sky camera';
+  String get shellTrackpadHint =>
+      'Glisser pour faire pivoter le globe TV ou la caméra du ciel';
 
   @override
-  String get shellZoomOut => 'Zoom Out';
+  String get shellZoomOut => 'Dézoomer';
 
   @override
-  String get shellZoomIn => 'Zoom In';
+  String get shellZoomIn => 'Zoomer';
 
   @override
   String get shellTimeWinding => 'TIME WINDING';
@@ -4621,241 +4704,247 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shellSpotlightEmpty =>
-      'Step time or load a chart to spotlight planetary telemetry.';
+      'Faire avancer le temps ou charger un thème pour mettre en évidence la télémétrie planétaire.';
 
   @override
   String get shellCastPickerOpened =>
-      'System cast / wireless display picker opened.';
+      'Sélecteur de diffusion système / affichage sans fil ouvert.';
 
   @override
   String get shellCastPickerMissing =>
-      'No native OS cast picker returned — use the LAN Smart-TV URL or Simulated TV Stage below.';
+      'Aucun sélecteur de diffusion natif retourné — utiliser l\'URL Smart-TV LAN ou le stage TV simulé ci-dessous.';
 
   @override
-  String get shellCastStageTitle => 'WIDE DISPLAY & TV CAST STAGE';
+  String get shellCastStageTitle =>
+      'STAGE D\'AFFICHAGE LARGE ET DE DIFFUSION TV';
 
   @override
   String get shellCastStageSubtitle =>
-      'Cast full desktop view to a TV/Monitor & use your phone as a remote';
+      'Diffuser la vue complète du bureau sur un TV/Moniteur et utiliser votre téléphone comme télécommande';
 
   @override
-  String get shellCastSystemDisplay => 'Chromecast / AirPlay / System Display';
+  String get shellCastSystemDisplay =>
+      'Chromecast / AirPlay / Affichage Système';
 
   @override
-  String get shellCastReceiversHeading => 'WIFI CHROMECAST & AIRPLAY RECEIVERS';
+  String get shellCastReceiversHeading =>
+      'RÉCEPTEURS CHROMECAST & AIRPLAY WIFI';
 
   @override
-  String get shellCastScanTooltip => 'Scan LAN for Chromecast & AirPlay TVs';
+  String get shellCastScanTooltip =>
+      'Rechercher les TV Chromecast & AirPlay sur le LAN';
 
   @override
   String get shellCastScanning =>
-      'Scanning subnet (mDNS _googlecast._tcp & _airplay._tcp)...';
+      'Analyse du sous-réseau (mDNS _googlecast._tcp & _airplay._tcp)...';
 
   @override
   String get shellCastNoDevices =>
-      'No mDNS TVs answered yet. Tap Refresh or ensure phone & TV share one Wi-Fi subnet, or open the LAN TV URL below.';
+      'Aucun TV mDNS n\'a répondu pour l\'instant. Appuyer sur Actualiser ou s\'assurer que le téléphone et le TV partagent un même sous-réseau Wi-Fi, ou ouvrir l\'URL TV LAN ci-dessous.';
 
   @override
   String shellCastConnecting(String device) {
-    return 'Connecting to $device...';
+    return 'Connexion à $device...';
   }
 
   @override
-  String get shellCast => 'Cast';
+  String get shellCast => 'Diffuser';
 
   @override
-  String get shellStopLanReceiver => 'Stop LAN Smart-TV Web Receiver';
+  String get shellStopLanReceiver => 'Arrêter le récepteur Web Smart-TV LAN';
 
   @override
-  String get shellStartLanReceiver => 'Start LAN Smart-TV Web Receiver (FOSS)';
+  String get shellStartLanReceiver =>
+      'Démarrer le récepteur Web Smart-TV LAN (FOSS)';
 
   @override
   String get shellLanUrlHint =>
-      'Open or scan in any Smart TV, Chromecast Google-TV browser, or Desktop on Wi-Fi:';
+      'Ouvrir ou scanner dans n\'importe quel navigateur Smart TV, Chromecast Google-TV, ou Bureau sur Wi-Fi :';
 
   @override
   String shellConnectedWebTvs(int count) {
-    return 'Connected Web TVs: $count';
+    return 'TV Web connectées : $count';
   }
 
   @override
-  String get shellCopyUrl => 'Copy URL';
+  String get shellCopyUrl => 'Copier l\'URL';
 
   @override
   String shellCopiedUrl(String url) {
-    return 'Copied $url';
+    return 'Copié $url';
   }
 
   @override
-  String get shellRemoteMode => 'Remote Mode';
+  String get shellRemoteMode => 'Mode Télécommande';
 
   @override
-  String get shellSimulateTv => 'Simulate TV + Remote';
+  String get shellSimulateTv => 'Simuler TV + Télécommande';
 
   @override
-  String get shellPreviewTvStage => 'Preview TV Stage';
+  String get shellPreviewTvStage => 'Aperçu du stage TV';
 
   @override
-  String get shellDisconnectStage => 'Disconnect Active Stage';
+  String get shellDisconnectStage => 'Déconnecter le stage actif';
 
   @override
-  String get shellPairWsUrlLabel => 'Pair Receiver WebSocket URL (optional)';
+  String get shellPairWsUrlLabel =>
+      'URL WebSocket du récepteur à appairer (optionnel)';
 
   @override
   String shellConnectedAsRemote(String url) {
-    return 'Connected as remote to $url';
+    return 'Connecté en tant que télécommande à $url';
   }
 
   @override
   String shellCouldNotReach(String url) {
-    return 'Could not reach $url';
+    return 'Impossible d\'atteindre $url';
   }
 
   @override
-  String get shellPair => 'Pair';
+  String get shellPair => 'Appairer';
 
   @override
-  String get chartHubTitle => 'Computation Hub';
+  String get chartHubTitle => 'Hub de calcul';
 
   @override
   String get chartHubSubtitle =>
-      'Releasing · Dashas · ACG · Lunations · Planetarium · Ephemeris';
+      'Releasing · Dashas · ACG · Lunations · Planetarium · Éphéméride';
 
   @override
   String get chartHubZrSubtitle =>
-      'L1–L8 periods, loosing of the bond and peak years';
+      'Périodes L1–L8, déliaison du lien et années de pointe';
 
   @override
   String get chartHubDashas => 'Dashas';
 
   @override
   String get chartHubDashasSubtitle =>
-      'Vimshottari and other life-period timelines';
+      'Chronologies de périodes de vie Vimshottari et autres';
 
   @override
-  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC lines and spherical parans';
+  String get chartHubAcgSubtitle => 'Lignes MC/IC/ASC/DSC et parans sphériques';
 
   @override
   String get chartHubLunations => 'Lunations';
 
   @override
   String get chartHubLunationsSubtitle =>
-      'New and full moons, eclipses, void-of-course windows';
+      'Nouvelles et pleines lunes, éclipses, fenêtres de lune noire';
 
   @override
-  String get chartHubPlanetarium => 'Planetarium';
+  String get chartHubPlanetarium => 'Planétarium';
 
   @override
   String get chartHubPlanetariumSubtitle =>
-      'Local sky dome and 3D heliocentric orbit view';
+      'Dôme du ciel local et vue en orbite héliocentrique 3D';
 
   @override
-  String get chartHubYearEphemeris => 'Year Ephemeris';
+  String get chartHubYearEphemeris => 'Éphéméride annuelle';
 
   @override
   String get chartHubYearEphemerisSubtitle =>
-      'Twelve months of positions for this location';
+      'Douze mois de positions pour ce lieu';
 
   @override
-  String get chartHubPatternSearch => 'Pattern Search';
+  String get chartHubPatternSearch => 'Recherche de motifs';
 
   @override
   String get chartHubPatternSearchSubtitle =>
-      'Multi-condition temporal research queries';
+      'Requêtes de recherche temporelle multi-conditions';
 
   @override
-  String get chartHubTimeline => 'Timeline Scrubber';
+  String get chartHubTimeline => 'Curseur de chronologie';
 
   @override
   String get chartHubTimelineSubtitle =>
-      'Scrub epochs and broadcast them across linked tabs';
+      'Faire défiler les époques et les diffuser sur les onglets liés';
 
   @override
-  String get chartStyleWheel => 'Wheel';
+  String get chartStyleWheel => 'Roue';
 
   @override
-  String get chartStyleWheelSemantic => 'Wheel chart';
+  String get chartStyleWheelSemantic => 'Carte en roue';
 
   @override
-  String get chartStyleNorthSq => 'North Sq';
+  String get chartStyleNorthSq => 'Carré nord';
 
   @override
-  String get chartStyleNorthSqSemantic => 'North Indian square chart';
+  String get chartStyleNorthSqSemantic => 'Carré nord-indien';
 
   @override
-  String get chartStyleSouthSq => 'South Sq';
+  String get chartStyleSouthSq => 'Carré sud';
 
   @override
-  String get chartStyleSouthSqSemantic => 'South Indian square chart';
+  String get chartStyleSouthSqSemantic => 'Carré sud-indien';
 
   @override
-  String get chartStyleSky => 'Sky';
+  String get chartStyleSky => 'Ciel';
 
   @override
   String get chartStyleSkySemantic =>
-      'Actual sky, constellations along the ecliptic';
+      'Ciel réel, constellations le long de l\'écliptique';
 
   @override
   String get chartNakshatras => 'Nakshatras';
 
   @override
-  String get chartVedicLabelAbbr => 'Planet abbreviations';
+  String get chartVedicLabelAbbr => 'Abréviations des planètes';
 
   @override
-  String get chartVedicLabelGlyphs => 'Planet glyphs';
+  String get chartVedicLabelGlyphs => 'Glyphes des planètes';
 
   @override
-  String get chartVedicLabelBoth => 'Glyphs and abbreviations';
+  String get chartVedicLabelBoth => 'Glyphes et abréviations';
 
   @override
-  String get chartVargaBackToD1 => 'Back to the birth chart, D1';
+  String get chartVargaBackToD1 => 'Retour au thème natal, D1';
 
   @override
   String chartVargaCurrentSemantic(String code, String name) {
-    return 'Divisional chart $code, $name. Choose another';
+    return 'Carte divisionnaire $code, $name. Choisir une autre';
   }
 
   @override
   String get chartVargaChooseSemantic =>
-      'Choose a divisional chart, D1 to D150';
+      'Choisir une carte divisionnaire, D1 à D150';
 
   @override
   String chartDashaBalance(String balance) {
-    return 'Balance: $balance';
+    return 'Balance : $balance';
   }
 
   @override
   String get chartLahiriSidereal => 'Lahiri Sidereal';
 
   @override
-  String get featAudioToneEarthDay => 'Earth day';
+  String get featAudioToneEarthDay => 'Jour terrestre';
 
   @override
-  String get featAudioToneEarthYear => 'Earth year (Sun)';
+  String get featAudioToneEarthYear => 'Année terrestre (Soleil)';
 
   @override
   String featAudioBasisSolarDay(Object value) {
-    return 'mean solar day, $value';
+    return 'jour solaire moyen, $value';
   }
 
   @override
   String featAudioBasisTropicalYear(Object value) {
-    return 'tropical year, $value';
+    return 'année tropicale, $value';
   }
 
   @override
   String featAudioBasisSynodicMonth(Object value) {
-    return 'synodic month, $value';
+    return 'mois synodique, $value';
   }
 
   @override
   String featAudioBasisSiderealOrbit(Object value) {
-    return 'sidereal orbit, $value';
+    return 'orbite sidérale, $value';
   }
 
   @override
   String featAudioClipRange(Object start, Object end) {
-    return '$start to $end';
+    return '$start à $end';
   }
 
   @override
@@ -4865,40 +4954,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String featAudioFadeInSec(Object value) {
-    return 'fade in $value s';
+    return 'fondu enchaîné $value s';
   }
 
   @override
   String featAudioFadeOutSec(Object value) {
-    return 'fade out $value s';
+    return 'fondu sortant $value s';
   }
 
   @override
   String featAudioOverlaidAt(Object time) {
-    return 'overlaid at $time';
+    return 'superposé à $time';
   }
 
   @override
   String featAudioClipLabel(int n, int count, String label, String details) {
-    return 'Clip $n of $count: $label, $details';
+    return 'Clip $n sur $count : $label, $details';
   }
 
   @override
   String featAudioSineLabel(Object hz, Object length) {
-    return 'Sine tone at $hz Hz, $length long';
+    return 'Son sinus $hz Hz, $length';
   }
 
   @override
   String featAudioWaveLoading(Object length) {
-    return 'Waveform loading, source $length long';
+    return 'Chargement de la forme d\'onde, source $length';
   }
 
   @override
-  String get featAudioSilent => 'silent';
+  String get featAudioSilent => 'silencieux';
 
   @override
   String featAudioPeakDbfs(Object value) {
-    return 'peak $value dBFS';
+    return 'pic $value dBFS';
   }
 
   @override
@@ -4908,200 +4997,204 @@ class AppLocalizationsFr extends AppLocalizations {
     Object start,
     Object end,
   ) {
-    return 'Waveform: source $length long, $level, keeping $start to $end';
+    return 'Forme d\'onde : source $length, $level, de $start à $end';
   }
 
   @override
-  String get featAudioKeySpace => 'Space';
+  String get featAudioKeySpace => 'Espace';
 
   @override
-  String get featAudioKeyDelete => 'Delete / Backspace';
+  String get featAudioKeyDelete => 'Suppr / Retour arrière';
 
   @override
-  String get featAudioKeyRedo => 'Ctrl+Shift+Z or Ctrl+Y';
+  String get featAudioKeyRedo => 'Ctrl+Maj+Z ou Ctrl+Y';
 
   @override
-  String get featAudioKeyLeftRight => 'Left / Right';
+  String get featAudioKeyLeftRight => 'Gauche / Droite';
 
   @override
-  String get featAudioKeyDownUp => 'Down / Up';
+  String get featAudioKeyDownUp => 'Bas / Haut';
 
   @override
-  String get featAudioKeyShiftArrows => 'Shift + arrows';
+  String get featAudioKeyShiftArrows => 'Maj + flèches';
 
   @override
-  String get featAudioKeyAltUpDown => 'Alt+Up / Alt+Down';
+  String get featAudioKeyAltUpDown => 'Alt+Haut / Alt+Bas';
 
   @override
-  String get featAudioKeyF1 => 'F1 or ?';
+  String get featAudioKeyF1 => 'F1 ou ?';
 
   @override
   String get featAudioDoPlay =>
-      'Play or stop (Enter activates the focused button)';
+      'Lecture ou arrêt (Entrée active le bouton sélectionné)';
 
   @override
-  String get featAudioDoSplit => 'Split the clip under the playhead';
+  String get featAudioDoSplit => 'Diviser le clip sous la tête de lecture';
 
   @override
-  String get featAudioDoDelete => 'Delete the selected clip';
+  String get featAudioDoDelete => 'Supprimer le clip sélectionné';
 
   @override
-  String get featAudioDoUndo => 'Undo';
+  String get featAudioDoUndo => 'Annuler';
 
   @override
-  String get featAudioDoRedo => 'Redo';
+  String get featAudioDoRedo => 'Rétablir';
 
   @override
-  String get featAudioDoIn => 'Move the in-point 0.1 s earlier / later';
+  String get featAudioDoIn =>
+      'Déplacer le point d\'entrée de 0,1 s plus tôt / plus tard';
 
   @override
-  String get featAudioDoOut => 'Move the out-point 0.1 s earlier / later';
+  String get featAudioDoOut =>
+      'Déplacer le point de sortie de 0,1 s plus tôt / plus tard';
 
   @override
-  String get featAudioDoNudge => 'Nudge by 1 s instead';
+  String get featAudioDoNudge => 'Déplacer de 1 s';
 
   @override
-  String get featAudioDoMove => 'Move the selected clip up / down';
+  String get featAudioDoMove =>
+      'Déplacer le clip sélectionné vers le haut / le bas';
 
   @override
-  String get featAudioDoTab => 'Go to the next clip or control';
+  String get featAudioDoTab => 'Passer au clip ou contrôle suivant';
 
   @override
-  String get featAudioDoHelp => 'Show this list';
+  String get featAudioDoHelp => 'Afficher cette liste';
 
   @override
-  String get featAudioUntitled => 'Untitled';
+  String get featAudioUntitled => 'Sans titre';
 
   @override
-  String get featAudioNothingUndo => 'Nothing to undo';
+  String get featAudioNothingUndo => 'Rien à annuler';
 
   @override
-  String get featAudioUndone => 'Undone';
+  String get featAudioUndone => 'Annulé';
 
   @override
-  String get featAudioNothingRedo => 'Nothing to redo';
+  String get featAudioNothingRedo => 'Rien à rétablir';
 
   @override
-  String get featAudioRedone => 'Redone';
+  String get featAudioRedone => 'Rétabli';
 
   @override
   String featAudioAddedLong(Object label, Object length) {
-    return 'Added $label, $length long';
+    return '$label ajouté, $length';
   }
 
   @override
   String featAudioCouldNotAdd(Object path, Object error) {
-    return 'Could not add $path: $error';
+    return 'Impossible d\'ajouter $path : $error';
   }
 
   @override
   String featAudioAdded(Object label) {
-    return 'Added $label';
+    return '$label ajouté';
   }
 
   @override
   String featAudioNoClipAt(Object time) {
-    return 'No clip under the playhead at $time';
+    return 'Aucun clip sous la tête de lecture à $time';
   }
 
   @override
   String featAudioSplitAt(Object label, Object time) {
-    return 'Split $label at $time';
+    return 'Division de $label à $time';
   }
 
   @override
   String featAudioDeleted(Object label) {
-    return 'Deleted $label';
+    return '$label supprimé';
   }
 
   @override
   String featAudioDuplicated(Object label) {
-    return 'Duplicated $label';
+    return '$label dupliqué';
   }
 
   @override
   String featAudioMovedTo(int n, int count) {
-    return 'Moved to position $n of $count';
+    return 'Déplacé à la position $n sur $count';
   }
 
   @override
   String featAudioIn(Object time) {
-    return 'In $time';
+    return 'Entrée $time';
   }
 
   @override
   String featAudioOut(Object time) {
-    return 'Out $time';
+    return 'Sortie $time';
   }
 
   @override
-  String get featAudioSaveProject => 'Save project';
+  String get featAudioSaveProject => 'Enregistrer le projet';
 
   @override
-  String get featAudioProjectName => 'Project name';
+  String get featAudioProjectName => 'Nom du projet';
 
   @override
   String featAudioSavedTo(Object name, Object path) {
-    return 'Saved \"$name\" to $path';
+    return 'Enregistré \"$name\" dans $path';
   }
 
   @override
   String featAudioCouldNotSave(Object error) {
-    return 'Could not save: $error';
+    return 'Impossible d\'enregistrer : $error';
   }
 
   @override
-  String get featAudioSavedProjects => 'Saved audio projects';
+  String get featAudioSavedProjects => 'Projets audio enregistrés';
 
   @override
-  String get featAudioNoSaved => 'No saved projects yet. Use Save to keep one.';
+  String get featAudioNoSaved =>
+      'Aucun projet enregistré pour l\'instant. Utilisez Enregistrer pour en conserver un.';
 
   @override
   String featAudioSavedAt(Object when) {
-    return 'Saved $when';
+    return 'Enregistré $when';
   }
 
   @override
   String featAudioOpened(String name, int count) {
-    return 'Opened \"$name\", $count clips';
+    return 'Ouvert \"$name\", $count clips';
   }
 
   @override
   String featAudioCouldNotOpen(Object error) {
-    return 'Could not open: $error';
+    return 'Impossible d\'ouvrir : $error';
   }
 
   @override
   String featAudioStoppedAt(Object time) {
-    return 'Stopped at $time';
+    return 'Arrêté à $time';
   }
 
   @override
   String featAudioPlayingFrom(Object time) {
-    return 'Playing from $time';
+    return 'Lecture depuis $time';
   }
 
   @override
   String featAudioCouldNotPlay(Object error) {
-    return 'Could not play: $error';
+    return 'Impossible de lire : $error';
   }
 
   @override
   String featAudioExported(Object length, Object peak, Object path) {
-    return 'Exported $length, peak $peak dBFS, to $path';
+    return 'Exporté $length, crête $peak dBFS, vers $path';
   }
 
   @override
   String featAudioExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'Échec de l\'exportation : $error';
   }
 
   @override
-  String get featAudioShortcuts => 'Keyboard shortcuts';
+  String get featAudioShortcuts => 'Raccourcis clavier';
 
   @override
   String get featAudioShortcutsNote =>
-      'Shortcuts work when a text field is not focused. Arrow keys act on the selected clip.';
+      'Les raccourcis fonctionnent lorsqu\'aucun champ de texte n\'est sélectionné. Les touches fléchées agissent sur le clip sélectionné.';
 
   @override
   String featAudioTitle(Object name) {
@@ -5109,40 +5202,40 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get featAudioUndoTip => 'Undo (Ctrl+Z)';
+  String get featAudioUndoTip => 'Annuler (Ctrl+Z)';
 
   @override
-  String get featAudioRedoTip => 'Redo (Ctrl+Shift+Z)';
+  String get featAudioRedoTip => 'Rétablir (Ctrl+Maj+Z)';
 
   @override
-  String get featAudioOpenSaved => 'Open saved project';
+  String get featAudioOpenSaved => 'Ouvrir un projet enregistré';
 
   @override
-  String get featAudioShortcutsTip => 'Keyboard shortcuts (F1)';
+  String get featAudioShortcutsTip => 'Raccourcis clavier (F1)';
 
   @override
   String get featAudioNoClips =>
-      'No clips yet. Add an audio file, a tone or a planetary tone.';
+      'Aucun clip pour l\'instant. Ajoutez un fichier audio, un son ou un son planétaire.';
 
   @override
-  String get featAudioAddAudio => 'Add audio';
+  String get featAudioAddAudio => 'Ajouter de l\'audio';
 
   @override
-  String get featAudioFilePath => 'Audio file path';
+  String get featAudioFilePath => 'Chemin du fichier audio';
 
   @override
-  String get featAudioAdd => 'Add';
+  String get featAudioAdd => 'Ajouter';
 
   @override
-  String get featAudioBrowse => 'Browse…';
+  String get featAudioBrowse => 'Parcourir…';
 
   @override
   String featAudioToneLabel(Object hz) {
-    return 'Tone $hz Hz';
+    return 'Son $hz Hz';
   }
 
   @override
-  String get featAudioAddTone => 'Add tone';
+  String get featAudioAddTone => 'Ajouter un son';
 
   @override
   String featAudioToneMenu(
@@ -5151,161 +5244,162 @@ class AppLocalizationsFr extends AppLocalizations {
     Object octaves,
     Object basis,
   ) {
-    return '$name · $hz Hz · $octaves octaves above 1 / $basis';
+    return '$name · $hz Hz · $octaves octaves au-dessus de 1 / $basis';
   }
 
   @override
-  String get featAudioAddPlanetary => 'Add planetary tone';
+  String get featAudioAddPlanetary => 'Ajouter un son planétaire';
 
   @override
-  String get featAudioRecent => 'Recent renders';
+  String get featAudioRecent => 'Rendus récents';
 
   @override
   String featAudioAddAsClip(Object path) {
-    return 'Add $path as a clip';
+    return 'Ajouter $path en tant que clip';
   }
 
   @override
-  String get featAudioPlayback => 'Playback';
+  String get featAudioPlayback => 'Lecture';
 
   @override
-  String get featAudioStopTip => 'Stop (Space)';
+  String get featAudioStopTip => 'Arrêter (Espace)';
 
   @override
-  String get featAudioPlayTip => 'Play (Space)';
+  String get featAudioPlayTip => 'Lire (Espace)';
 
   @override
   String featAudioPlayhead(Object time, Object total) {
-    return 'Playhead $time of $total';
+    return 'Lecteur $time sur $total';
   }
 
   @override
-  String get featAudioSplitBtn => 'Split at playhead (S)';
+  String get featAudioSplitBtn => 'Diviser au lecteur (S)';
 
   @override
-  String get featAudioWorking => 'Working';
+  String get featAudioWorking => 'En cours';
 
   @override
   String get featAudioNoPlayback =>
-      'Playback is not available here; export the file to play it.';
+      'La lecture n\'est pas disponible ici ; exportez le fichier pour le lire.';
 
   @override
   String featAudioAt(Object time) {
-    return 'at $time';
+    return 'à $time';
   }
 
   @override
-  String get featAudioOverlay => ' (overlay)';
+  String get featAudioOverlay => ' (superposition)';
 
   @override
-  String get featAudioMoveUp => 'Move up';
+  String get featAudioMoveUp => 'Monter';
 
   @override
-  String get featAudioMoveDown => 'Move down';
+  String get featAudioMoveDown => 'Descendre';
 
   @override
-  String get featAudioDuplicate => 'Duplicate';
+  String get featAudioDuplicate => 'Dupliquer';
 
   @override
-  String get featAudioToneHz => 'Tone (Hz)';
+  String get featAudioToneHz => 'Tonalité (Hz)';
 
   @override
-  String get featAudioStartS => 'Start (s)';
+  String get featAudioStartS => 'Début (s)';
 
   @override
-  String get featAudioInS => 'In (s)';
+  String get featAudioInS => 'Entrée (s)';
 
   @override
-  String get featAudioEndS => 'End (s)';
+  String get featAudioEndS => 'Fin (s)';
 
   @override
-  String get featAudioOutS => 'Out (s)';
+  String get featAudioOutS => 'Sortie (s)';
 
   @override
-  String get featAudioOverlayAtS => 'Overlay at (s)';
+  String get featAudioOverlayAtS => 'Superposition à (s)';
 
   @override
-  String get featAudioAppendHint => 'append';
+  String get featAudioAppendHint => 'ajouter';
 
   @override
   String get featAudioGainLabel => 'Gain';
 
   @override
-  String get featAudioFadeIn => 'Fade in';
+  String get featAudioFadeIn => 'Fondu entrant';
 
   @override
-  String get featAudioFadeOut => 'Fade out';
+  String get featAudioFadeOut => 'Fondu sortant';
 
   @override
-  String get featAudioProject => 'Project';
+  String get featAudioProject => 'Projet';
 
   @override
-  String get featAudioNormalize => 'Normalize to −1 dBFS';
+  String get featAudioNormalize => 'Normaliser à −1 dBFS';
 
   @override
-  String get featAudioMasterGain => 'Master gain';
+  String get featAudioMasterGain => 'Gain principal';
 
   @override
   String featAudioLength(Object length) {
-    return 'Length $length (limit 2 hours)';
+    return 'Longueur $length (limite 2 heures)';
   }
 
   @override
-  String get featAudioExport => 'Export';
+  String get featAudioExport => 'Exporter';
 
   @override
   String featAudioNeedsFfmpeg(Object format) {
-    return '$format (needs ffmpeg)';
+    return '$format (nécessite ffmpeg)';
   }
 
   @override
   String featAudioExportSavedTo(Object path) {
-    return 'Saved to $path';
+    return 'Enregistré dans $path';
   }
 
   @override
   String get featAudioNoPlayer =>
-      'No audio player found. Install pulseaudio-utils (paplay), pipewire (pw-play) or alsa-utils (aplay), or export the file to play it.';
+      'Aucun lecteur audio trouvé. Installez pulseaudio-utils (paplay), pipewire (pw-play) ou alsa-utils (aplay), ou exportez le fichier pour le lire.';
 
   @override
   String get chartWheelNotesOnTooltip =>
-      'Wheel notes appear when you point at or tap the wheel — tap to hide them';
+      'Les notes de la roue apparaissent lorsque vous pointez ou appuyez sur la roue — appuyez pour les masquer';
 
   @override
   String get chartWheelNotesOffTooltip =>
-      'Wheel notes are hidden — tap to show them';
+      'Les notes de la roue sont masquées — appuyez pour les afficher';
 
   @override
-  String get chartWheelNotes => 'Wheel notes';
+  String get chartWheelNotes => 'Notes de la roue';
 
   @override
-  String get chartWheelNotesOff => 'Wheel notes off';
+  String get chartWheelNotesOff => 'Notes de la roue désactivées';
 
   @override
   String chartSettingsSourceReceivedTooltip(String source) {
-    return '$source active — tap to preview with My Defaults';
+    return '$source activé — appuyez pour prévisualiser avec Mes réglages par défaut';
   }
 
   @override
   String chartSettingsSourceMineTooltip(String source) {
-    return 'Using My Defaults — tap to restore $source';
+    return 'Utilisation de Mes réglages par défaut — appuyez pour restaurer $source';
   }
 
   @override
-  String get chartSettingsReceived => 'Received';
+  String get chartSettingsReceived => 'Reçu';
 
   @override
-  String get chartSettingsMyDefaults => 'My Defaults';
+  String get chartSettingsMyDefaults => 'Mes réglages par défaut';
 
   @override
-  String get chartSettingsReceivedDefaults => 'Received Defaults';
+  String get chartSettingsReceivedDefaults => 'Réglages reçus';
 
   @override
   String get chartTransitsHideTooltip =>
-      'Hide transits to view clean primary chart';
+      'Masquer les transits pour voir le thème natal principal';
 
   @override
-  String get chartTransitsShowTooltip => 'Show transits on natal chart';
+  String get chartTransitsShowTooltip =>
+      'Afficher les transits sur le thème natal';
 
   @override
   String get chartTransits => 'Transits';
@@ -5315,10 +5409,10 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bodies',
-      one: '1 body',
+      other: '$count corps',
+      one: '1 corps',
     );
-    return 'Chart settings: $houses houses, $zodiac, $_temp0';
+    return 'Réglages du thème : $houses maisons, $zodiac, $_temp0';
   }
 
   @override
@@ -5326,30 +5420,30 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bodies',
-      one: '1 body',
+      other: '$count corps',
+      one: '1 corps',
     );
     return '$_temp0';
   }
 
   @override
   String toolObsStrongestWeakest(Object strongest, Object weakest) {
-    return 'Strongest: $strongest • Weakest: $weakest';
+    return 'Le plus fort : $strongest • Le plus faible : $weakest';
   }
 
   @override
   String toolObsSavTotal(Object total) {
-    return 'SAV Total: $total';
+    return 'Total SAV : $total';
   }
 
   @override
   String toolObsSarvaChancha(Object value) {
-    return 'Sarva Chancha (with Lagna): $value';
+    return 'Sarva Chancha (avec Lagna) : $value';
   }
 
   @override
   String toolObsActiveYogas(Object count) {
-    return 'Active Yogas detected: $count';
+    return 'Yogas actifs détectés : $count';
   }
 
   @override
@@ -5359,48 +5453,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String toolObsYearsShort(Object years) {
-    return '$years yrs';
+    return '$years ans';
   }
 
   @override
   String toolObsActivePartnerMoon(Object active, Object partner) {
-    return 'Active Moon: $active° • Partner/Target Moon: $partner°';
+    return 'Lune active : $active° • Lune partenaire/cible : $partner°';
   }
 
   @override
-  String get toolObsWaterSide => 'water side';
+  String get toolObsWaterSide => 'côté eau';
 
   @override
-  String get toolObsFireSide => 'fire side';
+  String get toolObsFireSide => 'côté feu';
 
   @override
   String toolObsOutsideJunctionOrb(Object name) {
-    return '$name (outside junction orb)';
+    return '$name (hors orbe de conjonction)';
   }
 
   @override
   String toolObsPartnerMoonDeg(Object deg) {
-    return 'Partner Moon (°): $deg°';
+    return 'Lune partenaire (°) : $deg°';
   }
 
   @override
-  String get toolObsMuhurtaGeneral => 'general_auspicious';
+  String get toolObsMuhurtaGeneral => 'général favorable';
 
   @override
-  String get toolObsMuhurtaTravel => 'travel';
+  String get toolObsMuhurtaTravel => 'voyage';
 
   @override
-  String get toolObsMuhurtaMarriage => 'marriage';
+  String get toolObsMuhurtaMarriage => 'mariage';
 
   @override
-  String get toolObsMuhurtaBusiness => 'business';
+  String get toolObsMuhurtaBusiness => 'affaires';
 
   @override
-  String get toolObsSixFoldShadbalaVirupas => 'Six-Fold Shadbala Virupas';
+  String get toolObsSixFoldShadbalaVirupas => 'Shadbala six fois Virupas';
 
   @override
   String get toolObsComputeWithTheNativeLaminarOneCoreForExact6F =>
-      'Compute with the native Laminar One core for exact 6-fold planetary Virupas.';
+      'Calculer avec le cœur natif Laminar One pour les Virupas planétaires exactes six fois.';
 
   @override
   String get toolObsTotal => 'Total';
@@ -5411,7 +5505,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get toolObsAshtakavargaMatrixEvaluates7PlanetsAcross12S =>
-      'Ashtakavarga matrix evaluates 7 planets across 12 signs (337 Bindus).';
+      'Matrice Ashtakavarga évalue 7 planètes sur 12 signes (337 Bindus).';
 
   @override
   String get toolObsBhinnashtakavargaShodhanaPinda =>
@@ -5419,55 +5513,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get toolObsClassicalParashariNabhasaYogas =>
-      'Classical Parashari & Nabhasa Yogas';
+      'Yogas Parashari & Nabhasa classiques';
 
   @override
   String get toolObsEvaluatesPanchaMahapurushaRajayogaDhanaKemad =>
-      'Evaluates Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa combinations natively.';
+      'Évalue nativement les combinaisons Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa.';
 
   @override
   String get toolObsSpecialLagnasUpagrahasArudhaPadas =>
-      'Special Lagnas, Upagrahas & Arudha Padas';
+      'Lagnas spéciaux, Upagrahas & Arudha Padas';
 
   @override
   String get toolObsPoint => 'Point';
 
   @override
-  String get toolObsSign => 'Sign';
+  String get toolObsSign => 'Signe';
 
   @override
-  String get toolObsDeg => 'Deg';
+  String get toolObsDeg => 'Degrés';
 
   @override
   String get toolObsEvaluatesHoraGhatiBhavaVarnadaInduLagnaGulik =>
-      'Evaluates Hora, Ghati, Bhava, Varnada, Indu Lagna, Gulika/Mandi and A1..A12 natively.';
+      'Évalue nativement Hora, Ghati, Bhava, Varnada, Indu Lagna, Gulika/Mandi et A1..A12.';
 
   @override
   String get toolObsKalachakraVimshottariDashaExplorer =>
-      'Kalachakra & Vimshottari Dasha Explorer';
+      'Explorateur Kalachakra & Vimshottari Dasha';
 
   @override
   String get toolObsRashiBasedKalachakra5LevelVimshottariYogini =>
-      'Rashi-based Kalachakra & 5-level Vimshottari / Yogini';
+      'Kalachakra basé sur les Rashi & Vimshottari / Yogini à 5 niveaux';
 
   @override
-  String get toolObsDehaSign => 'Deha Sign';
+  String get toolObsDehaSign => 'Signe Deha';
 
   @override
-  String get toolObsJeevaSign => 'Jeeva Sign';
+  String get toolObsJeevaSign => 'Signe Jeeva';
 
   @override
-  String get toolObsYears => 'Years';
+  String get toolObsYears => 'Années';
 
   @override
-  String get toolObsStart => 'Start';
+  String get toolObsStart => 'Début';
 
   @override
-  String get toolObsEnd => 'End';
+  String get toolObsEnd => 'Fin';
 
   @override
   String get toolObsJaiminiCharaKarakasKarakamshaCharaDasha =>
-      'Jaimini Chara Karakas, Karakamsha & Chara Dasha';
+      'Chara Karakas Jaimini, Karakamsha & Chara Dasha';
 
   @override
   String get toolObsCharaKarakasArudhaPadasRashiDashas =>
@@ -5475,51 +5569,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get toolObsComputes78CharaKarakasAkDkAlUlArudhasAndChar =>
-      'Computes 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, and Chara Dasha spans natively.';
+      'Calcule nativement 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, et les périodes Chara Dasha.';
 
   @override
-  String get toolObsRole => 'Role';
+  String get toolObsRole => 'Rôle';
 
   @override
-  String get toolObsDegInSign => 'Deg in Sign';
+  String get toolObsDegInSign => 'Degrés dans le signe';
 
   @override
-  String get toolObsSthiraFixedKarakas => 'Sthira (fixed) karakas';
+  String get toolObsSthiraFixedKarakas => 'karakas Sthira (fixes)';
 
   @override
-  String get toolObsSignifies => 'Signifies';
+  String get toolObsSignifies => 'Signifie';
 
   @override
-  String get toolObsNaisargikaNaturalKarakas => 'Naisargika (natural) karakas';
+  String get toolObsNaisargikaNaturalKarakas => 'karakas Naisargika (naturels)';
 
   @override
-  String get toolObsBhavaHouseKarakas => 'Bhava (house) karakas';
+  String get toolObsBhavaHouseKarakas => 'karakas Bhava (maison)';
 
   @override
-  String get toolObsHouse => 'House';
+  String get toolObsHouse => 'Maison';
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'Nakshatra Micro-Metrics & Ashtakoota à 36 points';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => 'Lune sidérale active';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => 'Score Ashtakoota';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Annulé)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => 'Nadi Dosha présent';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => 'Pas de Nadi Dosha';
 
   @override
   String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+      'Comparer avec la Lune du thème Vault';
 
   @override
   String get toolObsPoints => 'Points';
@@ -5531,94 +5625,96 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolObsNote => 'Note';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => 'Panchanga quotidien & Limbs';
 
   @override
   String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+      'Éphéméride sidérale traditionnelle à 5 limbs';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => 'Vara / Maître';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+      'Scanner Muhurta électoral (fenêtre de 7 jours)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'Début UTC';
 
   @override
   String get toolObsScore => 'Score';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      'Évalue les limbs du Panchanga, Abhijit/Rahu Kalam & Tarabala de manière claire.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'Sous-maîtres KP 249 & Tajika Varshaphala';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'Graine KP Prashna (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => 'Établir';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => 'Révolution solaire (Tajika)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => 'Cuspide';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => 'Seigneur de l\'étoile';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => 'Sous-seigneur';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => 'Sous-sous';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => 'Bala total';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => 'Force';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => 'ASPECTS CROISÉS BIROUE';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects =>
+      'ASPECTS DE L\'ANNEAU DE TRANSIT EXTÉRIEUR';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => 'TRANSITS ET CYCLES PERTINENTS';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects =>
+      'ASPECTS ACTIFS & BASE DE CONNAISSANCES';
 
   @override
   String get chartPanelAddTransits => '+ Transits';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => 'Appuyez sur la carte ou le lien';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return 'Aucun aspect croisé serré dans l\'orbe ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return 'Horizon géométrique dégagé ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      'Faites défiler les pics mis en évidence sur la chronologie ou explorez les cycles planétaires ci-dessous.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => 'Cycles planétaires';
 
   @override
   String chartTransitingToNatal(
@@ -5627,41 +5723,43 @@ class AppLocalizationsFr extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return '$bodyA en transit $aspect $bodyB natal • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return 'CHRONOLOGIE DE TRANSIT BIROUE • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return 'CHRONOLOGIE D\'ÉPHÉMÉRIDE • $title';
   }
 
   @override
-  String get chartTimelineSaveMomentSemantic => 'Save this moment to the case';
+  String get chartTimelineSaveMomentSemantic =>
+      'Enregistrer ce moment dans le cas';
 
   @override
-  String get chartTimelineOpenMomentSemantic => 'Open this moment in a new tab';
+  String get chartTimelineOpenMomentSemantic =>
+      'Ouvrir ce moment dans un nouvel onglet';
 
   @override
   String chartTimelineMomentLabel(String moment) {
-    return 'Timeline $moment';
+    return 'Chronologie $moment';
   }
 
   @override
-  String get chartTimelineSaveMoment => '+ Save Moment';
+  String get chartTimelineSaveMoment => '+ Enregistrer le moment';
 
   @override
-  String get chartTimelineAddTab => '+ Tab';
+  String get chartTimelineAddTab => '+ Onglet';
 
   @override
-  String get chartTimelineExpand => 'Expand Timeline Scrubber';
+  String get chartTimelineExpand => 'Développer le défileur de chronologie';
 
   @override
-  String get chartTimelineCollapse => 'Collapse Timeline Scrubber';
+  String get chartTimelineCollapse => 'Réduire le défileur de chronologie';
 
   @override
   String chartTimelineHorizonChip(int years) {
@@ -5670,355 +5768,361 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String chartTimelineCycleMapChip(int years) {
-    return '${years}Y Cycle Map ▾';
+    return '${years}Y Carte des cycles ▾';
   }
 
   @override
-  String get chartTimelineFullEphemeris => 'Full Ephemeris';
+  String get chartTimelineFullEphemeris => 'Éphéméride complète';
 
   @override
-  String get chartTimelineBiwheelTransits => 'Biwheel Transits';
+  String get chartTimelineBiwheelTransits => 'Transits en biroue';
 
   @override
-  String get chartTimelineDirectWheel => 'Direct Wheel';
+  String get chartTimelineDirectWheel => 'Roue directe';
 
   @override
-  String get chartHorizonDialogTitle => 'Transit Horizon Window';
+  String get chartHorizonDialogTitle => 'Fenêtre d\'horizon des transits';
 
   @override
   String get chartHorizonDialogBody =>
-      'Center the symmetric orbital track around today with your chosen half-width.';
+      'Centrer la piste orbitale symétrique autour d\'aujourd\'hui avec la demi-largeur choisie.';
 
   @override
-  String get chartApply => 'Apply';
+  String get chartApply => 'Appliquer';
 
   @override
-  String get chartCycleMapTitle => 'Orbital Cycle Map';
+  String get chartCycleMapTitle => 'Carte des cycles orbitaux';
 
   @override
-  String get chartCycleMapAdjustTitle => 'Adjust Orbital Cycle Map';
+  String get chartCycleMapAdjustTitle => 'Ajuster la carte des cycles orbitaux';
 
   @override
   String get chartCycleMapBody =>
-      'Plots slow planetary orbital returns (Saturn ~29.5y, Chiron ~50y, Uranus ~84y) across a selectable astronomical window from this chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      'Trace les retours orbitaux lents des planètes (Saturne ~29,5 ans, Chiron ~50 ans, Uranus ~84 ans) sur une fenêtre astronomique sélectionnée à partir de ce thème. Il s\'agit strictement d\'une carte des cycles géométriques — pas une estimation de durée de vie ni un compte à rebours. Vous pouvez revenir à l\'horizon centré ±5 ans à tout moment.';
 
   @override
-  String get chartCycleMapCustomYears => 'Custom Years (1 - 200)';
+  String get chartCycleMapCustomYears => 'Années personnalisées (1 - 200)';
 
   @override
-  String get chartCycleMapOpen => 'Open Cycle Map';
+  String get chartCycleMapOpen => 'Ouvrir la carte des cycles';
 
   @override
   String get chartGlyphSemanticHint =>
-      'Double tap for its card. Swipe up or down to wind it one degree; more winding in the actions rotor.';
+      'Double tapez pour sa carte. Glissez vers le haut ou le bas pour l\'avancer d\'un degré ; plus d\'avancement dans le rotor d\'actions.';
 
   @override
-  String get chartActionWindForward10 => 'Wind forward 10 degrees';
+  String get chartActionWindForward10 => 'Avancer de 10 degrés';
 
   @override
-  String get chartActionWindBack10 => 'Wind back 10 degrees';
+  String get chartActionWindBack10 => 'Reculer de 10 degrés';
 
   @override
-  String get chartActionWindNextSign => 'Wind into the next sign';
+  String get chartActionWindNextSign => 'Passer au signe suivant';
 
   @override
-  String get chartActionWindPrevSign => 'Wind into the previous sign';
+  String get chartActionWindPrevSign => 'Passer au signe précédent';
 
   @override
-  String get chartActionBackToNow => 'Back to now';
+  String get chartActionBackToNow => 'Revenir à maintenant';
 
   @override
-  String get chartActionReadChart => 'Read the whole chart';
+  String get chartActionReadChart => 'Lire tout le thème';
 
   @override
   String chartHouseLower(String n) {
-    return 'house $n';
+    return 'maison $n';
   }
 
   @override
-  String get chartRoleDialogTitle => 'Chart Role, Alerts & Contact';
+  String get chartRoleDialogTitle => 'Rôle du thème, alertes et contact';
 
   @override
-  String get chartRoleSelf => 'Self (Investigator)';
+  String get chartRoleSelf => 'Moi (Investigateur)';
 
   @override
-  String get chartRolePersonal => 'Personal';
+  String get chartRolePersonal => 'Personnel';
 
   @override
   String get chartRoleClient => 'Client';
 
   @override
-  String get chartRoleEvent => 'Event';
+  String get chartRoleEvent => 'Événement';
 
   @override
-  String get chartRoleClientAlerts => 'Opt-in to Client Check-In Alerts';
+  String get chartRoleClientAlerts => 'S\'abonner aux alertes de suivi client';
 
   @override
-  String get chartRoleEnableAlerts => 'Enable Alerts for this Chart';
+  String get chartRoleEnableAlerts => 'Activer les alertes pour ce thème';
 
   @override
-  String get chartRoleContactInfo => 'Contact Info';
+  String get chartRoleContactInfo => 'Informations de contact';
 
   @override
   String chartRolePhone(String value) {
-    return 'Phone: $value';
+    return 'Téléphone : $value';
   }
 
   @override
   String chartRoleEmail(String value) {
-    return 'Email: $value';
+    return 'E-mail : $value';
   }
 
   @override
   String chartRoleAddress(String value) {
-    return 'Address: $value';
+    return 'Adresse : $value';
   }
 
   @override
-  String get chartRoleExportVcf => 'Export .vcf';
+  String get chartRoleExportVcf => 'Exporter .vcf';
 
   @override
-  String get shellAllLenses => 'All Lenses';
+  String get shellAllLenses => 'Tous les objectifs';
 
   @override
-  String get shellCustomize => 'Customize';
+  String get shellCustomize => 'Personnaliser';
 
   @override
-  String get shellLensAstronomyOnly => 'Astronomy Only';
+  String get shellLensAstronomyOnly => 'Astronomie uniquement';
 
   @override
-  String get shellLensHellenistic => 'Hellenistic + Astronomy';
+  String get shellLensHellenistic => 'Hellenistique + Astronomie';
 
   @override
-  String get shellLensVedic => 'Vedic + Astronomy';
+  String get shellLensVedic => 'Védique + Astronomie';
 
   @override
-  String get shellLensModern => 'Modern + Uranian';
+  String get shellLensModern => 'Moderne + Uranienne';
 
   @override
-  String get shellAdjacentSystems => 'Adjacent Systems';
+  String get shellAdjacentSystems => 'Systèmes adjacents';
 
   @override
   String shellLensCounts(String description, int articles, int notes) {
-    return '$description ($articles entries • $notes notes)';
+    return '$description ($articles entrées • $notes notes)';
   }
 
   @override
   String get shellAdjacentSystemsNote =>
-      'Neighbouring systems such as Human Design and tarot are labelled separately from astrology and stay off until you switch them on from their article under Traditions in the Knowledgebase.';
+      'Les systèmes voisins tels que Human Design et le tarot sont étiquetés séparément de l\'astrologie et restent désactivés jusqu\'à ce que vous les activiez depuis leur article sous Traditions dans la Base de connaissances.';
 
   @override
-  String get shellWallpaperSheetTitle => 'Chart Wallpaper & Frosted Glass';
+  String get shellWallpaperSheetTitle =>
+      'Fond d\'écran du thème astral & Verre dépoli';
 
   @override
-  String get shellReset => 'Reset';
+  String get shellReset => 'Réinitialiser';
 
   @override
   String get shellWallpaperIntro =>
-      'Set a NASA sky backdrop or personal photo behind charts with optional iOS frosted-glass blur inside the chart wheel.';
+      'Définissez un fond de ciel NASA ou une photo personnelle derrière les thèmes astraux avec un flou de verre dépoli iOS optionnel à l\'intérieur de la roue du thème.';
 
   @override
-  String get shellWallpaperPresets => 'COSMIC & STUDIO PRESETS';
+  String get shellWallpaperPresets => 'PRÉRÉGLAGES COSMIQUE & STUDIO';
 
   @override
-  String get shellYourWallpapers => 'YOUR WALLPAPERS';
+  String get shellYourWallpapers => 'VOS FONDS D\'ÉCRAN';
 
   @override
-  String get shellRemoveWallpaperTitle => 'Remove wallpaper';
+  String get shellRemoveWallpaperTitle => 'Supprimer le fond d\'écran';
 
   @override
   String shellRemoveWallpaperMessage(String name) {
-    return 'Remove \"$name\" from your wallpaper library?';
+    return 'Supprimer \"$name\" de votre bibliothèque de fonds d\'écran ?';
   }
 
   @override
-  String get shellRemove => 'Remove';
+  String get shellRemove => 'Supprimer';
 
   @override
-  String get shellAddWallpaper => 'Add wallpaper';
+  String get shellAddWallpaper => 'Ajouter un fond d\'écran';
 
   @override
-  String get shellFrostedGlassHeader => 'Frosted Glass Wheel & Readability';
+  String get shellFrostedGlassHeader => 'Roue en verre dépoli & Lisibilité';
 
   @override
-  String get shellFrostedGlassBlur => 'Frosted Glass Wheel Blur';
+  String get shellFrostedGlassBlur => 'Flou de la roue en verre dépoli';
 
   @override
   String get shellFrostedGlassBlurSub =>
-      'Applies live Gaussian glass blur behind chart wheel geometry';
+      'Applique un flou de verre gaussien en direct derrière la géométrie de la roue du thème';
 
   @override
-  String get shellGlassBlurRadius => 'Glass Blur Radius';
+  String get shellGlassBlurRadius => 'Rayon du flou de verre';
 
   @override
-  String get shellWheelSurfaceTint => 'Wheel Surface Tint';
+  String get shellWheelSurfaceTint => 'Teinte de la surface de la roue';
 
   @override
-  String get shellWallpaperDimming => 'Wallpaper Dimming';
+  String get shellWallpaperDimming => 'Assombrissement du fond d\'écran';
 
   @override
-  String get shellGlyphSheetTitle => 'Planet Glyphs & Colors';
+  String get shellGlyphSheetTitle => 'Glyphes et couleurs des planètes';
 
   @override
-  String get shellResetAll => 'Reset all';
+  String get shellResetAll => 'Réinitialiser tout';
 
   @override
   String get shellGlyphIntro =>
-      'Keep the classic symbols, type any Unicode or emoji character, or import your own artwork (PNG, JPG, WebP, SVG). Colours, phases and sunrise/sunset stay live on the wheel; glyph hit targets never move.';
+      'Conservez les symboles classiques, saisissez n\'importe quel caractère Unicode ou emoji, ou importez votre propre illustration (PNG, JPG, WebP, SVG). Les couleurs, les phases et le lever/coucher du soleil restent actifs sur la roue ; les zones de frappe des glyphes ne bougent jamais.';
 
   @override
-  String get shellGlyphPackHeader => 'GLYPH PACK';
+  String get shellGlyphPackHeader => 'PACK DE GLYPHES';
 
   @override
-  String get shellGlyphClassic => 'Classic Symbols';
+  String get shellGlyphClassic => 'Symboles classiques';
 
   @override
-  String get shellGlyphClassicSub => 'Unicode planets, aspects and nodes';
+  String get shellGlyphClassicSub => 'Planètes, aspects et nodes Unicode';
 
   @override
-  String get shellGlyphEmojiPack => 'Emoji Pack';
+  String get shellGlyphEmojiPack => 'Pack Emoji';
 
   @override
   String get shellGlyphEmojiPackSub =>
-      '🦜 Mercury · 🔪 Mars · 🐲 Rahu · 🐍 Ketu';
+      '🦜 Mercure · 🔪 Mars · 🐲 Rahu · 🐍 Ketu';
 
   @override
-  String get shellGlyphEmojiPaired => 'Emoji + Glyphs';
+  String get shellGlyphEmojiPaired => 'Emoji + Glyphes';
 
   @override
   String get shellGlyphEmojiPairedSub =>
-      'Classic symbols in their emoji\'s colour, emoji beside them';
+      'Symboles classiques dans la couleur de leur emoji, emoji à côté';
 
   @override
-  String get shellDynamicSunMoonHeader => 'DYNAMIC SUN & MOON';
+  String get shellDynamicSunMoonHeader => 'SOLEIL ET LUNE DYNAMIQUES';
 
   @override
-  String get shellDynamicSunMoon => 'Phase-aware Moon · horizon-aware Sun';
+  String get shellDynamicSunMoon =>
+      'Lune consciente des phases · Soleil conscient de l\'horizon';
 
   @override
   String get shellDynamicSunMoonSub =>
-      'Moon waxes and wanes from the true Sun–Moon angle. The Sun shows sunrise/sunset glyphs within ±6° of the horizon.';
+      'La Lune croît et décroît selon l\'angle vrai Soleil–Lune. Le Soleil affiche les glyphes de lever/coucher du soleil à ±6° de l\'horizon.';
 
   @override
-  String get shellBodyGlyphsHeader => 'CELESTIAL BODY GLYPHS';
+  String get shellBodyGlyphsHeader => 'GLYPHES DES CORPS CÉLESTES';
 
   @override
   String get shellIcons8Credit =>
-      'Sunrise and sunset glyphs © Icons8 (icons8.com), used under the Icons8 free licence with attribution in Open Source Licenses.';
+      'Glyphes de lever et coucher du soleil © Icons8 (icons8.com), utilisés sous la licence gratuite Icons8 avec attribution dans Open Source Licenses.';
 
   @override
   String shellGlyphSymbolValue(String symbol) {
-    return 'Symbol $symbol';
+    return 'Symbole $symbol';
   }
 
   @override
-  String get shellGlyphCustomArtwork => 'Custom artwork';
+  String get shellGlyphCustomArtwork => 'Illustration personnalisée';
 
   @override
-  String get shellGlyphCustomColour => 'Custom colour';
+  String get shellGlyphCustomColour => 'Couleur personnalisée';
 
   @override
-  String get shellGlyphClassicOne => 'Classic glyph';
+  String get shellGlyphClassicOne => 'Glyphe classique';
 
   @override
-  String get shellGlyphEmojiOne => 'Emoji pack';
+  String get shellGlyphEmojiOne => 'Pack d\'emojis';
 
   @override
-  String get shellGlyphPairedOne => 'Glyph + emoji';
+  String get shellGlyphPairedOne => 'Glyphe + emoji';
 
   @override
-  String get shellGlyphTypeSymbol => 'Type a symbol or emoji';
+  String get shellGlyphTypeSymbol => 'Tapez un symbole ou un emoji';
 
   @override
-  String get shellGlyphImport => 'Import PNG or SVG';
+  String get shellGlyphImport => 'Importer PNG ou SVG';
 
   @override
-  String get shellGlyphResetBody => 'Reset this body';
+  String get shellGlyphResetBody => 'Réinitialiser cet astre';
 
   @override
-  String get shellGlyphColourTitle => 'Glyph Colour';
+  String get shellGlyphColourTitle => 'Couleur du glyphe';
 
   @override
-  String get shellUseThemeColour => 'Use theme colour';
+  String get shellUseThemeColour => 'Utiliser la couleur du thème';
 
   @override
-  String get shellGlyphSymbolTitle => 'Glyph Symbol';
+  String get shellGlyphSymbolTitle => 'Symbole du glyphe';
 
   @override
-  String get shellGlyphSymbolLabel => 'Unicode character, emoji or short text';
+  String get shellGlyphSymbolLabel => 'Caractère Unicode, emoji ou texte court';
 
   @override
-  String get shellGlyphArtworkPathTitle => 'Glyph Artwork Path';
+  String get shellGlyphArtworkPathTitle =>
+      'Chemin de l\'illustration du glyphe';
 
   @override
   String get shellGlyphArtworkPathLabel =>
-      'Path to .png / .jpg / .webp / .svg artwork';
+      'Chemin vers l\'illustration .png / .jpg / .webp / .svg';
 
   @override
-  String get shellUseArtwork => 'Use Artwork';
+  String get shellUseArtwork => 'Utiliser l\'illustration';
 
   @override
-  String get shellWallpaperPathTitle => 'Custom Wallpaper Image Path';
+  String get shellWallpaperPathTitle =>
+      'Chemin de l\'image de fond personnalisée';
 
   @override
-  String get shellWallpaperPathLabel => 'Path to .jpg / .png / .webp image';
+  String get shellWallpaperPathLabel =>
+      'Chemin vers l\'image .jpg / .png / .webp';
 
   @override
-  String get shellUsePhoto => 'Use Photo';
+  String get shellUsePhoto => 'Utiliser la photo';
 
   @override
-  String get shellMoveToRecoveryBin => 'Move to Recovery Bin';
+  String get shellMoveToRecoveryBin =>
+      'Déplacer vers la corbeille de récupération';
 
   @override
-  String get chartFallbackChart => 'Chart';
+  String get chartFallbackChart => 'Carte du ciel';
 
   @override
-  String get chartFallbackNatal => 'Natal Chart';
+  String get chartFallbackNatal => 'Thème natal';
 
   @override
-  String get chartFallbackInner => 'Inner';
+  String get chartFallbackInner => 'Intérieur';
 
   @override
-  String get featAstDownloading => 'Downloading';
+  String get featAstDownloading => 'Téléchargement';
 
   @override
-  String get featAstVerifying => 'Verifying and installing';
+  String get featAstVerifying => 'Vérification et installation';
 
   @override
   String featAstCompiled(Object date) {
-    return ' · compiled $date';
+    return ' · compilé $date';
   }
 
   @override
-  String get featAstTitle => 'Every Known Asteroid';
+  String get featAstTitle => 'Chaque astéroïde connu';
 
   @override
   String featAstInstalled(Object count, Object built) {
-    return '$count minor planets from the Minor Planet Center$built. Search any of them in a chart\'s Asteroids tab and pin it to the wheel.';
+    return '$count planètes mineures du Minor Planet Center$built. Recherchez-en n\'importe laquelle dans l\'onglet Astéroïdes d\'une carte du ciel et épinglez-la à la roue.';
   }
 
   @override
   String featAstAbout(Object mb) {
-    return 'About 1.6 million minor planets from the Minor Planet Center: TNOs, centaurs, near-Earth objects, every named asteroid. Positions are integrated under the planets\' gravity, within about an arcsecond of JPL for 1950–2050. $mb MB download.';
+    return 'Environ 1,6 million de planètes mineures du Minor Planet Center : TNO, centaures, objets géocroiseurs, chaque astéroïde nommé. Les positions sont intégrées sous la gravité des planètes, à environ une seconde d\'arc près du JPL pour 1950–2050. $mb Mo de téléchargement.';
   }
 
   @override
   String featAstPhaseLabel(Object phase) {
-    return '$phase asteroid catalogue';
+    return 'Catalogue d\'astéroïdes $phase';
   }
 
   @override
   String featPercent(int n) {
-    return '$n percent';
+    return '$n pour cent';
   }
 
   @override
   String featAstDownload(Object mb) {
-    return 'Download ($mb MB)';
+    return 'Télécharger ($mb Mo)';
   }
 
   @override
-  String get featAstRemove => 'Remove download';
+  String get featAstRemove => 'Supprimer le téléchargement';
 
   @override
   String get chartTechniquesShort => 'Techniques';
@@ -6027,32 +6131,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chartClientBadge => 'CLIENT';
 
   @override
-  String get chartDashaExplorer => 'Explorer';
+  String get chartDashaExplorer => 'Explorateur';
 
   @override
-  String get toolObsLotOfFortune => 'Lot of Fortune';
+  String get toolObsLotOfFortune => 'Part de Fortune';
 
   @override
-  String get toolObsLotOfSpirit => 'Lot of Spirit';
+  String get toolObsLotOfSpirit => 'Part d\'Esprit';
 
   @override
-  String get toolObsLotOfEros => 'Lot of Eros';
+  String get toolObsLotOfEros => 'Part d\'Éros';
 
   @override
-  String get toolObsLotOfNecessity => 'Lot of Necessity';
+  String get toolObsLotOfNecessity => 'Part de Nécessité';
 
   @override
-  String get toolObsLotOfCourage => 'Lot of Courage';
+  String get toolObsLotOfCourage => 'Part de Courage';
 
   @override
-  String get toolObsLotOfVictory => 'Lot of Victory';
+  String get toolObsLotOfVictory => 'Part de Victoire';
 
   @override
-  String get toolObsLotOfNemesis => 'Lot of Nemesis';
+  String get toolObsLotOfNemesis => 'Part de Némésis';
 
   @override
   String toolObsDisqualifications(Object count) {
-    return 'Disqualifications & Transfers ($count)';
+    return 'Disqualifications & Transferts ($count)';
   }
 
   @override
@@ -6062,22 +6166,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String toolObsHouses(Object hsys) {
-    return '$hsys houses';
+    return 'Maisons $hsys';
   }
 
   @override
   String toolObsBestElection(Object category) {
-    return 'Best election ($category)';
+    return 'Meilleure élection ($category)';
   }
 
   @override
   String toolObsAlertNote(Object lead) {
-    return 'Auto-saved from Electional Lab with $lead lead time.';
+    return 'Enregistré automatiquement depuis Electional Lab avec $lead d\'avance.';
   }
 
   @override
   String toolObsAlertSaved(Object lead) {
-    return 'Election alert saved ($lead lead).';
+    return 'Alerte d\'élection enregistrée ($lead d\'avance).';
   }
 
   @override
@@ -6085,17 +6189,17 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count candidate(s)',
+      other: '$count candidat(s)',
     );
-    return '$charts charts scanned • $_temp0';
+    return '$charts cartes scannées • $_temp0';
   }
 
   @override
-  String get toolObsPolarRegime => 'Polar regime — hours undefined';
+  String get toolObsPolarRegime => 'Régime polaire — heures indéfinies';
 
   @override
   String toolObsDayRulerSunrise(Object ruler) {
-    return 'Day ruler: $ruler • sunrise-anchored';
+    return 'Seigneur du jour : $ruler • ancré sur le lever du soleil';
   }
 
   @override
@@ -6105,134 +6209,135 @@ class AppLocalizationsFr extends AppLocalizations {
     Object eighth,
     Object twelfth,
   ) {
-    return 'Severity: $severity • 6th lord $sixth • 8th lord $eighth • 12th lord $twelfth';
+    return 'Gravité : $severity • 6e maître $sixth • 8e maître $eighth • 12e maître $twelfth';
   }
 
   @override
   String toolObsAlertsSaved(Object count) {
-    return '$count saved • lead time configurable per alert';
+    return '$count enregistré(s) • délai configurable par alerte';
   }
 
   @override
   String toolObsLeadMinutes(Object minutes) {
-    return 'lead ${minutes}m';
+    return 'délai ${minutes}m';
   }
 
   @override
   String get toolObsDecennialsSubtitle =>
-      'Valens\' 129-month periods, the Persian annual orb lord, and diurnal-arc sectors';
+      'Périodes de 129 mois de Valens, seigneur annuel de l\'orbite persique, et secteurs d\'arc diurne';
 
   @override
   String toolObsBirthHour(Object hour) {
-    return 'Birth hour: $hour';
+    return 'Heure de naissance : $hour';
   }
 
   @override
-  String get toolObsSubLordHyphen => 'Sub-lord';
+  String get toolObsSubLordHyphen => 'Sub-seigneur';
 
   @override
-  String get toolObsUnifiedEpochBrief => 'Unified Epoch Brief';
+  String get toolObsUnifiedEpochBrief => 'Brève de l\'Époque Unifiée';
 
   @override
   String get toolObsSiderealPanchangaCrossSystemAnchors =>
-      'Sidereal Panchanga + Cross-System Anchors';
+      'Panchanga sidéral + Ancres inter-systèmes';
 
   @override
   String get toolObsTithiPhase => 'Tithi / Phase';
 
   @override
-  String get toolObsJanmaActiveNakshatra => 'Janma / Active Nakshatra';
+  String get toolObsJanmaActiveNakshatra => 'Janma / Nakshatra actif';
 
   @override
-  String get toolObsVaraHoraLord => 'Vara / Hora Lord';
+  String get toolObsVaraHoraLord => 'Vara / Seigneur Hora';
 
   @override
-  String get toolObsMainGraphicalChart => 'Main Graphical Chart';
+  String get toolObsMainGraphicalChart => 'Carte graphique principale';
 
   @override
-  String get toolObsDashaTimeline => 'Dasha Timeline';
+  String get toolObsDashaTimeline => 'Chronologie Dasha';
 
   @override
-  String get toolObsZodiacalReleasing => 'Zodiacal Releasing';
+  String get toolObsZodiacalReleasing => 'Relâchement zodiacal';
 
   @override
   String get toolObsLiveChartWheelVedicSquareOverlays =>
-      'Live Chart Wheel & Vedic Square Overlays';
+      'Roue de carte en direct & Superpositions Carré Védique';
 
   @override
   String get toolObsPersistedCleanlyInsideDefaultChartSettings =>
-      'Persisted cleanly inside Default Chart Settings';
+      'Enregistré proprement dans les Paramètres de carte par défaut';
 
   @override
   String get toolObsAntisciaMirrorChords180 =>
-      'Antiscia Mirror Chords (180° − λ)';
+      'Accords miroirs d\'Antiscia (180° − λ)';
 
   @override
   String get toolObsContraAntisciaReflections360 =>
-      'Contra-Antiscia Reflections (360° − λ)';
+      'Réflexions Contra-Antiscia (360° − λ)';
 
   @override
   String get toolObsEgyptianBoundsTermsTickRing =>
-      'Egyptian Bounds / Terms Tick Ring';
+      'Anneau de graduations Bornes/Termes égyptiens';
 
   @override
   String get toolObsSpecialLagnasUpagrahaMarkers =>
-      'Special Lagnas & Upagraha Markers';
+      'Lagnas spéciaux & Marqueurs Upagraha';
 
   @override
-  String get toolObsJaiminiArudhaPadasAlUl => 'Jaimini Arudha Padas (AL / UL)';
+  String get toolObsJaiminiArudhaPadasAlUl => 'Padas Arudha Jaimini (AL / UL)';
 
   @override
   String get toolObsMasterAlmutenHighlightRing =>
-      'Master / Almuten Highlight Ring';
+      'Anneau de surbrillance Maître / Almuten';
 
   @override
   String get toolObsEssentialDignitiesBoundsSect =>
-      'Essential Dignities, Bounds & Sect';
+      'Dignités essentielles, Bornes & Secte';
 
   @override
-  String get toolObsPlanet => 'Planet';
+  String get toolObsPlanet => 'Planète';
 
   @override
-  String get toolObsPeregrine => 'Peregrine';
+  String get toolObsPeregrine => 'Pérégrin';
 
   @override
-  String get toolObsBoundsConvention => 'Bounds Convention';
+  String get toolObsBoundsConvention => 'Convention des Bornes';
 
   @override
   String get toolObsMasterOfTheNativityOikodespotesAlmutenFiguri =>
-      'Master of the Nativity (Oikodespotes / Almuten Figuris / Kurios)';
+      'Maître de la Nativité (Oikodespotes / Almuten Figuris / Kurios)';
 
   @override
   String get toolObsModernOuterCoRulersOptedInUranusNeptunePluto =>
-      'Modern outer co-rulers opted in (Uranus/Neptune/Pluto) — Sun is never Master';
+      'Co-seigneurs extérieurs modernes activés (Uranus/Neptune/Pluton) — le Soleil n\'est jamais Maître';
 
   @override
   String get toolObsClassicalStewardSelectionSunIsNeverMasterOfT =>
-      'Classical steward selection — Sun is never Master of the Nativity';
+      'Sélection classique de l\'intendant — le Soleil n\'est jamais Maître de la Nativité';
 
   @override
-  String get toolObsPorphyryAntiochus => 'Porphyry / Antiochus';
+  String get toolObsPorphyryAntiochus => 'Porphyre / Antioche';
 
   @override
   String get toolObsValensBound => 'Valens Bound';
 
   @override
   String get toolObsStrict5PlanetRuleExcludeSunMoon =>
-      'Strict 5-Planet Rule (Exclude Sun & Moon)';
+      'Règle stricte des 5 planètes (Exclure Soleil et Lune)';
 
   @override
-  String get toolObsAllowModernOuters => 'Allow Modern Outers (♅ ♆ ♇)';
+  String get toolObsAllowModernOuters =>
+      'Autoriser les modernes extérieures (♅ ♆ ♇)';
 
   @override
   String get toolObsModernOuterCoRulersEnabledUranusNeptunePluto =>
-      'Modern outer co-rulers enabled (Uranus/Neptune/Pluto)';
+      'Co-maîtres modernes extérieurs activés (Uranus/Neptune/Pluton)';
 
   @override
-  String get toolObsMasterOfTheNativity => 'Master of the Nativity';
+  String get toolObsMasterOfTheNativity => 'Maître de la Nativité';
 
   @override
-  String get toolObsPredominatorEpikratetor => 'Predominator (Epikratetor)';
+  String get toolObsPredominatorEpikratetor => 'Prédominateur (Epikratetor)';
 
   @override
   String get toolObsOikodespotesBound => 'Oikodespotes / Bound';
@@ -6241,10 +6346,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolObsFirmicusIv19Dominus => 'Firmicus IV.19 Dominus';
 
   @override
-  String get toolObsKuriosCaptain => 'Kurios (Captain)';
+  String get toolObsKuriosCaptain => 'Kurios (Capitaine)';
 
   @override
-  String get toolObsAlmutenFigurisWinner => 'Almuten Figuris Winner';
+  String get toolObsAlmutenFigurisWinner => 'Vainqueur Almuten Figuris';
 
   @override
   String get toolObsAntiscia180ContraAntiscia360 =>
@@ -6252,14 +6357,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get toolObsSolsticeAxisMirrorsDeclinationalParallels =>
-      'Solstice axis mirrors & declinational parallels';
+      'Miroirs de l\'axe des solstices & parallèles déclinationnels';
 
   @override
   String get toolObsComputesAntisciaMirrorsContraAntisciaCloseOr =>
-      'Computes Antiscia mirrors, Contra-Antiscia & close orb contacts natively.';
+      'Calcule les miroirs d\'Antiscia, les Contra-Antiscia et les contacts d\'orbe rapprochés nativement.';
 
   @override
-  String get toolObsBody => 'Body';
+  String get toolObsBody => 'Corps';
 
   @override
   String get toolObsLongitude => 'Longitude';
@@ -6271,1283 +6376,1304 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolObsContraAntiscion => 'Contra-Antiscion';
 
   @override
-  String get toolObsBodyA => 'Body A';
+  String get toolObsBodyA => 'Corps A';
 
   @override
-  String get toolObsKind => 'Kind';
+  String get toolObsKind => 'Type';
 
   @override
-  String get toolObsBodyB => 'Body B';
+  String get toolObsBodyB => 'Corps B';
 
   @override
-  String get toolObsOrb => 'Orb';
+  String get toolObsOrb => 'Orbe';
 
   @override
   String get toolObsZodiacalReleasingHellenisticTimeLords =>
-      'Zodiacal Releasing (Hellenistic Time-Lords)';
+      'Relâchement zodiacal (Seigneurs du temps hellénistiques)';
 
   @override
   String get toolObsOpensHellenisticL1L8ZodiacalReleasingWithLoo =>
-      'Opens Hellenistic L1–L8 Zodiacal Releasing with Loosing of the Bond detection.';
+      'Ouvre le Relâchement zodiacal hellénistique L1–L8 avec détection de la Rupture du lien.';
 
   @override
-  String get toolObsLoosingOfBond => 'Loosing of Bond';
+  String get toolObsLoosingOfBond => 'Rupture du lien';
 
   @override
   String get toolObsAnnualProfectionsPersianFirdaria =>
-      'Annual Profections & Persian Firdaria';
+      'Profections annuelles & Firdaria perses';
 
   @override
-  String get toolObsProfectedHouseSign => 'Profected House / Sign';
+  String get toolObsProfectedHouseSign => 'Maison / Signe profectionné';
 
   @override
-  String get toolObsLordOfTheYear => 'Lord of the Year';
+  String get toolObsLordOfTheYear => 'Seigneur de l\'Année';
 
   @override
-  String get toolObsActiveFirdariaMajor => 'Active Firdaria Major';
+  String get toolObsActiveFirdariaMajor => 'Firdaria Majeur active';
 
   @override
-  String get toolObsMajor => 'Major';
+  String get toolObsMajor => 'Majeur';
 
   @override
-  String get toolObsStartAge => 'Start Age';
+  String get toolObsStartAge => 'Âge de début';
 
   @override
-  String get toolObsEndAge => 'End Age';
+  String get toolObsEndAge => 'Âge de fin';
 
   @override
   String get toolObsPrimaryDirectionsDistributionsThroughBounds =>
-      'Primary Directions & Distributions Through Bounds';
+      'Directions primaires & Distributions par les termes';
 
   @override
-  String get toolObsSignificator => 'Significator';
+  String get toolObsSignificator => 'Significateur';
 
   @override
   String get toolObsAspect => 'Aspect';
 
   @override
-  String get toolObsPromissor => 'Promissor';
+  String get toolObsPromissor => 'Prometteur';
 
   @override
   String get toolObsArc => 'Arc';
 
   @override
-  String get toolObsAge => 'Age';
+  String get toolObsAge => 'Âge';
 
   @override
   String get toolObsObliqueAscensionDescensionPrimaryDirectionsP =>
-      'Oblique ascension / descension Primary Directions (Ptolemy, Naibod, Placidus).';
+      'Ascension / Descension oblique Directions primaires (Ptolémée, Naibod, Placide).';
 
   @override
-  String get toolObsBoundLord => 'Bound Lord';
+  String get toolObsBoundLord => 'Seigneur du terme';
 
   @override
-  String get toolObsAges => 'Ages';
+  String get toolObsAges => 'Âges';
 
   @override
   String get toolObsAddeyHarmonicsLocalSpaceAzimuths90Dial =>
-      'Addey Harmonics, Local Space Azimuths & 90° Dial';
+      'Harmonies d\'Addey, Azimuts de l\'espace local & cadran 90°';
 
   @override
-  String get toolObsHarmonic => 'Harmonic';
+  String get toolObsHarmonic => 'Harmonique';
 
   @override
-  String get toolObsStrengthSN => 'Strength S(n)';
+  String get toolObsStrengthSN => 'Force S(n)';
 
   @override
-  String get toolObsAzimuth => 'Azimuth';
+  String get toolObsAzimuth => 'Azimut';
 
   @override
   String get toolObsAltitude => 'Altitude';
 
   @override
-  String get toolObsCardinalBearing => 'Cardinal Bearing';
+  String get toolObsCardinalBearing => 'Roulement cardinal';
 
   @override
-  String get toolObsEntry => 'Entry';
+  String get toolObsEntry => 'Entrée';
 
   @override
-  String get toolObs90Dial => '90° Dial';
+  String get toolObs90Dial => 'Cadran 90°';
 
   @override
-  String get toolObsModulusAxis => 'Modulus / Axis';
+  String get toolObsModulusAxis => 'Module / Axe';
 
   @override
   String get toolObsComputesH1H12HarmonicResonanceTopocentricHor =>
-      'Computes H1–H12 harmonic resonance, topocentric horizon azimuths & Uranian 90° dial midpoints natively.';
+      'Calcule la résonance harmonique H1–H12, les azimuts de l\'horizon topocentrique et les points médians du cadran 90° uranien nativement.';
 
   @override
   String get toolObsUnavailableForThisChartMoment =>
-      'Unavailable for this chart moment.';
+      'Indisponible pour ce moment de thème.';
 
   @override
-  String get toolObsEpochUtc => 'Epoch (UTC)';
+  String get toolObsEpochUtc => 'Époque (UTC)';
 
   @override
-  String get toolObsDignity => 'Dignity';
+  String get toolObsDignity => 'Dignité';
 
   @override
   String get toolObsNoReturnFoundInTheSearchWindow =>
-      'No return found in the search window.';
+      'Aucun retour trouvé dans la fenêtre de recherche.';
 
   @override
   String get toolObsExplicitReturnInstantNotApproximate =>
-      'Explicit return instant (not approximate)';
+      'Instant de retour explicite (non approximatif)';
 
   @override
-  String get toolObsReturnUtc => 'Return UTC';
+  String get toolObsReturnUtc => 'Retour UTC';
 
   @override
-  String get toolObsNatalTarget => 'Natal Target';
+  String get toolObsNatalTarget => 'Cible natale';
 
   @override
   String get toolObsSecondaryProgressionDayForAYear =>
-      'Secondary Progression (day-for-a-year)';
+      'Progression secondaire (un jour pour un an)';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneYearOfLife =>
-      'One ephemeris day after birth maps to one year of life';
+      'Un jour d\'éphéméride après la naissance correspond à un an de vie';
 
   @override
   String get toolObsTertiaryProgressionDayForAMonth =>
-      'Tertiary Progression (day-for-a-month)';
+      'Progression tertiaire (un jour pour un mois)';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneSiderealMo =>
-      'One ephemeris day after birth maps to one sidereal month of life';
+      'Un jour d\'éphéméride après la naissance correspond à un mois sidéral de vie';
 
   @override
   String get toolObsMinorProgressionMonthForAYear =>
-      'Minor Progression (month-for-a-year)';
+      'Progression mineure (un mois pour un an)';
 
   @override
   String get toolObsOneSiderealMonthAfterBirthMapsToOneYearOfLif =>
-      'One sidereal month after birth maps to one year of life';
+      'Un mois sidéral après la naissance correspond à un an de vie';
 
   @override
-  String get toolObsSolarArcDirections => 'Solar Arc Directions';
+  String get toolObsSolarArcDirections => 'Directions d\'arc solaire';
 
   @override
   String get toolObsArcOfTheProgressedSunAppliedToEveryBody =>
-      'Arc of the progressed Sun applied to every body';
+      'Arc du Soleil progressé appliqué à chaque corps';
 
   @override
-  String get toolObsSolarReturn => 'Solar Return';
+  String get toolObsSolarReturn => 'Révolution solaire';
 
   @override
-  String get toolObsLunarReturn => 'Lunar Return';
+  String get toolObsLunarReturn => 'Révolution lunaire';
 
   @override
   String get toolObsElectionalSearchFitnessRankedWindows =>
-      'Electional Search — Fitness-Ranked Windows';
+      'Recherche élective — Fenêtres classées par aptitude';
 
   @override
   String get toolObsNoWindowClearedThe55100ThresholdShowingBestA =>
-      'No window cleared the 55/100 threshold — showing best available instead';
+      'Aucune fenêtre n\'a dépassé le seuil 55/100 — affichage de la meilleure disponible à la place';
 
   @override
   String get toolObsNoCandidateScoredAboveTheThresholdWidenTheDa =>
-      'No candidate scored above the threshold. Widen the date range, lower the score threshold, or relax the void-of-course veto in the CLI.';
+      'Aucun candidat n\'a obtenu un score supérieur au seuil. Élargissez la plage de dates, abaissez le seuil de score ou assouplissez le veto de cours vide dans la CLI.';
 
   @override
-  String get toolObsGrade => 'Grade';
+  String get toolObsGrade => 'Note';
 
   @override
-  String get toolObsDayRuler => 'Day Ruler';
+  String get toolObsDayRuler => 'Maître du jour';
 
   @override
-  String get toolObsHourRuler => 'Hour Ruler';
+  String get toolObsHourRuler => 'Maître de l\'heure';
 
   @override
-  String get toolObsMoon => 'Moon';
+  String get toolObsMoon => 'Lune';
 
   @override
   String get toolObsPhase => 'Phase';
 
   @override
-  String get toolObsAlert2hBeforeBest => 'Alert 2h before best';
+  String get toolObsAlert2hBeforeBest => 'Alerte 2h avant le meilleur';
 
   @override
-  String get toolObsAlert1hBefore => 'Alert 1h before';
+  String get toolObsAlert1hBefore => 'Alerte 1h avant';
 
   @override
-  String get toolObsAlert1DayBefore => 'Alert 1 day before';
+  String get toolObsAlert1DayBefore => 'Alerte 1 jour avant';
 
   @override
-  String get toolObsUnequalPlanetaryHours => 'Unequal Planetary Hours';
+  String get toolObsUnequalPlanetaryHours => 'Heures planétaires inégales';
 
   @override
   String get toolObsPlanetaryHoursAreUndefinedAtThisLatitudeDate =>
-      'Planetary hours are undefined at this latitude/date (Sun does not rise or set).';
+      'Les heures planétaires sont indéfinies à cette latitude/date (le Soleil ne se lève ni ne se couche).';
 
   @override
-  String get toolObsDayNight => 'Day/Night';
+  String get toolObsDayNight => 'Jour/Nuit';
 
   @override
-  String get toolObsRuler => 'Ruler';
+  String get toolObsRuler => 'Maître';
 
   @override
-  String get toolObsStartUtc => 'Start UTC';
+  String get toolObsStartUtc => 'Début UTC';
 
   @override
-  String get toolObsEndUtc => 'End UTC';
+  String get toolObsEndUtc => 'Fin UTC';
 
   @override
-  String get toolObsDay => 'Day';
+  String get toolObsDay => 'Jour';
 
   @override
-  String get toolObsNight => 'Night';
+  String get toolObsNight => 'Nuit';
 
   @override
-  String get toolObsMundaneCycles => 'Mundane Cycles';
+  String get toolObsMundaneCycles => 'Cycles mondiaux';
 
   @override
-  String get toolObsYear => 'Year';
+  String get toolObsYear => 'Année';
 
   @override
   String get toolObsIngressUtc => 'Ingress UTC';
 
   @override
-  String get toolObsIngressSign => 'Ingress Sign';
+  String get toolObsIngressSign => 'Signe d\'ingress';
 
   @override
   String get toolObsCycle => 'Cycle';
 
   @override
-  String get toolObsTrigonShift => 'Trigon Shift';
+  String get toolObsTrigonShift => 'Déplacement du trigone';
 
   @override
   String get toolObsNoAriesIngressOrJupiterSaturnConjunctionInsi =>
-      'No Aries ingress or Jupiter–Saturn conjunction inside the searched window.';
+      'Aucun ingress du Bélier ou conjonction Jupiter–Saturne dans la fenêtre de recherche.';
 
   @override
-  String get toolObsDecumbitureCrisisDays => 'Decumbiture — Crisis Days';
+  String get toolObsDecumbitureCrisisDays => 'Décumbiture — Jours de crise';
 
   @override
   String get toolObsNoDecumbitureReportForThisMoment =>
-      'No decumbiture report for this moment';
+      'Aucun rapport de décumbiture pour ce moment';
 
   @override
   String get toolObsCastAChartToReadTheIllnessSignificatorsAndTh =>
-      'Cast a chart to read the illness significators and the septenary crisis days.';
+      'Établissez un thème pour lire les significateurs de la maladie et les jours de crise septénaires.';
 
   @override
-  String get toolObsSavedElectionAlerts => 'Saved Election Alerts';
+  String get toolObsSavedElectionAlerts => 'Alertes d\'élection enregistrées';
 
   @override
   String get toolObsSaveACandidateAboveOrUseParabolaElectionsAle =>
-      'Save a candidate above, or use `parabola elections alert-set` from the CLI.';
+      'Enregistrez un candidat ci-dessus, ou utilisez `parabola elections alert-set` depuis la CLI.';
 
   @override
-  String get toolObsDeleteAlert => 'Delete alert';
+  String get toolObsDeleteAlert => 'Supprimer l\'alerte';
 
   @override
   String get toolObsDecennialsLordOfTheOrbGauquelinSectors =>
-      'Decennials, Lord of the Orb & Gauquelin Sectors';
+      'Décennies, Maître de l\'Orbe & Secteurs de Gauquelin';
 
   @override
-  String get toolObsDecennialLordNow => 'Decennial lord now';
+  String get toolObsDecennialLordNow => 'Maître décennal actuel';
 
   @override
-  String get toolObsLordOfTheOrbThisYear => 'Lord of the orb this year';
+  String get toolObsLordOfTheOrbThisYear => 'Maître de l\'orbe cette année';
 
   @override
-  String get toolObsSector => 'Sector';
+  String get toolObsSector => 'Secteur';
 
   @override
-  String get toolObsPlusZone => 'Plus zone';
+  String get toolObsPlusZone => 'Zone plus';
 
   @override
-  String get setCdFilterHouses => 'Filter 22 house systems...';
+  String get setCdFilterHouses => 'Filtrer 22 systèmes de maisons...';
 
   @override
   String get setCdFilterAyanamsas =>
-      'Filter ayanamsas (Lahiri, Fagan, Rohini...)';
+      'Filtrer les ayanamsas (Lahiri, Fagan, Rohini...)';
 
   @override
-  String get setCdCustomBodySet => 'Custom Celestial Body Set';
+  String get setCdCustomBodySet => 'Jeu de corps célestes personnalisé';
 
   @override
-  String get setCdApply => 'Apply';
+  String get setCdApply => 'Appliquer';
 
   @override
-  String get setCdTitle => 'DEFAULT CHART SETTINGS';
+  String get setCdTitle => 'PARAMÈTRES PAR DÉFAUT DU THÈME';
 
   @override
-  String get setCdReset => 'Reset';
+  String get setCdReset => 'Réinitialiser';
 
   @override
-  String get setCdTagClockwise => 'Clockwise';
+  String get setCdTagClockwise => 'Sens horaire';
 
   @override
-  String get setCdTagDeclinations => 'Declinations';
+  String get setCdTagDeclinations => 'Déclinaisons';
 
   @override
   String get setCdFilterOptions =>
-      'Filter 35+ chart options (e.g. harmonic, uranian, bounds, clockwise)...';
+      'Filtrer 35+ options de thème (ex. harmonique, uranien, termes, sens horaire)...';
 
   @override
-  String get setCdClearSearch => 'Clear search';
+  String get setCdClearSearch => 'Effacer la recherche';
 
   @override
-  String get setCdSecHouses => '1. HOUSES & ZODIAC SYSTEM';
+  String get setCdSecHouses => '1. MAISONS ET SYSTÈME DU ZODIAQUE';
 
   @override
-  String get setCdHouseSystem => 'House System (22 Systems)';
+  String get setCdHouseSystem => 'Système de maisons (22 systèmes)';
 
   @override
-  String get setCdZodiacMode => 'Zodiac Mode';
+  String get setCdZodiacMode => 'Mode zodiaque';
 
   @override
   String get setCdTropical => 'Tropical';
 
   @override
-  String get setCdSidereal => 'Sidereal';
+  String get setCdSidereal => 'Sidéreal';
 
   @override
-  String get setCdDraconic => 'Draconic (0°♈ = Node)';
+  String get setCdDraconic => 'Draconique (0°♈ = Node)';
 
   @override
-  String get setCdCustomOffset => 'Custom Offset °';
+  String get setCdCustomOffset => 'Décalage personnalisé °';
 
   @override
-  String get setCdActualSky => 'Actual sky';
+  String get setCdActualSky => 'Ciel réel';
 
   @override
-  String get setCdAyanamsa => 'Ayanamsa (47 Built-in Choices)';
+  String get setCdAyanamsa => 'Ayanamsa (47 choix intégrés)';
 
   @override
-  String get setCdPrecessionPreset => 'Precession & Reference Frame Preset';
+  String get setCdPrecessionPreset =>
+      'Précession et cadre de référence par défaut';
 
   @override
-  String get setCdSecFrame => '2. ASTRONOMICAL FRAME & ODD MECHANICS';
+  String get setCdSecFrame => '2. CADRE ASTRONOMIQUE ET MÉCANIQUE PARTICULIÈRE';
 
   @override
-  String get setCdObserverCenter => 'Observer Coordinate Center';
+  String get setCdObserverCenter => 'Centre de coordonnées de l\'observateur';
 
   @override
-  String get setCdGeocentric => 'Geocentric';
+  String get setCdGeocentric => 'Géocentrique';
 
   @override
-  String get setCdTopocentric => 'Topocentric (Surface)';
+  String get setCdTopocentric => 'Topocentrique (Surface)';
 
   @override
-  String get setCdHeliocentric => 'Heliocentric (Sun Center)';
+  String get setCdHeliocentric => 'Héliocentrique (Centre du Soleil)';
 
   @override
-  String get setCdBarycentric => 'Solar Barycentric';
+  String get setCdBarycentric => 'Barycentrique solaire';
 
   @override
-  String get setCdPositionCalc => 'Position Calculation & Plane';
+  String get setCdPositionCalc => 'Calcul de position et plan';
 
   @override
-  String get setCdApparent => 'Apparent (Light-Time + Aberr)';
+  String get setCdApparent => 'Apparent (Temps de lumière + Aberration)';
 
   @override
-  String get setCdTrueGeometric => 'True Geometric (SEFLG_TRUEPOS)';
+  String get setCdTrueGeometric => 'Géométrique réel (SEFLG_TRUEPOS)';
 
   @override
-  String get setCdAstrometric => 'Astrometric J2000-style';
+  String get setCdAstrometric => 'Astrométrique style J2000';
 
   @override
-  String get setCdEclipticLon => 'Ecliptic Longitude';
+  String get setCdEclipticLon => 'Longitude écliptique';
 
   @override
-  String get setCdEquatorialRa => 'Equatorial Right Ascension';
+  String get setCdEquatorialRa => 'Ascension droite équatoriale';
 
   @override
-  String get setCdDecreaseHarmonic => 'Decrease harmonic number';
+  String get setCdDecreaseHarmonic => 'Diminuer le numéro harmonique';
 
   @override
-  String get setCdIncreaseHarmonic => 'Increase harmonic number';
+  String get setCdIncreaseHarmonic => 'Augmenter le numéro harmonique';
 
   @override
-  String get setCdNutation => 'Include Nutation (True Equinox)';
+  String get setCdNutation => 'Inclure la nutation (Équinoxe vrai)';
 
   @override
-  String get setCdNutationSub => 'Disable for Mean Equinox (SEFLG_NONUT)';
+  String get setCdNutationSub =>
+      'Désactiver pour l\'équinoxe moyen (SEFLG_NONUT)';
 
   @override
-  String get setCdLunarParallax => 'Topocentric Lunar Parallax';
+  String get setCdLunarParallax => 'Parallaxe lunaire topocentrique';
 
   @override
   String get setCdLunarParallaxSub =>
-      'Adjust Moon longitude for surface parallax (Jyotish/Observatory)';
+      'Ajuster la longitude de la Lune pour la parallaxe de surface (Jyotish/Observatoire)';
 
   @override
-  String get setCdBodyCollection => 'Default Body Collection';
+  String get setCdBodyCollection => 'Collection d\'astres par défaut';
 
   @override
-  String get setCdBodiesStandard => 'Standard (Sun–Pluto + Chiron)';
+  String get setCdBodiesStandard => 'Standard (Soleil–Pluton + Chiron)';
 
   @override
-  String get setCdBodiesClassical => 'Classical 7 Only';
+  String get setCdBodiesClassical => 'Classique 7 uniquement';
 
   @override
-  String get setCdBodiesModern => 'Modern + 4 Asteroids';
+  String get setCdBodiesModern => 'Moderne + 4 astéroïdes';
 
   @override
-  String get setCdBodiesUranian => 'Uranian (8 Hamburg TNPs)';
+  String get setCdBodiesUranian => 'Uranien (8 TNP de Hambourg)';
 
   @override
-  String get setCdBodiesMax => 'Maximalist (28 Points)';
+  String get setCdBodiesMax => 'Maximaliste (28 points)';
 
   @override
-  String get setCdBodiesCustom => 'Custom Checklist...';
+  String get setCdBodiesCustom => 'Liste de contrôle personnalisée...';
 
   @override
-  String get setCdNodesLilith => 'Lunar Nodes & Black Moon Lilith Flavor';
+  String get setCdNodesLilith => 'Variante Nodes lunaires et Lune Noire Lilith';
 
   @override
-  String get setCdTrueNode => 'True Node';
+  String get setCdTrueNode => 'Node vrai';
 
   @override
-  String get setCdMeanNode => 'Mean Node';
+  String get setCdMeanNode => 'Node moyen';
 
   @override
-  String get setCdNoLilith => 'No Lilith';
+  String get setCdNoLilith => 'Sans Lilith';
 
   @override
-  String get setCdMeanLilith => 'Mean Lilith';
+  String get setCdMeanLilith => 'Lilith moyenne';
 
   @override
-  String get setCdTrueLilith => 'True/Osc. Lilith';
+  String get setCdTrueLilith => 'Lilith vraie/osc.';
 
   @override
-  String get setCdInterpLilith => 'Interp. Lilith';
+  String get setCdInterpLilith => 'Lilith interpolée';
 
   @override
-  String get setCdMidpoints => 'Midpoints';
+  String get setCdMidpoints => 'Points médians';
 
   @override
-  String get setCdAdd => 'Add';
+  String get setCdAdd => 'Ajouter';
 
   @override
-  String get setCdSouthNode => 'Include South Node (Ketu ☋)';
+  String get setCdSouthNode => 'Inclure le Node sud (Ketu ☋)';
 
   @override
   String get setCdMajorAsteroids =>
-      'Include Major Asteroids (Ceres, Pallas, Juno, Vesta)';
+      'Inclure les astéroïdes majeurs (Cérès, Pallas, Junon, Vesta)';
 
   @override
-  String get setCdPholus => 'Include Centaur Pholus (Φ)';
+  String get setCdPholus => 'Inclure le centaure Pholus (Φ)';
 
   @override
-  String get setCdSelena => 'Include White Moon Selena (☾)';
+  String get setCdSelena => 'Inclure la Lune blanche Selena (☾)';
 
   @override
   String get setCdTnps =>
-      'Include All 8 Hamburg School TNPs (Cupido..Poseidon)';
+      'Inclure les 8 TNPs de l\'école de Hambourg (Cupido..Poseidon)';
 
   @override
   String get setCdAsteroidRim =>
-      'Show NASA 300-Asteroid Rim Overlay by Default';
+      'Afficher la superposition de la ceinture d\'astéroïdes NASA 300 par défaut';
 
   @override
   String get setCdAsteroidRimSub =>
-      'Computes minor planet positions from NAIF codes_300ast_20100725.';
+      'Calcule les positions des planètes mineures à partir des codes NAIF_300ast_20100725.';
 
   @override
-  String get setCdAsteroidTier => 'NASA 300-Asteroid Tier';
+  String get setCdAsteroidTier => 'Niveau astéroïdes NASA 300';
 
   @override
-  String get setCdTierGoddess => 'Goddess 4';
+  String get setCdTierGoddess => 'Déesse 4';
 
   @override
-  String get setCdTierClassic => 'Classic 16';
+  String get setCdTierClassic => 'Classique 16';
 
   @override
-  String get setCdTierExtended => 'Extended 50';
+  String get setCdTierExtended => 'Étendu 50';
 
   @override
-  String get setCdTierAll => 'All 300';
+  String get setCdTierAll => 'Tous 300';
 
   @override
-  String get setCdAsteroidOrb => 'Asteroid Orb';
+  String get setCdAsteroidOrb => 'Orbe des astéroïdes';
 
   @override
-  String get setCdAsteroidConjOnly => 'Conjunctions Only for Rim Asteroids';
+  String get setCdAsteroidConjOnly =>
+      'Conjonctions uniquement pour les astéroïdes de la ceinture';
 
   @override
-  String get setCdSecAspects => '4. ASPECTS, ORBS & DECLINATIONS';
+  String get setCdSecAspects => '4. ASPECTS, ORBES ET DÉCLINAISONS';
 
   @override
-  String get setCdAspectSet => 'Aspect Tradition Set';
+  String get setCdAspectSet => 'Jeu de traditions d\'aspects';
 
   @override
-  String get setCdAspPtolemaic => 'Ptolemaic (5 Major)';
+  String get setCdAspPtolemaic => 'Ptolémaïque (5 majeurs)';
 
   @override
-  String get setCdAspStandard => 'Standard (+ Quincunx)';
+  String get setCdAspStandard => 'Standard (+ Quinconce)';
 
   @override
-  String get setCdAspModern => 'Modern (+ 30°/45°/135°)';
+  String get setCdAspModern => 'Moderne (+ 30°/45°/135°)';
 
   @override
-  String get setCdAspKepler => 'Kepler Harmonics (Q/S/N/D)';
+  String get setCdAspKepler => 'Harmoniques de Kepler (Q/S/N/D)';
 
   @override
-  String get setCdAspWholeSign => 'Whole-Sign Hellenistic';
+  String get setCdAspWholeSign => 'Hellenistique maisons entières';
 
   @override
-  String get setCdAspUranian => 'Uranian Hard (8th Harmonic)';
+  String get setCdAspUranian => 'Uranien dur (8e harmonique)';
 
   @override
-  String get setCdOrbProfile => 'Orb Tolerance Profile';
+  String get setCdOrbProfile => 'Profil de tolérance d\'orbe';
 
   @override
   String get setCdOrbStandard => 'Standard';
 
   @override
-  String get setCdOrbTight => 'Tight (0.6×)';
+  String get setCdOrbTight => 'Serré (0,6×)';
 
   @override
-  String get setCdOrbWide => 'Wide (1.35×)';
+  String get setCdOrbWide => 'Large (1,35×)';
 
   @override
-  String get setCdOrbLuminary => 'Luminary Boost (+2°)';
+  String get setCdOrbLuminary => 'Boost luminaire (+2°)';
 
   @override
-  String get setCdOrbMoiety => 'Classical Moiety (Planetary Orbs)';
+  String get setCdOrbMoiety => 'Moitié classique (Orbes planétaires)';
 
   @override
-  String get setCdOrbHellenistic => 'Hellenistic Flat 3°';
+  String get setCdOrbHellenistic => 'Hellenistique plat 3°';
 
   @override
-  String get setCdOrbUranian => 'Uranian Flat 1.5°';
+  String get setCdOrbUranian => 'Uranien plat 1,5°';
 
   @override
-  String get setCdOrbCustom => 'Custom Scale';
+  String get setCdOrbCustom => 'Échelle personnalisée';
 
   @override
-  String get setCdApplyingOnly => 'Applying Aspects Only';
+  String get setCdApplyingOnly => 'Aspects appliquants uniquement';
 
   @override
   String get setCdApplyingOnlySub =>
-      'Hide separating aspects in list & analysis';
+      'Masquer les aspects séparants dans la liste et l\'analyse';
 
   @override
   String get setCdParallels =>
-      'Include Parallel & Contra-Parallel (Declination)';
+      'Inclure le parallèle et le contra-parallèle (Déclinaison)';
 
   @override
-  String get setCdSecDoctrines => '5. TRADITIONAL DOCTRINES & TIME-LORDS';
+  String get setCdSecDoctrines =>
+      '5. DOCTRINES TRADITIONNELLES ET SEIGNEURS DU TEMPS';
 
   @override
-  String get setCdLotsSect => 'Hermetic Lots Sect Rule';
+  String get setCdLotsSect => 'Règle de secte des Lots hermétiques';
 
   @override
-  String get setCdLotsDayNight => 'Day / Night Reverse (Valens)';
+  String get setCdLotsDayNight => 'Jour / Nuit inversé (Valens)';
 
   @override
-  String get setCdLotsAlwaysDay => 'Always Day Formula (Ptolemy)';
+  String get setCdLotsAlwaysDay => 'Formule toujours jour (Ptolémée)';
 
   @override
-  String get setCdLotsAlwaysNight => 'Always Night Formula';
+  String get setCdLotsAlwaysNight => 'Formule toujours nuit';
 
   @override
-  String get setCdSectBoundary => 'Sect Day / Night Boundary';
+  String get setCdSectBoundary => 'Limite de secte Jour / Nuit';
 
   @override
-  String get setCdSectHorizon => 'True Horizon (ASC/DSC)';
+  String get setCdSectHorizon => 'Vrai horizon (ASC/DSC)';
 
   @override
-  String get setCdSectCivil => 'Civil Twilight (-6°)';
+  String get setCdSectCivil => 'Crépuscule civil (-6°)';
 
   @override
-  String get setCdSectWholeSign => 'Whole-Sign 7H–12H Above';
+  String get setCdSectWholeSign => 'Maisons entières 7H–12H au-dessus';
 
   @override
   String get setCdDignitiesFirdaria =>
-      'Planetary Dignities & Night Firdaria Rule';
+      'Dignités planétaires & règle de la Firdaria nocturne';
 
   @override
-  String get setCdRulersTraditional => 'Traditional Rulers (7)';
+  String get setCdRulersTraditional => 'Maîtres traditionnels (7)';
 
   @override
-  String get setCdRulersModern => 'Modern Outers First';
+  String get setCdRulersModern => 'Planètes modernes d\'abord';
 
   @override
-  String get setCdRulersBoth => 'Co-Rulership (Both)';
+  String get setCdRulersBoth => 'Co-maîtrise (Les deux)';
 
   @override
-  String get setCdFirdariaAbuMashar => 'Firdaria: Abu Ma\'shar Nodes';
+  String get setCdFirdariaAbuMashar => 'Firdaria : Nœuds d\'Abu Ma\'shar';
 
   @override
-  String get setCdFirdariaBonatti => 'Firdaria: Bonatti Variant';
+  String get setCdFirdariaBonatti => 'Firdaria : Variante de Bonatti';
 
   @override
-  String get setCdDashaYear => 'Vedic Dasha System & Year Length Basis';
+  String get setCdDashaYear =>
+      'Système de Dasha védique & base de durée d\'année';
 
   @override
-  String get setCdVimshottari => 'Vimshottari (120y)';
+  String get setCdVimshottari => 'Vimshottari (120 ans)';
 
   @override
-  String get setCdYogini => 'Yogini (36y)';
+  String get setCdYogini => 'Yogini (36 ans)';
 
   @override
-  String get setCdYearSolar => '365.2422d Solar';
+  String get setCdYearSolar => '365,2422j Solaire';
 
   @override
-  String get setCdYearJulian => '365.25d Julian';
+  String get setCdYearJulian => '365,25j Julien';
 
   @override
-  String get setCdYearSidereal => '365.2564d Sidereal';
+  String get setCdYearSidereal => '365,2564j Sidéral';
 
   @override
-  String get setCdYearSavana => '360d Savana';
+  String get setCdYearSavana => '360j Savana';
 
   @override
   String get setCdModernMaster =>
-      'Allow modern outer planets as Master of the Nativity';
+      'Autoriser les planètes extérieures modernes comme Maître de la Nativité';
 
   @override
   String get setCdModernMasterSub =>
-      'Off by default (traditional). Allows Uranus, Neptune, and Pluto as co-rulers in Almuten, Oikodespotes, and Kurios. The Sun can never be Master.';
+      'Désactivé par défaut (traditionnel). Autorise Uranus, Neptune et Pluton comme co-maîtres en Almuten, Oikodespotes et Kurios. Le Soleil ne peut jamais être Maître.';
 
   @override
   String get setCdReadDashas =>
-      'Read Knowledgebase: Vimshottari & Yogini Dashas';
+      'Lire la Base de connaissances : Dashas Vimshottari & Yogini';
 
   @override
-  String get setCdSecWheel => '6. WHEEL GEOMETRY & VISUAL QUIRKS';
+  String get setCdSecWheel =>
+      '6. GÉOMÉTRIE DE LA ROUE & PARTICULARITÉS VISUELLES';
 
   @override
-  String get setCdLayoutStyle => 'Chart Layout Style';
+  String get setCdLayoutStyle => 'Style de disposition du thème';
 
   @override
-  String get setCdLayoutWheel => 'Circular Wheel';
+  String get setCdLayoutWheel => 'Roue circulaire';
 
   @override
-  String get setCdLayoutNorth => 'North Indian Square';
+  String get setCdLayoutNorth => 'Carré nord-indien';
 
   @override
-  String get setCdLayoutSouth => 'South Indian 4×4';
+  String get setCdLayoutSouth => 'Sud-indien 4×4';
 
   @override
-  String get setCdVedicSymbols => 'Vedic Planet Symbols';
+  String get setCdVedicSymbols => 'Symboles planétaires védiques';
 
   @override
-  String get setCdVedicAbbr => 'Jyotish Codes (Su, Mo)';
+  String get setCdVedicAbbr => 'Codes Jyotish (Su, Mo)';
 
   @override
-  String get setCdWesternGlyphs => 'Western Symbols (☉, ☽)';
+  String get setCdWesternGlyphs => 'Symboles occidentaux (☉, ☽)';
 
   @override
-  String get setCdBothGlyphs => 'Both (☉Su, ☽Mo)';
+  String get setCdBothGlyphs => 'Les deux (☉Su, ☽Mo)';
 
   @override
-  String get setCdVargaDefault => 'Default Vedic Varga Division (D1–D150)';
+  String get setCdVargaDefault => 'Division védique Varga par défaut (D1–D150)';
 
   @override
   String get setCdReadSquare =>
-      'Read Knowledgebase: North & South Indian Square Charts';
+      'Lire la Base de connaissances : Thèmes carrés nord & sud-indiens';
 
   @override
-  String get setCdAnchor => 'Wheel Anchor Orientation';
+  String get setCdAnchor => 'Orientation de l\'ancrage de la roue';
 
   @override
-  String get setCdAscLeft => 'ASC at Left (Standard)';
+  String get setCdAscLeft => 'ASC à gauche (Standard)';
 
   @override
-  String get setCdAriesLeft => '0° Aries at Left';
+  String get setCdAriesLeft => '0° Bélier à gauche';
 
   @override
-  String get setCdMcTop => 'MC at 12 O\'Clock';
+  String get setCdMcTop => 'MC à 12 heures';
 
   @override
-  String get setCdAscTop => 'ASC at Top';
+  String get setCdAscTop => 'ASC en haut';
 
   @override
-  String get setCdSouthUp => 'Astronomical South-Up';
+  String get setCdSouthUp => 'Sud astronomique en haut';
 
   @override
-  String get setCdCustomRotation => 'Custom Rotation °';
+  String get setCdCustomRotation => 'Rotation personnalisée °';
 
   @override
-  String get setCdClockwise => 'Clockwise Zodiac Direction';
+  String get setCdClockwise => 'Sens horaire du Zodiaque';
 
   @override
   String get setCdClockwiseSub =>
-      'Invert wheel progression so signs advance clockwise';
+      'Inverser la progression de la roue pour que les signes avancent dans le sens horaire';
 
   @override
-  String get setCdRingStyle => 'Zodiac Ring Subdivisions & Style';
+  String get setCdRingStyle => 'Subdivisions & style de l\'anneau zodiacal';
 
   @override
-  String get setCdRingStandard => 'Standard 5° Ticks';
+  String get setCdRingStandard => 'Graduations standard 5°';
 
   @override
-  String get setCdRingElement => 'Element Tints';
+  String get setCdRingElement => 'Teintes des éléments';
 
   @override
-  String get setCdRingDecans => '36 Decans (10°)';
+  String get setCdRingDecans => '36 décans (10°)';
 
   @override
-  String get setCdRingBounds => 'Egyptian Terms / Bounds';
+  String get setCdRingBounds => 'Termes égyptiens / Bornes';
 
   @override
   String get setCdRingNakshatras => '27 Nakshatras (13°20\')';
 
   @override
-  String get setCdWhatDecans => 'What are Decans?';
+  String get setCdWhatDecans => 'Que sont les décans ?';
 
   @override
-  String get setCdDegreeFormat => 'On-Chart Degree Format';
+  String get setCdDegreeFormat => 'Format des degrés sur le thème';
 
   @override
-  String get setCdDegWhole => '15° Whole';
+  String get setCdDegWhole => '15° Signe entier';
 
   @override
-  String get setCdDegDecimal => '15.50° Decimal';
+  String get setCdDegDecimal => '15,50° Décimal';
 
   @override
-  String get setCdShowAspectLines => 'Show Aspect Lines on New Charts';
+  String get setCdShowAspectLines =>
+      'Afficher les lignes d\'aspect sur les nouveaux thèmes';
 
   @override
-  String get setCdShowLots => 'Show Hermetic Lots on New Charts';
+  String get setCdShowLots =>
+      'Afficher les Lots hermétiques sur les nouveaux thèmes';
 
   @override
-  String get setCdShowTransits => 'Show Transits by Default on Natal Charts';
+  String get setCdShowTransits =>
+      'Afficher les transits par défaut sur les thèmes natals';
 
   @override
   String get setCdShowTransitsSub =>
-      'Off by default so natal charts open clean; toggle Transits anytime on the chart.';
+      'Désactivé par défaut pour ouvrir les thèmes natals sans encombre ; activez les Transits à tout moment sur le thème.';
 
   @override
-  String get setCdShowDegreeRuler => 'Show On-Chart Degree Indicators & Ruler';
+  String get setCdShowDegreeRuler =>
+      'Afficher les indicateurs et la règle de degrés sur le thème';
 
   @override
-  String get setCdShowNakshatras => 'Show 27 Nakshatra Boundaries & Pictograms';
+  String get setCdShowNakshatras =>
+      'Afficher les limites et pictogrammes des 27 Nakshatras';
 
   @override
   String get setCdShowNakshatrasSub =>
-      'Draws exact 13°20\' Nakshatra sectors and pictograms on Circular, North, and South charts.';
+      'Dessine les secteurs Nakshatras exacts de 13°20\' et les pictogrammes sur les thèmes Circulaire, Nord et Sud.';
 
   @override
-  String get setCdShowRetro => 'Show Retrograde (℞) Badge on Wheel';
+  String get setCdShowRetro => 'Afficher le badge Rétrograde (℞) sur la roue';
 
   @override
-  String get setCdShowOob => 'Show Out-of-Bounds (⁺) Badge on Wheel';
+  String get setCdShowOob => 'Afficher le badge Hors-limites (⁺) sur la roue';
 
   @override
   String get setCdShowKarakas =>
-      'Show Jaimini Karaka Badges (AK … DK) on Wheel';
+      'Afficher les badges Karakas Jaimini (AK … DK) sur la roue';
 
   @override
   String get setCdShowKarakasSub =>
-      'Atmakaraka, Darakaraka and the rest, ranked on sidereal degrees. Tap a planet to read about its role.';
+      'Atmakaraka, Darakaraka et les autres, classés sur les degrés sidéraux. Appuyez sur une planète pour lire son rôle.';
 
   @override
-  String get setCdKarakaEight => 'Eight Karakas (Rank Rahu Too)';
+  String get setCdKarakaEight => 'Huit Karakas (Rahu inclus)';
 
   @override
   String get setCdKarakaEightSub =>
-      'Off: seven karakas, Sun to Saturn. On: eight, with Rahu ranked on its degrees counted back from the end of its sign, adding the Pitrikaraka (father).';
+      'Désactivé : sept karakas, du Soleil à Saturne. Activé : huit, avec Rahu classé sur ses degrés comptés à rebours depuis la fin de son signe, ajoutant le Pitrikaraka (père).';
 
   @override
   String get chartKarakasChip => 'Karakas';
 
   @override
-  String get setCdShowArabicParts => 'Show Arabic Parts Catalog by Default';
+  String get setCdShowArabicParts =>
+      'Afficher le catalogue des Parts arabes par défaut';
 
   @override
   String get setCdShowArabicPartsSub =>
-      'Off by default so charts stay clean; toggle per chart anytime in Lots.';
+      'Désactivé par défaut pour garder les thèmes propres ; activez par thème à tout moment dans Lots.';
 
   @override
-  String get setCdShowStars => 'Show Fixed Stars on New Charts';
+  String get setCdShowStars =>
+      'Afficher les étoiles fixes sur les nouveaux thèmes';
 
   @override
   String get setCdShowStarsSub =>
-      'Off by default; enable Fixed Stars anytime from the Stars tab or menu.';
+      'Désactivé par défaut ; activez les Étoiles fixes à tout moment depuis l\'onglet Étoiles ou le menu.';
 
   @override
-  String get setCdStarCatalog => 'Default Fixed Star Catalog';
+  String get setCdStarCatalog => 'Catalogue d\'étoiles fixes par défaut';
 
   @override
-  String get setCdStarsRoyal => 'Royal 4';
+  String get setCdStarsRoyal => 'Royales 4';
 
   @override
-  String get setCdStarsBehenian => 'Behenian 15';
+  String get setCdStarsBehenian => 'Béhéniennes 15';
 
   @override
-  String get setCdStarsMajor => 'Major 30';
+  String get setCdStarsMajor => 'Majeures 30';
 
   @override
-  String get setCdStarsAll => 'All Stars';
+  String get setCdStarsAll => 'Toutes les étoiles';
 
   @override
-  String get setCdStarsConjOnly => 'Fixed Stars: Conjunctions Only by Default';
+  String get setCdStarsConjOnly =>
+      'Étoiles fixes : Conjonctions uniquement par défaut';
 
   @override
   String get setCdStarsConjOnlySub =>
-      'Show only stars tightly conjunct a natal planet or angle within orb.';
+      'Affiche uniquement les étoiles étroitement conjointes à une planète natale ou un angle dans l\'orbe.';
 
   @override
-  String get setCdSecWorkflow => '7. WORKFLOW & INVESTIGATOR PROFILE';
+  String get setCdSecWorkflow => '7. WORKFLOW & PROFIL D\'INVESTIGATEUR';
 
   @override
-  String get setCdTimePrecision => 'Default Birth Time Precision';
+  String get setCdTimePrecision =>
+      'Précision de l\'heure de naissance par défaut';
 
   @override
-  String get setCdTimelineSpan => 'Default Embedded Timeline Span';
+  String get setCdTimelineSpan =>
+      'Étendue par défaut de la chronologie intégrée';
 
   @override
-  String get setCdSpan5y => '±5Y Horizon';
+  String get setCdSpan5y => 'Horizon ±5 ans';
 
   @override
-  String get setCdSpan120y => '120Y Cycle Map';
+  String get setCdSpan120y => 'Carte de cycle 120 ans';
 
   @override
-  String get setCdSetupProfile => 'Set Up Investigator Profile';
+  String get setCdSetupProfile => 'Configurer le profil d\'investigateur';
 
   @override
-  String get setCdLinkNatal => 'Link or create your personal natal chart case';
+  String get setCdLinkNatal =>
+      'Lier ou créer votre dossier de thème natal personnel';
 
   @override
-  String get setCdResetAll => 'Reset All Chart Defaults to Standard';
+  String get setCdResetAll =>
+      'Réinitialiser tous les paramètres par défaut du thème';
 
   @override
   String toolObsVargaFlips(Object count, Object vargas) {
-    return '$count cusp/planet flips across $vargas';
+    return '$count bascules cuspide/planète entre $vargas';
   }
 
   @override
   String toolObsVargaMatrix(Object count) {
-    return '22-Varga Lagna & Domain Matrix ($count)';
+    return 'Matrice Lagna & Domaine 22-Vargas ($count)';
   }
 
   @override
   String toolObsCliSquareGrid(Object varga) {
-    return '$varga CLI Square Reference Grid';
+    return 'Grille de référence carrée CLI $varga';
   }
 
   @override
-  String get toolObsChartStyle => 'Chart Style:';
+  String get toolObsChartStyle => 'Style du thème :';
 
   @override
-  String get toolObsNorthSq => 'North Sq';
+  String get toolObsNorthSq => 'Carré Nord';
 
   @override
-  String get toolObsSouthSq => 'South Sq';
+  String get toolObsSouthSq => 'Carré Sud';
 
   @override
   String get toolObsDetectsSignBoundaryFlipsInFastVargasD60D150 =>
-      'Detects sign boundary flips in fast Vargas (D60–D150)';
+      'Détecte les bascules de limite de signe dans les Vargas rapides (D60–D150)';
 
   @override
   String get toolObsNoTSensitivityFlipsDetectedYetForTheActiveOf =>
-      'No ±Δt sensitivity flips detected yet for the active offsets.';
+      'Aucune bascule de sensibilité ±Δt détectée pour l\'instant pour les décalages actifs.';
 
   @override
   String get toolObsTSec => 'Δt (sec)';
 
   @override
-  String get toolObsShifted => 'Shifted';
+  String get toolObsShifted => 'Déplacé';
 
   @override
-  String get toolObsSanskritDomain => 'Sanskrit / Domain';
+  String get toolObsSanskritDomain => 'Sanskrit / Domaine';
 
   @override
-  String get toolObsLagnaSign => 'Lagna Sign';
+  String get toolObsLagnaSign => 'Signe Lagna';
 
   @override
-  String get chartNoLocationGeneralSky => 'No location — general sky';
+  String get chartNoLocationGeneralSky => 'Pas de localisation — ciel général';
 
   @override
   String chartBirthMoment(String moment) {
-    return 'Birth: $moment';
+    return 'Naissance : $moment';
   }
 
   @override
-  String get chartOuterRingAction => 'Outer ring';
+  String get chartOuterRingAction => 'Anneau extérieur';
 
   @override
-  String get chartSaveAsTab => 'Save as tab';
+  String get chartSaveAsTab => 'Enregistrer sous onglet';
 
   @override
-  String get chartNewTab => 'New tab';
+  String get chartNewTab => 'Nouvel onglet';
 
   @override
-  String get chartNoHouses => 'No houses';
+  String get chartNoHouses => 'Pas de maisons';
 
   @override
-  String get chartDaySect => 'Day sect';
+  String get chartDaySect => 'Secte diurne';
 
   @override
-  String get chartNightSect => 'Night sect';
+  String get chartNightSect => 'Secte nocturne';
 
   @override
-  String get chartSavedChart => 'Saved chart';
+  String get chartSavedChart => 'Thème enregistré';
 
   @override
   String chartTapToManage(String status) {
-    return '$status. Tap to manage.';
+    return '$status. Appuyez pour gérer.';
   }
 
   @override
-  String get chartManageSavedChart => 'Manage saved chart';
+  String get chartManageSavedChart => 'Gérer le thème enregistré';
 
   @override
-  String get chartSaveChart => 'Save chart';
+  String get chartSaveChart => 'Enregistrer le thème';
 
   @override
   String chartWindingOverlay(String body, String direction, String delta) {
-    return 'WINDING $body ($direction • $delta°)';
+    return 'ENROULEMENT $body ($direction • $delta°)';
   }
 
   @override
-  String get chartWindingForward => 'FORWARD';
+  String get chartWindingForward => 'AVANT';
 
   @override
-  String get chartWindingBackward => 'BACKWARD';
+  String get chartWindingBackward => 'ARRIÈRE';
 
   @override
   String get chartWindingHint =>
-      'Smooth watch-hand winding · Houses normalize on release';
+      'Enroulement fluide de l\'aiguille · Les maisons se normalisent au relâchement';
 
   @override
   String chartSpeed(String value) {
-    return 'Speed $value°/d';
+    return 'Vitesse $value°/d';
   }
 
   @override
-  String get chartCloseInspector => 'Close inspector';
+  String get chartCloseInspector => 'Fermer l\'inspecteur';
 
   @override
   String chartUncertaintyChip(String deg) {
-    return 'UNCERTAINTY ±$deg°';
+    return 'INCERTITUDE ±$deg°';
   }
 
   @override
   String chartSignsChip(String signs) {
-    return 'SIGNS: $signs';
+    return 'SIGNES : $signs';
   }
 
   @override
-  String get chartRetrogradeBadge => 'RETROGRADE ℞';
+  String get chartRetrogradeBadge => 'RÉTROGRADE ℞';
 
   @override
   String get chartRetrogradeSummary =>
-      'Apparent backward motion from Earth-planet orbital parallax (dλ/dt < 0).';
+      'Mouvement rétrograde apparent dû à la parallaxe orbitale Terre-planète (dλ/dt < 0).';
 
   @override
-  String get chartOobBadge => 'OUT OF BOUNDS';
+  String get chartOobBadge => 'HORS LIMITE';
 
   @override
   String get chartOobSummary =>
-      'Declination exceeds Earth’s ±23.44° solstice obliquity due to orbital inclination.';
+      'La déclinaison dépasse l\'obliquité du solstice terrestre de ±23,44° en raison de l\'inclinaison orbitale.';
 
   @override
-  String get chartActiveMahadasha => 'ACTIVE MAHADASHA';
+  String get chartActiveMahadasha => 'MAHADASHA ACTIF';
 
   @override
-  String get chartActiveAntardasha => 'ACTIVE ANTARDASHA';
+  String get chartActiveAntardasha => 'ANTARDASHA ACTIF';
 
   @override
-  String get chartActivePratyantardasha => 'ACTIVE PRATYANTARDASHA';
+  String get chartActivePratyantardasha => 'PRATYANTARDASHA ACTIF';
 
   @override
-  String get chartPhaseSummary => 'Laminar One optical phase & illumination.';
+  String get chartPhaseSummary => 'Phase optique et éclairement Laminar One.';
 
   @override
   String chartApparentMag(String value) {
-    return 'Apparent mag: $value';
+    return 'Mag. apparente : $value';
   }
 
   @override
   String chartGeocentricDist(String value) {
-    return 'Geocentric dist: $value AU';
+    return 'Dist. géocentrique : $value UA';
   }
 
   @override
   String get chartApsisSummary =>
-      'Live Keplerian orbital distance position between closest apsis (Periapsis/Perigee) and farthest apsis (Apoapsis/Apogee).';
+      'Position de distance orbitale keplérienne en direct entre l\'apside le plus proche (périgée) et l\'apside le plus éloigné (apogée).';
 
   @override
   String get chartSeasonSummary =>
-      'Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.';
+      'Calculé en direct à partir des vecteurs équatoriaux J2000 de Laminar One et de l\'orientation du pôle de rotation IAU/NASA.';
 
   @override
   String chartNasaScience(String body) {
-    return 'NASA $body Science';
+    return 'Science NASA $body';
   }
 
   @override
   String chartNasaScienceSummary(String body) {
-    return 'View Full-HD NASA imagery, physical orbital stats, and reference links for $body.';
+    return 'Voir les images Full-HD de la NASA, les statistiques orbitales physiques et les liens de référence pour $body.';
   }
 
   @override
   String get chartActualSkyNotDefined =>
-      'Sign, decan, nakshatra and dignity are not defined in Actual-Sky mode.';
+      'Le signe, le décan, le nakshatra et la dignité ne sont pas définis en mode Ciel réel.';
 
   @override
   String chartDecanPill(String roman, String ruler) {
-    return 'Decan $roman ($ruler)';
+    return 'Décan $roman ($ruler)';
   }
 
   @override
-  String get chartJumpDignities => 'Dignities';
+  String get chartJumpDignities => 'Dignités';
 
   @override
   String get chartJumpAntiscia => 'Antiscia';
 
   @override
-  String get chartJumpMaster => 'Master of Nativity';
+  String get chartJumpMaster => 'Maître de la nativité';
 
   @override
-  String get chartAspectsToBody => 'ASPECTS TO BODY';
+  String get chartAspectsToBody => 'ASPECTS AU CORPS';
 
   @override
-  String get chartStepBackward => 'Step chart backward';
+  String get chartStepBackward => 'Reculer le thème';
 
   @override
   String chartWoundBackwardTo(String moment) {
-    return 'Wound backward to $moment';
+    return 'Remonté à $moment';
   }
 
   @override
-  String get chartStepForward => 'Step chart forward';
+  String get chartStepForward => 'Avancer le thème';
 
   @override
   String chartWoundForwardTo(String moment) {
-    return 'Wound forward to $moment';
+    return 'Avancé à $moment';
   }
 
   @override
   String setCdTagBodies(int count) {
-    return '$count bodies';
+    return '$count corps';
   }
 
   @override
   String setCdCustomShift(String deg) {
-    return 'Custom Zodiac Shift: $deg°';
+    return 'Décalage zodiacal personnalisé : $deg°';
   }
 
   @override
   String setCdElevation(String m) {
-    return 'Observer Elevation Above Sea Level: $m m';
+    return 'Altitude de l\'observateur au-dessus du niveau de la mer : $m m';
   }
 
   @override
   String setCdHarmonic(String h) {
-    return 'Harmonic Chart Multiplier: H$h';
+    return 'Multiplicateur de thème harmonique : H$h';
   }
 
   @override
   String setCdSecBodies(int count) {
-    return '3. CELESTIAL BODIES & ODD POINTS ($count ACTIVE)';
+    return '3. CORPS CÉLESTES ET POINTS PARTICULIERS ($count ACTIFS)';
   }
 
   @override
   String setCdOrbMultiplier(String x) {
-    return 'Custom Orb Multiplier: $x×';
+    return 'Multiplicateur d\'orbe personnalisé : $x×';
   }
 
   @override
   String setCdParallelsSub(String deg) {
-    return 'Detects declination matches within ±$deg°';
+    return 'Détecte les correspondances de déclinaison dans ±$deg°';
   }
 
   @override
   String setCdWheelOffset(String deg) {
-    return 'Custom Wheel Offset: $deg°';
+    return 'Décalage de roue personnalisé : $deg°';
   }
 
   @override
   String setCdSpread(String deg) {
-    return 'Planet Anti-Collision Spread: $deg°';
+    return 'Écart anti-collision des planètes : $deg°';
   }
 
   @override
   String setCdStarOrb(String deg) {
-    return 'Fixed Star Orb: $deg°';
+    return 'Orbe des étoiles fixes : $deg°';
   }
 
   @override
   String get setCdPrecExact => 'EXACT';
 
   @override
-  String get setCdPrecNoon => 'NOON';
+  String get setCdPrecNoon => 'MIDI';
 
   @override
-  String get setCdPrecSunrise => 'SUNRISE';
+  String get setCdPrecSunrise => 'LEVER DU SOLEIL';
 
   @override
-  String get setCdPrecUnknown => 'UNKNOWN';
+  String get setCdPrecUnknown => 'INCONNU';
 
   @override
   String setCdInvestigator(String name) {
-    return 'Investigator: $name';
+    return 'Investigateur : $name';
   }
 
   @override
   String setCdTradition(String name) {
-    return 'Tradition: $name';
+    return 'Tradition : $name';
   }
 
   @override
   String featTsQuickTitle(Object code) {
-    return '$code Sky Timeline';
+    return 'Chronologie du ciel $code';
   }
 
   @override
-  String get featTsSelectCity => 'Select Observer City';
+  String get featTsSelectCity => 'Sélectionner la ville de l\'observateur';
 
   @override
-  String get featTsSearchCity => 'Search city';
+  String get featTsSearchCity => 'Rechercher une ville';
 
   @override
-  String get featTsNoCities => 'No matching cities found';
+  String get featTsNoCities => 'Aucune ville correspondante trouvée';
 
   @override
-  String get featTsUnknown => 'Unknown';
+  String get featTsUnknown => 'Inconnu';
 
   @override
-  String get featTsCustomTitleDefault => 'Custom Sky Timeline';
+  String get featTsCustomTitleDefault => 'Chronologie du ciel personnalisée';
 
   @override
-  String get featTsCustomSpanTitle => 'Custom Timeline Span';
+  String get featTsCustomSpanTitle => 'Plage personnalisée de la chronologie';
 
   @override
   String get featTsCustomHelp =>
-      'Enter ISO dates (2026-01-01), BCE years (500 BCE or -0499-01-01), whole years (1969), JD (2451545), or \"now\".';
+      'Entrez des dates ISO (2026-01-01), des années avant notre ère (500 av. J.-C. ou -0499-01-01), des années entières (1969), des JD (2451545), ou \"now\".';
 
   @override
-  String get featTsTimelineTitle => 'Timeline Title';
+  String get featTsTimelineTitle => 'Titre de la frise chronologique';
 
   @override
-  String get featTsStartDate => 'Start Date / Epoch';
+  String get featTsStartDate => 'Date de début / Époque';
 
   @override
-  String get featTsStartHint => 'e.g. 500 BCE or 2020-01-01';
+  String get featTsStartHint => 'ex. 500 av. J.-C. ou 2020-01-01';
 
   @override
-  String get featTsEndDate => 'End Date / Epoch';
+  String get featTsEndDate => 'Date de fin / Époque';
 
   @override
-  String get featTsEndHint => 'e.g. 2026-01-01 or now';
+  String get featTsEndHint => 'ex. 2026-01-01 ou now';
 
   @override
   String get featTsParseError =>
-      'Could not parse one or both dates. Try YYYY-MM-DD or \"500 BCE\".';
+      'Impossible d\'analyser une ou les deux dates. Essayez AAAA-MM-JJ ou \"500 av. J.-C.\".';
 
   @override
-  String get featTsDatesMustDiffer => 'Start and end dates must differ.';
+  String get featTsDatesMustDiffer =>
+      'Les dates de début et de fin doivent être différentes.';
 
   @override
-  String get featTsCustomSpan => 'Custom Span';
+  String get featTsCustomSpan => 'Plage personnalisée';
 
   @override
-  String get featTsApplySpan => 'Apply Span';
+  String get featTsApplySpan => 'Appliquer la plage';
 
   @override
-  String get featTsPresetYearTitle => 'Current Year Overview';
+  String get featTsPresetYearTitle => 'Aperçu de l\'année en cours';
 
   @override
   String get featTsPresetYearSub =>
-      'All solar ingresses, stations, and Full/New Moons';
+      'Toutes les ingressions solaires, stations et Pleines/Nouvelles Lunes';
 
   @override
-  String get featTsPresetLunationTitle => 'Lunation Window (32 Days)';
+  String get featTsPresetLunationTitle => 'Fenêtre de lunaison (32 jours)';
 
   @override
   String get featTsPresetLunationSub =>
-      'Full synodic lunar cycle around scrubbed date';
+      'Cycle synodique lunaire complet autour de la date épurée';
 
   @override
-  String get featTsPresetDecadeTitle => 'Decade Overview (10 Years)';
+  String get featTsPresetDecadeTitle => 'Aperçu de la décennie (10 ans)';
 
   @override
   String get featTsPresetDecadeSub =>
-      'Outer planet ingresses and major conjunctions';
+      'Ingressions des planètes externes et conjonctions majeures';
 
   @override
-  String get featTsPresetCenturyTitle => 'Century Sweeper (100 Years)';
+  String get featTsPresetCenturyTitle => 'Balayage du siècle (100 ans)';
 
   @override
   String get featTsPresetCenturySub =>
-      'Long-wave secular Jupiter-Saturn-Pluto cycles';
+      'Cycles séculaires longs Jupiter-Saturne-Pluton';
 
   @override
-  String get featTsPresetSaturnTitle => 'Saturn Return Window';
+  String get featTsPresetSaturnTitle => 'Fenêtre de retour de Saturne';
 
   @override
   String featTsPresetSaturnSub(Object anchor) {
-    return 'Biwheel reference at $anchor across ~29.5y cycle';
+    return 'Roue de référence à $anchor sur un cycle d\'environ 29,5 ans';
   }
 
   @override
-  String get featTsPresetHorizonTitle => 'Transit Horizon (±5Y Centered)';
+  String get featTsPresetHorizonTitle => 'Horizon des transits (±5Y centré)';
 
   @override
   String get featTsPresetHorizonSub =>
-      'Symmetric orbital window around current sky without countdown framing';
+      'Fenêtre orbitale symétrique autour du ciel actuel sans cadencement de compte à rebours';
 
   @override
-  String get featTsPresetFullTitle => 'Full DE441 Ephemeris (~30,000 Years)';
+  String get featTsPresetFullTitle => 'Éphéméride DE441 complète (~30 000 ans)';
 
   @override
   String get featTsPresetFullSub =>
-      'Explore the entire JPL DE441 deep-time horizon';
+      'Explorez l\'horizon temps profond complet du JPL DE441';
 
   @override
-  String get featTsAnchorCase => 'case chart';
+  String get featTsAnchorCase => 'carte du thème';
 
   @override
-  String get featTsAnchorJd => 'scrubbed JD';
+  String get featTsAnchorJd => 'JD épuré';
 
   @override
-  String get featTsAutoTimelines => 'AUTO-GENERATED TIMELINES';
+  String get featTsAutoTimelines =>
+      'FRISSES CHRONOLOGIQUES GÉNÉRÉES AUTOMATIQUEMENT';
 
   @override
-  String get featTsCaseMaps => 'CASE ORBITAL CYCLE MAPS';
+  String get featTsCaseMaps => 'CARTES DE CYCLE ORBITAL DU THÈME';
 
   @override
   String featTsCaseMapTitle(Object title) {
-    return '$title — 120Y Orbital Cycle Map';
+    return '$title — Carte de cycle orbital sur 120 ans';
   }
 
   @override
-  String get featTsCaseMapSub => 'Scrub with case chart pinned on outer wheel';
+  String get featTsCaseMapSub =>
+      'Épurer avec le thème du cas épinglé sur la roue extérieure';
 
   @override
-  String get featTsLocation => 'Location';
+  String get featTsLocation => 'Lieu';
 
   @override
-  String get featTsGeneralSky => 'General Sky';
+  String get featTsGeneralSky => 'Ciel général';
 
   @override
   String get featTsTitle => 'Time Scrubber';
 
   @override
-  String get featTsApply => 'APPLY';
+  String get featTsApply => 'APPLIQUER';
 
   @override
-  String get featTsOpenChart => 'Open full chart at scrubbed time';
+  String get featTsOpenChart => 'Ouvrir le thème complet à l\'heure épurée';
 
   @override
   String featTsLocationChip(Object place) {
-    return 'Location: $place';
+    return 'Lieu : $place';
   }
 
   @override
-  String get featTsCity => 'City';
+  String get featTsCity => 'Ville';
 
   @override
-  String get featTsHouseSystem => 'House System';
+  String get featTsHouseSystem => 'Système de maisons';
 
   @override
-  String get featTsWholeSign => 'Whole Sign (W)';
+  String get featTsWholeSign => 'Maisons entières (W)';
 
   @override
-  String get featTsEqual => 'Equal (E)';
+  String get featTsEqual => 'Égales (E)';
 
   @override
   String featTsHouses(Object hsys) {
-    return 'Houses: $hsys';
+    return 'Maisons : $hsys';
   }
 
   @override
@@ -7555,447 +7681,463 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String featTsQuickSpan(Object code) {
-    return 'Quick span preset $code';
+    return 'Préajusté rapide $code';
   }
 
   @override
-  String get featTsLocatedDial => 'LOCATED DIAL';
+  String get featTsLocatedDial => 'CERCLE LOCALISÉ';
 
   @override
-  String get featTsHouselessSky => 'HOUSELESS SKY';
+  String get featTsHouselessSky => 'CIEL SANS MAISONS';
 
   @override
-  String get featTsAspectsOn => 'ASPECTS ON';
+  String get featTsAspectsOn => 'ASPECTS ACTIVÉS';
 
   @override
-  String get featTsAspectsOff => 'ASPECTS OFF';
+  String get featTsAspectsOff => 'ASPECTS DÉSACTIVÉS';
 
   @override
-  String get featTsScrubHint => 'Scrub timeline to inspect planetary telemetry';
+  String get featTsScrubHint =>
+      'Faire défiler la chronologie pour inspecter la télémétrie planétaire';
 
   @override
-  String get featTsTelemetry => 'TIMELINE TELEMETRY';
+  String get featTsTelemetry => 'TÉLÉMÉTRIE DE LA CHRONOLOGIE';
 
   @override
-  String get featTsRelevant => 'RELEVANT TRANSITS & ASPECTS';
+  String get featTsRelevant => 'TRANSITS ET ASPECTS PERTINENTS';
 
   @override
-  String get featTsBodies => 'BODIES';
+  String get featTsBodies => 'ASTRES';
 
   @override
   String featTsHouseAbbr(Object n) {
-    return 'H$n';
+    return 'M$n';
   }
 
   @override
-  String get featTsCrossAspects => 'CROSS-ASPECTS TO REFERENCE';
+  String get featTsCrossAspects => 'CROSS-ASPECTS DE RÉFÉRENCE';
 
   @override
   String featTsActiveAspects(int count) {
-    return 'ACTIVE ASPECTS ($count)';
+    return 'ASPECTS ACTIFS ($count)';
   }
 
   @override
-  String get featTsRefConnector => 'ref ';
+  String get featTsRefConnector => 'réf ';
 
   @override
   String shellCrashPrompt(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'PARABOLA ran into $count problems last time.',
-      one: 'PARABOLA ran into a problem last time.',
+      other:
+          'PARABOLA a rencontré $count problèmes lors de la dernière utilisation.',
+      one: 'PARABOLA a rencontré un problème lors de la dernière utilisation.',
     );
     return '$_temp0';
   }
 
   @override
-  String get shellReport => 'Report';
+  String get shellReport => 'Signaler';
 
   @override
   String shellNoChartMatches(String query) {
-    return 'No saved chart matches \"$query\".';
+    return 'Aucun thème enregistré ne correspond à \"$query\".';
   }
 
   @override
-  String get shellAttachFileTitle => 'Attach Received File to Case';
+  String get shellAttachFileTitle => 'Joindre le fichier reçu au dossier';
 
   @override
-  String get shellAttachCreateNewCase => 'Create new Case for this file';
+  String get shellAttachCreateNewCase =>
+      'Créer un nouveau dossier pour ce fichier';
 
   @override
-  String get shellAttachNewCaseTitle => 'New Case Title';
+  String get shellAttachNewCaseTitle => 'Nouveau titre de dossier';
 
   @override
-  String get shellAttachNewCaseHint => 'e.g. Incoming Evidence';
+  String get shellAttachNewCaseHint => 'ex. Preuve reçue';
 
   @override
-  String get shellAttachTargetCase => 'Target Case';
+  String get shellAttachTargetCase => 'Dossier cible';
 
   @override
-  String get shellAttachCaption => 'Caption (optional)';
+  String get shellAttachCaption => 'Légende (facultatif)';
 
   @override
-  String get shellAttach => 'Attach';
+  String get shellAttach => 'Joindre';
 
   @override
   String shellAttachedToCase(String file) {
-    return 'Attached \"$file\" to case';
+    return '« $file » joint au dossier';
   }
 
   @override
-  String get shellThisCase => 'this case';
+  String get shellThisCase => 'ce dossier';
 
   @override
   String shellMoveCaseToBinTitle(String title) {
-    return 'Move \"$title\" to Recovery Bin?';
+    return 'Déplacer \"$title\" vers la Corbeille de récupération ?';
   }
 
   @override
   String get shellMoveCaseToBinMessage =>
-      'This case and its charts, notes, ZR pages, and media will be moved to the Recovery Bin so you can restore them anytime.';
+      'Ce dossier et ses thèmes, notes, pages ZR et médias seront déplacés vers la Corbeille de récupération afin que vous puissiez les restaurer à tout moment.';
 
   @override
   String shellCouldNotDeleteCase(String error) {
-    return 'Could not delete case: $error';
+    return 'Impossible de supprimer le dossier : $error';
   }
 
   @override
   String shellMovedCaseToBin(String title) {
-    return 'Moved \"$title\" to Recovery Bin.';
+    return '« $title » déplacé vers la Corbeille de récupération.';
   }
 
   @override
-  String get shellUndo => 'UNDO';
+  String get shellUndo => 'ANNULER';
 
   @override
-  String get shellAppearanceTooltip => 'Appearance, Accessibility & Advanced';
+  String get shellAppearanceTooltip => 'Apparence, Accessibilité & Avancé';
 
   @override
-  String get shellDiagnosticsTooltip => 'System Diagnostics & Intent Bus';
+  String get shellDiagnosticsTooltip =>
+      'Diagnostics système & Bus d\'intentions';
 
   @override
-  String get shellMoreOptionsTooltip => 'More Options & Lenses';
+  String get shellMoreOptionsTooltip => 'Plus d\'options & Lentilles';
 
   @override
-  String get shellMenuCreateShare => 'Create & Share: Stickers, Videos, Posts';
+  String get shellMenuCreateShare =>
+      'Créer & Partager : Stickers, Vidéos, Publications';
 
   @override
-  String get shellMenuReportProblem => 'Report a Problem';
+  String get shellMenuReportProblem => 'Signaler un problème';
 
   @override
-  String get shellSupportParabola => 'Support PARABOLA';
+  String get shellSupportParabola => 'Soutenir PARABOLA';
 
   @override
-  String get shellMenuQrImport => 'Scan or Import Chart QR';
+  String get shellMenuQrImport => 'Scanner ou importer un thème QR';
 
   @override
-  String get shellMenuMassImport => 'Import Chart Files';
+  String get shellMenuMassImport => 'Importer des fichiers de thèmes';
 
   @override
   String get shellMenuCast => 'Cast / Wide TV Stage';
 
   @override
-  String get shellMenuWallpaper => 'Chart Wallpaper & Glass';
+  String get shellMenuWallpaper => 'Fond d\'écran thème & Verre';
 
   @override
-  String get shellMenuContribute => 'Contribute to KB';
+  String get shellMenuContribute => 'Contribuer à KB';
 
   @override
-  String get shellMenuBackup => 'Vault Backup & Sync';
+  String get shellMenuBackup => 'Sauvegarde & Sync Coffre';
 
   @override
-  String get shellRecoveryBin => 'Recovery Bin';
+  String get shellRecoveryBin => 'Corbeille de récupération';
 
   @override
-  String get shellMenuThemes => 'Themes & Accessibility';
+  String get shellMenuThemes => 'Thèmes & Accessibilité';
 
   @override
-  String get shellMenuDisableMultiTab => 'Disable Multi-Tab Browser';
+  String get shellMenuDisableMultiTab => 'Désactiver Multi-Onglet Navigateur';
 
   @override
-  String get shellMenuEnableMultiTab => 'Enable Multi-Tab Browser';
+  String get shellMenuEnableMultiTab => 'Activer Multi-Onglet Navigateur';
 
   @override
-  String get shellMenuNewDesktopWindow => 'New Desktop Window';
+  String get shellMenuNewDesktopWindow => 'Nouvelle fenêtre bureau';
 
   @override
   String get shellMenuIntentBus => 'Aphelion Intent Bus';
 
   @override
-  String get shellEmptyVaultTitle => 'Your PARABOLA Vault is Empty';
+  String get shellEmptyVaultTitle => 'Votre coffre PARABOLA est vide';
 
   @override
   String get shellEmptyVaultBody =>
-      'Create your first natal, event, relationship, or investigation chart — or restore from a .parabola-backup archive.';
+      'Créez votre premier thème natal, événement, relation ou investigation — ou restaurez depuis une archive .parabola-backup.';
 
   @override
-  String get shellCreateFirstChart => 'Create First Chart';
+  String get shellCreateFirstChart => 'Créer premier thème';
 
   @override
-  String get shellRestoreBackup => 'Restore Backup';
+  String get shellRestoreBackup => 'Restaurer sauvegarde';
 
   @override
-  String get shellSetUpProfile => 'Set Up Investigator Profile';
+  String get shellSetUpProfile => 'Configurer profil investigateur';
 
   @override
-  String get shellImportRivalCharts => 'Import Rival Charts';
+  String get shellImportRivalCharts => 'Importer thèmes rivaux';
 
   @override
   String shellNoCasesMatch(String query) {
-    return 'No cases match \"$query\".';
+    return 'Aucun cas ne correspond à \"$query\".';
   }
 
   @override
-  String get shellNavNow => 'Now';
+  String get shellNavNow => 'Maintenant';
 
   @override
-  String get shellNewCaseTooltip => 'New case';
+  String get shellNewCaseTooltip => 'Nouveau cas';
 
   @override
-  String get shellContributeEntry => 'Contribute Knowledge Entry';
+  String get shellContributeEntry => 'Contribuer entrée savoir';
 
   @override
-  String get shellKbArticlesLenses => 'Articles & Lenses';
+  String get shellKbArticlesLenses => 'Articles & Lentilles';
 
   @override
   String get caseImportNativeMissing =>
-      'Native astrology core library is not loaded; build libparabola_cli to import files.';
+      'Bibliothèque cœur astrologie native non chargée ; compilez libparabola_cli pour importer des fichiers.';
 
   @override
   String caseImportSelectedFiles(int count) {
-    return '$count selected files';
+    return '$count fichier(s) sélectionné(s)';
   }
 
   @override
   String get caseImportNoChartsInFiles =>
-      'No valid birth/event charts found in selected file(s).';
+      'Aucun thème naissance/événement valide trouvé dans le(s) fichier(s) sélectionné(s).';
 
   @override
   String caseImportPreviewFailed(String error) {
-    return 'Preview failed: $error';
+    return 'Échec de l\'aperçu : $error';
   }
 
   @override
-  String get caseImportEnterPath => 'Enter a file path or pick a file.';
+  String get caseImportEnterPath =>
+      'Entrez un chemin de fichier ou choisissez un fichier.';
 
   @override
-  String get caseImportPasteFirst => 'Paste or extract chart text first.';
+  String get caseImportPasteFirst =>
+      'Collez ou extrayez le texte du thème d\'abord.';
 
   @override
   String get caseImportNoDateRows =>
-      'Could not detect valid birth/event date rows in input.';
+      'Impossible de détecter des lignes de date naissance/événement valides dans l\'entrée.';
 
   @override
   String caseImportParseFailed(String error) {
-    return 'Parse failed: $error';
+    return 'Échec de l\'analyse : $error';
   }
 
   @override
-  String get caseImportEnterUrl => 'Enter a webpage URL to fetch.';
+  String get caseImportEnterUrl => 'Entrez une URL de page web à récupérer.';
 
   @override
   String caseImportUrlFailed(String error) {
-    return 'URL extraction failed: $error';
+    return 'Échec de l\'extraction URL : $error';
   }
 
   @override
   String caseImportGeminiFailed(String error) {
-    return 'Gemini extraction failed: $error';
+    return 'Échec de l\'extraction Gemini : $error';
   }
 
   @override
   String get caseImportPromptCopied =>
-      'Copied Assistant Extraction Prompt! Paste it into Gemini / Apple Intelligence / ChatGPT and paste or share the JSON back.';
+      'Prompt d\'extraction Assistant copié ! Collez-le dans Gemini / Apple Intelligence / ChatGPT et collez ou partagez le JSON en retour.';
 
   @override
   String get caseImportDetailsCopied =>
-      'Import details copied. Describe the issue and send the report.';
+      'Détails d\'importation copiés. Décrivez le problème et envoyez le rapport.';
 
   @override
   String caseImportImported(int count) {
-    return 'Imported $count chart(s)';
+    return '$count thème(s) importé(s)';
   }
 
   @override
   String caseImportImportedInbox(int count) {
-    return 'Imported $count chart(s) into Inbox for sorting';
+    return '$count thème(s) importé(s) dans la boîte de réception pour tri';
   }
 
   @override
   String caseImportFailed(String error) {
-    return 'Import failed: $error';
+    return 'Échec de l\'importation : $error';
   }
 
   @override
-  String get caseImportTitle => 'RIVAL IMPORT & AI EXTRACT';
+  String get caseImportTitle => 'IMPORT RIVAL & EXTRACTION IA';
 
   @override
-  String get caseImportTabFiles => 'Files';
+  String get caseImportTabFiles => 'Fichiers';
 
   @override
-  String get caseImportTabPaste => 'Paste';
+  String get caseImportTabPaste => 'Coller';
 
   @override
-  String get caseImportTabAi => 'AI & Web';
+  String get caseImportTabAi => 'IA & Web';
 
   @override
-  String get caseImportFilesHeading => 'Mass-Import Rival Chart Files';
+  String get caseImportFilesHeading =>
+      'Importation en masse de fichiers de cartes rivales';
 
   @override
   String get caseImportFilesIntro =>
-      'Pick one or multiple exports from Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, or CSV/TSV/JSON.';
+      'Sélectionnez un ou plusieurs exports depuis Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / texte), Astro-Seek URLs, ou CSV/TSV/JSON.';
 
   @override
-  String get caseImportPickFiles => 'Pick Rival Files or Exports';
+  String get caseImportPickFiles =>
+      'Choisir des fichiers rivaux ou des exports';
 
   @override
-  String get caseImportPathLabel => 'Or enter file path directly';
+  String get caseImportPathLabel =>
+      'Ou entrer le chemin du fichier directement';
 
   @override
-  String get caseImportPreview => 'Preview';
+  String get caseImportPreview => 'Aperçu';
 
   @override
   String caseImportSelected(String files) {
-    return 'Selected: $files';
+    return 'Sélectionné : $files';
   }
 
   @override
   String caseImportFormatsHeading(int count) {
-    return 'SUPPORTED RIVAL & STANDARD FORMATS ($count)';
+    return 'FORMATS RIVAUX ET STANDARDS PRIS EN CHARGE ($count)';
   }
 
   @override
-  String get caseImportFormatAuto => 'Auto-detect any format';
+  String get caseImportFormatAuto => 'Détection automatique de tout format';
 
   @override
-  String get caseImportFormatSmartText => 'Smart Webpage HTML / Natural Text';
+  String get caseImportFormatSmartText =>
+      'HTML de page web intelligent / Texte naturel';
 
   @override
-  String get caseImportFormatHintLabel => 'Format Hint';
+  String get caseImportFormatHintLabel => 'Indice de format';
 
   @override
   String get caseImportPasteLabel =>
-      'Paste XML, JSON, QCK, AAF, Astrolog script, Astro-Seek URL(s), or plain text bio';
+      'Coller XML, JSON, QCK, AAF, script Astrolog, URL(s) Astro-Seek, ou biographie en texte brut';
 
   @override
-  String get caseImportParsePreview => 'Parse & Preview';
+  String get caseImportParsePreview => 'Analyser et prévisualiser';
 
   @override
   String get caseImportUrlHeading =>
-      'Webpage & URL Extractor (Offline Heuristic + AI)';
+      'Extracteur de page web et d\'URL (Heuristique hors ligne + IA)';
 
   @override
   String get caseImportUrlIntro =>
-      'Fetch an Astro-Seek, Astrotheme, Astrodienst, or Wikipedia bio page and extract birth date, time, and city directly into PARABOLA.';
+      'Récupérer une page biographique Astro-Seek, Astrotheme, Astrodienst ou Wikipédia et extraire la date, l\'heure et la ville de naissance directement dans PARABOLA.';
 
   @override
-  String get caseImportFetchUrl => 'Fetch URL & Extract Offline';
+  String get caseImportFetchUrl => 'Récupérer l\'URL et extraire hors ligne';
 
   @override
   String get caseImportAssistantHeading =>
-      'Assistant Task Handoff (Gemini / Apple Intelligence / Siri)';
+      'Transfert de tâche à l\'assistant (Gemini / Apple Intelligence / Siri)';
 
   @override
   String get caseImportAssistantIntro =>
-      'Ask Gemini, Apple Intelligence, or Siri Shortcuts to read what is on your screen using our structured `parabola-extract-v1` task prompt, or highlight text on Android and choose \"Cast in PARABOLA\".';
+      'Demandez à Gemini, Apple Intelligence ou aux Raccourcis Siri de lire ce qui est à l\'écran à l\'aide de notre invite de tâche structurée `parabola-extract-v1`, ou surlignez du texte sur Android et choisissez \"Cast in PARABOLA\".';
 
   @override
-  String get caseImportCopyPrompt => 'Copy Task Prompt for Assistant';
+  String get caseImportCopyPrompt =>
+      'Copier l\'invite de tâche pour l\'assistant';
 
   @override
   String get caseImportGeminiHeading =>
-      'Direct Gemini Vision / Text Extraction (BYOK)';
+      'Extraction directe Gemini Vision / Texte (BYOK)';
 
   @override
-  String get caseImportGeminiKey => 'Gemini API Key (stored locally only)';
+  String get caseImportGeminiKey =>
+      'Clé API Gemini (stockée localement uniquement)';
 
   @override
-  String get caseImportRememberKey => 'Remember key locally';
+  String get caseImportRememberKey => 'Mémoriser la clé localement';
 
   @override
-  String get caseImportGeminiModel => 'Gemini Model';
+  String get caseImportGeminiModel => 'Modèle Gemini';
 
   @override
-  String get caseImportGeminiFast => 'gemini-2.5-flash (Fast Multimodal)';
+  String get caseImportGeminiFast => 'gemini-2.5-flash (Multimodal rapide)';
 
   @override
-  String get caseImportGeminiPro => 'gemini-2.5-pro (High Precision)';
+  String get caseImportGeminiPro => 'gemini-2.5-pro (Haute précision)';
 
   @override
-  String get caseImportPickScreenshot => 'Pick Screenshot';
+  String get caseImportPickScreenshot => 'Choisir une capture d\'écran';
 
   @override
-  String get caseImportExtractGemini => 'Extract with Gemini';
+  String get caseImportExtractGemini => 'Extraire avec Gemini';
 
   @override
-  String get caseImportEditSource => 'Edit Source';
+  String get caseImportEditSource => 'Modifier la source';
 
   @override
   String caseImportPreviewCount(int count, String format) {
-    return '$count chart(s) • $format';
+    return '$count carte(s) • $format';
   }
 
   @override
-  String get caseImportDetected => 'detected';
+  String get caseImportDetected => 'détecté';
 
   @override
-  String get caseImportDestinationMode => 'Destination Mode';
+  String get caseImportDestinationMode => 'Mode de destination';
 
   @override
   String get caseImportModeSmart =>
-      'Smart (1 opens unsaved • 2+ saves to Import Inbox)';
+      'Intelligent (1 ouvre non enregistré • 2+ enregistre dans la boîte de réception d\'importation)';
 
   @override
-  String get caseImportModeInbox => 'Always Import into Inbox Case for Sorting';
+  String get caseImportModeInbox =>
+      'Toujours importer dans le dossier d\'importation pour tri';
 
   @override
-  String get caseImportModeExisting => 'Add All to Existing Case';
+  String get caseImportModeExisting => 'Ajouter tout à un dossier existant';
 
   @override
-  String get caseImportModeSeparate => 'Create Separate Case per Chart';
+  String get caseImportModeSeparate => 'Créer un dossier séparé par carte';
 
   @override
-  String get caseImportTargetCase => 'Target Case';
+  String get caseImportTargetCase => 'Dossier cible';
 
   @override
-  String get caseImportCaseFallback => 'Case';
+  String get caseImportCaseFallback => 'Dossier';
 
   @override
-  String get caseImportInboxTitle => 'Optional Import Inbox Case Title';
+  String get caseImportInboxTitle =>
+      'Titre facultatif du dossier d\'importation';
 
   @override
-  String get caseImportOpenNow => 'Open Chart Now (Unsaved Tab)';
+  String get caseImportOpenNow =>
+      'Ouvrir la carte maintenant (onglet non enregistré)';
 
   @override
   String caseImportCommit(int count) {
-    return 'Import $count Chart(s)';
+    return 'Importer $count carte(s)';
   }
 
   @override
-  String get caseImportReportIssue => 'Report an Import Issue';
+  String get caseImportReportIssue => 'Signaler un problème d\'importation';
 
   @override
-  String get caseImportChartFallback => 'Chart';
+  String get caseImportChartFallback => 'Carte du ciel';
 
   @override
-  String get caseImportLocationUnknown => 'Location Unknown';
+  String get caseImportLocationUnknown => 'Lieu inconnu';
 
   @override
   String caseImportMoreCharts(int count) {
-    return '+ $count more charts in batch…';
+    return '+ $count autres cartes dans le lot…';
   }
 
   @override
-  String get chartUnpinFromWheel => 'Unpin from wheel';
+  String get chartUnpinFromWheel => 'Détacher de la roue';
 
   @override
   String chartTabPlanets(int count) {
-    return 'Planets ($count)';
+    return 'Planètes ($count)';
   }
 
   @override
-  String get chartTabHouses => 'Houses';
+  String get chartTabHouses => 'Maisons';
 
   @override
   String chartTabLots(int count) {
@@ -8009,54 +8151,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String chartTabMidpoints(int count) {
-    return 'Midpoints ($count)';
+    return 'Milieux ($count)';
   }
 
   @override
   String chartTabStarsCount(int count) {
-    return 'Stars ($count)';
+    return 'Étoiles ($count)';
   }
 
   @override
-  String get chartTabStars => 'Stars';
+  String get chartTabStars => 'Étoiles';
 
   @override
   String chartTabAsteroidsCount(int count) {
-    return 'Asteroids ($count)';
+    return 'Astéroïdes ($count)';
   }
 
   @override
   String get chartLotsNotInActualSky =>
-      'Lots are not defined in Actual-Sky mode: they are read by 30° sign.';
+      'Les Lots ne sont pas définis en mode Ciel réel : ils sont lus par signe de 30°.';
 
   @override
   String get chartDashasNotInActualSky =>
-      'Dashas are not defined in Actual-Sky mode: they are counted from nakshatras.';
+      'Les Dashas ne sont pas définis en mode Ciel réel : ils sont comptés à partir des nakshatras.';
 
   @override
   String get chartDashaTabEmpty =>
-      'Open the full Vimshottari & Yogini Dasha Explorer or wait for Sidereal ephemeris analysis.';
+      'Ouvrez l\'explorateur complet Vimshottari & Yogini Dasha ou attendez l\'analyse des éphémérides sidérales.';
 
   @override
-  String get chartOpenDashaExplorer => 'Open Dasha Explorer (L1–L5)';
+  String get chartOpenDashaExplorer => 'Ouvrir l\'explorateur Dasha (L1–L5)';
 
   @override
   String chartBakedDasha(String system) {
-    return 'BAKED $system DASHA';
+    return 'DASHA $system CUIT';
   }
 
   @override
-  String get chartDashaAlertsActive => 'Dasha Alerts Active';
+  String get chartDashaAlertsActive => 'Alertes Dasha actives';
 
   @override
-  String get chartDashaAlertsSubscribe => 'Subscribe Dasha Alerts';
+  String get chartDashaAlertsSubscribe => 'S\'abonner aux alertes Dasha';
 
   @override
-  String get chartDashaGuideTooltip => 'Vimshottari Dasha Guide';
+  String get chartDashaGuideTooltip => 'Guide Vimshottari Dasha';
 
   @override
   String chartNakshatraPadaLord(String nakshatra, String pada, String lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (Pada $pada) • Seigneur : $lord';
   }
 
   @override
@@ -8066,736 +8208,751 @@ class AppLocalizationsFr extends AppLocalizations {
     String lord,
     String ayanamsa,
   ) {
-    return '$nakshatra (Pada $pada) • Lord: $lord • Ayanamsa: $ayanamsa';
+    return '$nakshatra (Pada $pada) • Seigneur : $lord • Ayanamsa : $ayanamsa';
   }
 
   @override
   String chartBirthBalanceActive(String balance, String active) {
-    return 'Birth Balance: $balance • Active: $active';
+    return 'Équilibre natal : $balance • Actif : $active';
   }
 
   @override
-  String get chartOpenFullDashaExplorer => 'Open Full Dasha Explorer (L1–L5)';
+  String get chartOpenFullDashaExplorer =>
+      'Ouvrir l\'explorateur Dasha complet (L1–L5)';
 
   @override
   String get chartDashaBalanceSuffix => ' (bal)';
 
   @override
-  String get chartActiveBadge => 'ACTIVE';
+  String get chartActiveBadge => 'ACTIF';
 
   @override
-  String get chartNoPlanetaryData => 'No planetary data.';
+  String get chartNoPlanetaryData => 'Aucune donnée planétaire.';
 
   @override
   String get chartActualSkyPlanetsNote =>
-      'Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart\'s place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.';
+      'Ciel réel : chaque corps se trouve dans la constellation de l\'UAI dans laquelle il apparaît, placé par ascension droite et déclinaison telles que vues depuis le lieu de la carte. Les aspects et les contacts avec les étoiles sont des angles réels dans le ciel. Les signes, la dignité, la domination, les termes, les décans et les nakshatras ne sont pas définis en mode Ciel réel.';
 
   @override
   String chartDegFrom(String deg, String name) {
-    return '$deg° from $name';
+    return '$deg° de $name';
   }
 
   @override
   String chartSignsList(String signs) {
-    return 'Signs: $signs';
+    return 'Signes : $signs';
   }
 
   @override
-  String get chartHousesOmitted => 'Omitted (Houseless)';
+  String get chartHousesOmitted => 'Omis (Sans maison)';
 
   @override
-  String get chartMetaZodiac => 'Zodiac';
+  String get chartMetaZodiac => 'Zodiaque';
 
   @override
   String get chartMetaAyanamsa => 'Ayanamsa';
 
   @override
-  String get chartMetaObliquity => 'Obliquity';
+  String get chartMetaObliquity => 'Obliquité';
 
   @override
   String get chartHouselessNote =>
-      'House cusps and local horizon angles (Ascendant, Midheaven) are omitted because exact birth time or geographic coordinates are unknown. Planetary longitudes reflect the uncertain window.';
+      'Les cuspides des maisons et les angles de l\'horizon local (Ascendant, Milieu du Ciel) sont omis car l\'heure de naissance exacte ou les coordonnées géographiques sont inconnues. Les longitudes planétaires reflètent la fenêtre incertaine.';
 
   @override
   String get chartAngleAsc => 'Ascendant (ASC)';
 
   @override
-  String get chartAngleMc => 'Midheaven (MC)';
+  String get chartAngleMc => 'Milieu du Ciel (MC)';
 
   @override
   String get chartAngleDsc => 'Descendant (DSC)';
 
   @override
-  String get chartAngleIc => 'Imum Coeli (IC)';
+  String get chartAngleIc => 'Fond du Ciel (IC)';
 
   @override
-  String get chartMetaSect => 'Sect';
+  String get chartMetaSect => 'Secte';
 
   @override
-  String get chartSectDay => 'Day';
+  String get chartSectDay => 'Jour';
 
   @override
-  String get chartSectNight => 'Night';
+  String get chartSectNight => 'Nuit';
 
   @override
-  String get chartCardinalAngles => 'CARDINAL ANGLES';
+  String get chartCardinalAngles => 'ANGLES CARDINAUX';
 
   @override
-  String get chartHouseCusps => 'HOUSE CUSPS';
+  String get chartHouseCusps => 'CUSPIDES DES MAISONS';
 
   @override
-  String get chartSiderealFingerprint => 'SIDEREAL REPRODUCIBILITY FINGERPRINT';
+  String get chartSiderealFingerprint =>
+      'EMPREINTE DE RÉPRODUCTIBILITÉ SIDÉRALE';
 
   @override
-  String get chartObservatoryButton => 'OBSERVATORY';
+  String get chartObservatoryButton => 'OBSERVATOIRE';
 
   @override
   String get chartLotsUnavailable =>
-      'Hermetic Lots unavailable (requires Sun & classical planets).';
+      'Lots hermétiques indisponibles (nécessite le Soleil et les planètes classiques).';
 
   @override
   String chartLotOf(String name, String house) {
-    return 'Lot of $name (H$house)';
+    return 'Lot de $name (H$house)';
   }
 
   @override
   String get chartLotFortune => 'Fortune';
 
   @override
-  String get chartLotSpirit => 'Spirit';
+  String get chartLotSpirit => 'Esprit';
 
   @override
-  String get chartLotEros => 'Eros';
+  String get chartLotEros => 'Éros';
 
   @override
-  String get chartLotNecessity => 'Necessity';
+  String get chartLotNecessity => 'Nécessité';
 
   @override
   String get chartLotCourage => 'Courage';
 
   @override
-  String get chartLotVictory => 'Victory';
+  String get chartLotVictory => 'Victoire';
 
   @override
-  String get chartLotNemesis => 'Nemesis';
+  String get chartLotNemesis => 'Némésis';
 
   @override
   String get toolPlanSearchCityLabel =>
-      'Search city (changes elevation & skyline)';
+      'Rechercher une ville (modifie l\'altitude et l\'horizon)';
 
   @override
-  String get toolPlanCase => 'Case';
+  String get toolPlanCase => 'Cas';
 
   @override
   String toolPlanSuperimposedAnnounce(Object label) {
-    return '$label superimposed on the sky.';
+    return '$label superposé sur le ciel.';
   }
 
   @override
   String toolPlanSkyOfAnnounce(Object label, Object moment) {
-    return 'Sky of $label, $moment.';
+    return 'Ciel de $label, $moment.';
   }
 
   @override
   String get toolPlanTitle => 'PLANETARIUM';
 
   @override
-  String get toolPlanObserver => 'Observer';
+  String get toolPlanObserver => 'Observateur';
 
   @override
-  String get toolPlanGeocentric => 'Geocentric Ephemeris';
+  String get toolPlanGeocentric => 'Éphéméride géocentrique';
 
   @override
   String toolPlanWindingTo(Object label) {
-    return 'Winding to $label';
+    return 'Remontage vers $label';
   }
 
   @override
-  String get toolPlanTranslucentGround => 'Translucent Ground';
+  String get toolPlanTranslucentGround => 'Sol translucide';
 
   @override
-  String get toolPlanRaDecDome => 'RA/Dec Dome • Equator Horizontal';
+  String get toolPlanRaDecDome => 'Dôme RA/Dec • Équateur horizontal';
 
   @override
   String toolPlanOrreryPitch(Object deg) {
-    return 'Orrery Pitch $deg°';
+    return 'Inclinaison du planétaire $deg°';
   }
 
   @override
-  String get toolPlanLogAu => 'Log AU';
+  String get toolPlanLogAu => 'UA logarithmique';
 
   @override
-  String get toolPlanLinearAu => 'Linear AU';
+  String get toolPlanLinearAu => 'UA linéaire';
 
   @override
   String toolPlanWindBackTo(Object label) {
-    return 'Wind back to $label';
+    return 'Remonter à $label';
   }
 
   @override
   String toolPlanWindForwardTo(Object label) {
-    return 'Wind forward to $label';
+    return 'Avancer à $label';
   }
 
   @override
   String get toolPlanPause => 'Pause';
 
   @override
-  String get toolPlanAnimate => 'Animate';
+  String get toolPlanAnimate => 'Animer';
 
   @override
-  String get toolPlanWind => 'Wind';
+  String get toolPlanWind => 'Remonter';
 
   @override
   String toolPlanSuperimpose(Object label) {
-    return 'Superimpose $label';
+    return 'Superposer $label';
   }
 
   @override
   String toolPlanFromCentre(Object offset) {
-    return '$offset from the centre moment';
+    return '$offset à partir du moment central';
   }
 
   @override
-  String get toolPlanChartsHeading => 'CHARTS IN THIS CASE';
+  String get toolPlanChartsHeading => 'CARTES DANS CE CAS';
 
   @override
-  String get toolPlanObserverHorizonLocation => 'Observer Horizon Location';
+  String get toolPlanObserverHorizonLocation =>
+      'Emplacement de l\'horizon de l\'observateur';
 
   @override
   String get toolPlanTypeACityNameEGDenverTokyoZermatt =>
-      'Type a city name (e.g. Denver, Tokyo, Zermatt)';
+      'Tapez un nom de ville (par ex. Denver, Tokyo, Zermatt)';
 
   @override
   String get toolPlanTapToSetObserverHorizonLocation =>
-      'Tap to set Observer Horizon Location';
+      'Appuyez pour définir l\'emplacement de l\'horizon de l\'observateur';
 
   @override
   String get toolPlanCastPlanetariumToWideDisplay =>
-      'Cast Planetarium to Wide Display';
+      'Diffuser le planétarium sur grand écran';
 
   @override
-  String get toolPlanChartsInThisCase => 'Charts in this case';
+  String get toolPlanChartsInThisCase => 'Cartes dans ce cas';
 
   @override
-  String get toolPlanResetCameraView => 'Reset Camera View';
+  String get toolPlanResetCameraView => 'Réinitialiser la vue caméra';
 
   @override
-  String get toolPlanNightSky => 'NIGHT SKY';
+  String get toolPlanNightSky => 'CIEL NOCTURNE';
 
   @override
-  String get toolPlanSolarSystem => 'SOLAR SYSTEM';
+  String get toolPlanSolarSystem => 'SYSTÈME SOLAIRE';
 
   @override
-  String get toolPlanArCamera => 'AR CAMERA';
+  String get toolPlanArCamera => 'CAMÉRA RA';
 
   @override
-  String get toolPlanZenith => 'Zenith';
+  String get toolPlanZenith => 'Zénith';
 
   @override
-  String get toolPlanTop => 'Top';
+  String get toolPlanTop => 'Haut';
 
   @override
   String get toolPlanOblique => 'Oblique';
 
   @override
-  String get toolPlanEdge => 'Edge';
+  String get toolPlanEdge => 'Bord';
 
   @override
-  String get toolPlanClickToInspect => 'Click to inspect';
+  String get toolPlanClickToInspect => 'Cliquer pour inspecter';
 
   @override
-  String get toolPlanClearSelection => 'Clear selection';
+  String get toolPlanClearSelection => 'Effacer la sélection';
 
   @override
   String get toolPlanNoEarlierChartInThisCase =>
-      'No earlier chart in this case';
+      'Aucune carte antérieure dans ce cas';
 
   @override
-  String get toolPlanWindTheSkyBackward => 'Wind the sky backward';
+  String get toolPlanWindTheSkyBackward => 'Remonter le ciel';
 
   @override
-  String get toolPlanNow => 'Now';
+  String get toolPlanNow => 'Maintenant';
 
   @override
-  String get toolPlanChartTime => 'Chart Time';
+  String get toolPlanChartTime => 'Heure de la carte';
 
   @override
-  String get toolPlanNoLaterChartInThisCase => 'No later chart in this case';
+  String get toolPlanNoLaterChartInThisCase =>
+      'Aucune carte ultérieure dans ce cas';
 
   @override
   String get toolPlanTranslucentGroundEnabledBelowHorizonPlanetsA =>
-      'Translucent ground enabled. Below-horizon planets are visible underfoot.';
+      'Sol translucide activé. Les planètes sous l\'horizon sont visibles sous les pieds.';
 
   @override
   String get toolPlanOpaqueDarkSkyHorizonRestored =>
-      'Opaque dark-sky horizon restored.';
+      'Horizon à ciel sombre opaque restauré.';
 
   @override
   String get toolPlanConstellations => 'Constellations';
 
   @override
-  String get toolPlanStarLabels => 'Star Labels';
+  String get toolPlanStarLabels => 'Étiquettes étoiles';
 
   @override
-  String get toolPlanEcliptic => 'Ecliptic';
+  String get toolPlanEcliptic => 'Écliptique';
 
   @override
-  String get toolPlanEquator => 'Equator';
+  String get toolPlanEquator => 'Équateur';
 
   @override
   String get toolPlanHorizon => 'Horizon';
 
   @override
-  String get toolPlanHouses => 'Houses';
+  String get toolPlanHouses => 'Maisons';
 
   @override
-  String get toolPlanDarkSky => 'Dark Sky';
+  String get toolPlanDarkSky => 'Ciel sombre';
 
   @override
-  String get toolPlanAnglesVertex => 'Angles & Vertex';
+  String get toolPlanAnglesVertex => 'Angles et Sommet';
 
   @override
-  String get toolPlanLots => 'Lots';
+  String get toolPlanLots => 'Parts';
 
   @override
-  String get toolPlanAtlasFigures => 'Atlas Figures';
+  String get toolPlanAtlasFigures => 'Figures d\'atlas';
 
   @override
-  String get toolPlanSignFigures => 'Sign Figures';
+  String get toolPlanSignFigures => 'Figures de signes';
 
   @override
   String get toolPlanNakshatras => 'Nakshatras';
 
   @override
-  String get toolPlanOrbits => 'Orbits';
+  String get toolPlanOrbits => 'Orbites';
 
   @override
-  String get toolPlanZodiacSightline => 'Zodiac Sightline';
+  String get toolPlanZodiacSightline => 'Ligne de visée zodiacale';
 
   @override
-  String get toolPlanScrubWindow => 'Scrub window';
+  String get toolPlanScrubWindow => 'Fenêtre de défilement';
 
   @override
   String get toolPlanSuperimposeThisChartOnTheSky =>
-      'Superimpose this chart on the sky';
+      'Superposer cette carte sur le ciel';
 
   @override
-  String get shellAllTraditionsShown => 'All traditions shown';
+  String get shellAllTraditionsShown => 'Toutes les traditions affichées';
 
   @override
   String shellLensesActive(int count) {
-    return '$count tradition lenses active';
+    return '$count lentilles de tradition actives';
   }
 
   @override
-  String get shellToolsEphemerisHeader => 'EPHEMERIS & SKY TOOLS';
+  String get shellToolsEphemerisHeader => 'ÉPHÉMÉRIDE & OUTILS DU CIEL';
 
   @override
-  String get shellToolHereNow => 'Here & Now Sky Chart';
+  String get shellToolHereNow => 'Carte du ciel Ici et Maintenant';
 
   @override
   String get shellToolHereNowSub =>
-      'Open real-time sky ephemeris with Timeline Scrubber';
+      'Ouvrir l\'éphéméride en temps réel avec le Défileur de chronologie';
 
   @override
   String get shellToolPlanetariumSub =>
-      'Sky positions, altitude/azimuth & NASA body cards';
+      'Positions du ciel, altitude/azimuth et cartes des corps NASA';
 
   @override
   String get shellToolTimelineSub =>
-      'Scrub arbitrary time spans with transit activity spikes';
+      'Défilement de plages de temps arbitraires avec pics d\'activité des transits';
 
   @override
-  String get shellToolPatterns => 'Aspect & Pattern Search';
+  String get shellToolPatterns => 'Recherche d\'aspects et de motifs';
 
   @override
   String get shellToolPatternsSub =>
-      'Find exact synods, retrogrades & harmonic aspects';
+      'Trouver synodes exacts, rétrogradations et aspects harmoniques';
 
   @override
-  String get shellToolSidereal => 'Sidereal Observatory';
+  String get shellToolSidereal => 'Observatoire sidéral';
 
   @override
   String get shellToolSiderealSub =>
-      'Precession, ayanamsha models & fixed star alignment';
+      'Précession, modèles d\'ayanamsha et alignement des étoiles fixes';
 
   @override
   String get shellToolObservatory =>
-      'Advanced Observatory Hub (Jyotish & Tropical)';
+      'Hub d\'observatoire avancé (Jyotish et Tropical)';
 
   @override
   String get shellToolObservatorySub =>
-      'Shodashavarga D1–D150, Shadbala, Ashtakavarga, Jaimini, KP, Almuten & Query Lab';
+      'Shodashavarga D1–D150, Shadbala, Ashtakavarga, Jaimini, KP, Almuten et Query Lab';
 
   @override
-  String get shellToolCreateShare => 'Create & Share';
+  String get shellToolCreateShare => 'Créer et partager';
 
   @override
   String get shellToolCreateShareSub =>
-      'Sticker Studio, scripted chart videos, carousels & share defaults';
+      'Studio de stickers, vidéos de cartes scriptées, carrousels et paramètres de partage par défaut';
 
   @override
-  String get shellToolWidgets => 'OS Widgets & Custom Studio';
+  String get shellToolWidgets => 'Widgets OS et Studio personnalisé';
 
   @override
   String get shellToolWidgetsSub =>
-      'Vedic & Tropical widgets, custom slots, PowerGlove & PNG cards';
+      'Widgets védiques et tropicaux, emplacements personnalisés, PowerGlove et cartes PNG';
 
   @override
   String get shellToolCircles => 'Circles';
 
   @override
   String get shellToolCirclesSub =>
-      'The people closest to you, and how your charts cross';
+      'Les personnes les plus proches de vous, et comment vos cartes se croisent';
 
   @override
-  String get shellToolMultiWheel => 'Multi-Wheel Workspace';
+  String get shellToolMultiWheel => 'Espace de travail Multi-Roue';
 
   @override
   String get shellToolMultiWheelSub =>
-      'Up to six wheels on one shared timeline';
+      'Jusqu\'à six roues sur une même chronologie partagée';
 
   @override
-  String get shellToolYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get shellToolYearEphemeris => 'Éphéméride annuelle (Dernier recours)';
 
   @override
   String get shellToolYearEphemerisSub =>
-      'Fallback table when exact birth time is unavailable';
+      'Table de secours lorsque l\'heure de naissance exacte est indisponible';
 
   @override
-  String get shellToolLanSync => 'LAN Sync & Unlimited Device Pairing';
+  String get shellToolLanSync =>
+      'Synchronisation LAN et appairage d\'appareils illimité';
 
   @override
   String shellToolLanServing(int count) {
-    return 'Serving • $count paired';
+    return 'Diffusion • $count appairés';
   }
 
   @override
   String get shellToolLanSyncSub =>
-      'Pair unlimited PARABOLA devices over local WebSocket';
+      'Appairer un nombre illimité d\'appareils PARABOLA via WebSocket local';
 
   @override
-  String get shellToolsKnowledgeHeader => 'KNOWLEDGE & PERSONALIZATION';
+  String get shellToolsKnowledgeHeader => 'CONNAISSANCE ET PERSONNALISATION';
 
   @override
   String get shellToolContributeSub =>
-      'Add custom articles & tradition-tagged notes to Vault';
+      'Ajouter des articles personnalisés et des notes taguées par tradition au Vault';
 
   @override
   String shellFrostedWheelOn(String wallpaper) {
-    return '$wallpaper • Frosted Wheel ON';
+    return '$wallpaper • Roue givrée activée';
   }
 
   @override
-  String get shellToolIntentBus => 'Aphelion System Intent Bus';
+  String get shellToolIntentBus => 'Bus d\'intentions système Aphelion';
 
   @override
   String get shellToolIntentBusSub =>
-      'Execute CLI / daemon intent commands directly';
+      'Exécuter directement les commandes d\'intention CLI / daemon';
 
   @override
-  String get shellToolPowerGlove => 'PARABOLA PowerGlove Studio';
+  String get shellToolPowerGlove => 'Studio PowerGlove PARABOLA';
 
   @override
   String get shellToolPowerGloveSub =>
-      'Run multi-century queries & save `.pcalc.json` into Cases';
+      'Exécuter des requêtes multi-siècles et enregistrer `.pcalc.json` dans les Cas';
 
   @override
-  String get shellToolPowerGloveGuide => 'PARABOLA PowerGlove Guide';
+  String get shellToolPowerGloveGuide => 'Guide PowerGlove PARABOLA';
 
   @override
   String get shellToolPowerGloveGuideSub =>
-      'Syntax reference, predicates & example recipes';
+      'Référence de syntaxe, prédicats et exemples de recettes';
 
   @override
-  String get shellEclectic => 'ECLECTIC';
+  String get shellEclectic => 'ÉCLÉCTIQUE';
 
   @override
-  String get shellMyCase => 'My Case';
+  String get shellMyCase => 'Mon Cas';
 
   @override
-  String get shellEditProfile => 'Edit Profile';
+  String get shellEditProfile => 'Modifier le profil';
 
   @override
-  String get setApTitle => 'APPEARANCE & ACCESSIBILITY';
+  String get setApTitle => 'APPARENCE ET ACCESSIBILITÉ';
 
   @override
-  String get setApTabThemes => 'Themes';
+  String get setApTabThemes => 'Thèmes';
 
   @override
-  String get setApTabCustom => 'Custom Theme';
+  String get setApTabCustom => 'Thème personnalisé';
 
   @override
-  String get setApTabReader => 'Screen Reader';
+  String get setApTabReader => 'Lecteur d\'écran';
 
   @override
-  String get setApWallpaperHeader => 'CHART WALLPAPER & FROSTED GLASS';
+  String get setApWallpaperHeader => 'FOND D\'ÉCRAN DE CARTE ET VERRE DÉPOLIE';
 
   @override
-  String get setApFrosted => 'Frosted Glass Chart Wheel';
+  String get setApFrosted => 'Roue de carte en verre dépoli';
 
   @override
   String get setApFrostedSub =>
-      'Translucent iOS BackdropFilter blur behind the chart wheel.';
+      'Flou de fond translucide iOS BackdropFilter derrière la roue de carte.';
 
   @override
-  String get setApWallpaperControls => 'Wallpaper, Photo & Blur Controls';
+  String get setApWallpaperControls => 'Fond d\'écran, Photo & Flou';
 
   @override
-  String get setApGlyphs => 'Planet Glyphs & Colors';
+  String get setApGlyphs => 'Glyphes & Couleurs des planètes';
 
   @override
-  String get setApGlyphsDefault => 'Theme symbols • Dynamic Sun & Moon on';
+  String get setApGlyphsDefault =>
+      'Symboles du thème • Soleil & Lune dynamiques activés';
 
   @override
-  String get setApLensesHeader => 'KNOWLEDGEBASE TRADITION LENSES';
+  String get setApLensesHeader =>
+      'LENTILLES DE TRADITION DE LA BASE DE CONNAISSANCES';
 
   @override
-  String get setApLenses => 'Active Tradition Lenses';
+  String get setApLenses => 'Lentilles de tradition actives';
 
   @override
-  String get setApLensesAll => 'Showing all traditions & terms';
+  String get setApLensesAll =>
+      'Toutes les traditions et tous les termes affichés';
 
   @override
-  String get setApTypeface => 'Typeface';
+  String get setApTypeface => 'Police de caractères';
 
   @override
-  String get setApSystem => 'System';
+  String get setApSystem => 'Système';
 
   @override
-  String get setApColorblindSafe => 'Colorblind Safe';
+  String get setApColorblindSafe => 'Accessible aux daltoniens';
 
   @override
-  String get setApAspectDash => 'Aspect Dash Geometry';
+  String get setApAspectDash => 'Géométrie des tirets d\'aspects';
 
   @override
-  String get setApDashPatterns => 'Geometric Aspect Line Patterns';
+  String get setApDashPatterns => 'Motifs géométriques de lignes d\'aspects';
 
   @override
   String get setApDashPatternsSub =>
-      'Draws solid, dashed, dotted & dot-dash geometry on aspect chords so color is never the sole indicator.';
+      'Dessine des géométries solides, en tirets, pointées et en tirets-points sur les cordes d\'aspects afin que la couleur ne soit jamais le seul indicateur.';
 
   @override
-  String get setApDashOn => 'Geometric aspect dash patterns enabled';
+  String get setApDashOn => 'Motifs géométriques de tirets d\'aspects activés';
 
   @override
   String get setApDashDefault =>
-      'Geometric aspect dash patterns set to theme default';
+      'Motifs géométriques de tirets d\'aspects définis sur le thème par défaut';
 
   @override
-  String get setApSelectTheme => 'SELECT THEME';
+  String get setApSelectTheme => 'SÉLECTIONNER LE THÈME';
 
   @override
-  String get setApBadgeDefault => 'DEFAULT';
+  String get setApBadgeDefault => 'PAR DÉFAUT';
 
   @override
-  String get setApBadgeLiquid => 'LIQUID GLASS';
+  String get setApBadgeLiquid => 'VERRE LIQUIDE';
 
   @override
-  String get setApBadgeFrosted => 'FROSTED GLASS';
+  String get setApBadgeFrosted => 'VERRE DÉPOLIE';
 
   @override
   String get setApBadgeTerminal => 'TERMINAL';
 
   @override
-  String get setApBadgeColorblind => 'COLORBLIND';
+  String get setApBadgeColorblind => 'DALTONIEN';
 
   @override
-  String get setApBadgeCustom => 'CUSTOM';
+  String get setApBadgeCustom => 'PERSONNALISÉ';
 
   @override
-  String get setApDeleteThemeTitle => 'Delete Custom Theme?';
+  String get setApDeleteThemeTitle => 'Supprimer le thème personnalisé ?';
 
   @override
-  String get setApDeleteTheme => 'Delete Theme';
+  String get setApDeleteTheme => 'Supprimer le thème';
 
   @override
-  String get setApDuplicate => 'Duplicate Active Theme Into Custom Studio';
+  String get setApDuplicate =>
+      'Dupliquer le thème actif dans le Studio personnalisé';
 
   @override
   String get setApBackup =>
-      'Backup & Cloud Sync (Manual File / iCloud / Drive)';
+      'Sauvegarde & Synchronisation Cloud (Fichier manuel / iCloud / Drive)';
 
   @override
-  String get setApContrastAudit => 'LIVE WCAG 2.1 CONTRAST AUDIT';
+  String get setApContrastAudit => 'AUDIT DE CONTRASTE WCAG 2.1 EN DIRECT';
 
   @override
-  String get setApAaaPass => 'AAA PASS';
+  String get setApAaaPass => 'AAA VALIDÉ';
 
   @override
-  String get setApAaPass => 'AA PASS';
+  String get setApAaPass => 'AA VALIDÉ';
 
   @override
-  String get setApCheckContrast => 'CHECK CONTRAST';
+  String get setApCheckContrast => 'VÉRIFIER LE CONTRASTE';
 
   @override
-  String get setApThemeName => 'Theme Display Name';
+  String get setApThemeName => 'Nom d\'affichage du thème';
 
   @override
-  String get setApThemeSlug => 'Theme ID Slug';
+  String get setApThemeSlug => 'Identifiant du thème';
 
   @override
-  String get setApThemeSlugHint => 'e.g. midnight_amber';
+  String get setApThemeSlugHint => 'ex. midnight_amber';
 
   @override
-  String get setApDarkMode => 'Dark Brightness Mode';
+  String get setApDarkMode => 'Mode de luminosité sombre';
 
   @override
-  String get setApColorblindDash => 'Colorblind Safe & Aspect Dash Geometry';
+  String get setApColorblindDash =>
+      'Accessible aux daltoniens & Géométrie des tirets d\'aspects';
 
   @override
-  String get setApSurfaceStyle => 'Surface Material Style';
+  String get setApSurfaceStyle => 'Style de matériau de surface';
 
   @override
-  String get setApSurfApple => 'Apple Frosted';
+  String get setApSurfApple => 'Givré Apple';
 
   @override
-  String get setApSurfLiquid => 'Liquid Glass (Specular)';
+  String get setApSurfLiquid => 'Verre liquide (Spéculaire)';
 
   @override
-  String get setApSurfHeavy => 'Frosted Glass (Heavy)';
+  String get setApSurfHeavy => 'Verre dépoli (Épais)';
 
   @override
   String get setApSurfTerminal => 'Terminal / Matrix';
 
   @override
-  String get setApSurfClassic => 'Classic Observatory';
+  String get setApSurfClassic => 'Observatoire classique';
 
   @override
-  String get setApSurfFlat => 'Flat High Contrast';
+  String get setApSurfFlat => 'Contraste élevé plat';
 
   @override
-  String get setApColBackground => 'Background';
+  String get setApColBackground => 'Arrière-plan';
 
   @override
-  String get setApColSurface => 'Card Surface';
+  String get setApColSurface => 'Surface de carte';
 
   @override
-  String get setApColHighlight => 'Highlight Surface';
+  String get setApColHighlight => 'Surface de surbrillance';
 
   @override
-  String get setApColPrimary => 'Primary Accent';
+  String get setApColPrimary => 'Accent principal';
 
   @override
-  String get setApColSecondary => 'Secondary Accent';
+  String get setApColSecondary => 'Accent secondaire';
 
   @override
-  String get setApColText => 'Body Text';
+  String get setApColText => 'Texte principal';
 
   @override
-  String get setApColMuted => 'Muted Text';
+  String get setApColMuted => 'Texte atténué';
 
   @override
-  String get setApColFire => 'Fire Element';
+  String get setApColFire => 'Élément Feu';
 
   @override
-  String get setApColWater => 'Water Element';
+  String get setApColWater => 'Élément Eau';
 
   @override
-  String get setApSaveActivate => 'Save & Activate Custom Theme';
+  String get setApSaveActivate =>
+      'Enregistrer et activer le thème personnalisé';
 
   @override
-  String get setApCopiedJson => 'Copied custom theme JSON';
+  String get setApCopiedJson => 'Thème personnalisé JSON copié';
 
   @override
-  String get setApExportJson => 'Export JSON';
+  String get setApExportJson => 'Exporter JSON';
 
   @override
-  String get setApDisplayReading => 'DISPLAY & READING';
+  String get setApDisplayReading => 'AFFICHAGE ET LECTURE';
 
   @override
   String get setApDisplayReadingSub =>
-      'Saved on this device. These add to your phone\'s own text and display size settings.';
+      'Enregistré sur cet appareil. Ces réglages s\'ajoutent aux paramètres de taille de texte et d\'affichage de votre téléphone.';
 
   @override
-  String get setApHighVis => 'High visibility';
+  String get setApHighVis => 'Visibilité élevée';
 
   @override
   String get setApHighVisSub =>
-      'Solid surfaces instead of glass, stronger text and borders, bigger icons and tap targets, and line patterns on aspects.';
+      'Surfaces pleines au lieu de verre, texte et bordures renforcés, icônes et zones de saisie plus grands, et motifs de lignes sur les aspects.';
 
   @override
   String get setApSystemContrastOn =>
-      'System (on: phone asks for more contrast)';
+      'Système (activé : le téléphone demande plus de contraste)';
 
   @override
-  String get setApSystemContrast => 'System (follows phone contrast)';
+  String get setApSystemContrast => 'Système (suit le contraste du téléphone)';
 
   @override
-  String get setApOn => 'On';
+  String get setApOn => 'Activé';
 
   @override
-  String get setApOff => 'Off';
+  String get setApOff => 'Désactivé';
 
   @override
-  String get setApIntelMono => 'Intel One Mono typeface';
+  String get setApIntelMono => 'Police Intel One Mono';
 
   @override
   String get setApIntelMonoSub =>
-      'Monospaced letters with very distinct shapes: Il1 O0 rn m';
+      'Lettres monospace aux formes très distinctes : Il1 O0 rn m';
 
   @override
   String get setApDisplaySizeSub =>
-      'Enlarges everything: icons, buttons, spacing and text.';
+      'Agrandit tout : icônes, boutons, espacement et texte.';
 
   @override
-  String get setApClock => 'Clock';
+  String get setApClock => 'Horloge';
 
   @override
-  String get setApClockPhone => 'Phone setting';
+  String get setApClockPhone => 'Réglage du téléphone';
 
   @override
-  String get setApClock12 => '12-hour (6:12 PM)';
+  String get setApClock12 => '12 heures (18:12)';
 
   @override
-  String get setApClock24 => '24-hour (18:12)';
+  String get setApClock24 => '24 heures (18:12)';
 
   @override
-  String get setApResetDisplay => 'Reset display & reading';
+  String get setApResetDisplay => 'Réinitialiser l\'affichage et la lecture';
 
   @override
-  String get setApBlindHeader => 'BLIND & SCREEN-READER ASTROLOGY';
+  String get setApBlindHeader =>
+      'ASTROLOGIE POUR MALVOYANTS ET LECTURE D\'ÉCRAN';
 
   @override
   String get setApBlindIntro =>
-      'Spoken narration converts zodiac/planet symbols (☉ ♄ △ ℞) and degrees into natural speech, maps chart wheels onto a 12-hour analog clock (9 o\'clock = Ascendant), and exposes live planetarium targets to VoiceOver, TalkBack, Orca & NVDA.';
+      'La narration parlée convertit les symboles du zodiaque et des planètes (☉ ♄ △ ℞) et les degrés en langage naturel, projette les roues du thème sur une horloge analogique de 12 heures (9 heures = Ascendant), et expose les cibles du planétarium en direct à VoiceOver, TalkBack, Orca et NVDA.';
 
   @override
-  String get setApReaderMode => 'Screen Reader Astrology Mode';
+  String get setApReaderMode => 'Mode astrologie pour lecteur d\'écran';
 
   @override
   String get setApReaderModeSub =>
-      'Enables full semantic trees on charts, wheels, globes & planetarium domes.';
+      'Active les arbres sémantiques complets sur les thèmes, roues, globes et dômes du planétarium.';
 
   @override
-  String get setApReaderModeOn => 'Screen reader astrology mode enabled.';
+  String get setApReaderModeOn =>
+      'Mode astrologie pour lecteur d\'écran activé.';
 
   @override
-  String get setApReaderModeOff => 'Screen reader astrology mode disabled.';
+  String get setApReaderModeOff =>
+      'Mode astrologie pour lecteur d\'écran désactivé.';
 
   @override
-  String get setApClockFace => '12-Hour Clock-Face Wheel Orientation';
+  String get setApClockFace => 'Orientation de la roue horloge 12 heures';
 
   @override
   String get setApClockFaceSub =>
-      'Speaks wheel position as clock hours (9 o\'clock rising, 12 o\'clock meridian).';
+      'Annonce la position de la roue en heures d\'horloge (9 heures à l\'ascendant, 12 heures au méridien).';
 
   @override
-  String get setApAnnounceWinding => 'Announce Time Winding & Planet Changes';
+  String get setApAnnounceWinding =>
+      'Annoncer le défilement du temps et les changements de planètes';
 
   @override
-  String get setApHoverTooltips => 'Wheel Hover Tooltips';
+  String get setApHoverTooltips => 'Info-bulles de survol de la roue';
 
   @override
   String get setApHoverTooltipsSub =>
-      'Show planet, sign and decan notes when you point at or tap the wheel. Turn off for a clean chart.';
+      'Affiche les notes de planète, de signe et de décan lorsque vous pointez ou appuyez sur la roue. Désactivez pour un thème épuré.';
 
   @override
-  String get setApReduceMotion => 'Reduce Motion Animations';
+  String get setApReduceMotion => 'Réduire les animations de mouvement';
 
   @override
-  String get setApVerbosity => 'Spoken Narration Verbosity';
+  String get setApVerbosity => 'Niveau de détail de la narration vocale';
 
   @override
   String get setApConcise => 'Concise';
@@ -8804,88 +8961,91 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setApStandard => 'Standard';
 
   @override
-  String get setApDetailed => 'Detailed';
+  String get setApDetailed => 'Détaillée';
 
   @override
   String get setApTestAnnouncementText =>
-      'PARABOLA Screen Reader test: Sun at 10 degrees 28 minutes Capricorn, in the 10th House, at 12 o\'clock on the wheel.';
+      'PARABOLA Test lecteur d\'écran : Soleil à 10 degrés 28 minutes Capricorne, dans la 10e Maison, à 12 heures sur la roue.';
 
   @override
-  String get setApTestSent => 'Sent test screen-reader announcement';
+  String get setApTestSent => 'Annonce de test lecteur d\'écran envoyée';
 
   @override
-  String get setApTestAnnouncement => 'Test Screen Reader Announcement';
+  String get setApTestAnnouncement => 'Test d\'annonce lecteur d\'écran';
 
   @override
-  String get setApDevOptions => 'Developer Options';
+  String get setApDevOptions => 'Options développeur';
 
   @override
   String get setApDevIntro =>
-      'Developer tools are hidden by default to keep everyday charts uncluttered. Enable Developer Options to inspect the Aphelion Daemon IPC console, intent bus logs, and sidereal benchmarks.';
+      'Les outils de développement sont masqués par défaut pour garder les cartes du ciel épurées. Activez les Options développeur pour inspecter la console IPC du Daemon Aphelion, les journaux du bus d\'intents et les benchmarks sidéraux.';
 
   @override
   String get setApDevOptionsSub =>
-      'Show System Diagnostics, Aphelion Intent Console, and advanced debug tools.';
+      'Afficher les Diagnostics système, la Console d\'intents Aphelion et les outils de débogage avancés.';
 
   @override
-  String get setApDiagnostics => 'DIAGNOSTICS & BENCHMARKS';
+  String get setApDiagnostics => 'DIAGNOSTIQUES & BENCHMARKS';
 
   @override
-  String get setApOpenDiagnostics => 'Open System Diagnostics & Intent Bus';
+  String get setApOpenDiagnostics =>
+      'Ouvrir les Diagnostics système & le Bus d\'intents';
 
   @override
-  String get setApOpenStudio => 'Open PARABOLA PowerGlove Studio';
+  String get setApOpenStudio => 'Ouvrir PARABOLA PowerGlove Studio';
 
   @override
-  String get setApOpenGuide => 'Open PARABOLA PowerGlove Language Guide';
+  String get setApOpenGuide => 'Ouvrir le Guide du langage PARABOLA PowerGlove';
 
   @override
-  String get setApOpenSidereal => 'Open Sidereal Diagnostics & Benchmarks';
+  String get setApOpenSidereal =>
+      'Ouvrir les Diagnostics & Benchmarks sidéraux';
 
   @override
-  String get setApTabsHeader => 'BROWSER TABS & DESKTOP WINDOWS';
+  String get setApTabsHeader => 'ONGLETS NAVIGATEUR & FENÊTRES BUREAU';
 
   @override
-  String get setApMultiTab => 'Multi-Tab Browser Mode';
+  String get setApMultiTab => 'Mode multi-onglets navigateur';
 
   @override
   String get setApMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs with Split View & epoch sync.';
+      'Ouvrez cartes, dossiers et outils dans des onglets parallèles avec Vue partagée & synchronisation d\'époque.';
 
   @override
-  String get setApMultiWindow => 'Multiple Desktop Windows';
+  String get setApMultiWindow => 'Plusieurs fenêtres de bureau';
 
   @override
   String get setApMultiWindowSub =>
-      'Allow popping tabs, charts, and cases into independent desktop OS windows.';
+      'Autoriser l\'ouverture des onglets, cartes et dossiers dans des fenêtres de bureau indépendantes.';
 
   @override
-  String get setApLocationHeader => 'LOCATION & TIMEZONE';
+  String get setApLocationHeader => 'LOCATION & FUSEAU HORAIRE';
 
   @override
-  String get setApCurrentLocation => 'Current Location';
+  String get setApCurrentLocation => 'Position actuelle';
 
   @override
-  String get setApLocationUnavailable => 'Location not available';
+  String get setApLocationUnavailable => 'Position indisponible';
 
   @override
   String get setApDetectFailed =>
-      'Could not detect location. Try setting it manually below.';
+      'Impossible de détecter la position. Essayez de la définir manuellement ci-dessous.';
 
   @override
-  String get setApResetLocationTitle => 'Reset Location to Auto-Detect?';
+  String get setApResetLocationTitle =>
+      'Réinitialiser la position en détection automatique ?';
 
   @override
-  String get setApResetAuto => 'Reset to Auto-Detect';
+  String get setApResetAuto => 'Réinitialiser en détection automatique';
 
   @override
-  String get setApEditManual => 'Edit Manual Location';
+  String get setApEditManual => 'Modifier la position manuelle';
 
   @override
-  String get setApSetManual => 'Set Manual Location';
+  String get setApSetManual => 'Définir la position manuelle';
 
   @override
-  String get setApLocName => 'Location Name (e.g. Brooklyn, NY)';
+  String get setApLocName => 'Nom de la position (ex. Brooklyn, NY)';
 
   @override
   String get setApLatitude => 'Latitude';
@@ -8894,33 +9054,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setApLongitude => 'Longitude';
 
   @override
-  String get setApTimezone => 'Timezone (e.g. America/New_York)';
+  String get setApTimezone => 'Fuseau horaire (ex. America/New_York)';
 
   @override
-  String get setApErrName => 'Please enter a location name.';
+  String get setApErrName => 'Veuillez entrer un nom de position.';
 
   @override
-  String get setApErrLat => 'Enter a valid latitude (-90 to 90).';
+  String get setApErrLat => 'Entrez une latitude valide (-90 à 90).';
 
   @override
-  String get setApErrLon => 'Enter a valid longitude (-180 to 180).';
+  String get setApErrLon => 'Entrez une longitude valide (-180 à 180).';
 
   @override
-  String get setApErrTz => 'Please enter a timezone.';
+  String get setApErrTz => 'Veuillez entrer un fuseau horaire.';
 
   @override
-  String get setApManualSaved => 'Manual location saved.';
+  String get setApManualSaved => 'Position manuelle enregistrée.';
 
   @override
-  String get setApHex => 'Hex (#RRGGBB)';
+  String get setApHex => 'Hexadécimal (#RRGGBB)';
 
   @override
   String toolSidComparisonError(Object error) {
-    return 'Comparison error: $error';
+    return 'Erreur de comparaison : $error';
   }
 
   @override
-  String get toolSidBody => 'Body';
+  String get toolSidBody => 'Corps';
 
   @override
   String toolSidOps(Object count) {
@@ -8928,16 +9088,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get toolSidSiderealObservatory => 'SIDEREAL OBSERVATORY';
+  String get toolSidSiderealObservatory => 'OBSERVATOIRE SIDÉREL';
 
   @override
-  String get toolSidReload => 'Reload';
+  String get toolSidReload => 'Recharger';
 
   @override
-  String get toolSidCompare => 'Compare';
+  String get toolSidCompare => 'Comparer';
 
   @override
-  String get toolSidDrift => 'Drift';
+  String get toolSidDrift => 'Dérive';
 
   @override
   String get toolSidDiagnostics => 'Diagnostics';
@@ -8946,48 +9106,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolSidBenchmarks => 'Benchmarks';
 
   @override
-  String get toolSidComparedConfigurations => 'COMPARED CONFIGURATIONS';
+  String get toolSidComparedConfigurations => 'CONFIGURATIONS COMPARÉES';
 
   @override
   String get toolSidNativeLibparabolaSoNotLoadedShowingPreviewSa =>
-      'Native libparabola.so not loaded — showing preview sample coordinates.';
+      'La bibliothèque native libparabola.so n\'est pas chargée — affichage des coordonnées de l\'exemple d\'aperçu.';
 
   @override
-  String get toolSidEpochSweepHorizon => 'EPOCH SWEEP HORIZON';
+  String get toolSidEpochSweepHorizon => 'HORIZON DE BALAYAGE D\'ÉPOQUE';
 
   @override
-  String get toolSidModern18002200 => 'Modern (1800–2200)';
+  String get toolSidModern18002200 => 'Moderne (1800–2200)';
 
   @override
-  String get toolSidHistorical10002500 => 'Historical (-1000–2500)';
+  String get toolSidHistorical10002500 => 'Historique (-1000–2500)';
 
   @override
-  String get toolSidDeepTime50005000 => 'Deep Time (-5000–5000)';
+  String get toolSidDeepTime50005000 => 'Temps profond (-5000–5000)';
 
   @override
-  String get toolSidNoDriftSeriesLoaded => 'No drift series loaded.';
+  String get toolSidNoDriftSeriesLoaded => 'Aucune série de dérive chargée.';
 
   @override
   String get toolSidAyanamshaProgressionPrecessionalDivergence =>
-      'AYANAMSHA PROGRESSION & PRECESSIONAL DIVERGENCE';
+      'PROGRESSION DE L\'AYANAMSHA & DIVERGENCE DE PRÉCESSION';
 
   @override
-  String get toolSidReproducibilityFingerprint => 'REPRODUCIBILITY FINGERPRINT';
+  String get toolSidReproducibilityFingerprint =>
+      'EMPREINTE DE REPRODUCTIBILITÉ';
 
   @override
-  String get toolSidCopyFingerprint => 'Copy Fingerprint';
+  String get toolSidCopyFingerprint => 'Copier l\'empreinte';
 
   @override
-  String get toolSidFingerprintCopied => 'Fingerprint copied';
+  String get toolSidFingerprintCopied => 'Empreinte copiée';
 
   @override
-  String get toolSidEphemeris => 'Ephemeris';
+  String get toolSidEphemeris => 'Éphéméride';
 
   @override
-  String get toolSidDeSpan => 'DE Span';
+  String get toolSidDeSpan => 'Étendue DE';
 
   @override
-  String get toolSidPrecession => 'Precession';
+  String get toolSidPrecession => 'Précession';
 
   @override
   String get toolSidCitation => 'Citation';
@@ -8996,221 +9157,228 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolSidNutation => 'Nutation';
 
   @override
-  String get toolSidFrameBias => 'Frame Bias';
+  String get toolSidFrameBias => 'Partiale du repère';
 
   @override
-  String get toolSidRefFrame => 'Ref Frame';
+  String get toolSidRefFrame => 'Repère de référence';
 
   @override
   String get toolSidProjection => 'Projection';
 
   @override
-  String get toolSidValidSpan => 'Valid Span';
+  String get toolSidValidSpan => 'Étendue valide';
 
   @override
-  String get toolSidOrthogonality => 'Orthogonality';
+  String get toolSidOrthogonality => 'Orthogonalité';
 
   @override
-  String get toolSidFlags => 'Flags';
+  String get toolSidFlags => 'Drapeaux';
 
   @override
-  String get toolSidRunning7WorkloadSuite => 'RUNNING 7-WORKLOAD SUITE...';
+  String get toolSidRunning7WorkloadSuite =>
+      'EXÉCUTION DE LA SUITE DE 7 CHARGES DE TRAVAIL...';
 
   @override
   String get toolSidRun7WorkloadSiderealBenchmark =>
-      'RUN 7-WORKLOAD SIDEREAL BENCHMARK';
+      'LANCER LE BENCHMARK SIDÉREL DE 7 CHARGES DE TRAVAIL';
 
   @override
   String get toolSidMeasuresTlsCachedSingleTransforms10BodyChart =>
-      'Measures TLS-cached single transforms, 10-body charts, 1k & 1M parallel Rayon 3D frame batches, multi-epoch DE441 sweeps, 6,000-day ayanamsha evaluations, and 5x5 matrix comparisons.';
+      'Mesure les transformations simples mises en cache TLS, les cartes à 10 corps, les lots de cadres 3D parallèles Rayon 1k et 1M, les balayages DE441 multi-époques, les évaluations d\'ayanamsha sur 6 000 jours et les comparaisons de matrices 5x5.';
 
   @override
-  String get shellCustomPhoto => 'Custom Photo';
+  String get shellCustomPhoto => 'Photo personnalisée';
 
   @override
-  String get shellSettingsHomeHeader => 'HOME';
+  String get shellSettingsHomeHeader => 'ACCUEIL';
 
   @override
-  String get shellSetKeyboard => 'Keyboard Shortcuts';
+  String get shellSetKeyboard => 'Raccourcis clavier';
 
   @override
   String get shellSetKeyboardSub =>
-      'Every action, rebindable; export and import your keys (press ? anywhere)';
+      'Chaque action est réaffectable ; exportez et importez vos touches (appuyez sur ? n\'importe où)';
 
   @override
   String get shellSetLink => 'PARABOLA Link';
 
   @override
   String get shellSetLinkSub =>
-      'Let your scripts and apps use PARABOLA on this device: data in, astrology out';
+      'Permettez à vos scripts et applications d\'utiliser PARABOLA sur cet appareil : des données entrent, l\'astrologie sort';
 
   @override
-  String get shellSetHomeNow => 'Open to Here & Now';
+  String get shellSetHomeNow => 'Ouvrir sur l\'ici et maintenant';
 
   @override
   String get shellSetHomeNowSub =>
-      'Start on the live chart of this moment where you are; cases get their own tab';
+      'Démarrer sur le thème du moment présent, ici ; chaque cas a son propre onglet';
 
   @override
-  String get shellSettingsAppearanceHeader => 'APPEARANCE & CHART GLASS';
+  String get shellSettingsAppearanceHeader => 'APPARENCE ET VERRE DU THÈME';
 
   @override
-  String get shellSetThemes => 'Themes, Accessibility & Screen Reader';
+  String get shellSetThemes => 'Thèmes, Accessibilité et Lecteur d\'écran';
 
   @override
   String get shellSetThemesSub =>
-      'Palettes, custom colors, high contrast & spoken wheel';
+      'Palettes, couleurs personnalisées, contraste élevé et roue parlée';
 
   @override
   String shellWallpaperBlurSummary(String wallpaper, int blur) {
-    return '$wallpaper • Blur $blur';
+    return '$wallpaper • Flou $blur';
   }
 
   @override
-  String get shellSettingsKnowledgeHeader => 'KNOWLEDGE & ALERTS';
+  String get shellSettingsKnowledgeHeader => 'CONNAISSANCES ET ALERTES';
 
   @override
-  String get shellAllLensesEnabled => 'All lenses enabled';
+  String get shellAllLensesEnabled => 'Toutes les lentilles activées';
 
   @override
-  String get shellSetOpenKb => 'Open Knowledgebase Screen';
+  String get shellSetOpenKb => 'Ouvrir l\'écran de la base de connaissances';
 
   @override
   String get shellSetOpenKbSub =>
-      'Browse NASA reference, traditions & custom articles';
+      'Parcourir les références NASA, traditions et articles personnalisés';
 
   @override
-  String get shellSetNotifications => 'Notification Bus & Client Alerts';
+  String get shellSetNotifications => 'Bus de notifications et alertes client';
 
   @override
   String get shellSetNotificationsSub =>
-      'Advance transits, lunations, ZR shifts & opt-in client check-ins';
+      'Transits avancées, lunations, déplacements ZR et check-ins client optionnels';
 
   @override
-  String get shellSetBackup => 'Vault Backup, Encryption & Sync';
+  String get shellSetBackup =>
+      'Sauvegarde Coffre, Chiffrement et Synchronisation';
 
   @override
   String get shellSetBackupSub =>
-      'Full-vault or selective encryption, encrypted backups & Recovery Bin';
+      'Chiffrement complet ou sélectif, sauvegardes chiffrées et Corbeille de récupération';
 
   @override
   String get shellSetRecoveryBinSub =>
-      'Restore deleted cases, notes, media & overwritten chart revisions';
+      'Restaurer les cas, notes, médias et révisions de thème écrasés supprimés';
 
   @override
-  String get shellSettingsDevHeader => 'DEVELOPER & DIAGNOSTICS';
+  String get shellSettingsDevHeader => 'DÉVELOPPEUR ET DIAGNOSTIC';
 
   @override
-  String get shellSetDevOptions => 'Developer Options';
+  String get shellSetDevOptions => 'Options développeur';
 
   @override
   String get shellSetDevOptionsSub =>
-      'Show daemon & ephemeris diagnostic controls';
+      'Afficher les contrôles de diagnostic du daemon et des éphémérides';
 
   @override
-  String get shellSetIntentConsole => 'Aphelion Intent Bus Console';
+  String get shellSetIntentConsole => 'Console du bus d\'intentions Aphelion';
 
   @override
-  String get shellSetIntentConsoleSub => 'Run raw daemon intent commands';
+  String get shellSetIntentConsoleSub =>
+      'Exécuter des commandes d\'intention brutes du daemon';
 
   @override
-  String get shellSetPowerGlove => 'PARABOLA PowerGlove Studio & Guide';
+  String get shellSetPowerGlove => 'PARABOLA PowerGlove Studio et Guide';
 
   @override
   String get shellSetPowerGloveSub =>
-      'Complex cross-time queries & `.pcalc.json` Case scripts';
+      'Requêtes complexes inter-temporelles et scripts de cas `.pcalc.json`';
 
   @override
-  String get shellSettingsInvestigatorHeader => 'INVESTIGATOR & CHART DEFAULTS';
+  String get shellSettingsInvestigatorHeader =>
+      'INVESTIGATEUR ET PARAMÈTRES PAR DÉFAUT DU THÈME';
 
   @override
-  String get shellProfile => 'Profile';
+  String get shellProfile => 'Profil';
 
   @override
-  String get shellSetProfileSub => 'Set up your personal profile & natal case';
+  String get shellSetProfileSub =>
+      'Configurer votre profil personnel et votre cas natal';
 
   @override
-  String get shellSetLocation => 'Here & Now Location';
+  String get shellSetLocation => 'Lieu Ici et Maintenant';
 
   @override
-  String get shellSettingsWorkspaceHeader => 'WORKSPACE, TABS & WINDOWS';
+  String get shellSettingsWorkspaceHeader =>
+      'ESPACE DE TRAVAIL, ONGLETS ET FENÊTRES';
 
   @override
-  String get shellSetMultiTab => 'Multi-Tab Browser Mode';
+  String get shellSetMultiTab => 'Mode navigateur multi-onglets';
 
   @override
   String get shellSetMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs & Split View';
+      'Ouvrir thèmes, cas et outils dans des onglets parallèles et en vue partagée';
 
   @override
-  String get shellSetMultiWindow => 'Multiple Desktop Windows';
+  String get shellSetMultiWindow => 'Plusieurs fenêtres de bureau';
 
   @override
   String get shellSetMultiWindowSub =>
-      'Pop charts & cases into independent OS windows on desktop';
+      'Ouvrir thèmes et cas dans des fenêtres OS indépendantes sur ordinateur';
 
   @override
-  String get shellSetReopenTabs => 'Reopen Tabs on Startup';
+  String get shellSetReopenTabs => 'Rouvrir les onglets au démarrage';
 
   @override
   String get shellSetReopenTabsSub =>
-      'Restore saved workspace tabs between sessions';
+      'Restaurer les onglets de l\'espace de travail enregistrés entre les sessions';
 
   @override
-  String get shellSetTabBarPosition => 'Tab Bar Position';
+  String get shellSetTabBarPosition => 'Position de la barre d\'onglets';
 
   @override
-  String get shellTop => 'Top';
+  String get shellTop => 'Haut';
 
   @override
-  String get shellBottom => 'Bottom';
+  String get shellBottom => 'Bas';
 
   @override
   String get shellSetNewWindowSub =>
-      'Launch an independent PARABOLA workspace window';
+      'Lancer une fenêtre d\'espace de travail PARABOLA indépendante';
 
   @override
-  String get shellSettingsAboutHeader => 'ABOUT & OPEN SOURCE';
+  String get shellSettingsAboutHeader => 'À PROPOS ET OPEN SOURCE';
 
   @override
-  String get shellSetSupportSub => 'Voluntary sponsorships & community links';
+  String get shellSetSupportSub =>
+      'Sponsorisations volontaires et liens communautaires';
 
   @override
-  String get shellSetReport => 'Report a Problem or Idea';
+  String get shellSetReport => 'Signaler un problème ou une idée';
 
   @override
   String get shellSetReportSub =>
-      'Goes to the developer. Anonymous unless you add your email.';
+      'Envoyé au développeur. Anonyme sauf si vous ajoutez votre email.';
 
   @override
   String get shellVersion => 'Version';
 
   @override
-  String get shellSetLicenses => 'Open-Source Licenses & Attributions';
+  String get shellSetLicenses => 'Licences open-source et attributions';
 
   @override
   String setApCustomImageDim(int percent) {
-    return 'Custom image • Dim $percent%';
+    return 'Image personnalisée • Dim $percent%';
   }
 
   @override
   String setApPresetBlur(String name, String blur) {
-    return '$name • Blur $blur';
+    return '$name • Flou $blur';
   }
 
   @override
   String setApGlyphsCustomOn(int count) {
-    return '$count customised • Dynamic Sun & Moon on';
+    return '$count personnalisé(s) • Soleil et Lune dynamiques activés';
   }
 
   @override
   String setApGlyphsCustomOff(int count) {
-    return '$count customised • Dynamic Sun & Moon off';
+    return '$count personnalisé(s) • Soleil et Lune dynamiques désactivés';
   }
 
   @override
   String setApLensesActive(int count, String names) {
-    return '$count lenses active ($names)';
+    return '$count lentille(s) active(s) ($names)';
   }
 
   @override
@@ -9225,141 +9393,141 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String setApLowContrast(String ratio) {
-    return 'Low Contrast ($ratio:1)';
+    return 'Faible contraste ($ratio:1)';
   }
 
   @override
   String setApThemeCardActive(String name, String subtitle) {
-    return '$name theme. $subtitle. Currently active.';
+    return '$name thème. $subtitle. Actuellement activé.';
   }
 
   @override
   String setApThemeCardInactive(String name, String subtitle) {
-    return '$name theme. $subtitle. Double tap to activate.';
+    return '$name thème. $subtitle. Double-cliquer pour activer.';
   }
 
   @override
   String setApThemeActivated(String name) {
-    return 'Activated $name theme.';
+    return 'Thème $name activé.';
   }
 
   @override
   String setApDeleteThemeTooltip(String name) {
-    return 'Delete custom theme $name';
+    return 'Supprimer le thème personnalisé $name';
   }
 
   @override
   String setApDeleteThemeBody(String name) {
-    return 'Delete custom theme \"$name\" from your Vault?';
+    return 'Supprimer le thème personnalisé \"$name\" de votre Coffre ?';
   }
 
   @override
   String setApAuditTextBg(String ratio) {
-    return 'Text/Bg $ratio:1';
+    return 'Texte/Fond $ratio:1';
   }
 
   @override
   String setApAuditTextCard(String ratio) {
-    return 'Text/Card $ratio:1';
+    return 'Texte/Carte $ratio:1';
   }
 
   @override
   String setApAuditMuted(String ratio) {
-    return 'Muted $ratio:1';
+    return 'Muet $ratio:1';
   }
 
   @override
   String setApThemeSavedAnnounce(String name) {
-    return 'Saved and activated custom theme $name.';
+    return 'Thème personnalisé $name enregistré et activé.';
   }
 
   @override
   String setApThemeSavedSnack(String name) {
-    return 'Saved & activated \"$name\"';
+    return 'Enregistré et activé \"$name\"';
   }
 
   @override
   String setApTextSize(int percent) {
-    return 'Text size: $percent%';
+    return 'Taille du texte : $percent%';
   }
 
   @override
   String setApDisplaySize(int percent) {
-    return 'Display size: $percent%';
+    return 'Taille d\'affichage : $percent%';
   }
 
   @override
   String setApPercentSpoken(int percent) {
-    return '$percent percent';
+    return '$percent pour cent';
   }
 
   @override
   String setApDisplayCapped(String max, String applied) {
-    return 'This screen fits up to $max%, so $applied% is used here. Larger screens use the full size.';
+    return 'Cet écran accepte jusqu\'à $max%, donc $applied% est utilisé ici. Les écrans plus grands utilisent la taille complète.';
   }
 
   @override
   String setApLocSource(String source) {
-    return 'Source: $source';
+    return 'Source : $source';
   }
 
   @override
-  String get setApLocFallback => ' (fallback)';
+  String get setApLocFallback => ' (secours)';
 
   @override
-  String get setApLocManualActive => ' • Manual override active';
+  String get setApLocManualActive => ' • Remplacement manuel actif';
 
   @override
-  String get setApDetecting => 'Detecting…';
+  String get setApDetecting => 'Détection…';
 
   @override
-  String get setApUseCurrent => 'Use Current Location';
+  String get setApUseCurrent => 'Utiliser la position actuelle';
 
   @override
   String get setApResetLocationBody =>
-      'This will clear your manual location override and let PARABOLA detect your location automatically again.';
+      'Cela effacera votre remplacement manuel de position et laissera PARABOLA détecter votre position automatiquement à nouveau.';
 
   @override
   String get setApManualNote =>
-      'The manual override is used for “Here & Now” skies and as the default location when creating new charts. Auto-detection is resumed when you clear the override.';
+      'Le remplacement manuel est utilisé pour les ciels « Ici et Maintenant » et comme position par défaut lors de la création de nouveaux thèmes. La détection automatique reprend lorsque vous effacez le remplacement.';
 
   @override
   String get setApManualDialogIntro =>
-      'Enter your location coordinates. PARABOLA will use this instead of auto-detected GPS for “Here & Now” charts.';
+      'Entrez vos coordonnées de position. PARABOLA utilisera ceci au lieu du GPS détecté automatiquement pour les thèmes « Ici et Maintenant ».';
 
   @override
   String setApSetLocationFailed(String error) {
-    return 'Failed to set location: $error';
+    return 'Échec de la définition de la position : $error';
   }
 
   @override
   String setApPickColor(String name) {
-    return 'Pick $name Color';
+    return 'Choisir la couleur $name';
   }
 
   @override
-  String get featPsPhaseNewMoon => 'New Moon';
+  String get featPsPhaseNewMoon => 'Nouvelle Lune';
 
   @override
-  String get featPsPhaseWaxingCrescent => 'Waxing Crescent';
+  String get featPsPhaseWaxingCrescent => 'Premier croissant';
 
   @override
-  String get featPsPhaseFirstQuarter => 'First Quarter';
+  String get featPsPhaseFirstQuarter => 'Premier quartier';
 
   @override
-  String get featPsPhaseWaxingGibbous => 'Waxing Gibbous';
+  String get featPsPhaseWaxingGibbous => 'Gibbeuse croissante';
 
   @override
-  String get featPsPhaseFullMoon => 'Full Moon';
+  String get featPsPhaseFullMoon => 'Pleine Lune';
 
   @override
-  String get featPsPhaseWaningGibbous => 'Waning Gibbous';
+  String get featPsPhaseWaningGibbous => 'Gibbeuse décroissante';
 
   @override
-  String get featPsPhaseLastQuarter => 'Last Quarter';
+  String get featPsPhaseLastQuarter => 'Dernier quartier';
 
   @override
-  String get featPsPhaseWaningCrescent => 'Waning Crescent';
+  String get featPsPhaseWaningCrescent => 'Croissant décroissant';
 
   @override
   String get featPsEngineUnavailable =>
@@ -9493,28 +9661,29 @@ class AppLocalizationsFr extends AppLocalizations {
       'TIME HORIZON & SCAN ORDER (DE441 FULL 30,390-YEAR RANGE)';
 
   @override
-  String get featPsAllTime => 'All Time (13,200 BCE – 17,191 CE)';
+  String get featPsAllTime =>
+      'Tous les temps (13 200 av. J.-C. – 17 191 ap. J.-C.)';
 
   @override
-  String get featPsPm500 => '±500 Years';
+  String get featPsPm500 => '±500 ans';
 
   @override
-  String get featPsCustomYears => 'Custom Years';
+  String get featPsCustomYears => 'Années personnalisées';
 
   @override
-  String get featPsStartYear => 'Start Year (neg = BCE)';
+  String get featPsStartYear => 'Année de début (nég = av. J.-C.)';
 
   @override
-  String get featPsEndYear => 'End Year';
+  String get featPsEndYear => 'Année de fin';
 
   @override
-  String get featPsNearest => 'Nearest';
+  String get featPsNearest => 'Le plus proche';
 
   @override
-  String get featPsChronological => 'Chronological';
+  String get featPsChronological => 'Chronologique';
 
   @override
-  String get featPsReverse => 'Reverse';
+  String get featPsReverse => 'Inversé';
 
   @override
   String featPsMax(int n) {
@@ -9525,309 +9694,314 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featPsScanning => 'SCANNING DE441...';
 
   @override
-  String get featPsSearchTime => 'SEARCH ACROSS TIME';
+  String get featPsSearchTime => 'RECHERCHE DANS LE TEMPS';
 
   @override
-  String get featPsSaveWatch => 'Save Alert Watch';
+  String get featPsSaveWatch => 'Enregistrer l\'alerte';
 
   @override
   String featPsMatchesBanner(Object count, Object ms, Object evals) {
-    return '$count MATCHES  •  $ms ms  •  $evals evals';
+    return '$count CORRESPONDANCES  •  $ms ms  •  $evals évaluations';
   }
 
   @override
   String featPsGroupLabel(Object phase, Object count) {
-    return '$phase lunar phase, $count matches';
+    return 'Phase lunaire $phase, $count correspondances';
   }
 
   @override
   String featPsReadGuide(Object phase) {
-    return 'Read $phase Knowledgebase Guide';
+    return 'Lire le guide $phase de la base de connaissances';
   }
 
   @override
-  String get featPsNoPhaseMatches => 'No matches in this lunar phase.';
+  String get featPsNoPhaseMatches =>
+      'Aucune correspondance dans cette phase lunaire.';
 
   @override
-  String get featPsMidpoint => 'Midpoint…';
+  String get featPsMidpoint => 'Point médian…';
 
   @override
-  String get featPsNatalFixed => 'Natal/Fixed°';
+  String get featPsNatalFixed => 'Natal/Fixe°';
 
   @override
-  String get featPsSkyBody => 'Sky Body';
+  String get featPsSkyBody => 'Corps céleste';
 
   @override
-  String get featPsLon => 'Lon °';
+  String get featPsLon => 'Long °';
 
   @override
-  String get featPsOrb => 'Orb °';
+  String get featPsOrb => 'Orbe °';
 
   @override
-  String get featPsApplyingOnly => 'Applying Only';
+  String get featPsApplyingOnly => 'Application uniquement';
 
   @override
-  String get featPsRemoveClause => 'Remove clause';
+  String get featPsRemoveClause => 'Supprimer la clause';
 
   @override
   String featPsEclipse(Object kind) {
-    return 'ECLIPSE: $kind';
+    return 'ÉCLIPSE : $kind';
   }
 
   @override
   String featPsWindow(Object start, Object end, Object days, Object orb) {
-    return 'Window: $start  →  $end  (${days}d, peak orb $orb°)';
+    return 'Fenêtre : $start  →  $end  (${days}j, orbe max $orb°)';
   }
 
   @override
-  String get featPsApplying => 'applying';
+  String get featPsApplying => 'application';
 
   @override
-  String get featPsSeparating => 'separating';
+  String get featPsSeparating => 'séparation';
 
   @override
   String featPsPass(Object n, Object date) {
-    return 'Pass $n: $date';
+    return 'Passage $n : $date';
   }
 
   @override
-  String get featPsOpenChart => 'Open Chart';
+  String get featPsOpenChart => 'Ouvrir le thème';
 
   @override
   String get featPsUpcoming =>
-      'UPCOMING LIFECYCLE RETURNS & PUSH NOTIFICATIONS';
+      'RETOURS DE CYCLE DE VIE ET NOTIFICATIONS PUSH À VENIR';
 
   @override
   String get featPsUpcomingSub =>
-      'Automatically scans saved Vault Cases for approaching Saturn Returns (5° applying orb), Saturn Oppositions/Squares, Jupiter Returns, Uranus Oppositions, Nodal/Chiron Returns, plus custom Watch Rules—each linked to Knowledgebase preparation guides.';
+      'Analyse automatiquement les dossiers Vault enregistrés pour les retours de Saturne (orbe d\'application de 5°), les oppositions/carrés de Saturne, les retours de Jupiter, les oppositions d\'Uranus, les retours des Nœuds/Chiron, ainsi que les règles de surveillance personnalisées—chacun lié aux guides de préparation de la base de connaissances.';
 
   @override
-  String get featPsNext30d => 'Next 30 days';
+  String get featPsNext30d => '30 prochains jours';
 
   @override
-  String get featPsNext6m => 'Next 6 months';
+  String get featPsNext6m => '6 prochains mois';
 
   @override
-  String get featPsNext1y => 'Next 1 year';
+  String get featPsNext1y => '1 prochaine année';
 
   @override
-  String get featPsNext2y => 'Next 2 years';
+  String get featPsNext2y => '2 prochaines années';
 
   @override
-  String get featPsNext5y => 'Next 5 years';
+  String get featPsNext5y => '5 prochaines années';
 
   @override
-  String get featPsScanAlerts => 'Scan Alerts';
+  String get featPsScanAlerts => 'Analyser les alertes';
 
   @override
   String get featPsNoAlerts =>
-      'No lifecycle returns or custom watches fall inside the selected lookahead window. Increase lookahead (e.g. 2–5 years) or save a custom Pattern Watch.';
+      'Aucun retour de cycle de vie ni surveillance personnalisée ne tombe dans la fenêtre de prévision sélectionnée. Augmentez la prévision (par ex. 2–5 ans) ou enregistrez une surveillance de modèle personnalisée.';
 
   @override
-  String get featPsAboutToBegin => 'ABOUT TO BEGIN';
+  String get featPsAboutToBegin => 'IMMINENT';
 
   @override
   String get featPsExactImminent => 'EXACT IMMINENT';
 
   @override
-  String get featPsActiveWindow => 'ACTIVE WINDOW';
+  String get featPsActiveWindow => 'FENÊTRE ACTIVE';
 
   @override
   String featPsAlertDates(Object start, Object peak, Object end) {
-    return 'Enters orb: $start  •  Peak: $peak  •  Exits: $end';
+    return 'Entrée en orbe : $start  •  Apogée : $peak  •  Sortie : $end';
   }
 
   @override
-  String get featPsSendPush => 'Send Push Notification';
+  String get featPsSendPush => 'Envoyer une notification push';
 
   @override
-  String get featPsSavedRules => 'SAVED CUSTOM PATTERN WATCH RULES';
+  String get featPsSavedRules =>
+      'RÈGLES DE SURVEILLANCE DE MODÈLES PERSONNALISÉES ENREGISTRÉES';
 
   @override
-  String get featPsWatch => 'Watch';
+  String get featPsWatch => 'Surveiller';
 
   @override
   String featPsLookahead(int days) {
-    return 'Lookahead: $days days';
+    return 'Anticipation : $days jours';
   }
 
   @override
-  String get featPsDeleteWatch => 'Delete saved watch';
+  String get featPsDeleteWatch => 'Supprimer la surveillance enregistrée';
 
   @override
-  String get shellRefreshSky => 'Refresh Current Sky';
+  String get shellRefreshSky => 'Actualiser le ciel actuel';
 
   @override
-  String get shellOpenLiveSkyWheel => 'Open Live Sky Chart Wheel';
+  String get shellOpenLiveSkyWheel => 'Ouvrir la roue du ciel en direct';
 
   @override
   String shellLiveTransitMoment(String place) {
-    return '$place • Live Transit Moment';
+    return '$place • Moment de transit en direct';
   }
 
   @override
   String get shellInspectTransitsHint =>
-      'Inspect transits, angles & exact positions now.';
+      'Inspectez les transits, les angles et les positions exactes maintenant.';
 
   @override
-  String get shellPlanetariumCardHint => 'Sky dome, altitude & horizon view';
+  String get shellPlanetariumCardHint =>
+      'Dôme céleste, altitude et vue sur l\'horizon';
 
   @override
-  String get shellPlanetariumButton => 'PLANETARIUM';
+  String get shellPlanetariumButton => 'PLANÉTARIUM';
 
   @override
-  String get shellExploreKbSubBooks => 'NASA science & books';
+  String get shellExploreKbSubBooks => 'Science NASA & livres';
 
   @override
-  String get shellExploreKbSub => 'NASA science & concepts';
+  String get shellExploreKbSub => 'Science NASA & concepts';
 
   @override
-  String get shellExploreLibrary => 'Resource Library';
+  String get shellExploreLibrary => 'Bibliothèque de ressources';
 
   @override
-  String get shellExploreLibrarySub => 'Classic texts, public domain';
+  String get shellExploreLibrarySub => 'Textes classiques, domaine public';
 
   @override
-  String get shellExploreTimeScrubber => 'Time Scrubber';
+  String get shellExploreTimeScrubber => 'Curseur temporel';
 
   @override
-  String get shellExploreTimeScrubberSub => 'Deep-time dial';
+  String get shellExploreTimeScrubberSub => 'Cadran temps profond';
 
   @override
-  String get shellExploreAspectSearch => 'Aspect Search';
+  String get shellExploreAspectSearch => 'Recherche d\'aspects';
 
   @override
-  String get shellExploreAspectSearchSub => 'All-time patterns';
+  String get shellExploreAspectSearchSub => 'Modèles de tous les temps';
 
   @override
-  String get shellExploreBackupSub => 'Cloud & vault';
+  String get shellExploreBackupSub => 'Cloud & coffre-fort';
 
   @override
-  String get shellExploreAppearanceSub => 'Themes & accessibility';
+  String get shellExploreAppearanceSub => 'Thèmes & accessibilité';
 
   @override
-  String get shellExploreMassImportSub => 'From other apps';
+  String get shellExploreMassImportSub => 'Depuis d\'autres applications';
 
   @override
-  String get shellExploreHeader => 'EXPLORE & TOOLS';
+  String get shellExploreHeader => 'EXPLORER & OUTILS';
 
   @override
-  String get chartPinOntoWheel => 'Pin onto wheel';
+  String get chartPinOntoWheel => 'Épingler sur la roue';
 
   @override
-  String get chartPinStar => 'Pin star onto wheel';
+  String get chartPinStar => 'Épingler une étoile sur la roue';
 
   @override
   String chartPinNamed(String name) {
-    return 'Pin $name onto the wheel';
+    return 'Épingler $name sur la roue';
   }
 
   @override
-  String get chartPinAsteroid => 'Pin asteroid onto wheel';
+  String get chartPinAsteroid => 'Épingler un astéroïde sur la roue';
 
   @override
-  String get chartArabicPartsTitle => 'Arabic Parts Catalog (150+ Parts)';
+  String get chartArabicPartsTitle => 'Catalogue des Parts Arabes (150+ Parts)';
 
   @override
   String get chartArabicPartsSubtitle =>
-      'Off by default to keep charts uncluttered; browse & pin parts to the wheel.';
+      'Désactivé par défaut pour garder les cartes dégagées ; parcourez et épinglez les parts sur la roue.';
 
   @override
   String chartArabicPartsPlotPinned(int count) {
-    return 'Plot Pinned Parts on Wheel ($count)';
+    return 'Tracer les Parts épinglés sur la roue ($count)';
   }
 
   @override
   String get chartArabicPartsPinHint =>
-      'Tap any pin icon below to toggle its ◇ diamond marker on the chart.';
+      'Appuyez sur n\'importe quelle icône d\'épingle ci-dessous pour activer/désactiver son marqueur ◇ diamant sur la carte.';
 
   @override
   String get chartArabicPartsSearchHint =>
-      'Search Arabic parts, formulas, topics...';
+      'Rechercher des Parts Arabes, formules, sujets...';
 
   @override
-  String get chartArabicPartsTraditional => 'Traditional';
+  String get chartArabicPartsTraditional => 'Traditionnel';
 
   @override
   String chartArabicPartsShowing(int count) {
-    return 'Showing $count parts';
+    return 'Affichage de $count parts';
   }
 
   @override
   String chartArabicPartsShowingOf(int count, int total) {
-    return 'Showing $count of $total parts';
+    return 'Affichage de $count sur $total parts';
   }
 
   @override
-  String get chartArabicPartsDayFormulas => ' • Day formulas';
+  String get chartArabicPartsDayFormulas => ' • Formules diurnes';
 
   @override
-  String get chartArabicPartsNightFormulas => ' • Night formulas';
+  String get chartArabicPartsNightFormulas => ' • Formules nocturnes';
 
   @override
-  String get chartArabicPartsNoMatch => 'No Arabic parts match this filter.';
+  String get chartArabicPartsNoMatch =>
+      'Aucun Part Arabe ne correspond à ce filtre.';
 
   @override
-  String get chartArabicCatAll => 'All';
+  String get chartArabicCatAll => 'Tous';
 
   @override
-  String get chartArabicCatHermetic => 'Hermetic';
+  String get chartArabicCatHermetic => 'Hermétique';
 
   @override
-  String get chartArabicCatLove => 'Love & Family';
+  String get chartArabicCatLove => 'Amour & Famille';
 
   @override
-  String get chartArabicCatCareer => 'Career & Wealth';
+  String get chartArabicCatCareer => 'Carrière & Argent';
 
   @override
-  String get chartArabicCatMind => 'Mind & Spirit';
+  String get chartArabicCatMind => 'Esprit & Mental';
 
   @override
-  String get chartArabicCatHealth => 'Health & Crisis';
+  String get chartArabicCatHealth => 'Santé & Crise';
 
   @override
-  String get chartArabicCatTravel => 'Travel & Destiny';
+  String get chartArabicCatTravel => 'Voyage & Destin';
 
   @override
-  String get chartArabicCatGeneral => 'General';
+  String get chartArabicCatGeneral => 'Général';
 
   @override
   String chartStarsCatalogSubtitle(int count) {
-    return 'Precessed J2000 catalog ($count stars); off by default.';
+    return 'Catalogue précessé J2000 ($count étoiles) ; désactivé par défaut.';
   }
 
   @override
-  String get chartStarsPreset => 'Star Catalog Preset';
+  String get chartStarsPreset => 'Préconfiguré Catalogue d\'étoiles';
 
   @override
-  String get chartStarsAll => 'All Stars';
+  String get chartStarsAll => 'Toutes les étoiles';
 
   @override
-  String get chartStarsConjunctionOrb => 'Conjunction Orb';
+  String get chartStarsConjunctionOrb => 'Orbe de conjonction';
 
   @override
   String chartConjunctionsOnly(String deg) {
-    return 'Conjunctions Only (≤ $deg°)';
+    return 'Conjonctions uniquement (≤ $deg°)';
   }
 
   @override
   String get chartStarsPinnedHint =>
-      'Pinned stars remain visible even without a tight contact.';
+      'Les étoiles épinglées restent visibles même sans contact étroit.';
 
   @override
   String get chartStarsFilterHint =>
-      'Filter stars, Bayer designation, nature...';
+      'Filtrer les étoiles, désignation de Bayer, nature…';
 
   @override
   String chartStarsNoneWithinOrb(String deg) {
-    return 'No fixed stars within $deg° of planets or angles. Turn off Conjunctions Only or widen orb to browse all stars.';
+    return 'Aucune étoile fixe à moins de $deg° des planètes ou des angles. Désactivez Conjonctions uniquement ou élargissez l\'orbe pour parcourir toutes les étoiles.';
   }
 
   @override
-  String get chartStarsNoMatch => 'No fixed stars match the current search.';
+  String get chartStarsNoMatch =>
+      'Aucune étoile fixe ne correspond à la recherche actuelle.';
 
   @override
-  String get chartRoyalStarPrefix => 'Royal Star • ';
+  String get chartRoyalStarPrefix => 'Étoile royale • ';
 
   @override
   String chartMag(String value) {
@@ -9835,17 +10009,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get chartNoAspectsWithinOrb => 'No major aspects within orb.';
+  String get chartNoAspectsWithinOrb => 'Aucun aspect majeur dans l\'orbe.';
 
   @override
-  String get chartApplying => 'Applying';
+  String get chartApplying => 'Appliquant';
 
   @override
-  String get chartSeparating => 'Separating';
+  String get chartSeparating => 'Séparant';
 
   @override
   String chartAspectInfoTooltip(String aspect) {
-    return '$aspect angle geometry & astronomy info';
+    return '$aspect géométrie de l\'angle et informations astronomiques';
   }
 
   @override
@@ -9853,7 +10027,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String chartAspectTimeDependent(int percent) {
-    return 'TIME-DEP $percent%';
+    return 'DÉPEND DU TEMPS $percent%';
   }
 
   @override
@@ -9863,66 +10037,67 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chartSeparatingShort => 'SEP';
 
   @override
-  String get chartNoMidpoints => 'No midpoints available.';
+  String get chartNoMidpoints => 'Aucun point médian disponible.';
 
   @override
   String chartMidpointSemantic(String pair, int deg, int min, String sign) {
-    return '$pair midpoint at $deg degrees $min minutes $sign';
+    return '$pair point médian à $deg degrés $min minutes $sign';
   }
 
   @override
-  String get chartAsteroidsShowOnWheel => 'Show Asteroids on Wheel';
+  String get chartAsteroidsShowOnWheel => 'Afficher les astéroïdes sur la roue';
 
   @override
   String chartAsteroidsFullCatalog(int count) {
-    return 'Every known minor planet: $count from the Minor Planet Center, with JPL fits for the largest 300.';
+    return 'Chaque planète mineure connue : $count du Minor Planet Center, avec ajustements JPL pour les 300 plus grandes.';
   }
 
   @override
   String get chartAsteroids300Catalog =>
-      'NASA/JPL NAIF 300-Asteroid Ephemeris (300 bodies). Get the full catalogue in Chart Defaults.';
+      'Éphéméride NASA/JPL NAIF 300-Astéroïdes (300 corps). Obtenez le catalogue complet dans Paramètres par défaut du thème.';
 
   @override
-  String get chartAsteroidsTier => 'Asteroid Catalog Tier';
+  String get chartAsteroidsTier => 'Niveau du catalogue d\'astéroïdes';
 
   @override
-  String get chartAsteroidsAll300 => 'All 300';
+  String get chartAsteroidsAll300 => 'Tous les 300';
 
   @override
   String chartAsteroidsAspectOrb(String deg) {
-    return 'Aspect Orb ($deg°)';
+    return 'Orbe d\'aspect ($deg°)';
   }
 
   @override
   String chartAsteroidsSearchAll(int count) {
-    return 'Search $count minor planets by name, number or designation…';
+    return 'Rechercher $count planètes mineures par nom, numéro ou désignation…';
   }
 
   @override
   String get chartAsteroidsFilterHint =>
-      'Filter by name, MPC number, or orbit class...';
+      'Filtrer par nom, numéro MPC ou classe d\'orbite…';
 
   @override
-  String get chartAsteroidsAddFromCatalogue => 'Add from the catalogue';
+  String get chartAsteroidsAddFromCatalogue => 'Ajouter depuis le catalogue';
 
   @override
   String chartAsteroidsNoneWithinOrb(String deg) {
-    return 'No asteroid conjunctions within $deg°. Turn off Conjunctions Only or widen orb to browse.';
+    return 'Aucune conjonction d\'astéroïde à moins de $deg°. Désactivez Conjonctions uniquement ou élargissez l\'orbe pour parcourir.';
   }
 
   @override
   String get chartAsteroidsEnableHint =>
-      'Enable asteroids or widen catalog tier to inspect positions.';
+      'Activez les astéroïdes ou élargissez le niveau du catalogue pour inspecter les positions.';
 
   @override
-  String get chartAsteroid => 'Asteroid';
+  String get chartAsteroid => 'Astéroïde';
 
   @override
-  String get shellSearchCasesHint => 'Search cases by name, city, or date...';
+  String get shellSearchCasesHint =>
+      'Rechercher des dossiers par nom, ville ou date...';
 
   @override
   String shellFilterAll(int count) {
-    return 'All ($count)';
+    return 'Tous ($count)';
   }
 
   @override
@@ -9932,7 +10107,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String shellFilterEvent(int count) {
-    return 'Event ($count)';
+    return 'Événement ($count)';
   }
 
   @override
@@ -9940,15 +10115,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shellLockedCaseHint =>
-      'Encrypted & Locked Case • Tap to unlock inside workspace';
+      'Dossier chiffré et verrouillé • Appuyez pour déverrouiller dans l\'espace de travail';
 
   @override
   String shellChartCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count charts',
-      one: '$count chart',
+      other: '$count thèmes',
+      one: '$count thème',
     );
     return '$_temp0';
   }
@@ -9971,134 +10146,135 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String shellMediaCount(int count) {
-    return '$count media';
+    return '$count média';
   }
 
   @override
-  String get shellOpenPrimaryChart => 'Open Primary Chart Wheel';
+  String get shellOpenPrimaryChart => 'Ouvrir la roue du thème principal';
 
   @override
-  String get shellOpenCaseWorkspace => 'Open Case Workspace';
+  String get shellOpenCaseWorkspace => 'Ouvrir l\'espace de travail du dossier';
 
   @override
-  String get shellOpenInBrowserTab => 'Open in Browser Tab';
+  String get shellOpenInBrowserTab => 'Ouvrir dans un onglet de navigateur';
 
   @override
-  String get shellOpenInNewWindow => 'Open in New Window';
+  String get shellOpenInNewWindow => 'Ouvrir dans une nouvelle fenêtre';
 
   @override
-  String get shellAddChartToCase => 'Add Chart to Case';
+  String get shellAddChartToCase => 'Ajouter un thème au dossier';
 
   @override
-  String get shellShareViaQr => 'Share via QR Code';
+  String get shellShareViaQr => 'Partager via QR Code';
 
   @override
-  String get shellEditLegacyEntry => 'Edit Legacy Entry';
+  String get shellEditLegacyEntry => 'Modifier l\'entrée héritée';
 
   @override
   String toolDashaFailed(Object error) {
-    return 'Failed to compute Dashas: $error';
+    return 'Échec du calcul des Dashas : $error';
   }
 
   @override
   String toolDashaSubscribed(Object system) {
-    return 'Subscribed to $system Dasha transition alerts for this chart.';
+    return 'Abonné aux alertes de transition $system Dasha pour ce thème.';
   }
 
   @override
   String toolDashaSubscribeFailed(Object error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return 'Impossible de mettre à jour l\'abonnement aux alertes Dasha : $error';
   }
 
   @override
   String toolDashaNakLine(Object nakshatra, Object pada, Object lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (Pada $pada) • Seigneur : $lord';
   }
 
   @override
   String toolDashaTraversed(Object pct) {
-    return '$pct% trav.';
+    return '$pct% parcouru';
   }
 
   @override
   String toolDashaBirthBalance(Object balance) {
-    return 'Birth Balance: $balance';
+    return 'Solde de naissance : $balance';
   }
 
   @override
   String toolDashaActive(Object summary) {
-    return 'ACTIVE DASHA: $summary';
+    return 'DASHA ACTIF : $summary';
   }
 
   @override
   String toolDashaNextAd(Object lord) {
-    return 'Next AD -> $lord';
+    return 'Prochain AD -> $lord';
   }
 
   @override
   String toolDashaNextMd(Object lord) {
-    return 'Next MD -> $lord';
+    return 'Prochain MD -> $lord';
   }
 
   @override
   String toolDashaDrillHint(Object level) {
-    return 'TAP ANY PERIOD TO DRILL DOWN TO L$level (PRANADASHA)';
+    return 'TOUCHER UNE PÉRIODE POUR DESCENDRE À L$level (PRANADASHA)';
   }
 
   @override
-  String get toolDashaBalanceBadge => 'BALANCE';
+  String get toolDashaBalanceBadge => 'SOLDE';
 
   @override
-  String get toolDashaActiveBadge => 'ACTIVE';
+  String get toolDashaActiveBadge => 'ACTIF';
 
   @override
   String get toolDashaCouldNotComputeDashaPeriodsForThisChart =>
-      'Could not compute Dasha periods for this chart.';
+      'Impossible de calculer les périodes Dasha pour ce thème.';
 
   @override
   String get toolDashaParabolaCoreEngineUnavailableInThisEnvironme =>
-      'PARABOLA core engine unavailable in this environment.';
+      'Le moteur principal PARABOLA est indisponible dans cet environnement.';
 
   @override
   String get toolDashaUnsubscribedFromDashaAlertsForThisChart =>
-      'Unsubscribed from Dasha alerts for this chart.';
+      'Désabonné des alertes Dasha pour ce thème.';
 
   @override
-  String get toolDashaJumpToActiveDashaNow => 'Jump to Active Dasha (Now)';
+  String get toolDashaJumpToActiveDashaNow =>
+      'Passer au Dasha actif (Maintenant)';
 
   @override
   String get toolDashaDashaTransitionAlertsEnabled =>
-      'Dasha Transition Alerts Enabled';
+      'Alertes de transition Dasha activées';
 
   @override
   String get toolDashaSubscribeToDashaTransitionAlerts =>
-      'Subscribe to Dasha Transition Alerts';
+      'S\'abonner aux alertes de transition Dasha';
 
   @override
-  String get toolDashaExportDashaTimeline => 'Export Dasha Timeline';
+  String get toolDashaExportDashaTimeline => 'Exporter la chronologie Dasha';
 
   @override
-  String get toolDashaVimshottari120y => 'Vimshottari (120y)';
+  String get toolDashaVimshottari120y => 'Vimshottari (120 ans)';
 
   @override
-  String get toolDashaYogini36y => 'Yogini (36y)';
+  String get toolDashaYogini36y => 'Yogini (36 ans)';
 
   @override
-  String get toolDashaMoon => 'Moon';
+  String get toolDashaMoon => 'Lune';
 
   @override
-  String get toolDashaYearLengthBasis => 'Year Length Basis';
+  String get toolDashaYearLengthBasis => 'Base de durée d\'année';
 
   @override
-  String get toolDashaBphsGuide => 'BPHS Guide';
+  String get toolDashaBphsGuide => 'Guide BPHS';
 
   @override
   String get toolDashaLahiriSiderealAutoApplied =>
-      'Lahiri Sidereal Auto-Applied';
+      'Sidereal Lahiri appliqué automatiquement';
 
   @override
   String get toolDashaVimshottariYoginiDashasAlwaysRequireSidereal =>
-      'Vimshottari/Yogini Dashas always require sidereal Nakshatras; Lahiri (SE_SIDM_LAHIRI=1) is automatically applied on tropical charts.';
+      'Les Dashas Vimshottari/Yogini nécessitent toujours des Nakshatras sidérales ; Lahiri (SE_SIDM_LAHIRI=1) est automatiquement appliqué sur les cartes tropicales.';
 
   @override
   String get chartApplyingLetter => 'A';
@@ -10107,36 +10283,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chartSeparatingLetter => 'S';
 
   @override
-  String get chartZodiacSystemHeading => 'ZODIAC SYSTEM';
+  String get chartZodiacSystemHeading => 'SYSTÈME DU ZODIAQUE';
 
   @override
   String chartFilterAyanamsas(int count) {
-    return 'Filter $count ayanamsas...';
+    return 'Filtrer $count ayanamsas…';
   }
 
   @override
-  String get chartTrackedBodies => 'TRACKED BODIES';
+  String get chartTrackedBodies => 'CORPS SUIVIS';
 
   @override
   String get chartTrackedBodiesHint =>
-      'Tap a category to show or hide it. Long-press it to show only that category, or long-press a body to sort it into your own.';
+      'Appuyez sur une catégorie pour l\'afficher ou la masquer. Appuyez longuement pour n\'afficher que cette catégorie, ou appuyez longuement sur un corps pour le classer dans votre propre groupe.';
 
   @override
-  String get chartFewerPoints => 'Fewer points';
+  String get chartFewerPoints => 'Moins de points';
 
   @override
-  String get chartAdvancedPoints => 'Advanced points: angles, lots, asteroids…';
+  String get chartAdvancedPoints =>
+      'Points avancés : angles, lots, astéroïdes…';
 
   @override
   String get chartMidpointsHint =>
-      'Add only the midpoints you work with; each one then shows on the wheel, in aspects, ACG and everywhere this chart is used.';
+      'Ajoutez uniquement les points médians que vous utilisez ; chacun s\'affiche alors sur la roue, dans les aspects, l\'ACG et partout où cette carte est utilisée.';
 
   @override
-  String get chartAddMidpoint => 'Add midpoint';
+  String get chartAddMidpoint => 'Ajouter un point médian';
 
   @override
   String chartConjunctionOrbValue(String deg) {
-    return 'Conjunction Orb: $deg°';
+    return 'Orbe de conjonction : $deg°';
   }
 
   @override
@@ -10146,224 +10323,233 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chartOverlayContraAntiscia => 'Contra-Antiscia';
 
   @override
-  String get chartOverlayBounds => 'Bounds Ring';
+  String get chartOverlayBounds => 'Annexe des termes';
 
   @override
-  String get chartOverlaySpecialLagnas => 'Special Lagnas';
+  String get chartOverlaySpecialLagnas => 'Lagnas spéciaux';
 
   @override
-  String get chartOverlayArudha => 'Arudha Padas';
+  String get chartOverlayArudha => 'Padas Arudha';
 
   @override
-  String get chartOverlayAlmuten => 'Almuten Ring';
+  String get chartOverlayAlmuten => 'Annexe de l\'almuten';
 
   @override
   String toolZrLotSpan(Object lot, Object years) {
-    return 'Lot of $lot (${years}y)';
+    return 'Lot de $lot ($years ans)';
   }
 
   @override
   String toolZrSavedPage(Object title) {
-    return 'Saved ZR page \"$title\" to case.';
+    return 'Page ZR \"$title\" enregistrée dans le dossier.';
   }
 
   @override
   String get toolZrComputeUnavailable =>
-      'Could not compute Zodiacal Releasing — houses/Ascendant or classical planets unavailable for this chart.';
+      'Impossible de calculer le Zodiacal Releasing — maisons/Ascendant ou planètes classiques indisponibles pour cette carte.';
 
   @override
   String toolZrComputeFailed(Object error) {
-    return 'Failed to compute Zodiacal Releasing: $error';
+    return 'Échec du calcul du Zodiacal Releasing : $error';
   }
 
   @override
   String toolZrSubperiodsFailed(Object error) {
-    return 'Failed to load subperiods: $error';
+    return 'Échec du chargement des sous-périodes : $error';
   }
 
   @override
   String toolZrExpandFailed(Object error) {
-    return 'Could not expand active period: $error';
+    return 'Impossible d\'étendre la période active : $error';
   }
 
   @override
   String toolZrDrillHint(String lot, int level) {
-    return 'LOT OF $lot • TAP TO DRILL DOWN TO L$level';
+    return 'LOT DE $lot • APPUYER POUR DESCENDRE À L$level';
   }
 
   @override
   String toolZrRuledBy(Object ruler) {
-    return 'ruled by $ruler';
+    return 'dirigé par $ruler';
   }
 
   @override
   String get toolZrVaultStorageRequiresNativeCoreLibrary =>
-      'Vault storage requires native core library.';
+      'Le stockage Vault nécessite la bibliothèque native principale.';
 
   @override
-  String get toolZrSaveZrInvestigationToCase => 'Save ZR Investigation to Case';
+  String get toolZrSaveZrInvestigationToCase =>
+      'Enregistrer l\'investigation ZR dans le dossier';
 
   @override
-  String get toolZrTargetCaseChart => 'Target Case & Chart';
+  String get toolZrTargetCaseChart => 'Dossier et carte cible';
 
   @override
-  String get toolZrCreateCaseFirst => 'Create Case First';
+  String get toolZrCreateCaseFirst => 'Créer un dossier d\'abord';
 
   @override
-  String get toolZrBookmarkTitle => 'Bookmark Title';
+  String get toolZrBookmarkTitle => 'Titre du marque-page';
 
   @override
-  String get toolZrResearchNotesOptional => 'Research Notes (Optional)';
+  String get toolZrResearchNotesOptional => 'Notes de recherche (facultatif)';
 
   @override
-  String get toolZrSaveToCase => 'Save to Case';
+  String get toolZrSaveToCase => 'Enregistrer dans le dossier';
 
   @override
-  String get toolZrFailedToSaveZrPage => 'Failed to save ZR page.';
+  String get toolZrFailedToSaveZrPage =>
+      'Échec de l\'enregistrement de la page ZR.';
 
   @override
-  String get toolZrNoChartSelected => 'No chart selected.';
+  String get toolZrNoChartSelected => 'Aucune carte sélectionnée.';
 
   @override
   String get toolZrCurrentDateIsOutsideThis100YearZrSpan =>
-      'Current date is outside this 100-year ZR span.';
+      'La date actuelle est en dehors de cette période ZR de 100 ans.';
 
   @override
   String get toolZrZodiacalReleasing => 'ZODIACAL RELEASING';
 
   @override
-  String get toolZrExportZrReport => 'Export ZR Report';
+  String get toolZrExportZrReport => 'Exporter le rapport ZR';
 
   @override
-  String get toolZrNoPeriodsComputed => 'No periods computed.';
+  String get toolZrNoPeriodsComputed => 'Aucune période calculée.';
 
   @override
-  String get toolZrActive => 'ACTIVE';
+  String get toolZrActive => 'ACTIF';
 
   @override
   String get caseWsNativeUnavailable =>
-      'Parabola native library is unavailable.';
+      'La bibliothèque native Parabola est indisponible.';
 
   @override
   String caseWsLoadFailed(String caseId) {
-    return 'Could not load case \"$caseId\".';
+    return 'Impossible de charger le dossier \"$caseId\".';
   }
 
   @override
-  String get caseWsMoveToBin => 'Move to Recovery Bin';
+  String get caseWsMoveToBin => 'Déplacer vers la Corbeille de récupération';
 
   @override
   String caseWsMovedToBin(String label) {
-    return 'Moved \"$label\" to Recovery Bin.';
+    return '\"$label\" déplacé vers la Corbeille de récupération.';
   }
 
   @override
-  String get caseWsUndo => 'UNDO';
+  String get caseWsUndo => 'ANNULER';
 
   @override
-  String get caseWsCaseTitleLabel => 'Case Title';
+  String get caseWsCaseTitleLabel => 'Titre du dossier';
 
   @override
-  String get caseWsCategoryLabel => 'Category';
+  String get caseWsCategoryLabel => 'Catégorie';
 
   @override
-  String get caseWsTagsLabel => 'Tags (comma separated)';
+  String get caseWsTagsLabel => 'Étiquettes (séparées par des virgules)';
 
   @override
-  String get caseWsTagsHint => 'client, synastry, career';
+  String get caseWsTagsHint => 'client, synastrie, carrière';
 
   @override
-  String get caseWsSummaryLabel => 'Summary / Research Question';
+  String get caseWsSummaryLabel => 'Résumé / Question de recherche';
 
   @override
-  String get caseWsAttachMediaTitle => 'Attach Case Media / Document';
+  String get caseWsAttachMediaTitle =>
+      'Joindre un média ou un document au dossier';
 
   @override
-  String get caseWsChooseFiles => 'Choose Files from Device';
+  String get caseWsChooseFiles => 'Choisir des fichiers sur l\'appareil';
 
   @override
-  String get caseWsRemoveAttachment => 'Remove attachment';
+  String get caseWsRemoveAttachment => 'Supprimer la pièce jointe';
 
   @override
-  String get caseWsCaptionLabel => 'Caption / Description';
+  String get caseWsCaptionLabel => 'Légende / Description';
 
   @override
-  String get caseWsCaptionHint => 'e.g. Birth certificate scan';
+  String get caseWsCaptionHint => 'ex. Scan d\'acte de naissance';
 
   @override
-  String get caseWsHideManualPath => 'Hide manual path';
+  String get caseWsHideManualPath => 'Masquer le chemin manuel';
 
   @override
-  String get caseWsShowManualPath => 'Or enter local file path manually';
+  String get caseWsShowManualPath =>
+      'Ou saisir le chemin du fichier local manuellement';
 
   @override
-  String get caseWsSourcePathLabel => 'Source File Path';
+  String get caseWsSourcePathLabel => 'Chemin du fichier source';
 
   @override
-  String get caseWsSelectFileOrPath => 'Select a file or enter a path.';
+  String get caseWsSelectFileOrPath =>
+      'Sélectionner un fichier ou saisir un chemin.';
 
   @override
-  String get caseWsFileMissing => 'File does not exist on disk.';
+  String get caseWsFileMissing => 'Le fichier n\'existe pas sur le disque.';
 
   @override
-  String get caseWsAttach => 'Attach';
+  String get caseWsAttach => 'Joindre';
 
   @override
-  String get caseWsOpenPlanetarium => 'Open in Planetarium';
+  String get caseWsOpenPlanetarium => 'Ouvrir dans le Planétarium';
 
   @override
-  String get caseWsOpenNewWindow => 'Open Case in New Window';
+  String get caseWsOpenNewWindow =>
+      'Ouvrir le dossier dans une nouvelle fenêtre';
 
   @override
-  String get caseWsShareMenuTooltip => 'Share, Wallpaper & Lenses';
+  String get caseWsShareMenuTooltip => 'Partager, Fond d\'écran & Lentilles';
 
   @override
-  String get caseWsMenuShareCase => 'Share Case (QR / Quick Share / AirDrop)';
+  String get caseWsMenuShareCase =>
+      'Partager le dossier (QR / Partage rapide / AirDrop)';
 
   @override
-  String get caseWsMenuExportCase => 'Export Case / Send to Drive / LAN';
+  String get caseWsMenuExportCase =>
+      'Exporter le dossier / Envoyer vers Drive / LAN';
 
   @override
-  String get caseWsMenuImportQr => 'Import QR or .parabola Bundle';
+  String get caseWsMenuImportQr => 'Importer un QR ou un bundle .parabola';
 
   @override
-  String get caseWsMenuMassImport => 'Mass Import Rival Charts';
+  String get caseWsMenuMassImport => 'Importation en masse de cartes rivales';
 
   @override
-  String get caseWsMenuMakePost => 'Make a Post (Media Studio)';
+  String get caseWsMenuMakePost => 'Créer un post (Media Studio)';
 
   @override
-  String get caseWsMenuAlerts => 'Alerts for People in This Case';
+  String get caseWsMenuAlerts => 'Alertes pour les personnes de ce dossier';
 
   @override
-  String get caseWsMenuCast => 'Cast to Wide Display';
+  String get caseWsMenuCast => 'Diffuser sur grand écran';
 
   @override
-  String get caseWsMenuWallpaper => 'Wallpaper & Glass';
+  String get caseWsMenuWallpaper => 'Fond d\'écran & Verre';
 
   @override
-  String get caseWsMenuLenses => 'Tradition Lenses';
+  String get caseWsMenuLenses => 'Lentilles de tradition';
 
   @override
-  String get caseWsMenuImportContact => 'Import Contact / .vcf Card';
+  String get caseWsMenuImportContact => 'Importer un contact / carte .vcf';
 
   @override
-  String get caseWsMenuUnlockCase => 'Unlock Encrypted Case';
+  String get caseWsMenuUnlockCase => 'Déverrouiller le dossier chiffré';
 
   @override
-  String get caseWsMenuManageEncryption => 'Manage Case Encryption / Lock';
+  String get caseWsMenuManageEncryption =>
+      'Gérer le chiffrement / verrouillage du dossier';
 
   @override
-  String get caseWsMenuEncryptCase => 'Encrypt Case Alone';
+  String get caseWsMenuEncryptCase => 'Chiffrer le dossier seul';
 
   @override
-  String get caseWsEditDetailsTooltip => 'Edit Case Details';
+  String get caseWsEditDetailsTooltip => 'Modifier les détails du dossier';
 
   @override
-  String get caseWsAddChartButton => 'ADD CHART';
+  String get caseWsAddChartButton => 'AJOUTER UN THÈME';
 
   @override
-  String get caseWsTabCompare => 'Compare';
+  String get caseWsTabCompare => 'Comparer';
 
   @override
   String caseWsTabNotes(int count) {
@@ -10372,788 +10558,822 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String caseWsTabZr(int count) {
-    return 'ZR Pages ($count)';
+    return 'Pages ZR ($count)';
   }
 
   @override
   String caseWsTabMedia(int count) {
-    return 'Media ($count)';
+    return 'Médias ($count)';
   }
 
   @override
-  String get caseWsTabFamily => 'Family Tree';
+  String get caseWsTabFamily => 'Arbre généalogique';
 
   @override
   String caseWsTabSheets(int count) {
-    return 'Sheets ($count)';
+    return 'Fiches ($count)';
   }
 
   @override
   String caseWsTabCalculations(int count) {
-    return 'Calculations ($count)';
+    return 'Calculs ($count)';
   }
 
   @override
   String caseWsCategoryChartCount(String category, int count) {
-    return '$category • $count chart(s)';
+    return '$category • $count thème(s)';
   }
 
   @override
-  String get caseWsThisCase => 'This Case';
+  String get caseWsThisCase => 'Ce dossier';
 
   @override
   String caseWsLockedTitle(String title) {
-    return '$title is Encrypted & Locked';
+    return '$title est chiffré et verrouillé';
   }
 
   @override
   String get caseWsLockedSubtitle =>
-      'Authenticate with your device lock or item passphrase to decrypt charts, notes, ZR sessions, and media.';
+      'Authentifiez-vous avec le verrouillage de l\'appareil ou la phrase de passe de l\'élément pour déchiffrer les thèmes, notes, sessions ZR et médias.';
 
   @override
-  String get caseWsNoCharts => 'This case does not have any charts yet.';
+  String get caseWsNoCharts =>
+      'Ce dossier ne contient aucun thème pour le moment.';
 
   @override
   String get caseWsNoChartsHint =>
-      'Add a natal chart, partner chart, event, or year-only profile.';
+      'Ajoutez un thème natal, un thème de partenaire, un événement ou un profil annuel.';
 
   @override
-  String get caseWsAddFirstChart => 'Add First Chart';
+  String get caseWsAddFirstChart => 'Ajouter le premier thème';
 
   @override
   String caseWsChartCount(int count) {
-    return '$count chart(s)';
+    return '$count thème(s)';
   }
 
   @override
   String caseWsMoveSelected(int count) {
-    return 'Move ($count)';
+    return 'Déplacer ($count)';
   }
 
   @override
-  String get caseWsBulkSort => 'Bulk Sort';
+  String get caseWsBulkSort => 'Tri groupé';
 
   @override
   String get caseWsEncryptedChartSubtitle =>
-      'Encrypted chart — unlock to view chart wheel or details.';
+      'Thème chiffré — déverrouillez pour afficher la roue ou les détails.';
 
   @override
-  String get caseWsPrimaryChart => 'Primary Chart';
+  String get caseWsPrimaryChart => 'Thème principal';
 
   @override
-  String get caseWsSetPrimaryChart => 'Set as Primary Chart';
+  String get caseWsSetPrimaryChart => 'Définir comme thème principal';
 
   @override
-  String get caseWsHouseless => 'HOUSELESS';
+  String get caseWsHouseless => 'SANS MAISONS';
 
   @override
   String caseWsDateLine(String date, String precision) {
-    return 'Date: $date ($precision)';
+    return 'Date : $date ($precision)';
   }
 
   @override
   String caseWsTimeLine(String time) {
-    return 'Time: $time';
+    return 'Heure : $time';
   }
 
   @override
   String caseWsLocationLine(String place) {
-    return 'Location: $place';
+    return 'Lieu : $place';
   }
 
   @override
-  String get caseWsCoordinates => 'Coordinates';
+  String get caseWsCoordinates => 'Coordonnées';
 
   @override
-  String get caseWsLocationUnknown => 'Location: Unknown';
+  String get caseWsLocationUnknown => 'Lieu : Inconnu';
 
   @override
-  String get caseWsActionChartWheel => 'Chart Wheel';
+  String get caseWsActionChartWheel => 'Roue du thème';
 
   @override
-  String get caseWsActionInTab => 'In Tab';
+  String get caseWsActionInTab => 'Dans l\'onglet';
 
   @override
-  String get caseWsActionYearEphemeris => 'Year Ephemeris';
+  String get caseWsActionYearEphemeris => 'Éphéméride annuelle';
 
   @override
-  String get caseWsActionSky => 'Sky';
+  String get caseWsActionSky => 'Ciel';
 
   @override
-  String get caseWsActionPatternSearch => 'Pattern Search & Returns';
+  String get caseWsActionPatternSearch => 'Recherche de motifs & révolutions';
 
   @override
-  String get caseWsActionMove => 'Move / New Case';
+  String get caseWsActionMove => 'Déplacer / Nouveau dossier';
 
   @override
-  String get caseWsClientAlertsOn => 'Client • Alerts ON';
+  String get caseWsClientAlertsOn => 'Client • Alertes activées';
 
   @override
   String get caseWsClient => 'Client';
 
   @override
-  String get caseWsAlertsOn => 'Alerts ON';
+  String get caseWsAlertsOn => 'Alertes activées';
 
   @override
-  String get caseWsDesignationAlerts => 'Designation & Alerts';
+  String get caseWsDesignationAlerts => 'Désignation & Alertes';
 
   @override
   String get caseWsContact => 'Contact';
 
   @override
-  String get caseWsAddContact => 'Add Contact';
+  String get caseWsAddContact => 'Ajouter un contact';
 
   @override
-  String get caseWsLockDecrypt => 'Lock / Decrypt';
+  String get caseWsLockDecrypt => 'Verrouiller / Déchiffrer';
 
   @override
-  String get caseWsEncrypt => 'Encrypt';
+  String get caseWsEncrypt => 'Chiffrer';
 
   @override
-  String get caseWsDeleteChartTooltip => 'Delete Chart';
+  String get caseWsDeleteChartTooltip => 'Supprimer le thème';
 
   @override
   String caseWsDeleteChartTitle(String label) {
-    return 'Move chart \"$label\" to Recovery Bin?';
+    return 'Déplacer le thème \"$label\" vers la Corbeille ?';
   }
 
   @override
   String get caseWsDeleteChartMessage =>
-      'You can restore this chart or any of its earlier revisions from the Recovery Bin.';
+      'Vous pouvez restaurer ce thème ou l\'une de ses révisions antérieures depuis la Corbeille.';
 
   @override
   String get caseWsCompareNeedsChart =>
-      'Add at least one chart to run Bi-Wheel comparison.';
+      'Ajoutez au moins un thème pour lancer la comparaison Bi-Roue.';
 
   @override
-  String get caseWsCurrentSkyLive => 'Current Sky (Live Transits)';
+  String get caseWsCurrentSkyLive => 'Ciel actuel (Transits en direct)';
 
   @override
   String get caseWsMultiWheelHeading =>
-      'MULTI-WHEEL RINGS (CONCENTRIC + LIVE TRANSIT SCRUB)';
+      'ROUES MULTIPLES (CONCENTRIQUES + SCRUB DE TRANSIT EN DIRECT)';
 
   @override
-  String get caseWsInnerWheel => 'Inner Wheel (A)';
+  String get caseWsInnerWheel => 'Roue intérieure (A)';
 
   @override
-  String get caseWsOuterWheel => 'Outer Wheel (B)';
+  String get caseWsOuterWheel => 'Roue extérieure (B)';
 
   @override
-  String get caseWsComparing => 'Comparing...';
+  String get caseWsComparing => 'Comparaison en cours...';
 
   @override
   String caseWsInnerLegend(String label) {
-    return 'Inner: $label';
+    return 'Intérieur : $label';
   }
 
   @override
   String caseWsRingLegend(String label) {
-    return 'Ring: $label';
+    return 'Anneau : $label';
   }
 
   @override
   String caseWsOuterTransitLegend(String moment) {
-    return 'Outer Transit: $moment';
+    return 'Transit extérieur : $moment';
   }
 
   @override
-  String get caseWsSpanHorizon => '±5Y Horizon';
+  String get caseWsSpanHorizon => 'Horizon ±5 ans';
 
   @override
-  String get caseWsSpanCycleMap => 'Cycle Map 120Y';
+  String get caseWsSpanCycleMap => 'Carte des cycles 120 ans';
 
   @override
   String caseWsSpanCycleMapYears(int years) {
-    return 'Cycle Map ${years}Y';
+    return 'Carte des cycles $years ans';
   }
 
   @override
-  String get caseWsSpanFull => 'Full Ephem';
+  String get caseWsSpanFull => 'Éphéméride complète';
 
   @override
   String caseWsCrossAspects(int count) {
-    return 'CROSS-ASPECTS ($count)';
+    return 'ASPECTS CROISÉS ($count)';
   }
 
   @override
-  String get caseWsNoCrossAspects => 'No exact cross-aspects within orb.';
+  String get caseWsNoCrossAspects => 'Aucun aspect croisé exact dans l\'orbe.';
 
   @override
   String get caseWsCertain => 'CERTAIN';
 
   @override
-  String get caseWsTimeDependent => 'TIME-DEP';
+  String get caseWsTimeDependent => 'DÉPEND DU TEMPS';
 
   @override
-  String get caseWsOuterInInner => 'OUTER (B) PLANETS IN INNER (A) HOUSES';
+  String get caseWsOuterInInner =>
+      'PLANÈTES EXTÉRIEURES (B) DANS LES MAISONS INTÉRIEURES (A)';
 
   @override
-  String get caseWsInnerInOuter => 'INNER (A) PLANETS IN OUTER (B) HOUSES';
+  String get caseWsInnerInOuter =>
+      'PLANÈTES INTÉRIEURES (A) DANS LES MAISONS EXTÉRIEURES (B)';
 
   @override
-  String get caseWsCycleMapTitle => 'Orbital Cycle Map';
+  String get caseWsCycleMapTitle => 'Carte des cycles orbitaux';
 
   @override
   String get caseWsCycleMapBody =>
-      'Plots slow planetary orbital returns across a selectable window from the primary chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      'Trace les retours orbitaux lents des planètes sur une fenêtre sélectionnée à partir du thème principal. Il s\'agit strictement d\'une carte géométrique des cycles — et non d\'une estimation de durée de vie ou d\'un compte à rebours. Vous pouvez revenir à tout moment à l\'horizon centré ±5 ans.';
 
   @override
-  String get caseWsOpenCycleMap => 'Open Cycle Map';
+  String get caseWsOpenCycleMap => 'Ouvrir la carte des cycles';
 
   @override
-  String get caseWsNotesLockedTitle => 'Case Notes are Locked';
+  String get caseWsNotesLockedTitle => 'Notes de l\'enquête verrouillées';
 
   @override
   String get caseWsNotesLockedSubtitle =>
-      'Unlock this encrypted case to read or add notes.';
+      'Déverrouillez ce cas chiffré pour lire ou ajouter des notes.';
 
   @override
-  String get caseWsNotesHeading => 'INVESTIGATION NOTES & SYNTHESIS';
+  String get caseWsNotesHeading => 'NOTES D\'ENQUÊTE & SYNTHÈSE';
 
   @override
-  String get caseWsNewDocument => 'New Document';
+  String get caseWsNewDocument => 'Nouveau document';
 
   @override
-  String get caseWsJournalEntry => 'Journal Entry';
+  String get caseWsJournalEntry => 'Entrée de journal';
 
   @override
-  String get caseWsNoNotes => 'No notes saved in this case yet.';
+  String get caseWsNoNotes =>
+      'Aucune note enregistrée dans ce cas pour le moment.';
 
   @override
   String caseWsEncryptedNote(String title) {
-    return '$title (Encrypted Note)';
+    return '$title (Note chiffrée)';
   }
 
   @override
-  String get caseWsEncryptNote => 'Encrypt Note Alone';
+  String get caseWsEncryptNote => 'Chiffrer la note seule';
 
   @override
-  String get caseWsManageNoteEncryption => 'Manage Note Encryption / Lock';
+  String get caseWsManageNoteEncryption =>
+      'Gérer le chiffrement / verrouillage de la note';
 
   @override
-  String get caseWsEditNote => 'Edit Note';
+  String get caseWsEditNote => 'Modifier la note';
 
   @override
-  String get caseWsDeleteNote => 'Delete Note';
+  String get caseWsDeleteNote => 'Supprimer la note';
 
   @override
   String caseWsDeleteNoteTitle(String title) {
-    return 'Move note \"$title\" to Recovery Bin?';
+    return 'Déplacer la note \"$title\" vers la Corbeille ?';
   }
 
   @override
   String get caseWsDeleteNoteMessage =>
-      'The note will be kept safely in the Recovery Bin until you restore or purge it.';
+      'La note sera conservée en toute sécurité dans la Corbeille jusqu\'à ce que vous la restauriez ou la purgiez.';
 
   @override
-  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
+  String get caseWsZrLockedTitle => 'Sessions ZR enregistrées verrouillées';
 
   @override
   String get caseWsZrLockedSubtitle =>
-      'Unlock this encrypted case to view Zodiacal Releasing studies.';
+      'Déverrouillez ce cas chiffré pour consulter les études de Relâchement Zodiacal.';
 
   @override
   String get caseWsNoZr =>
-      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
+      'Aucune page de Relâchement Zodiacal enregistrée pour le moment.\nOuvrez la Chronologie ZR d\'un thème et appuyez sur \"SAVE TO CASE\".';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (Encrypted ZR Study)';
+    return '$title (Étude ZR chiffrée)';
   }
 
   @override
-  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
+  String get caseWsEncryptZr => 'Chiffrer l\'étude ZR seule';
 
   @override
-  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
+  String get caseWsManageZrEncryption =>
+      'Gérer le chiffrement / verrouillage ZR';
 
   @override
-  String get caseWsDeleteZr => 'Delete ZR Page';
+  String get caseWsDeleteZr => 'Supprimer la page ZR';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return 'Move ZR page \"$title\" to Recovery Bin?';
+    return 'Déplacer la page ZR \"$title\" vers la Corbeille ?';
   }
 
   @override
   String get caseWsDeleteZrMessage =>
-      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
+      'Vous pouvez restaurer cette étude de Relâchement Zodiacal enregistrée à tout moment depuis la Corbeille.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return 'No viewer found for \"$filename\" — try Share to send to another app.';
+    return 'Aucune visionneuse trouvée pour \"$filename\" — essayez Partager pour envoyer vers une autre application.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'Case Media is Locked';
+  String get caseWsMediaLockedTitle => 'Médias du cas verrouillés';
 
   @override
   String get caseWsMediaLockedSubtitle =>
-      'Unlock this encrypted case to view encrypted attachments.';
+      'Déverrouillez ce cas chiffré pour consulter les pièces jointes chiffrées.';
 
   @override
-  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
+  String get caseWsMediaHeading => 'PREUVES, DOCUMENTS ET IMAGES DU CAS';
 
   @override
-  String get caseWsAttachFile => 'Attach File';
+  String get caseWsAttachFile => 'Joindre un fichier';
 
   @override
-  String get caseWsNoMedia => 'No media files attached to this case yet.';
+  String get caseWsNoMedia =>
+      'Aucun fichier média joint à ce cas pour le moment.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (Encrypted Media)';
+    return '$filename (Média chiffré)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • Encrypted';
+  String get caseWsEncryptedSuffix => ' • Chiffré';
 
   @override
-  String get caseWsShare => 'Share';
+  String get caseWsShare => 'Partager';
 
   @override
-  String get caseWsEncryptMedia => 'Encrypt Media Alone';
+  String get caseWsEncryptMedia => 'Chiffrer le média seul';
 
   @override
-  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
+  String get caseWsManageMediaEncryption =>
+      'Gérer le chiffrement / verrouillage des médias';
 
   @override
-  String get caseWsShareFile => 'Share File';
+  String get caseWsShareFile => 'Partager le fichier';
 
   @override
-  String get caseWsRemoveMedia => 'Remove Media';
+  String get caseWsRemoveMedia => 'Retirer le média';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return 'Move media \"$filename\" to Recovery Bin?';
+    return 'Déplacer le média \"$filename\" vers la Corbeille ?';
   }
 
   @override
   String get caseWsDeleteMediaMessage =>
-      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
+      'Le fichier joint et ses métadonnées de légende resteront récupérables depuis la Corbeille.';
 
   @override
-  String get caseWsUnlock => 'Unlock';
+  String get caseWsUnlock => 'Déverrouiller';
 
   @override
-  String get caseWsUnlockItem => 'Unlock Item';
+  String get caseWsUnlockItem => 'Déverrouiller l\'élément';
 
   @override
   String get caseWsNoKeyringKey =>
-      'No legacy Linux Keyring key found for this item.';
+      'Aucune clé Linux Keyring héritée trouvée pour cet élément.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'Échec du déverrouillage : $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return 'Unlock $label';
+    return 'Déverrouiller $label';
   }
 
   @override
-  String get caseWsItemPassphrase => 'Item Passphrase';
+  String get caseWsItemPassphrase => 'Phrase de passe de l\'élément';
 
   @override
   String caseWsUnlockReason(String label) {
-    return 'Unlock \"$label\"';
+    return 'Déverrouiller \"$label\"';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return 'Protect \"$label\" with your device lock';
+    return 'Protéger \"$label\" avec le verrouillage de l\'appareil';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'Encryption failed: $error';
+    return 'Échec du chiffrement : $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'Security: $label';
+    return 'Sécurité : $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'This $scope is encrypted and currently unlocked in memory.';
+    return 'Ce $scope est chiffré et actuellement déverrouillé en mémoire.';
   }
 
   @override
-  String get caseWsLockNow => 'Lock Now';
+  String get caseWsLockNow => 'Verrouiller maintenant';
 
   @override
-  String get caseWsRemoveEncryption => 'Remove Encryption';
+  String get caseWsRemoveEncryption => 'Supprimer le chiffrement';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'Could not remove encryption: $error';
+    return 'Impossible de supprimer le chiffrement : $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
+  String get caseWsClientAlertsOptIn =>
+      'S\'abonner aux alertes de prise de contact client';
 
   @override
-  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
+  String get caseWsChartAlertsOptIn =>
+      'Activer les alertes proactives pour ce thème';
 
   @override
   String get caseWsAlertsDescription =>
-      'Sends upcoming lunations, transits & lifecycle returns.';
+      'Envoie les prochaines lunations, transits et retours de cycle.';
 
   @override
-  String get caseWsImportOsContact => 'Import OS Contact';
+  String get caseWsImportOsContact => 'Importer un contact du système';
 
   @override
-  String get caseWsContactExported => 'Exported contact to device Contacts.';
+  String get caseWsContactExported =>
+      'Contact exporté vers les contacts de l\'appareil.';
 
   @override
-  String get caseWsContactExportFailed => 'Could not export contact to device.';
+  String get caseWsContactExportFailed =>
+      'Impossible d\'exporter le contact vers l\'appareil.';
 
   @override
-  String get caseWsExportToContacts => 'Export to Contacts';
+  String get caseWsExportToContacts => 'Exporter vers les contacts';
 
   @override
-  String get caseWsExportVcf => 'Export .vcf';
+  String get caseWsExportVcf => 'Exporter .vcf';
 
   @override
-  String get caseWsSaveContact => 'Save Contact';
+  String get caseWsSaveContact => 'Enregistrer le contact';
 
   @override
-  String get caseWsCalcLockedTitle => 'Case Calculations are Locked';
+  String get caseWsCalcLockedTitle => 'Calculs du Case verrouillés';
 
   @override
   String get caseWsCalcLockedSubtitle =>
-      'Unlock this encrypted Case to inspect `.pcalc.json` calculation artifacts.';
+      'Déverrouillez ce Case chiffré pour inspecter les artefacts de calcul `.pcalc.json`.';
 
   @override
   String caseWsCalcHeading(int count) {
-    return 'SAVED `.pcalc.json` SCRIPT CALCULATIONS ($count)';
+    return 'CALCULS DE SCRIPT `.pcalc.json` ENREGISTRÉS ($count)';
   }
 
   @override
-  String get caseWsNewCalculation => 'New Calculation';
+  String get caseWsNewCalculation => 'Nouveau calcul';
 
   @override
   String get caseWsNoCalcsPowerGlove =>
-      'No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.';
+      'Aucun calcul `.pcalc.json` dans ce Case pour l\'instant. Exécutez une requête dans PowerGlove Studio pour attacher les résultats ici.';
 
   @override
-  String get caseWsNoCalcs => 'No saved calculations in this Case.';
+  String get caseWsNoCalcs => 'Aucun calcul enregistré dans ce Case.';
 
   @override
-  String get caseWsCalcLocked => 'Encrypted `.pcalc.json` item is locked.';
+  String get caseWsCalcLocked =>
+      'L\'élément `.pcalc.json` chiffré est verrouillé.';
 
   @override
-  String get caseWsEncryptCalc => 'Encrypt Calculation';
+  String get caseWsEncryptCalc => 'Chiffrer le calcul';
 
   @override
-  String get caseWsManageEncryption => 'Manage Encryption';
+  String get caseWsManageEncryption => 'Gérer le chiffrement';
 
   @override
-  String get caseWsExportCalc => 'Export / Send Calculation';
+  String get caseWsExportCalc => 'Exporter / Envoyer le calcul';
 
   @override
-  String get caseWsMoveCalcToBin => 'Move Calculation to Recovery Bin';
+  String get caseWsMoveCalcToBin =>
+      'Déplacer le calcul vers la corbeille de récupération';
 
   @override
-  String get caseWsRerunPowerGlove => 'Re-run in PowerGlove Studio';
+  String get caseWsRerunPowerGlove => 'Réexécuter dans PowerGlove Studio';
 
   @override
-  String get setBkPackaging => 'Packaging & computing BLAKE3 digest...';
+  String get setBkPackaging => 'Emballage et calcul du résumé BLAKE3...';
 
   @override
-  String get setBkExportFailed => 'Manual backup export failed';
+  String get setBkExportFailed =>
+      'Échec de l\'exportation manuelle de la sauvegarde';
 
   @override
-  String get setBkSaveArchive => 'Save Backup Archive';
+  String get setBkSaveArchive => 'Enregistrer l\'archive de sauvegarde';
 
   @override
-  String get setBkDestPath => 'Destination .parabola-backup File Path';
+  String get setBkDestPath =>
+      'Chemin du fichier .parabola-backup de destination';
 
   @override
-  String get setBkSaveBackup => 'Save Backup';
+  String get setBkSaveBackup => 'Enregistrer la sauvegarde';
 
   @override
-  String get setBkPreparingShare => 'Preparing shareable archive...';
+  String get setBkPreparingShare => 'Préparation de l\'archive partageable...';
 
   @override
-  String get setBkShareFailed => 'Share failed';
+  String get setBkShareFailed => 'Échec du partage';
 
   @override
-  String get setBkSharedBackup => 'Shared Backup';
+  String get setBkSharedBackup => 'Sauvegarde partagée';
 
   @override
-  String get setBkShareTitle => 'Share PARABOLA Vault Backup';
+  String get setBkShareTitle => 'Partager la sauvegarde du coffre PARABOLA';
 
   @override
-  String get setBkShareOpened => 'Opened OS share sheet for backup archive.';
+  String get setBkShareOpened =>
+      'Feuille de partage du système ouverte pour l\'archive de sauvegarde.';
 
   @override
-  String get setBkOpenFile => 'Open Backup File';
+  String get setBkOpenFile => 'Ouvrir le fichier de sauvegarde';
 
   @override
-  String get setBkArchivePath => 'Path to .parabola-backup archive';
+  String get setBkArchivePath => 'Chemin de l\'archive .parabola-backup';
 
   @override
-  String get setBkInspect => 'Inspect Backup';
+  String get setBkInspect => 'Inspecter la sauvegarde';
 
   @override
   String get setBkVerifying =>
-      'Verifying BLAKE3 checksum & archive structure...';
+      'Vérification de la somme de contrôle BLAKE3 et de la structure de l\'archive...';
 
   @override
-  String get setBkDecrypting => 'Decrypting and verifying encrypted backup...';
+  String get setBkDecrypting =>
+      'Déchiffrement et vérification de la sauvegarde chiffrée...';
 
   @override
-  String get setBkVerified => 'Verified Vault Backup';
+  String get setBkVerified => 'Sauvegarde du coffre vérifiée';
 
   @override
-  String get setBkStrategy => 'Restore Strategy';
+  String get setBkStrategy => 'Stratégie de restauration';
 
   @override
-  String get setBkMerge => 'Merge (Safe)';
+  String get setBkMerge => 'Fusionner (Sûr)';
 
   @override
-  String get setBkReplace => 'Replace All (Snapshots First)';
+  String get setBkReplace => 'Remplacer tout (Instantanés d\'abord)';
 
   @override
   String get setBkMergeSub =>
-      'Keeps your existing Cases & custom themes and merges non-colliding entries from the backup.';
+      'Conserve vos Cases et thèmes personnalisés existants et fusionne les entrées non conflictuelles de la sauvegarde.';
 
   @override
   String get setBkReplaceSub =>
-      'Saves a local pre-restore safety snapshot first, then replaces your Vault with the backup contents.';
+      'Enregistre d\'abord un instantané de sécurité local avant restauration, puis remplace votre coffre par le contenu de la sauvegarde.';
 
   @override
-  String get setBkRestoreVault => 'Restore Vault';
+  String get setBkRestoreVault => 'Restaurer le coffre';
 
   @override
-  String get setBkCreatingSnapshot => 'Creating local Vault snapshot...';
+  String get setBkCreatingSnapshot =>
+      'Création d\'un instantané local du coffre...';
 
   @override
-  String get setBkSnapshotFailed => 'Snapshot failed';
+  String get setBkSnapshotFailed => 'Échec de l\'instantané';
 
   @override
-  String get setBkUploadingIcloud => 'Uploading Vault backup to iCloud...';
+  String get setBkUploadingIcloud =>
+      'Envoi de la sauvegarde du coffre vers iCloud...';
 
   @override
-  String get setBkIcloudUnavailable => 'iCloud backup unavailable';
+  String get setBkIcloudUnavailable => 'Sauvegarde iCloud indisponible';
 
   @override
-  String get setBkBackedUpIcloud => 'Backed up Vault to Apple iCloud.';
+  String get setBkBackedUpIcloud => 'Coffre sauvegardé sur Apple iCloud.';
 
   @override
-  String get setBkSetDriveFolder => 'Set Google Drive Sync Folder';
+  String get setBkSetDriveFolder =>
+      'Définir le dossier de synchronisation Google Drive';
 
   @override
-  String get setBkDriveFolderPath => 'Local Google Drive / Sync Directory Path';
+  String get setBkDriveFolderPath =>
+      'Chemin du dossier local Google Drive / Synchronisation';
 
   @override
-  String get setBkLinkFolder => 'Link Folder';
+  String get setBkLinkFolder => 'Lier le dossier';
 
   @override
-  String get setBkWritingFolder => 'Writing backup to Drive sync folder...';
+  String get setBkWritingFolder =>
+      'Écriture de la sauvegarde dans le dossier de synchronisation Drive...';
 
   @override
-  String get setBkFolderSyncFailed => 'Folder sync failed';
+  String get setBkFolderSyncFailed => 'Échec de la synchronisation du dossier';
 
   @override
   String get setBkSavedSaf =>
-      'Saved backup to Android Storage Access Framework folder.';
+      'Sauvegarde enregistrée dans le dossier Android Storage Access Framework.';
 
   @override
   String get setBkEnterClientId =>
-      'Enter your Google OAuth 2.0 Client ID or use \"Paste OAuth Token\" / Sync Folder.';
+      'Entrez votre ID client Google OAuth 2.0 ou utilisez \"Coller le jeton OAuth\" / Dossier de synchronisation.';
 
   @override
   String get setBkWaitingGoogle =>
-      'Waiting for Google Drive browser authorization...';
+      'Attente de l\'autorisation du navigateur Google Drive...';
 
   @override
-  String get setBkGoogleSignInFailed => 'Google Drive sign-in failed';
+  String get setBkGoogleSignInFailed => 'Échec de la connexion à Google Drive';
 
   @override
   String get setBkGoogleConnected =>
-      'Connected Google Drive via OAuth 2.0 PKCE.';
+      'Google Drive connecté via OAuth 2.0 PKCE.';
 
   @override
-  String get setBkPasteTokenTitle => 'Paste Google Drive OAuth Access Token';
+  String get setBkPasteTokenTitle =>
+      'Coller le jeton d\'accès OAuth Google Drive';
 
   @override
-  String get setBkBearerToken => 'Bearer Access Token (ya29...)';
+  String get setBkBearerToken => 'Jeton d\'accès Bearer (ya29...)';
 
   @override
-  String get setBkConnect => 'Connect';
+  String get setBkConnect => 'Connecter';
 
   @override
-  String get setBkTokenConnected => 'Connected Google Drive session token.';
+  String get setBkTokenConnected => 'Jeton de session Google Drive connecté.';
 
   @override
-  String get setBkUploadingDrive => 'Uploading Vault backup to Google Drive...';
+  String get setBkUploadingDrive =>
+      'Envoi de la sauvegarde du coffre vers Google Drive...';
 
   @override
-  String get setBkDriveUploadFailed => 'Google Drive upload failed';
+  String get setBkDriveUploadFailed => 'Échec de l\'envoi vers Google Drive';
 
   @override
-  String get setBkInventory => 'PARABOLA VAULT INVENTORY';
+  String get setBkInventory => 'INVENTAIRE DU COFFRE PARABOLA';
 
   @override
   String get setBkIncludes =>
-      'Includes cases, charts, themes, tradition lenses, wallpapers & custom Knowledgebase entries.';
+      'Inclut les dossiers, les cartes du ciel, les thèmes, les lentilles de tradition, les fonds d\'écran et les entrées personnalisées de la base de connaissances.';
 
   @override
-  String get setBkIncludeMedia => 'Include Case Media Attachments';
+  String get setBkIncludeMedia =>
+      'Inclure les pièces jointes de médias des dossiers';
 
   @override
   String get setBkIncludeMediaSub =>
-      'Turn off for fast chart/theme-only archives.';
+      'Désactiver pour des archives rapides uniquement cartes du ciel/thèmes.';
 
   @override
-  String get setBkOfflineHeader => 'OFFLINE MANUAL FILE BACKUP';
+  String get setBkOfflineHeader => 'SAUVEGARDE MANUELLE FICHIER HORS LIGNE';
 
   @override
   String get setBkOfflineIntro =>
-      'Export your entire Vault—Cases, charts, notes, ZR logs, custom themes, pattern watches, and optional media—to a single BLAKE3-verified .parabola-backup file with zero cloud account required.';
+      'Exportez l\'intégralité de votre coffre—Dossiers, cartes du ciel, notes, journaux ZR, thèmes personnalisés, surveillances de motifs et médias optionnels—vers un seul fichier .parabola-backup vérifié par BLAKE3 sans aucun compte cloud requis.';
 
   @override
-  String get setBkExportFile => 'Export Backup to File';
+  String get setBkExportFile => 'Exporter la sauvegarde vers un fichier';
 
   @override
-  String get setBkRestoreFile => 'Restore from File';
+  String get setBkRestoreFile => 'Restaurer depuis un fichier';
 
   @override
-  String get setBkQuickSnapshot => 'Quick Local Snapshot';
+  String get setBkQuickSnapshot => 'Instantané local rapide';
 
   @override
-  String get setBkLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setBkLanTitle =>
+      'Synchronisation LAN et appairage d\'appareils illimité';
 
   @override
   String get setBkNoSnapshots =>
-      'No local snapshots yet. Tap \"Export Backup to File\" or \"Quick Local Snapshot\".';
+      'Aucun instantané local pour le moment. Appuyez sur \"Exporter la sauvegarde vers un fichier\" ou \"Instantané local rapide\".';
 
   @override
-  String get setBkRestore => 'Restore';
+  String get setBkRestore => 'Restaurer';
 
   @override
-  String get setBkShare => 'Share';
+  String get setBkShare => 'Partager';
 
   @override
-  String get setBkDeleteSnapshotTitle => 'Delete Local Snapshot?';
+  String get setBkDeleteSnapshotTitle => 'Supprimer l\'instantané local ?';
 
   @override
-  String get setBkDeletePermanently => 'Delete Permanently';
+  String get setBkDeletePermanently => 'Supprimer définitivement';
 
   @override
-  String get setBkDelete => 'Delete';
+  String get setBkDelete => 'Supprimer';
 
   @override
   String get setBkIcloudHeader => 'APPLE ICLOUD DRIVE';
 
   @override
-  String get setBkAvailable => 'Available';
+  String get setBkAvailable => 'Disponible';
 
   @override
-  String get setBkPickerFallback => 'Picker Fallback';
+  String get setBkPickerFallback => 'Sélecteur de secours';
 
   @override
-  String get setBkAppleOrFolder => 'Apple Devices / Sync Folder';
+  String get setBkAppleOrFolder =>
+      'Appareils Apple / Dossier de synchronisation';
 
   @override
   String get setBkIcloudNoEntitlement =>
-      'On iOS/macOS without a provisioned iCloud entitlement, backing up opens the native Files / iCloud Drive Save sheet directly.';
+      'Sur iOS/macOS sans droit d\'accès iCloud provisionné, la sauvegarde ouvre directement la feuille d\'enregistrement native Fichiers / iCloud Drive.';
 
   @override
   String get setBkIcloudNonApple =>
-      'On non-Apple OSes you can mirror backups to an exported .parabola-backup file or configure PARABOLA_ICLOUD_DIR, then restore seamlessly on iOS/macOS.';
+      'Sur les systèmes non Apple, vous pouvez miroirer les sauvegardes vers un fichier .parabola-backup exporté ou configurer PARABOLA_ICLOUD_DIR, puis restaurer sans interruption sur iOS/macOS.';
 
   @override
-  String get setBkPreferIcloud => 'Prefer iCloud as Auto-Backup Destination';
+  String get setBkPreferIcloud =>
+      'Préférer iCloud comme destination de sauvegarde automatique';
 
   @override
-  String get setBkBackupIcloudNow => 'Back Up Vault to iCloud Now';
+  String get setBkBackupIcloudNow =>
+      'Sauvegarder le coffre sur iCloud maintenant';
 
   @override
-  String get setBkNoIcloud => 'No iCloud backups listed yet.';
+  String get setBkNoIcloud =>
+      'Aucune sauvegarde iCloud répertoriée pour le moment.';
 
   @override
-  String get setBkDownloadRestore => 'Download & Restore';
+  String get setBkDownloadRestore => 'Télécharger et restaurer';
 
   @override
-  String get setBkDeleteIcloud => 'Delete iCloud Archive';
+  String get setBkDeleteIcloud => 'Supprimer l\'archive iCloud';
 
   @override
-  String get setBkDeleteIcloudTitle => 'Delete iCloud Archive?';
+  String get setBkDeleteIcloudTitle => 'Supprimer l\'archive iCloud ?';
 
   @override
   String get setBkSyncFolderHeader =>
-      'SYNC FOLDER (SAF / NEXTCLOUD / DRIVE — FOSS)';
+      'DOSSIER DE SYNCHRONISATION (SAF / NEXTCLOUD / DRIVE — FOSS)';
 
   @override
   String get setBkSafSub =>
-      'Uses standard Android Storage Access Framework (F-Droid compliant). Select \"My Drive\" in Google Drive or any cloud provider folder.';
+      'Utilise le cadre d\'accès au stockage Android standard (conforme F-Droid). Sélectionnez \"Mon Drive\" dans Google Drive ou tout dossier de fournisseur cloud.';
 
   @override
   String get setBkDesktopFolderSub =>
-      'Works automatically with Google Drive for Desktop, Nextcloud, Syncthing, or any synced directory.';
+      'Fonctionne automatiquement avec Google Drive pour ordinateur, Nextcloud, Syncthing, ou tout répertoire synchronisé.';
 
   @override
-  String get setBkChooseFolder => 'Choose Drive / Sync Folder';
+  String get setBkChooseFolder => 'Choisir le dossier Drive / Synchronisation';
 
   @override
-  String get setBkSyncNow => 'Sync to Folder Now';
+  String get setBkSyncNow => 'Synchroniser vers le dossier maintenant';
 
   @override
-  String get setBkGdriveHeader => 'DIRECT GOOGLE DRIVE API (OAUTH 2.0 PKCE)';
+  String get setBkGdriveHeader => 'API GOOGLE DRIVE DIRECTE (OAUTH 2.0 PKCE)';
 
   @override
-  String get setBkConnected => 'Connected';
+  String get setBkConnected => 'Connecté';
 
   @override
-  String get setBkDisconnected => 'Disconnected';
+  String get setBkDisconnected => 'Déconnecté';
 
   @override
-  String get setBkClientId => 'Google OAuth 2.0 Client ID (Desktop / Loopback)';
+  String get setBkClientId =>
+      'ID client Google OAuth 2.0 (Ordinateur / Boucle locale)';
 
   @override
-  String get setBkAppData => 'Use Hidden App Data Folder (drive.appdata)';
+  String get setBkAppData =>
+      'Utiliser le dossier de données d\'application masqué (drive.appdata)';
 
   @override
   String get setBkAppDataSub =>
-      'Off = stores inside visible \"PARABOLA Backups\" Drive folder (drive.file).';
+      'Désactivé = stocke dans le dossier visible \"PARABOLA Backups\" Drive (drive.file).';
 
   @override
-  String get setBkConnectDrive => 'Connect Google Drive';
+  String get setBkConnectDrive => 'Connecter Google Drive';
 
   @override
-  String get setBkPasteToken => 'Paste OAuth Token';
+  String get setBkPasteToken => 'Coller le jeton OAuth';
 
   @override
-  String get setBkUploadDrive => 'Upload Vault to Google Drive';
+  String get setBkUploadDrive => 'Importer le coffre sur Google Drive';
 
   @override
-  String get setBkRefreshList => 'Refresh List';
+  String get setBkRefreshList => 'Actualiser la liste';
 
   @override
-  String get setBkDisconnect => 'Disconnect';
+  String get setBkDisconnect => 'Déconnecter';
 
   @override
-  String get setBkNoRemote => 'No remote backups found yet.';
+  String get setBkNoRemote =>
+      'Aucune sauvegarde distante trouvée pour le moment.';
 
   @override
-  String get setBkDeleteRemote => 'Delete Remote Backup';
+  String get setBkDeleteRemote => 'Supprimer la sauvegarde distante';
 
   @override
-  String get setBkDeleteRemoteTitle => 'Delete Remote Backup?';
+  String get setBkDeleteRemoteTitle => 'Supprimer la sauvegarde distante ?';
 
   @override
-  String get setBkKindCase => 'CASE';
+  String get setBkKindCase => 'DOSSIER';
 
   @override
-  String get setBkKindChart => 'CHART';
+  String get setBkKindChart => 'THÈME';
 
   @override
-  String get setBkKindRevision => 'REVISION';
+  String get setBkKindRevision => 'RÉVISION';
 
   @override
   String get setBkKindNote => 'NOTE';
@@ -11162,303 +11382,310 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setBkKindZr => 'ZR';
 
   @override
-  String get setBkKindMedia => 'MEDIA';
+  String get setBkKindMedia => 'MÉDIA';
 
   @override
-  String get setBkPurgeFailed => 'Purge failed';
+  String get setBkPurgeFailed => 'Échec de la purge';
 
   @override
-  String get setBkEmptyBinTitle => 'Empty Recovery Bin permanently?';
+  String get setBkEmptyBinTitle =>
+      'Vider définitivement la corbeille de récupération ?';
 
   @override
-  String get setBkEmptyPermanently => 'Empty Permanently';
+  String get setBkEmptyPermanently => 'Vider définitivement';
 
   @override
-  String get setBkEmptyBinFailed => 'Empty Bin failed';
+  String get setBkEmptyBinFailed => 'Échec du vidage de la corbeille';
 
   @override
-  String get setBkBinTitle => 'Vault Recovery Bin';
+  String get setBkBinTitle => 'Corbeille de récupération du coffre';
 
   @override
-  String get setBkEmptyBin => 'Empty Bin';
+  String get setBkEmptyBin => 'Vider la corbeille';
 
   @override
   String get setBkBinIntro =>
-      'Deleted cases, charts, notes, ZR pages, and media are moved here instead of being erased. Overwritten charts also keep up to 50 automatic prior revisions.';
+      'Les cas, graphiques, notes, pages ZR et médias supprimés sont déplacés ici au lieu d\'être effacés. Les graphiques écrasés conservent jusqu\'à 50 révisions antérieures automatiques.';
 
   @override
-  String get setBkBinEmpty => 'Recovery Bin is Empty';
+  String get setBkBinEmpty => 'La corbeille de récupération est vide';
 
   @override
   String get setBkBinEmptySub =>
-      'Deleted charts, notes, and pre-overwrite chart revisions will appear here automatically.';
+      'Les graphiques, notes et révisions de graphiques avant écrasement apparaîtront ici automatiquement.';
 
   @override
-  String get setBkPriorRevision => 'Prior revision snapshot';
+  String get setBkPriorRevision => 'Instantané de révision antérieure';
 
   @override
-  String get setBkSoftDeleted => 'Soft-deleted';
+  String get setBkSoftDeleted => 'Suppression douce';
 
   @override
-  String get setBkPurge => 'Purge';
+  String get setBkPurge => 'Purger';
 
   @override
-  String get setBkTitle => 'BACKUP & CLOUD SYNC';
+  String get setBkTitle => 'SAUVEGARDE ET SYNCHRONISATION CLOUD';
 
   @override
-  String get setBkTabManual => 'Manual File';
+  String get setBkTabManual => 'Fichier manuel';
 
   @override
-  String get setBkTabSyncFolder => 'Sync Folder';
+  String get setBkTabSyncFolder => 'Dossier de synchronisation';
 
   @override
-  String get setBkRecoveryBin => 'Recovery Bin';
+  String get setBkRecoveryBin => 'Corbeille de récupération';
 
   @override
-  String get setBkPlatformLock => 'Platform Lock';
+  String get setBkPlatformLock => 'Verrouillage de la plateforme';
 
   @override
-  String get setBkUnencrypted => 'Unencrypted (Plaintext Vault)';
+  String get setBkUnencrypted => 'Non chiffré (Coffre en texte brut)';
 
   @override
   String get setBkCustomPassphrase =>
-      'Custom Passphrase (Argon2id + XChaCha20)';
+      'Phrase de passe personnalisée (Argon2id + XChaCha20)';
 
   @override
-  String get setBkSecurityHeader => 'VAULT ENCRYPTION & SECURITY';
+  String get setBkSecurityHeader => 'CHIFFREMENT ET SÉCURITÉ DU COFFRE';
 
   @override
-  String get setBkUnlocked => 'UNLOCKED';
+  String get setBkUnlocked => 'DÉVERROUILLÉ';
 
   @override
-  String get setBkLocked => 'LOCKED';
+  String get setBkLocked => 'VERROUILLÉ';
 
   @override
-  String get setBkOff => 'OFF';
+  String get setBkOff => 'DÉSACTIVÉ';
 
   @override
   String get setBkEncryptPassphraseOnly =>
-      'Encrypt the full Vault using a custom passphrase (Argon2id + XChaCha20-Poly1305), or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+      'Chiffrez l\'intégralité du Coffre avec une phrase de passe personnalisée (Argon2id + XChaCha20-Poly1305), ou chiffrez individuellement les cas, graphiques, notes, calculs, pages ZR et médias dans n\'importe quel espace de travail.';
 
   @override
-  String get setBkEnableEncryption => 'Enable Vault Encryption';
+  String get setBkEnableEncryption => 'Activer le chiffrement du Coffre';
 
   @override
-  String get setBkLockNow => 'Lock Vault Now';
+  String get setBkLockNow => 'Verrouiller le Coffre maintenant';
 
   @override
-  String get setBkChangePassphrase => 'Change Passphrase / Mode';
+  String get setBkChangePassphrase => 'Modifier la phrase de passe / le mode';
 
   @override
-  String get setBkDisableEncryption => 'Disable Encryption';
+  String get setBkDisableEncryption => 'Désactiver le chiffrement';
 
   @override
-  String get setBkLock => 'Lock';
+  String get setBkLock => 'Verrouiller';
 
   @override
-  String get setBkUnlock => 'Unlock';
+  String get setBkUnlock => 'Déverrouiller';
 
   @override
   String get setBkArchiveHeader =>
-      'ARCHIVE ENCRYPTION & SELECTIVE BACKUP SCOPE';
+      'CHIFFREMENT DES ARCHIVES ET PÉRIMÈTRE DE SAUVEGARDE SÉLECTIVE';
 
   @override
   String get setBkEncryptBackups =>
-      'Encrypt Created Backups (.parabola-backup)';
+      'Chiffrer les sauvegardes créées (.parabola-backup)';
 
   @override
   String get setBkEncryptBackupsSub =>
-      'Seals archive contents with XChaCha20-Poly1305 and strips plaintext case titles.';
+      'Scelle le contenu de l\'archive avec XChaCha20-Poly1305 et supprime les titres de cas en texte brut.';
 
   @override
-  String get setBkUseVaultKey => 'Use Vault Key';
+  String get setBkUseVaultKey => 'Utiliser la clé du Coffre';
 
   @override
-  String get setBkBackupPassphrase => 'Backup Passphrase';
+  String get setBkBackupPassphrase => 'Phrase de passe de sauvegarde';
 
   @override
-  String get setBkChange => 'Change';
+  String get setBkChange => 'Modifier';
 
   @override
   String get setBkSelective =>
-      'Selective Backup (Specific Cases, Charts, Notes or ZR)';
+      'Sauvegarde sélective (Cas, graphiques, notes ou ZR spécifiques)';
 
   @override
-  String get setBkFullVault => 'Currently backing up the complete Vault.';
+  String get setBkFullVault => 'Sauvegarde actuellement du Coffre complet.';
 
   @override
   String get setBkIncludeThemes =>
-      'Include UI themes, knowledge & pattern watches';
+      'Inclure les thèmes d\'interface, les connaissances et les surveillances de motifs';
 
   @override
   String get setBkNoUnlockedCases =>
-      'No unlocked cases available for selection.';
+      'Aucun cas déverrouillé disponible pour la sélection.';
 
   @override
   String get setBkUnlockToSelect =>
-      'Unlock case to select individual charts/notes/ZR pages.';
+      'Déverrouiller le cas pour sélectionner des graphiques/notes/pages ZR individuels.';
 
   @override
   String get setBkSelectAtLeastOne =>
-      'Select at least one case, chart, note, or ZR page for selective backup (or turn off Selective Backup).';
+      'Sélectionnez au moins un cas, graphique, note ou page ZR pour la sauvegarde sélective (ou désactivez la Sauvegarde sélective).';
 
   @override
   String get setBkAuthEncrypt =>
-      'Authenticate to encrypt this PARABOLA backup archive';
+      'Authentifiez-vous pour chiffrer cette archive de sauvegarde PARABOLA';
 
   @override
   String get setBkDeviceLockCancelled =>
-      'Device lock authentication was cancelled.';
+      'L\'authentification de verrouillage de l\'appareil a été annulée.';
 
   @override
-  String get setBkPassphrase => 'Passphrase';
+  String get setBkPassphrase => 'Phrase de passe';
 
   @override
-  String get setBkUsePassphrase => 'Use Passphrase';
+  String get setBkUsePassphrase => 'Utiliser une phrase de passe';
 
   @override
-  String get setBkUnlockEncrypted => 'Unlock Encrypted Backup';
+  String get setBkUnlockEncrypted => 'Déverrouiller la sauvegarde chiffrée';
 
   @override
-  String get setBkDecryptArchive => 'Decrypt Archive';
+  String get setBkDecryptArchive => 'Déchiffrer l\'archive';
 
   @override
-  String get setBkDecryptReason => 'Decrypt PARABOLA backup archive';
+  String get setBkDecryptReason =>
+      'Déchiffrer l\'archive de sauvegarde PARABOLA';
 
   @override
   String get setBkDeviceAuthWasCancelled =>
-      'Device authentication was cancelled.';
+      'L\'authentification de l\'appareil a été annulée.';
 
   @override
   String get setBkBindReason =>
-      'Bind PARABOLA Vault encryption key to your device lock';
+      'Lier la clé de chiffrement PARABOLA Vault au verrouillage de l\'appareil';
 
   @override
-  String get setBkDeviceAuthCancelled => 'Device authentication cancelled.';
+  String get setBkDeviceAuthCancelled =>
+      'Authentification de l\'appareil annulée.';
 
   @override
-  String get setBkEncrypting => 'Encrypting PARABOLA Vault at rest...';
+  String get setBkEncrypting => 'Chiffrement de PARABOLA Vault au repos...';
 
   @override
-  String get setBkEncryptionEnabled => 'Full-Vault encryption enabled.';
+  String get setBkEncryptionEnabled =>
+      'Chiffrement complet de PARABOLA Vault activé.';
 
   @override
-  String get setBkUpdatingPolicy => 'Updating Vault passphrase & policy...';
+  String get setBkUpdatingPolicy =>
+      'Mise à jour de la phrase de passe et de la politique de PARABOLA Vault...';
 
   @override
-  String get setBkUpdatedSecurity => 'Updated Vault security settings.';
+  String get setBkUpdatedSecurity =>
+      'Paramètres de sécurité de PARABOLA Vault mis à jour.';
 
   @override
   String get setBkPassphraseRequired =>
-      'Vault passphrase is required to decrypt.';
+      'Une phrase de passe PARABOLA Vault est requise pour déchiffrer.';
 
   @override
   String get setBkVerifyDisable =>
-      'Verify device lock to disable Vault encryption';
+      'Vérifier le verrouillage de l\'appareil pour désactiver le chiffrement de PARABOLA Vault';
 
   @override
   String get setBkStillEncrypted =>
-      'Device authentication cancelled; Vault remains encrypted.';
+      'Authentification de l\'appareil annulée ; PARABOLA Vault reste chiffré.';
 
   @override
   String get setBkNoKeyring =>
-      'No Linux Keyring key found and Vault session is locked.';
+      'Aucune clé Linux Keyring trouvée et la session PARABOLA Vault est verrouillée.';
 
   @override
   String get setBkDecryptingFiles =>
-      'Verifying & decrypting Vault files to plaintext...';
+      'Vérification et déchiffrement des fichiers de PARABOLA Vault en texte clair...';
 
   @override
-  String get setBkEncryptionDisabled => 'Disabled Vault encryption.';
+  String get setBkEncryptionDisabled =>
+      'Chiffrement de PARABOLA Vault désactivé.';
 
   @override
-  String get setBkItemPassphrase => 'Item Passphrase';
+  String get setBkItemPassphrase => 'Phrase de passe de l\'élément';
 
   @override
   String chartPhotoOf(String title) {
-    return 'Photo: $title';
+    return 'Photo : $title';
   }
 
   @override
-  String get chartGoDeeper => 'Go deeper';
+  String get chartGoDeeper => 'Aller plus loin';
 
   @override
-  String get chartFullArticle => 'Full article';
+  String get chartFullArticle => 'Article complet';
 
   @override
   String chartHouseOrdinal(String ordinal) {
-    return '$ordinal house';
+    return '${ordinal}e maison';
   }
 
   @override
-  String get chartRetrogradeWord => 'retrograde';
+  String get chartRetrogradeWord => 'rétrograde';
 
   @override
-  String get chartWhatItMeans => 'What it means';
+  String get chartWhatItMeans => 'Ce que cela signifie';
 
   @override
-  String get chartInThisChart => 'In this chart';
+  String get chartInThisChart => 'Dans ce thème';
 
   @override
   String chartInSign(String sign) {
-    return 'In $sign';
+    return 'Dans $sign';
   }
 
   @override
   String chartInHouseOrdinal(String ordinal) {
-    return 'In the $ordinal house';
+    return 'Dans la ${ordinal}e maison';
   }
 
   @override
-  String get chartJaiminiKaraka => 'Jaimini karaka';
+  String get chartJaiminiKaraka => 'Karaka Jaimini';
 
   @override
   String chartBodyAspectsIntro(String body) {
-    return 'How $body works with other bodies here, tightest first.';
+    return 'Comment $body interagit avec les autres corps ici, les plus serrés en premier.';
   }
 
   @override
   String chartDignityDomicile(String body) {
-    return '$body is at home here (domicile): its nature flows freely.';
+    return '$body est en domicile ici : sa nature s\'exprime librement.';
   }
 
   @override
   String chartDignityExaltation(String body) {
-    return '$body is exalted here: honoured and at its best.';
+    return '$body est en exaltation ici : honoré et à son meilleur.';
   }
 
   @override
   String chartDignityDetriment(String body) {
-    return '$body is in detriment here: working against the sign\'s grain.';
+    return '$body est en exil ici : il va à l\'encontre de la nature du signe.';
   }
 
   @override
   String chartDignityFall(String body) {
-    return '$body is in fall here: its expression is muted.';
+    return '$body est en chute ici : son expression est atténuée.';
   }
 
   @override
   String chartDignityPeregrine(String body, String sign, String ruler) {
-    return '$body acts through $sign\'s style, guided by its ruler $ruler.';
+    return '$body agit selon le style de $sign, guidé par son maître $ruler.';
   }
 
   @override
-  String get chartElementFire => 'Fire';
+  String get chartElementFire => 'Feu';
 
   @override
-  String get chartElementEarth => 'Earth';
+  String get chartElementEarth => 'Terre';
 
   @override
   String get chartElementAir => 'Air';
 
   @override
-  String get chartElementWater => 'Water';
+  String get chartElementWater => 'Eau';
 
   @override
   String get chartModalityCardinal => 'Cardinal';
 
   @override
-  String get chartModalityFixed => 'Fixed';
+  String get chartModalityFixed => 'Fixe';
 
   @override
   String get chartModalityMutable => 'Mutable';
@@ -11474,58 +11701,58 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get chartArticleUnavailable => 'This article is not available.';
+  String get chartArticleUnavailable => 'Cet article n\'est pas disponible.';
 
   @override
-  String get chartKeyIdeas => 'Key ideas';
+  String get chartKeyIdeas => 'Idées clés';
 
   @override
-  String get chartTagEmpty => 'Nothing else is filed under this tag yet.';
+  String get chartTagEmpty => 'Rien n\'est encore classé sous ce tag.';
 
   @override
-  String get chartTagArticles => 'Articles that mention it:';
+  String get chartTagArticles => 'Articles qui le mentionnent :';
 
   @override
   String get caseWsActionZr => 'ZR';
 
   @override
-  String get chartCustomizeLenses => 'Customize Lenses';
+  String get chartCustomizeLenses => 'Personnaliser les lentilles';
 
   @override
   String get chartNoLensNotes =>
-      'No notes match active tradition lenses. Tap \"Customize Lenses\" to enable more.';
+      'Aucune note ne correspond aux lentilles de tradition actives. Appuyez sur \"Personnaliser les lentilles\" pour en activer davantage.';
 
   @override
-  String get chartOpenArticle => 'Open Article';
+  String get chartOpenArticle => 'Ouvrir l\'article';
 
   @override
   String chartOrbValue(String deg) {
-    return 'Orb $deg°';
+    return 'Orbe $deg°';
   }
 
   @override
-  String get chartKbLinks => 'KNOWLEDGEBASE LINKS';
+  String get chartKbLinks => 'LIENS VERS LA BASE DE CONNAISSANCES';
 
   @override
   String get chartTransitContextFallback =>
-      'Astronomical transit geometry & ephemeris context';
+      'Géométrie de transit astronomique et contexte d\'éphémérides';
 
   @override
   String toolAcgKbLink(Object slug) {
-    return 'Knowledgebase Link: $slug';
+    return 'Lien vers la base de connaissances : $slug';
   }
 
   @override
-  String get toolAcgAstrocartography => 'Astrocartography';
+  String get toolAcgAstrocartography => 'Astrocartographie';
 
   @override
   String toolAcgOrb(Object deg) {
-    return 'Orb $deg°';
+    return 'Orbe $deg°';
   }
 
   @override
   String toolAcgCitiesTab(Object count) {
-    return 'Cities ($count)';
+    return 'Villes ($count)';
   }
 
   @override
@@ -11535,176 +11762,178 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String toolAcgLinesTab(Object count) {
-    return 'Lines ($count)';
+    return 'Lignes ($count)';
   }
 
   @override
   String toolAcgNear(Object place) {
-    return 'near $place';
+    return 'près de $place';
   }
 
   @override
   String toolAcgBand(Object band) {
-    return 'Band: $band';
+    return 'Bande : $band';
   }
 
   @override
-  String get toolAcgZenith => 'Zenith';
+  String get toolAcgZenith => 'Zénith';
 
   @override
   String toolAcgAngleExplainer(Object angle) {
-    return '$angle Explainer';
+    return 'Explication de $angle';
   }
 
   @override
   String get toolAcgFailedToComputeAstrocartographyLines =>
-      'Failed to compute astrocartography lines.';
+      'Échec du calcul des lignes d\'astrocartographie.';
 
   @override
-  String get toolAcgAstronomicalMechanics => 'Astronomical Mechanics';
+  String get toolAcgAstronomicalMechanics => 'Mécanique céleste';
 
   @override
-  String get toolAcgAstrologicalInterpretation => 'Astrological Interpretation';
+  String get toolAcgAstrologicalInterpretation => 'Interprétation astrologique';
 
   @override
   String get toolAcgFullLongFormEssaysAndRelocatedChartCaseStudi =>
-      'Full long-form essays and relocated chart case studies will link directly to this URI once the compiled PARABOLA Knowledgebase is bundled.';
+      'Les longs essais et les études de cas de cartes déplacées renverront directement à cette URI une fois la base de connaissances compilée de PARABOLA intégrée.';
 
   @override
-  String get toolAcgChooseBodies => 'Choose Bodies';
+  String get toolAcgChooseBodies => 'Choisir les corps célestes';
 
   @override
-  String get toolAcgBodiesOnTheMap => 'Bodies on the map';
+  String get toolAcgBodiesOnTheMap => 'Corps célestes sur la carte';
 
   @override
-  String get toolAcgCast3dGlobeToWideDisplay => 'Cast 3D Globe to Wide Display';
+  String get toolAcgCast3dGlobeToWideDisplay =>
+      'Projeter le globe 3D sur un écran large';
 
   @override
-  String get toolAcgExportAcgReport => 'Export ACG Report';
+  String get toolAcgExportAcgReport => 'Exporter le rapport ACG';
 
   @override
-  String get toolAcgRecomputeLinesParans => 'Recompute Lines & Parans';
+  String get toolAcgRecomputeLinesParans =>
+      'Recalculer les lignes et les parans';
 
   @override
   String get toolAcgInteractive3dSphericalGlobeHoverClickLinesOr =>
-      'Interactive 3D Spherical Globe • Hover & Click Lines or Parans';
+      'Globe sphérique 3D interactif • Survoler et cliquer sur les lignes ou les parans';
 
   @override
   String get toolAcg2dEquirectangularMapGlobalLatitudeBands =>
-      '2D Equirectangular Map • Global Latitude Bands';
+      'Carte 2D équirectangulaire • Bandes de latitude globales';
 
   @override
-  String get toolAcgMore => 'More';
+  String get toolAcgMore => 'Plus';
 
   @override
   String get toolAcgOpenOrComputeANatalChartFirstToProjectPlanet =>
-      'Open or compute a natal chart first to project planetary lines, Parans, and zeniths onto the 3D globe.';
+      'Ouvrez ou calculez d\'abord un thème natal pour projeter les lignes planétaires, les parans et les zéniths sur le globe 3D.';
 
   @override
-  String get toolAcg3dGlobe => '3D GLOBE';
+  String get toolAcg3dGlobe => 'GLOBE 3D';
 
   @override
-  String get toolAcg2dMap => '2D MAP';
+  String get toolAcg2dMap => 'CARTE 2D';
 
   @override
-  String get toolAcgAllPlanets => 'All Planets';
+  String get toolAcgAllPlanets => 'Toutes les planètes';
 
   @override
   String get toolAcgZoomInOrMouseWheelPinch =>
-      'Zoom In (or mouse wheel / pinch)';
+      'Zoom avant (molette / pincement)';
 
   @override
-  String get toolAcgZoomOut => 'Zoom Out';
+  String get toolAcgZoomOut => 'Zoom arrière';
 
   @override
   String get toolAcgCenterGlobeOnBirthLocation =>
-      'Center Globe on Birth Location';
+      'Centrer le globe sur le lieu de naissance';
 
   @override
-  String get toolAcgPauseAutoSpin => 'Pause Auto-Spin';
+  String get toolAcgPauseAutoSpin => 'Mettre en pause l\'auto-rotation';
 
   @override
-  String get toolAcgAutoSpinEarthGlobe => 'Auto-Spin Earth Globe';
+  String get toolAcgAutoSpinEarthGlobe => 'Auto-rotation du globe terrestre';
 
   @override
-  String get toolAcgClickToPin => 'Click to pin';
+  String get toolAcgClickToPin => 'Cliquer pour épingler';
 
   @override
-  String get toolAcgCenterGlobe => 'Center Globe';
+  String get toolAcgCenterGlobe => 'Centrer le globe';
 
   @override
   String get toolAcgFilterCitiesLinesOrLatitudeBands =>
-      'Filter cities, lines, or latitude bands...';
+      'Filtrer villes, lignes ou bandes de latitude...';
 
   @override
   String get toolAcgNoCityMarkersWithinOrbFilter =>
-      'No city markers within orb/filter.';
+      'Aucun marqueur de ville dans l\'orbe/filtre.';
 
   @override
   String get toolAcgNoSphericalParansMatchFilter =>
-      'No spherical parans match filter.';
+      'Aucun paran sphérique ne correspond au filtre.';
 
   @override
   String setBkExported(String hash, String dest) {
-    return 'Exported backup (BLAKE3 $hash) to $dest';
+    return 'Sauvegarde exportée (BLAKE3 $hash) vers $dest';
   }
 
   @override
   String setBkSnapshotSavedCancelled(String hash) {
-    return 'Local snapshot saved (BLAKE3 $hash); external Save-As cancelled.';
+    return 'Instantané local enregistré (BLAKE3 $hash) ; enregistrement externe annulé.';
   }
 
   @override
   String setBkSavedSnapshotAt(String path) {
-    return 'Saved snapshot at $path';
+    return 'Instantané enregistré à $path';
   }
 
   @override
   String setBkCasesIncluded(String cases) {
-    return 'Cases included: $cases';
+    return 'Cas inclus : $cases';
   }
 
   @override
   String setBkRestoring(String mode) {
-    return 'Restoring Vault data ($mode mode)...';
+    return 'Restauration des données du Coffre (mode $mode)...';
   }
 
   @override
   String setBkRestored(String cases, String charts, String kb, String mode) {
-    return 'Restored $cases cases, $charts charts & $kb custom KB entries ($mode mode).';
+    return '$cases cas, $charts cartes du ciel et $kb entrées KB personnalisées restaurés (mode $mode).';
   }
 
   @override
   String setBkFetchingIcloud(String name) {
-    return 'Fetching \"$name\" from iCloud...';
+    return 'Récupération de \"$name\" depuis iCloud...';
   }
 
   @override
   String setBkLinkedFolder(String path) {
-    return 'Linked sync folder: $path';
+    return 'Dossier de synchronisation lié : $path';
   }
 
   @override
   String setBkUploadedDrive(String name, String hash) {
-    return 'Uploaded $name to Google Drive ($hash).';
+    return '$name envoyé sur Google Drive ($hash).';
   }
 
   @override
-  String get setBkVerifiedWord => 'verified';
+  String get setBkVerifiedWord => 'vérifié';
 
   @override
   String setBkDownloadingDrive(String name) {
-    return 'Downloading \"$name\" from Google Drive...';
+    return 'Téléchargement de \"$name\" depuis Google Drive...';
   }
 
   @override
   String setBkPillCases(int count) {
-    return '$count Cases';
+    return '$count Cas';
   }
 
   @override
   String setBkPillCharts(int count) {
-    return '$count Charts';
+    return '$count Cartes du ciel';
   }
 
   @override
@@ -11714,137 +11943,137 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String setBkPillMedia(int count) {
-    return '$count Media Files';
+    return '$count Fichiers médias';
   }
 
   @override
   String setBkPillThemes(String themes, String watches) {
-    return '$themes Themes • $watches Watches';
+    return '$themes Thèmes • $watches Montres';
   }
 
   @override
   String setBkPillKb(String kb, String notes) {
-    return '$kb Custom KB • $notes KB Notes';
+    return '$kb KB personnalisé • $notes Notes KB';
   }
 
   @override
   String setBkLastBackup(String time, String provider) {
-    return 'Last backup: $time ($provider)';
+    return 'Dernière sauvegarde : $time ($provider)';
   }
 
   @override
   String setBkLocalSnapshots(int count) {
-    return 'LOCAL SNAPSHOTS ($count)';
+    return 'INSTANTANÉS LOCAUX ($count)';
   }
 
   @override
   String setBkDeleteSnapshotBody(String name) {
-    return 'Permanently delete backup archive \"$name\"?';
+    return 'Supprimer définitivement l\'archive de sauvegarde \"$name\" ?';
   }
 
   @override
   String setBkIcloudActive(String path) {
-    return 'Private iCloud container active ($path). Backups sync automatically across your signed-in iPhone, iPad, and Mac.';
+    return 'Conteneur iCloud privé actif ($path). Les sauvegardes se synchronisent automatiquement sur votre iPhone, iPad et Mac connectés.';
   }
 
   @override
   String setBkIcloudArchives(int count) {
-    return 'ICLOUD ARCHIVES ($count)';
+    return 'ARCHIVES ICLOUD ($count)';
   }
 
   @override
   String setBkDeleteIcloudBody(String name) {
-    return 'Permanently delete \"$name\" from iCloud Drive?';
+    return 'Supprimer définitivement \"$name\" d\'iCloud Drive ?';
   }
 
   @override
   String setBkLinkedFolderLabel(String path) {
-    return 'Linked Folder: $path';
+    return 'Dossier lié : $path';
   }
 
   @override
   String setBkRemoteBackups(int count) {
-    return 'REMOTE GOOGLE DRIVE BACKUPS ($count)';
+    return 'SAUVEGARDES GOOGLE DRIVE DISTANTES ($count)';
   }
 
   @override
   String setBkDeleteRemoteBody(String name) {
-    return 'Permanently delete \"$name\" from Google Drive?';
+    return 'Supprimer définitivement \"$name\" de Google Drive ?';
   }
 
   @override
   String setBkRestoredItem(String name) {
-    return 'Restored \"$name\" back into the Vault.';
+    return '$name restauré dans le Coffre.';
   }
 
   @override
   String setBkPurgeTitle(String name) {
-    return 'Delete \"$name\" Permanently?';
+    return 'Supprimer \"$name\" définitivement ?';
   }
 
   @override
   String setBkPurgeBody(String name) {
-    return 'This removes \"$name\" from the Recovery Bin permanently and cannot be undone.';
+    return 'Cela supprime \"$name\" de la Corbeille de récupération de manière permanente et irréversible.';
   }
 
   @override
   String setBkEmptyBinBody(int count) {
-    return 'Permanently erase all $count item(s) currently stored in the Recovery Bin? This cannot be undone.';
+    return 'Effacer définitivement les $count élément(s) actuellement stockés dans la Corbeille de récupération ? Cette action est irréversible.';
   }
 
   @override
   String setBkBinEmptied(int count) {
-    return 'Emptied Recovery Bin ($count item(s)).';
+    return 'Corbeille vidée ($count élément(s)).';
   }
 
   @override
   String setBkCaseLabel(String title) {
-    return 'Case: $title';
+    return 'Dossier : $title';
   }
 
   @override
   String setBkRecoveryBinCount(int count) {
-    return 'Recovery Bin ($count)';
+    return 'Corbeille ($count)';
   }
 
   @override
   String setBkPlatformPlusPassphrase(String platform) {
-    return '$platform + Custom Passphrase';
+    return '$platform + Mot de passe personnalisé';
   }
 
   @override
   String setBkModeAutoLockOff(String mode) {
-    return 'Mode: $mode • Auto-lock: Off';
+    return 'Mode : $mode • Verrouillage auto : Désactivé';
   }
 
   @override
   String setBkModeAutoLock(String mode, int minutes) {
-    return 'Mode: $mode • Auto-lock: ${minutes}m';
+    return 'Mode : $mode • Verrouillage auto : ${minutes}m';
   }
 
   @override
   String setBkEncryptWithPlatform(String platform) {
-    return 'Encrypt the full Vault using $platform and/or a custom passphrase, or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+    return 'Chiffrer l\'intégralité du Coffre avec $platform et/ou un mot de passe personnalisé, ou chiffrer individuellement les dossiers, thèmes, notes, calculs, pages ZR et médias dans n\'importe quel espace de travail.';
   }
 
   @override
   String setBkEncryptedItems(int count) {
-    return 'Selectively Encrypted Items ($count)';
+    return 'Éléments sélectivement chiffrés ($count)';
   }
 
   @override
-  String get setBkUnlockedInSession => 'Unlocked in session';
+  String get setBkUnlockedInSession => 'Déverrouillé dans la session';
 
   @override
-  String get setBkLockedWord => 'Locked';
+  String get setBkLockedWord => 'Verrouillé';
 
   @override
   String setBkPassphraseSetHint(String hint) {
-    return 'Passphrase set (hint: $hint)';
+    return 'Mot de passe défini (indice : $hint)';
   }
 
   @override
-  String get setBkPassphraseSetNoHint => 'Passphrase set (no hint)';
+  String get setBkPassphraseSetNoHint => 'Mot de passe défini (sans indice)';
 
   @override
   String setBkSelectedSummary(
@@ -11853,96 +12082,96 @@ class AppLocalizationsFr extends AppLocalizations {
     String notes,
     String zr,
   ) {
-    return '$cases cases, $charts charts, $notes notes, $zr ZR selected';
+    return '$cases dossiers, $charts thèmes, $notes notes, $zr ZR sélectionnés';
   }
 
   @override
   String setBkDisableFailed(String error) {
-    return 'Could not disable encryption: $error';
+    return 'Impossible de désactiver le chiffrement : $error';
   }
 
   @override
   String setBkUnlockItem(String name) {
-    return 'Unlock $name';
+    return 'Déverrouiller $name';
   }
 
   @override
   String setBkAuthUnavailable(String name) {
-    return 'Authentication unavailable or cancelled for $name.';
+    return 'Authentification indisponible ou annulée pour $name.';
   }
 
   @override
   String setBkDecryptingItem(String name) {
-    return 'Decrypting $name...';
+    return 'Déchiffrement de $name...';
   }
 
   @override
   String setBkUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'Déverrouillage échoué : $error';
   }
 
   @override
   String setBkVerifyFailed(String error) {
-    return 'Backup verification failed: $error';
+    return 'Vérification de sauvegarde échouée : $error';
   }
 
   @override
   String setBkRestoreFailed(String error) {
-    return 'Restore failed: $error';
+    return 'Restauration échouée : $error';
   }
 
   @override
   String setBkIcloudDownloadFailed(String error) {
-    return 'Could not download iCloud backup: $error';
+    return 'Impossible de télécharger la sauvegarde iCloud : $error';
   }
 
   @override
   String setBkDriveDownloadFailed(String error) {
-    return 'Google Drive download failed: $error';
+    return 'Échec du téléchargement Google Drive : $error';
   }
 
   @override
   String setBkEnableFailed(String error) {
-    return 'Failed enabling Vault encryption: $error';
+    return 'Échec de l\'activation du chiffrement du Coffre : $error';
   }
 
   @override
   String setBkUpdateFailed(String error) {
-    return 'Update failed: $error';
+    return 'Échec de la mise à jour : $error';
   }
 
   @override
   String chartWheelAscAt9(String pos) {
-    return 'Ascendant at 9 o\'clock ($pos)';
+    return 'Ascendant à 9 heures ($pos)';
   }
 
   @override
-  String get chartWheelHouselessDial => 'Houseless dial';
+  String get chartWheelHouselessDial => 'Cadran sans maisons';
 
   @override
   String chartWheelMcNear12(String pos) {
-    return ', Midheaven near 12 o\'clock ($pos)';
+    return ', Milieu du Ciel près de 12 heures ($pos)';
   }
 
   @override
   String chartWheelSemantic(int count, String angles) {
-    return 'Astrological chart wheel with $count celestial bodies. $angles.';
+    return 'Roue du thème astrologique avec $count corps célestes. $angles.';
   }
 
   @override
-  String get chartWheelAxisAsc => 'Ascendant (9 o\'clock left horizon)';
+  String get chartWheelAxisAsc => 'Ascendant (9 heures, horizon gauche)';
 
   @override
-  String get chartWheelAxisMc => 'Midheaven (top meridian)';
+  String get chartWheelAxisMc => 'Milieu du Ciel (méridien supérieur)';
 
   @override
-  String get chartWheelAxisDsc => 'Descendant (3 o\'clock right horizon)';
+  String get chartWheelAxisDsc => 'Descendant (3 heures, horizon droit)';
 
   @override
-  String get chartWheelAxisIc => 'Imum Coeli (bottom meridian)';
+  String get chartWheelAxisIc => 'Fond du Ciel (méridien inférieur)';
 
   @override
-  String get toolHdNoChart => 'The core returned no Human Design chart.';
+  String get toolHdNoChart => 'Le cœur n\'a retourné aucun thème Human Design.';
 
   @override
   String toolHdTitle(Object name) {
@@ -11953,173 +12182,174 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolHdType => 'Type';
 
   @override
-  String get toolHdAuthority => 'Authority';
+  String get toolHdAuthority => 'Autorité';
 
   @override
-  String get toolHdProfile => 'Profile';
+  String get toolHdProfile => 'Profil';
 
   @override
-  String get toolHdDefinition => 'Definition';
+  String get toolHdDefinition => 'Définition';
 
   @override
-  String get toolHdIncarnationCross => 'Incarnation cross';
+  String get toolHdIncarnationCross => 'Croix d\'incarnation';
 
   @override
-  String get toolHdGates => 'gates';
+  String get toolHdGates => 'portes';
 
   @override
   String toolHdGateLineSemantics(Object gate, Object line) {
-    return 'gate $gate line $line';
+    return 'porte $gate ligne $line';
   }
 
   @override
-  String get toolHdPersonalityBirth => 'Personality (birth)';
+  String get toolHdPersonalityBirth => 'Personnalité (naissance)';
 
   @override
-  String get toolHdDesignSun88Earlier => 'Design (Sun 88° earlier)';
+  String get toolHdDesignSun88Earlier => 'Design (Soleil 88° plus tôt)';
 
   @override
   String get toolHdHumanDesignIsAModernSynthesisNotATraditional =>
-      'Human Design is a modern synthesis, not a traditional astrological technique.';
+      'Human Design est une synthèse moderne, non une technique astrologique traditionnelle.';
 
   @override
-  String get toolHdAboutHumanDesign => 'About Human Design';
+  String get toolHdAboutHumanDesign => 'À propos d\'Human Design';
 
   @override
-  String get toolStudioMake => 'MAKE';
+  String get toolStudioMake => 'CRÉER';
 
   @override
-  String get toolStudioShareDefaults => 'SHARE DEFAULTS';
+  String get toolStudioShareDefaults => 'PAR DÉFAUT';
 
   @override
-  String get toolStudioCreateShare => 'Create & Share';
+  String get toolStudioCreateShare => 'Créer & Partager';
 
   @override
-  String get toolStudioStickerStudio => 'Sticker Studio';
+  String get toolStudioStickerStudio => 'Studio Stickers';
 
   @override
   String get toolStudioRetrogradeAspectAndVibeStickersWithYourOwnWo =>
-      'Retrograde, aspect and vibe stickers with your own words, icon and colour';
+      'Stickers rétrogradation, aspect et vibe avec vos propres mots, icône et couleur';
 
   @override
-  String get toolStudioMotionStudio => 'Motion Studio';
+  String get toolStudioMotionStudio => 'Studio Motion';
 
   @override
   String get toolStudioScriptOrRecordChartVideosTooltipsPopUpOnTheP =>
-      'Script or record chart videos: tooltips pop up on the planets you pick';
+      'Script ou enregistrez des vidéos de thème : les infobulles apparaissent sur les planètes choisies';
 
   @override
-  String get toolStudioCarouselStudio => 'Carousel Studio';
+  String get toolStudioCarouselStudio => 'Studio Carrousel';
 
   @override
   String get toolStudioTurnAChartIntoA916SlideCarouselToPost =>
-      'Turn a chart into a 9:16 slide carousel to post';
+      'Transformez un thème en carrousel de diapositives 9:16 à publier';
 
   @override
-  String get toolStudioAudioStudio => 'Audio Studio';
+  String get toolStudioAudioStudio => 'Studio Audio';
 
   @override
   String get toolStudioCutFadeAndMixNarrationMusicBedsAndPlanetaryT =>
-      'Cut, fade and mix narration, music beds and planetary tones';
+      'Coupez, fondu et mixez narration, nappes musicales et tons planétaires';
 
   @override
-  String get toolStudioWidgetsCards => 'Widgets & Cards';
+  String get toolStudioWidgetsCards => 'Widgets & Cartes';
 
   @override
   String get toolStudioHomeScreenWidgetsAndPngCards =>
-      'Home-screen widgets and PNG cards';
+      'Widgets d\'écran d\'accueil et cartes PNG';
 
   @override
   String get toolStudioEveryShareSheetStartsWithTheseYouCanStillCha =>
-      'Every share sheet starts with these. You can still change them each time.';
+      'Chaque feuille de partage commence par celles-ci. Vous pouvez encore les modifier à chaque fois.';
 
   @override
-  String get toolStudioShowTheChartCodeFirst => 'Show the chart code first';
+  String get toolStudioShowTheChartCodeFirst =>
+      'Afficher le code du thème d\'abord';
 
   @override
   String get toolStudioAShortCodePeopleCanTypeBeforeTheQr =>
-      'A short code people can type, before the QR';
+      'Un code court que les gens peuvent taper, avant le QR';
 
   @override
-  String get toolStudioIncludeNotes => 'Include notes';
+  String get toolStudioIncludeNotes => 'Inclure les notes';
 
   @override
   String get toolStudioIncludeZodiacalReleasingPages =>
-      'Include Zodiacal Releasing pages';
+      'Inclure les pages de Relâchement Zodiacal';
 
   @override
-  String get toolStudioDieCutStickers => 'Die-cut stickers';
+  String get toolStudioDieCutStickers => 'Stickers découpe personnalisée';
 
   @override
   String get toolStudioTransparentBackgroundWithAWhitePeelOffEdge =>
-      'Transparent background with a white peel-off edge';
+      'Fond transparent avec un bord blanc détachable';
 
   @override
-  String get toolStudioQrStyle => 'QR style';
+  String get toolStudioQrStyle => 'Style QR';
 
   @override
-  String get featLunSolarEclipse => 'Solar Eclipse';
+  String get featLunSolarEclipse => 'Éclipse solaire';
 
   @override
-  String get featLunLunarEclipse => 'Lunar Eclipse';
+  String get featLunLunarEclipse => 'Éclipse lunaire';
 
   @override
-  String get featLunPrenatal => 'Prenatal Syzygy';
+  String get featLunPrenatal => 'Syzygie prénatale';
 
   @override
-  String get featLunCycleNew => 'Cycle New Moon';
+  String get featLunCycleNew => 'Nouvelle Lune du cycle';
 
   @override
-  String get featLunCycleFull => 'Cycle Full Moon';
+  String get featLunCycleFull => 'Pleine Lune du cycle';
 
   @override
-  String get featLunPrevEclipse => 'Previous Eclipse';
+  String get featLunPrevEclipse => 'Éclipse précédente';
 
   @override
-  String get featLunPrevSameSign => 'Previous Same-Sign';
+  String get featLunPrevSameSign => 'Même signe précédent';
 
   @override
-  String get featLunNoChart => 'No chart selected.';
+  String get featLunNoChart => 'Aucun thème sélectionné.';
 
   @override
-  String get featLunScanFailed => 'Could not scan lunations.';
+  String get featLunScanFailed => 'Impossible de scanner les lunaisons.';
 
   @override
   String featLunScanError(Object error) {
-    return 'Failed to scan lunations: $error';
+    return 'Échec du scan des lunaisons : $error';
   }
 
   @override
-  String get featLunTitle => 'LUNATIONS & FORENSICS';
+  String get featLunTitle => 'LUNAISONS & FORENSIQUE';
 
   @override
-  String get featLunWindow => 'WINDOW:';
+  String get featLunWindow => 'FENÊTRE :';
 
   @override
   String featLunDaysShort(Object n) {
-    return '${n}d';
+    return '${n}j';
   }
 
   @override
   String featLunTimeline(int days, int count) {
-    return 'TIMELINE (±$days DAYS • $count EVENTS · TAP TO OPEN CHART)';
+    return 'CHRONOLOGIE (±$days JOURS • $count ÉVÉNEMENTS · APPUYER POUR OUVRIR LE THÈME)';
   }
 
   @override
-  String get featLunNone => 'No lunations found in range.';
+  String get featLunNone => 'Aucune lunaison trouvée dans l\'intervalle.';
 
   @override
-  String get featLunVoc => 'MOON VOID OF COURSE';
+  String get featLunVoc => 'LUNE HORS COURS';
 
   @override
-  String get featLunInCourse => 'MOON IN COURSE';
+  String get featLunInCourse => 'LUNE EN COURS';
 
   @override
-  String get featLunLinks => 'LUNATION CONTEXT LINKS';
+  String get featLunLinks => 'LIENS DE CONTEXTE DE LUNaison';
 
   @override
   String featLunOrbDays(Object n) {
-    return '${n}d orb';
+    return '${n}j d\'orbe';
   }
 
   @override
@@ -12177,253 +12407,260 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setPalCupertinoDarkSub =>
-      'Default Apple HIG dark surfaces, system blue & translucent chrome';
+      'Surfaces sombres HIG Apple par défaut, bleu système et chrome translucide';
 
   @override
   String get setPalCupertinoLightSub =>
-      'Apple HIG light grouped cards, crisp graphite typography & vibrancy';
+      'Cartes groupées HIG Apple claires, typographie graphite nette et vibrance';
 
   @override
   String get setPalColorblindOkabeItoSub =>
-      'Deuteranopia, protanopia & tritanopia safe palette + distinct aspect dash geometry';
+      'Palette sûre pour deutéranopie, protanopie et tritanopie + géométrie de trait d\'aspect distincte';
 
   @override
   String get setPalHighContrastAaaSub =>
-      'Maximum 21:1 text contrast, crisp borders & aspect geometry for low vision';
+      'Contraste texte maximal 21:1, bordures nettes et géométrie d\'aspect pour basse vision';
 
   @override
   String get setPalObsidianClassicSub =>
-      'Original PARABOLA deep obsidian observatory aesthetic';
+      'Esthétique d\'observatoire obsidienne profonde originale de PARABOLA';
 
   @override
   String get setPalLiquidGlassSub =>
-      'Refractive specular glass panels, floating luminous chrome & deep prism backdrop';
+      'Panneaux de verre spéculaire réfractif, chrome lumineux flottant et fond de prisme profond';
 
   @override
   String get setPalFrostedGlassSub =>
-      'Heavy satin frosted acrylic panes, soft diffused blur & airy glacial surfaces';
+      'Panneaux acrylique satiné givré épais, flou diffus doux et surfaces glaciaires aérées';
 
   @override
   String get setPalNeonHackerSub =>
-      'Ultra-dark cyber console, glowing phosphor neon green & sharp terminal geometry';
+      'Console cyber ultra-sombre, néon vert phosphore lumineux et géométrie de terminal tranchante';
 
   @override
   String get setPalKawaiiBlossomSub =>
-      'Gentle Material 3 pink, rounded sakura cards, soft plum type & candy accents';
+      'Rose Material 3 doux, cartes sakura arrondies, type prune doux et accents bonbon';
 
   @override
   String get setPalGentleVioletSub =>
-      'Soft lavender dusk, low-glare violet surfaces & warm moonlit accents';
+      'Crépuscule lavande doux, surfaces violettes à faible éblouissement et accents clair de lune chaleureux';
 
   @override
   String get setPalLilacHazeSub =>
-      'Soft lilac paper, deep plum ink & lavender light';
+      'Papier lilas doux, encre prune profonde et lumière lavande';
 
   @override
-  String get setPalLilacNightSub => 'Aubergine dusk with pink-lilac starlight';
+  String get setPalLilacNightSub =>
+      'Crépuscule aubergine avec starlight rose-lilas';
 
   @override
   String get setPalSageGardenSub =>
-      'Warm cream, muted sage & pressed-leaf greens';
+      'Crème chaude, sauge atténuée et verts de feuille pressée';
 
   @override
   String get setPalOceanDepthsSub =>
-      'Midnight navy, bioluminescent teal & sea glass';
+      'Nuit marine, teal bioluminescent et verre de mer';
 
   @override
-  String get setPalDesertDawnSub => 'Sunlit sand, terracotta & apricot sky';
+  String get setPalDesertDawnSub =>
+      'Sable ensoleillé, terracotta et ciel abricot';
 
   @override
-  String get setPalEmberNoirSub => 'Charcoal hearth, glowing embers & smoke';
+  String get setPalEmberNoirSub =>
+      'Foyer charbon, braises incandescentes et fumée';
 
   @override
-  String get setWpNone => 'Clean Canvas';
+  String get setWpNone => 'Toile vierge';
 
   @override
-  String get setWpDeepSky => 'Deep Sky';
+  String get setWpDeepSky => 'Ciel profond';
 
   @override
-  String get setWpGalacticCenter => 'Galactic Core';
+  String get setWpGalacticCenter => 'Cœur galactique';
 
   @override
-  String get setWpLunarEclipse => 'Blood Moon';
+  String get setWpLunarEclipse => 'Lune de sang';
 
   @override
-  String get setWpSolarEclipse => 'Solar Corona';
+  String get setWpSolarEclipse => 'Couronne solaire';
 
   @override
-  String get setWpSaturn => 'Saturn Rings';
+  String get setWpSaturn => 'Anneaux de Saturne';
 
   @override
-  String get setWpEarthOrbit => 'Earth Orbit';
+  String get setWpEarthOrbit => 'Orbite terrestre';
 
   @override
-  String get setWpDesertJoshuaTree => 'Desert Milky Way';
+  String get setWpDesertJoshuaTree => 'Voie lactée du désert';
 
   @override
-  String get setWpCanyonGrandCanyon => 'Canyon Rim';
+  String get setWpCanyonGrandCanyon => 'Bord du canyon';
 
   @override
-  String get setWpStarTrailsArches => 'Star Trails';
+  String get setWpStarTrailsArches => 'Traînées d\'étoiles';
 
   @override
-  String get setWpLakeMcdonald => 'Lake Night';
+  String get setWpLakeMcdonald => 'Nuit au lac';
 
   @override
-  String get setWpPrairieGlacier => 'Prairie Galaxy';
+  String get setWpPrairieGlacier => 'Galaxie des prairies';
 
   @override
-  String get setWpMoonsetYellowstone => 'Moonset';
+  String get setWpMoonsetYellowstone => 'Coucher de lune';
 
   @override
-  String get setWpAuroraMoonGlacierBay => 'Aurora & Moon';
+  String get setWpAuroraMoonGlacierBay => 'Aurore & Lune';
 
   @override
-  String get setWpAuroraBorealForest => 'Boreal Aurora';
+  String get setWpAuroraBorealForest => 'Aurore boréale';
 
   @override
-  String get setWpMidnightAurora => 'Cupertino Twilight';
+  String get setWpMidnightAurora => 'Crépuscule de Cupertino';
 
   @override
-  String get setWpNoneSub => 'Theme background';
+  String get setWpNoneSub => 'Fond du thème';
 
   @override
-  String get setWpSolarEclipseSub => 'Totality corona';
+  String get setWpSolarEclipseSub => 'Corona de totalité';
 
   @override
-  String get setWpMidnightAuroraSub => 'Ambient gradient';
+  String get setWpMidnightAuroraSub => 'Dégradé ambiant';
 
   @override
-  String get toolGuideTitle => 'PARABOLA PowerGlove Guide';
+  String get toolGuideTitle => 'Guide PARABOLA PowerGlove';
 
   @override
   String get toolGuideNeedsDevOptions =>
-      'Enable Developer Options to access the PowerGlove Guide.';
+      'Activez les options développeur pour accéder au guide PowerGlove.';
 
   @override
-  String get toolGuideSearchHint => 'Search syntax, predicates, or recipes...';
+  String get toolGuideSearchHint =>
+      'Rechercher syntaxe, prédicats ou recettes...';
 
   @override
   String toolGuideOverview(Object count) {
-    return 'Language Overview ($count)';
+    return 'Aperçu du langage ($count)';
   }
 
   @override
   String toolGuideFunctions(Object count) {
-    return 'Built-In Predicates & Functions ($count)';
+    return 'Prédicats et fonctions intégrés ($count)';
   }
 
   @override
   String toolGuideRecipes(Object count) {
-    return 'Ready-To-Run Recipes ($count)';
+    return 'Recettes prêtes à l\'emploi ($count)';
   }
 
   @override
-  String get toolGuideLoadInPowergloveStudio => 'Load in PowerGlove Studio';
+  String get toolGuideLoadInPowergloveStudio =>
+      'Charger dans PowerGlove Studio';
 
   @override
   String featYeActivityTitle(Object year) {
-    return '$year Activity Timeline';
+    return 'Chronologie d\'activité $year';
   }
 
   @override
-  String get featYeObserverLocation => 'Observer Location';
+  String get featYeObserverLocation => 'Lieu d\'observation';
 
   @override
   String get featYeLibUnavailable =>
-      'LaminarOne ephemeris library is unavailable in this environment.';
+      'La bibliothèque d\'éphémérides LaminarOne est indisponible dans cet environnement.';
 
   @override
   String featYeComputeFailed(Object year) {
-    return 'Failed to compute ephemeris breakdown for $year.';
+    return 'Échec du calcul du détail des éphémérides pour $year.';
   }
 
   @override
   String featYeLoadError(Object year, Object error) {
-    return 'Error loading $year ephemeris: $error';
+    return 'Erreur lors du chargement des éphémérides $year : $error';
   }
 
   @override
-  String get featYeSelectYear => 'Select Ephemeris Year';
+  String get featYeSelectYear => 'Sélectionner l\'année des éphémérides';
 
   @override
-  String get featYeYearLabel => 'Year (YYYY)';
+  String get featYeYearLabel => 'Année (AAAA)';
 
   @override
-  String get featYeYearHint => 'e.g. 1998 or 2026';
+  String get featYeYearHint => 'ex. 1998 ou 2026';
 
   @override
-  String get featYeLoadYear => 'Load Year';
+  String get featYeLoadYear => 'Charger l\'année';
 
   @override
   String featYeMonthProfile(Object month, Object year) {
-    return '$month $year Profile';
+    return 'Profil $month $year';
   }
 
   @override
   String featYeAddedMonth(Object month, Object year, Object caseTitle) {
-    return 'Added $month $year profile to $caseTitle.';
+    return 'Profil $month $year ajouté à $caseTitle.';
   }
 
   @override
-  String get featYeAddMonthFailed => 'Could not add month profile to case.';
+  String get featYeAddMonthFailed =>
+      'Impossible d\'ajouter le profil mensuel au cas.';
 
   @override
-  String get featYeObserverHorizon => 'Observer Horizon';
+  String get featYeObserverHorizon => 'Horizon de l\'observateur';
 
   @override
   String get featYeTropical => 'Tropical';
 
   @override
-  String get featYeSidereal => 'Sidereal';
+  String get featYeSidereal => 'Sidéreal';
 
   @override
   String featYeTitle(Object year) {
-    return '$year EPHEMERIS';
+    return '$year ÉPHÉMÉRIDES';
   }
 
   @override
-  String get featYePrevYear => 'Previous Year';
+  String get featYePrevYear => 'Année précédente';
 
   @override
-  String get featYeNextYear => 'Next Year';
+  String get featYeNextYear => 'Année suivante';
 
   @override
-  String get featYeExport => 'Export Year Ephemeris';
+  String get featYeExport => 'Exporter l\'éphéméride annuelle';
 
   @override
   String featYeExportTitle(Object year) {
-    return 'Year Ephemeris $year';
+    return 'Éphéméride annuelle $year';
   }
 
   @override
-  String get featYeToSidereal => 'Switch to Sidereal (Lahiri)';
+  String get featYeToSidereal => 'Passer en sidéral (Lahiri)';
 
   @override
-  String get featYeToTropical => 'Switch to Tropical';
+  String get featYeToTropical => 'Passer en tropical';
 
   @override
-  String get featYeNoData => 'No ephemeris data available.';
+  String get featYeNoData => 'Aucune donnée d\'éphéméride disponible.';
 
   @override
-  String get featYeResidencies => 'ANNUAL PLANETARY RESIDENCIES & RETROGRADES';
+  String get featYeResidencies =>
+      'RÉSIDENCES PLANÉTAIRES ANNUELLES & RÉTROGRADATIONS';
 
   @override
   String featYeMonthByMonth(Object year) {
-    return 'MONTH-BY-MONTH EPHEMERIS ($year)';
+    return 'ÉPHÉMÉRIDE MOIS PAR MOIS ($year)';
   }
 
   @override
-  String get featYeNoMonthly =>
-      'No monthly breakdown records generated for this year.';
+  String get featYeNoMonthly => 'Aucun relevé mensuel généré pour cette année.';
 
   @override
   String featYeActivityHeader(Object year) {
-    return 'YEAR ACTIVITY & SCRUBBABLE TIMELINE ($year)';
+    return 'ACTIVITÉ DE L\'ANNÉE & CHRONOLOGIE SCRUBBABLE ($year)';
   }
 
   @override
-  String get featYeFallbackBadge => 'MINIMAL-DATA FALLBACK • YEAR ONLY';
+  String get featYeFallbackBadge =>
+      'FALLBACK DONNÉES MINIMALES • ANNÉE SEULEMENT';
 
   @override
   String featYeCounts(
@@ -12437,26 +12674,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featYeLastResort =>
-      'Last-resort annual ephemeris for charts with only a year (no month, day, or birth time). Scrub the activity curve below or inspect sign residencies and retrograde intervals across all 12 months.';
+      'Éphéméride annuelle de dernier recours pour les cartes n\'ayant qu\'une année (sans mois, jour ni heure de naissance). Faites défiler la courbe d\'activité ci-dessous ou consultez les résidences en signes et les intervalles de rétrogradation sur les 12 mois.';
 
   @override
   String get featYeGlobalProfile =>
-      'Global Geocentric Profile (No Specific Horizon)';
+      'Profil géocentrique global (sans horizon spécifique)';
 
   @override
-  String get featYeYearWheel => 'YEAR CHART WHEEL';
+  String get featYeYearWheel => 'ROUE DU CHART ANNUEL';
 
   @override
   String featYeSparseProfile(Object year) {
-    return '$year Sparse Profile';
+    return 'Profil épars $year';
   }
 
   @override
-  String get featYeOpenScrubbed => 'OPEN SCRUBBED MOMENT';
+  String get featYeOpenScrubbed => 'OUVRIR LE MOMENT SCRUBBÉ';
 
   @override
   String featYeMomentChart(Object date) {
-    return '$date Chart';
+    return 'Carte du $date';
   }
 
   @override
@@ -12464,37 +12701,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String featYeSky(Object year) {
-    return '$year Sky';
+    return 'Ciel $year';
   }
 
   @override
   String featYeSpan(Object min, Object max) {
-    return 'Span $min°–$max°';
+    return 'Étendue $min°–$max°';
   }
 
   @override
-  String get featYeAllEvents => 'All Events';
+  String get featYeAllEvents => 'Tous les événements';
 
   @override
-  String get featYeLunationsEclipses => 'Lunations & Eclipses';
+  String get featYeLunationsEclipses => 'Lunations & Éclipses';
 
   @override
-  String get featYeOuterAspects => 'Outer Aspects';
+  String get featYeOuterAspects => 'Aspects extérieurs';
 
   @override
-  String get featYeAddMonthChart => 'Add Month Chart';
+  String get featYeAddMonthChart => 'Ajouter une carte mensuelle';
 
   @override
-  String get featYeHouseless => 'Houseless';
+  String get featYeHouseless => 'Sans maisons';
 
   @override
-  String get featYeSparseWheel => 'Sparse Wheel';
+  String get featYeSparseWheel => 'Roue éparse';
 
   @override
-  String get featYeNoMonthEvents => 'No major filtered events in this month.';
+  String get featYeNoMonthEvents => 'Aucun événement majeur filtré ce mois-ci.';
 
   @override
-  String get featYeSky2 => 'Sky →';
+  String get featYeSky2 => 'Ciel →';
 
   @override
   String get toolStickerColourCyan => 'Cyan';
@@ -12503,7 +12740,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolStickerColourViolet => 'Violet';
 
   @override
-  String get toolStickerColourPink => 'Pink';
+  String get toolStickerColourPink => 'Rose';
 
   @override
   String get toolStickerColourRose => 'Rose';
@@ -12512,186 +12749,190 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolStickerColourEmber => 'Ember';
 
   @override
-  String get toolStickerColourGold => 'Gold';
+  String get toolStickerColourGold => 'Or';
 
   @override
-  String get toolStickerColourMint => 'Mint';
+  String get toolStickerColourMint => 'Menthe';
 
   @override
-  String get toolStickerColourPeriwinkle => 'Periwinkle';
+  String get toolStickerColourPeriwinkle => 'Pervenche';
 
   @override
-  String get toolStickerShareOpened => 'Opened the share sheet.';
+  String get toolStickerShareOpened => 'Partage ouvert.';
 
   @override
-  String get toolStickerShareFailed => 'Couldn\'t open a share target.';
+  String get toolStickerShareFailed =>
+      'Impossible d\'ouvrir une cible de partage.';
 
   @override
   String toolStickerPackFull(Object max) {
-    return 'Your pack is full ($max). Remove one first.';
+    return 'Votre pack est plein ($max). Supprimez-en un d\'abord.';
   }
 
   @override
-  String get toolStickerAdded => 'Added to your sticker pack.';
+  String get toolStickerAdded => 'Ajouté à votre pack de stickers.';
 
   @override
   String get toolStickerSavedPhoneSync =>
-      'Saved. The keyboard pack syncs on a phone.';
+      'Enregistré. Le pack clavier se synchronise sur un téléphone.';
 
   @override
-  String get toolStickerRemoved => 'Removed from your sticker pack.';
+  String get toolStickerRemoved => 'Retiré de votre pack de stickers.';
 
   @override
-  String get toolStickerBigText => 'Big text';
+  String get toolStickerBigText => 'Gros texte';
 
   @override
-  String get toolStickerLeaveEmpty => 'Leave empty for the original';
+  String get toolStickerLeaveEmpty => 'Laissez vide pour l\'original';
 
   @override
   String get toolStickerAllowedChars =>
-      'Letters, numbers and basic punctuation';
+      'Lettres, chiffres et ponctuation de base';
 
   @override
-  String get toolStickerSmallText => 'Small text';
+  String get toolStickerSmallText => 'Petit texte';
 
   @override
   String get toolStickerOriginal => 'Original';
 
   @override
   String toolStickerMyPack(Object count) {
-    return 'MY PACK ($count)';
+    return 'MON PACK ($count)';
   }
 
   @override
   String toolStickerColourSemantics(Object name) {
-    return '$name colour';
+    return 'Couleur de $name';
   }
 
   @override
-  String get toolStickerStartFrom => 'START FROM';
+  String get toolStickerStartFrom => 'COMMENCER PAR';
 
   @override
-  String get toolStickerWords => 'WORDS';
+  String get toolStickerWords => 'MOTS';
 
   @override
-  String get toolStickerIcon => 'ICON';
+  String get toolStickerIcon => 'ICÔNE';
 
   @override
-  String get toolStickerColour => 'COLOUR';
+  String get toolStickerColour => 'COULEUR';
 
   @override
   String get toolStickerStickerStudio => 'Sticker Studio';
 
   @override
   String get toolStickerStickersNeedTheParabolaCore =>
-      'Stickers need the PARABOLA core.';
+      'Les stickers nécessitent le cœur PARABOLA.';
 
   @override
-  String get toolStickerShare => 'Share';
+  String get toolStickerShare => 'Partager';
 
   @override
-  String get toolStickerAddToMyStickerPack => 'Add to my sticker pack';
+  String get toolStickerAddToMyStickerPack => 'Ajouter à mon pack de stickers';
 
   @override
   String get toolStickerStickersYouAddShowUpInYourKeyboardAndMessage =>
-      'Stickers you add show up in your keyboard and Messages sticker pack.';
+      'Les stickers que vous ajoutez apparaissent dans votre clavier et votre pack de stickers Messages.';
 
   @override
-  String get toolStickerRemoveFromPack => 'Remove from pack';
+  String get toolStickerRemoveFromPack => 'Retirer du pack';
 
   @override
   String toolMediaComputeFailed(Object name) {
-    return 'Couldn\'t compute $name\'s chart.';
+    return 'Impossible de calculer le thème de $name.';
   }
 
   @override
   String toolMediaSlidesReady(Object count) {
-    return '$count slides ready. Post caption copied.';
+    return '$count diapositives prêtes. Légende de publication copiée.';
   }
 
   @override
   String toolMediaSlidesSaved(Object path) {
-    return 'Slides saved to $path. Post caption copied.';
+    return 'Diapositives enregistrées dans $path. Légende de publication copiée.';
   }
 
   @override
   String toolMediaExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'Échec de l\'exportation : $error';
   }
 
   @override
-  String get toolMediaWhoAbout => 'Who is it about?';
+  String get toolMediaWhoAbout => 'De qui s\'agit-il ?';
 
   @override
   String toolMediaPickTwo(Object count) {
-    return 'Pick two people ($count/2)';
+    return 'Choisissez deux personnes ($count/2)';
   }
 
   @override
   String get toolMediaSaveChartFirst =>
-      'Save a birth chart first (yours, a friend\'s or a celebrity\'s), then come back.';
+      'Enregistrez d\'abord un thème natal (le vôtre, celui d\'un ami ou d\'une célébrité), puis revenez.';
 
   @override
-  String get toolMediaMakeSlides => 'Make slides';
+  String get toolMediaMakeSlides => 'Créer des diapositives';
 
   @override
-  String get toolMediaChooseTemplate => 'Choose a template and who it\'s about';
+  String get toolMediaChooseTemplate =>
+      'Choisissez un modèle et la personne concernée';
 
   @override
-  String get toolMediaYouBadge => 'YOU';
+  String get toolMediaYouBadge => 'VOUS';
 
   @override
-  String get toolMediaCelebrityBadge => 'CELEBRITY';
+  String get toolMediaCelebrityBadge => 'CÉLÉBRITÉ';
 
   @override
   String toolMediaSlideSemantics(Object index, Object total, Object alt) {
-    return 'Slide $index of $total: $alt';
+    return 'Diapositive $index sur $total : $alt';
   }
 
   @override
   String toolMediaShareSlides(Object count) {
-    return 'Share $count slides';
+    return 'Partager $count diapositives';
   }
 
   @override
-  String get toolMediaEditText => 'Edit text';
+  String get toolMediaEditText => 'Modifier le texte';
 
   @override
-  String get toolMediaShareYourSlides => 'Share your slides';
+  String get toolMediaShareYourSlides => 'Partager vos diapositives';
 
   @override
   String get toolMediaMediaStudio => 'Media Studio';
 
   @override
-  String get toolMediaWhatAreYouMaking => 'What are you making?';
+  String get toolMediaWhatAreYouMaking => 'Que créez-vous ?';
 
   @override
-  String get toolMediaShowBirthDateTimePlace => 'Show birth date, time & place';
+  String get toolMediaShowBirthDateTimePlace =>
+      'Afficher la date, l\'heure et le lieu de naissance';
 
   @override
   String get toolMediaOffByDefaultToProtectPrivacy =>
-      'Off by default to protect privacy';
+      'Désactivé par défaut pour protéger la vie privée';
 
   @override
-  String get toolMediaPublicForCelebrities => 'Public for celebrities';
+  String get toolMediaPublicForCelebrities => 'Public pour les célébrités';
 
   @override
-  String get toolMediaAddASmallParabolaTag => 'Add a small PARABOLA tag';
+  String get toolMediaAddASmallParabolaTag =>
+      'Ajouter une petite balise PARABOLA';
 
   @override
-  String get toolMediaMakingImages => 'Making images…';
+  String get toolMediaMakingImages => 'Création d\'images…';
 
   @override
   String get toolMotionNoCore =>
-      'The PARABOLA core isn\'t available here, so scripts can\'t be compiled.';
+      'Le cœur PARABOLA n\'est pas disponible ici, les scripts ne peuvent pas être compilés.';
 
   @override
   String get toolMotionNoCompiler =>
-      'This build of the PARABOLA core has no motion script compiler yet.';
+      'Cette version du cœur PARABOLA ne comporte pas encore de compilateur de scripts de mouvement.';
 
   @override
   String toolMotionScriptError(Object message) {
-    return 'Script error. $message';
+    return 'Erreur de script. $message';
   }
 
   @override
@@ -12699,187 +12940,188 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       warnings,
       locale: localeName,
-      other: ', $warnings warnings.',
+      other: ', $warnings avertissements.',
       zero: '.',
     );
-    return 'Compiled. $duration long, $overlays overlays$_temp0';
+    return 'Compilé. $duration de long, $overlays superpositions$_temp0';
   }
 
   @override
   String toolMotionAddedTooltip(Object body, Object time) {
-    return 'Added $body tooltip at $time';
+    return 'Infobulle $body ajoutée à $time';
   }
 
   @override
   String toolMotionAddedCaption(Object time) {
-    return 'Added caption at $time';
+    return 'Légende ajoutée à $time';
   }
 
   @override
   String get toolMotionRecordingAnnounce =>
-      'Recording. Tap planets on the preview to add tooltips.';
+      'Enregistrement. Appuyez sur les planètes dans l\'aperçu pour ajouter des infobulles.';
 
   @override
-  String get toolMotionRecordingStopped => 'Recording stopped.';
+  String get toolMotionRecordingStopped => 'Enregistrement arrêté.';
 
   @override
   String get toolMotionExportingAnnounce =>
-      'Exporting video. This can take a minute.';
+      'Exportation de la vidéo. Cela peut prendre une minute.';
 
   @override
   String toolMotionSavedTo(Object path) {
-    return 'Saved to $path';
+    return 'Enregistré dans $path';
   }
 
   @override
   String toolMotionExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'Échec de l\'exportation : $error';
   }
 
   @override
   String toolMotionReady(Object duration) {
-    return 'Ready · $duration';
+    return 'Prêt · $duration';
   }
 
   @override
   String toolMotionLine(Object line) {
-    return 'Line $line';
+    return 'Ligne $line';
   }
 
   @override
   String toolMotionGoToLine(Object line) {
-    return 'Go to line $line in the script';
+    return 'Aller à la ligne $line du script';
   }
 
   @override
   String toolMotionPositionOf(Object position, Object duration) {
-    return '$position of $duration';
+    return '$position sur $duration';
   }
 
   @override
-  String get toolMotionFieldSign => 'Sign';
+  String get toolMotionFieldSign => 'Signe';
 
   @override
-  String get toolMotionFieldDegree => 'Degree';
+  String get toolMotionFieldDegree => 'Degré';
 
   @override
-  String get toolMotionFieldHouse => 'House';
+  String get toolMotionFieldHouse => 'Maison';
 
   @override
-  String get toolMotionFieldRetrograde => 'Retrograde';
+  String get toolMotionFieldRetrograde => 'Rétrograde';
 
   @override
-  String get toolMotionFieldSpeed => 'Speed';
+  String get toolMotionFieldSpeed => 'Vitesse';
 
   @override
   String get toolMotionFieldAspect => 'Aspect';
 
   @override
-  String get toolMotionFieldOrb => 'Orb';
+  String get toolMotionFieldOrb => 'Orbe';
 
   @override
   String get toolMotionScreenRecorderHint =>
-      'To save a video, start your phone\'s screen recorder, then tap Play clean.';
+      'Pour enregistrer une vidéo, lancez l\'enregistreur d\'écran de votre téléphone, puis appuyez sur Lecture propre.';
 
   @override
-  String get toolMotionBackToStart => 'Back to start';
+  String get toolMotionBackToStart => 'Revenir au début';
 
   @override
   String get toolMotionTheCompilerReturnedNothing =>
-      'The compiler returned nothing.';
+      'Le compilateur n\'a rien retourné.';
 
   @override
   String get toolMotionTheCompilerReturnedNoVideoSpec =>
-      'The compiler returned no video spec.';
+      'Le compilateur n\'a retourné aucune spécification vidéo.';
 
   @override
-  String get toolMotionYourCaption => 'Your caption';
+  String get toolMotionYourCaption => 'Votre légende';
 
   @override
   String get toolMotionMotionStudio => 'Motion Studio';
 
   @override
-  String get toolMotionMotionScript => 'Motion script';
+  String get toolMotionMotionScript => 'Script de mouvement';
 
   @override
-  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enter compiles';
+  String get toolMotionCtrlEnterCompiles => 'Ctrl+Entrée compile';
 
   @override
-  String get toolMotionCompile => 'Compile';
+  String get toolMotionCompile => 'Compiler';
 
   @override
-  String get toolMotionScriptCheatSheet => 'Script cheat-sheet';
+  String get toolMotionScriptCheatSheet => 'Mémo de script';
 
   @override
   String get toolMotionCompileTheScriptToPreviewIt =>
-      'Compile the script to preview it.';
+      'Compilez le script pour l\'apercevoir.';
 
   @override
   String get toolMotionPreviewRecordingPlanetsAreButtonsThatAddTool =>
-      'Preview, recording. Planets are buttons that add tooltips.';
+      'Aperçu, enregistrement. Les planètes sont des boutons qui ajoutent des infobulles.';
 
   @override
-  String get toolMotionVideoPreview => 'Video preview';
+  String get toolMotionVideoPreview => 'Aperçu vidéo';
 
   @override
   String get toolMotionPause => 'Pause';
 
   @override
-  String get toolMotionPlay => 'Play';
+  String get toolMotionPlay => 'Lecture';
 
   @override
-  String get toolMotionLoopOn => 'Loop on';
+  String get toolMotionLoopOn => 'Boucle activée';
 
   @override
-  String get toolMotionLoopOff => 'Loop off';
+  String get toolMotionLoopOff => 'Boucle désactivée';
 
   @override
-  String get toolMotionStopRecording => 'Stop recording';
+  String get toolMotionStopRecording => 'Arrêter l\'enregistrement';
 
   @override
-  String get toolMotionRecord => 'Record';
+  String get toolMotionRecord => 'Enregistrer';
 
   @override
-  String get toolMotionCaptionAtNow => 'Caption at now';
+  String get toolMotionCaptionAtNow => 'Légende maintenant';
 
   @override
   String get toolMotionTapPlanetsOnThePreviewToAddTooltipsAtTheCurr =>
-      'Tap planets on the preview to add tooltips at the current time.';
+      'Appuyez sur les planètes dans l\'aperçu pour ajouter des info-bulles à l\'heure actuelle.';
 
   @override
   String get toolMotionRecordPlaysFromTheStartEachPlanetYouTapAddsA =>
-      'Record plays from the start; each planet you tap adds a 3-second tooltip.';
+      'L\'enregistrement se lit depuis le début ; chaque planète sur laquelle vous appuyez ajoute une info-bulle de 3 secondes.';
 
   @override
   String get toolMotionFactsRecordedTooltipsShow =>
-      'Facts recorded tooltips show';
+      'Faits enregistrés, les info-bulles s\'affichent';
 
   @override
-  String get toolMotionCustomTextOptional => 'Custom text (optional)';
+  String get toolMotionCustomTextOptional => 'Texte personnalisé (facultatif)';
 
   @override
   String get toolMotionUsedInsteadOfTheFactsAboveAndForCaptions =>
-      'Used instead of the facts above, and for captions';
+      'Utilisé à la place des faits ci-dessus, et pour les légendes';
 
   @override
-  String get toolMotionPlayClean => 'Play clean';
+  String get toolMotionPlayClean => 'Lecture propre';
 
   @override
-  String get toolMotionExporting => 'Exporting…';
+  String get toolMotionExporting => 'Exportation…';
 
   @override
-  String get toolMotionExportVideo => 'Export video';
+  String get toolMotionExportVideo => 'Exporter la vidéo';
 
   @override
   String get toolMotionCleanPlaybackStartsIn3TapAnywhereToExit =>
-      'Clean playback starts in 3. Tap anywhere to exit.';
+      'Lecture propre dans 3. Appuyez n\'importe où pour quitter.';
 
   @override
-  String get toolMotionCleanPlaybackTapToExit => 'Clean playback. Tap to exit.';
+  String get toolMotionCleanPlaybackTapToExit =>
+      'Lecture propre. Appuyez pour quitter.';
 
   @override
   String toolConsoleSyntaxValid(Object steps) {
-    return 'Syntax valid • Est. steps: $steps';
+    return 'Syntaxe valide • Étapes estimées : $steps';
   }
 
   @override
@@ -12887,84 +13129,85 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count diagnostic(s)',
+      other: '$count diagnostics',
+      one: '$count diagnostic',
     );
-    return '$_temp0 • Est. steps: $steps';
+    return '$_temp0 • Étapes estimées : $steps';
   }
 
   @override
   String toolConsoleFlightRecorder(Object count) {
-    return 'Flight Recorder ($count)';
+    return 'Enregistreur de vol ($count)';
   }
 
   @override
-  String get toolConsoleDeveloperConsole => 'Developer Console';
+  String get toolConsoleDeveloperConsole => 'Console développeur';
 
   @override
   String get toolConsoleDeveloperOptionsRequired =>
-      'Developer Options Required';
+      'Options développeur requises';
 
   @override
   String get toolConsoleEnableDeveloperOptionsInThemesAccessibilityA =>
-      'Enable Developer Options in Themes & Accessibility -> Advanced to unlock Aphelion Intent Bus Debugging and PARABOLA PowerGlove Studio.';
+      'Activez les Options développeur dans Thèmes & Accessibilité -> Avancé pour débloquer le débogage du bus d\'intention Aphelion et PARABOLA PowerGlove Studio.';
 
   @override
   String get toolConsoleAphelionDeveloperConsole =>
-      'Aphelion Developer Console';
+      'Console développeur Aphelion';
 
   @override
-  String get toolConsoleLanguageGuide => 'Language Guide';
+  String get toolConsoleLanguageGuide => 'Guide linguistique';
 
   @override
-  String get toolConsoleIntentBusDebug => 'Intent Bus & Debug';
+  String get toolConsoleIntentBusDebug => 'Bus d\'intention & Débogage';
 
   @override
-  String get toolConsoleConnectedApheliond => 'Connected: apheliond';
+  String get toolConsoleConnectedApheliond => 'Connecté : apheliond';
 
   @override
-  String get toolConsoleInProcessFfi => 'In-Process FFI';
+  String get toolConsoleInProcessFfi => 'FFI intégré';
 
   @override
-  String get toolConsoleRefreshDiagnostics => 'Refresh Diagnostics';
+  String get toolConsoleRefreshDiagnostics => 'Actualiser les diagnostics';
 
   @override
   String get toolConsoleAphelionIntentExpressionOrJsonCommand =>
-      'Aphelion Intent Expression or JSON Command';
+      'Expression d\'intention Aphelion ou commande JSON';
 
   @override
-  String get toolConsoleExecuteIntent => 'Execute Intent';
+  String get toolConsoleExecuteIntent => 'Exécuter l\'intention';
 
   @override
-  String get toolConsoleRuntimeMetrics => 'Runtime Metrics';
+  String get toolConsoleRuntimeMetrics => 'Métriques d\'exécution';
 
   @override
-  String get toolConsoleClearRecorder => 'Clear Recorder';
+  String get toolConsoleClearRecorder => 'Effacer l\'enregistreur';
 
   @override
-  String get toolConsoleLoadRecipeExample => 'Load Recipe Example';
+  String get toolConsoleLoadRecipeExample => 'Charger un exemple de recette';
 
   @override
   String get toolConsoleQuickSyntaxTokensMobileFriendly =>
-      'Quick Syntax Tokens (Mobile-Friendly)';
+      'Jetons de syntaxe rapide (adapté mobile)';
 
   @override
-  String get toolConsoleTargetCasePcalcJson => 'Target Case (.pcalc.json)';
+  String get toolConsoleTargetCasePcalcJson => 'Cible (.pcalc.json)';
 
   @override
   String get toolConsoleCreateNewCaseAutomatically =>
-      'Create New Case Automatically';
+      'Créer un nouveau cas automatiquement';
 
   @override
-  String get toolConsoleTitleOpt => 'Title (opt)';
+  String get toolConsoleTitleOpt => 'Titre (facultatif)';
 
   @override
-  String get toolConsoleDryRunPreview => 'Dry Run Preview';
+  String get toolConsoleDryRunPreview => 'Aperçu à blanc';
 
   @override
-  String get toolConsoleCalculating => 'Calculating...';
+  String get toolConsoleCalculating => 'Calcul en cours…';
 
   @override
-  String get toolConsoleRunOpenInCase => 'Run & Open in Case';
+  String get toolConsoleRunOpenInCase => 'Exécuter et ouvrir dans le cas';
 
   @override
   String chartKarakaSentence(
@@ -12973,16 +13216,16 @@ class AppLocalizationsFr extends AppLocalizations {
     String code,
     String meaning,
   ) {
-    return '$body is the $karaka ($code): $meaning';
+    return '$body est le $karaka ($code) : $meaning';
   }
 
   @override
   String get setBkLanBlurb =>
-      'Pair any number of devices with PARABOLA installed — phones, tablets, desktops and servers — over local WebSocket for remote chart open and two-way Vault sync. Coming next: live collaboration and integrated content creation across paired devices.';
+      'Associez autant d\'appareils que vous le souhaitez avec PARABOLA installé — téléphones, tablettes, ordinateurs et serveurs — via WebSocket local pour ouvrir des cartes à distance et synchroniser le Vault dans les deux sens. À venir : collaboration en direct et création de contenu intégrée entre appareils appairés.';
 
   @override
   String setApCustomDerived(String name) {
-    return 'Custom theme derived from $name';
+    return 'Thème personnalisé dérivé de $name';
   }
 
   @override
@@ -12992,212 +13235,214 @@ class AppLocalizationsFr extends AppLocalizations {
     String degree,
     String sign,
   ) {
-    return '$body stations $direction at $degree° $sign';
+    return '$body stationne $direction à $degree° $sign';
   }
 
   @override
   String astroEventIngress(String body, String sign) {
-    return '$body enters $sign';
+    return '$body entre dans $sign';
   }
 
   @override
   String astroEventIngressRx(String body, String sign) {
-    return '$body enters $sign (retrograde)';
+    return '$body entre dans $sign (rétrograde)';
   }
 
   @override
   String astroEventNewMoon(String sign) {
-    return 'New Moon in $sign';
+    return 'Nouvelle Lune en $sign';
   }
 
   @override
   String astroEventFullMoon(String sign) {
-    return 'Full Moon in $sign';
+    return 'Pleine Lune en $sign';
   }
 
   @override
   String astroEventStationDirection(String direction) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
+      'retrograde': 'rétrograde',
       'other': 'direct',
     });
     return '$_temp0';
   }
 
   @override
-  String get adsHidePlacement => 'Hide this placement';
+  String get adsHidePlacement => 'Masquer ce placement';
 
   @override
-  String get adsHideForNow => 'Hide for now';
+  String get adsHideForNow => 'Masquer pour l\'instant';
 
   @override
-  String get adsTurnOffPlacements => 'Turn off sponsor placements';
+  String get adsTurnOffPlacements => 'Désactiver les placements sponsorisés';
 
   @override
   String get adsPlacementsTurnedOff =>
-      'Sponsor placements are off. You can turn them back on in Support PARABOLA.';
+      'Les placements sponsorisés sont désactivés. Vous pouvez les réactiver dans Soutenir PARABOLA.';
 
   @override
-  String get adsShowPlacementsTitle => 'Show sponsor placements';
+  String get adsShowPlacementsTitle => 'Afficher les placements sponsorisés';
 
   @override
   String get adsShowPlacementsSubtitle =>
-      'Off unless you turn it on. When off, no ad network is contacted.';
+      'Désactivé sauf si vous l\'activez. Lorsqu\'il est désactivé, aucun réseau publicitaire n\'est contacté.';
 
   @override
-  String get photoAdd => 'Add photo';
+  String get photoAdd => 'Ajouter une photo';
 
   @override
-  String get photoChange => 'Change photo';
+  String get photoChange => 'Changer la photo';
 
   @override
-  String get photoEditDescription => 'Edit description';
+  String get photoEditDescription => 'Modifier la description';
 
   @override
-  String get photoRemove => 'Remove photo';
+  String get photoRemove => 'Supprimer la photo';
 
   @override
   String photoOf(String label) {
-    return 'Photo of $label';
+    return 'Photo de $label';
   }
 
   @override
-  String get photoLocked => 'Photo locked';
+  String get photoLocked => 'Photo verrouillée';
 
   @override
   String photoOptionsFor(String label) {
-    return 'Photo options for $label';
+    return 'Options de photo pour $label';
   }
 
   @override
-  String get photoDescribeTitle => 'Describe this photo';
+  String get photoDescribeTitle => 'Décrire cette photo';
 
   @override
-  String get photoDescribeLabel => 'Description for screen readers';
+  String get photoDescribeLabel => 'Description pour lecteurs d\'écran';
 
   @override
   String get photoDescribeHint =>
-      'What would someone see? For example: Ada smiling on a beach at sunset.';
+      'Que verrait quelqu\'un ? Par exemple : Ada souriant sur une plage au coucher du soleil.';
 
   @override
   String photoAddedFor(String label) {
-    return 'Photo added for $label';
+    return 'Photo ajoutée pour $label';
   }
 
   @override
-  String get photoDescriptionUpdated => 'Photo description updated';
+  String get photoDescriptionUpdated => 'Description de la photo mise à jour';
 
   @override
-  String get photoRemoved => 'Photo removed';
+  String get photoRemoved => 'Photo supprimée';
 
   @override
   String photoFailed(String error) {
-    return 'Couldn\'t update the photo: $error';
+    return 'Impossible de mettre à jour la photo : $error';
   }
 
   @override
   String get numerologyUnlockBlurb =>
-      'An optional lens adds Pythagorean and Indian number meanings: a Life Path, a birthday number and, if you type a name, a name number, on a small card in the chart view, plus articles on each number. Numerology is a symbolic practice, not a predictive one, and you will be asked to read a short note before it turns on.';
+      'Un objectif optionnel ajoute les significations pythagoriciennes et indiennes des nombres : un Chemin de vie, un nombre d\'anniversaire et, si vous saisissez un nom, un nombre de nom, sur une petite carte dans la vue du thème, plus des articles sur chaque nombre. La numérologie est une pratique symbolique, non prédictive, et vous devrez lire une courte note avant son activation.';
 
   @override
-  String get numerologyUnlockTurnOn => 'Turn on the Numerology lens';
+  String get numerologyUnlockTurnOn => 'Activer l\'objectif Numérologie';
 
   @override
-  String get numerologyUnlockTurnOff => 'Turn off the Numerology lens';
+  String get numerologyUnlockTurnOff => 'Désactiver l\'objectif Numérologie';
 
   @override
-  String get numerologyUnlockOnMessage => 'The Numerology lens is on.';
+  String get numerologyUnlockOnMessage => 'L\'objectif Numérologie est activé.';
 
   @override
-  String get numerologyUnlockOffMessage => 'The Numerology lens is off.';
+  String get numerologyUnlockOffMessage =>
+      'L\'objectif Numérologie est désactivé.';
 
   @override
-  String get numerologyDisclaimerTitle => 'Before you turn on numerology';
+  String get numerologyDisclaimerTitle => 'Avant d\'activer la numérologie';
 
   @override
   String get numerologyDisclaimerBody =>
-      'Numbers are everywhere: dates, times, prices, number plates. If you look for patterns among them you will always find some. That is how attention works, not a sign that the numbers mean something.\n\nNumerology is a symbolic, cultural practice with a long history. It is not a science and it cannot predict anything.\n\nPlease don\'t make decisions about your health, money, relationships or safety from numbers alone.\n\nIf numbers start to feel like they are sending you messages, or you notice you keep checking them and find it hard to stop, step away from them for a while and talk to someone you trust or to a professional.';
+      'Les nombres sont partout : dates, heures, prix, plaques d\'immatriculation. Si vous cherchez des motifs parmi eux, vous en trouverez toujours. C\'est ainsi que fonctionne l\'attention, pas un signe que les nombres signifient quelque chose.\n\nLa numérologie est une pratique symbolique et culturelle avec une longue histoire. Ce n\'est pas une science et elle ne peut rien prédire.\n\nNe prenez pas de décisions concernant votre santé, votre argent, vos relations ou votre sécurité uniquement à partir des nombres.\n\nSi les nombres commencent à vous sembler envoyer des messages, ou si vous remarquez que vous les vérifiez sans cesse et avez du mal à vous arrêter, éloignez-vous d\'eux un moment et parlez-en à quelqu\'un en qui vous avez confiance ou à un professionnel.';
 
   @override
-  String get numerologyDisclaimerAccept => 'I understand';
+  String get numerologyDisclaimerAccept => 'J\'ai compris';
 
   @override
-  String get numerologyDisclaimerCancel => 'Cancel';
+  String get numerologyDisclaimerCancel => 'Annuler';
 
   @override
-  String get numerologyDisclaimerClose => 'Close';
+  String get numerologyDisclaimerClose => 'Fermer';
 
   @override
   String get numerologyReminder =>
-      'Symbolic, not predictive. Don\'t decide anything from numbers alone.';
+      'Symbolique, non prédictive. Ne décidez rien uniquement à partir des nombres.';
 
   @override
-  String get numerologyReminderOpen => 'Read the full note';
+  String get numerologyReminderOpen => 'Lire la note complète';
 
   @override
-  String get numerologyCardTitle => 'Numerology';
+  String get numerologyCardTitle => 'Numérologie';
 
   @override
-  String get numerologyCardBadge => 'ADJACENT SYSTEM';
+  String get numerologyCardBadge => 'SYSTÈME ADJACENT';
 
   @override
-  String get numerologyTraditionWestern => 'Western';
+  String get numerologyTraditionWestern => 'Occidentale';
 
   @override
-  String get numerologyTraditionHindu => 'Hindu';
+  String get numerologyTraditionHindu => 'Hindoue';
 
   @override
-  String get numerologyTraditionSemantic => 'Numerology tradition';
+  String get numerologyTraditionSemantic => 'Tradition de numérologie';
 
   @override
-  String get numerologyNameLabel => 'Name (optional)';
+  String get numerologyNameLabel => 'Nom (facultatif)';
 
   @override
-  String get numerologyNameHint => 'Type a name to add a name number';
+  String get numerologyNameHint =>
+      'Saisissez un nom pour ajouter un nombre nominal';
 
   @override
-  String get numerologyCompute => 'Compute';
+  String get numerologyCompute => 'Calculer';
 
   @override
-  String get numerologyRecompute => 'Recompute';
+  String get numerologyRecompute => 'Recalculer';
 
   @override
-  String get numerologySave => 'Save to chart';
+  String get numerologySave => 'Enregistrer dans le thème';
 
   @override
-  String get numerologyRemove => 'Remove from chart';
+  String get numerologyRemove => 'Retirer du thème';
 
   @override
-  String get numerologySavedMessage => 'Numerology saved with this chart.';
+  String get numerologySavedMessage => 'Numérologie enregistrée avec ce thème.';
 
   @override
-  String get numerologyRemovedMessage => 'Numerology removed from this chart.';
+  String get numerologyRemovedMessage => 'Numérologie retirée de ce thème.';
 
   @override
-  String get numerologyStoredNote => 'Saved with this chart.';
+  String get numerologyStoredNote => 'Enregistré avec ce thème.';
 
   @override
   String get numerologyAdHocNote =>
-      'This chart is not in a case, so the numbers can\'t be saved with it.';
+      'Ce thème n\'est pas dans un dossier, les nombres ne peuvent donc pas être enregistrés avec.';
 
   @override
-  String get numerologyLifePath => 'Life Path';
+  String get numerologyLifePath => 'Chemin de vie';
 
   @override
-  String get numerologyBirthday => 'Birthday number';
+  String get numerologyBirthday => 'Nombre de naissance';
 
   @override
-  String get numerologyNameNumber => 'Name number';
+  String get numerologyNameNumber => 'Nombre nominal';
 
   @override
-  String get numerologyMulank => 'Mulank (birth-day number)';
+  String get numerologyMulank => 'Mulank (nombre du jour de naissance)';
 
   @override
-  String get numerologyBhagyank => 'Bhagyank (destiny number)';
+  String get numerologyBhagyank => 'Bhagyank (nombre de destinée)';
 
   @override
   String numerologyRowSemantic(String label, int number, String meaning) {
-    return '$label $number: $meaning';
+    return '$label $number : $meaning';
   }
 
   @override
@@ -13207,89 +13452,89 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get numerologyNeedsExactDate =>
-      'Numerology needs a full birth date. This chart records only part of it, so no numbers are shown rather than a guess.';
+      'La numérologie nécessite une date de naissance complète. Ce thème n\'en enregistre qu\'une partie, donc aucun nombre n\'est affiché plutôt qu\'une estimation.';
 
   @override
   String get numerologyNameNoLetters =>
-      'That name has no letters from A to Z to count, so there is no name number for it.';
+      'Ce nom ne contient aucune lettre de A à Z à compter, il n\'a donc pas de nombre nominal.';
 
   @override
   String numerologyFailed(String reason) {
-    return 'Couldn\'t compute: $reason';
+    return 'Impossible de calculer : $reason';
   }
 
   @override
-  String get photoShareIncludeInFile => 'Include photos in the file';
+  String get photoShareIncludeInFile => 'Inclure les photos dans le fichier';
 
   @override
   String get photoShareIncludeHint =>
-      'Photos travel in the shared file, AirDrop and Quick Share, not in the QR code.';
+      'Les photos voyagent dans le fichier partagé, AirDrop et Quick Share, et non dans le code QR.';
 
   @override
-  String get adsOptInTitle => 'Show sponsor placements?';
+  String get adsOptInTitle => 'Afficher les emplacements sponsorisés ?';
 
   @override
   String get adsOptInBody =>
-      'This copy of PARABOLA can show small sponsor placements. They stay off unless you turn them on, and you can change this at any time in Support PARABOLA. Every feature works the same either way.';
+      'Cette copie de PARABOLA peut afficher de petits emplacements sponsorisés. Ils restent désactivés sauf si vous les activez, et vous pouvez modifier ce choix à tout moment dans Support PARABOLA. Toutes les fonctionnalités fonctionnent de la même manière dans les deux cas.';
 
   @override
   String get adsOptInMobileData =>
-      'If you say yes, ads come from Google AdMob. Google\'s consent form asks for your choice first where the law requires it, and AdMob may collect device identifiers and ad interactions. Nothing from your charts or vault is ever shared.';
+      'Si vous dites oui, les publicités proviennent de Google AdMob. Le formulaire de consentement de Google demande votre choix en premier là où la loi l\'exige, et AdMob peut collecter des identifiants d\'appareil et des interactions publicitaires. Rien de vos thèmes ou de votre coffre n\'est jamais partagé.';
 
   @override
   String get adsOptInDesktopData =>
-      'If you say yes, ads come from Flutter Ads (Voyant Networks), which receives a random ID made only for this app, your platform, your device type and the app\'s name. No cross-app tracking, and nothing from your charts or vault is ever shared.';
+      'Si vous dites oui, les publicités proviennent de Flutter Ads (Voyant Networks), qui reçoit un identifiant aléatoire créé uniquement pour cette application, votre plateforme, votre type d\'appareil et le nom de l\'application. Aucun suivi inter-applications, et rien de vos thèmes ou de votre coffre n\'est jamais partagé.';
 
   @override
   String get adsOptInHouseData =>
-      'On this platform the only placement is a card from the Department, which loads nothing from the internet.';
+      'Sur cette plateforme, le seul emplacement est une carte du Département, qui ne charge rien depuis Internet.';
 
   @override
   String get adsOptInNoData =>
-      'If you say no, no ad code runs and nothing is sent to any ad network.';
+      'Si vous dites non, aucun code publicitaire ne s\'exécute et rien n\'est envoyé à aucun réseau publicitaire.';
 
   @override
-  String get adsOptInDecline => 'Keep off';
+  String get adsOptInDecline => 'Maintenir désactivé';
 
   @override
-  String get adsOptInAccept => 'Turn on';
+  String get adsOptInAccept => 'Activer';
 
   @override
   String get adsOptInAccepted =>
-      'Sponsor placements are on. You can turn them off at any time in Support PARABOLA.';
+      'Les emplacements sponsorisés sont activés. Vous pouvez les désactiver à tout moment dans Support PARABOLA.';
 
   @override
-  String get adsWhyAdsTitle => 'Why ads?';
+  String get adsWhyAdsTitle => 'Pourquoi des publicités ?';
 
   @override
-  String get adsWhyAdsSubtitle => 'Opens deptoftheunseen.science';
+  String get adsWhyAdsSubtitle => 'Ouvre deptoftheunseen.science';
 
   @override
-  String get calAddToCalendar => 'Add to calendar';
+  String get calAddToCalendar => 'Ajouter au calendrier';
 
   @override
-  String get calTransitsMenu => 'Transits to calendar';
+  String get calTransitsMenu => 'Transits vers le calendrier';
 
   @override
   String calTransitsTitle(String name) {
-    return 'Transits to $name';
+    return 'Transits à $name';
   }
 
   @override
   String get calTransitsSubtitle =>
-      'Every exact transit from the Sun to Pluto to this chart over twelve months. Choose one to add it to your calendar.';
+      'Chaque transit exact du Soleil à Pluton sur ce thème sur douze mois. Choisissez-en un pour l\'ajouter à votre calendrier.';
 
   @override
   String calFrom(String date) {
-    return 'From $date';
+    return 'Du $date';
   }
 
   @override
-  String get calNoTransits => 'No exact transits in these twelve months.';
+  String get calNoTransits => 'Aucun transit exact ces douze mois.';
 
   @override
   String calLoadFailed(String reason) {
-    return 'Couldn\'t find transits: $reason';
+    return 'Impossible de trouver les transits : $reason';
   }
 
   @override
@@ -13299,26 +13544,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String calTransitDescription(String transit, String name) {
-    return '$transit for $name, exact at this time.';
+    return '$transit pour $name, exact à ce moment.';
   }
 
   @override
-  String get calOpened => 'Opened in your calendar. Save it there to keep it.';
+  String get calOpened =>
+      'Ouvert dans votre calendrier. Enregistrez-le pour le conserver.';
 
   @override
-  String get calNotOpened => 'Couldn\'t open a calendar app.';
+  String get calNotOpened =>
+      'Impossible d\'ouvrir une application de calendrier.';
 
   @override
-  String get calElectionPick => 'Choose a window to add';
+  String get calElectionPick => 'Choisissez une fenêtre à ajouter';
 
   @override
   String calElectionScore(String score, String grade) {
-    return 'Score $score · grade $grade';
+    return 'Score $score · note $grade';
   }
 
   @override
   String calElectionEventTitle(String category) {
-    return 'Election: $category';
+    return 'Élection : $category';
   }
 
   @override
@@ -13328,20 +13575,20 @@ class AppLocalizationsFr extends AppLocalizations {
     String moon,
     String phase,
   ) {
-    return 'Day ruler $day · hour ruler $hour · Moon in $moon, $phase';
+    return 'Maître du jour $day · maître de l\'heure $hour · Lune en $moon, $phase';
   }
 
   @override
-  String get sourcesReadButton => 'Read traditional sources';
+  String get sourcesReadButton => 'Lire les sources traditionnelles';
 
   @override
   String sourcesButtonSemantics(String topic, int passages, int books) {
-    return 'Read traditional sources about $topic: $passages passages in $books bundled books';
+    return 'Lire les sources traditionnelles sur $topic : $passages passages dans $books livres inclus';
   }
 
   @override
   String sourcesPickerTitle(String topic) {
-    return 'Read about $topic in';
+    return 'Lire sur $topic dans';
   }
 
   @override
@@ -13362,12 +13609,12 @@ class AppLocalizationsFr extends AppLocalizations {
     int count,
     String topic,
   ) {
-    return '$title, $author: $count passages about $topic';
+    return '$title, $author : $count passages sur $topic';
   }
 
   @override
   String sourcesPassageOf(int index, int total, String topic) {
-    return 'Passage $index of $total about $topic';
+    return 'Passage $index sur $total sur $topic';
   }
 
   @override
@@ -13378,217 +13625,221 @@ class AppLocalizationsFr extends AppLocalizations {
     String book,
     String location,
   ) {
-    return 'Passage $index of $total about $topic, $book, $location';
+    return 'Passage $index sur $total sur $topic, $book, $location';
   }
 
   @override
-  String get sourcesPrevPassage => 'Previous passage';
+  String get sourcesPrevPassage => 'Passage précédent';
 
   @override
-  String get sourcesNextPassage => 'Next passage';
+  String get sourcesNextPassage => 'Passage suivant';
 
   @override
   String sourcesMoreInBook(String topic) {
-    return 'More about $topic in this book';
+    return 'Plus sur $topic dans ce livre';
   }
 
   @override
   String get sourcesRankedNote =>
-      'Ranked by how much each passage says about the topic; chapter headings that name it count most.';
+      'Classés selon la place qu\'occupe le sujet dans chaque passage ; les titres de chapitre qui le nomment comptent le plus.';
 
   @override
   String sourcesOpenFailed(String title) {
-    return 'Couldn\'t open $title';
+    return 'Impossible d\'ouvrir $title';
   }
 
   @override
-  String get shellSetConnectionsHeader => 'CONNECTIONS & SHARING';
+  String get shellSetConnectionsHeader => 'CONNEXIONS ET PARTAGE';
 
   @override
-  String get connSheetTitle => 'Connections & Sharing';
+  String get connSheetTitle => 'Connexions et partage';
 
   @override
-  String get connToolsSub => 'Share, cast and pair devices in one place';
+  String get connToolsSub =>
+      'Partagez, projetez et associez des appareils au même endroit';
 
   @override
-  String get connShareTitle => 'Share';
+  String get connShareTitle => 'Partager';
 
   @override
   String get connShareSub =>
-      'Share your profile from Home, or the chart or case you have open';
+      'Partagez votre profil depuis l\'accueil, ou le thème ou le dossier ouvert';
 
   @override
-  String get connCastSub => 'Send the chart to a TV or wide display';
+  String get connCastSub =>
+      'Envoyez le thème sur un téléviseur ou un grand écran';
 
   @override
-  String get shellSetAutoReconnect => 'Reconnect Paired Devices Automatically';
+  String get shellSetAutoReconnect =>
+      'Reconnecter automatiquement les appareils associés';
 
   @override
   String get shellSetAutoReconnectSub =>
-      'Retry a silent authenticated connection when a paired device comes back online; no new pairing code';
+      'Réessayer une connexion authentifiée silencieuse lorsqu\'un appareil associé revient en ligne ; aucun nouveau code d\'appairage';
 
   @override
-  String get connManagePeers => 'Manage Paired Devices';
+  String get connManagePeers => 'Gérer les appareils associés';
 
   @override
   String get connManagePeersSub =>
-      'See paired devices, permissions and sync addresses';
+      'Voir les appareils associés, les autorisations et les adresses de synchronisation';
 
   @override
-  String get connOpenSettings => 'Connection Settings';
+  String get connOpenSettings => 'Réglages de connexion';
 
   @override
   String get connOpenSettingsSub =>
-      'Choose which share, cast and pairing controls appear';
+      'Choisir les contrôles de partage, de projection et d\'appairage affichés';
 
   @override
   String get connAllHidden =>
-      'Share, cast and LAN sync are all hidden. Turn one back on in Settings.';
+      'Le partage, la projection et la synchronisation LAN sont tous masqués. Réactivez-en un dans les réglages.';
 
   @override
   String connPeersPaired(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count paired devices',
-      one: '1 paired device',
-      zero: 'No paired devices',
+      other: '$count appareils associés',
+      one: '1 appareil associé',
+      zero: 'Aucun appareil associé',
     );
     return '$_temp0';
   }
 
   @override
-  String get printAction => 'Print';
+  String get printAction => 'Imprimer';
 
   @override
-  String get printTitle => 'Print preview';
+  String get printTitle => 'Aperçu avant impression';
 
   @override
   String get printNothingHere =>
-      'There is nothing to print on this screen yet.';
+      'Il n\'y a rien à imprimer sur cet écran pour le moment.';
 
   @override
-  String get printPreparing => 'Preparing pages…';
+  String get printPreparing => 'Préparation des pages…';
 
   @override
   String printFailed(String error) {
-    return 'Could not prepare the document: $error';
+    return 'Impossible de préparer le document : $error';
   }
 
   @override
   String printFooter(String date, int page, int pages) {
-    return 'PARABOLA · $date · Page $page of $pages';
+    return 'PARABOLA · $date · Page $page sur $pages';
   }
 
   @override
   String printPageOf(int page, int pages) {
-    return 'Page $page of $pages';
+    return 'Page $page sur $pages';
   }
 
   @override
   String printPreparingPages(int done, int total) {
-    return 'Preparing page $done of $total';
+    return 'Préparation de la page $done sur $total';
   }
 
   @override
   String get printOpenedInViewer =>
-      'Opened in your PDF viewer. Print from there.';
+      'Ouvert dans votre visionneuse PDF. Imprimez depuis là.';
 
   @override
   String get printUnavailable =>
-      'This device has no way to print. Save the PDF instead.';
+      'Cet appareil ne peut pas imprimer. Enregistrez le PDF à la place.';
 
   @override
   String printSaved(String path) {
-    return 'Saved to $path';
+    return 'Enregistré dans $path';
   }
 
   @override
-  String get printSavePdf => 'Save as PDF';
+  String get printSavePdf => 'Enregistrer au format PDF';
 
   @override
-  String get printPaper => 'Paper';
+  String get printPaper => 'Papier';
 
   @override
   String get printPortrait => 'Portrait';
 
   @override
-  String get printLandscape => 'Landscape';
+  String get printLandscape => 'Paysage';
 
   @override
-  String get printBlackAndWhite => 'Black and white';
+  String get printBlackAndWhite => 'Noir et blanc';
 
   @override
-  String get printInclude => 'Include';
+  String get printInclude => 'Inclure';
 
   @override
-  String get printNothingIncluded => 'Choose at least one part to print.';
+  String get printNothingIncluded =>
+      'Choisissez au moins une partie à imprimer.';
 
   @override
-  String get printScreenPicture => 'Picture of the screen';
+  String get printScreenPicture => 'Capture d\'écran';
 
   @override
-  String get printSecChart => 'Chart';
+  String get printSecChart => 'Carte du ciel';
 
   @override
-  String get printSecBirth => 'Birth data';
+  String get printSecBirth => 'Données de naissance';
 
   @override
   String get printSecPositions => 'Positions';
 
   @override
-  String get printSecMap => 'Map';
+  String get printSecMap => 'Carte';
 
   @override
-  String get printSecFamily => 'Family tree';
+  String get printSecFamily => 'Arbre généalogique';
 
   @override
-  String get printSecPeople => 'People';
+  String get printSecPeople => 'Personnes';
 
   @override
-  String get printMajorPeriods => 'Major periods';
+  String get printMajorPeriods => 'Périodes majeures';
 
   @override
-  String get printSubPeriods => 'Sub-periods';
+  String get printSubPeriods => 'Sous-périodes';
 
   @override
-  String get printResults => 'Results';
+  String get printResults => 'Résultats';
 
   @override
   String get printScript => 'Script';
 
   @override
-  String get printCalculation => 'Calculation';
+  String get printCalculation => 'Calcul';
 
   @override
-  String get printRun => 'Calculated';
+  String get printRun => 'Calculé';
 
   @override
-  String get printHits => 'Hits';
+  String get printHits => 'Résultats';
 
   @override
   String get printDate => 'Date';
 
   @override
-  String get printTime => 'Time';
+  String get printTime => 'Heure';
 
   @override
-  String get printPlace => 'Place';
+  String get printPlace => 'Lieu';
 
   @override
-  String get printCoordinates => 'Coordinates';
+  String get printCoordinates => 'Coordonnées';
 
   @override
-  String get printUniversalTime => 'Universal time';
+  String get printUniversalTime => 'Temps universel';
 
   @override
-  String get printHouseSystem => 'House system';
+  String get printHouseSystem => 'Système de maisons';
 
   @override
-  String get printSystem => 'System';
+  String get printSystem => 'Système';
 
   @override
-  String get printZodiac => 'Zodiac';
+  String get printZodiac => 'Zodiaque';
 
   @override
   String get printAyanamsa => 'Ayanamsa';
@@ -13597,46 +13848,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get printNakshatra => 'Nakshatra';
 
   @override
-  String get printNakshatraLord => 'Nakshatra lord';
+  String get printNakshatraLord => 'Seigneur du Nakshatra';
 
   @override
-  String get printBirthBalance => 'Balance at birth';
+  String get printBirthBalance => 'Balance à la naissance';
 
   @override
-  String get printNow => 'now';
+  String get printNow => 'maintenant';
 
   @override
   String get printColPosition => 'Position';
 
   @override
-  String get printColMotion => 'Motion';
+  String get printColMotion => 'Mouvement';
 
   @override
-  String get printColDeclination => 'Declination';
+  String get printColDeclination => 'Déclinaison';
 
   @override
-  String get printColCusp => 'Cusp';
+  String get printColCusp => 'Cuspide';
 
   @override
-  String get printColFormula => 'Formula';
+  String get printColFormula => 'Formule';
 
   @override
-  String get printColLevel => 'Level';
+  String get printColLevel => 'Niveau';
 
   @override
   String get printColNotes => 'Notes';
 
   @override
-  String get printColPeriod => 'Period';
+  String get printColPeriod => 'Période';
 
   @override
-  String get printColYears => 'Years';
+  String get printColYears => 'Années';
 
   @override
   String get printColAngle => 'Angle';
 
   @override
-  String get printColCountry => 'Country';
+  String get printColCountry => 'Pays';
 
   @override
   String get printColDistance => 'Distance';
@@ -13645,14 +13896,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get printColLatitude => 'Latitude';
 
   @override
-  String get printColNear => 'Near';
+  String get printColNear => 'Près';
 
   @override
-  String get printColDetails => 'Details';
+  String get printColDetails => 'Détails';
 
   @override
   String printDegPerDay(String speed) {
-    return '$speed°/day';
+    return '$speed°/jour';
   }
 
   @override
@@ -13661,233 +13912,234 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get printOutOfBounds => 'out of bounds';
+  String get printOutOfBounds => 'hors limites';
 
   @override
-  String get printZrPeak => 'peak';
+  String get printZrPeak => 'sommet';
 
   @override
-  String get printZrPrePeak => 'before the peak';
+  String get printZrPrePeak => 'avant le sommet';
 
   @override
-  String get printZrPostPeak => 'after the peak';
+  String get printZrPostPeak => 'après le sommet';
 
   @override
-  String get printZrForeshadowing => 'foreshadowing';
+  String get printZrForeshadowing => 'prémonition';
 
   @override
-  String get printZrLoosing => 'loosing of the bond';
+  String get printZrLoosing => 'déliaison';
 
   @override
-  String get printWheelLabel => 'Chart wheel';
+  String get printWheelLabel => 'Roue du thème';
 
   @override
   String printBiwheelCaption(String outer) {
-    return 'Inner wheel: natal. Outer wheel: $outer.';
+    return 'Roue intérieure : natal. Roue extérieure : $outer.';
   }
 
   @override
   String printPhotoOf(String name) {
-    return 'Photo of $name';
+    return 'Photo de $name';
   }
 
   @override
-  String get printLocked => 'Locked. Unlock the vault to print this.';
+  String get printLocked =>
+      'Verrouillé. Déverrouillez le coffre pour imprimer ceci.';
 
   @override
-  String get printAcgMapLabel => 'World map with planetary lines';
+  String get printAcgMapLabel => 'Carte du monde avec les lignes planétaires';
 
   @override
   String get printAcgLegend =>
-      'Solid lines: Midheaven and Ascendant. Dashed lines: Imum Coeli and Descendant. Small circles mark where each planet was overhead. The double ring marks the birthplace.';
+      'Lignes pleines : Milieu du Ciel et Ascendant. Lignes pointées : Fond du Ciel et Descendant. Les petits cercles marquent l\'endroit où chaque planète était au zénith. L\'anneau double marque le lieu de naissance.';
 
   @override
-  String get printAcgPerPlanet => 'One map per planet';
+  String get printAcgPerPlanet => 'Une carte par planète';
 
   @override
-  String get printAcgCities => 'Cities near the lines';
+  String get printAcgCities => 'Villes près des lignes';
 
   @override
   String get printAcgParans => 'Parans';
 
   @override
   String printFamilyTitle(String name) {
-    return '$name — family tree';
+    return '$name — arbre généalogique';
   }
 
   @override
   String printFamilyLabel(int count) {
-    return 'Family tree of $count people';
+    return 'Arbre généalogique de $count personnes';
   }
 
   @override
   String get printFamilyLegend =>
-      'Lines down: parent to child. Double lines: partners. Dashed lines: siblings.';
+      'Lignes vers le bas : parent à enfant. Lignes doubles : partenaires. Lignes pointées : frères et sœurs.';
 
   @override
   String get printParents => 'Parents';
 
   @override
-  String get printPartners => 'Partners';
+  String get printPartners => 'Partenaires';
 
   @override
-  String get printChildren => 'Children';
+  String get printChildren => 'Enfants';
 
   @override
-  String get progTitle => 'Progressions & solar arc';
+  String get progTitle => 'Progressions et arc solaire';
 
   @override
   String get progSubtitle =>
-      'Where the chart has moved to, next to where it began';
+      'Où le thème s\'est déplacé, à côté de son point de départ';
 
   @override
-  String get progSecondary => 'Secondary';
+  String get progSecondary => 'Secondaire';
 
   @override
-  String get progSolarArc => 'Solar arc';
+  String get progSolarArc => 'Arc solaire';
 
   @override
-  String get progTertiary => 'Tertiary';
+  String get progTertiary => 'Tertiaire';
 
   @override
-  String get progMinor => 'Minor';
+  String get progMinor => 'Mineure';
 
   @override
-  String get progSecondaryFull => 'Secondary progressions';
+  String get progSecondaryFull => 'Progressions secondaires';
 
   @override
-  String get progSolarArcFull => 'Solar arc directions';
+  String get progSolarArcFull => 'Directions d\'arc solaire';
 
   @override
-  String get progTertiaryFull => 'Tertiary progressions';
+  String get progTertiaryFull => 'Progressions tertiaires';
 
   @override
-  String get progMinorFull => 'Minor progressions';
+  String get progMinorFull => 'Progressions mineures';
 
   @override
   String get progSecondaryHelp =>
-      'One day after birth stands for one year of life.';
+      'Un jour après la naissance représente une année de vie.';
 
   @override
   String get progSolarArcHelp =>
-      'Every point moves by the distance the progressed Sun has travelled, about one degree a year.';
+      'Chaque point se déplace de la distance parcourue par le Soleil progressé, environ un degré par an.';
 
   @override
   String get progTertiaryHelp =>
-      'One day after birth stands for one lunar month of life.';
+      'Un jour après la naissance représente un mois lunaire de vie.';
 
   @override
   String get progMinorHelp =>
-      'One lunar month after birth stands for one year of life.';
+      'Un mois lunaire après la naissance représente une année de vie.';
 
   @override
   String get progDate => 'Date';
 
   @override
   String progAgeValue(String age) {
-    return 'Age $age';
+    return 'Âge $age';
   }
 
   @override
   String get progArc => 'Arc';
 
   @override
-  String get progProgressedDay => 'Progressed moment';
+  String get progProgressedDay => 'Moment progressé';
 
   @override
-  String get progAYearBack => 'One year back';
+  String get progAYearBack => 'Il y a un an';
 
   @override
-  String get progAYearOn => 'One year on';
+  String get progAYearOn => 'Dans un an';
 
   @override
-  String get progAMonthBack => 'One month back';
+  String get progAMonthBack => 'Il y a un mois';
 
   @override
-  String get progAMonthOn => 'One month on';
+  String get progAMonthOn => 'Dans un mois';
 
   @override
-  String get progToday => 'Today';
+  String get progToday => 'Aujourd\'hui';
 
   @override
-  String get progPickDate => 'Choose a date';
+  String get progPickDate => 'Choisir une date';
 
   @override
-  String get progContacts => 'Contacts to the natal chart';
+  String get progContacts => 'Contacts avec le thème natal';
 
   @override
   String get progNoContacts =>
-      'No exact contacts within one degree on this date.';
+      'Aucun contact exact à un degré près à cette date.';
 
   @override
-  String get progNatalHouse => 'Natal house';
+  String get progNatalHouse => 'Maison natale';
 
   @override
-  String get progLunations => 'Progressed new and full moons';
+  String get progLunations => 'Nouvelles et pleines lunes progressées';
 
   @override
-  String get progNewMoon => 'Progressed new moon';
+  String get progNewMoon => 'Nouvelle lune progressée';
 
   @override
-  String get progFullMoon => 'Progressed full moon';
+  String get progFullMoon => 'Pleine lune progressée';
 
   @override
-  String get progOpenInChart => 'Open in the full chart view';
+  String get progOpenInChart => 'Ouvrir dans la vue complète du thème';
 
   @override
-  String get progRelated => 'More timing techniques';
+  String get progRelated => 'Plus de techniques de timing';
 
   @override
-  String get progTransits => 'Transits timeline';
+  String get progTransits => 'Chronologie des transits';
 
   @override
   String get progProfections => 'Profections';
 
   @override
-  String get progPrimary => 'Primary directions';
+  String get progPrimary => 'Directions primaires';
 
   @override
-  String get progReturns => 'Solar and lunar returns';
+  String get progReturns => 'Révolutions solaires et lunaires';
 
   @override
-  String get progZr => 'Zodiacal releasing';
+  String get progZr => 'Relâchement zodiacal';
 
   @override
   String get progNeedsChart =>
-      'Choose a chart to see its progressions and solar arc.';
+      'Choisissez un thème pour voir ses progressions et son arc solaire.';
 
   @override
   String get progNoHouses =>
-      'This chart has no exact time or place, so houses and angles are left out.';
+      'Ce thème n\'a pas d\'heure ni de lieu exacts, les maisons et les angles sont donc omis.';
 
   @override
   String progFailed(String error) {
-    return 'Could not calculate this date: $error';
+    return 'Impossible de calculer cette date : $error';
   }
 
   @override
   String get progCardHint =>
-      'Secondary, solar arc, tertiary and minor, for any date';
+      'Secondaire, arc solaire, tertiaire et mineure, pour toute date';
 
   @override
-  String get printArabicParts => 'Arabic parts';
+  String get printArabicParts => 'Parties arabes';
 
   @override
-  String get printFixedStars => 'Fixed stars';
+  String get printFixedStars => 'Étoiles fixes';
 
   @override
-  String get printAsteroids => 'Asteroids';
+  String get printAsteroids => 'Astéroïdes';
 
   @override
-  String get printOrPdf => 'Print or save as PDF';
+  String get printOrPdf => 'Imprimer ou enregistrer au format PDF';
 
   @override
   String progExactAround(String date) {
-    return 'exact around $date';
+    return 'exact autour du $date';
   }
 
   @override
-  String get printYearSigns => 'Signs through the year';
+  String get printYearSigns => 'Signes au fil de l\'année';
 
   @override
   String get printPeak => 'Exact (UTC)';
@@ -13896,146 +14148,149 @@ class AppLocalizationsFr extends AppLocalizations {
   String get printDateUtc => 'Date (UTC)';
 
   @override
-  String get printStartUtc => 'Start (UTC)';
+  String get printStartUtc => 'Début (UTC)';
 
   @override
-  String get printEndUtc => 'End (UTC)';
+  String get printEndUtc => 'Fin (UTC)';
 
   @override
   String chartShowBodyAspectLines(String body) {
-    return 'Show $body\'s aspect lines';
+    return 'Afficher les aspects de $body';
   }
 
   @override
-  String get caseCreateTypeFamily => 'Family';
+  String get caseCreateTypeFamily => 'Famille';
 
   @override
-  String get chartLinkAddExisting => 'Add existing chart…';
+  String get chartLinkAddExisting => 'Ajouter un thème existant…';
 
   @override
-  String get chartLinkAddExistingTitle => 'Add a chart from your vault';
+  String get chartLinkAddExistingTitle =>
+      'Ajouter un thème depuis votre coffre';
 
   @override
   String get chartLinkAddExistingIntro =>
-      'The chart stays in its own case and shows here too. Edits made in either case change the same chart.';
+      'Le thème reste dans son propre dossier et s\'affiche ici aussi. Les modifications apportées dans l\'un ou l\'autre dossier affectent le même thème.';
 
   @override
-  String get chartLinkSearchLabel => 'Search charts by name, case or date';
+  String get chartLinkSearchLabel =>
+      'Rechercher des thèmes par nom, dossier ou date';
 
   @override
-  String get chartLinkNoCharts => 'No other charts to add yet.';
+  String get chartLinkNoCharts => 'Aucun autre thème à ajouter pour le moment.';
 
   @override
   String chartLinkNoMatch(String query) {
-    return 'Nothing matches “$query”.';
+    return 'Aucun résultat pour « $query ».';
   }
 
   @override
   String chartLinkPickSubtitle(String caseTitle, String date) {
-    return 'In $caseTitle · $date';
+    return 'Dans $caseTitle · $date';
   }
 
   @override
   String chartLinkAdded(String chart, String caseTitle) {
-    return '$chart added to $caseTitle';
+    return '$chart ajouté à $caseTitle';
   }
 
   @override
   String chartLinkFailed(String error) {
-    return 'Could not add the chart: $error';
+    return 'Impossible d\'ajouter le thème : $error';
   }
 
   @override
-  String get chartLinkAlsoAdd => 'Also add to…';
+  String get chartLinkAlsoAdd => 'Ajouter aussi à…';
 
   @override
   String chartLinkAlsoAddTitle(String chart) {
-    return 'Also show $chart in another case';
+    return 'Afficher aussi $chart dans un autre dossier';
   }
 
   @override
-  String get chartLinkCaseSearchLabel => 'Search cases';
+  String get chartLinkCaseSearchLabel => 'Rechercher des dossiers';
 
   @override
-  String get chartLinkNoCases => 'There is no other case to add it to.';
+  String get chartLinkNoCases =>
+      'Il n\'y a pas d\'autre dossier auquel l\'ajouter.';
 
   @override
-  String get chartLinkBadge => 'Linked';
+  String get chartLinkBadge => 'Lié';
 
   @override
   String chartLinkedFrom(String caseTitle) {
-    return 'Linked from case $caseTitle';
+    return 'Lié depuis le dossier $caseTitle';
   }
 
   @override
   String chartLinkRemove(String chart, String caseTitle) {
-    return 'Remove $chart from this case (it stays in $caseTitle)';
+    return 'Retirer $chart de ce dossier (il reste dans $caseTitle)';
   }
 
   @override
   String chartLinkRemoved(String chart) {
-    return '$chart removed from this case';
+    return '$chart retiré de ce dossier';
   }
 
   @override
-  String get familyAddMember => 'Add family member';
+  String get familyAddMember => 'Ajouter un membre de la famille';
 
   @override
-  String get familyNewPerson => 'New person';
+  String get familyNewPerson => 'Nouvelle personne';
 
   @override
   String get familyMemberHint =>
-      'Add people from any case in your vault, or create a new chart, then connect them with relationships.';
+      'Ajoutez des personnes depuis n\'importe quel dossier de votre coffre, ou créez un nouveau thème, puis connectez-les par des relations.';
 
   @override
-  String get globePickerTitle => 'Pick a place on the globe';
+  String get globePickerTitle => 'Choisir un lieu sur le globe';
 
   @override
-  String get globePickerAction => 'Pick on globe';
+  String get globePickerAction => 'Choisir sur le globe';
 
   @override
-  String get globePickerButtonTooltip => 'Find the place on a globe';
+  String get globePickerButtonTooltip => 'Trouver le lieu sur un globe';
 
   @override
   String get globePickerIntro =>
-      'Drag to turn the globe, pinch or scroll to zoom, tap to drop a pin. You can also search for a city or type coordinates.';
+      'Faites glisser pour tourner le globe, pincez ou faites défiler pour zoomer, appuyez pour déposer une épingle. Vous pouvez aussi rechercher une ville ou saisir des coordonnées.';
 
   @override
-  String get globePickerSearchLabel => 'Search for a city';
+  String get globePickerSearchLabel => 'Rechercher une ville';
 
   @override
   String globePickerNoMatch(String query) {
-    return 'No city matches “$query”. Tap the globe or type coordinates instead.';
+    return 'Aucune ville ne correspond à “$query”. Appuyez sur le globe ou saisissez des coordonnées.';
   }
 
   @override
   String get globePickerGlobeLabel =>
-      'Globe. Arrow keys move the pin, plus and minus zoom, Enter confirms.';
+      'Globe. Les flèches déplacent l\'épingle, + et - zooment, Entrée confirme.';
 
   @override
-  String get globePickerNoPin => 'No pin yet';
+  String get globePickerNoPin => 'Aucune épinglage pour l\'instant';
 
   @override
   String get globePickerNoPinHint =>
-      'Tap the globe, search for a city, or type coordinates.';
+      'Appuyez sur le globe, recherchez une ville ou saisissez des coordonnées.';
 
   @override
-  String get globePickerLatLabel => 'Latitude (degrees)';
+  String get globePickerLatLabel => 'Latitude (degrés)';
 
   @override
-  String get globePickerLonLabel => 'Longitude (degrees)';
+  String get globePickerLonLabel => 'Longitude (degrés)';
 
   @override
-  String get globePickerNorth => 'north';
+  String get globePickerNorth => 'nord';
 
   @override
-  String get globePickerSouth => 'south';
+  String get globePickerSouth => 'sud';
 
   @override
-  String get globePickerEast => 'east';
+  String get globePickerEast => 'est';
 
   @override
-  String get globePickerWest => 'west';
+  String get globePickerWest => 'ouest';
 
   @override
   String get globePickerHemiN => 'N';
@@ -14047,41 +14302,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get globePickerHemiE => 'E';
 
   @override
-  String get globePickerHemiW => 'W';
+  String get globePickerHemiW => 'O';
 
   @override
-  String get globePickerApplyCoords => 'Go to coordinates';
+  String get globePickerApplyCoords => 'Aller aux coordonnées';
 
   @override
   String get globePickerBadCoords =>
-      'Latitude must be 0–90 and longitude 0–180.';
+      'La latitude doit être comprise entre 0 et 90 et la longitude entre 0 et 180.';
 
   @override
-  String get globePickerNudgeNorth => 'Move pin north';
+  String get globePickerNudgeNorth => 'Déplacer l\'épingle vers le nord';
 
   @override
-  String get globePickerNudgeSouth => 'Move pin south';
+  String get globePickerNudgeSouth => 'Déplacer l\'épingle vers le sud';
 
   @override
-  String get globePickerNudgeEast => 'Move pin east';
+  String get globePickerNudgeEast => 'Déplacer l\'épingle vers l\'est';
 
   @override
-  String get globePickerNudgeWest => 'Move pin west';
+  String get globePickerNudgeWest => 'Déplacer l\'épingle vers l\'ouest';
 
   @override
-  String get globePickerZoomIn => 'Zoom in';
+  String get globePickerZoomIn => 'Zoomer';
 
   @override
-  String get globePickerZoomOut => 'Zoom out';
+  String get globePickerZoomOut => 'Dézoomer';
 
   @override
   String globePickerNear(String city, String km) {
-    return 'Near $city, $km km';
+    return 'Près de $city, $km km';
   }
 
   @override
   String globePickerTimezone(String tz) {
-    return 'Time zone: $tz';
+    return 'Fuseau horaire : $tz';
   }
 
   @override
@@ -14090,447 +14345,451 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get globePickerUse => 'Use this place';
+  String get globePickerUse => 'Utiliser ce lieu';
 
   @override
-  String get globePickerCancel => 'Cancel';
+  String get globePickerCancel => 'Annuler';
 
   @override
-  String get lwTitle => 'Desktop chart widgets';
+  String get lwTitle => 'Widgets de thème sur le bureau';
 
   @override
-  String get lwStudioEntry => 'Desktop chart widget';
+  String get lwStudioEntry => 'Widget de thème sur le bureau';
 
   @override
   String get lwIntro =>
-      'A live chart wheel that sits on your desktop. Each widget runs in its own small window.';
+      'Une roue du thème en direct sur votre bureau. Chaque widget s\'exécute dans sa propre petite fenêtre.';
 
   @override
-  String get lwAdd => 'Add widget';
+  String get lwAdd => 'Ajouter un widget';
 
   @override
-  String get lwEdit => 'Edit widget';
+  String get lwEdit => 'Modifier le widget';
 
   @override
-  String get lwEmpty => 'No desktop widgets yet.';
+  String get lwEmpty => 'Aucun widget sur le bureau pour l\'instant.';
 
   @override
-  String get lwSkyNow => 'Sky now';
+  String get lwSkyNow => 'Ciel actuel';
 
   @override
-  String get lwChart => 'Chart';
+  String get lwChart => 'Thème';
 
   @override
-  String get lwWidgetName => 'Name';
+  String get lwWidgetName => 'Nom';
 
   @override
-  String get lwTransits => 'Show transits on an outer ring';
+  String get lwTransits => 'Afficher les transits sur un anneau extérieur';
 
   @override
-  String get lwAspects => 'Show aspect lines';
+  String get lwAspects => 'Afficher les lignes d\'aspects';
 
   @override
   String lwSize(int px) {
-    return 'Size: $px px';
+    return 'Taille : $px px';
   }
 
   @override
   String lwOpacity(int percent) {
-    return 'Opacity: $percent%';
+    return 'Opacité : $percent%';
   }
 
   @override
-  String get lwRefresh => 'Refresh';
+  String get lwRefresh => 'Actualiser';
 
   @override
-  String get lwRefreshLive => 'Live (whenever something visibly moves)';
+  String get lwRefreshLive =>
+      'En direct (lorsque quelque chose bouge visiblement)';
 
   @override
-  String get lwEvery10s => 'Every 10 seconds';
+  String get lwEvery10s => 'Toutes les 10 secondes';
 
   @override
-  String get lwEvery30s => 'Every 30 seconds';
+  String get lwEvery30s => 'Toutes les 30 secondes';
 
   @override
-  String get lwEvery1m => 'Every minute';
+  String get lwEvery1m => 'Toutes les minutes';
 
   @override
-  String get lwEvery5m => 'Every 5 minutes';
+  String get lwEvery5m => 'Toutes les 5 minutes';
 
   @override
-  String get lwEvery15m => 'Every 15 minutes';
+  String get lwEvery15m => 'Toutes les 15 minutes';
 
   @override
-  String get lwEvery1h => 'Every hour';
+  String get lwEvery1h => 'Toutes les heures';
 
   @override
   String get lwPosition => 'Position';
 
   @override
-  String get lwAnchorTopLeft => 'Top left';
+  String get lwAnchorTopLeft => 'Haut à gauche';
 
   @override
-  String get lwAnchorTopRight => 'Top right';
+  String get lwAnchorTopRight => 'Haut à droite';
 
   @override
-  String get lwAnchorBottomLeft => 'Bottom left';
+  String get lwAnchorBottomLeft => 'Bas à gauche';
 
   @override
-  String get lwAnchorBottomRight => 'Bottom right';
+  String get lwAnchorBottomRight => 'Bas à droite';
 
   @override
-  String get lwAnchorCenter => 'Center';
+  String get lwAnchorCenter => 'Centre';
 
   @override
   String lwMarginX(int px) {
-    return 'Distance from the side: $px px';
+    return 'Distance par rapport au côté : $px px';
   }
 
   @override
   String lwMarginY(int px) {
-    return 'Distance from the top or bottom: $px px';
+    return 'Distance par rapport au haut ou au bas : $px px';
   }
 
   @override
-  String get lwMonitor => 'Screen';
+  String get lwMonitor => 'Écran';
 
   @override
-  String get lwMonitorPrimary => 'Main screen';
+  String get lwMonitorPrimary => 'Écran principal';
 
   @override
   String lwMonitorN(int n) {
-    return 'Screen $n';
+    return 'Écran $n';
   }
 
   @override
-  String get lwSave => 'Save';
+  String get lwSave => 'Enregistrer';
 
   @override
-  String get lwCancel => 'Cancel';
+  String get lwCancel => 'Annuler';
 
   @override
-  String get lwStart => 'Show on desktop';
+  String get lwStart => 'Afficher sur le bureau';
 
   @override
-  String get lwStop => 'Close widget';
+  String get lwStop => 'Fermer le widget';
 
   @override
-  String get lwDelete => 'Delete';
+  String get lwDelete => 'Supprimer';
 
   @override
-  String get lwNotRunning => 'Not running';
+  String get lwNotRunning => 'Non exécuté';
 
   @override
   String lwRunningMode(String mode) {
-    return 'Running: $mode';
+    return 'En cours : $mode';
   }
 
   @override
-  String get lwModeLayerShell => 'on the desktop layer';
+  String get lwModeLayerShell => 'sur la couche de bureau';
 
   @override
-  String get lwModeKeepBelow => 'borderless window kept below others';
+  String get lwModeKeepBelow =>
+      'fenêtre sans bordure maintenue sous les autres';
 
   @override
   String get lwModeUnpositioned =>
-      'borderless window kept below others (this desktop chooses where it goes)';
+      'fenêtre sans bordure maintenue sous les autres (ce bureau choisit son emplacement)';
 
   @override
-  String get lwModeDesktopLevel => 'on the desktop level';
+  String get lwModeDesktopLevel => 'au niveau du bureau';
 
   @override
   String get lwModeToolWindow =>
-      'borderless window at the bottom, no taskbar button';
+      'fenêtre sans bordure en bas, sans bouton dans la barre des tâches';
 
   @override
-  String get lwModeUnknown => 'window';
+  String get lwModeUnknown => 'fenêtre';
 
   @override
-  String get lwAutostart => 'Start with my session';
+  String get lwAutostart => 'Lancer avec ma session';
 
   @override
   String lwAutostartWritten(String path) {
-    return 'Added to session startup: $path';
+    return 'Ajouté au démarrage de la session : $path';
   }
 
   @override
-  String get lwAutostartRemoved => 'Removed from session startup.';
+  String get lwAutostartRemoved => 'Supprimé du démarrage de la session.';
 
   @override
   String get lwSupportLayerShell =>
-      'Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.';
+      'Votre bureau prend en charge les widgets de couche de bureau (wlr-layer-shell, comme sur KDE Plasma, Sway, Hyprland, niri et COSMIC) : le widget reste sous vos fenêtres.';
 
   @override
   String get lwSupportGnome =>
-      'GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.';
+      'GNOME ne permet pas aux applications de placer des fenêtres sur la couche de bureau, donc le widget s\'ouvre comme une fenêtre sans bordure maintenue sous les autres.';
 
   @override
   String get lwSupportX11 =>
-      'On X11 the widget opens as a borderless window kept below others.';
+      'Sur X11, le widget s\'ouvre comme une fenêtre sans bordure maintenue sous les autres.';
 
   @override
   String get lwSupportWindows =>
-      'On Windows the widget is a borderless window with no taskbar button, kept below other windows.';
+      'Sur Windows, le widget est une fenêtre sans bordure sans bouton dans la barre des tâches, maintenue sous les autres fenêtres.';
 
   @override
   String get lwSupportMac =>
-      'On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.';
+      'Sur macOS, le widget se situe au niveau du bureau sur chaque Espace et reste hors du Dock et du sélecteur d\'applications.';
 
   @override
   String get lwDesktopOnly =>
-      'Desktop widgets are available on Linux, Windows and macOS.';
+      'Les widgets de bureau sont disponibles sur Linux, Windows et macOS.';
 
   @override
-  String get lwMenuRefresh => 'Refresh now';
+  String get lwMenuRefresh => 'Actualiser maintenant';
 
   @override
-  String get lwMenuTransitsOn => 'Show transits';
+  String get lwMenuTransitsOn => 'Afficher les transits';
 
   @override
-  String get lwMenuTransitsOff => 'Hide transits';
+  String get lwMenuTransitsOff => 'Masquer les transits';
 
   @override
-  String get lwMenuOpen => 'Open in PARABOLA';
+  String get lwMenuOpen => 'Ouvrir dans PARABOLA';
 
   @override
-  String get lwMenuSettings => 'Widget settings';
+  String get lwMenuSettings => 'Réglages du widget';
 
   @override
-  String get lwMenuClose => 'Close widget';
+  String get lwMenuClose => 'Fermer le widget';
 
   @override
   String get lwWheelHint =>
-      'Press Enter for the widget menu, R to refresh, T to show or hide transits.';
+      'Appuyez sur Entrée pour le menu du widget, R pour actualiser, T pour afficher ou masquer les transits.';
 
   @override
-  String get lwLoading => 'Loading chart…';
+  String get lwLoading => 'Chargement du thème…';
 
   @override
   String lwError(String reason) {
-    return 'Couldn\'t draw the chart: $reason';
+    return 'Impossible de dessiner le thème : $reason';
   }
 
   @override
   String lwStartFailed(String reason) {
-    return 'Couldn\'t start the widget: $reason';
+    return 'Impossible de démarrer le widget : $reason';
   }
 
   @override
-  String get wwTitle => 'Home screen chart wheel';
+  String get wwTitle => 'Roue du thème sur l\'écran d\'accueil';
 
   @override
   String get wwIntro =>
-      'A big chart wheel for your home screen. Add it from your home screen\'s widget list, then choose here what it shows.';
+      'Une grande roue du thème pour votre écran d\'accueil. Ajoutez-la depuis la liste des widgets de votre écran d\'accueil, puis choisissez ici ce qu\'elle affiche.';
 
   @override
   String get wwLiveAndroid =>
-      'The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.';
+      'La roue se redessine dès qu\'un élément visible y bouge, tant que l\'écran est allumé. Elle fonctionne même si PARABOLA est fermé.';
 
   @override
   String get wwLiveIos =>
-      'PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.';
+      'PARABOLA prépare les 12 prochaines heures de la roue à chaque ouverture de l\'application. Ouvrez l\'application au moins deux fois par jour pour la maintenir à jour.';
 
   @override
   String get wwPrivacy =>
-      'When the vault is locked, the widget shows the sky now, without names.';
+      'Lorsque le coffre est verrouillé, le widget affiche le ciel actuel, sans noms.';
 
   @override
-  String get wwPreview => 'Preview';
+  String get wwPreview => 'Aperçu';
 
   @override
-  String get wwSave => 'Save and update widget';
+  String get wwSave => 'Enregistrer et mettre à jour le widget';
 
   @override
-  String get wwSaved => 'Chart wheel widget updated.';
+  String get wwSaved => 'Widget de roue du thème mis à jour.';
 
   @override
-  String get wwSaveFailed => 'The widget could not be updated. Try again.';
+  String get wwSaveFailed =>
+      'Le widget n\'a pas pu être mis à jour. Réessayez.';
 
   @override
-  String get toolPlanStandInside => 'Stand inside this sky';
+  String get toolPlanStandInside => 'Tenez-vous dans ce ciel';
 
   @override
   String get toolPlanSkyAppMissing =>
-      'PARABOLA Sky is not installed on this device.';
+      'PARABOLA Sky n\'est pas installé sur cet appareil.';
 
   @override
   String setLanRevokeConfirm(Object name) {
-    return '$name stops syncing until you pair it again.';
+    return '$name cesse la synchronisation jusqu\'à ce que vous l\'appariiez à nouveau.';
   }
 
   @override
-  String get setLinkRevoke => 'Revoke';
+  String get setLinkRevoke => 'Révoquer';
 
   @override
   String get setLinkRevokeConfirm =>
-      'Apps that use this token lose access at once. It can\'t be restored; you would make a new one.';
+      'Les applications qui utilisent ce jeton perdent l\'accès immédiatement. Il ne peut pas être restauré ; vous en créeriez un nouveau.';
 
   @override
   String get setLinkSeriesConfirm =>
-      'All its data points are deleted. This can\'t be undone.';
+      'Tous ses points de données sont supprimés. Cette action est irréversible.';
 
   @override
-  String get shellRemoved => 'Removed';
+  String get shellRemoved => 'Supprimé';
 
   @override
   String shellRemovedNamed(Object name) {
-    return '$name removed';
+    return '$name supprimé';
   }
 
   @override
-  String get shellResetDone => 'Back to the defaults';
+  String get shellResetDone => 'Rétablir les valeurs par défaut';
 
   @override
   String dashUnpinNamed(Object name) {
-    return 'Unpin $name';
+    return 'Détacher $name';
   }
 
   @override
-  String get shellUndoFailed => 'Couldn\'t bring that back';
+  String get shellUndoFailed => 'Impossible de restaurer cela';
 
   @override
   String toolZrAge(int from, int to) {
-    return 'Age $from–$to';
+    return 'Âge $from–$to';
   }
 
   @override
-  String get sessTitle => 'Live session';
+  String get sessTitle => 'Session en direct';
 
   @override
-  String get sessEntrySub => 'Look at charts together, or record a video';
+  String get sessEntrySub =>
+      'Regardez les thèmes ensemble, ou enregistrez une vidéo';
 
   @override
   String get sessIntro =>
-      'Look at a chart together: you share the chart and the moment, everyone points and talks over it, and you can record it with your face in the corner. For now guests join on this device; joining from other devices comes next.';
+      'Regardez un thème ensemble : vous partagez le thème et le moment, chacun pointe et en parle, et vous pouvez l\'enregistrer avec votre visage dans un coin. Pour l\'instant, les invités rejoignent sur cet appareil ; la participation depuis d\'autres appareils arrive bientôt.';
 
   @override
   String sessHostingSub(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people are here.',
-      one: '1 person is here.',
-      zero: 'Nobody has joined yet.',
+      other: '$count personnes sont présentes.',
+      one: '1 personne est présente.',
+      zero: 'Aucun invité n\'a encore rejoint.',
     );
-    return 'You\'re hosting. $_temp0';
+    return 'Vous hébergez. $_temp0';
   }
 
   @override
   String get sessGuestSub =>
-      'You\'re following the host\'s chart. Your pointer and notes are shared with everyone here.';
+      'Vous suivez le thème de l\'hôte. Votre pointeur et vos notes sont partagés avec tous les participants.';
 
   @override
-  String get sessEnded => 'This session has ended.';
+  String get sessEnded => 'Cette session est terminée.';
 
   @override
-  String get sessHostHeader => 'Host a session';
+  String get sessHostHeader => 'Héberger une session';
 
   @override
-  String get sessTitleLabel => 'Session name';
+  String get sessTitleLabel => 'Nom de la session';
 
   @override
-  String get sessTitleHint => 'Tuesday class, Saturn return chat…';
+  String get sessTitleHint => 'Mardi : cours, retour de Saturne…';
 
   @override
-  String get sessStart => 'Start session';
+  String get sessStart => 'Démarrer la session';
 
   @override
-  String get sessJoinHeader => 'Join a session';
+  String get sessJoinHeader => 'Rejoindre une session';
 
   @override
-  String get sessInviteLabel => 'Invite link';
+  String get sessInviteLabel => 'Lien d\'invitation';
 
   @override
-  String get sessYourName => 'Your name';
+  String get sessYourName => 'Votre nom';
 
   @override
-  String get sessConsentTitle => 'I agree to be recorded';
+  String get sessConsentTitle => 'J\'accepte d\'être enregistré';
 
   @override
   String get sessConsentSub =>
-      'The host can record only when everyone here has agreed. You can change your mind at any time.';
+      'L\'hôte peut enregistrer uniquement lorsque tout le monde ici a accepté. Vous pouvez changer d\'avis à tout moment.';
 
   @override
   String get sessConsentWithdrawSub =>
-      'Turning this off stops any recording at once.';
+      'Désactiver cette option arrête tout enregistrement immédiatement.';
 
   @override
-  String get sessJoin => 'Join';
+  String get sessJoin => 'Rejoindre';
 
   @override
-  String get sessGuest => 'Guest';
+  String get sessGuest => 'Invité';
 
   @override
-  String get sessInviteHeader => 'Invite someone';
+  String get sessInviteHeader => 'Inviter quelqu\'un';
 
   @override
-  String get sessGuestNameLabel => 'Their name';
+  String get sessGuestNameLabel => 'Leur nom';
 
   @override
-  String get sessMakeInvite => 'Make invite';
+  String get sessMakeInvite => 'Créer l\'invitation';
 
   @override
   String get sessInviteCopied =>
-      'Invite link copied. It works for this one person until the session ends.';
+      'Lien d\'invitation copié. Il fonctionne pour cette personne jusqu\'à la fin de la session.';
 
   @override
-  String get sessCopyInvite => 'Copy invite link';
+  String get sessCopyInvite => 'Copier le lien d\'invitation';
 
   @override
   String get sessInviteNote =>
-      'Each invite is for one person and stops working when the session ends. For now, guests join on this device.';
+      'Chaque invitation est pour une personne et cesse de fonctionner à la fin de la session. Pour l\'instant, les invités rejoignent depuis cet appareil.';
 
   @override
-  String get sessPeopleHeader => 'People';
+  String get sessPeopleHeader => 'Personnes';
 
   @override
-  String get sessNobodyYet => 'Nobody invited yet.';
+  String get sessNobodyYet => 'Personne n\'est invité pour l\'instant.';
 
   @override
-  String get sessHere => 'Here';
+  String get sessHere => 'Présent';
 
   @override
-  String get sessInvited => 'Invited';
+  String get sessInvited => 'Invité';
 
   @override
-  String get sessAgreedToRecording => 'Agreed to recording';
+  String get sessAgreedToRecording => 'Accordé pour l\'enregistrement';
 
   @override
   String sessRemoveNamed(String name) {
-    return 'Remove $name';
+    return 'Supprimer $name';
   }
 
   @override
   String sessWaitingConsent(String names) {
-    return 'Recording waits for a yes from $names.';
+    return 'L\'enregistrement attend un oui de $names.';
   }
 
   @override
-  String get sessRecordHeader => 'Record';
+  String get sessRecordHeader => 'Enregistrer';
 
   @override
   String get sessRecordSub =>
-      'Records PARABOLA\'s window only, never other apps or notifications. Videos are saved in your vault\'s recordings folder.';
+      'Enregistre uniquement la fenêtre de PARABOLA, jamais les autres applications ou notifications. Les vidéos sont enregistrées dans le dossier enregistrements de votre coffre.';
 
   @override
   String get sessRecordUnsupported =>
-      'Recording from inside PARABOLA works on computers for now. On a phone, use its own screen recorder.';
+      'L\'enregistrement depuis PARABOLA fonctionne sur ordinateur pour l\'instant. Sur téléphone, utilisez l\'enregistreur d\'écran de l\'appareil.';
 
   @override
   String get sessFacecam => 'Facecam';
 
   @override
   String get sessFacecamSub =>
-      'Your camera in a bubble over the chart. Drag it where you like; it appears in the recording.';
+      'Votre caméra dans une bulle au-dessus du thème. Glissez-la où vous voulez ; elle apparaît dans l\'enregistrement.';
 
   @override
-  String get sessFacecamLabel => 'Your camera';
+  String get sessFacecamLabel => 'Votre caméra';
 
   @override
-  String get sessFacecamHint => 'Drag to move';
+  String get sessFacecamHint => 'Glisser pour déplacer';
 
   @override
-  String get sessFacecamSize => 'Facecam size';
+  String get sessFacecamSize => 'Taille de la facecam';
 
   @override
   String sessFacecamSizeValue(int px) {
@@ -14538,96 +14797,97 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get sessShapeRound => 'Circle';
+  String get sessShapeRound => 'Cercle';
 
   @override
-  String get sessShapeFrame => 'Frame';
+  String get sessShapeFrame => 'Cadre';
 
   @override
   String get sessMicrophone => 'Microphone';
 
   @override
-  String get sessRecordSession => 'Record session';
+  String get sessRecordSession => 'Enregistrer la session';
 
   @override
-  String get sessRecord => 'Record';
+  String get sessRecord => 'Enregistrer';
 
   @override
-  String get sessStopRecording => 'Stop recording';
+  String get sessStopRecording => 'Arrêter l\'enregistrement';
 
   @override
   String sessSaved(String path) {
-    return 'Saved to $path';
+    return 'Enregistré dans $path';
   }
 
   @override
   String get sessErrNothingRecorded =>
-      'Nothing was recorded. Check that ffmpeg is installed.';
+      'Rien n\'a été enregistré. Vérifiez que ffmpeg est installé.';
 
   @override
   String get sessErrInvalidInvite =>
-      'That isn\'t a PARABOLA invite for this device. Ask the host for a new link.';
+      'Ce n\'est pas une invitation PARABOLA pour cet appareil. Demandez un nouveau lien à l\'hôte.';
 
   @override
   String get sessErrNoFfmpeg =>
-      'Recording needs ffmpeg. Install it, for example from your package manager, then try again.';
+      'L\'enregistrement nécessite ffmpeg. Installez-le, par exemple depuis votre gestionnaire de paquets, puis réessayez.';
 
   @override
   String get sessErrNoCamera =>
-      'No camera found. Plug one in, or check that PARABOLA may use it.';
+      'Aucune caméra trouvée. Branchez-en une, ou vérifiez que PARABOLA peut l\'utiliser.';
 
   @override
   String get sessErrCameraStopped =>
-      'The camera stopped. Turn the facecam off and on again.';
+      'La caméra s\'est arrêtée. Éteignez et rallumez la facecam.';
 
   @override
   String get sessErrNotReady =>
-      'PARABOLA isn\'t ready to record yet. Try again in a moment.';
+      'PARABOLA n\'est pas prête à enregistrer. Réessayez dans un instant.';
 
   @override
   String get sessNotesHeader => 'Notes';
 
   @override
-  String get sessNoNotes => 'Questions and notes from everyone appear here.';
+  String get sessNoNotes =>
+      'Les questions et notes de chacun apparaissent ici.';
 
   @override
-  String get sessNoteLabel => 'Write a note';
+  String get sessNoteLabel => 'Écrire une note';
 
   @override
-  String get sessSend => 'Send';
+  String get sessSend => 'Envoyer';
 
   @override
-  String get sessRaiseHand => '✋ Raise hand';
+  String get sessRaiseHand => '✋ Lever la main';
 
   @override
-  String get sessRaisedHand => '✋ raised a hand';
+  String get sessRaisedHand => '✋ a levé la main';
 
   @override
-  String get sessEnd => 'End session';
+  String get sessEnd => 'Terminer la session';
 
   @override
-  String get sessLeave => 'Leave session';
+  String get sessLeave => 'Quitter la session';
 
   @override
-  String get sessClose => 'Close';
+  String get sessClose => 'Fermer';
 
   @override
-  String get sessHost => 'Host';
+  String get sessHost => 'Hôte';
 
   @override
-  String get sessRecordingBadge => 'Recording';
+  String get sessRecordingBadge => 'Enregistrement';
 
   @override
-  String get sessRecordingStarted => 'Recording started.';
+  String get sessRecordingStarted => 'Enregistrement commencé.';
 
   @override
-  String get sessRecordingStopped => 'Recording stopped.';
+  String get sessRecordingStopped => 'Enregistrement arrêté.';
 
   @override
   String get sessInviteHint => 'parabola-session://…';
 
   @override
-  String get sessRecordingFileName => 'PARABOLA recording';
+  String get sessRecordingFileName => 'Enregistrement PARABOLA';
 
   @override
   String sessNoteFrom(String name) {
@@ -14636,34 +14896,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shellAboutAstrologyNote =>
-      'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
+      'PARABOLA calcule le ciel avec précision. Les lectures astrologiques sont destinées à la réflexion et au divertissement, et non à des décisions médicales, juridiques ou financières.';
 
   @override
-  String get kbSectionStarContacts => 'With the planets and angles';
+  String get kbSectionStarContacts => 'Avec les planètes et les angles';
 
   @override
-  String get kbSectionStarMagic => 'Magic and talismans';
+  String get kbSectionStarMagic => 'Magie et talismans';
 
   @override
-  String get kbSectionStarMansions => 'Nakshatra and lunar mansion';
+  String get kbSectionStarMansions => 'Nakshatra et maison lunaire';
 
   @override
-  String get kbStarMagicStone => 'Stone';
+  String get kbStarMagicStone => 'Pierre';
 
   @override
-  String get kbStarMagicPlant => 'Plant';
+  String get kbStarMagicPlant => 'Plante';
 
   @override
-  String get kbStarMagicSigil => 'Sigil';
+  String get kbStarMagicSigil => 'Sceau';
 
   @override
-  String get kbStarMagicUse => 'Use';
+  String get kbStarMagicUse => 'Usage';
 
   @override
   String get kbStarNakshatra => 'Nakshatra';
 
   @override
-  String get kbStarLunarMansion => 'Lunar mansion';
+  String get kbStarLunarMansion => 'Maison lunaire';
 
   @override
   String chartStarContactSemantics(
@@ -14672,14 +14932,14 @@ class AppLocalizationsFr extends AppLocalizations {
     String orb,
     String reading,
   ) {
-    return '$target conjunct $star, orb $orb degrees. $reading Opens the article on $star.';
+    return '$target conjoint $star, orbe $orb degrés. $reading Ouvre l\'article sur $star.';
   }
 
   @override
-  String get chartStarsRoyalBehenian => 'Royal + Behenian';
+  String get chartStarsRoyalBehenian => 'Royale + Béhenienne';
 
   @override
-  String get setCdStarsRoyalBehenian => 'Royal + Behenian';
+  String get setCdStarsRoyalBehenian => 'Royale + Béhenienne';
 
   @override
   String chartStarContactHeading(String target, String orb) {
@@ -14687,333 +14947,335 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get caseHowCasesWork => 'How cases work';
+  String get caseHowCasesWork => 'Comment fonctionnent les cas';
 
   @override
-  String get caseOpenWithoutSaving => 'Open without saving';
+  String get caseOpenWithoutSaving => 'Ouvrir sans enregistrer';
 
   @override
-  String get chartMenuSaveAsCase => 'Save as case';
+  String get chartMenuSaveAsCase => 'Enregistrer comme cas';
 
   @override
   String suggestionDirect(String title) {
-    return 'What about $title?';
+    return 'Et si $title ?';
   }
 
   @override
   String suggestionWildcard(String topic, String title) {
-    return '$topic: $title?';
+    return '$topic: $title ?';
   }
 
   @override
-  String get suggestionHint => 'Opens the article';
+  String get suggestionHint => 'Ouvre l\'article';
 
   @override
   String chartSkyVisibleMargin(String mag) {
-    return 'Visible from here, $mag mag above the sky\'s limit';
+    return 'Visible d\'ici, $mag mag au-dessus de la limite du ciel';
   }
 
   @override
-  String get chartSkyNotVisible => 'Not visible from here at this moment';
+  String get chartSkyNotVisible => 'Non visible d\'ici pour le moment';
 
   @override
   String chartPhasisLine(String event, String date) {
-    return 'Phasis: $event, $date';
+    return 'Phasis : $event, $date';
   }
 
   @override
   String chartPhasisEvent(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'heliacal_rising': 'heliacal rising',
-      'heliacal_setting': 'heliacal setting',
-      'evening_first': 'first evening appearance',
-      'morning_last': 'last morning appearance',
-      'station_retrograde': 'station, turning retrograde',
-      'station_direct': 'station, turning direct',
-      'other': 'appearance',
+      'heliacal_rising': 'lever héliaque',
+      'heliacal_setting': 'coucher héliaque',
+      'evening_first': 'première apparition du soir',
+      'morning_last': 'dernière apparition du matin',
+      'station_retrograde': 'station, rétrogradation',
+      'station_direct': 'station, marche directe',
+      'other': 'apparition',
     });
     return '$_temp0';
   }
 
   @override
   String chartHouseInMundo(String n) {
-    return 'in mundo: house $n';
+    return 'in mundo : maison $n';
   }
 
   @override
   String chartOrbitElements(String a, String e, String i, String p) {
-    return 'a $a AU • e $e • i $i° • period $p yr';
+    return 'a $a UA • e $e • i $i° • période $p an';
   }
 
   @override
   String chartOrbitDistance(String min, String max) {
-    return 'Sun distance $min–$max AU';
+    return 'Distance au Soleil $min–$max UA';
   }
 
   @override
-  String get featSkyKindEclipses => 'Eclipses';
+  String get featSkyKindEclipses => 'Éclipses';
 
   @override
-  String get featSkyKindHeliacal => 'Heliacal risings & settings';
+  String get featSkyKindHeliacal => 'Levers et couchers héliaques';
 
   @override
   String get featSkyKindOccultations => 'Occultations';
 
   @override
-  String get featSkyEclipseTotal => 'total';
+  String get featSkyEclipseTotal => 'totale';
 
   @override
-  String get featSkyEclipseAnnular => 'annular';
+  String get featSkyEclipseAnnular => 'annulaire';
 
   @override
-  String get featSkyEclipseHybrid => 'hybrid';
+  String get featSkyEclipseHybrid => 'hybride';
 
   @override
-  String get featSkyEclipsePartial => 'partial';
+  String get featSkyEclipsePartial => 'partielle';
 
   @override
-  String get featSkyEclipsePenumbral => 'penumbral';
+  String get featSkyEclipsePenumbral => 'pénombrale';
 
   @override
   String featSkyEclipseSolar(Object type, Object magnitude) {
-    return 'Solar eclipse ($type), magnitude $magnitude';
+    return 'Éclipse solaire ($type), magnitude $magnitude';
   }
 
   @override
   String featSkyEclipseLunar(Object type, Object magnitude) {
-    return 'Lunar eclipse ($type), magnitude $magnitude';
+    return 'Éclipse lunaire ($type), magnitude $magnitude';
   }
 
   @override
   String featSkyEclipseSaros(Object series, Object member) {
-    return 'Saros series $series, member $member';
+    return 'Série de Saros $series, membre $member';
   }
 
   @override
   String featSkyEclipseSeen(Object time, Object magnitude) {
-    return 'Visible from your place: greatest at $time, magnitude $magnitude';
+    return 'Visible depuis votre lieu : maximum à $time, magnitude $magnitude';
   }
 
   @override
-  String get featSkyEclipseUnseen => 'Not visible from your place';
+  String get featSkyEclipseUnseen => 'Non visible depuis votre lieu';
 
   @override
   String featSkyHeliacalRising(Object body) {
-    return '$body rises heliacally: first seen again before dawn';
+    return '$body se lève héliaquement : revu avant l\'aube';
   }
 
   @override
   String featSkyHeliacalSetting(Object body) {
-    return '$body sets heliacally: last seen after dusk';
+    return '$body se couche héliaquement : vu pour la dernière fois après le crépuscule';
   }
 
   @override
   String featSkyHeliacalEveningFirst(Object body) {
-    return '$body first appears in the evening sky';
+    return '$body apparaît pour la première fois dans le ciel du soir';
   }
 
   @override
   String featSkyHeliacalMorningLast(Object body) {
-    return '$body is last seen in the morning sky';
+    return '$body est vu pour la dernière fois dans le ciel du matin';
   }
 
   @override
   String featSkyOccults(Object target) {
-    return 'Moon occults $target, visible from your place';
+    return 'La Lune occulte $target, visible depuis votre lieu';
   }
 
   @override
   String featSkyPlaceNote(Object place) {
-    return 'Visibility is computed for $place';
+    return 'Visibilité calculée pour $place';
   }
 
   @override
-  String get lotCardAbout => 'About this lot';
+  String get lotCardAbout => 'À propos de cette lot';
 
   @override
-  String get lotCardHowZr => 'How Zodiacal Releasing works';
+  String get lotCardHowZr => 'Fonctionnement du Relâchement Zodiacal';
 
   @override
-  String get lotCardRelease => 'Release from this lot';
+  String get lotCardRelease => 'Relâchement depuis cette lot';
 
   @override
   String lotCardDay(String formula) {
-    return 'By day: $formula';
+    return 'De jour : $formula';
   }
 
   @override
   String lotCardNight(String formula) {
-    return 'By night: $formula';
+    return 'De nuit : $formula';
   }
 
   @override
-  String get lotCardTapHint => 'Opens an explanation of this lot';
+  String get lotCardTapHint => 'Ouvre une explication de cette lot';
 
   @override
   String kbReleaseFromLot(String name) {
-    return 'Release from the Lot of $name';
+    return 'Relâchement depuis la Lot de $name';
   }
 
   @override
-  String get shellMyChart => 'My chart';
+  String get shellMyChart => 'Mon thème';
 
   @override
-  String get shellMyChartSetUp => 'My chart: add your birth details';
+  String get shellMyChartSetUp =>
+      'Mon thème : ajouter vos coordonnées de naissance';
 
   @override
-  String get kbFactsGeneralHeading => 'KEY FACTS';
+  String get kbFactsGeneralHeading => 'FAITS PRINCIPAUX';
 
   @override
   String get chartMansions => 'Mansions';
 
   @override
-  String get chartMansionsSemantic => 'Lunar mansions, the Moon\'s 28 stations';
+  String get chartMansionsSemantic =>
+      'Mansions lunaires, les 28 stations de la Lune';
 
   @override
-  String get chartMansionsEqual => 'Equal';
+  String get chartMansionsEqual => 'Égales';
 
   @override
   String get chartMansionsEqualSemantic =>
-      '28 equal mansions counted from 0° Aries';
+      '28 maisons égales comptées à partir de 0° Bélier';
 
   @override
-  String get chartMansionsStars => 'By the stars';
+  String get chartMansionsStars => 'D\'après les étoiles';
 
   @override
   String get chartMansionsStarsSemantic =>
-      'Mansions measured from their marker stars';
+      'Maisons mesurées à partir de leurs étoiles marqueurs';
 
   @override
-  String get chartMansionsAll => 'All 28';
+  String get chartMansionsAll => 'Toutes les 28';
 
   @override
   String chartMansionTitle(String name, String number) {
-    return '$name · mansion $number';
+    return '$name · maison $number';
   }
 
   @override
   String chartMoonMansion(String name, String number) {
-    return 'Moon in $name, lunar mansion $number';
+    return 'Lune en $name, maison lunaire $number';
   }
 
   @override
   String chartMansionSpan(String from, String to) {
-    return 'From $from to $to';
+    return 'De $from à $to';
   }
 
   @override
   String chartMansionStar(String star) {
-    return 'Marker star: $star';
+    return 'Étoile marqueur : $star';
   }
 
   @override
-  String get setCdMansions => 'Lunar Mansions on New Charts';
+  String get setCdMansions => 'Maisons lunaires sur les nouveaux thèmes';
 
   @override
-  String get setCdMansionsOff => 'Off';
+  String get setCdMansionsOff => 'Désactivé';
 
   @override
-  String get setCdMansionsEqual => '28 equal parts';
+  String get setCdMansionsEqual => '28 parties égales';
 
   @override
-  String get setCdMansionsStars => 'By their stars';
+  String get setCdMansionsStars => 'D\'après leurs étoiles';
 
   @override
-  String get setCdWhatMansions => 'What are lunar mansions?';
+  String get setCdWhatMansions => 'Que sont les maisons lunaires ?';
 
   @override
-  String get kbSectionMansionNatal => 'Born with the Moon here';
+  String get kbSectionMansionNatal => 'Né avec la Lune ici';
 
   @override
-  String get kbSectionMansionTiming => 'Choosing times';
+  String get kbSectionMansionTiming => 'Choix des moments';
 
   @override
-  String get kbMansionFavours => 'Good for';
+  String get kbMansionFavours => 'Favorable pour';
 
   @override
-  String get kbMansionAvoid => 'Best avoided';
+  String get kbMansionAvoid => 'À éviter de préférence';
 
   @override
-  String get kbMansionPurpose => 'Purpose';
+  String get kbMansionPurpose => 'But';
 
   @override
   String get kbMansionImage => 'Image';
 
   @override
-  String get kbMansionMaterial => 'Material';
+  String get kbMansionMaterial => 'Matériau';
 
   @override
-  String get kbMansionIncense => 'Incense';
+  String get kbMansionIncense => 'Encens';
 
   @override
-  String get kbMansionSpirit => 'Lord of the mansion';
+  String get kbMansionSpirit => 'Seigneur de la maison';
 
   @override
   String get skyZodiacHint =>
-      'Real constellations, true positions seen from the place, and the fixed stars.';
+      'Vraies constellations, positions réelles vues du lieu, et étoiles fixes.';
 
   @override
   String skyBodyIn(String body, String constellation) {
-    return '$body in $constellation';
+    return '$body dans $constellation';
   }
 
   @override
   String skyNearBoundary(String constellation, String deg) {
-    return 'Near the boundary with $constellation ($deg°)';
+    return 'Près de la frontière avec $constellation ($deg°)';
   }
 
   @override
   String skyFromBoundary(String deg, String constellation) {
-    return '$deg° from the $constellation boundary';
+    return '$deg° de la frontière de $constellation';
   }
 
   @override
   String skySpokenBoundary(String base, String deg, String constellation) {
-    return '$base, $deg degrees from the $constellation boundary';
+    return '$base, $deg degrés de la frontière de $constellation';
   }
 
   @override
   String skyRaDec(String ra, String dec) {
-    return 'RA $ra, Dec $dec';
+    return 'AR $ra, Déc $dec';
   }
 
   @override
   String skyEclipticLatitude(String deg) {
-    return '$deg° from the ecliptic';
+    return '$deg° de l\'écliptique';
   }
 
   @override
   String skyStarMag(String mag) {
-    return 'Fixed star, magnitude $mag';
+    return 'Étoile fixe, magnitude $mag';
   }
 
   @override
   String skyStarSpoken(String star, String constellation, String mag) {
-    return '$star, fixed star in $constellation, magnitude $mag';
+    return '$star, étoile fixe dans $constellation, magnitude $mag';
   }
 
   @override
   String skyOpenStar(String star) {
-    return 'Read about $star';
+    return 'Lire sur $star';
   }
 
   @override
   String skyBandSummary(String from, String to, String held) {
-    return 'Actual sky, from $from to $to degrees along the ecliptic. $held.';
+    return 'Ciel réel, de $from à $to degrés le long de l\'écliptique. $held.';
   }
 
   @override
   String get skyBandHint =>
-      'Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.';
+      'Glissez vers le haut ou le bas pour vous déplacer dans le ciel. Glissez pour déplacer, pincez pour zoomer. Appuyez sur N pour l\'étoile nommée suivante.';
 
   @override
   String skyOffLeft(String label) {
-    return '$label, off to the left';
+    return '$label, sur la gauche';
   }
 
   @override
   String skyOffRight(String label) {
-    return '$label, off to the right';
+    return '$label, sur la droite';
   }
 
   @override
@@ -15023,62 +15285,63 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String skyConstellationHolds(String constellation, String bodies) {
-    return '$constellation, constellation, holds $bodies';
+    return '$constellation, constellation, contient $bodies';
   }
 
   @override
-  String get skyAnd => ' and ';
+  String get skyAnd => ' et ';
 
   @override
-  String get skyLookNorth => 'Look further north';
+  String get skyLookNorth => 'Regarder plus au nord';
 
   @override
-  String get skyLookSouth => 'Look further south';
+  String get skyLookSouth => 'Regarder plus au sud';
 
   @override
-  String get almTitle => 'Almanac';
+  String get almTitle => 'Almanach';
 
   @override
-  String get almSubtitle => 'Planting by the signs';
+  String get almSubtitle => 'Jardiner selon les signes';
 
   @override
   String get almFeatureSub =>
-      'Moon signs, the Man of Signs and best days for garden and farm work';
+      'Signes lunaires, l\'Homme des Signes et les meilleurs jours pour les travaux de jardin et de ferme';
 
   @override
   String get almHeritageNote =>
-      'This is the old almanac way of working by the Moon, kept here as heritage from Appalachian and American farm families. It is folklore, not growing advice: your soil, your weather and your seed packet still have the last word.';
+      'C\'est l\'ancienne méthode de l\'almanach consistant à travailler selon la Lune, conservée ici comme héritage des familles agricoles des Appalaches et d\'Amérique. C\'est du folklore, pas des conseils de culture : votre sol, votre météo et votre sachet de graines ont toujours le dernier mot.';
 
   @override
-  String get almReadTradition => 'Planting by the signs';
+  String get almReadTradition => 'Jardiner selon les signes';
 
   @override
-  String get almReadManOfSigns => 'The Man of Signs';
+  String get almReadManOfSigns => 'L\'Homme des Signes';
 
   @override
-  String get almReadLore => 'Almanac lore';
+  String get almReadLore => 'Lore de l\'almanach';
 
   @override
   String almPlaceNote(String zone, String place) {
-    return 'Days run midnight to midnight in $zone, for $place.';
+    return 'Les jours vont de minuit à minuit dans $zone, pour $place.';
   }
 
   @override
-  String get almZodiacMenu => 'Which signs';
+  String get almZodiacMenu => 'Quels signes';
 
   @override
-  String get almZodiacTropical => 'Tropical signs, as most almanacs';
+  String get almZodiacTropical =>
+      'Signes tropicaux, comme la plupart des almanachs';
 
   @override
   String get almZodiacSidereal =>
-      'Sidereal signs, closer to the stars the Moon is among';
+      'Signes sidéraux, plus proches des étoiles parmi lesquelles se trouve la Lune';
 
   @override
   String almFertility(String rating) {
     String _temp0 = intl.Intl.selectLogic(rating, {
-      'fruitful': 'Fruitful',
-      'semi_fruitful': 'Fair',
-      'other': 'Barren',
+      'fruitful': 'Fécond',
+      'semi_fruitful': 'Moyen',
+      'other': 'Stérile',
     });
     return '$_temp0';
   }
@@ -15086,10 +15349,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String almElement(String element) {
     String _temp0 = intl.Intl.selectLogic(element, {
-      'fire': 'Fire sign',
-      'earth': 'Earth sign',
-      'air': 'Air sign',
-      'other': 'Water sign',
+      'fire': 'Signe de feu',
+      'earth': 'Signe de terre',
+      'air': 'Signe d\'air',
+      'other': 'Signe d\'eau',
     });
     return '$_temp0';
   }
@@ -15097,45 +15360,45 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String almBodyPart(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
-      'head': 'the head',
-      'neck': 'the neck',
-      'arms': 'the arms',
-      'breast': 'the breast',
-      'heart': 'the heart',
-      'bowels': 'the bowels',
-      'loins': 'the loins',
-      'secrets': 'the secrets',
-      'thighs': 'the thighs',
-      'knees': 'the knees',
-      'legs': 'the legs',
-      'other': 'the feet',
+      'head': 'la tête',
+      'neck': 'le cou',
+      'arms': 'les bras',
+      'breast': 'la poitrine',
+      'heart': 'le cœur',
+      'bowels': 'les entrailles',
+      'loins': 'les reins',
+      'secrets': 'les parties génitales',
+      'thighs': 'les cuisses',
+      'knees': 'les genoux',
+      'legs': 'les jambes',
+      'other': 'les pieds',
     });
     return '$_temp0';
   }
 
   @override
   String almMoonIn(String sign) {
-    return 'Moon in $sign';
+    return 'Lune en $sign';
   }
 
   @override
   String almSignsIn(String part) {
-    return 'The signs are in $part';
+    return 'Les signes sont dans $part';
   }
 
   @override
-  String get almLight => 'Light of the Moon (waxing)';
+  String get almLight => 'Lumière de la Lune (croissante)';
 
   @override
-  String get almDark => 'Dark of the Moon (waning)';
+  String get almDark => 'Obscurité de la Lune (décroissante)';
 
   @override
   String almQuarter(String quarter) {
     String _temp0 = intl.Intl.selectLogic(quarter, {
-      '1': 'First quarter',
-      '2': 'Second quarter',
-      '3': 'Third quarter',
-      'other': 'Fourth quarter',
+      '1': 'Premier quartier',
+      '2': 'Deuxième quartier',
+      '3': 'Troisième quartier',
+      'other': 'Quatrième quartier',
     });
     return '$_temp0';
   }
@@ -15143,35 +15406,36 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String almPhaseEvent(String kind, String time) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'first_quarter': 'First quarter',
-      'full_moon': 'Full Moon',
-      'other': 'Last quarter',
+      'new_moon': 'Nouvelle Lune',
+      'first_quarter': 'Premier quartier',
+      'full_moon': 'Pleine Lune',
+      'other': 'Dernier quartier',
     });
-    return '$_temp0 at $time';
+    return '$_temp0 à $time';
   }
 
   @override
   String almSignChange(String sign, String time) {
-    return 'The Moon enters $sign at $time';
+    return 'La Lune entre dans $sign à $time';
   }
 
   @override
-  String get almGoodFor => 'Good for';
+  String get almGoodFor => 'Bon pour';
 
   @override
-  String get almAvoid => 'Better to wait';
+  String get almAvoid => 'Mieux vaut attendre';
 
   @override
-  String get almNothingToday => 'The almanac says nothing either way today.';
+  String get almNothingToday =>
+      'L\'almanach ne dit rien ni dans un sens ni dans l\'autre aujourd\'hui.';
 
   @override
   String almVerdict(String verdict) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Best',
-      'good': 'Good',
-      'neutral': 'Neither',
-      'other': 'Avoid',
+      'best': 'Idéal',
+      'good': 'Bon',
+      'neutral': 'Neutre',
+      'other': 'À éviter',
     });
     return '$_temp0';
   }
@@ -15179,23 +15443,23 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String almJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'Plant above-ground crops',
-      'plant_root': 'Plant root crops',
-      'transplant': 'Transplant',
-      'graft': 'Graft',
-      'flowers': 'Plant flowers',
-      'weed': 'Weed, clear and kill pests',
-      'harvest': 'Harvest and store',
-      'can': 'Can and pickle',
-      'kraut': 'Make kraut',
-      'cut_timber': 'Cut timber, posts and shingles',
-      'set_posts': 'Set posts and lay roofs',
-      'hair': 'Cut hair to grow',
-      'wean': 'Wean',
-      'castrate': 'Castrate and dehorn',
-      'butcher': 'Butcher',
-      'set_eggs': 'Set eggs',
-      'other': 'Other work',
+      'plant_above': 'Planter les cultures aériennes',
+      'plant_root': 'Planter les cultures racines',
+      'transplant': 'Replanter',
+      'graft': 'Greffer',
+      'flowers': 'Planter des fleurs',
+      'weed': 'Désherber, éliminer les parasites',
+      'harvest': 'Récolter et stocker',
+      'can': 'Mettre en conserve et mariner',
+      'kraut': 'Faire de la choucroute',
+      'cut_timber': 'Couper le bois, les poteaux et les bardeaux',
+      'set_posts': 'Poser les poteaux et couvrir les toits',
+      'hair': 'Couper les cheveux pour les faire pousser',
+      'wean': 'Sevrer',
+      'castrate': 'Castrer et déscorner',
+      'butcher': 'Abattre',
+      'set_eggs': 'Mettre les œufs à couver',
+      'other': 'Autres travaux',
     });
     return '$_temp0';
   }
@@ -15203,9 +15467,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String almStance(String stance) {
     String _temp0 = intl.Intl.selectLogic(stance, {
-      'favour': 'In favour',
-      'avoid': 'Against',
-      'other': 'Sources disagree',
+      'favour': 'Favorable',
+      'avoid': 'Déconseillé',
+      'other': 'Les sources divergent',
     });
     return '$_temp0';
   }
@@ -15213,87 +15477,80 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String almRule(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
-      'fruitful': 'Moon in a fruitful water sign (Cancer, Scorpio, Pisces), the best planting signs. Seward called Cancer the most fruitful of all.',
-      'semi_fruitful': 'Moon in a middling sign (Taurus, Libra, Capricorn), fair for hardy crops and roots.',
-      'barren': 'Barren sign: seed sown now comes up poorly. Save the day for clearing and weeding.',
-      'quarter_change': 'The Moon changes quarter today. Foxfire informants never planted on such a day, nor on the first day of the new Moon.',
-      'virgo_flowers': 'Signs in the bowels, ’the flowers’ (Virgo): crops bloom themselves out, or beans and corn speck and rot.',
-      'light_above': 'Light of the Moon (waxing): plant crops that bear above ground, so they grow up with it.',
-      'dark_above': 'Dark of the Moon (waning): the old rule keeps these days for root crops.',
-      'corn_old_moon': 'For corn some said the reverse: on the full or old Moon it grows shorter with fuller ears, while new-Moon corn runs tall with small ears at the top.',
-      'leo_corn':
-          'Corn planted in Leo makes a hard round stalk and small ears.',
-      'gemini_vines': 'Some gardeners plant beans, cucumbers and other vines ’in the arms’ (Gemini) so they reach and climb, though the lists call Gemini barren.',
-      'dark_root': 'Dark of the Moon (waning): plant root crops so the growth goes down. Less vine, more potatoes.',
-      'light_root': 'Light of the Moon: root crops planted now make vine instead of roots.',
-      'potatoes_low': 'Potatoes do well with the signs in the feet (Pisces) or the knees (Capricorn, a dry, productive earth sign).',
-      'potatoes_nubs': 'Other Foxfire voices warn that potatoes planted in the feet grow toe-like nubs, and plant them on a dark night in March instead.',
-      'peas_increase': 'Pennsylvania Dutch lore plants peas and potatoes on the increase of the Moon instead.',
-      'death_signs':
-          'Head and heart (Aries, Leo) are the death signs for transplanting.',
-      'graft_quarter':
-          'Graft in the first or second quarter, just before the sap rises.',
-      'graft_sign': 'Graft in a fruitful water sign or in Capricorn.',
-      'graft_sunday':
-          'Some never grafted or planted on Sunday, a barren, hot sun-day.',
-      'flowers_libra': 'Libra, the airy sign of beauty, is the flower sign.',
-      'flowers_quarter': 'Flowers set in the first quarter bloom best; from the second quarter to the full Moon if you want seed.',
-      'weed_barren': 'Barren sign: what you cut, pull or kill now stays gone, and the work stays done.',
-      'weed_waning': 'Old Moon: a time to destroy rather than grow.',
-      'weed_fourth':
-          'Fourth quarter: the time to turn sod, pull weeds and destroy.',
-      'weed_fruitful':
-          'Fruitful sign: better kept for sowing; what you cut may come back.',
-      'harvest_waning': 'Gather on the old Moon: bruised apples and pears dry instead of rotting, and hay dries about a third faster.',
-      'harvest_water': 'Never gather fruit in a watery sign, Hand’s Appalachian collection says: it will spoil.',
-      'harvest_new_moon': 'Nor at the new Moon, for the same reason.',
-      'harvest_roots_low': 'Foxfire: gather roots in the last quarter with the signs in the knees or feet. The feet are a water sign, which other sources say spoils a harvest.',
-      'can_last_quarter': 'Can, preserve and pickle in the last quarter.',
-      'pickle_bowels': 'Pickles put up with the signs in the bowels spoil (the Brown collection says it of beets).',
-      'kraut_increase':
-          'Make kraut on the increase of the Moon so the brine rises over it.',
+      'fruitful': 'Lune dans un signe d\'eau fécond (Cancer, Scorpion, Poissons), les meilleurs signes pour planter. Seward considérait le Cancer comme le plus fécond de tous.',
+      'semi_fruitful': 'Lune dans un signe intermédiaire (Taureau, Balance, Capricorne), convenable pour les cultures rustiques et les racines.',
+      'barren': 'Signe stérile : la semence levée maintenant pousse mal. Réservez la journée au nettoyage et au désherbage.',
+      'quarter_change': 'La Lune change de quartier aujourd\'hui. Les informateurs de Foxfire ne plantaient jamais un tel jour, ni le premier jour de la nouvelle Lune.',
+      'virgo_flowers': 'Signes dans les entrailles, \'les fleurs\' (Vierge) : les cultures s\'épuisent, ou les haricots et le maïs présentent des taches et pourrissent.',
+      'light_above': 'Lumière de la Lune (croissante) : plantez les cultures qui portent au-dessus du sol, pour qu\'elles grandissent avec elle.',
+      'dark_above': 'Obscurité de la Lune (décroissante) : l\'ancienne règle réserve ces jours aux cultures racines.',
+      'corn_old_moon': 'Pour le maïs, certains disaient le contraire : à la pleine ou vieille Lune, il pousse plus court avec des épis plus pleins, tandis que le maïs de nouvelle Lune pousse haut avec de petits épis au sommet.',
+      'leo_corn': 'Le maïs planté en Lion donne une tige dure et ronde et de petits épis.',
+      'gemini_vines': 'Certains jardiniers plantent les haricots, les concombres et autres plantes grimpantes \'dans les bras\' (Gémeaux) pour qu\'elles s\'étendent et grimpent, bien que les listes appellent Gémeaux stérile.',
+      'dark_root': 'Obscurité de la Lune (décroissante) : plantez les cultures racines pour que la croissance aille vers le bas. Moins de vigne, plus de pommes de terre.',
+      'light_root': 'Lumière de la Lune : les cultures racines plantées maintenant font de la vigne au lieu de racines.',
+      'potatoes_low': 'Les pommes de terre se portent bien avec les signes dans les pieds (Poissons) ou les genoux (Capricorne, un signe de terre sec et productif).',
+      'potatoes_nubs': 'D\'autres voix de Foxfire avertissent que les pommes de terre plantées dans les pieds poussent en bosses en forme d\'orteils, et conseillent de les planter par une nuit noire en mars.',
+      'peas_increase': 'La tradition des Pennsylvaniens allemands plante les pois et les pommes de terre à la croissante de la Lune.',
+      'death_signs': 'Tête et cœur (Bélier, Lion) sont les signes de mort pour le repiquage.',
+      'graft_quarter': 'Greffer au premier ou deuxième quartier, juste avant la montée de la sève.',
+      'graft_sign': 'Greffer dans un signe d\'eau fécond ou en Capricorne.',
+      'graft_sunday': 'Certains ne greffaient ni ne plantaient jamais le dimanche, un jour stérile et chaud du soleil.',
+      'flowers_libra':
+          'La Balance, le signe aérien de la beauté, est le signe des fleurs.',
+      'flowers_quarter': 'Les fleurs plantées au premier quartier fleurissent le mieux ; du deuxième quartier à la pleine Lune si vous voulez des graines.',
+      'weed_barren': 'Signe stérile : ce que vous coupez, arrachez ou tuez maintenant reste parti, et le travail reste fait.',
+      'weed_waning': 'Vieille Lune : un temps pour détruire plutôt que pour faire pousser.',
+      'weed_fourth': 'Quatrième quartier : le moment de retourner la terre, d\'arracher les mauvaises herbes et de détruire.',
+      'weed_fruitful': 'Signe fécond : mieux vaut le réserver aux semis ; ce que vous coupez peut repousser.',
+      'harvest_waning': 'Récoltez à la vieille Lune : les pommes et les poires abîmées sèchent au lieu de pourrir, et le foin sèche environ un tiers plus vite.',
+      'harvest_water': 'Ne jamais cueillir de fruits dans un signe d\'eau, dit la collection d\'Hand des Appalaches : ils se gâteraient.',
+      'harvest_new_moon': 'Ni à la nouvelle Lune, pour la même raison.',
+      'harvest_roots_low': 'Foxfire : rassemblez les racines au dernier quartier avec les signes dans les genoux ou les pieds. Les pieds sont un signe d\'eau, ce que d\'autres sources disent gâter une récolte.',
+      'can_last_quarter':
+          'Mettre en conserve, préserver et mariner au dernier quartier.',
+      'pickle_bowels': 'Les cornichons préparés avec les signes dans les entrailles se gâtent (la collection Brown le dit des betteraves).',
+      'kraut_increase': 'Faire de la choucroute à la croissante de la Lune pour que la saumure monte par-dessus.',
       'kraut_decrease':
-          'On the decrease the water won’t rise and the kraut spoils.',
-      'kraut_vs_pickles': 'Foxfire puts pickling in the last quarter, while the Brown collection makes kraut only on the increase. Families followed their own almanac.',
-      'timber_waning': 'Cut timber, posts and shingle wood on the old Moon: drier wood that won’t spew water in the fire.',
-      'timber_waxing': 'Wood cut on the new or growing Moon holds its sap, warps and rots, and the stump sprouts again.',
-      'timber_barren': 'A barren, dry sign (Leo above all) keeps cut brush and stumps from growing back.',
-      'deaden_heart': 'Deaden trees on the dark nights with the signs in the heart; May was the month for it.',
-      'posts_waning': 'Set posts and lay shingles on the old Moon: the post settles tight and shingles lie flat.',
-      'posts_waxing': 'On the growing Moon a post hole has dirt left over, the post works loose and shingles curl.',
-      'posts_low': 'Signs low in the body (knees, legs, feet) keep posts down and roofs in place.',
-      'hair_waxing': 'Hair cut on the growing Moon grows back fast.',
-      'hair_full': 'Hair cut at the full Moon grows fastest of all.',
-      'hair_waning':
-          'Cut on the waning Moon, some said, and it thins or falls out.',
-      'wean_low': 'Wean when the signs are going down the legs to the feet, so the fretting passes off.',
-      'wean_head_heart': 'Never wean with the signs in the head or the heart.',
-      'castrate_low': 'Castrate and dehorn with the signs below the loins, for less bleeding and less stress.',
-      'castrate_feet':
-          'Best in the feet, so the influence has gone down and out.',
-      'castrate_loins': 'Never with the signs in the loins or the secrets: heavy bleeding was feared.',
-      'castrate_upper': 'Not with the signs in the head, chest, heart or bowels. The oldest rule: leave alone the part the Moon rules.',
-      'castrate_change': 'One Foxfire informant blamed a lost hog on the Moon changing during the work.',
-      'butcher_waxing': 'Butcher on the growing Moon so the meat won’t shrink or curl in the pan.',
-      'butcher_low':
-          'With the signs low, below the bowels, toward the knees and feet.',
-      'eggs_cancer': 'Set eggs under a hen with the Moon in fruitful Cancer for chicks that mature fast and lay well.',
+          'À la décroissante, l\'eau ne monte pas et la choucroute se gâte.',
+      'kraut_vs_pickles': 'Foxfire met la mise en conserve au dernier quartier, tandis que la collection Brown ne fait de la choucroute qu\'à la croissante. Les familles suivaient leur propre almanach.',
+      'timber_waning': 'Couper le bois, les poteaux et le bois de bardeaux à la vieille Lune : bois plus sec qui ne crache pas d\'eau dans le feu.',
+      'timber_waxing': 'Le bois coupé à la nouvelle ou croissante Lune garde sa sève, se déforme et pourrit, et la souche repousse.',
+      'timber_barren': 'Un signe stérile et sec (Lion surtout) empêche les broussailles et les souches coupées de repousser.',
+      'deaden_heart': 'Girdler les arbres par les nuits sombres avec les signes dans le cœur ; mai était le mois pour cela.',
+      'posts_waning': 'Poser les poteaux et couvrir les bardeaux à la vieille Lune : le poteau se tasse bien et les bardeaux restent plats.',
+      'posts_waxing': 'À la croissante, un trou de poteau a de la terre en trop, le poteau se desserre et les bardeaux se recourbent.',
+      'posts_low': 'Les signes bas dans le corps (genoux, jambes, pieds) maintiennent les poteaux en place et les toits stables.',
+      'hair_waxing': 'Les cheveux coupés à la croissante repoussent vite.',
+      'hair_full': 'Les cheveux coupés à la pleine Lune repoussent le plus vite de tous.',
+      'hair_waning': 'Couper à la décroissante, disaient certains, et ils s\'amincissent ou tombent.',
+      'wean_low': 'Sevrer quand les signes descendent vers les jambes et les pieds, pour que l\'agitation passe.',
+      'wean_head_heart':
+          'Ne jamais sevrer avec les signes dans la tête ou le cœur.',
+      'castrate_low': 'Castrer et déscorner avec les signes sous les reins, pour moins de saignement et moins de stress.',
+      'castrate_feet': 'Idéal dans les pieds, pour que l\'influence soit descendue et sortie.',
+      'castrate_loins': 'Jamais avec les signes dans les reins ou les parties secrètes : on craignait des saignements abondants.',
+      'castrate_upper': 'Pas avec les signes dans la tête, la poitrine, le cœur ou les entrailles. La règle la plus ancienne : ne touchez pas à la partie que la Lune gouverne.',
+      'castrate_change': 'Un informateur de Foxfire a imputé la perte d\'un cochon au changement de Lune pendant le travail.',
+      'butcher_waxing': 'Abattre à la croissante pour que la viande ne rétrécisse ni ne se recourbe dans la poêle.',
+      'butcher_low': 'Avec les signes bas, sous les entrailles, vers les genoux et les pieds.',
+      'eggs_cancer': 'Mettre les œufs sous une poule avec la Lune dans le Cancer fécond pour des poussins qui mûrissent vite et pondent bien.',
       'other': '',
     });
     return '$_temp0';
   }
 
   @override
-  String get almBestDaysTitle => 'Best days for…';
+  String get almBestDaysTitle => 'Meilleurs jours pour…';
 
   @override
   String almBestDaysHint(String days) {
-    return 'The next $days days, best first.';
+    return 'Les $days prochains jours, du meilleur au moins bon.';
   }
 
   @override
   String almBestDaysNone(String days) {
-    return 'No good days for this in the next $days days. The signs come round again; look at a later month.';
+    return 'Aucun bon jour pour cela dans les $days prochains jours. Les signes reviennent ; regardez un mois plus tard.';
   }
 
   @override
@@ -15303,48 +15560,48 @@ class AppLocalizationsFr extends AppLocalizations {
     String sign,
     String quarter,
   ) {
-    return '$date: $verdict. Moon in $sign, $quarter.';
+    return '$date : $verdict. Lune en $sign, $quarter.';
   }
 
   @override
   String almCellJob(String verdict, String job) {
-    return '$verdict for $job';
+    return '$verdict pour $job';
   }
 
   @override
-  String get almAlertMe => 'Remind me the evening before the next good day';
+  String get almAlertMe => 'Me rappeler la veille du prochain bon jour';
 
   @override
   String almAlertOn(String job) {
-    return 'Reminder on: $job. It comes the evening before.';
+    return 'Rappel activé : $job. Il arrive la veille.';
   }
 
   @override
   String almAlertOff(String job) {
-    return 'Reminder off: $job.';
+    return 'Rappel désactivé : $job.';
   }
 
   @override
-  String get almLoading => 'Turning the almanac page…';
+  String get almLoading => 'Tournons la page de l\'almanach…';
 
   @override
   String almLoadFailed(String reason) {
-    return 'The almanac page would not open: $reason';
+    return 'La page de l\'almanach n\'a pas pu s\'ouvrir : $reason';
   }
 
   @override
   String get almLightDarkNote =>
-      'Light and dark follow the almanacs: waxing is the light of the Moon, waning the dark. Some old-timers kept the dark nights for the last three nights before the new Moon.';
+      'La lumière et l\'obscurité suivent les almanachs : la croissante est la lumière de la Lune, la décroissante l\'obscurité. Certains anciens gardaient les nuits sombres pour les trois nuits précédant la nouvelle Lune.';
 
   @override
-  String get almNotifCategory => 'Almanac: planting by the signs';
+  String get almNotifCategory => 'Almanach : jardiner selon les signes';
 
   @override
   String get almNotifJobsHint =>
-      'Remind me the evening before the next good day to:';
+      'Me rappeler la veille du prochain jour favorable pour :';
 
   @override
-  String get cyclesSectionTitle => 'Cyclic Index';
+  String get cyclesSectionTitle => 'Indice cyclique';
 
   @override
   String get cyclesIntro =>
@@ -15352,133 +15609,133 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String cyclesValueOn(String date) {
-    return 'On $date';
+    return 'Le $date';
   }
 
   @override
   String cyclesRising(String from, String to) {
-    return 'Rising, from the $from low toward the $to high';
+    return 'Montant, du $from bas vers le $to haut';
   }
 
   @override
   String cyclesFalling(String from, String to) {
-    return 'Falling, from the $from high toward the $to low';
+    return 'Descendant, du $from haut vers le $to bas';
   }
 
   @override
   String cyclesNextLow(String date, String value) {
-    return 'Next low: $date, $value°';
+    return 'Prochain bas : $date, $value°';
   }
 
   @override
   String cyclesNextHigh(String date, String value) {
-    return 'Next high: $date, $value°';
+    return 'Prochain haut : $date, $value°';
   }
 
   @override
   String cyclesChartLabel(String from, String to) {
-    return 'Cyclic index chart, $from to $to';
+    return 'Graphique de l\'indice cyclique, de $from à $to';
   }
 
   @override
   String cyclesValueSpoken(String date, String value) {
-    return 'On $date the index is $value degrees';
+    return 'Le $date, l\'indice est de $value degrés';
   }
 
   @override
-  String get cyclesScrub => 'Date on the chart';
+  String get cyclesScrub => 'Date sur le graphique';
 
   @override
   String cyclesZoomYears(int years) {
-    return '$years years';
+    return '$years ans';
   }
 
   @override
-  String get cyclesToday => 'Today';
+  String get cyclesToday => 'Aujourd\'hui';
 
   @override
   String cyclesPairsHeader(String date) {
-    return 'The ten pairs on $date';
+    return 'Les dix paires le $date';
   }
 
   @override
   String cyclesSpan(String deg) {
-    return 'All five lie within $deg° of the zodiac';
+    return 'Les cinq se trouvent dans un arc de $deg° du zodiaque';
   }
 
   @override
-  String get cyclesWaxing => 'waxing';
+  String get cyclesWaxing => 'croissante';
 
   @override
-  String get cyclesWaning => 'waning';
+  String get cyclesWaning => 'décroissante';
 
   @override
   String cyclesPairSpoken(String a, String b, String deg, String phase) {
-    return '$a and $b, $deg degrees apart, $phase';
+    return '$a et $b, à $deg degrés d\'écart, $phase';
   }
 
   @override
   String get cyclesLoading =>
-      'Adding up three centuries of slow-planet angles…';
+      'Addition de trois siècles d\'angles de planètes lentes…';
 
   @override
   String get cyclesUnavailable =>
-      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
+      'L\'indice cyclique nécessite l\'éphéméride planétaire, qui n\'est pas disponible pour le moment.';
 
   @override
-  String get stargazeTitle => 'Stargazing';
+  String get stargazeTitle => 'Observation des étoiles';
 
   @override
   String get stargazeToolSub =>
-      'Dark nights, planets, the Milky Way and alerts';
+      'Nuits sombres, planètes, Voie lactée et alertes';
 
   @override
   String get stargazeLensHint =>
-      'Tonight\'s dark hours, planets and the Milky Way';
+      'Heures sombres de ce soir, planètes et Voie lactée';
 
   @override
-  String get stargazeTonightButton => 'Tonight';
+  String get stargazeTonightButton => 'Ce soir';
 
   @override
   String stargazeTonightFrom(String place) {
-    return 'Tonight from $place';
+    return 'Ce soir depuis $place';
   }
 
   @override
-  String get stargazeChangePlace => 'Change place';
+  String get stargazeChangePlace => 'Changer de lieu';
 
   @override
-  String get stargazeNeedPlaceTitle => 'Where do you look up from?';
+  String get stargazeNeedPlaceTitle => 'Depuis où observez-vous ?';
 
   @override
   String get stargazeNeedPlaceBody =>
-      'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.';
+      'Choisissez votre lieu et PARABOLA calcule vos propres heures sombres, planètes et pluies de météores, directement sur cet appareil.';
 
   @override
-  String get stargazeChoosePlace => 'Choose a place';
+  String get stargazeChoosePlace => 'Choisir un lieu';
 
   @override
-  String get stargazeLoading => 'Reading tonight\'s sky…';
+  String get stargazeLoading => 'Lecture du ciel de ce soir…';
 
   @override
   String stargazeError(String reason) {
-    return 'The sky couldn\'t be worked out: $reason';
+    return 'Le ciel n\'a pas pu être calculé : $reason';
   }
 
   @override
-  String get stargazeRetry => 'Try again';
+  String get stargazeRetry => 'Réessayer';
 
   @override
-  String get stargazeSunset => 'Sunset';
+  String get stargazeSunset => 'Coucher du Soleil';
 
   @override
-  String get stargazeSunrise => 'Sunrise';
+  String get stargazeSunrise => 'Lever du Soleil';
 
   @override
-  String get stargazeDarkFrom => 'Dark from';
+  String get stargazeDarkFrom => 'Obscurité à partir de';
 
   @override
-  String get stargazeDarkUntil => 'Dark until';
+  String get stargazeDarkUntil => 'Obscurité jusqu\'à';
 
   @override
   String stargazeDuration(String hours, String minutes) {
@@ -15487,12 +15744,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String stargazeDarkHours(String duration) {
-    return '$duration of true darkness';
+    return '$duration d\'obscurité totale';
   }
 
   @override
   String get stargazeNoDarkness =>
-      'No truly dark sky tonight: twilight or moonlight lasts all night.';
+      'Pas de ciel vraiment sombre ce soir : le crépuscule ou le clair de lune dure toute la nuit.';
 
   @override
   String stargazeTimelineSemantics(
@@ -15501,59 +15758,60 @@ class AppLocalizationsFr extends AppLocalizations {
     String moon,
     String sunrise,
   ) {
-    return 'Tonight\'s sky from noon to noon. $sunset. $dark. $moon. $sunrise.';
+    return 'Le ciel de ce soir de midi à midi. $sunset. $dark. $moon. $sunrise.';
   }
 
   @override
   String stargazeSunsetAt(String time) {
-    return 'Sunset at $time';
+    return 'Coucher du Soleil à $time';
   }
 
   @override
   String stargazeSunriseAt(String time) {
-    return 'Sunrise at $time';
+    return 'Lever du Soleil à $time';
   }
 
   @override
-  String get stargazeNoSunset => 'The Sun does not set';
+  String get stargazeNoSunset => 'Le Soleil ne se couche pas';
 
   @override
-  String get stargazeNoSunrise => 'The Sun does not rise';
+  String get stargazeNoSunrise => 'Le Soleil ne se lève pas';
 
   @override
   String stargazeDarkSpan(String from, String until) {
-    return 'Truly dark from $from to $until';
+    return 'Obscurité totale de $from à $until';
   }
 
   @override
   String stargazeMoonLine(String phase, String percent) {
-    return '$phase, $percent% lit';
+    return '$phase, $percent% éclairé';
   }
 
   @override
   String stargazeMoonrise(String time) {
-    return 'Moonrise $time';
+    return 'Lever de la Lune $time';
   }
 
   @override
   String stargazeMoonset(String time) {
-    return 'Moonset $time';
+    return 'Coucher de la Lune $time';
   }
 
   @override
-  String get stargazeMoonNoRiseSet => 'No moonrise or moonset tonight';
+  String get stargazeMoonNoRiseSet =>
+      'Pas de lever ni de coucher de Lune ce soir';
 
   @override
-  String get stargazeLegendDark => 'True darkness';
+  String get stargazeLegendDark => 'Obscurité totale';
 
   @override
-  String get stargazeLegendMoon => 'Moon up';
+  String get stargazeLegendMoon => 'Lune levée';
 
   @override
-  String get stargazeLegendCore => 'Milky Way core';
+  String get stargazeLegendCore => 'Cœur de la Voie lactée';
 
   @override
-  String get stargazeMilkyWayTitle => 'Milky Way core';
+  String get stargazeMilkyWayTitle => 'Cœur de la Voie lactée';
 
   @override
   String stargazeCoreWindow(
@@ -15563,26 +15821,27 @@ class AppLocalizationsFr extends AppLocalizations {
     String alt,
     String dir,
   ) {
-    return 'Up in a dark sky $from–$until. Best at $best, $alt° high in the $dir.';
+    return 'Haut dans un ciel sombre $from–$until. Meilleur à $best, $alt° de hauteur dans le $dir.';
   }
 
   @override
   String get stargazeCoreNotTonight =>
-      'Not up in a dark sky tonight. The best nights are listed below.';
+      'Pas haut dans un ciel sombre ce soir. Les meilleures nuits sont listées ci-dessous.';
 
   @override
   String stargazeCoreLow(String alt) {
-    return 'Too low from here: at this latitude the core never climbs above $alt°.';
+    return 'Trop bas d\'ici : à cette latitude, le cœur ne s\'élève jamais au-dessus de $alt°.';
   }
 
   @override
-  String get stargazeCoreNever => 'The core never rises at this latitude.';
+  String get stargazeCoreNever => 'Le cœur ne se lève jamais à cette latitude.';
 
   @override
-  String get stargazePlanetsTitle => 'Planets tonight';
+  String get stargazePlanetsTitle => 'Planètes ce soir';
 
   @override
-  String get stargazeNoPlanets => 'No planets in a dark enough sky tonight.';
+  String get stargazeNoPlanets =>
+      'Aucune planète dans un ciel assez sombre ce soir.';
 
   @override
   String stargazePlanetLine(
@@ -15592,216 +15851,218 @@ class AppLocalizationsFr extends AppLocalizations {
     String dir,
     String mag,
   ) {
-    return '$when. Best at $time, $alt° high in the $dir. Magnitude $mag.';
+    return '$when. Meilleur à $time, $alt° de hauteur dans le $dir. Magnitude $mag.';
   }
 
   @override
-  String get stargazeEvening => 'Evening';
+  String get stargazeEvening => 'Soir';
 
   @override
-  String get stargazeMorning => 'Before dawn';
+  String get stargazeMorning => 'Avant l\'aube';
 
   @override
-  String get stargazeAllNight => 'All night';
+  String get stargazeAllNight => 'Toute la nuit';
 
   @override
-  String get stargazeBinoculars => 'Binoculars';
+  String get stargazeBinoculars => 'Jumelles';
 
   @override
-  String get stargazeTelescope => 'Telescope';
+  String get stargazeTelescope => 'Télescope';
 
   @override
-  String get stargazeDirN => 'north';
+  String get stargazeDirN => 'nord';
 
   @override
-  String get stargazeDirNE => 'northeast';
+  String get stargazeDirNE => 'nord-est';
 
   @override
-  String get stargazeDirE => 'east';
+  String get stargazeDirE => 'est';
 
   @override
-  String get stargazeDirSE => 'southeast';
+  String get stargazeDirSE => 'sud-est';
 
   @override
-  String get stargazeDirS => 'south';
+  String get stargazeDirS => 'sud';
 
   @override
-  String get stargazeDirSW => 'southwest';
+  String get stargazeDirSW => 'sud-ouest';
 
   @override
-  String get stargazeDirW => 'west';
+  String get stargazeDirW => 'ouest';
 
   @override
-  String get stargazeDirNW => 'northwest';
+  String get stargazeDirNW => 'nord-ouest';
 
   @override
-  String get stargazeUpcomingTitle => 'Coming up';
+  String get stargazeUpcomingTitle => 'À venir';
 
   @override
-  String get stargazeUpcomingLoading => 'Scanning the coming year…';
+  String get stargazeUpcomingLoading => 'Analyse de l\'année à venir…';
 
   @override
   String get stargazeUpcomingEmpty =>
-      'Nothing major from here in the coming year. New moons still bring dark nights.';
+      'Rien de majeur d\'ici dans l\'année à venir. Les nouvelles lunes apportent encore des nuits sombres.';
 
   @override
-  String get stargazeAlertMe => 'Alert me';
+  String get stargazeAlertMe => 'M\'alerter';
 
   @override
-  String get stargazeAlertSet => 'Alert set';
+  String get stargazeAlertSet => 'Alerte activée';
 
   @override
   String stargazeAlertMeFor(String event) {
-    return 'Alert me: $event';
+    return 'M\'alerter : $event';
   }
 
   @override
   String stargazeAlertSetFor(String event) {
-    return 'Alert set: $event';
+    return 'Alerte activée : $event';
   }
 
   @override
-  String get stargazeAlertSaved => 'You\'ll get a reminder a few hours before.';
+  String get stargazeAlertSaved =>
+      'Vous recevrez un rappel quelques heures avant.';
 
   @override
-  String get stargazeAlertRemoved => 'Alert removed.';
+  String get stargazeAlertRemoved => 'Alerte supprimée.';
 
   @override
   String stargazeAlertFailed(String reason) {
-    return 'The alert couldn\'t be saved: $reason';
+    return 'L\'alerte n\'a pas pu être enregistrée : $reason';
   }
 
   @override
-  String get stargazeAlertSettings => 'Automatic stargazing alerts';
+  String get stargazeAlertSettings => 'Alertes d\'observation automatique';
 
   @override
   String stargazeEvParadeEvening(int count) {
-    return '$count planets in the evening sky';
+    return '$count planètes dans le ciel du soir';
   }
 
   @override
   String stargazeEvParadeMorning(int count) {
-    return '$count planets before dawn';
+    return '$count planètes avant l\'aube';
   }
 
   @override
   String stargazeEvShower(String name) {
-    return '$name peak';
+    return 'Pic de $name';
   }
 
   @override
   String stargazeEvShowerSub(String rate, String moon) {
-    return 'Up to $rate meteors an hour. $moon';
+    return 'Jusqu\'à $rate météores par heure. $moon';
   }
 
   @override
-  String get stargazeMoonNone => 'No Moon in the way.';
+  String get stargazeMoonNone => 'Aucune Lune ne gêne.';
 
   @override
-  String get stargazeMoonSome => 'Some moonlight.';
+  String get stargazeMoonSome => 'Un peu de clair de lune.';
 
   @override
-  String get stargazeMoonStrong => 'A bright Moon hides the faint ones.';
+  String get stargazeMoonStrong => 'Une Lune brillante cache les plus faibles.';
 
   @override
-  String get stargazeEvMilkyWay => 'Milky Way core night';
+  String get stargazeEvMilkyWay => 'Nuit du cœur de la Voie lactée';
 
   @override
   String stargazeEvMilkyWaySub(String duration) {
-    return '$duration with the core up in a dark sky';
+    return '$duration avec le cœur haut dans un ciel sombre';
   }
 
   @override
-  String get stargazeEvDarkWeekend => 'New-moon weekend';
+  String get stargazeEvDarkWeekend => 'Week-end de nouvelle lune';
 
   @override
   String stargazeEvDarkWeekendSub(String duration) {
-    return '$duration of true darkness on Saturday night';
+    return '$duration d\'obscurité totale samedi soir';
   }
 
   @override
-  String get stargazeEvSolarEclipse => 'Solar eclipse visible here';
+  String get stargazeEvSolarEclipse => 'Éclipse solaire visible ici';
 
   @override
-  String get stargazeEvLunarEclipse => 'Lunar eclipse visible here';
+  String get stargazeEvLunarEclipse => 'Éclipse lunaire visible ici';
 
   @override
   String stargazeEvEclipseSub(String type, String mag) {
-    return '$type, magnitude $mag from here';
+    return '$type, magnitude $mag d\'ici';
   }
 
   @override
-  String get stargazeEclTotal => 'Total';
+  String get stargazeEclTotal => 'Totale';
 
   @override
-  String get stargazeEclAnnular => 'Annular';
+  String get stargazeEclAnnular => 'Annulaire';
 
   @override
-  String get stargazeEclHybrid => 'Hybrid';
+  String get stargazeEclHybrid => 'Hybride';
 
   @override
-  String get stargazeEclPartial => 'Partial';
+  String get stargazeEclPartial => 'Partielle';
 
   @override
-  String get stargazeEclPenumbral => 'Penumbral';
+  String get stargazeEclPenumbral => 'Pénombrale';
 
   @override
   String stargazeEvOccultation(String body) {
-    return 'The Moon covers $body';
+    return 'La Lune couvre $body';
   }
 
   @override
-  String get stargazeShowerQUA => 'Quadrantids';
+  String get stargazeShowerQUA => 'Quadrantides';
 
   @override
-  String get stargazeShowerLYR => 'Lyrids';
+  String get stargazeShowerLYR => 'Lyrides';
 
   @override
-  String get stargazeShowerETA => 'Eta Aquariids';
+  String get stargazeShowerETA => 'Éta Aquarides';
 
   @override
-  String get stargazeShowerSDA => 'Southern Delta Aquariids';
+  String get stargazeShowerSDA => 'Delta Aquarides du Sud';
 
   @override
-  String get stargazeShowerPER => 'Perseids';
+  String get stargazeShowerPER => 'Perséides';
 
   @override
-  String get stargazeShowerSTA => 'Southern Taurids';
+  String get stargazeShowerSTA => 'Taureides du Sud';
 
   @override
-  String get stargazeShowerORI => 'Orionids';
+  String get stargazeShowerORI => 'Orionides';
 
   @override
-  String get stargazeShowerNTA => 'Northern Taurids';
+  String get stargazeShowerNTA => 'Taureides du Nord';
 
   @override
-  String get stargazeShowerLEO => 'Leonids';
+  String get stargazeShowerLEO => 'Léonides';
 
   @override
-  String get stargazeShowerGEM => 'Geminids';
+  String get stargazeShowerGEM => 'Géminides';
 
   @override
-  String get stargazeShowerURS => 'Ursids';
+  String get stargazeShowerURS => 'Ursides';
 
   @override
-  String get stargazeCatHeader => 'Stargazing at your saved place';
+  String get stargazeCatHeader =>
+      'Observation des étoiles à votre lieu enregistré';
 
   @override
   String get stargazeCatHint =>
-      'Off until you switch them on. Events you tap \"Alert me\" on always arrive.';
+      'Désactivé jusqu\'à ce que vous les activiez. Les événements sur lesquels vous appuyez sur \"Alerte moi\" arrivent toujours.';
 
   @override
-  String get stargazeCatParades => 'Planet parades';
+  String get stargazeCatParades => 'Parades de planètes';
 
   @override
-  String get stargazeCatMeteors => 'Meteor shower peaks';
+  String get stargazeCatMeteors => 'Pics d\'essaims de météores';
 
   @override
-  String get stargazeCatMilkyWay => 'Milky Way dark nights';
+  String get stargazeCatMilkyWay => 'Nuits sombres de la Voie lactée';
 
   @override
-  String get stargazeCatDarkWeekends => 'New-moon dark weekends';
+  String get stargazeCatDarkWeekends => 'Week-ends sombres de nouvelle lune';
 
   @override
-  String get stargazeCatEclipses => 'Eclipses visible from your place';
+  String get stargazeCatEclipses => 'Éclipses visibles depuis votre lieu';
 }

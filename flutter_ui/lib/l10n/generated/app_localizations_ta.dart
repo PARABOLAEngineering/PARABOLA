@@ -211,11 +211,12 @@ class AppLocalizationsTa extends AppLocalizations {
       'எல்லாமும் உங்கள் சாதனத்திலேயே இயங்குகிறது. கணக்கு இல்லை, டிராக்கிங் இல்லை, கிளவுட் சார்பு இல்லை. உங்கள் ஜாதகங்கள், குறிப்புகள் மற்றும் ஆராய்ச்சி உங்கள் வால்ட்டில் இருக்கும் — மேலும் குறியீடு இலவசம் மற்றும் திறந்த மூலமாகும்.';
 
   @override
-  String get welcomeImportInviteTitle => 'Bring your charts with you?';
+  String get welcomeImportInviteTitle =>
+      'உங்கள் ஜாதகங்களைக் கொண்டு வருகிறீர்களா?';
 
   @override
   String get welcomeImportInviteBody =>
-      'Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files.';
+      'Astro Gold, Solar Fire, TimePassages, அல்லது பிற ஆப்ஸ் (.sfcht, .chd, .qck, .aaf, .zbs, மற்றும் மேலும்) నుండి ஜாதகங்களை இறக்குமதி செய்யவும். இது எப்போதும் மெனு › Import Chart Files வழியாக செய்யலாம்.';
 
   @override
   String get profileManageSubtitle =>
@@ -481,7 +482,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'சொற்களின் தெளிவு';
 
   @override
-  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+  String get kbSectionDisagreements => 'பயிற்சியாளர்கள் விவாதிக்கும் இடங்கள்';
 
   @override
   String get kbSectionInDepth => 'ஆழமாக';
@@ -683,234 +684,234 @@ class AppLocalizationsTa extends AppLocalizations {
   String get navBackToDashboard => 'முகப்பு';
 
   @override
-  String get astroBodySun => 'Sun';
+  String get astroBodySun => 'சூரியன்';
 
   @override
-  String get astroBodyMoon => 'Moon';
+  String get astroBodyMoon => 'சந்திரன்';
 
   @override
-  String get astroBodyMercury => 'Mercury';
+  String get astroBodyMercury => 'புதன்';
 
   @override
-  String get astroBodyVenus => 'Venus';
+  String get astroBodyVenus => 'சுக்கிரன்';
 
   @override
-  String get astroBodyMars => 'Mars';
+  String get astroBodyMars => 'செவ்வாய்';
 
   @override
-  String get astroBodyJupiter => 'Jupiter';
+  String get astroBodyJupiter => 'வியாழன்';
 
   @override
-  String get astroBodySaturn => 'Saturn';
+  String get astroBodySaturn => 'சனி';
 
   @override
-  String get astroBodyUranus => 'Uranus';
+  String get astroBodyUranus => 'உரேனஸ்';
 
   @override
-  String get astroBodyNeptune => 'Neptune';
+  String get astroBodyNeptune => 'நெப்டியூன்';
 
   @override
-  String get astroBodyPluto => 'Pluto';
+  String get astroBodyPluto => 'ப்ளூட்டோ';
 
   @override
-  String get astroBodyEarth => 'Earth';
+  String get astroBodyEarth => 'பூமி';
 
   @override
-  String get astroBodyChiron => 'Chiron';
+  String get astroBodyChiron => 'சிரான்';
 
   @override
-  String get astroBodyCeres => 'Ceres';
+  String get astroBodyCeres => 'சீரீஸ்';
 
   @override
-  String get astroBodyPallas => 'Pallas';
+  String get astroBodyPallas => 'பல்லாஸ்';
 
   @override
-  String get astroBodyJuno => 'Juno';
+  String get astroBodyJuno => 'ஜூனோ';
 
   @override
-  String get astroBodyVesta => 'Vesta';
+  String get astroBodyVesta => 'வெஸ்தா';
 
   @override
-  String get astroBodyNorthNode => 'North Node';
+  String get astroBodyNorthNode => 'வடக்கு நோடு';
 
   @override
-  String get astroBodySouthNode => 'South Node';
+  String get astroBodySouthNode => 'தெற்கு நோடு';
 
   @override
-  String get astroBodyTrueNode => 'True Node';
+  String get astroBodyTrueNode => 'உண்மை நோடு';
 
   @override
-  String get astroBodyMeanNode => 'Mean Node';
+  String get astroBodyMeanNode => 'சராசரி நோடு';
 
   @override
-  String get astroBodyLilith => 'Lilith';
+  String get astroBodyLilith => 'லிலித்';
 
   @override
-  String get astroBodyAscendant => 'Ascendant';
+  String get astroBodyAscendant => 'உயர்ந்த புள்ளி';
 
   @override
-  String get astroBodyMidheaven => 'Midheaven';
+  String get astroBodyMidheaven => 'மத்திய வானம்';
 
   @override
-  String get astroBodyDescendant => 'Descendant';
+  String get astroBodyDescendant => 'கீழ்ந்த புள்ளி';
 
   @override
-  String get astroBodyImumCoeli => 'Imum Coeli';
+  String get astroBodyImumCoeli => 'இமும் கோலி';
 
   @override
-  String get astroBodyVertex => 'Vertex';
+  String get astroBodyVertex => 'வர்டெக்ஸ்';
 
   @override
-  String get astroBodyFortune => 'Part of Fortune';
+  String get astroBodyFortune => 'பார்ட் ஆஃப் ஃபார்சூன்';
 
   @override
-  String get astroSignAries => 'Aries';
+  String get astroSignAries => 'மேஷம்';
 
   @override
-  String get astroSignTaurus => 'Taurus';
+  String get astroSignTaurus => 'ரிஷபம்';
 
   @override
-  String get astroSignGemini => 'Gemini';
+  String get astroSignGemini => 'மிதுனம்';
 
   @override
-  String get astroSignCancer => 'Cancer';
+  String get astroSignCancer => 'கடகம்';
 
   @override
-  String get astroSignLeo => 'Leo';
+  String get astroSignLeo => 'சிம்மம்';
 
   @override
-  String get astroSignVirgo => 'Virgo';
+  String get astroSignVirgo => 'கன்னி';
 
   @override
-  String get astroSignLibra => 'Libra';
+  String get astroSignLibra => 'துலாம்';
 
   @override
-  String get astroSignScorpio => 'Scorpio';
+  String get astroSignScorpio => 'விருச்சிகம்';
 
   @override
-  String get astroSignSagittarius => 'Sagittarius';
+  String get astroSignSagittarius => 'தனுசு';
 
   @override
-  String get astroSignCapricorn => 'Capricorn';
+  String get astroSignCapricorn => 'மகரம்';
 
   @override
-  String get astroSignAquarius => 'Aquarius';
+  String get astroSignAquarius => 'கும்பம்';
 
   @override
-  String get astroSignPisces => 'Pisces';
+  String get astroSignPisces => 'மீனம்';
 
   @override
-  String get astroAspectConjunction => 'Conjunction';
+  String get astroAspectConjunction => 'சம்ஸ்பந்தம்';
 
   @override
-  String get astroAspectOpposition => 'Opposition';
+  String get astroAspectOpposition => 'எதிர்ப்பு';
 
   @override
-  String get astroAspectTrine => 'Trine';
+  String get astroAspectTrine => 'திரிகோணம்';
 
   @override
-  String get astroAspectSquare => 'Square';
+  String get astroAspectSquare => 'சதுரம்';
 
   @override
-  String get astroAspectSextile => 'Sextile';
+  String get astroAspectSextile => 'செக்ஸ்டைல்';
 
   @override
-  String get astroAspectQuincunx => 'Quincunx';
+  String get astroAspectQuincunx => 'குவின்குன்ஸ்';
 
   @override
-  String get astroAspectSemisextile => 'Semisextile';
+  String get astroAspectSemisextile => 'செமிசெக்ஸ்டைல்';
 
   @override
-  String get astroAspectSemisquare => 'Semisquare';
+  String get astroAspectSemisquare => 'செமிசதுரம்';
 
   @override
-  String get astroAspectSesquiquadrate => 'Sesquiquadrate';
+  String get astroAspectSesquiquadrate => 'செஸ்குவிகுவாட்ரேட்';
 
   @override
-  String get astroAspectQuintile => 'Quintile';
+  String get astroAspectQuintile => 'குவிண்டைல்';
 
   @override
-  String get astroAspectBiquintile => 'Biquintile';
+  String get astroAspectBiquintile => 'பிகுவிண்டைல்';
 
   @override
-  String get caseCoursePresent => 'Present course';
+  String get caseCoursePresent => 'தற்போதைய படிப்பு';
 
   @override
   String caseCourseProgress(int done, int total) {
-    return 'Lessons · $done of $total complete';
+    return 'பாடங்கள் · $done of $total complete';
   }
 
   @override
   String caseCourseMissingDoc(String id) {
-    return 'Missing document ($id)';
+    return 'வெளியான ஆவணம் ($id)';
   }
 
   @override
   String caseCourseLessonComplete(int number) {
-    return 'Lesson $number complete';
+    return 'பாடம் $number முடிந்தது';
   }
 
   @override
-  String get caseFamilyKindParent => 'is a parent of';
+  String get caseFamilyKindParent => 'தந்தை/தாய்';
 
   @override
-  String get caseFamilyKindChild => 'is a child of';
+  String get caseFamilyKindChild => 'மகள்/மகன்';
 
   @override
-  String get caseFamilyKindPartner => 'is the partner of';
+  String get caseFamilyKindPartner => 'இணை';
 
   @override
-  String get caseFamilyKindSibling => 'is a sibling of';
+  String get caseFamilyKindSibling => 'சகோதர/சகோதரி';
 
   @override
-  String get caseFamilyAddRelationship => 'Add relationship';
+  String get caseFamilyAddRelationship => 'உறவைச் சேர்க்க';
 
   @override
-  String get caseFamilyAdd => 'Add';
+  String get caseFamilyAdd => 'சேர்';
 
   @override
-  String get caseFamilyOpenChart => 'Open chart';
+  String get caseFamilyOpenChart => 'வரைபடத்தை திறக்க';
 
   @override
   String caseFamilyRemoveLink(String relation) {
-    return 'Remove: $relation';
+    return 'நீக்கு: $relation';
   }
 
   @override
   String caseFamilyNamesJoin(String first, String second) {
-    return '$first and $second';
+    return '$first மற்றும் $second';
   }
 
   @override
   String caseFamilyGeneration(int number) {
-    return 'generation $number';
+    return 'பெ Tamil $number';
   }
 
   @override
   String caseFamilyChildOf(String names) {
-    return 'child of $names';
+    return '$names இவரின் குழந்தை';
   }
 
   @override
   String caseFamilyPartnerOf(String names) {
-    return 'partner of $names';
+    return '$names இவரின் இணை';
   }
 
   @override
   String caseFamilyParentOf(String names) {
-    return 'parent of $names';
+    return '$names இவரின் பெற்றோர்';
   }
 
   @override
   String get caseFamilyEmptyHint =>
-      'Link this case\'s charts as parents, partners and siblings to see the family tree and what repeats down the generations.';
+      'இந்த வழக்கின் வரைபடங்களை பெற்றோர், இணை மற்றும் சகோதரர்களாக இணைத்து குடும்ப மரம் மற்றும் தலைமுறைகளில் மீண்டும் வருவதைப் பார்க்கவும்.';
 
   @override
   String get caseFamilyTapHint =>
-      'Tap a person to open their chart or change their links.';
+      'வரைபடத்தை திறக்க அல்லது இணைப்புகளை மாற்ற ஒரு நபரைத் தட்டவும்.';
 
   @override
-  String get caseFamilyPatternsHeading => 'Patterns down the generations';
+  String get caseFamilyPatternsHeading => 'தலைமுறைகளில் மாதிரிகள்';
 
   @override
   String caseFamilyPatternFallback(String body, String sign) {
@@ -918,31 +919,31 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get chartTwilightTitle => 'TWILIGHT CHART';
+  String get chartTwilightTitle => 'மாலை வரைபடம்';
 
   @override
   String chartTwilightSunAbove(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° above the horizon, $when ($phase).';
+    return 'மாலை வரைபடம்: சூரியன் கிடைமட்டக் கோட்டை $deg° மேல் உள்ளது, $when ($phase).';
   }
 
   @override
   String chartTwilightSunBelow(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° below the horizon, $when ($phase).';
+    return 'மாலை வரைபடம்: சூரியன் கிடைமட்டக் கோட்டை $deg° கீழ் உள்ளது, $when ($phase).';
   }
 
   @override
-  String get chartTwilightAtSunrise => 'at sunrise';
+  String get chartTwilightAtSunrise => 'சூரிய உதயத்தில்';
 
   @override
-  String get chartTwilightAtSunset => 'at sunset';
+  String get chartTwilightAtSunset => 'சூரிய அஸ்தமனத்தில்';
 
   @override
   String chartTwilightBeforeSunrise(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunrise',
-      one: '1 minute before sunrise',
+      other: '$count நிமிடங்கள் சூரிய உதயத்திற்கு முன்பு',
+      one: 'சூரிய உதயத்திற்கு 1 நிமிடம் முன்பு',
     );
     return '$_temp0';
   }
@@ -952,8 +953,8 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunrise',
-      one: '1 minute after sunrise',
+      other: '$count நிமிடங்கள் சூரிய உதயத்திற்கு பிந்தைய',
+      one: 'சூரிய உதயத்திற்கு 1 நிமிடம் பிந்தைய',
     );
     return '$_temp0';
   }
@@ -963,8 +964,8 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunset',
-      one: '1 minute before sunset',
+      other: '$count நிமிடங்கள் சூரிய மறைவிற்கு முன்பு',
+      one: 'சூரிய மறைவிற்கு 1 நிமிடம் முன்பு',
     );
     return '$_temp0';
   }
@@ -974,95 +975,94 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunset',
-      one: '1 minute after sunset',
+      other: '$count நிமிடங்கள் சூரிய மறைவிற்கு பிந்தைய',
+      one: 'சூரிய மறைவிற்கு 1 நிமிடம் பிந்தைய',
     );
     return '$_temp0';
   }
 
   @override
-  String get chartTwilightPhaseCivil => 'civil twilight';
+  String get chartTwilightPhaseCivil => 'சிவில் துவilight';
 
   @override
-  String get chartTwilightPhaseNautical => 'nautical twilight';
+  String get chartTwilightPhaseNautical => 'நாடக துவilight';
 
   @override
-  String get chartTwilightPhaseAstronomical => 'astronomical twilight';
+  String get chartTwilightPhaseAstronomical => 'வானியல் துவilight';
 
   @override
-  String get chartTwilightByAltitudeDay => 'By altitude this is a day chart';
+  String get chartTwilightByAltitudeDay => 'உயரத்தின்படி இது ஒரு நாள் چار்ட்';
 
   @override
-  String get chartTwilightByAltitudeNight =>
-      'By altitude this is a night chart';
+  String get chartTwilightByAltitudeNight => 'உயரத்தின்படி இது ஒரு இரவு چار்ட்';
 
   @override
   String get chartTwilightAmbiguousTail =>
-      ', but authors disagree this close to the horizon: compare the lots both ways.';
+      ', ஆனால் ஆசிரியர்கள் கிடைமட்ட வரம்பிற்கு அருகில் இதில் மாறுபடுகின்றன: இரண்டு வழிகளிலும் லாட்டுகளை ஒப்பிடவும்.';
 
   @override
   String chartTwilightSunriseSunset(String sunrise, String sunset) {
-    return 'Sunrise $sunrise · Sunset $sunset';
+    return 'சூரிய உதயம் $sunrise · சூரிய மறைவு $sunset';
   }
 
   @override
-  String get chartTwilightDawn => 'Dawn';
+  String get chartTwilightDawn => 'பிரதோஷம்';
 
   @override
-  String get chartTwilightDusk => 'Dusk';
+  String get chartTwilightDusk => 'மாலை சந்த்யா';
 
   @override
-  String get chartTwilightLot => 'Lot';
+  String get chartTwilightLot => 'லாட்';
 
   @override
-  String get chartTwilightAsDayChart => 'As a day chart';
+  String get chartTwilightAsDayChart => 'ஒரு நாள் چار்ட்டாக';
 
   @override
-  String get chartTwilightAsNightChart => 'As a night chart';
+  String get chartTwilightAsNightChart => 'ஒரு இரவு چار்ட்டாக';
 
   @override
-  String get featSkyKindStations => 'Stations';
+  String get featSkyKindStations => 'நிலைநிறுத்தங்கள்';
 
   @override
-  String get featSkyKindIngresses => 'Ingresses';
+  String get featSkyKindIngresses => 'இன்க்ரெஸ்ஸ்';
 
   @override
-  String get featSkyKindLunations => 'New & full Moons';
+  String get featSkyKindLunations => 'புதிய மற்றும் பூர்ணி நிலா';
 
   @override
-  String get featSkyKindMoonIngress => 'Moon sign changes';
+  String get featSkyKindMoonIngress => 'சந்திர ராசி மாற்றங்கள்';
 
   @override
-  String get featSkyPhaseNew => 'New Moon phase';
+  String get featSkyPhaseNew => 'புதிய நிலா கட்டம்';
 
   @override
-  String get featSkyPhaseWaxingCrescent => 'waxing crescent Moon';
+  String get featSkyPhaseWaxingCrescent => 'வளர்ந்து வரும் சந்திரக் கிரெசெண்ட்';
 
   @override
-  String get featSkyPhaseFirstQuarter => 'first quarter Moon';
+  String get featSkyPhaseFirstQuarter => 'முதல் காலம் நிலா';
 
   @override
-  String get featSkyPhaseWaxingGibbous => 'waxing gibbous Moon';
+  String get featSkyPhaseWaxingGibbous => 'வளர்ந்து வரும் சந்திரக் கிப்பஸ்';
 
   @override
-  String get featSkyPhaseFull => 'Full Moon phase';
+  String get featSkyPhaseFull => 'பூர்ணி நிலா கட்டம்';
 
   @override
-  String get featSkyPhaseWaningGibbous => 'waning gibbous Moon';
+  String get featSkyPhaseWaningGibbous => 'குறைந்து வரும் சந்திரக் கிப்பஸ்';
 
   @override
-  String get featSkyPhaseLastQuarter => 'last quarter Moon';
+  String get featSkyPhaseLastQuarter => 'கடைசி காலம் நிலா';
 
   @override
-  String get featSkyPhaseWaningCrescent => 'waning crescent Moon';
+  String get featSkyPhaseWaningCrescent => 'குறைந்து வரும் சந்திரக் கிரெசெண்ட்';
 
   @override
   String featSkyJournalEntry(Object entry) {
-    return 'journal entry $entry';
+    return 'ஜர்னல் பதிவு $entry';
   }
 
   @override
-  String get featSkyNoEventsShort => 'no events';
+  String get featSkyNoEventsShort => 'நிகழ்வுகள் இல்லை';
 
   @override
   String featSkyDayLabel(Object date, Object events, Object phase) {
@@ -1071,355 +1071,361 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String featSkyExportedSnack(int count, String month) {
-    return 'Copied $count events for $month as an .ics calendar';
+    return '$count நிகழ்வுகள் $month க்கு .ics காலண்டராக நகலெடுக்கப்பட்டது';
   }
 
   @override
   String featSkyExportedSavedSuffix(Object path) {
-    return ' and saved to $path — open it to add them to your calendar app';
+    return ' மற்றும் $path க்கு சேமிக்கப்பட்டது — அவற்றை உங்கள் காலண்டர் செயலியில் சேர்க்க திறக்கவும்';
   }
 
   @override
-  String get featSkyTitle => 'Sky Calendar';
+  String get featSkyTitle => 'வானக் காலண்டர்';
 
   @override
-  String get featSkyShowGrid => 'Show month grid';
+  String get featSkyShowGrid => 'மாதக் கட்டத்தை காட்டு';
 
   @override
-  String get featSkyShowAgenda => 'Show agenda list';
+  String get featSkyShowAgenda => 'அஜெண்டா பட்டியலை காட்டு';
 
   @override
-  String get featSkyExportTooltip => 'Export .ics (copies to clipboard)';
+  String get featSkyExportTooltip =>
+      '.ics ஏற்றுமதி (கிளிபோர்டுக்கு நகலெடுக்கிறது)';
 
   @override
-  String get featSkyLoading => 'Loading sky events';
+  String get featSkyLoading => 'வான நிகழ்வுகள் ஏற்றப்படுகிறது';
 
   @override
-  String get featPreviousMonth => 'Previous month';
+  String get featPreviousMonth => 'முந்திய மாதம்';
 
   @override
-  String get featNextMonth => 'Next month';
+  String get featNextMonth => 'அடுத்த மாதம்';
 
   @override
-  String get featToday => 'Today';
+  String get featToday => 'இன்று';
 
   @override
-  String get featSkyNoEventsDay => 'No events this day.';
+  String get featSkyNoEventsDay => 'இன்று நிகழ்வுகள் இல்லை.';
 
   @override
-  String get featSkyNoEventsMonth => 'No events this month.';
+  String get featSkyNoEventsMonth => 'இந்த மாதம் நிகழ்வுகள் இல்லை.';
 
   @override
-  String get featSkyCaseFallback => 'Case';
+  String get featSkyCaseFallback => 'கேஸ்';
 
   @override
   String get featSkyDayPattern => 'EEEE d MMMM y';
 
   @override
-  String get setKeysTitle => 'Keyboard Shortcuts';
+  String get setKeysTitle => 'கீபோர்டு சுருக்கவழிகள்';
 
   @override
-  String get setKeysExportTooltip => 'Export shortcuts';
+  String get setKeysExportTooltip => 'சுருக்கவழிகளை ஏற்றுமதி செய்யவும்';
 
   @override
-  String get setKeysImportTooltip => 'Import shortcuts';
+  String get setKeysImportTooltip => 'சுருக்கவழிகளை இறக்குமதி செய்யவும்';
 
   @override
-  String get setMoreTooltip => 'More';
+  String get setMoreTooltip => 'மேலும்';
 
   @override
-  String get setKeysResetAllDone => 'All shortcuts reset to their defaults.';
+  String get setKeysResetAllDone =>
+      'அனைத்து சுருக்கவழிகளும் அவற்றின் இயல்புநிலைக்கு மீட்டமைக்கப்பட்டன.';
 
   @override
-  String get setKeysResetAll => 'Reset all to defaults';
+  String get setKeysResetAll => 'அனைத்தையும் இயல்புநிலைக்கு மீட்டமைக்கவும்';
 
   @override
-  String get setKeysChartGroupPrefix => 'Chart · ';
+  String get setKeysChartGroupPrefix => 'চার্ট · ';
 
   @override
   String get setKeysIntro =>
-      '\"Mod\" is ⌘ on a Mac and Ctrl elsewhere. Chart shortcuts work while a chart is open; plain keys pause while you type in a text field.';
+      '\"Mod\" என்பது Mac-இல் ⌘ மற்றும் பிற இடங்களில் Ctrl. ஒரு چار்டு திறக்கப்பட்டிருக்கும்போது چار்டு சுருக்கவழிகள் செயல்படும்; உரை தளத்தில் தட்டும்போது சாதாரண கீಗಳು நிறுத்தப்படும்.';
 
   @override
   String get setKeysExportedShared =>
-      'Shortcuts exported, and copied to the clipboard.';
+      'சுருக்கவழிகள் ஏற்றுமதி செய்யப்பட்டன, மற்றும் கிளிபோர்டுக்கு நகலெடுக்கப்பட்டது.';
 
   @override
   String get setKeysExportedClipboard =>
-      'Shortcuts copied to the clipboard as JSON.';
+      'சுருக்கவழிகள் JSON வடிவத்தில் கிளிபோர்டுக்கு நகலெடுக்கப்பட்டது.';
 
   @override
-  String get setKeysFromFile => 'From a file';
+  String get setKeysFromFile => 'ஒரு கோப்பிலிருந்து';
 
   @override
-  String get setKeysFromClipboard => 'From the clipboard';
+  String get setKeysFromClipboard => 'கிளிபோர்டிலிருந்து';
 
   @override
-  String get setKeysImported => 'Shortcuts imported.';
+  String get setKeysImported => 'சுருக்கவழிகள் இறக்குமதி செய்யப்பட்டன.';
 
   @override
-  String get setKeysNoShortcut => 'no shortcut';
+  String get setKeysNoShortcut => 'சுருக்கவழி இல்லை';
 
   @override
-  String get setKeysOrSeparator => ', or ';
+  String get setKeysOrSeparator => ', அல்லது ';
 
   @override
   String setKeysRemoveTooltip(String key) {
-    return 'Remove $key';
+    return '$key ಅನ್ನು நீக்கவும்';
   }
 
   @override
   String setKeysAddTooltip(String action) {
-    return 'Add a shortcut for $action';
+    return '$action க்கு ஒரு சுருக்கவழியைச் சேர்க்கவும்';
   }
 
   @override
   String setKeysResetActionTooltip(String action) {
-    return 'Reset $action to default';
+    return '$action ಅನ್ನು இயல்புநிலைக்கு மீட்டமைக்கவும்';
   }
 
   @override
-  String get setKeysInUseTitle => 'Already in use';
+  String get setKeysInUseTitle => 'ஏற்கனவே பயன்பாட்டில் உள்ளது';
 
   @override
   String setKeysInUseBody(String key, String actions) {
-    return '$key is used by $actions. Use it here too?';
+    return '$key $actions tomonidan பயன்படுத்தப்படுகிறது. இதனையும் இங்கே பயன்படுத்த விரும்புகிறீர்களா?';
   }
 
   @override
-  String get setKeysUseIt => 'Use it';
+  String get setKeysUseIt => 'இதைப் பயன்படுத்தவும்';
 
   @override
   String setKeysAdded(String action, String key) {
-    return '$action: $key added.';
+    return '$action: $key சேர்க்கப்பட்டது.';
   }
 
   @override
   String setKeysRecordTitle(String action) {
-    return 'New shortcut for $action';
+    return '$action க்கு புதிய சுருக்கவழி';
   }
 
   @override
-  String get setKeysPressNow => 'Press the keys now.';
+  String get setKeysPressNow => 'இப்போது கீகளை அழுத்தவும்.';
 
   @override
-  String get shellMomentSavingAs => 'Saving this moment as';
+  String get shellMomentSavingAs => 'இந்த தருணத்தை சேமிக்கிறது';
 
   @override
-  String get shellMomentSaveAsQuestion => 'Save this moment as?';
+  String get shellMomentSaveAsQuestion =>
+      'இந்த தருணத்தை என்ன பெயரில் சேமிக்க வேண்டும்?';
 
   @override
-  String get shellTabNewTab => 'New Tab';
+  String get shellTabNewTab => 'புதிய டேப்';
 
   @override
-  String get shellTabChart => 'Chart';
+  String get shellTabChart => 'چار্ট';
 
   @override
-  String get shellTabCase => 'Case';
+  String get shellTabCase => 'கேஸ்';
 
   @override
-  String get shellTabPlanetarium => 'Planetarium';
+  String get shellTabPlanetarium => 'பிளனேட்டेरியம்';
 
   @override
-  String get shellTabTimeline => 'Timeline';
+  String get shellTabTimeline => 'டைம் லைன்';
 
   @override
-  String get shellTabPatternSearch => 'Pattern Search';
+  String get shellTabPatternSearch => 'பैटர்ன் தேடல்';
 
   @override
-  String get shellTabSiderealLab => 'Sidereal Lab';
+  String get shellTabSiderealLab => 'சidereal லேப்';
 
   @override
-  String get shellTabMassImport => 'Mass Import';
+  String get shellTabMassImport => 'பரவலான இறக்குமதி';
 
   @override
-  String get shellTabYearEphemeris => 'Year Ephemeris';
+  String get shellTabYearEphemeris => 'ஆண்டு எஃபிமெரிஸ்';
 
   @override
-  String get shellTabZodiacalReleasing => 'Zodiacal Releasing';
+  String get shellTabZodiacalReleasing => 'ஜோடியாகல் ரிலீசிங்';
 
   @override
-  String get shellTabAstrocartography => 'Astrocartography';
+  String get shellTabAstrocartography => 'ஆஸ்ட்ரோகார்டோகிராபி';
 
   @override
-  String get shellTabLunations => 'Lunations';
+  String get shellTabLunations => 'சந்திரக் கட்டங்கள்';
 
   @override
-  String get shellTabSkyCalendar => 'Sky Calendar';
+  String get shellTabSkyCalendar => 'வான்காலக் calendrier';
 
   @override
-  String get shellTabAppearance => 'Appearance';
+  String get shellTabAppearance => 'காட்சி';
 
   @override
-  String get shellTabChartDefaults => 'Chart Defaults';
+  String get shellTabChartDefaults => 'சார್ಟ್ இயல்புகள்';
 
   @override
-  String get shellTabBackupSync => 'Backup & Sync';
+  String get shellTabBackupSync => 'பேக்அப் & சிங்க்';
 
   @override
   String casePresenterSlideLabel(int number, int total, String heading) {
-    return 'Slide $number of $total: $heading';
+    return 'ஸ்லைடு $number of $total: $heading';
   }
 
   @override
-  String get casePresenterScreenBlanked => 'Screen blanked';
+  String get casePresenterScreenBlanked => 'மontreya மறைக்கப்பட்டது';
 
   @override
-  String get casePresenterBlankedLabel => 'Screen blanked. Press F to return.';
+  String get casePresenterBlankedLabel =>
+      'மontreya மறைக்கப்பட்டது. திரும்ப F அழுத்தவும்.';
 
   @override
-  String get casePresenterEmpty => 'This document is empty';
+  String get casePresenterEmpty => 'இந்த ஆவணம் காலியாக உள்ளது';
 
   @override
   String casePresenterElapsed(String clock) {
-    return 'Elapsed $clock';
+    return 'முடிந்த நேரம் $clock';
   }
 
   @override
-  String get casePresenterSpeakerNotes => 'Speaker notes';
+  String get casePresenterSpeakerNotes => 'பேசுநர் குறிப்புகள்';
 
   @override
-  String get casePresenterNoNotes => 'None';
+  String get casePresenterNoNotes => 'ஏதுமில்லை';
 
   @override
-  String get casePresenterLastSlide => 'Last slide';
+  String get casePresenterLastSlide => 'கடைசி ஸ்லைடு';
 
   @override
   String casePresenterNextSlide(String heading) {
-    return 'Next: $heading';
+    return 'அடுத்து: $heading';
   }
 
   @override
-  String get casePresenterExitTooltip => 'Exit presenter (Esc)';
+  String get casePresenterExitTooltip => 'வெளியேறு (Esc)';
 
   @override
-  String get casePresenterPrevTooltip => 'Previous slide (Left arrow)';
+  String get casePresenterPrevTooltip => 'முந்திய ஸ்லைடு (இடது அம்பு)';
 
   @override
-  String get casePresenterNextTooltip => 'Next slide (Right arrow)';
+  String get casePresenterNextTooltip => 'அடுத்த ஸ்லைடு (வலது அம்பு)';
 
   @override
-  String get casePresenterShowTooltip => 'Show slide (F)';
+  String get casePresenterShowTooltip => 'ஸ்லைடு காட்டு (F)';
 
   @override
-  String get casePresenterBlankTooltip => 'Blank screen (F)';
+  String get casePresenterBlankTooltip => 'மontreya மறை (F)';
 
   @override
-  String get chartContextPickerTitle => 'Select Saved Vault Chart';
+  String get chartContextPickerTitle =>
+      'சேமிக்கப்பட்ட வால்ட் சார்டைத் தேர்வு செய்யவும்';
 
   @override
   String get chartContextPickerEmpty =>
-      'No saved charts in Vault yet. Try Live Sky Now or create a New Case.';
+      'வால்ட்டில் இன்னும் சேமிக்கப்பட்ட சார்ட்கள் இல்லை. லைவ் ஸ்கை நאו அல்லது புதிய கேஸ் உருவாக்கவும்.';
 
   @override
-  String get chartContextCustomTitle => 'Custom Date, Time & City';
+  String get chartContextCustomTitle =>
+      'சுயவரையறுக்கப்பட்ட நாள், நேரம் & நகரம்';
 
   @override
-  String get chartContextMomentLabel => 'Chart / Moment Label';
+  String get chartContextMomentLabel => 'சார்ட் / தருணம் பெயர்';
 
   @override
-  String get chartContextCitySearchLabel => 'Search Offline City (GeoNames)';
+  String get chartContextCitySearchLabel => 'ஆஃப்லைன் நகரம் தேடு (GeoNames)';
 
   @override
-  String get chartContextCitySearchHint => 'e.g. Varanasi, Athens, New York';
+  String get chartContextCitySearchHint => 'உதா. வாரணாசி, எதென்ஸ், நியூயார்க்';
 
   @override
-  String get chartContextSearchCitiesTooltip => 'Search cities';
+  String get chartContextSearchCitiesTooltip => 'நகரங்கள் தேடு';
 
   @override
-  String get chartContextLatLabel => 'Lat (°)';
+  String get chartContextLatLabel => 'அக்சಾಂஷா (°)';
 
   @override
-  String get chartContextLonLabel => 'Lon (°)';
+  String get chartContextLonLabel => 'ரேகಾಂகம் (°)';
 
   @override
-  String get chartContextApply => 'Apply Context';
+  String get chartContextApply => 'சூழலைப் பயன்படுத்தவும்';
 
   @override
-  String get chartContextBadgeVault => 'VAULT';
+  String get chartContextBadgeVault => 'வால்ட்';
 
   @override
-  String get chartContextBadgeTab => 'TAB';
+  String get chartContextBadgeTab => 'டேப்';
 
   @override
-  String get chartContextBadgeLiveSky => 'LIVE SKY';
+  String get chartContextBadgeLiveSky => 'லைவ் ஸ்கை';
 
   @override
-  String get chartContextBadgeCustom => 'CUSTOM';
+  String get chartContextBadgeCustom => 'சுயவரையறுக்கப்பட்டது';
 
   @override
-  String get chartContextBadgeChart => 'CHART';
+  String get chartContextBadgeChart => 'சார்ட்';
 
   @override
-  String get setLinkNewTokenTitle => 'New access token';
+  String get setLinkNewTokenTitle => 'புதிய அணுகல் டோக்கன்';
 
   @override
-  String get setLinkTokenNameLabel => 'Name';
+  String get setLinkTokenNameLabel => 'பெயர்';
 
   @override
-  String get setLinkTokenNameHint => 'e.g. Bitcoin script';
+  String get setLinkTokenNameHint => 'உதா. பிட்காயின் ஸ்கிரிப்ட்';
 
   @override
-  String get setLinkCreate => 'Create';
+  String get setLinkCreate => 'உருவாக்கு';
 
   @override
   String get setLinkTokenCreatedAnnounce =>
-      'Token created and copied. It will not be shown again.';
+      'டோக்கன் உருவாக்கப்பட்டு நகலெடுத்து வைக்கப்பட்டது. இது மீண்டும் காட்டப்படாது.';
 
   @override
-  String get setLinkCopyTokenTitle => 'Copy your token now';
+  String get setLinkCopyTokenTitle => 'உங்கள் டோக்கினை இப்போது நகலெடுக்கவும்';
 
   @override
   String get setLinkCopyTokenBody =>
-      'It is on your clipboard. PARABOLA keeps only a fingerprint of it, so it cannot show it again.';
+      'இது உங்கள் கிளிபோர்டில் உள்ளது. PARABOLA அதன் மட்டுமே ஒரு கைரேகத்தை மட்டுமே வைத்திருக்கிறது, எனவே அதை மீண்டும் காட்ட முடியாது.';
 
   @override
   String get setLinkHeaderLocalApi => 'LOCAL API';
 
   @override
   String get setLinkEnabledTitle =>
-      'Let scripts and apps on this device connect';
+      'இந்த சாதனத்தில் உள்ள ஸ்கிரிப்ட்கள் மற்றும் ஆப்ஸ் இணைக்க அனுமதிக்கவும்';
 
   @override
   String setLinkEnabledOn(String port) {
-    return 'On at http://127.0.0.1:$port. Nothing outside this device can reach it.';
+    return 'http://127.0.0.1:$port இல் ஆன். இந்த சாதனத்திற்கு வெளியே எதுவும் இதை அணுக முடியாது.';
   }
 
   @override
   String get setLinkEnabledOff =>
-      'Off. PARABOLA never connects out; scripts you run send data in.';
+      'ஆஃப். PARABOLA ஒருபோதும் வெளிக்கு இணைக்காது; நீங்கள் இயக்கும் ஸ்கிரிப்ட்கள் தரவை உள்ளே அனுப்பும்.';
 
   @override
   String get setLinkHeaderTokens => 'ACCESS TOKENS';
 
   @override
   String setLinkTokenScopes(String scopes) {
-    return 'Can: $scopes';
+    return 'செய்ய முடியும்: $scopes';
   }
 
   @override
   String setLinkRevokeTooltip(String name) {
-    return 'Revoke $name';
+    return '$name ரெவோக் செய்யவும்';
   }
 
   @override
   String setLinkRevokedAnnounce(String name) {
-    return 'Revoked $name.';
+    return '$name ரெவோக் செய்யப்பட்டது.';
   }
 
   @override
-  String get setLinkNewToken => 'New token';
+  String get setLinkNewToken => 'புதிய டோக்கன்';
 
   @override
   String get setLinkNewTokenSubtitle =>
-      'One per script or app, with only what it needs';
+      'ஒரு ஸ்கிரிப்ட் அல்லது ஆப்பிற்கு ஒன்று, தேவையானதை மட்டுமே';
 
   @override
   String get setLinkHeaderRules => 'RULES';
 
   @override
   String setLinkDeleteRuleTooltip(String name) {
-    return 'Delete rule $name';
+    return '$name விதியை நீக்கவும்';
   }
 
   @override
@@ -1427,607 +1433,622 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String setLinkSeriesPoints(int count) {
-    return '$count points';
+    return '$count புள்ளிகள்';
   }
 
   @override
   String setDeleteNamedTooltip(String name) {
-    return 'Delete $name';
+    return '$name நீக்கவும்';
   }
 
   @override
   String get setLinkHeaderAlerts => 'RECENT ALERTS';
 
   @override
-  String get setLinkTryIt => 'Try it';
+  String get setLinkTryIt => 'முயற்சி செய்யவும்';
 
   @override
-  String get setLinkCopyExample => 'Copy example';
+  String get setLinkCopyExample => 'உதாரணத்தை நகலெடுக்கவும்';
 
   @override
-  String get setLinkExampleCopied => 'Example copied.';
+  String get setLinkExampleCopied => 'உதாரணம் நகலெடுக்கப்பட்டது.';
 
   @override
   String get setLinkReference =>
-      'Full reference: docs/LINK_API.md. A Bitcoin example that relates prices to transits to its genesis chart is in examples/link/.';
+      'முழு குறிப்பு: docs/LINK_API.md. விலைகளை அதன் ஜெனெசிஸ் சார்ட்டுடன் உள்ள ট্রான்சிட்களுடன் தொடர்புபடுத்தும் பிட்காயின் உதாரணம் examples/link/ இல் உள்ளது.';
 
   @override
-  String get caseDocUntitled => 'Untitled Document';
+  String get caseDocUntitled => 'பெயர் இல்லாத ஆவணம்';
 
   @override
-  String get caseDocHtmlCopied => 'HTML copied to the clipboard';
+  String get caseDocHtmlCopied => 'HTML கிளிபோர்டுக்கு நகலெடுக்கப்பட்டது';
 
   @override
   String caseDocHtmlCopiedSaved(String path) {
-    return 'HTML copied and saved to $path';
+    return 'HTML நகலெடுக்கப்பட்டு $path இல் சேமிக்கப்பட்டது';
   }
 
   @override
-  String get caseDocInsertChart => 'Insert chart';
+  String get caseDocInsertChart => 'சார்ட்டை சேர்க்கவும்';
 
   @override
-  String get caseDocInsertSheet => 'Insert sheet';
+  String get caseDocInsertSheet => 'ஷீட்டை சேர்க்கவும்';
 
   @override
-  String get caseDocInsertDoc => 'Insert doc';
+  String get caseDocInsertDoc => 'ஆவணத்தை சேர்க்கவும்';
 
   @override
-  String get caseDocSaveFailed => 'Could not save the document';
+  String get caseDocSaveFailed => 'ஆவணத்தை சேமிக்க முடியவில்லை';
 
   @override
-  String get caseDocSaved => 'Document saved';
+  String get caseDocSaved => 'ஆவணம் சேமிக்கப்பட்டது';
 
   @override
   String get caseDocBodyHint =>
-      '# Heading\n\nWrite here. **bold**, *italic*, - lists, > quotes.\nInsert a chart or sheet from the toolbar to embed it.';
+      '# தலைப்பு\n\nஇங்கே எழுதவும். **bold**, *italic*, - பட்டியல், > மேற்கோள்.\nகருவிப் பட்டையிலிருந்து ஒரு சார்ட்டை அல்லது ஷீட்டை சேர்த்து eingebettet செய்யவும்.';
 
   @override
-  String get caseDocDiscardTitle => 'Discard unsaved changes?';
+  String get caseDocDiscardTitle =>
+      'சேமிக்கப்படாத மாற்றங்களை தள்ளுபடி செய்ய விரும்புகிறீர்களா?';
 
   @override
-  String get caseDocKeepEditing => 'Keep editing';
+  String get caseDocKeepEditing => 'திருத்தத்தை தொடரவும்';
 
   @override
-  String get caseDocDiscard => 'Discard';
+  String get caseDocDiscard => 'தள்ளுபடி செய்யவும்';
 
   @override
-  String get caseDocTitleHint => 'Document title';
+  String get caseDocTitleHint => 'ஆவணத்தின் தலைப்பு';
 
   @override
-  String get caseDocUnpinTooltip => 'Unpin from top';
+  String get caseDocUnpinTooltip => 'மேலிருந்து தளர்த்தவும்';
 
   @override
-  String get caseDocPinTooltip => 'Pin to top';
+  String get caseDocPinTooltip => 'மேலே பिन्नல் செய்யவும்';
 
   @override
-  String get caseDocPreviewTooltip => 'Preview';
+  String get caseDocPreviewTooltip => 'முன்பார்வை';
 
   @override
-  String get caseDocCopyMarkdownTooltip => 'Copy as Markdown';
+  String get caseDocCopyMarkdownTooltip => 'Markdown ஆக நகலெடுக்கவும்';
 
   @override
-  String get caseDocCopiedMarkdown => 'Copied as Markdown';
+  String get caseDocCopiedMarkdown => 'Markdown ஆக நகலெடுக்கப்பட்டது';
 
   @override
-  String get caseDocPresentTooltip => 'Present';
+  String get caseDocPresentTooltip => 'வரவு';
 
   @override
-  String get caseDocCourseTooltip => 'Course view';
+  String get caseDocCourseTooltip => 'பாடம் வீடு';
 
   @override
-  String get caseDocExportHtmlTooltip => 'Export HTML';
+  String get caseDocExportHtmlTooltip => 'HTML ஏற்றுமதி';
 
   @override
-  String get caseDocToolHeading => 'Heading';
+  String get caseDocToolHeading => 'தலைப்பு';
 
   @override
-  String get caseDocToolBold => 'Bold';
+  String get caseDocToolBold => 'தடித்த';
 
   @override
-  String get caseDocToolItalic => 'Italic';
+  String get caseDocToolItalic => 'சாய்வு';
 
   @override
-  String get caseDocToolBulleted => 'Bulleted list';
+  String get caseDocToolBulleted => 'புள்ளி பட்டியல்';
 
   @override
-  String get caseDocToolNumbered => 'Numbered list';
+  String get caseDocToolNumbered => 'எண் பட்டியல்';
 
   @override
-  String get caseDocToolQuote => 'Quote';
+  String get caseDocToolQuote => 'உரை';
 
   @override
-  String get caseDocToolDivider => 'Divider';
+  String get caseDocToolDivider => 'பிரிப்பு';
 
   @override
-  String get caseDocChartButton => 'Chart';
+  String get caseDocChartButton => 'চার্ট';
 
   @override
-  String get caseDocSheetButton => 'Sheet';
+  String get caseDocSheetButton => 'சீட்';
 
   @override
-  String get caseDocInsertLesson => 'Insert lesson';
+  String get caseDocInsertLesson => 'பாடத்தை சேர்க்க';
 
   @override
-  String get caseDocUntitledShort => 'Untitled';
+  String get caseDocUntitledShort => 'தலைமற்ற';
 
   @override
   String caseDocWordCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count words',
+      other: '$count வார்த்தைகள்',
     );
     return '$_temp0';
   }
 
   @override
   String caseDocWordCountUnsaved(String words) {
-    return '$words · unsaved';
+    return '$words · சேமிக்கப்படவில்லை';
   }
 
   @override
   String caseDocMissingChart(String id) {
-    return 'Missing chart ($id)';
+    return 'চার্ট இல்லை ($id)';
   }
 
   @override
   String caseDocChartSemantics(String label, String when, String facts) {
-    return 'Chart: $label. $when. $facts';
+    return 'চার্ট: $label. $when. $facts';
   }
 
   @override
-  String get caseDocLesson => 'Lesson';
+  String get caseDocLesson => 'பாடம்';
 
   @override
   String caseDocMissingSheet(String id) {
-    return 'Missing sheet ($id)';
+    return 'சீட் இல்லை ($id)';
   }
 
   @override
   String caseDocMoreRows(int count) {
-    return '… $count more rows in the sheet';
+    return '… $count மேலும் வரிகள் சீட்டில்';
   }
 
   @override
-  String get toolKbRemoveFactoidTooltip => 'Remove Contributed Factoid';
+  String get toolKbRemoveFactoidTooltip => 'பங்களித்த உண்மையை அகற்று';
 
   @override
   String toolKbPublicDomainPlateCredit(Object credit) {
-    return 'Public Domain Plate • $credit';
+    return 'பொது துறை தட்டை • $credit';
   }
 
   @override
-  String get toolKbCloseFullscreenTooltip => 'Close Fullscreen';
+  String get toolKbCloseFullscreenTooltip => 'முழு திரையை மூடு';
 
   @override
-  String get toolKbNasaImagery => 'NASA Imagery';
+  String get toolKbNasaImagery => 'NASA பிம்பங்கள்';
 
   @override
-  String get toolKbPublicDomainPlate => 'Public Domain Plate';
+  String get toolKbPublicDomainPlate => 'பொது துறை தட்டை';
 
   @override
   String toolKbNasaPhotoSemantics(Object title, Object id) {
-    return 'NASA Public Domain photography: $title ($id)';
+    return 'NASA பொது துறை புகைப்படம்: $title ($id)';
   }
 
   @override
   String toolKbIllustrationSemantics(Object title, Object id) {
-    return 'Public Domain illustration: $title ($id)';
+    return 'பொது துறை வரைச்சல்: $title ($id)';
   }
 
   @override
-  String get toolKbArchive => 'Archive';
+  String get toolKbArchive => 'ஆவணப்படுத்து';
 
   @override
-  String get toolKbNasaPublicDomain => 'NASA Public Domain';
+  String get toolKbNasaPublicDomain => 'NASA பொது துறை';
 
   @override
-  String get toolKbEditEntryTooltip => 'Edit Entry';
+  String get toolKbEditEntryTooltip => 'ஒன்றை திருத்து';
 
   @override
-  String get toolKbDeleteEntryTooltip => 'Delete Entry';
+  String get toolKbDeleteEntryTooltip => 'ஒன்றை நீக்கு';
 
   @override
-  String get toolKbDeleteEntryTitle => 'Delete Knowledgebase Entry?';
+  String get toolKbDeleteEntryTitle => 'ஜ্ঞানக் களஞ்சிய ஒன்றை நீக்குக?';
 
   @override
   String toolKbDeleteEntryMessage(Object title) {
-    return 'Delete \"$title\" from your personal Knowledgebase?';
+    return '\"$title\" உங்கள் தனிப்பட்ட ஜ্ঞানக் களஞ்சியத்திலிருந்து நீக்கப்படுமா?';
   }
 
   @override
   String toolKbDeletedEntry(Object title) {
-    return 'Deleted \"$title\"';
+    return '\"$title\" நீக்கப்பட்டது';
   }
 
   @override
-  String get toolKbNasaPortal => 'NASA Portal';
+  String get toolKbNasaPortal => 'NASA தளம்';
 
   @override
-  String get toolKbSourcePlate => 'Source Plate';
+  String get toolKbSourcePlate => 'மூல தட்டை';
 
   @override
-  String get toolKbMyContribution => 'MY CONTRIBUTION';
+  String get toolKbMyContribution => 'எனது பங்களிப்பு';
 
   @override
   String toolKbAgeLabel(Object age) {
-    return 'Age $age';
+    return 'வயது $age';
   }
 
   @override
-  String get toolKbBirthZero => 'Birth (0)';
+  String get toolKbBirthZero => 'பிறப்பு (0)';
 
   @override
-  String get toolKbEntryNotesHeading => 'ENTRY NOTES & CONTENT';
+  String get toolKbEntryNotesHeading => 'ஒப்பீட்டு குறிப்புகள் & உள்ளடக்கம்';
 
   @override
-  String get toolKbPracticalNotesHeading => 'PRACTICAL / STUDY NOTES';
+  String get toolKbPracticalNotesHeading => 'பractical / ஆய்வு குறிப்புகள்';
 
   @override
-  String get toolKbChartApplicationHeading => 'CHART APPLICATION & STUDY NOTES';
+  String get toolKbChartApplicationHeading =>
+      'ஜாதக பயன்பாடு & ஆய்வு குறிப்புகள்';
 
   @override
-  String get toolKbAllLenses => 'All Lenses';
+  String get toolKbAllLenses => 'அனைத்து லென்ஸ்களும்';
 
   @override
   String get toolKbNoFactoids =>
-      'No tradition factoids yet. Tap \"Add Factoid\" to contribute one under any tradition lens.';
+      'இன்னும் மரபு தகவல்கள் இல்லை. எந்த மரபு லென்ஸின் கீழ் வேண்டுமானாலும் ஒரு தகவலைச் சேர்க்க \"தகவலைச் சேர்க்க\" ஐ தட்டவும்.';
 
   @override
   String toolKbFactoidsHidden(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count factoid(s) hidden by active tradition lenses.',
+      other: '$count தகவல்கள் செயலில் உள்ள மரபு லென்ஸ்களால் மறைக்கப்பட்டுள்ளன.',
     );
     return '$_temp0';
   }
 
   @override
-  String get toolKbRunPatternButton => 'RUN THIS PATTERN ACROSS ALL OF TIME';
+  String get toolKbRunPatternButton =>
+      'இந்த மாதிரியை காலத்தின் அனைத்திலும் இயக்கவும்';
 
   @override
-  String get toolKbRelatedHeading => 'RELATED KNOWLEDGEBASE ENTRIES';
+  String get toolKbRelatedHeading => 'தொடர்புடைய அறிவு களஞ்சிய பதிவுகள்';
 
   @override
-  String get toolKbSourcesHeading => 'SOURCES & ATTRIBUTION';
+  String get toolKbSourcesHeading => 'மூலங்கள் & attribution';
 
   @override
   String toolKbEnterRange(Object min, Object max) {
-    return 'Enter $min–$max';
+    return '$min–$max ஐ உள்ளிடவும்';
   }
 
   @override
   String toolKbJumpToAgeHint(Object max) {
-    return 'Jump to Age (0–$max)';
+    return 'வயசுக்கு மாறவும் (0–$max)';
   }
 
   @override
-  String get toolKbAllSigns360 => 'All Signs (360)';
+  String get toolKbAllSigns360 => 'அனைத்து ராசிகளும் (360)';
 
   @override
   String toolKbSabianDegreeHint(Object sign) {
-    return 'Degree 1–30 in $sign';
+    return '$sign இல் 1–30 டிகிரி';
   }
 
   @override
-  String get toolKbAboutSabian => 'About Sabian Symbols';
+  String get toolKbAboutSabian => 'சேபியன் சின்னங்கள் பற்றி';
 
   @override
   String get toolKbNoEntriesMatch =>
-      'No entries match the current tradition lenses or filters.';
+      'தற்போதைய மரபு லென்ஸ்கள் அல்லது வடிகட்டிகளுடன் ஏதேனும் பதிவுகள் பொருந்தவில்லை.';
 
   @override
-  String get toolKbActivateAllLenses => 'Activate All Lenses';
+  String get toolKbActivateAllLenses => 'அனைத்து லென்ஸ்களையும் செயல்படுத்தவும்';
 
   @override
-  String get toolKbAddCustomEntry => 'Add Custom Entry';
+  String get toolKbAddCustomEntry => 'சுயவிருப்ப பதிவைச் சேர்க்கவும்';
 
   @override
-  String get toolKbMyNote => 'MY NOTE';
+  String get toolKbMyNote => 'எனது குறிப்பு';
 
   @override
-  String get toolExperimentalBadge => 'EXPERIMENTAL';
+  String get toolExperimentalBadge => 'பரிசோதனை';
 
   @override
   String get toolExpHumanDesignBlurb =>
-      'An experimental lens adds Human Design readings next to the astrology. It is a separate system and is labelled as such.';
+      'ஒரு பரிசோதனை லென்ஸ் ஜோதிடத்துடன் மனித வடிவ வாசிப்புகளைச் சேர்க்கிறது. இது ஒரு தனி முறை மற்றும் அப்படியே குறிப்பிடப்பட்டுள்ளது.';
 
   @override
-  String get toolExpHumanDesignTurnOn => 'Turn on the Human Design lens';
+  String get toolExpHumanDesignTurnOn => 'மனித வடிவ லென்ஸை இயக்கவும்';
 
   @override
-  String get toolExpHumanDesignTurnOff => 'Turn off the Human Design lens';
+  String get toolExpHumanDesignTurnOff => 'மனித வடிவ லென்ஸை நிறுத்தவும்';
 
   @override
-  String get toolExpHumanDesignOnMessage => 'The Human Design lens is on.';
+  String get toolExpHumanDesignOnMessage =>
+      'மனித வடிவ லென்ஸ் இயக்கப்பட்டுள்ளது.';
 
   @override
-  String get toolExpHumanDesignOffMessage => 'The Human Design lens is off.';
+  String get toolExpHumanDesignOffMessage =>
+      'மனித வடிவ லென்ஸ் நிறுத்தப்பட்டுள்ளது.';
 
   @override
   String get toolExpTarotBlurb =>
-      'An optional lens adds the Golden Dawn tarot correspondences: tables of the trumps, the 36 decan cards and the court cards, and the matching card on decan, sign and planet articles. Tarot is a separate system and is labelled as such.';
+      'ஒரு விருப்ப லென்ஸ் கோல்டன் டான் தாரோ ஒத்துப்போக்குகளைச் சேர்க்கிறது: Trump அட்டவணைகள், 36 டெகான் அட்டவணைகள் மற்றும் அரசர் அட்டவணைகள், மற்றும் டெகான், ராசி மற்றும் கிரக கட்டுரைகளில் பொருந்தும் அட்டவணை. தாரோ ஒரு தனி முறை மற்றும் அப்படியே குறிப்பிடப்பட்டுள்ளது.';
 
   @override
-  String get toolExpTarotTurnOn => 'Turn on the Tarot lens';
+  String get toolExpTarotTurnOn => 'தாரோ லென்ஸை இயக்கவும்';
 
   @override
-  String get toolExpTarotTurnOff => 'Turn off the Tarot lens';
+  String get toolExpTarotTurnOff => 'தாரோ லென்ஸை நிறுத்தவும்';
 
   @override
-  String get toolExpTarotOnMessage => 'The Tarot lens is on.';
+  String get toolExpTarotOnMessage => 'தாரோ லென்ஸ் இயக்கப்பட்டுள்ளது.';
 
   @override
-  String get toolExpTarotOffMessage => 'The Tarot lens is off.';
+  String get toolExpTarotOffMessage => 'தாரோ லென்ஸ் நிறுத்தப்பட்டுள்ளது.';
 
   @override
-  String get chartTabsOpenNewTitle => 'Open New Chart Tab';
+  String get chartTabsOpenNewTitle => 'புதிய ஜாதக டேப್ திறக்கவும்';
 
   @override
-  String get chartTabsCurrentSkyNow => 'Current Sky (Now)';
+  String get chartTabsCurrentSkyNow => 'தற்போதைய வானம் (இப்ப)';
 
   @override
   String get chartTabsCurrentSkyCaseHint =>
-      'Opens unsaved transit/moment tab or save into case';
+      'சேமிக்கப்படாத கடந்தகால/நேரம் டேபை திறக்கவும் அல்லது case-இல் சேமிக்கவும்';
 
   @override
   String get chartTabsCurrentSkyScratchHint =>
-      'Opens in a new unsaved scratch tab';
+      'புதிய சேமிக்கப்படாத scratch டேபில் திறக்கவும்';
 
   @override
-  String get chartTabsMassImport => 'Mass Import / Paste / AI Extract';
+  String get chartTabsMassImport =>
+      'பலவுமுறை இறக்குமதி / ஒட்டுதல் / AI எடுக்கவும்';
 
   @override
   String get chartTabsMassImportHint =>
-      'Import from rival apps, URLs, or text into tabs';
+      'எதிர்ப்பாள் செயலிகளில் இருந்து, URLs-லிருந்து அல்லது உரையில் இருந்து டேப்களில் இறக்குமதி செய்யவும்';
 
   @override
-  String get chartTabsChartsInCase => 'CHARTS IN THIS CASE';
+  String get chartTabsChartsInCase => 'இந்த case-இல் ஜாதகங்கள்';
 
   @override
   String chartTabsOpenTabsTitle(int count) {
-    return 'Open Chart Tabs ($count)';
+    return 'திறக்கப்பட்ட ஜாதக டேப்கள் ($count)';
   }
 
   @override
   String chartTabsSavedIn(String caseTitle) {
-    return 'Saved in $caseTitle';
+    return '$caseTitle-இல் சேமிக்கப்பட்டுள்ளது';
   }
 
   @override
   String get chartTabsCaseFallback => 'Case';
 
   @override
-  String get chartTabsUnsavedTab => 'Unsaved chart tab';
+  String get chartTabsUnsavedTab => 'சேமிக்கப்படாத ஜாதக டேப்';
 
   @override
-  String get chartTabsCloseTab => 'Close tab';
+  String get chartTabsCloseTab => 'மூடு';
 
   @override
   String chartTabsCaseSubtitle(String caseTitle) {
-    return 'Case: $caseTitle';
+    return 'கேஸ்: $caseTitle';
   }
 
   @override
-  String get chartTabsScratchWorkspace => 'Unsaved Scratch Workspace';
+  String get chartTabsScratchWorkspace => 'சேமிக்கப்படாத ஸ்கிரাচ் வேலைவெளி';
 
   @override
-  String get chartTabsTitle => 'Chart Tabs';
+  String get chartTabsTitle => 'சார்ட் டேப்கள்';
 
   @override
-  String get chartTabsMoveAttach => 'Move / Attach / Unattach';
+  String get chartTabsMoveAttach => 'கிளை / இணை / பிரி';
 
   @override
-  String get chartTabsSaveToCase => 'Save Chart to Case';
+  String get chartTabsSaveToCase => 'சார்ட்டை கேஸில் சேமி';
 
   @override
   String chartTabsSwitchTooltip(int count) {
-    return 'Switch open chart tabs ($count)';
+    return 'திறந்த சார்ட் டேப்களை மாறுக ($count)';
   }
 
   @override
-  String get chartTabsOpenNewTooltip => 'Open new chart tab';
+  String get chartTabsOpenNewTooltip => 'புதிய சார்ட் டேப் திற';
 
   @override
-  String get chartTabsNoneOpen => 'No chart tabs open.';
+  String get chartTabsNoneOpen => 'எந்த சார்ட் டேபும் திறக்கப்படவில்லை.';
 
   @override
-  String get chartTabsOpenTab => 'Open Chart Tab';
+  String get chartTabsOpenTab => 'சார்ட் டேப் திற';
 
   @override
-  String get shellAssignTabGroupTitle => 'Assign Tab Group';
+  String get shellAssignTabGroupTitle => 'டேப் குழுவை ஒதுக்கு';
 
   @override
-  String get shellGroupNameLabel => 'Group Name (leave blank to clear)';
+  String get shellGroupNameLabel => 'குழு பெயர் (அகற்ற காலி விட்டு)';
 
   @override
-  String get shellGroupNameHint => 'e.g. Case Study, Transits, Synod';
+  String get shellGroupNameHint => 'உதா. கேஸ் ஆய்வு, பரிவர்த்தனைகள், சினாட்';
 
   @override
-  String get shellClearGroup => 'Clear Group';
+  String get shellClearGroup => 'குழுவை அகற்று';
 
   @override
-  String get shellApply => 'Apply';
+  String get shellApply => 'வெளி';
 
   @override
   String get shellBiwheelNeedsAnotherTab =>
-      'Open another chart tab first to compare in a Biwheel.';
+      'இரட்டை சக்கரத்தில் ஒப்பிட மற்றொரு சார்ட் டேப் திறக்கவும்.';
 
   @override
   String shellCompareWith(String title) {
-    return 'Compare \"$title\" with...';
+    return '\"$title\" உடன் ஒப்பிட...';
   }
 
   @override
-  String get shellDuplicateTab => 'Duplicate Tab';
+  String get shellDuplicateTab => 'டேப் நகல்';
 
   @override
-  String get shellUnpinTab => 'Unpin Tab';
+  String get shellUnpinTab => 'டேப் தளர்த்து';
 
   @override
-  String get shellPinTab => 'Pin Tab';
+  String get shellPinTab => 'டேப் பிடிக்க';
 
   @override
-  String get shellEditTabGroup => 'Assign / Edit Tab Group';
+  String get shellEditTabGroup => 'டேப் குழுவை ஒதுக்கு / திருத்து';
 
   @override
-  String get shellUnlinkEpochSync => 'Unlink Epoch Time Sync';
+  String get shellUnlinkEpochSync => 'எபோக் நேர ஒத்துப்போகலை பிரி';
 
   @override
-  String get shellLinkEpochSync => 'Link Epoch Time Across Panes';
+  String get shellLinkEpochSync => 'பல பகுதிகளில் எபோக் நேரத்தை இணை';
 
   @override
   String get shellLinkEpochSyncHint =>
-      'Scrubbing/winding one linked chart updates sibling linked charts';
+      'ஒரு இணைக்கப்பட்ட சாரட்டை ஸ்க்ரப்/வீசும்போது சகோதர சார்ட்டுகள் புதுப்பிக்கப்படும்';
 
   @override
-  String get shellOpenInSplitView => 'Open Alongside in Split View';
+  String get shellOpenInSplitView => 'பக்கவாட்டில் பிரிப் காட்சியில் திற';
 
   @override
-  String get shellCompareInBiwheel => 'Compare in Biwheel...';
+  String get shellCompareInBiwheel => 'இரட்டை சக்கரத்தில் ஒப்பிட...';
 
   @override
-  String get shellPopOutWindow => 'Pop Out to New Desktop Window';
+  String get shellPopOutWindow => 'புதிய டெஸ்க்டாப்பு ஜன்னலுக்கு வெளியே எடு';
 
   @override
-  String get shellMoveTabLeft => 'Move Tab Left';
+  String get shellMoveTabLeft => 'டேபை இடதுபுறம் நகர்த்து';
 
   @override
-  String get shellMoveTabRight => 'Move Tab Right';
+  String get shellMoveTabRight => 'டேபை வலதுபுறம் நகர்த்து';
 
   @override
-  String get shellCloseTab => 'Close Tab';
+  String get shellCloseTab => 'டேபை மூடு';
 
   @override
-  String get shellCloseOtherTabs => 'Close Other Unpinned Tabs';
+  String get shellCloseOtherTabs => 'மற்ற பிடிக்கப்படாத டேப்களை மூடு';
 
   @override
   String shellWorkspaceTabsCount(int count) {
-    return 'Workspace Tabs ($count)';
+    return 'வேலைவெளி டேப்கள் ($count)';
   }
 
   @override
-  String get shellTabOptions => 'Tab options';
+  String get shellTabOptions => 'டேப் விருப்பங்கள்';
 
   @override
-  String get shellCloseTabTooltip => 'Close tab';
+  String get shellCloseTabTooltip => 'டேபை மூடு';
 
   @override
-  String get shellRecentlyClosedHeading => 'RECENTLY CLOSED';
+  String get shellRecentlyClosedHeading => 'இறுதியாக மூடியவை';
 
   @override
-  String get shellReopen => 'Reopen';
+  String get shellReopen => 'மீண்டும் திற';
 
   @override
-  String get shellToggleSplitView => 'Toggle Split View';
+  String get shellToggleSplitView => 'பிரிப் காட்சியை மாற்று';
 
   @override
   String shellAllTabsTooltip(int count) {
-    return 'All Tabs & Recently Closed ($count)';
+    return 'அனைத்து டேப்கள் & இறுதியாக மூடியவை ($count)';
   }
 
   @override
-  String get shellOpenNewWindow => 'Open New Desktop Window';
+  String get shellOpenNewWindow => 'புதிய டெஸ்க்டாப்பு ஜன்னல் திற';
 
   @override
-  String get shellNewWindow => 'New Window';
+  String get shellNewWindow => 'புதிய ஜன்னல்';
 
   @override
   String shellSplitBanner(String left, String right) {
-    return 'Split: $left  |  $right';
+    return 'பிரிப்பு: $left  |  $right';
   }
 
   @override
-  String get shellBiwheel => 'Biwheel';
+  String get shellBiwheel => 'இரட்டை சக்கரம்';
 
   @override
-  String get shellSyncPanesTooltip => 'Sync epoch winding across both panes';
+  String get shellSyncPanesTooltip =>
+      'இரண்டு பேனல்களிலும் காலத்தை ஒத்திசைவு செய்';
 
   @override
-  String get shellSwapPanes => 'Swap Left & Right Panes';
+  String get shellSwapPanes => 'இடது மற்றும் வலது பேனல்களை மாற்று';
 
   @override
-  String get shellExitSplitView => 'Exit Split View';
+  String get shellExitSplitView => 'பிரிப்பு காட்சியை விட்டு வெளியேறு';
 
   @override
-  String get shellNewTabLiveSky => 'Live Sky Chart';
+  String get shellNewTabLiveSky => 'நீட்க வான சக்கரம்';
 
   @override
-  String get shellNewTabLiveSkySub => 'Current UTC sky wheel & transits';
+  String get shellNewTabLiveSkySub =>
+      'தற்போதைய UTC வான சக்கரம் மற்றும் சஞ்சாரங்கள்';
 
   @override
-  String get shellNewTabCastChart => 'Cast New Chart';
+  String get shellNewTabCastChart => 'புதிய ஜாதகத்தை உருவாக்கு';
 
   @override
-  String get shellNewTabCastChartSub => 'Natal, event, horary or sparse date';
+  String get shellNewTabCastChartSub =>
+      'ஜாதக, நிகழ்வு, ஹோரரி அல்லது குறுகிய தேதி';
 
   @override
-  String get shellNewTabCasesVault => 'Cases Vault';
+  String get shellNewTabCasesVault => 'கேஸ் வால்ட்';
 
   @override
-  String get shellNewTabCasesVaultSub => 'Browse all saved subjects & files';
+  String get shellNewTabCasesVaultSub =>
+      'சேமிக்கப்பட்ட அனைத்து தலைப்புகள் மற்றும் கோப்புகளை உலாவு';
 
   @override
-  String get shellNewTabPlanetarium => 'Live Planetarium';
+  String get shellNewTabPlanetarium => 'நீட்க கிரகமண்டலம்';
 
   @override
-  String get shellNewTabPlanetariumSub => 'Local horizon, alt/az & bodies';
+  String get shellNewTabPlanetariumSub =>
+      'உள்ளூர் கிடைமட்டக் கோடு,’alt/az’ மற்றும் வான்பொருள்கள்';
 
   @override
-  String get shellNewTabTimeline => 'Timeline Scrubber';
+  String get shellNewTabTimeline => 'கால வரிசை ஸ்க்ரப்பர்';
 
   @override
-  String get shellNewTabTimelineSub => 'Peak ZR, transits & progressions';
+  String get shellNewTabTimelineSub =>
+      'உச்ச ZR, சஞ்சாரங்கள் மற்றும் முன்னேற்றங்கள்';
 
   @override
   String get shellNewTabSkyCalendarSub =>
-      'Stations, ingresses & Moons by month; export .ics';
+      'நிலை, நுழைவுகள் மற்றும் மாதத்தின்படி நிலைகள்; .ics ஏற்றுமதி';
 
   @override
-  String get shellNewTabPatternsSub => 'Exact synods, stations & signatures';
+  String get shellNewTabPatternsSub =>
+      'சரிவிகிதங்கள், நிலைகள் மற்றும் அடையாளங்கள்';
 
   @override
   String get shellNewTabMassImportSub =>
-      'Import AAF, Astro.com, Solar Fire, URLs';
+      'AAF, Astro.com, Solar Fire, URLs ஐ இறக்கி வை';
 
   @override
-  String get shellNewTabKbSub => 'Houses, dignities, profections & firdaria';
+  String get shellNewTabKbSub =>
+      'வீடுகள், மரியாதைகள், பிரக்திகள் மற்றும் ஃபிர்டாரியா';
 
   @override
-  String get shellNewTabSiderealSub => 'Precession, ayanamsha & benchmarks';
+  String get shellNewTabSiderealSub =>
+      'பூமிச்சுழற்சி, அயனಾಂசம் மற்றும் அளவுகோல்கள்';
 
   @override
   String get shellNewTabHeading => 'PARABOLA WORKSPACE • NEW TAB';
 
   @override
-  String get shellRecentlyClosedTabsHeading => 'RECENTLY CLOSED TABS';
+  String get shellRecentlyClosedTabsHeading => 'மூடப்பட்ட தாவல்கள்';
 
   @override
-  String get shellRecentCasesHeading => 'RECENT CASES';
+  String get shellRecentCasesHeading => 'சமீபத்திய கேஸ்கள்';
 
   @override
   String shellRecentCaseSubtitle(String category, int count) {
-    return '$category • $count chart(s)';
+    return '$category • $count ஜாதகம்(கள்)';
   }
 
   @override
-  String get shellOpenCaseInNewWindow => 'Open Case in New Window';
+  String get shellOpenCaseInNewWindow => 'புதிய ஜன்னலில் கேஸை திறக்கு';
 
   @override
-  String get featCirclesRingInner => 'Inner circle';
+  String get featCirclesRingInner => 'உள்ள வட்டம்';
 
   @override
-  String get featCirclesRingClose => 'Close';
+  String get featCirclesRingClose => 'மூடு';
 
   @override
-  String get featCirclesRingWider => 'Wider';
+  String get featCirclesRingWider => 'விரிவானது';
 
   @override
-  String get featCirclesUnnamed => 'Unnamed';
+  String get featCirclesUnnamed => 'பெயரற்றது';
 
   @override
-  String get featCirclesNobodyYetShort => 'nobody yet';
+  String get featCirclesNobodyYetShort => 'யாரும் இல்லை';
 
   @override
   String featCirclesRingSummary(Object ring, Object names) {
@@ -2041,82 +2062,82 @@ class AppLocalizationsTa extends AppLocalizations {
     Object name,
     Object bodyB,
   ) {
-    return 'your $bodyA $aspect $name\'s $bodyB';
+    return 'உனது $bodyA $aspect $name\'s $bodyB';
   }
 
   @override
   String featCirclesSaveFailed(Object name) {
-    return 'Could not save the change to $name.';
+    return '$name-க்கு மாற்றத்தை சேமிக்க முடியவில்லை.';
   }
 
   @override
   String featCirclesRemoved(Object name) {
-    return '$name removed from your circles.';
+    return '$name உனது வட்டங்களில் இருந்து நீக்கப்பட்டது.';
   }
 
   @override
   String featCirclesMoved(Object name, Object ring) {
-    return '$name moved to $ring.';
+    return '$name $ring-க்கு நகர்த்தப்பட்டது.';
   }
 
   @override
   String get featCirclesEveryoneAdded =>
-      'Everyone saved is already in your circles. Add a person first.';
+      'சேமிக்கப்பட்ட அனைவரும் ஏற்கனவே உனது வட்டங்களில் உள்ளனர். முதலில் ஒரு நபரைச் சேர்க்கவும்.';
 
   @override
-  String get featCirclesAddTitle => 'Add to your circles';
+  String get featCirclesAddTitle => 'உனது வட்டங்களில் சேர்க்க';
 
   @override
   String featCirclesWhichCircle(Object name) {
-    return 'Which circle for $name?';
+    return '$name-க்கு எந்த வட்டம்?';
   }
 
   @override
   String featCirclesMoveOrRemove(Object name) {
-    return 'Move or remove $name';
+    return '$name-ஐ நகர்த்து அல்லது நீக்கு';
   }
 
   @override
   String featCirclesMoveTo(Object ring) {
-    return 'Move to $ring';
+    return '$ring-க்கு நகர்த்து';
   }
 
   @override
-  String get featCirclesRemove => 'Remove from circles';
+  String get featCirclesRemove => 'வட்டங்களில் இருந்து நீக்கு';
 
   @override
   String featCirclesYouAnd(Object name) {
-    return 'You and $name';
+    return 'நீ மற்றும் $name';
   }
 
   @override
   String featCirclesCompatibility(Object score, Object verdict) {
-    return 'Compatibility $score/100 — $verdict';
+    return 'ஒத்துப்போக்கு $score/100 — $verdict';
   }
 
   @override
-  String get featCirclesWhereCross => 'Where your charts cross';
+  String get featCirclesWhereCross => 'உங்கள் ஜாதகங்கள் சந்திக்கும் இடம்';
 
   @override
-  String get featCirclesNoCross => 'No close cross-aspects.';
+  String get featCirclesNoCross => 'அருகில் எந்த குறுக்கெதிர்வினையும் இல்லை.';
 
   @override
   String featCirclesAspectOrb(Object aspect, Object orb) {
-    return '$aspect, orb $orb°';
+    return '$aspect, வட்டம் $orb°';
   }
 
   @override
-  String get featCirclesDependsOnBirthTime => ' (depends on birth time)';
+  String get featCirclesDependsOnBirthTime => ' (பிறக்க நேரத்தைச் சார்ந்து)';
 
   @override
-  String get featCirclesActiveNow => 'Active now for you both';
+  String get featCirclesActiveNow => 'இருவருக்கும் இப்போது செயல்பட்டுள்ளது';
 
   @override
   String get featCirclesNoSharedTransit =>
-      'No transit is touching both charts right now.';
+      'இப்போது இரண்டு ஜாதகங்களையும் தொடும் எந்த சஞ்சாரமும் இல்லை.';
 
   @override
-  String get featCirclesOpenSynastry => 'Open synastry biwheel';
+  String get featCirclesOpenSynastry => 'சினாஸ்ட்ரி இருசக்கரத்தை திறக்க';
 
   @override
   String featCirclesSharedTransit(
@@ -2125,383 +2146,389 @@ class AppLocalizationsTa extends AppLocalizations {
     Object theirs,
     Object name,
   ) {
-    return 'Transiting $body: $mine for you, $theirs for $name';
+    return 'சஞ்சாரம் $body: உங்களுக்கு $mine, $nameக்கு $theirs';
   }
 
   @override
-  String get featCirclesTitle => 'Circles';
+  String get featCirclesTitle => 'வட்டங்கள்';
 
   @override
-  String get featCirclesAddPerson => 'Add a person';
+  String get featCirclesAddPerson => 'ஒரு நபரைச் சேர்க்க';
 
   @override
-  String get featCirclesList => 'List';
+  String get featCirclesList => 'பட்டியல்';
 
   @override
-  String get featCirclesDiagram => 'Diagram';
+  String get featCirclesDiagram => 'வரைபடம்';
 
   @override
   String get featCirclesEmpty =>
-      'Save a chart for yourself and the people you love to start.';
+      'தங்கள் ஜாதகத்தையும் நேசிப்பவர்களின் ஜாதகத்தையும் சேமித்து தொடங்குங்கள்.';
 
   @override
-  String get featCirclesMeLabel => 'Me (your chart)';
+  String get featCirclesMeLabel => 'நான் (உங்கள் ஜாதகம்)';
 
   @override
-  String get featCirclesNobodyYet => 'Nobody yet.';
+  String get featCirclesNobodyYet => 'இன்னொருவரும் இல்லை.';
 
   @override
-  String get featCirclesMe => 'Me';
+  String get featCirclesMe => 'நான்';
 
   @override
-  String get featCirclesOpensHint => 'Opens how your charts cross';
+  String get featCirclesOpensHint =>
+      'உங்கள் ஜாதகங்கள் எவ்வாறு சந்திக்கின்றன என்பதை திறக்கிறது';
 
   @override
   String setLanListening(String port, String url) {
-    return 'LAN WebSocket listening on port $port ($url)';
+    return 'LAN WebSocket $port தளத்தில் கேட்கிறது ($url)';
   }
 
   @override
-  String get setLanServerStopped => 'LAN WebSocket server stopped.';
+  String get setLanServerStopped => 'LAN WebSocket சேவையகம் நிறுத்தப்பட்டது.';
 
   @override
   String setLanServerError(String error) {
-    return 'Server error: $error';
+    return 'சேவையக பிழை: $error';
   }
 
   @override
   String setLanPairingOpen(String code) {
-    return 'Pairing window open for 120s — verification code $code';
+    return 'ஒட்டுதல் ஜன்னல் 120 வினாடிகள் திறந்துள்ளது — சரிபார்ப்பு குறியீடு $code';
   }
 
   @override
   String setLanPairingOpenFailed(String error) {
-    return 'Could not open pairing window: $error';
+    return 'ஒட்டுதல் ஜன்னலை திறக்க முடியவில்லை: $error';
   }
 
   @override
   String get setLanPastePairUri =>
-      'Paste a parabola-pair://v1 URI or scan the host QR.';
+      'ஒரு parabola-pair://v1 URI ஐ ஒட்டவும் அல்லது ஹோஸ்டு QR ஐ ஸ்கேன் செய்யவும்.';
 
   @override
   String setLanPairedWith(String name, String fingerprint) {
-    return 'Paired with $name ($fingerprint)';
+    return '$name ($fingerprint) உடன் ஒட்டப்பட்டது';
   }
 
   @override
   String setLanPairingFailed(String error) {
-    return 'Pairing failed: $error';
+    return 'ஒட்டுதல் தோல்வி: $error';
   }
 
   @override
   String setLanSyncComplete(String name, String local, String remote) {
-    return '2-Way Sync with $name complete (local +$local cases, remote +$remote cases)';
+    return '$name உடன் 2-பக்க சிங்க் நிறைவடைந்தது (உள்ளூர் +$local விஷயங்கள், தொலை +$remote விஷயங்கள்)';
   }
 
   @override
   String setLanSyncFailed(String error) {
-    return 'Vault sync failed: $error';
+    return 'வால்ட் சிங்க் தோல்வி: $error';
   }
 
   @override
-  String get setLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setLanTitle => 'LAN சிங்க் & வரையற்ற சாதன ஒட்டுதல்';
 
   @override
-  String get setLanRefreshTooltip => 'Refresh LAN Status';
+  String get setLanRefreshTooltip => 'LAN நிலையை புதுப்பிக்க';
 
   @override
-  String get setLanServerTitle => 'Local-Network WebSocket Server';
+  String get setLanServerTitle => 'உள்ளூர்-நெட்வொர்க் WebSocket சேவையகம்';
 
   @override
   String setLanListeningOn(String url) {
-    return 'Listening on $url';
+    return '$url இல் கேட்கிறது';
   }
 
   @override
   String get setLanServerStoppedHint =>
-      'Server stopped. Paired devices require this server running to push charts or sync Vaults.';
+      'சேவையகம் நிறுத்தப்பட்டது. ஒட்டப்பட்ட சாதனங்கள் ஜாதகங்களை தள்ள அல்லது வால்ட்களை சிங்க் செய்ய இந்த சேவையகம் இயங்க வேண்டும்.';
 
   @override
-  String get setLanDeviceName => 'This Device Name';
+  String get setLanDeviceName => 'இந்த சாதனத்தின் பெயர்';
 
   @override
-  String get setLanWsPort => 'WS Port';
+  String get setLanWsPort => 'WS தளம்';
 
   @override
-  String get setLanSettingsSaved => 'Saved LAN device settings.';
+  String get setLanSettingsSaved => 'சேமிக்கப்பட்ட LAN சாதன அமைப்புகள்.';
 
   @override
-  String get setLanAutoStart => 'Auto-start WebSocket server on desktop launch';
+  String get setLanAutoStart =>
+      'டெஸ்க்டாப் திறக்கும்போது WebSocket சேவையகத்தை தானாகத் தொடங்கு';
 
   @override
-  String get setLanPairingTitle => 'Intentional Zero-Trust Device Pairing';
+  String get setLanPairingTitle =>
+      'நோக்கம் கொண்ட பூஜ்ய-நம்பிக்கை சாதன ஒட்டுதல்';
 
   @override
   String get setLanPairingClosedHint =>
-      'Pairing is strictly CLOSED unless you explicitly open a temporary single-use window below — preventing unauthorized LAN vault access.';
+      'ஒருமுறை மட்டுமே பயன்படுத்தக்கூடிய தற்காலிக ஜன்னலை நீங்கள் வெளிப்படையாக திறக்காதவரை ஜோடிப்படுத்துதல் முற்றிலும் மூடப்பட்டுள்ளது — அனுமதி இல்லாத LAN வால்டு அணுகலை தடுக்கிறது.';
 
   @override
-  String get setLanPairNewDevice => 'Pair New Device (Open Temporary Window)';
+  String get setLanPairNewDevice =>
+      'புதிய சாதனத்தை ஜோடி செய்யவும் (தற்காலிக ஜன்னலை திறக்கவும்)';
 
   @override
   String setLanCodeLeft(String code, int seconds) {
-    return 'Code: $code • ${seconds}s left';
+    return 'குறியீடு: $code • $seconds விநாடிகள் மீதம்';
   }
 
   @override
   String setLanCodeOpen(String code) {
-    return 'Code: $code • Open';
+    return 'குறியீடு: $code • திறக்கப்பட்டது';
   }
 
   @override
-  String get setLanCopiedUri => 'Copied pairing URI';
+  String get setLanCopiedUri => 'ஜோடிப்படுத்தும் URI நகலெடுக்கப்பட்டது';
 
   @override
-  String get setLanCopyUri => 'Copy URI';
+  String get setLanCopyUri => 'URI-ஐ நகலெடுக்கவும்';
 
   @override
-  String get setLanCloseWindow => 'Close Window';
+  String get setLanCloseWindow => 'ஜன்னலை மூடவும்';
 
   @override
-  String get setLanPairAsClient => 'Pair This Instance as Client';
+  String get setLanPairAsClient => 'இந்த இன்ஸ்டன்ஸை கிளையன்டாக ஜோடி செய்யவும்';
 
   @override
-  String get setLanScanQrTooltip => 'Scan Host QR';
+  String get setLanScanQrTooltip => 'ஹோஸ்ட் QR-ஐ ஸ்கேன் செய்யவும்';
 
   @override
-  String get setLanPair => 'Pair';
+  String get setLanPair => 'ஜோடி செய்யவும்';
 
   @override
   String setLanPairedInstances(int count) {
-    return 'Paired PARABOLA Instances ($count)';
+    return 'ஜோடி செய்யப்பட்ட PARABOLA இன்ஸ்டன்ஸ்கள் ($count)';
   }
 
   @override
   String get setLanUnlimitedHint =>
-      'Unlimited paired instances supported — each peer holds its own independent 256-bit XChaCha20-Poly1305 shared key and permissions.';
+      'மீதமில்லாத ஜோடி செய்யப்பட்ட இன்ஸ்டன்ஸ்கள் ஆதரிக்கப்படுகின்றன — ஒவ்வொரு சகநபரும் தனது சொந்த சுதந்திரமான 256-bit XChaCha20-Poly1305 பகிரப்பட்ட கீ மற்றும் அனுமதிகளை வைத்திருக்கும்.';
 
   @override
-  String get setLanNoPeers => 'No paired instances yet.';
+  String get setLanNoPeers =>
+      'ஏற்கனவே ஜோடி செய்யப்பட்ட இன்ஸ்டன்ஸ்கள் ஏதுமில்லை.';
 
   @override
   String setLanKeyFingerprint(String fingerprint, String url) {
-    return 'Key Fingerprint: $fingerprint • $url';
+    return 'கீ фин்கர்பிரிண்ட்: $fingerprint • $url';
   }
 
   @override
-  String get setLanIncomingClient => 'incoming client';
+  String get setLanIncomingClient => 'உள்ளே வரும் கிளையண்ட்';
 
   @override
-  String get setLanRevokeDevice => 'Revoke Device';
+  String get setLanRevokeDevice => 'சாதனத்தை ரத்து செய்யவும்';
 
   @override
-  String get setLanAllowRemoteOpen => 'Allow remote open on this screen';
+  String get setLanAllowRemoteOpen =>
+      'இந்த திரையில் தொலைதூர திறப்பை அனுமதிக்கவும்';
 
   @override
-  String get setLanAllowVaultSync => 'Allow Vault synchronization';
+  String get setLanAllowVaultSync => 'வால்டு சுயநிரலாக்கத்தை அனுமதிக்கவும்';
 
   @override
-  String get setLanTwoWaySync => '2-Way Vault Sync';
+  String get setLanTwoWaySync => '2-வழி வால்டு சுயநிரலாக்கம்';
 
   @override
-  String get setLanRoadmapTitle => 'On the roadmap: live collaboration';
+  String get setLanRoadmapTitle => 'வழித்திரவில்: வாழ்க Sri Lanka';
 
   @override
   String get setLanRoadmapBody =>
-      'Paired devices already exchange sealed chart handoffs and Vault snapshots over this session channel. Next it grows into shared live charts, co-edited notes and research boards, and integrated content creation — your observatory, occupied.';
+      'ஜோடி செய்யப்பட்ட சாதனங்கள் இந்த அமர்வு சேனல் வழியாக மூடப்பட்ட چار்ட் கൈமாற்றங்கள் மற்றும் வால்டு ஸ்னாப்ஷாட்களை ஏற்கனவே பரிமாறிக்கொள்கின்றன. அடுத்து இது பகிரப்பட்ட வாழ்க چار்ட்கள், ஒத்துழைக்கும் குறிப்புகள் மற்றும் ஆராய்ச்சி பலகுகள், மற்றும் ஒருங்கிணைக்கப்பட்ட உள்ளடக்க உருவாக்கமாக வளரும் — உங்கள் வான்வழியை, ஆக்கிரமித்துக் கொள்ளுங்கள்.';
 
   @override
-  String get caseSheetUntitled => 'Untitled sheet';
+  String get caseSheetUntitled => 'தலைப்பு இல்லாத தாள்';
 
   @override
   String caseSheetChartsTitle(String fields) {
-    return 'Charts: $fields';
+    return 'چار்ட்கள்: $fields';
   }
 
   @override
-  String get caseSheetColumnsFromCharts => 'Columns from charts';
+  String get caseSheetColumnsFromCharts => 'چار்ட்களிலிருந்து நெடும்பத்திகள்';
 
   @override
-  String get caseSheetBuild => 'Build';
+  String get caseSheetBuild => 'பின்வரை';
 
   @override
-  String get caseSheetImportCsv => 'Import CSV';
+  String get caseSheetImportCsv => 'CSV இறக்குமதி செய்யவும்';
 
   @override
   String get caseSheetCsvHint =>
-      'Paste CSV here. The first row names the columns.\nPrice history from a broker or Yahoo Finance works as is.';
+      'இங்கே CSV-ஐ ஒட்டவும். முதல் வரி நெடும்பத்திகளை பெயரிடுகிறது.\nபிரோகரில் இருந்து அல்லது Yahoo Finance-லிருந்து விலை வரலாறுそのまま வேலை செய்யும்.';
 
   @override
-  String get caseSheetImport => 'Import';
+  String get caseSheetImport => 'இறக்குமதி செய்யவும்';
 
   @override
-  String get caseSheetImported => 'Imported sheet';
+  String get caseSheetImported => 'இறக்குமதி செய்யப்பட்ட தாள்';
 
   @override
-  String get caseSheetNewFromCharts => 'New sheet from charts';
+  String get caseSheetNewFromCharts => 'چار்ட்களிலிருந்து புதிய தாள்';
 
   @override
-  String get caseSheetBlank => 'Blank sheet';
+  String get caseSheetBlank => 'வெறும் தாள்';
 
   @override
-  String get caseSheetConnectSource => 'Connect a source';
+  String get caseSheetConnectSource => 'ஒரு மூலத்தை இணைக்கவும்';
 
   @override
-  String get caseSheetTemplateTooltip => 'Start from a template';
+  String get caseSheetTemplateTooltip => 'ஒரு மாதிரியிலிருந்து தொடங்கவும்';
 
   @override
-  String get caseSheetTemplates => 'Templates';
+  String get caseSheetTemplates => 'மாதிரிகள்';
 
   @override
-  String get caseSheetTemplatePriceHistory => 'Price history';
+  String get caseSheetTemplatePriceHistory => 'விலை வரலாறு';
 
   @override
-  String get caseSheetTemplateTradeLedger => 'Trade ledger';
+  String get caseSheetTemplateTradeLedger => 'வர்த்தக கணக்கு';
 
   @override
-  String get caseSheetTemplateEventLog => 'Event log';
+  String get caseSheetTemplateEventLog => 'நிகழ்வு பதிவேடு';
 
   @override
   String get caseSheetEmptyHint =>
-      'Spreadsheets live inside the case: tabulate your charts, track events, graph a column.';
+      'கேஸிற்குள் ஸ்ப்ரெட்ஷீட்கள் வாழ்கின்றன: உங்கள் چار்ட்களை அட்டவணைப்படுத்தவும், நிகழ்வுகளைக் கண்காணிக்கவும், ஒரு நெடும்பத்தியை வரைபடமாக்கவும்.';
 
   @override
-  String get caseSheetConnectedSemantics => 'Connected sheet';
+  String get caseSheetConnectedSemantics => 'இணைக்கப்பட்ட தாள்';
 
   @override
-  String get caseSheetSemantics => 'Sheet';
+  String get caseSheetSemantics => 'தாள்';
 
   @override
   String caseSheetRowsColumns(int rows, int columns) {
-    return '$rows rows · $columns columns';
+    return '$rows வரிசைகள் · $columns நெடும்பத்திகள்';
   }
 
   @override
-  String get caseSheetYourLocation => 'Your location';
+  String get caseSheetYourLocation => 'உங்கள் இடம்';
 
   @override
-  String get caseSheetOk => 'OK';
+  String get caseSheetOk => 'சரி';
 
   @override
-  String get caseSheetSaved => 'Sheet saved';
+  String get caseSheetSaved => 'பத்தி சேமிக்கப்பட்டது';
 
   @override
   String caseSheetRefreshed(int count) {
-    return 'Refreshed: $count rows';
+    return 'புதுப்பிக்கப்பட்டது: $count வரிசைகள்';
   }
 
   @override
   String caseSheetRefreshFailed(String error) {
-    return 'Could not refresh: $error';
+    return 'புதுப்பிக்க முடியவில்லை: $error';
   }
 
   @override
   String caseSheetFilled(int count) {
-    return '$count filled';
+    return '$count நிரப்பப்பட்டது';
   }
 
   @override
   String caseSheetStats(String sum, String avg, String min, String max) {
-    return 'Σ $sum · avg $avg · min $min · max $max';
+    return 'Σ $sum · சராசரி $avg · குறைந்தபட்சம் $min · அதிகபட்சம் $max';
   }
 
   @override
-  String get caseSheetRefreshTooltip => 'Refresh from source';
+  String get caseSheetRefreshTooltip => 'மூலத்திலிருந்து புதுப்பிக்க';
 
   @override
-  String get caseSheetCopyCsvTooltip => 'Copy as CSV';
+  String get caseSheetCopyCsvTooltip => 'CSV என நகல் எடு';
 
   @override
-  String get caseSheetCopiedCsv => 'Copied as CSV';
+  String get caseSheetCopiedCsv => 'CSV என நகலெடுக்கப்பட்டது';
 
   @override
-  String get caseSheetDeleteTooltip => 'Delete sheet';
+  String get caseSheetDeleteTooltip => 'பத்தியை நீக்கு';
 
   @override
   String caseSheetConnectedTo(String host, String format) {
-    return 'Connected to $host ($format)';
+    return '$host ($format) உடன் இணைக்கப்பட்டது';
   }
 
   @override
   String caseSheetFetchedAt(String time) {
-    return ' · fetched $time UTC';
+    return ' · $time UTC இல் பெறப்பட்டது';
   }
 
   @override
   String caseSheetCastPlaceTooltip(String place) {
-    return 'Where charts are cast: $place';
+    return 'சார்ட்கள் எங்கே உருவாக்கப்படுகின்றன: $place';
   }
 
   @override
-  String get caseSheetChartColumn => 'Chart';
+  String get caseSheetChartColumn => 'சார்ட்';
 
   @override
   String caseSheetCellPrompt(String column, int number) {
-    return '$column · row $number';
+    return '$column · வரிசை $number';
   }
 
   @override
   String caseSheetCastTooltip(String date) {
-    return 'Cast $date as a chart';
+    return '$date ஐ சார்டாக உருவாக்க';
   }
 
   @override
-  String get caseSheetAddRow => 'Row';
+  String get caseSheetAddRow => 'வரிசை';
 
   @override
-  String get caseSheetAddColumn => 'Column';
+  String get caseSheetAddColumn => 'நெடும்பத்தி';
 
   @override
-  String get caseSheetRemoveLastRow => 'Last row';
+  String get caseSheetRemoveLastRow => 'இறுதி வரிசை';
 
   @override
-  String get caseSheetColumnsHeading => 'Columns';
+  String get caseSheetColumnsHeading => 'நெடும்பத்திகள்';
 
   @override
-  String get caseSheetRenameColumn => 'Rename column';
+  String get caseSheetRenameColumn => 'நெடும்பத்தியின் பெயரை மாற்று';
 
   @override
-  String get caseSheetGraph => 'Graph';
+  String get caseSheetGraph => 'வரைபடம்';
 
   @override
-  String get caseSheetModeBars => 'Bars';
+  String get caseSheetModeBars => 'பர்ஸ்கள்';
 
   @override
-  String get caseSheetModeLine => 'Line';
+  String get caseSheetModeLine => 'வரி';
 
   @override
-  String get caseSheetModeCandles => 'Candles';
+  String get caseSheetModeCandles => 'மெமபத்திகள்';
 
   @override
-  String get caseSheetSkyEvents => 'Sky events';
+  String get caseSheetSkyEvents => 'வான நிகழ்வுகள்';
 
   @override
-  String get caseSheetSkyStations => 'Stations';
+  String get caseSheetSkyStations => 'நிலைநிறுத்தங்கள்';
 
   @override
-  String get caseSheetSkyIngresses => 'Ingresses';
+  String get caseSheetSkyIngresses => 'இன்க்ரெஸ்ஸ்';
 
   @override
-  String get caseSheetSkyLunations => 'New & full Moons';
+  String get caseSheetSkyLunations => 'புதிய மற்றும் பூர்ண சந்திரன்';
 
   @override
   String caseSheetSkyEventsInRange(int count) {
-    return 'Sky events in this range ($count)';
+    return 'இந்த வரம்பில் வான நிகழ்வுகள் ($count)';
   }
 
   @override
   String caseSheetGraphCandles(String column) {
-    return 'Candlestick graph of $column';
+    return '$column இன் மெமபத்தி வரைபடம்';
   }
 
   @override
   String caseSheetGraphLine(String column) {
-    return 'Line graph of $column';
+    return '$column இன் வரி வரைபடம்';
   }
 
   @override
   String caseSheetGraphBars(String column) {
-    return 'Bar graph of $column';
+    return '$column இன் பர்ஸ்கள் வரைபடம்';
   }
 
   @override
@@ -2513,121 +2540,122 @@ class AppLocalizationsTa extends AppLocalizations {
     String last,
     String lastValue,
   ) {
-    return '$count periods, $rising closed higher than they opened. From $first at $firstValue to $last at $lastValue.';
+    return '$count காலங்கள், $rising திறப்பை விட அதிகமாக மூடப்பட்டது. $first இல் $firstValue முதல் $last இல் $lastValue வரை.';
   }
 
   @override
   String caseSheetGraphSkyMarked(int count) {
-    return '$count sky events marked, listed below.';
+    return '$count வான நிகழ்வுகள் குறிக்கப்பட்டுள்ளன, கீழே பட்டியலிடப்பட்டுள்ளது.';
   }
 
   @override
   String get caseFeedErrorUnreachable =>
-      'could not reach the address (offline, or the address is wrong)';
+      'முகவரியை அணுக முடியவில்லை (இணையற்ற நிலையில், அல்லது முகவரி தவறானது)';
 
   @override
-  String get caseFeedErrorTimeout => 'the source took too long to answer';
+  String get caseFeedErrorTimeout =>
+      'மூலம் பதிலளிக்க அதிக நேரம் எடுத்துக் கொண்டது';
 
   @override
-  String get caseFeedErrorScheme => 'Enter an address starting with https://';
+  String get caseFeedErrorScheme => 'https:// உடன் தொடங்கும் முகவரியை உள்ளிடுக';
 
   @override
   String caseFeedErrorStatus(String status) {
-    return 'The source answered $status';
+    return 'மூலம் $status பதிலளித்தது';
   }
 
   @override
-  String get caseFeedErrorTooLarge => 'The source is larger than 20 MB';
+  String get caseFeedErrorTooLarge => 'மூலம் 20 MB-ஐ விட பெரியது';
 
   @override
-  String get caseFeedErrorEmpty => 'The source is empty';
+  String get caseFeedErrorEmpty => 'மூலம் காலியாக உள்ளது';
 
   @override
-  String get caseFeedErrorNoItems =>
-      'No items found: is this an RSS or Atom feed?';
+  String get caseFeedErrorNoItems => 'ஏதுமே இல்லை: இது RSS அல்லது Atom feed-ஆ?';
 
   @override
-  String get caseFeedErrorNoRecords => 'No list of records found in the JSON';
+  String get caseFeedErrorNoRecords => 'JSON-இல் பதிவுகளின் பட்டியல் இல்லை';
 
   @override
-  String get caseFeedFormatCsv => 'CSV table';
+  String get caseFeedFormatCsv => 'CSV அட்டவணை';
 
   @override
   String get caseFeedFormatRss => 'RSS / Atom feed';
 
   @override
-  String get caseFeedExampleAlphaName => 'Daily prices (Alpha Vantage, CSV)';
+  String get caseFeedExampleAlphaName => 'நாள் விலைகள் (Alpha Vantage, CSV)';
 
   @override
   String get caseFeedExampleAlphaHelp =>
-      'The demo key only serves IBM. Get a free key at alphavantage.co, then change symbol= and apikey=. Columns arrive as timestamp, open, high, low, close, volume, so candles and sky events work at once.';
+      'இந்த டெமோ கீ IBM-க்கு மட்டுமே வேலை செய்யும். alphavantage.co-இல் இலவச கீ பெறவும், பின்னர் symbol= மற்றும் apikey= ஐ மாற்றவும். நெடும்படிகரம், திறப்பு, உயரம், குறைவு, மூடுதல், கனம் ஆகிய நெடும்படிகரங்கள் வருகின்றன, எனவே மெமोries மற்றும் வான நிகழ்வுகள் உடனடியாக வேலை செய்யும்.';
 
   @override
-  String get caseFeedExampleRssName => 'A news or blog feed (RSS)';
+  String get caseFeedExampleRssName =>
+      'ஒரு செய்தி அல்லது வலைப்பதிவு feed (RSS)';
 
   @override
   String get caseFeedExampleRssHelp =>
-      'Any RSS or Atom address (blogs, podcasts, news, YouTube channels). Each item becomes a dated row.';
+      'எந்த RSS அல்லது Atom முகவரியும் (வலைப்பதிவுகள், பாட்காஸ்ட்கள், செய்திகள், YouTube சேனல்கள்). ஒவ்வொரு பொருளும் ஒரு நாள் வரிசையாக மாறும்.';
 
   @override
-  String get caseFeedExampleJsonName => 'A JSON API';
+  String get caseFeedExampleJsonName => 'ஒரு JSON API';
 
   @override
   String get caseFeedExampleJsonHelp =>
-      'A list of records, or [[timestamp, value], …] pairs; timestamps become dates.';
+      'பதிவுகளின் பட்டியல், அல்லது [[நெடும்படிகரம், மதிப்பு], …] ஜோடிகள்; நெடும்படிகரங்கள் நாள்களாக மாறும்.';
 
   @override
   String get caseSourceIntro =>
-      'A connected sheet loads its rows from an address on the internet and refreshes when you tap Refresh. PARABOLA contacts only the address you enter, and only when you connect or refresh. Anything with dates can be graphed and overlaid with stations, ingresses and lunations.';
+      'ஒரு இணைக்கப்பட்ட தாள், இணையத்தில் உள்ள ஒரு முகவரியிலிருந்து தனது வரிசைகளை ஏற்றுகிறது மற்றும் நீங்கள் Refresh ஐ தட்டும்போது புதுப்பிக்கிறது. PARABOLA நீங்கள் உள்ளிடும் முகவரியை மட்டுமே தொடர்பு கொள்கிறது, மற்றும் நீங்கள் இணைக்கும்போது அல்லது புதுப்பிக்கும்போது மட்டுமே. நாள்கள் கொண்ட எதுவும் வரைபடமாக்கப்படலாம் மற்றும் நிலைகள், நுழைவுகள் மற்றும் சந்திரனங்களுடன் superimpose செய்யலாம்.';
 
   @override
-  String get caseSourceAddress => 'Address (https://…)';
+  String get caseSourceAddress => 'முகவரி (https://…)';
 
   @override
-  String get caseSourceSheetName => 'Sheet name (optional)';
+  String get caseSourceSheetName => 'தாள் பெயர் (விருப்பமானது)';
 
   @override
-  String get caseSourceDetectFormat => 'Detect format';
+  String get caseSourceDetectFormat => 'வடிவை கண்டறியவும்';
 
   @override
   String caseSourceConnectFailed(String error) {
-    return 'Could not connect: $error';
+    return 'இணைக்க முடியவில்லை: $error';
   }
 
   @override
-  String get caseSourceExamples => 'Examples';
+  String get caseSourceExamples => 'உதாரணங்கள்';
 
   @override
-  String get caseSourceUse => 'Use';
+  String get caseSourceUse => 'பயன்பாடு';
 
   @override
   String get caseSourceOwnData =>
-      'Your own data: any address that returns CSV works — a published Google Sheet (File → Share → Publish to web → CSV), a broker or exchange export link, a file on your own server. Addresses that need a login or an API key in a header aren\'t supported; keys passed in the address are.';
+      'உங்கள் சொந்த தரவு: CSV ஐ வழங்கும் எந்த முகவரியும் வேலை செய்யும் — ஒரு வெளியிடப்பட்ட Google Sheet (File → Share → Publish to web → CSV), ஒரு ப்ரோகர் அல்லது exchange ஏற்றுமதி இணைப்பு, உங்கள் சொந்த சர்வரில் உள்ள கோப்பு. உள்நுழைவு அல்லது header-இல் API கீ தேவைப்படும் முகவரிகள் ஆதரிக்கப்படவில்லை; முகவரியில் கடத்தப்படும் கீகள் ஆதரிக்கப்படுகின்றன.';
 
   @override
-  String get caseSourceConnect => 'Connect';
+  String get caseSourceConnect => 'இணைக்கவும்';
 
   @override
   String get toolKbFactoidTextHint =>
-      'Historical definition, geometric formula, or study note...';
+      'வரலாற்று வரையறை, வடிவியல் சூத்திரம், அல்லது ஆய்வு குறிப்பு...';
 
   @override
   String get toolKbArticleBodyHint =>
-      'Document definitions, formulas, primary historical citations, or observation notes...';
+      'வரையறைகள், சூத்திரங்கள், முதன்மை வரலாற்று மேற்கோள்கள், அல்லது கவனிப்பு குறிப்புகளை ஆவணப்படுத்தவும்...';
 
   @override
   String toolLibNoArchiveUrl(Object title) {
-    return 'No external archival URL registered for $title.';
+    return '$title-க்கு எந்த வெளி சேமிப்பு URL-ம் பதிவேடாக இல்லை.';
   }
 
   @override
   String toolLibOpenedArchiveRef(Object title) {
-    return 'Opened archival reference for \"$title\" in browser.';
+    return 'பிரவுசரில் \"$title\"-க்கு சேமிப்பு குறிப்பு திறக்கப்பட்டது.';
   }
 
   @override
   String toolLibBrowserFailed(Object url) {
-    return 'Could not launch external browser for $url.';
+    return '$url-க்கு வெளி பிரவுசரை தொடங்க முடியவில்லை.';
   }
 
   @override
@@ -2641,34 +2669,34 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String toolLibOpenedIn(Object title, Object author, Object viewer) {
-    return 'Opened \"$title\" ($author) in $viewer.';
+    return '\"$title\" ($author)-ஐ $viewer-இல் திறக்கப்பட்டது.';
   }
 
   @override
   String toolLibOpenedIaRecord(Object title) {
-    return 'Opened Internet Archive record for \"$title\" in browser.';
+    return 'பிரவுசரில் Internet Archive பதிவை \"$title\"-க்கு திறக்கப்பட்டது.';
   }
 
   @override
   String toolLibNoViewer(Object title, Object path) {
-    return 'No configured ebook, PDF, or browser viewer handled \"$title\" (staged at $path).';
+    return '\"$title\" (பாதையில் $path வைக்கப்பட்டது) கையாள எந்த கட்டமைக்கப்பட்ட ebook, PDF, அல்லது பிரவுசர் பார்வையாளர் இல்லை.';
   }
 
   @override
   String toolLibIntro(Object count) {
-    return 'Opens directly in your configured ebook reader, Google Drive / PDF viewer, or desktop browser ($count offline EPUBs bundled).';
+    return 'உங்கள் கட்டமைக்கப்பட்ட ebook reader, Google Drive / PDF viewer, அல்லது desktop browser-இல் நேரடியாக திறக்கப்படுகிறது ($count offline EPUBs இணைக்கப்பட்டுள்ளன).';
   }
 
   @override
   String toolLibEditionLicense(Object edition, Object license) {
-    return 'Edition & License: $edition ($license)';
+    return 'பதிப்பு & உரிமம்: $edition ($license)';
   }
 
   @override
-  String get toolLibOpenInViewer => 'Open in Viewer';
+  String get toolLibOpenInViewer => 'பார்வையாளர்-இல் திறக்கவும்';
 
   @override
-  String get toolLibOpenArchive => 'Open Archive';
+  String get toolLibOpenArchive => 'சேமிப்பை திறக்கவும்';
 
   @override
   String get toolLibOfflineEpub => 'OFFLINE EPUB';
@@ -2677,148 +2705,152 @@ class AppLocalizationsTa extends AppLocalizations {
   String get toolLibCatalogRef => 'CATALOG REF';
 
   @override
-  String get toolLibClassical => 'Classical';
+  String get toolLibClassical => 'கிளாசிக்கல்';
 
   @override
-  String get toolLibJyotishSidereal => 'Jyotish & Sidereal';
+  String get toolLibJyotishSidereal => 'ஜோதிட & சidereal';
 
   @override
-  String get toolLibHellenistic => 'Hellenistic';
+  String get toolLibHellenistic => 'ஹெல்லெனிஸ்டிக்';
 
   @override
-  String get toolLibMedievalRen => 'Medieval & Ren.';
+  String get toolLibMedievalRen => 'மத்தியகால & ரெனெசன்ஸ்';
 
   @override
-  String get toolLibAstronomy => 'Astronomy';
+  String get toolLibAstronomy => 'வானியல்';
 
   @override
-  String get toolLibEarlyModern => 'Early Modern';
+  String get toolLibEarlyModern => 'ஆரம்ப நவீன';
 
   @override
-  String get toolLibFormatAuto => 'Auto';
+  String get toolLibFormatAuto => 'தானாக';
 
   @override
-  String get toolLibFormatBrowserHtml => 'Browser HTML';
+  String get toolLibFormatBrowserHtml => 'பிரவுசர் HTML';
 
   @override
-  String get toolKbAddFactoidTitle => 'Add Factoid or Note';
+  String get toolKbAddFactoidTitle => 'உண்மை அல்லது குறிப்பு சேர்க்க';
 
   @override
   String get toolKbAddFactoidIntro =>
-      'Tag this note under a tradition lens so users can filter by it.';
+      'இந்த குறிப்பை ஒரு மரபு கண்ணோட்டத்தின் கீழ் தேக் செய்யுங்கள், இதன் மூலம் பயனர்கள் அதன் மூலம் வடிகட்டலாம்.';
 
   @override
-  String get toolKbCustomTradLabel => 'Or Custom Tradition Tag (optional)';
+  String get toolKbCustomTradLabel => 'அல்லது தனிப்பட்ட மரபு தேக் (விருப்பம்)';
 
   @override
-  String get toolKbCustomTradHint => 'e.g. horary, electional';
+  String get toolKbCustomTradHint => 'உதா. ஹோரரி, எலக்ஷனல்';
 
   @override
-  String get toolKbTermLabel => 'Term / Header (optional)';
+  String get toolKbTermLabel => 'வார்த்தை / தலைப்பு (விருப்பம்)';
 
   @override
-  String get toolKbTermHint => 'e.g. Almuten, Nakshatra Lord, 90° Axis';
+  String get toolKbTermHint => 'உதா. ஆல்முடென், நக்ஷத்ர சுவாமி, 90° அச்சு';
 
   @override
-  String get toolKbFactoidTextLabel => 'Factoid / Knowledge Note *';
+  String get toolKbFactoidTextLabel => 'உண்மை / அறிவு குறிப்பு *';
 
   @override
-  String get toolKbTagsLabel => 'Tags (comma separated)';
+  String get toolKbTagsLabel => 'தேக்கள் (கமா பிரிப்பு)';
 
   @override
-  String get toolKbTagsHint => 'research, historical';
+  String get toolKbTagsHint => 'ஆராய்ச்சி, வரலாறு';
 
   @override
-  String get toolKbSaveFactoid => 'Save Factoid';
+  String get toolKbSaveFactoid => 'உண்மையை சேமிக்க';
 
   @override
-  String get toolKbEditEntryTitle => 'Edit Knowledgebase Entry';
+  String get toolKbEditEntryTitle => 'அறிவகுப்பு பதிவை திருத்து';
 
   @override
-  String get toolKbContributeTitle => 'Contribute to Knowledgebase';
+  String get toolKbContributeTitle => 'அறிவகுப்புக்கு பங்களிக்க';
 
   @override
   String get toolKbStoredInVault =>
-      'Stored in your Vault (knowledge_user.json) and included automatically in all PARABOLA backups.';
+      'உங்கள் வால்டில் சேமிக்கப்பட்டுள்ளது (knowledge_user.json) மற்றும் அனைத்து PARABOLA பேக்அப்களிலும் தானாக சேர்க்கப்படுகிறது.';
 
   @override
-  String get toolKbSymbolLabel => 'Sym';
+  String get toolKbSymbolLabel => 'குறி';
 
   @override
-  String get toolKbCustomTitleLabel => 'Custom Title *';
+  String get toolKbCustomTitleLabel => 'தனிப்பட்ட தலைப்பு *';
 
   @override
-  String get toolKbCustomTitleHint => 'e.g. Egyptian Bounds / Profection Notes';
+  String get toolKbCustomTitleHint =>
+      'உதா. எகிப்திய எல்லைகள் / ப்ரொஃபெக்ஷன் குறிப்புகள்';
 
   @override
-  String get toolKbSubtitleLabel => 'Subtitle (optional)';
+  String get toolKbSubtitleLabel => 'தலைப்புக்கீழ் (விருப்பம்)';
 
   @override
-  String get toolKbSubtitleHint => 'Short summary line';
+  String get toolKbSubtitleHint => 'சுருக்கமான சுருக்க வரி';
 
   @override
-  String get toolKbCategoryHeading => 'CATEGORY';
+  String get toolKbCategoryHeading => 'வகை';
 
   @override
-  String get toolKbLensesHeading => 'TRADITION LENSES (SELECT ALL THAT APPLY)';
+  String get toolKbLensesHeading =>
+      'மரபு கண்ணோட்டங்கள் (பொருந்தும் அனைத்தையும் தேர்ந்தெடுக்க)';
 
   @override
   String get toolKbCustomTradsLabel =>
-      'Custom Tradition Tag(s) (optional, comma-separated)';
+      'தனிப்பட்ட மரபு தேக்(கள்) (விருப்பம், கமா பிரிப்பு)';
 
   @override
-  String get toolKbCustomTradsHint => 'e.g. horary, electional, cosmobiology';
+  String get toolKbCustomTradsHint => 'உதா. ஹோரரி, எலக்ஷனல், காஸ்மோபயாலஜி';
 
   @override
-  String get toolKbKeywordsLabel => 'Keywords / Custom Tags (comma-separated)';
+  String get toolKbKeywordsLabel =>
+      'முக்கிய வார்த்தைகள் / தனிப்பட்ட தேக்கள் (கமா பிரிப்பு)';
 
   @override
-  String get toolKbKeywordsHint => 'e.g. dignity, reception, midterm';
+  String get toolKbKeywordsHint => 'உதா. மரியாதை, பெறுதல், நடுவு காலம்';
 
   @override
-  String get toolKbArticleBodyLabel => 'Article Content / Notes *';
+  String get toolKbArticleBodyLabel => 'கட்டுரை உள்ளடக்கம் / குறிப்புகள் *';
 
   @override
-  String get toolKbStudyNotesLabel => 'Study / Reference Notes (optional)';
+  String get toolKbStudyNotesLabel =>
+      'படிப்பு / குறிப்புரை குறிப்புகள் (விருப்பம்)';
 
   @override
   String get toolKbTitleBodyRequired =>
-      'Title and article content are required.';
+      'தலைப்பு மற்றும் கட்டுரை உள்ளடக்கம் தேவை.';
 
   @override
-  String get toolKbUpdateEntry => 'Update Entry';
+  String get toolKbUpdateEntry => 'பதிவை புதுப்பிக்க';
 
   @override
-  String get toolKbSaveContribution => 'Save Contribution';
+  String get toolKbSaveContribution => 'பங்களிப்பை சேமிக்க';
 
   @override
   String get toolLibTitle =>
-      'Public-Domain Classical, Jyotish & Sidereal Library';
+      'பொது-தொகுப்பு கிளாசிக்கல், ஜோதிட & சidereal நூலகம்';
 
   @override
-  String get toolLibViewerHeading => 'VIEWER:';
+  String get toolLibViewerHeading => 'பார்வையாளர்:';
 
   @override
-  String get toolLibMenuTooltip => 'Viewer Format & Share Options';
+  String get toolLibMenuTooltip => 'பார்வையாளர் வடிவம் & பகிர்வு விருப்பங்கள்';
 
   @override
-  String get toolLibOpenAsEpub => 'Open as EPUB (Ebook App)';
+  String get toolLibOpenAsEpub => 'EPUB ஆக திறக்க (இ-புத்தக செயலி)';
 
   @override
-  String get toolLibOpenAsPdf => 'Open as PDF (Google Drive / Preview)';
+  String get toolLibOpenAsPdf => 'PDF-ஆக திறக்க (Google Drive / Preview)';
 
   @override
-  String get toolLibOpenInBrowser => 'Open in Browser (HTML)';
+  String get toolLibOpenInBrowser => 'பிரவுசரில் திறக்க (HTML)';
 
   @override
-  String get toolLibShareEpub => 'Share / Send EPUB File';
+  String get toolLibShareEpub => 'EPUB கோப்பைப் பகிரு / அனுப்பு';
 
   @override
-  String get toolLibOpenArchiveOrg => 'Open Archive.org Source Page';
+  String get toolLibOpenArchiveOrg => 'Archive.org மூலப் பக்கத்தை திறக்க';
 
   @override
   String chartHouseN(String n) {
-    return 'House $n';
+    return 'வீடு $n';
   }
 
   @override
@@ -2852,11 +2884,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get chartStageWideDisplay => 'WIDE DISPLAY';
 
   @override
-  String get chartStageClosePreview => 'Close Preview';
+  String get chartStageClosePreview => 'முன்பார்வையை மூடு';
 
   @override
   String get chartStageZrEmpty =>
-      'Select a chart with location & birth time to display L1 Zodiacal Releasing chapters.';
+      'இடம் மற்றும் பிறக்க நேரம் உடைய ஒரு ஜாதகத்தை தேர்ந்தெடுக்க L1 ஜோடியாகல் ரிலீசிங் அத்தியாயங்களைக் காட்ட.';
 
   @override
   String chartStageSpotlight(String name) {
@@ -2864,36 +2896,37 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get chartStagePlanetaryPositions => 'PLANETARY POSITIONS';
+  String get chartStagePlanetaryPositions => 'கிரக நிலைகள்';
 
   @override
   String chartStageGeometryReady(String where) {
-    return 'Chart geometry ready ($where) • Adjust via phone remote.';
+    return 'ஜாதக வடிவவியல் தயார் ($where) • போன் ரிமோட்டை மூலம் சரிசெய்க.';
   }
 
   @override
-  String get chartStageHouseless => 'Houseless';
+  String get chartStageHouseless => 'வீடற்ற';
 
   @override
-  String get chartStageBody => 'Body';
+  String get chartStageBody => 'உடல்';
 
   @override
-  String get chartStageKeyAspects => 'KEY ASPECTS';
+  String get chartStageKeyAspects => 'முக்கிய கோணங்கள்';
 
   @override
   String get chartStageHermeticLots => 'HERMETIC LOTS';
 
   @override
-  String get chartStageNoBirthplace => 'No birthplace (sky only)';
+  String get chartStageNoBirthplace => 'பிறக்கிடம் இல்லை (வானம் மட்டுமே)';
 
   @override
-  String get chartStageSkyRightNow => 'The sky right now';
+  String get chartStageSkyRightNow => 'இப்போதைய வானம்';
 
   @override
   String get chartStagePaused => 'PAUSED';
 
   @override
-  String get chartStageSwitchViewsHint => '← → on your phone to switch views';
+  String get chartStageSwitchViewsHint =>
+      'உங்கள் போனில் ← → மூலம் காட்சிகளை மாற்றவும்';
 
   @override
   String get chartStageBigSun => 'SUN';
@@ -2905,13 +2938,13 @@ class AppLocalizationsTa extends AppLocalizations {
   String get chartStageBigRising => 'RISING';
 
   @override
-  String get chartStagePlanets => 'PLANETS';
+  String get chartStagePlanets => 'கிரகங்கள்';
 
   @override
-  String get chartStageTightestAspects => 'TIGHTEST ASPECTS';
+  String get chartStageTightestAspects => 'இடைமறியாத கோணங்கள்';
 
   @override
-  String get chartStageTvChart => 'Chart';
+  String get chartStageTvChart => 'ஜாதகம்';
 
   @override
   String get chartStageTvGlobe => 'Globe';
@@ -2927,465 +2960,473 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String shellExportSavedLocally(String path) {
-    return 'Saved locally -> $path';
+    return 'உள்ளூர் சேமிப்பு -> $path';
   }
 
   @override
   String shellExportLocalSaveFailed(String error) {
-    return 'Local save failed: $error';
+    return 'உள்ளூர் சேமிப்பு தோல்வி: $error';
   }
 
   @override
-  String get shellConnectGoogleDrive => 'Connect Google Drive';
+  String get shellConnectGoogleDrive => 'Google Drive-ஐ இணைக்க';
 
   @override
   String get shellConnectGoogleDriveBody =>
-      'Sign in to Google Drive in Vault Backup & Sync to upload exported files directly into your \"PARABOLA Exports\" folder.';
+      'Vault Backup & Sync-இல் Google Drive-ஐ உள்நுழை, ஏற்றுமதி செய்யப்பட்ட கோப்புகளை உங்கள் \"PARABOLA Exports\" கோப்புறையில் நேரடியாகப் பதிவேற்ற.';
 
   @override
-  String get shellOpenCloudSync => 'Open Cloud Sync';
+  String get shellOpenCloudSync => 'கிளவுட் சிங்க் திறக்க';
 
   @override
   String shellUploadedToDrive(String file) {
-    return 'Uploaded to Google Drive -> $file';
+    return 'Google Drive-க்கு பதிவேற்றப்பட்டது -> $file';
   }
 
   @override
   String shellDriveUploadFailed(String error) {
-    return 'Google Drive upload failed: $error';
+    return 'Google Drive பதிவேற்றம் தோல்வி: $error';
   }
 
   @override
   String shellShareOpened(String file) {
-    return 'Opened share sheet for $file';
+    return '$file-க்கு பகிர்வு தாள் திறக்கப்பட்டது';
   }
 
   @override
-  String get shellShareUnavailable => 'Share unavailable on this platform.';
+  String get shellShareUnavailable => 'இந்த தளத்தில் பகிர்வு கிடைக்கவில்லை.';
 
   @override
   String shellShareFailed(String error) {
-    return 'Share failed: $error';
+    return 'பகிர்வு தோல்வி: $error';
   }
 
   @override
   String shellSentToPeer(String message) {
-    return 'Sent to peer -> $message';
+    return 'பீருட் அனுப்பப்பட்டது -> $message';
   }
 
   @override
-  String get shellDelivered => 'Delivered';
+  String get shellDelivered => 'அனுப்பப்பட்டது';
 
   @override
   String shellLanDeliveryFailed(String error) {
-    return 'LAN delivery failed: $error';
+    return 'LAN அனுப்புதல் தோல்வி: $error';
   }
 
   @override
-  String get shellExportSendTitle => 'Export & Send Document';
+  String get shellExportSendTitle => 'கோப்பை ஏற்றுமதி செய்து அனுப்ப';
 
   @override
-  String get shellExportFormatHeading => 'Format (CLI Parity)';
+  String get shellExportFormatHeading => 'வடிவம் (CLI Parity)';
 
   @override
-  String get shellFormatText => 'Text';
+  String get shellFormatText => 'உரை';
 
   @override
-  String get shellSaveLocally => 'Save Locally';
+  String get shellSaveLocally => 'உள்ளே சேமிக்க';
 
   @override
-  String get shellExportToDrive => 'Export to Google Drive';
+  String get shellExportToDrive => 'Google Drive-க்கு ஏற்றுமதி செய்ய';
 
   @override
-  String get shellConnectExportToDrive => 'Connect & Export to Drive';
+  String get shellConnectExportToDrive =>
+      'இணைக்கவும் Drive-க்கு ஏற்றுமதி செய்யவும்';
 
   @override
-  String get shellShare => 'Share';
+  String get shellShare => 'பகிர்';
 
   @override
-  String get shellSendToPairedHeading => 'Send to Paired Desktop / LAN Device';
+  String get shellSendToPairedHeading =>
+      'இணைக்கப்பட்ட டெஸ்க்டாப்பு / LAN சாதனத்திற்கு அனுப்ப';
 
   @override
-  String get shellPairManage => 'Pair / Manage';
+  String get shellPairManage => 'இணைக்க / நிர்வகிக்க';
 
   @override
   String get shellNoPairedPeers =>
-      'No paired PARABOLA instances yet. Tap \"Pair / Manage\" to intentionally pair with desktop over LAN WebSocket.';
+      'இன்னும் இணைக்கப்பட்ட PARABOLA நகல்கள் இல்லை. LAN WebSocket வழியாக டெஸ்க்டாப்புடன் இணைக்க \"இணைக்க / நிர்வகிக்க\" ஐத் தட்டவும்.';
 
   @override
-  String get shellDestinationDevice => 'Destination Paired Device';
+  String get shellDestinationDevice => 'இணைக்கப்பட்ட இலக்கு சாதனம்';
 
   @override
-  String get shellOpenImmediately => 'Open immediately on destination screen';
+  String get shellOpenImmediately => 'இலக்கு திரையில் உடனடியாக திறக்க';
 
   @override
-  String get shellOpenOnPairedNow => 'Open on Paired Device Now';
+  String get shellOpenOnPairedNow => 'இணைக்கப்பட்ட சாதனத்தில் இப்போது திறக்க';
 
   @override
-  String get shellSendToPaired => 'Send to Paired Device';
+  String get shellSendToPaired => 'இணைக்கப்பட்ட சாதனத்திற்கு அனுப்ப';
 
   @override
-  String get featMwModeNatal => 'Natal';
+  String get featMwModeNatal => 'ஜாதகம்';
 
   @override
-  String get featMwModeTransits => 'Transits';
+  String get featMwModeTransits => 'கோಚாரம்';
 
   @override
-  String get featMwModeProgressed => 'Progressed';
+  String get featMwModeProgressed => 'புரோக்ரெஸ்டு';
 
   @override
-  String get featMwModeSolarReturn => 'Solar Return';
+  String get featMwModeSolarReturn => 'சூரிய திரும்புதல்';
 
   @override
-  String get featMwHereNow => 'Here & Now';
+  String get featMwHereNow => 'இங்கே இப்போது';
 
   @override
   String featMwNotCast(Object chart, Object mode, Object date) {
-    return '$chart, $mode wheel, $date. Not cast yet.';
+    return '$chart, $mode சக்கரம், $date. இன்னும் உருவாக்கப்படவில்லை.';
   }
 
   @override
   String featMwSummary(Object chart, Object mode, Object date, Object parts) {
-    return '$chart, $mode wheel for $date. $parts. Double tap to open in the full chart view.';
+    return '$chart, $mode சக்கரம் $date-க்கு. $parts. முழு ஜாதகக் காட்டியில் திறக்க இருமுறை தட்டவும்.';
   }
 
   @override
   String featMwSolarReturnTitle(Object chart) {
-    return '$chart — Solar Return';
+    return '$chart — சூரிய திரும்புதல்';
   }
 
   @override
-  String get featMwTitle => 'Multi-Wheel';
+  String get featMwTitle => 'பல சக்கரம்';
 
   @override
   String featMwWheels(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count wheels',
-      one: '1 wheel',
+      other: '$count சக்கரங்கள்',
+      one: '1 சக்கரம்',
     );
     return '$_temp0';
   }
 
   @override
   String featMwBackOne(Object unit) {
-    return 'Back one $unit';
+    return 'ஒரு $unit பின்';
   }
 
   @override
   String featMwForwardOne(Object unit) {
-    return 'Forward one $unit';
+    return 'ஒரு $unit முன்னே';
   }
 
   @override
-  String get featMwUnitHour => 'hour';
+  String get featMwUnitHour => 'மணி';
 
   @override
-  String get featMwUnitDay => 'day';
+  String get featMwUnitDay => 'நாள்';
 
   @override
-  String get featMwUnitMonth => 'month';
+  String get featMwUnitMonth => 'நிலவு';
 
   @override
-  String get featMwUnitYear => 'year';
+  String get featMwUnitYear => 'வருடம்';
 
   @override
-  String get featMwHour => 'Hour';
+  String get featMwHour => 'மணி';
 
   @override
-  String get featMwDay => 'Day';
+  String get featMwDay => 'நாள்';
 
   @override
-  String get featMwMonth => 'Month';
+  String get featMwMonth => 'மாதம்';
 
   @override
-  String get featMwYear => 'Year';
+  String get featMwYear => 'வருடம்';
 
   @override
   String featMwSharedMoment(Object date) {
-    return 'Shared moment $date';
+    return 'பகிரப்பட்ட தருணம் $date';
   }
 
   @override
-  String get featNow => 'Now';
+  String get featNow => 'இப்போது';
 
   @override
-  String get featCasting => 'Casting…';
+  String get featCasting => 'காண்கிறோம்…';
 
   @override
-  String get featEngineUnavailable => 'Engine unavailable';
+  String get featEngineUnavailable => 'இன்ஜின் கிடைக்கவில்லை';
 
   @override
   String setWsSavedSynced(String title) {
-    return 'Saved widget \"$title\" & synced OS timeline.';
+    return '\"$title\" விஜெட் சேமிக்கப்பட்டது மற்றும் OS டைம்லைன் சிங்க் செய்யப்பட்டது.';
   }
 
   @override
   String setWsPinOpened(String size) {
-    return 'Launcher pin dialog opened for $size widget.';
+    return '$size விஜெட்டிற்கான லான்சர் பின் திறக்கப்பட்டது.';
   }
 
   @override
   String get setWsPinUnsupported =>
-      'Launcher pinning not supported here — long-press home screen to add PARABOLA widget.';
+      'இங்கு லான்சர் பினingi ஆதரிக்கப்படவில்லை — PARABOLA விஜெட்டைச் சேர்க்க ஹோம் திரையில் நீண்ட அழுத்தம் செய்யவும்.';
 
   @override
-  String get setWsBodiesSheetTitle => 'Bodies on this widget';
+  String get setWsBodiesSheetTitle => 'இந்த விஜெட்டில் உள்ள பொருட்கள்';
 
   @override
-  String get setWsTabPresets => 'Presets';
+  String get setWsTabPresets => 'முன்னிருப்புகள்';
 
   @override
-  String get setWsTabMine => 'My Widgets';
+  String get setWsTabMine => 'எனது விஜெட்டுகள்';
 
   @override
-  String get setWsTabCustom => 'Custom Builder';
+  String get setWsTabCustom => 'சுய கட்டுமானி';
 
   @override
-  String get setWsTabShare => 'Share & Install';
+  String get setWsTabShare => 'பகிரவும் நிறுவவும்';
 
   @override
-  String get setWsTitle => 'OS Widgets & Custom Studio';
+  String get setWsTitle => 'OS விஜெட்டுகள் மற்றும் சுய ஸ்டூடியோ';
 
   @override
-  String get setWsSyncAllTooltip => 'Sync all timelines to OS';
+  String get setWsSyncAllTooltip =>
+      'அனைத்து டைம்லைனையும் OS-க்கு சிங்க் செய்யவும்';
 
   @override
   String setWsSyncedTo(String platform) {
-    return 'Widget timelines synced to $platform.';
+    return 'விஜெட் டைம்லைன்கள் $platform-க்கு சிங்க் செய்யப்பட்டன.';
   }
 
   @override
   String setWsEvaluatedLocally(String platform) {
-    return 'Evaluated timelines locally ($platform).';
+    return 'டைம்லைன்கள் உள்ளூர் மதிப்பீடு செய்யப்பட்டது ($platform).';
   }
 
   @override
-  String get setWsSizeLockInline => 'Lock Inline';
+  String get setWsSizeLockInline => 'இன்லைனை பூட்டவும்';
 
   @override
-  String get setWsSizeLockRing => 'Lock Ring';
+  String get setWsSizeLockRing => 'ரிங்கை பூட்டவும்';
 
   @override
-  String get setWsSizeLockRect => 'Lock Rect';
+  String get setWsSizeLockRect => 'ரெக்டை பூட்டவும்';
 
   @override
-  String get setWsSizeSmall => 'Small 2x2';
+  String get setWsSizeSmall => 'சிறு 2x2';
 
   @override
-  String get setWsSizeMedium => 'Medium 4x2';
+  String get setWsSizeMedium => 'நடு 4x2';
 
   @override
-  String get setWsSizeLarge => 'Large 4x4';
+  String get setWsSizeLarge => 'பெரு 4x4';
 
   @override
   String setWsFilterAll(int count) {
-    return 'All ($count)';
+    return 'அனைத்து ($count)';
   }
 
   @override
-  String get setWsTradVedic => 'VEDIC';
+  String get setWsTradVedic => 'வைதிகம்';
 
   @override
-  String get setWsTradTropical => 'TROPICAL';
+  String get setWsTradTropical => 'ட்ரோபிகல்';
 
   @override
-  String get setWsTradHybrid => 'HYBRID';
+  String get setWsTradHybrid => 'ஹைப்ரிட்';
 
   @override
-  String get setWsTradCustom => 'CUSTOM';
+  String get setWsTradCustom => 'சுய';
 
   @override
-  String get setWsSaveSync => 'Save & Sync';
+  String get setWsSaveSync => 'சேமிக்கவும் சிங்க் செய்யவும்';
 
   @override
-  String get setWsCard => 'Card';
+  String get setWsCard => 'கார்டு';
 
   @override
-  String get setWsNoSavedTitle => 'No Saved Widgets Yet';
+  String get setWsNoSavedTitle => 'இன்னும் சேமிக்கப்பட்ட விஜெட்டுகள் இல்லை';
 
   @override
   String get setWsNoSavedBody =>
-      'Save any preset or craft your own mix of 26 Vedic/Tropical slots or PowerGlove formulas.';
+      'எந்த முன்னிருப்பைச் சேமிக்கலாம் அல்லது 26 வைதிகம்/ட்ரோபிகல் ஸ்லாட்டுகள் அல்லது பவர் க்ளவ் சூத்திரங்களின் கலவையை உருவாக்கலாம்.';
 
   @override
-  String get setWsDeleteWidget => 'Delete widget';
+  String get setWsDeleteWidget => 'விஜெட்டை நீக்கவும்';
 
   @override
-  String get setWsDeleteSavedWidget => 'Delete saved widget';
+  String get setWsDeleteSavedWidget => 'சேமிக்கப்பட்ட விஜெட்டை நீக்கவும்';
 
   @override
   String setWsWallpaperLabel(String name) {
-    return 'Widget wallpaper: $name';
+    return 'விஜெட் சுவர் காகிதம்: $name';
   }
 
   @override
-  String get setWsWallpaperHeader => 'WALLPAPER';
+  String get setWsWallpaperHeader => 'சுவர் காகிதம்';
 
   @override
-  String get setWsTheme => 'Theme';
+  String get setWsTheme => 'தீம்';
 
   @override
-  String get setWsModeSlots => 'No-Code Modular Slots';
+  String get setWsModeSlots => 'நூட்-கோட் மாடுலர் ஸ்லாட்டுகள்';
 
   @override
-  String get setWsModeFormula => 'Custom PowerGlove Formula';
+  String get setWsModeFormula => 'கஸ்டம் பவர்Glove சூத்திரம்';
 
   @override
-  String get setWsWidgetTitle => 'Widget Title';
+  String get setWsWidgetTitle => 'விட்ஜெட் தலைப்பு';
 
   @override
-  String get setWsPrivacyRedact => 'Redact Personal if Locked';
+  String get setWsPrivacyRedact =>
+      'பூட்டப்பட்டிருக்கும்போது தனிப்பட்ட தகவல்களை மறை';
 
   @override
-  String get setWsPrivacyNatal => 'Show Linked Natal Always';
+  String get setWsPrivacyNatal => 'இணைக்கப்பட்ட ஜாதagam எப்போதும் காட்டு';
 
   @override
-  String get setWsPrivacySky => 'Sky Only';
+  String get setWsPrivacySky => 'வானம் மட்டுமே';
 
   @override
-  String get setWsLinkedCase => 'Optional Linked Case (Dasha / Transits / ZR)';
+  String get setWsLinkedCase =>
+      'விருப்பம் இணைக்கப்பட்ட கேஸ் (Dasha / Transits / ZR)';
 
   @override
-  String get setWsNoneSkyOnly => 'None (Sky Only)';
+  String get setWsNoneSkyOnly => 'ஏதுமில்லை (வானம் மட்டுமே)';
 
   @override
   String setWsPickSlots(int count) {
-    return 'Pick up to 6 calculation metrics ($count/6 selected):';
+    return 'மிகுதி 6 கணக்கீட்டு மெட்ரிக்ஸ் தேர்வு செய்யவும் ($count/6 தேர்ந்தெடுக்கப்பட்டது):';
   }
 
   @override
-  String get setWsBodies => 'Bodies';
+  String get setWsBodies => 'பிணங்கள்';
 
   @override
-  String get setWsMidpoint => 'Midpoint';
+  String get setWsMidpoint => 'நடுப்புள்ளி';
 
   @override
   String get setWsFormulaHeader =>
-      'Sandboxed PowerGlove Formula (max 512 evaluation steps, offline & deterministic):';
+      'சேண்ட்பாக்ஸ் பவர்Glove சூத்திரம் (அதிகபட்சம் 512 மதிப்பீட்டு படிகள், ஆஃப்லைன் & தீர்மானிக்கப்பட்ட):';
 
   @override
-  String get setWsEvaluateFormula => 'Evaluate Formula';
+  String get setWsEvaluateFormula => 'சூத்திரத்தை மதிப்பீடு செய்';
 
   @override
   String get setWsLivePreview => 'LIVE PREVIEW';
 
   @override
-  String get setWsSaveCustom => 'Save Custom Widget & Sync OS';
+  String get setWsSaveCustom => 'கஸ்டம் விட்ஜெட்டை சேமித்து OS சிங்க் செய்';
 
   @override
   String setWsCustomItem(String title) {
-    return 'Custom: $title';
+    return 'கஸ்டம்: $title';
   }
 
   @override
-  String get setWsExportTarget => 'Widget to Export / Pin';
+  String get setWsExportTarget => 'ஏற்றுமதி / பின் வைக்க விட்ஜெட்';
 
   @override
   String get setWsShareCardHeader =>
-      'Social / Stories PNG Share Card (Offline Rasterizer)';
+      'சமூக / கதை PNG பகிர்வு கார்டு (ஆஃப்லைன் ராஸ்டரைசர்)';
 
   @override
-  String get setWsAspectStory => '9:16 Story';
+  String get setWsAspectStory => '9:16 கதை';
 
   @override
-  String get setWsAspectSquare => '1:1 Square';
+  String get setWsAspectSquare => '1:1 சதுரம்';
 
   @override
-  String get setWsAspectWide => '16:9 Wide';
+  String get setWsAspectWide => '16:9 வீசை';
 
   @override
-  String get setWsRenderCard => 'Render Card PNG';
+  String get setWsRenderCard => 'கார்டு PNG ரெண்டர் செய்';
 
   @override
-  String get setWsShareCard => 'Share / Save PNG';
+  String get setWsShareCard => 'பகிர்வு / சேமிப்பு PNG';
 
   @override
   String setWsPlatformInstall(String platform) {
-    return 'Platform Installation ($platform)';
+    return 'பிளாட்ஃபார்ம் நிறுவல் ($platform)';
   }
 
   @override
   String get setWsSupportsSummary =>
-      'Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.';
+      'Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, மற்றும் Web <parabola-widget> ஆகியவற்றை ஆதரிக்கிறது.';
 
   @override
-  String get setWsPinAndroidSmall => 'Pin Android Small';
+  String get setWsPinAndroidSmall => 'Android சிறியதை பின் வை';
 
   @override
-  String get setWsPinMedium => 'Medium';
+  String get setWsPinMedium => 'நடுநிலை';
 
   @override
-  String get setWsPinLarge => 'Large';
+  String get setWsPinLarge => 'பெரியது';
 
   @override
-  String get setWsCopyAdaptive => 'Copy Windows 11 Adaptive Card v1.5 JSON';
+  String get setWsCopyAdaptive => 'Windows 11 Adaptive Card v1.5 JSON நகல் எடு';
 
   @override
-  String get setWsCopyAdaptiveTooltip => 'Copy Adaptive Card JSON';
+  String get setWsCopyAdaptiveTooltip => 'Adaptive Card JSON நகல் எடு';
 
   @override
-  String get setWsCopiedAdaptive => 'Copied Adaptive Card v1.5 JSON.';
+  String get setWsCopiedAdaptive =>
+      'Adaptive Card v1.5 JSON நகலெடுக்கப்பட்டது.';
 
   @override
-  String get setWsCopyEmbed => 'Copy Web <parabola-widget> Embed Snippet';
+  String get setWsCopyEmbed => 'Web <parabola-widget> Embed Snippet நகல் எடு';
 
   @override
-  String get setWsCopyEmbedTooltip => 'Copy HTML snippet';
+  String get setWsCopyEmbedTooltip => 'HTML snippet நகல் எடு';
 
   @override
-  String get setWsCopiedEmbed => 'Copied <parabola-widget> HTML snippet.';
+  String get setWsCopiedEmbed =>
+      '<parabola-widget> HTML snippet நகலெடுக்கப்பட்டது.';
 
   @override
   String featLibResults(int count, String query) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results for \"$query\"',
-      one: '1 result for \"$query\"',
-      zero: 'No results for \"$query\"',
+      other: '$count முடிவுகள் \"$query\" க்கு',
+      one: '\"$query\" க்கு 1 முடிவு',
+      zero: '\"$query\" க்கு முடிவுகள் ஏதுமில்லை',
     );
     return '$_temp0';
   }
 
   @override
   String featLibFirst200(Object query) {
-    return 'First 200 results for \"$query\"';
+    return '\"$query\" க்கு முதல் 200 முடிவுகள்';
   }
 
   @override
   String featLibDownloaded(Object title) {
-    return '$title downloaded';
+    return '$title பதிவிறக்கம் செய்யப்பட்டது';
   }
 
   @override
   String featLibDownloadFailed(Object error) {
-    return 'Download failed: $error';
+    return 'பதிவிறக்கம் தோல்வி: $error';
   }
 
   @override
   String featLibDownloadOfFailed(Object title) {
-    return 'Download of $title failed';
+    return '$title பதிவிறக்கம் தோல்வி';
   }
 
   @override
   String featLibRemoved(Object title) {
-    return '$title removed';
+    return '$title நீக்கப்பட்டது';
   }
 
   @override
-  String get featLibTitle => 'Resource Library';
+  String get featLibTitle => 'வள நூலகம்';
 
   @override
-  String get featLibSearchLabel => 'Search all downloaded texts';
+  String get featLibSearchLabel =>
+      'பதிவிறக்கம் செய்யப்பட்ட அனைத்து உரைகளையும் தேடு';
 
   @override
-  String get featSearch => 'Search';
+  String get featSearch => 'தேடு';
 
   @override
   String get featLibIntro =>
-      'Classic texts in the public domain. Downloads come straight from Project Gutenberg or the Internet Archive into this device; nothing passes through PARABOLA.';
+      'பொது தளத்தில் உள்ள பழைய நூல்கள். பதிவிறக்கங்கள் Project Gutenberg அல்லது Internet Archive-லிருந்து நேரடியாக இந்த சாதனத்திற்கு வருகின்றன; எதுவும் PARABOLA வழியாகச் செல்லாது.';
 
   @override
   String featLibByline(Object author, Object translator) {
@@ -3394,1055 +3435,1075 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get featLibLicencePg =>
-      'Public domain in the USA (Project Gutenberg).';
+      'USA-வில் பொது தளத்தில் உள்ளது (Project Gutenberg).';
 
   @override
   String get featLibLicenceIa =>
-      'Published before 1929: public domain in the USA. OCR text from the scan; expect typos.';
+      '1929-க்கு முன் வெளியிடப்பட்டது: USA-வில் பொது தளத்தில் உள்ளது. ஸ்கேனில் இருந்து OCR உரை; தட்டச்சு பிழைகள் இருக்கலாம்.';
 
   @override
-  String get featLibDownloadedState => 'Downloaded';
+  String get featLibDownloadedState => 'பதிவிறக்கம் செய்யப்பட்டது';
 
   @override
-  String get featLibRead => 'Read';
+  String get featLibRead => 'வாசிக்க';
 
   @override
-  String get featLibRemove => 'Remove';
+  String get featLibRemove => 'நீக்கு';
 
   @override
-  String get featLibDownloading => 'Downloading…';
+  String get featLibDownloading => 'பதிவிறக்கம் செய்யப்படுகிறது…';
 
   @override
   String featLibDownload(Object size) {
-    return 'Download ($size)';
+    return 'பதிவிறக்கம் ($size)';
   }
 
   @override
-  String get featLibFrontMatter => 'Front matter';
+  String get featLibFrontMatter => 'முன்புரை';
 
   @override
   String featLibPart(Object n) {
-    return 'Part $n';
+    return 'பகுதி $n';
   }
 
   @override
-  String get featLibBookmarkAdded => 'Bookmark added';
+  String get featLibBookmarkAdded => 'புக்மார்க் சேர்க்கப்பட்டது';
 
   @override
-  String get featLibBookmarkRemoved => 'Bookmark removed';
+  String get featLibBookmarkRemoved => 'புக்மார்க் நீக்கப்பட்டது';
 
   @override
-  String get featLibCitationCopied => 'Citation copied';
+  String get featLibCitationCopied => 'மேற்கோள் நகலெடுக்கப்பட்டது';
 
   @override
-  String get featLibBookmarks => 'Bookmarks';
+  String get featLibBookmarks => 'புக்மார்க்குகள்';
 
   @override
-  String get featLibContents => 'Contents';
+  String get featLibContents => 'உள்ளடக்கம்';
 
   @override
-  String get featLibBookmarked => 'Bookmarked';
+  String get featLibBookmarked => 'புக்மார்க்கப்பட்டது';
 
   @override
-  String get featLibCurrent => 'Current';
+  String get featLibCurrent => 'தற்போதைய';
 
   @override
-  String get featLibNotDownloaded => 'This text is not downloaded.';
+  String get featLibNotDownloaded => 'இந்த உரை பதிவிறக்கம் செய்யப்படவில்லை.';
 
   @override
-  String get featLibContentsTooltip => 'Contents and bookmarks';
+  String get featLibContentsTooltip => 'உள்ளடக்கம் மற்றும் புக்மார்க்குகள்';
 
   @override
-  String get featLibRemoveBookmark => 'Remove bookmark';
+  String get featLibRemoveBookmark => 'புக்மார்க்கை நீக்கு';
 
   @override
-  String get featLibBookmarkSection => 'Bookmark this section';
+  String get featLibBookmarkSection => 'இந்த பகுதிக்கு புக்மார்க்கை வை';
 
   @override
-  String get featLibSmallerText => 'Smaller text';
+  String get featLibSmallerText => 'சிறிய எழுத்து';
 
   @override
-  String get featLibLargerText => 'Larger text';
+  String get featLibLargerText => 'பெரிய எழுத்து';
 
   @override
-  String get featLibCopyCitation => 'Copy citation';
+  String get featLibCopyCitation => 'மேற்கோளை நகலெடு';
 
   @override
   String featLibSectionOf(int n, int total) {
-    return 'Section $n of $total';
+    return 'பகுதி $n of $total';
   }
 
   @override
-  String get featLibShowFromStart => 'Show from the start of this section';
+  String get featLibShowFromStart => 'இந்த பகுதியின் தொடக்கத்திலிருந்து காட்டு';
 
   @override
-  String get featLibPrevSection => 'Previous section';
+  String get featLibPrevSection => 'முந்திய பகுதி';
 
   @override
-  String get featLibNextSection => 'Next section';
+  String get featLibNextSection => 'அடுத்த பகுதி';
 
   @override
   String get chartActualSkyUnavailable =>
-      'The actual sky is not available for this chart.';
+      'இந்த چار்டிற்கு உண்மையான வானம் கிடைக்கவில்லை.';
 
   @override
   String chartDashaAlertsSubscribed(String system) {
-    return 'Subscribed to $system Dasha alerts for this chart.';
+    return 'இந்த چار்டிற்கு $system தசை எச்சரிக்கைகளுக்கு சந்தா செய்யப்பட்டது.';
   }
 
   @override
   String get chartDashaAlertsUnsubscribed =>
-      'Unsubscribed from Dasha alerts for this chart.';
+      'இந்த چارட்டிற்கு தசை எச்சரிக்கைகளிலிருந்து சந்தா ரத்து செய்யப்பட்டது.';
 
   @override
   String chartDashaAlertsError(String error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return 'தசை எச்சரிக்கை சந்தாவை புதுப்பிக்க முடியவில்லை: $error';
   }
 
   @override
   String chartOuterRingAdded(String utc) {
-    return 'Added $utc as outer transit ring on original chart';
+    return '$utc மூல چارட்டிற்கு வெளி சஞ்சரிப்பு வலயமாகச் சேர்க்கப்பட்டது';
   }
 
   @override
-  String get chartSaved => 'Saved';
+  String get chartSaved => 'சேமிக்கப்பட்டது';
 
   @override
   String chartOuterRingSaved(String label) {
-    return 'Saved outer transit ring \"$label\" to Case';
+    return 'வெளி சஞ்சரிப்பு வலயம் \"$label\" Case-க்கு சேமிக்கப்பட்டது';
   }
 
   @override
   String chartVargaSaved(String varga) {
-    return 'Saved $varga to chart';
+    return '$varga சேமிக்கப்பட்டது';
   }
 
   @override
-  String get chartOpenDesktopWindow => 'Open in New Desktop Window';
+  String get chartOpenDesktopWindow => 'புதிய டெஸ்க்டாப் ஜன்னலில் திறக்க';
 
   @override
   String get chartSpokenBriefingTooltip =>
-      'Spoken Chart Briefing & Clock-Face Wheel';
+      'பேசப்படும் சுருக்கம் மற்றும் கடிகார முகப்பு சக்கரம்';
 
   @override
-  String get chartCastTooltip => 'Cast / Wide TV Stage';
+  String get chartCastTooltip => 'வீசு / வिस्तரিত டிவி�台';
 
   @override
-  String get chartTechniquesTooltip => 'Astrological Techniques';
+  String get chartTechniquesTooltip => 'ஜோதிட நுட்பங்கள்';
 
   @override
-  String get chartTechZr => 'Zodiacal Releasing';
+  String get chartTechZr => 'சோடியாகல் ரிலீசிங்';
 
   @override
-  String get chartTechDashas => 'Vedic Dashas (Vimshottari)';
+  String get chartTechDashas => 'வீதிக dashas (விம்ஷோத்தரி)';
 
   @override
-  String get chartTechAcg => 'Astrocartography';
+  String get chartTechAcg => 'ஆஸ்ட்ரோகிராபி';
 
   @override
-  String get chartTechLunations => 'Lunations & Eclipses';
+  String get chartTechLunations => 'சந்திர சங்கமங்கள் மற்றும் கிரகணங்கள்';
 
   @override
-  String get chartTechPlanetarium => 'Live Planetarium';
+  String get chartTechPlanetarium => 'உயிருள்ள கிரகநிலையம்';
 
   @override
-  String get chartTechPatterns => 'Pattern & Aspect Search';
+  String get chartTechPatterns => 'மாதிரி மற்றும் அம்ச தேடல்';
 
   @override
-  String get chartTechTimeline => 'Full Timeline Scrubber';
+  String get chartTechTimeline => 'முழு காலவரிசை ஸ்க்ரப்பர்';
 
   @override
-  String get chartTechSidereal => 'Sidereal Observatory';
+  String get chartTechSidereal => 'நட்சத்திர வானாலயம்';
 
   @override
-  String get chartTechYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get chartTechYearEphemeris => 'ஆண்டு எபெமரிஸ் (கடைசி வழி)';
 
   @override
-  String get chartTechExport => 'Export / Send to Drive or LAN';
+  String get chartTechExport => ' ஏற்றுமதி / டிரைவ் அல்லது லேனுக்கு அனுப்ப';
 
   @override
-  String get chartTechHumanDesign => 'Human Design';
+  String get chartTechHumanDesign => 'மனித வடிவம்';
 
   @override
-  String get chartMoreMenuTooltip => 'Chart Style, Lenses & Options';
+  String get chartMoreMenuTooltip => 'சார트 பாணி, லென்ஸ் மற்றும் விருப்பங்கள்';
 
   @override
-  String get chartMenuWallpaper => 'Wallpaper & Frosted Glass';
+  String get chartMenuWallpaper => 'சுவர் காகிதம் மற்றும் பனிக்கட்டி கண்ணாடி';
 
   @override
-  String get chartMenuContributeKb => 'Contribute to KB';
+  String get chartMenuContributeKb => 'கேபிக்கு பங்களிக்க';
 
   @override
-  String get chartMenuHideLots => 'Hide Lots (Fortune/Spirit)';
+  String get chartMenuHideLots => 'லாட்டுகளை மறை (செல்வம்/ஆன்மா)';
 
   @override
-  String get chartMenuShowLots => 'Show Lots (Fortune/Spirit)';
+  String get chartMenuShowLots => 'லாட்டுகளை காட்டு (செல்வம்/ஆன்மா)';
 
   @override
-  String get chartMenuHideArabicParts => 'Hide Arabic Parts Catalog';
+  String get chartMenuHideArabicParts => 'அரபிக் பாகங்கள் பட்டியலை மறை';
 
   @override
-  String get chartMenuShowArabicParts => 'Arabic Parts Catalog (150+)';
+  String get chartMenuShowArabicParts => 'அரபிக் பாகங்கள் பட்டியல் (150+)';
 
   @override
-  String get chartMenuHideFixedStars => 'Hide Fixed Stars on Wheel';
+  String get chartMenuHideFixedStars => 'நிலை நட்சத்திரங்களை சக்கரத்தில் மறை';
 
   @override
-  String get chartMenuShowFixedStars => 'Show Fixed Stars on Wheel';
+  String get chartMenuShowFixedStars =>
+      'நிலை நட்சத்திரங்களை சக்கரத்தில் காட்டு';
 
   @override
-  String get chartMenuHideMidpoints => 'Hide All Midpoints';
+  String get chartMenuHideMidpoints => 'அனைத்து மத்திய புள்ளிகளையும் மறை';
 
   @override
-  String get chartMenuShowMidpoints => 'Show All Midpoints';
+  String get chartMenuShowMidpoints => 'அனைத்து மத்திய புள்ளிகளையும் காட்டு';
 
   @override
-  String get chartMenuHideAspectLines => 'Hide Aspect Lines';
+  String get chartMenuHideAspectLines => 'அம்ச கோடுகளை மறை';
 
   @override
-  String get chartMenuShowAspectLines => 'Show Aspect Lines';
+  String get chartMenuShowAspectLines => 'அம்ச கோடுகளை காட்டு';
 
   @override
-  String get chartHideTransits => 'Hide Transits';
+  String get chartHideTransits => 'கடத்தல்களை மறை';
 
   @override
-  String get chartShowTransits => 'Show Transits';
+  String get chartShowTransits => 'கடத்தல்களை காட்டு';
 
   @override
-  String get chartMenuAddWoundRing => 'Add Wound as Outer Transit Ring';
+  String get chartMenuAddWoundRing => 'வெளி கடத்தல் வலயமாக காயத்தைச் சேர்க்க';
 
   @override
-  String get chartMenuSaveWound => 'Save Wound Chart to Case / Tab';
+  String get chartMenuSaveWound => 'காய சார트를 கேஸ் / டேபுக்கு சேமிக்க';
 
   @override
-  String get chartMenuShareQr => 'Share via QR';
+  String get chartMenuShareQr => 'கியூஆர் வழியாக பகிர்';
 
   @override
-  String get chartMenuHouseZodiac => 'House & Zodiac Settings';
+  String get chartMenuHouseZodiac => 'வீடு மற்றும் ராசி அமைப்புகள்';
 
   @override
-  String get chartMenuOpenNewTab => 'Open in New Tab';
+  String get chartMenuOpenNewTab => 'புதிய டேபில் திறக்க';
 
   @override
-  String get chartMenuDefaultSettings => 'Default Chart Settings (35+)';
+  String get chartMenuDefaultSettings => 'இயல்புநிலை சார트 அமைப்புகள் (35+)';
 
   @override
-  String get chartMenuAlertsRole => 'Alerts, Client Role & Contact';
+  String get chartMenuAlertsRole =>
+      'எச்சரிக்கைகள், வாடிக்கையாளர் பங்கு மற்றும் தொடர்பு';
 
   @override
   String chartToggleShown(String what) {
-    return '$what shown';
+    return '$what காட்டப்பட்டது';
   }
 
   @override
   String chartToggleHidden(String what) {
-    return '$what hidden';
+    return '$what மறைக்கப்பட்டது';
   }
 
   @override
-  String get chartAnnounceNow => 'Now';
+  String get chartAnnounceNow => 'இப்போது';
 
   @override
-  String get chartToggleLots => 'Lots';
+  String get chartToggleLots => 'லோட்ஸ்';
 
   @override
-  String get chartToggleAsteroids => 'Asteroids';
+  String get chartToggleAsteroids => 'சூழ் கிரகங்கள்';
 
   @override
-  String get chartToggleFixedStars => 'Fixed stars';
+  String get chartToggleFixedStars => 'நிலை நட்சத்திரங்கள்';
 
   @override
-  String get chartToggleMidpoints => 'Midpoints';
+  String get chartToggleMidpoints => 'நடுப்புள்ளிகள்';
 
   @override
   String chartUncertaintyWindow(String hours) {
-    return 'TIME UNCERTAINTY WINDOW (±${hours}h)';
+    return 'நேரம் நிச்சயமற்ற காலம் (±${hours}h)';
   }
 
   @override
   String chartHouselessWindow(String hours) {
-    return 'HOUSELESS CHART • ±${hours}h WINDOW';
+    return 'வீடற்ற சக்தி • ±${hours}h காலம்';
   }
 
   @override
   String chartBiwheelBanner(String inner, String outer) {
-    return 'BIWHEEL: $inner × $outer';
+    return 'இரட்டை சக்தி: $inner × $outer';
   }
 
   @override
-  String get chartSwap => 'Swap';
+  String get chartSwap => 'மாற்று';
 
   @override
   String chartOuterRingBanner(String inner, String utc) {
-    return 'OUTER TRANSIT RING: $inner × $utc';
+    return 'வெளி சுற்று சக்தி: $inner × $utc';
   }
 
   @override
   String chartOuterRingsBanner(int count, String inner) {
-    return '$count OUTER RINGS • $inner';
+    return '$count வெளி சுற்றுகள் • $inner';
   }
 
   @override
-  String get chartClearAll => 'Clear All';
+  String get chartClearAll => 'அனைத்தையும் நீக்கு';
 
   @override
-  String get chartRingOuter => 'Outer';
+  String get chartRingOuter => 'வெளி';
 
   @override
   String chartRingN(int n) {
-    return 'Ring $n';
+    return 'சுற்று $n';
   }
 
   @override
-  String get chartRingOpenTooltip => 'Open transit ring in standalone tab';
+  String get chartRingOpenTooltip => 'சுற்று சக்தியை தனித்து திற';
 
   @override
-  String get chartRingRemoveTooltip => 'Remove outer transit ring';
+  String get chartRingRemoveTooltip => 'வெளி சுற்று சக்தியை நீக்கு';
 
   @override
   String chartLiveTransitsRing(String utc) {
-    return 'Live Transits Ring: $utc';
+    return 'உயிர் சுற்று சக்தி: $utc';
   }
 
   @override
-  String get chartHideLive => 'Hide Live';
+  String get chartHideLive => 'உயிரை மறை';
 
   @override
   String chartRingLive(String moment) {
-    return 'Live $moment';
+    return 'உயிர் $moment';
   }
 
   @override
-  String get toolObsSectionOverview => 'Overview';
+  String get toolObsSectionOverview => 'மேலோட்டம்';
 
   @override
-  String get toolObsSectionVargaExplorer => 'Varga Explorer (D1–D150)';
+  String get toolObsSectionVargaExplorer => 'வர்க்க ஆராய்ச்சி (D1–D150)';
 
   @override
-  String get toolObsSectionShadbala => 'Shadbala & Avasthas';
+  String get toolObsSectionShadbala => 'ஷட்பல & அவஸ்தை';
 
   @override
-  String get toolObsSectionAshtakavarga => 'Ashtakavarga & Kakshyas';
+  String get toolObsSectionAshtakavarga => 'அஷ்டகவர்க & கக்ஷ்யா';
 
   @override
-  String get toolObsSectionYogas => 'Classical Yogas';
+  String get toolObsSectionYogas => 'கிளாசிக்கல் யோகங்கள்';
 
   @override
-  String get toolObsSectionSpecialLagnas => 'Special Lagnas & Upagrahas';
+  String get toolObsSectionSpecialLagnas => 'சிறப்பு லக்ன & உபகிரகங்கள்';
 
   @override
-  String get toolObsSectionDashaExplorer => 'Dasha Explorer';
+  String get toolObsSectionDashaExplorer => 'தசை ஆராய்ச்சி';
 
   @override
-  String get toolObsSectionJaimini => 'Jaimini Sutras';
+  String get toolObsSectionJaimini => 'ஜைமினி சூத்திரங்கள்';
 
   @override
-  String get toolObsSectionNakshatra => 'Nakshatra & Ashtakoota';
+  String get toolObsSectionNakshatra => 'நட்சத்திர & அஷ்டகூட';
 
   @override
-  String get toolObsSectionPanchanga => 'Daily Panchanga';
+  String get toolObsSectionPanchanga => 'நாள் பஞ்சாங்கம்';
 
   @override
-  String get toolObsSectionMuhurta => 'Electional Muhurta';
+  String get toolObsSectionMuhurta => 'தேர்வு முகூர்த்தம்';
 
   @override
-  String get toolObsSectionVarshaphala => 'Varshaphala & KP 249';
+  String get toolObsSectionVarshaphala => 'வர்ஷபல & KP 249';
 
   @override
-  String get toolObsSectionDignities => 'Dignities & Bounds';
+  String get toolObsSectionDignities => 'அபிமானம் & எல்லைகள்';
 
   @override
-  String get toolObsSectionMasterOfNativity => 'Master of the Nativity';
+  String get toolObsSectionMasterOfNativity => 'பிறப்பு நாயகன்';
 
   @override
-  String get toolObsSectionAntiscia => 'Antiscia & Mirrors';
+  String get toolObsSectionAntiscia => 'அன்டிஸியா & மிரர்ஸ்';
 
   @override
-  String get toolObsSectionOverlays => 'Chart Overlays Control';
+  String get toolObsSectionOverlays => 'சக்தி மேற்பரப்பு கட்டுப்பாடு';
 
   @override
-  String get toolObsSectionZr => 'Zodiacal Releasing Bridge';
+  String get toolObsSectionZr => 'சோடியாகல் ரிலீசிங் பிரிட்ஜ்';
 
   @override
-  String get toolObsSectionProfections => 'Profections & Firdaria';
+  String get toolObsSectionProfections => 'ப்ரோஃபெக்ஷன்ஸ் & ஃபிர்டாரியா';
 
   @override
-  String get toolObsSectionDirections => 'Distributions & Directions';
+  String get toolObsSectionDirections => 'விநியோகம் & திசை';
 
   @override
-  String get toolObsSectionTropicalCharts => 'Returns, Harmonics & 90° Dial';
+  String get toolObsSectionTropicalCharts =>
+      'ரிட்டர்ன்ஸ், ஹார்மோனிக்ஸ் & 90° டயல்';
 
   @override
-  String get toolObsSectionProgressions => 'Progressions, Solar Arc & Returns';
+  String get toolObsSectionProgressions =>
+      'ப்ரோக்ரெஷன்ஸ், சோலார் ARC & ரிட்டர்ன்ஸ்';
 
   @override
-  String get toolObsSectionElectional => 'Electional, Horary & Hours';
+  String get toolObsSectionElectional => 'தேர்தல், ஹோரி மற்றும் மணங்கள்';
 
   @override
-  String get toolObsSectionTemporalLab => 'Temporal Query Lab';
+  String get toolObsSectionTemporalLab => 'கால விசாரಣைப் புகலி';
 
   @override
-  String get toolObsLiveResearchEpoch => 'Live Research Epoch';
+  String get toolObsLiveResearchEpoch => 'வாழும் ஆராய்ச்சி எபோக்';
 
   @override
-  String get toolObsChartFallback => 'Observatory Chart';
+  String get toolObsChartFallback => 'வெளியேற்ற சート்';
 
   @override
-  String get toolObsBothTraditions => 'Both';
+  String get toolObsBothTraditions => 'இரண்டுமே';
 
   @override
   String get toolObsNativeActive => 'DE441 Native Active';
 
   @override
-  String get toolObsOfflinePreview => 'Offline / Test Preview';
+  String get toolObsOfflinePreview => 'ஆஃப்லைன் / சோதனை முன்னோட்டம்';
 
   @override
-  String get toolObsComputationNotice => 'Computation Notice';
+  String get toolObsComputationNotice => 'கணக்கீட்டு அறிவிப்பு';
 
   @override
-  String get toolObsQueryBuilderTitle => 'Smith-Rule Temporal Query Builder';
+  String get toolObsQueryBuilderTitle => 'ஸ்மித்-நூம் கால விசாரணை உருவாக்கி';
 
   @override
   String get toolObsQueryBuilderSubtitle =>
-      'Combines Dasha, ZR, Firdaria, Profection & Hermite DE441 Transits';
+      'தசை, ஜி.ஆர், ஃபிர்டாரியா, பிரஃபெக்ஷன் மற்றும் ஹெர்மைட் DE441 கடத்தல்களை ஒருங்கிணைக்கிறது';
 
   @override
-  String get toolObsProfectionCondition => 'Profection House Condition:';
+  String get toolObsProfectionCondition => 'பிரஃபெக்ஷன் வீட்டு நிலை:';
 
   @override
   String get toolObsTraceTitle =>
-      'Query Execution Trace (Smith-Rule Cost Pushdown)';
+      'விசாரணை செயல்பாடு கண்காணிப்பு (ஸ்மித்-நூம் செலவு தள்ளுதல்)';
 
   @override
-  String get toolObsColPredicate => 'Predicate';
+  String get toolObsColPredicate => 'வகுத்தல்';
 
   @override
-  String get toolObsColSmithCost => 'Smith Cost';
+  String get toolObsColSmithCost => 'ஸ்மித் செலவு';
 
   @override
-  String get toolObsColInput => 'Input (d)';
+  String get toolObsColInput => 'ஒளிப்பு (d)';
 
   @override
-  String get toolObsColOut => 'Out (d)';
+  String get toolObsColOut => 'வெளி (d)';
 
   @override
-  String get toolObsColIntervals => 'Intervals';
+  String get toolObsColIntervals => 'இடைவெளிகள்';
 
   @override
   String toolObsMatchingIntervals(Object count) {
-    return 'Matching Time Intervals ($count)';
+    return 'ஒத்திருக்கும் கால இடைவெளிகள் ($count)';
   }
 
   @override
   String toolObsTapRunQuery(Object button) {
-    return 'Tap \"$button\" to compute matching intervals.';
+    return 'ஒத்திருக்கும் இடைவெளிகளைக் கணக்கிட \"$button\"-ஐ தட்டவும்.';
   }
 
   @override
-  String get toolObsExportedCsv => 'Exported CSV (Copied to Clipboard)';
+  String get toolObsExportedCsv =>
+      'ஏற்றுமதி செய்யப்பட்ட CSV (கிளிபோர்டுக்கு நகலெடுக்கப்பட்டது)';
 
   @override
   String get caseCreateLocationDetectFailed =>
-      'Could not detect your location. Try setting it manually in Settings.';
+      'உங்கள் இடத்தை கண்டறிய முடியவில்லை. அமைப்புகளில் கைமுறையாக அமைக்க முயற்சிக்கவும்.';
 
   @override
   String get caseCreateDiscardMessage =>
-      'You have unsaved chart details that have not been saved yet.';
+      'உங்களிடம் சேமிக்கப்படாத சート் விவரங்கள் உள்ளன.';
 
   @override
-  String get caseCreateDiscardConfirm => 'Discard Changes';
+  String get caseCreateDiscardConfirm => 'மாற்றங்களை நீக்கவும்';
 
   @override
-  String get caseCreateAddChartHeading => 'ADD CHART TO CASE';
+  String get caseCreateAddChartHeading => 'சரத்தில் சート் சேர்க்கவும்';
 
   @override
-  String get caseCreateCaseTypeSection => 'CASE TYPE';
+  String get caseCreateCaseTypeSection => 'சர வகை';
 
   @override
-  String get caseCreateTypeNatal => 'NATAL CHART';
+  String get caseCreateTypeNatal => 'ஜாதக சート்';
 
   @override
-  String get caseCreateTypeCelebrity => 'CELEBRITY';
+  String get caseCreateTypeCelebrity => 'பிரபலம்';
 
   @override
-  String get caseCreateTypeEvent => 'EVENT CHART';
+  String get caseCreateTypeEvent => 'நிகழ்வு சート்';
 
   @override
-  String get caseCreateTypeElection => 'ELECTION';
+  String get caseCreateTypeElection => 'தேர்தல்';
 
   @override
-  String get caseCreateTypeRelationship => 'RELATIONSHIP';
+  String get caseCreateTypeRelationship => 'உறவு';
 
   @override
-  String get caseCreateTypeInvestigation => 'INVESTIGATION';
+  String get caseCreateTypeInvestigation => 'விசாரணை';
 
   @override
-  String get caseCreateChartRoleSection => 'CHART ROLE IN CASE';
+  String get caseCreateChartRoleSection => 'சரத்தில் சート் பங்கு';
 
   @override
-  String get caseCreateRoleNatal => 'Natal';
+  String get caseCreateRoleNatal => 'ஜாதகம்';
 
   @override
-  String get caseCreateRolePartner => 'Partner';
+  String get caseCreateRolePartner => 'பங்காளி';
 
   @override
-  String get caseCreateRoleEvent => 'Event';
+  String get caseCreateRoleEvent => 'நிகழ்வு';
 
   @override
-  String get caseCreateRoleTransit => 'Transit';
+  String get caseCreateRoleTransit => 'கடத்தல்';
 
   @override
-  String get caseCreateRoleYearProfile => 'Year Profile';
+  String get caseCreateRoleYearProfile => 'ஆண்டு சுயவிவரம்';
 
   @override
-  String get caseCreateElectionTitle => 'ELECTION TITLE';
+  String get caseCreateElectionTitle => 'தேர்தல் தலைப்பு';
 
   @override
-  String get caseCreateEventTitle => 'EVENT TITLE';
+  String get caseCreateEventTitle => 'நிகழ்வு தலைப்பு';
 
   @override
-  String get caseCreateNativeName => 'NATIVE NAME';
+  String get caseCreateNativeName => 'ஜாதகர் பெயர்';
 
   @override
-  String get caseCreateChartLabelHint => 'e.g. Partner Natal or Solar Return';
+  String get caseCreateChartLabelHint =>
+      'உதாரணம்: ஜோடி ஜாதகம் அல்லது சூர்யா திரும்புதல்';
 
   @override
-  String get caseCreateElectionHint => 'e.g. Shop opening';
+  String get caseCreateElectionHint => 'உதாரணம்: கடை திறப்பு';
 
   @override
-  String get caseCreateEventHint => 'e.g. Solar Eclipse';
+  String get caseCreateEventHint => 'உதாரணம்: சூரியன் கிரಹணம்';
 
   @override
-  String get caseCreateNameHint => 'e.g. Aileen';
+  String get caseCreateNameHint => 'உதாரணம்: ஐலின்';
 
   @override
-  String get caseCreatePronounsLabel => 'PRONOUNS (OPTIONAL)';
+  String get caseCreatePronounsLabel => 'சர்வநாமங்கள் (விருப்பம்)';
 
   @override
-  String get caseCreatePronounsHint => 'e.g. she/her, he/him, they/them';
+  String get caseCreatePronounsHint => 'உதாரணம்: she/her, he/him, they/them';
 
   @override
-  String get caseCreateDesignationSection => 'SUBJECT DESIGNATION & ALERTS';
+  String get caseCreateDesignationSection =>
+      'பொருள் பதவி மற்றும் எச்சரிக்கைகள்';
 
   @override
-  String get caseCreateAlertsSelf => 'Auto-receive personal guidance alerts';
+  String get caseCreateAlertsSelf =>
+      'தனிப்பட்ட வழிகாட்டுதல் எச்சரிக்கைகளை தானாகப் பெறுதல்';
 
   @override
   String get caseCreateAlertsClient =>
-      'Opt-in to client check-in alerts (e.g. Saturn Return)';
+      'வாடிக்கையாளர் சரிபார்ப்பு எச்சரிக்கைகளுக்கு ஒப்புதல் அளிக்கவும் (உதாரணம்: சனி திரும்புதல்)';
 
   @override
   String get caseCreateAlertsOther =>
-      'Opt-in to transit & return alerts for this chart';
+      'இந்த ஜாதகத்திற்கான சஞ்சாரம் மற்றும் திரும்புதல் எச்சரிக்கைகளுக்கு ஒப்புதல் அளிக்கவும்';
 
   @override
-  String get caseCreateContactSection => 'CONTACT INFO & ADDRESS (OPTIONAL)';
+  String get caseCreateContactSection =>
+      'தொடர்பு விவரங்கள் மற்றும் முகவரி (விருப்பம்)';
 
   @override
   String get caseCreateContactSubtitle =>
-      'Phone, email, mailing address & OS Contacts / .vcf import';
+      'பேச்சு எண், மின்னஞ்சல், தபால் முகவரி மற்றும் OS Contacts / .vcf இறக்குமதி';
 
   @override
-  String get caseCreateImportOsContacts => 'Import from OS Contacts';
+  String get caseCreateImportOsContacts => 'OS Contacts-லிருந்து இறக்குமதி';
 
   @override
-  String get caseCreateImportVcf => 'Import .vcf Card';
+  String get caseCreateImportVcf => '.vcf கார்டை இறக்குமதி';
 
   @override
-  String get caseCreateFullContactName => 'Full Contact Name';
+  String get caseCreateFullContactName => 'முழுப் பெயர்';
 
   @override
   String get caseCreateEmptyFolder =>
-      'Create empty case folder first (add charts later)';
+      'முதலில் காலி கேஸ் ஃபோல்டரை உருவாக்கவும் (பின்பு ஜாதகங்களைச் சேர்க்கவும்)';
 
   @override
-  String get caseCreateDatePrecisionSection => 'DATE PRECISION';
+  String get caseCreateDatePrecisionSection => 'நாள் துல்லியம்';
 
   @override
-  String get caseCreateDateFull => 'Full Date';
+  String get caseCreateDateFull => 'முழு நாள்';
 
   @override
-  String get caseCreateDateYearMonth => 'Year + Month';
+  String get caseCreateDateYearMonth => 'ஆண்டு + மாதம்';
 
   @override
-  String get caseCreateDateYearOnly => 'Year Only';
+  String get caseCreateDateYearOnly => 'ஆண்டு மட்டுமே';
 
   @override
-  String get caseCreateTimePrecisionSection => 'TIME PRECISION';
+  String get caseCreateTimePrecisionSection => 'நேரம் துல்லியம்';
 
   @override
-  String get caseCreateTimeExact => 'Exact Time';
+  String get caseCreateTimeExact => 'துல்லிய நேரம்';
 
   @override
-  String get caseCreateTimeSunrise => 'Sunrise';
+  String get caseCreateTimeSunrise => 'சூரிய உதயம்';
 
   @override
-  String get caseCreateTimeNoon => 'Noon';
+  String get caseCreateTimeNoon => 'மதியம்';
 
   @override
-  String get caseCreateTimeUnknown => 'Unknown';
+  String get caseCreateTimeUnknown => 'தெரியவில்லை';
 
   @override
-  String get caseCreateYearSection => 'YEAR (YYYY)';
+  String get caseCreateYearSection => 'ஆண்டு (YYYY)';
 
   @override
-  String get caseCreateYearMonthSection => 'YEAR & MONTH (YYYY-MM)';
+  String get caseCreateYearMonthSection => 'ஆண்டு மற்றும் மாதம் (YYYY-MM)';
 
   @override
-  String get caseCreateLocalDateTimeSection => 'LOCAL DATE & TIME';
+  String get caseCreateLocalDateTimeSection => 'ஊரடங்கு நாள் மற்றும் நேரம்';
 
   @override
-  String get caseCreateYearHint => 'e.g. 1995';
+  String get caseCreateYearHint => 'உதாரணம்: 1995';
 
   @override
-  String get caseCreateMonthHint => 'e.g. July 1995';
+  String get caseCreateMonthHint => 'உதாரணம்: ஜூலை 1995';
 
   @override
-  String get caseCreateDateTimeHint => 'e.g. Jul 14 1995 6:12 pm';
+  String get caseCreateDateTimeHint => 'உதாரணம்: ஜூலை 14 1995 6:12 pm';
 
   @override
-  String get caseCreateDateHint => 'e.g. Jul 14 1995';
+  String get caseCreateDateHint => 'உதாரணம்: ஜூலை 14 1995';
 
   @override
-  String get caseCreatePickDate => 'Pick Date';
+  String get caseCreatePickDate => 'நாளைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get caseCreatePickTime => 'Pick Time';
+  String get caseCreatePickTime => 'நேரத்தைத் தேர்ந்தெடுக்கவும்';
 
   @override
   String get caseCreateLocationSection =>
-      'LOCATION (OPTIONAL — BLANK FOR HOUSELESS)';
+      'இடம் (விருப்பம் — வீடுகள் இல்லையென காலியாக விட்டுவிடவும்)';
 
   @override
-  String get caseCreateLocationHint => 'City, State, Country (or leave blank)';
+  String get caseCreateLocationHint =>
+      'நகரம், மாநிலம், நாடு (அல்லது காலியாக விட்டுவிடவும்)';
 
   @override
-  String get caseCreateDetectLocationTooltip => 'Use Current Detected Location';
+  String get caseCreateDetectLocationTooltip =>
+      'தற்போதைய கண்டறியப்பட்ட இடத்தைப் பயன்படுத்தவும்';
 
   @override
-  String get caseCreateClearLocationTooltip => 'Clear location';
+  String get caseCreateClearLocationTooltip => 'இடத்தை நீக்கவும்';
 
   @override
   String caseCreateUseManualLocation(String name) {
-    return 'Use Manual Location ($name)';
+    return 'கைமுறை இடத்தைப் பயன்படுத்தவும் ($name)';
   }
 
   @override
-  String get caseCreateManualLocationSet => 'set';
+  String get caseCreateManualLocationSet => 'நிர்ணயிக்கப்பட்டது';
 
   @override
-  String get caseCreateUseCurrentLocation => 'Use My Current Location';
+  String get caseCreateUseCurrentLocation => 'எனது தற்போதைய இடத்தை பயன்படுத்து';
 
   @override
   String get caseCreateYearOnlyNote =>
-      'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.';
+      'ஆண்டு மட்டுமே உள்ள பதிவுகள் 12 மாத எபhemeris விவரக்குறிப்பு + சுருக்கமான கிரக வரம்புகளை உருவாக்கும்.';
 
   @override
   String get caseCreateMonthOnlyNote =>
-      'Month-only entries produce a houseless sparse chart with uncertainty arcs.';
+      'மாத மட்டுமே உள்ள பதிவுகள் வீடற்ற சுருக்கமான சுவரோட்டியை மற்றும் நிச்சயமற்ற வில் வீச்சுகளை உருவாக்கும்.';
 
   @override
   String get caseCreateBlankLocationNote =>
-      'Blank location computes a houseless chart with ±12h timezone uncertainty.';
+      'இடம் காலியானால் ±12h மண்டல நிச்சயமற்ற தன்மையுடன் வீடற்ற சுவரோட்டியை கணக்கிடும்.';
 
   @override
   String get caseCreateResolvedLocationNote =>
-      'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.';
+      'தீர்க்கப்பட்ட ஒருங்கிணைப்புகள் Placidus/Whole Sign வீடுகள் மற்றும் உள்ளூர் வானத்தை நிலைநிறுத்தும்.';
 
   @override
-  String get caseCreateHouseSystemSection => 'HOUSE SYSTEM';
+  String get caseCreateHouseSystemSection => 'வீட்டு முறை';
 
   @override
-  String get caseCreateSelectHouseSystem => 'Select house system';
+  String get caseCreateSelectHouseSystem => 'வீட்டு முறையை தேர்ந்தெடுக்க';
 
   @override
-  String get caseCreateZodiacSection => 'ZODIAC SYSTEM';
+  String get caseCreateZodiacSection => 'ராசி முறை';
 
   @override
-  String get caseCreateWorkspaceButton => 'CREATE CASE WORKSPACE';
+  String get caseCreateWorkspaceButton => 'கேஸ் பணி இடத்தை உருவாக்கு';
 
   @override
-  String get caseCreateSaveChangesButton => 'SAVE CHANGES';
+  String get caseCreateSaveChangesButton => 'மாற்றங்களை சேமிக்க';
 
   @override
-  String get caseCreateCalculateButton => 'CALCULATE CHART';
+  String get caseCreateCalculateButton => 'சுவரோட்டியை கணக்கிடு';
 
   @override
   String caseCreateReadAs(String when) {
-    return 'Read as $when';
+    return '$when என படிக்க';
   }
 
   @override
-  String get caseCreateFormatYear => 'a year, like 1995';
+  String get caseCreateFormatYear => 'ஒரு ஆண்டை, உதாரணம் 1995';
 
   @override
-  String get caseCreateFormatMonth => 'a month and year, like July 1995';
+  String get caseCreateFormatMonth =>
+      'ஒரு மாதம் மற்றும் ஆண்டை, உதாரணம் ஜூலை 1995';
 
   @override
   String get caseCreateFormatDateTime =>
-      'a date and time, like Jul 14, 1995 6:12 PM';
+      'ஒரு நாள் மற்றும் நேரத்தை, உதாரணம் ஜூலை 14, 1995 6:12 PM';
 
   @override
-  String get caseCreateFormatDate => 'a date, like Jul 14, 1995';
+  String get caseCreateFormatDate => 'ஒரு நாளை, உதாரணம் ஜூலை 14, 1995';
 
   @override
   String caseCreateTryFormat(String format) {
-    return 'Try $format';
+    return '$format முயற்சி செய்';
   }
 
   @override
   String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason. Try $format';
+    return '$reason. $format முயற்சி செய்';
   }
 
   @override
   String caseCreateCreateFailed(String error) {
-    return 'Could not create case: $error';
+    return 'கேஸை உருவாக்க முடியவில்லை: $error';
   }
 
   @override
   String caseCreateEnterDateAs(String format) {
-    return 'Enter the date & time as $format';
+    return 'நாள் மற்றும் நேரத்தை $format என உள்ளிட';
   }
 
   @override
   String caseCreateLocationNotFound(String place) {
-    return 'Could not find \"$place\" — select from city suggestions';
+    return '\"$place\" கண்டுபிடிக்க முடியவில்லை — நகர பரிந்துரைகளில் இருந்து தேர்ந்தெடுக்க';
   }
 
   @override
   String caseCreateLocationNotFoundOrBlank(String place) {
-    return 'Could not find \"$place\" — select from city suggestions or leave blank';
+    return '\"$place\" கண்டுபிடிக்க முடியவில்லை — நகர பரிந்துரைகளில் இருந்து தேர்ந்தெடுக்க அல்லது காலியாக விட்டுவிட';
   }
 
   @override
   String caseCreateSaveFailed(String error) {
-    return 'Could not save case: $error';
+    return 'கேஸை சேமிக்க முடியவில்லை: $error';
   }
 
   @override
   String setNotifUpdateFailed(String error) {
-    return 'Could not update alert settings: $error';
+    return 'எச்சரிக்கை அமைப்புகளை புதுப்பிக்க முடியவில்லை: $error';
   }
 
   @override
   String get setNotifCaseLoadFailed =>
-      'Case could not be loaded (check lock status).';
+      'கேஸை ஏற்ற முடியவில்லை (பூட்டு நிலையை சரிபார்க்க).';
 
   @override
-  String get setNotifTitle => 'Notification Bus & Client Alerts';
+  String get setNotifTitle =>
+      'அறிவிப்பு பேஸ் மற்றும் வாடிக்கையாளர் எச்சரிக்கைகள்';
 
   @override
-  String get setNotifEvaluateTooltip => 'Evaluate Transits & Alerts Now';
+  String get setNotifEvaluateTooltip =>
+      'இப்போதே சஞ்சாரங்கள் மற்றும் எச்சரிக்கைகளை மதிப்பீடு செய்';
 
   @override
   String setNotifTabAlerts(int count) {
-    return 'Alerts ($count)';
+    return 'எச்சரிக்கைகள் ($count)';
   }
 
   @override
-  String get setNotifTabSettings => 'Subscriptions & Settings';
+  String get setNotifTabSettings => 'சந்தாக்கள் மற்றும் அமைப்புகள்';
 
   @override
   String get setNotifBlocked =>
-      'System notifications are off for PARABOLA. Alerts are kept here until you allow them.';
+      'PARABOLA க்கு சிஸ்டம் அறிவிப்புகள் Away. அனுமதி அளிக்கும் வரை எச்சரிக்கைகள் இங்கே வைக்கப்படும்.';
 
   @override
-  String get setNotifAllow => 'Allow';
+  String get setNotifAllow => 'அனுமதி அளிக்க';
 
   @override
-  String get setNotifLoadFailed => 'Failed loading notifications';
+  String get setNotifLoadFailed => 'அறிவிப்புகளை ஏற்றுவதில் தோல்வி';
 
   @override
-  String get setNotifEmptyTitle => 'No upcoming alerts in the current window.';
+  String get setNotifEmptyTitle =>
+      'தற்போதைய விண்டோவில் வரவிருக்கும் எச்சரிக்கைகள் இல்லை.';
 
   @override
   String get setNotifEmptyBody =>
-      'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.';
+      'விலகிவிட விரும்பாவிட்டால் உங்கள் சொந்த விசாரணை சுவரோட்டியை தானாகக் கண்காணிக்கும். மற்ற மனிதர் மற்றும் வாடிக்கையாளர் சுவரோட்டிகள் ஒப்புதலுடன் இங்கே தோன்றும்.';
 
   @override
-  String get setNotifToday => 'Today';
+  String get setNotifToday => 'இன்று';
 
   @override
   String setNotifInDays(int days) {
-    return 'In ${days}d';
+    return '$days நாட்களில்';
   }
 
   @override
   String setNotifDaysAgo(int days) {
-    return '${days}d ago';
+    return '$days நாட்களுக்கு முன்பு';
   }
 
   @override
-  String get setNotifBadgeClient => 'CLIENT CHECK-IN';
+  String get setNotifBadgeClient => 'வாடிக்கையாளர் சரிபார்ப்பு';
 
   @override
-  String get setNotifBadgePersonal => 'PERSONAL';
+  String get setNotifBadgePersonal => 'தனிப்பட்ட';
 
   @override
-  String get setNotifBadgeDasha => 'DASHA';
+  String get setNotifBadgeDasha => 'தசை';
 
   @override
-  String get setNotifAlertActions => 'Alert actions';
+  String get setNotifAlertActions => 'எச்சரிக்கை செயல்கள்';
 
   @override
-  String get setNotifSnooze24h => 'Snooze 24 hours';
+  String get setNotifSnooze24h => '24 மணிநேரம் தள்ளிவை';
 
   @override
-  String get setNotifSnooze3d => 'Snooze 3 days';
+  String get setNotifSnooze3d => '3 நாட்கள் தள்ளிவை';
 
   @override
-  String get setNotifSnooze7d => 'Snooze 7 days';
+  String get setNotifSnooze7d => '7 நாட்கள் தள்ளிவை';
 
   @override
-  String get setNotifDismissAlert => 'Dismiss alert';
+  String get setNotifDismissAlert => 'எச்சரிக்கையை நீக்கு';
 
   @override
   String setNotifHouse(int n) {
-    return 'House $n';
+    return 'வீடு $n';
   }
 
   @override
-  String get setNotifDismiss => 'Dismiss';
+  String get setNotifDismiss => 'நீக்கு';
 
   @override
-  String get setNotifBehavior => 'Notification Bus Behavior';
+  String get setNotifBehavior => 'அறிவிப்பு பேருந்து நடத்தை';
 
   @override
-  String get setNotifEnable => 'Enable Proactive Notification Bus';
+  String get setNotifEnable => 'முன்னெச்சரிக்கை அறிவிப்பு பேருந்தை இயக்கு';
 
   @override
   String get setNotifEnableSubtitle =>
-      'Evaluate upcoming lunations, transits, lifecycle returns, and ZR shifts in the background.';
+      'வருங்கால பௌர்ணமி, அமாவாசை, கிரக சஞ்சாரம், வாழ்க்கை திரும்புதல் மற்றும் ZR மாற்றங்களை பின்னணியில் மதிப்பீடு செய்க.';
 
   @override
-  String get setNotifInvestigatorAuto => 'Auto-Alert on Investigator Chart';
+  String get setNotifInvestigatorAuto => 'ஆய்வாளர் சートில் தானாக எச்சரிக்கை';
 
   @override
   String get setNotifInvestigatorAutoSubtitle =>
-      'Your own chart receives advance alerts automatically unless you opt out here (or override per chart below).';
+      'உங்கள் சொந்த சートிற்கு தானாக முன்னெச்சரிக்கை வரும், நீங்கள் இங்கு தவிர்க்கவோ (அல்லது கீழே ஒவ்வொரு சாட்டிற்கும் மறுசீரமைக்கவோ) தேர்வு செய்யாவிட்டால்.';
 
   @override
-  String get setNotifAdvanceLead => 'Advance Lead';
+  String get setNotifAdvanceLead => 'முன்னெச்சரிக்கை முன்னுரை';
 
   @override
-  String get setNotifSameDay => 'Same day';
+  String get setNotifSameDay => 'அந்த நாளே';
 
   @override
   String setNotifDaysBefore(int days) {
-    return '$days days before';
+    return '$days நாட்கள் முன்';
   }
 
   @override
-  String get setNotifScanHorizon => 'Scan Horizon';
+  String get setNotifScanHorizon => 'கிடைமட்டத்தை ஸ்கேன் செய்';
 
   @override
   String setNotifNextDays(int days) {
-    return 'Next $days days';
+    return 'அடுத்த $days நாட்கள்';
   }
 
   @override
-  String get setNotifCheckCadence => 'Check Cadence';
+  String get setNotifCheckCadence => 'சரிபார்க்கும் இடைவெளி';
 
   @override
   String setNotifEveryHours(int hours) {
-    return 'Every ${hours}h';
+    return 'ஒவ்வொரு $hours மணிக்கும்';
   }
 
   @override
   String setNotifEveryMinutes(int minutes) {
-    return 'Every ${minutes}m';
+    return 'ஒவ்வொரு $minutes நிமிடத்திற்கும்';
   }
 
   @override
   String setNotifQuietHours(String start, String end) {
-    return 'Quiet Hours ($start:00–$end:00)';
+    return 'மௌன மணிநேரங்கள் ($start:00–$end:00)';
   }
 
   @override
-  String get setNotifExtraPoints => 'Extra Natal Points';
+  String get setNotifExtraPoints => 'கூடுதல் ஜாதக புள்ளிகள்';
 
   @override
   String get setNotifExtraPointsBody =>
-      'Outer-planet transit alerts watch natal Sun, Moon, Venus, Mars and the angles. Add any other points you want watched: planets, asteroids, lots or midpoints.';
+      'வெளி கிரக சஞ்சார எச்சரிக்கைகள் ஜாதக சூரியன், சந்திரன், சுக்கிரன், செவ்வாய் மற்றும் கோணங்களைக் கவனிக்கும். நீங்கள் கவனிக்க விரும்பும் பிற புள்ளிகளைச் சேர்க்க: கிரகங்கள், சிறுகிரகங்கள், லாட்டுகள் அல்லது மிட்பாயிண்டுகள்.';
 
   @override
-  String get setNotifWatchMidpoint => 'Watch a midpoint';
+  String get setNotifWatchMidpoint => 'ஒரு மிட்பாயிண்டைக் கவனிக்க';
 
   @override
-  String get setNotifChoosePoints => 'Choose points';
+  String get setNotifChoosePoints => 'புள்ளிகளைத் தேர்வு செய்';
 
   @override
-  String get setNotifExtraPointsSheet => 'Extra natal points to watch';
+  String get setNotifExtraPointsSheet =>
+      'கவனிக்க வேண்டிய கூடுதல் ஜாதக புள்ளிகள்';
 
   @override
-  String get setNotifCategories => 'Alert Categories & Zodiacal Releasing Lots';
+  String get setNotifCategories =>
+      'எச்சரிக்கை வகைகள் & ஜோதிட விநியோக லாட்டுகள்';
 
   @override
-  String get setNotifCatLunations => 'New & Full Moons (with natal house)';
+  String get setNotifCatLunations => 'புதிய & பூர்ண சந்திரன் (ஜாதக வீடு உடன்)';
 
   @override
-  String get setNotifCatEclipses => 'Solar & Lunar Eclipses';
+  String get setNotifCatEclipses => 'சூரிய & சந்திர கிரಹணங்கள்';
 
   @override
   String get setNotifCatReturns =>
-      'Lifecycle Returns (Saturn, Jupiter, Uranus Opposition, Chiron, Nodal)';
+      'வாழ்க்கை திரும்புதல்கள் (சனி, வியாழன், யுரேனஸ் எதிர்ப்பு, கிரான், நோடல்)';
 
   @override
   String get setNotifCatTransits =>
-      'Major Outer-to-Inner Transits & Profection Time Lord Hits';
+      'பெரிய வெளி-உள்ள கிரக சஞ்சாரங்கள் & ப்ரோக்ஷன் கால நாதர் தாக்கங்கள்';
 
   @override
-  String get setNotifCatZr => 'Major Zodiacal Releasing L1 / L2 Chapter Shifts';
+  String get setNotifCatZr => 'பெரிய ஜோதிட விநியோக L1 / L2 அத்தியாய மாற்றங்கள்';
 
   @override
-  String get setNotifCatStations => 'Planetary Retrograde & Direct Stations';
+  String get setNotifCatStations => 'கிரக விலகி & நேரடி நிலைகள்';
 
   @override
-  String get setNotifCatWatches => 'Custom Celestial Pattern Watches';
+  String get setNotifCatWatches => 'சுய வானியல் மாதிரி கவனிப்புகள்';
 
   @override
-  String get setNotifCatDashas => 'Vedic Dasha Transitions (MD / AD / PD)';
+  String get setNotifCatDashas => 'வீடுகள் மாற்றங்கள் (MD / AD / PD)';
 
   @override
   String get setNotifCatElections =>
-      'Custom Election Reminders (Electional Lab / CLI)';
+      'சுய தேர்வு நினைவூட்டிகள் (தேர்வு ஆய்வக / CLI)';
 
   @override
-  String get setNotifZrLots => 'Monitored ZR Lots:';
+  String get setNotifZrLots => 'கவனிக்கப்படும் ZR லாட்டுகள்:';
 
   @override
-  String get setNotifLotFortune => 'Fortune';
+  String get setNotifLotFortune => 'அனுபவம்';
 
   @override
-  String get setNotifLotSpirit => 'Spirit';
+  String get setNotifLotSpirit => 'ஆன்மா';
 
   @override
-  String get setNotifLotEros => 'Eros';
+  String get setNotifLotEros => 'ஈரோஸ்';
 
   @override
-  String get setNotifLotNecessity => 'Necessity';
+  String get setNotifLotNecessity => 'அவசியம்';
 
   @override
-  String get setNotifLotCourage => 'Courage';
+  String get setNotifLotCourage => 'தைரியம்';
 
   @override
-  String get setNotifLotVictory => 'Victory';
+  String get setNotifLotVictory => 'வெற்றி';
 
   @override
-  String get setNotifLotNemesis => 'Nemesis';
+  String get setNotifLotNemesis => 'எதிரி';
 
   @override
-  String get setNotifDashaSystem => 'Dasha Alert System';
+  String get setNotifDashaSystem => 'தசை எச்சரிக்கை அமைப்பு';
 
   @override
-  String get setNotifDashaYogini => 'Yogini (36y)';
+  String get setNotifDashaYogini => 'யோகினி (36y)';
 
   @override
-  String get setNotifDashaBoth => 'Both (Vimshottari + Yogini)';
+  String get setNotifDashaBoth => 'இரண்டுமே (விம்ஷோத்தரி + யோகினி)';
 
   @override
-  String get setNotifDashaVimshottari => 'Vimshottari (120y)';
+  String get setNotifDashaVimshottari => 'விம்ஷோத்தரி (120y)';
 
   @override
-  String get setNotifDashaDepth => 'Dasha Alert Depth';
+  String get setNotifDashaDepth => 'தசை எச்சரிக்கை ஆழம்';
 
   @override
-  String get setNotifDashaL1 => 'Mahadasha Only (L1)';
+  String get setNotifDashaL1 => 'மஹாதசை மட்டுமே (L1)';
 
   @override
-  String get setNotifDashaL2 => 'Mahadasha + Antardasha (L1–L2)';
+  String get setNotifDashaL2 => 'மஹாதசை + அந்தரதசை (L1–L2)';
 
   @override
-  String get setNotifDashaL3 => 'Down to Pratyantardasha (L1–L3)';
+  String get setNotifDashaL3 => 'பிரத்யந்தரதசை வரை (L1–L3)';
 
   @override
-  String get setNotifDashaYearBasis => 'Dasha Year Basis';
+  String get setNotifDashaYearBasis => 'தசை ஆண்டு அடிப்படை';
 
   @override
-  String get setNotifYearJulian => '365.25d Julian';
+  String get setNotifYearJulian => '365.25d ஜூலியன்';
 
   @override
-  String get setNotifYearSidereal => '365.2564d Sidereal';
+  String get setNotifYearSidereal => '365.2564d சிடீரியல்';
 
   @override
-  String get setNotifYearSavana => '360d Savana';
+  String get setNotifYearSavana => '360d சவனா';
 
   @override
-  String get setNotifYearSolar => '365.2422d Solar (BPHS)';
+  String get setNotifYearSolar => '365.2422d சூரியன் (BPHS)';
 
   @override
   String get setNotifSubscriptions =>
-      'Chart Subscriptions (Client & Other Charts are Opt-In)';
+      'கூற்று சந்தாக்கள் (வாடிக்கையாளர் மற்றும் பிற கூற்றுகள் விருப்பத்தேர்வு)';
 
   @override
-  String get setNotifNoCharts => 'No unlocked charts found in the Vault.';
+  String get setNotifNoCharts =>
+      'வால்ட்டில் திறக்கப்பட்ட கூற்றுகள் எதுவும் கிடைக்கவில்லை.';
 
   @override
   String setNotifPeopleIn(String caseTitle) {
-    return 'People in $caseTitle';
+    return '$caseTitle இல் மக்கள்';
   }
 
   @override
-  String get setNotifBadgeSelf => 'SELF';
+  String get setNotifBadgeSelf => 'தனி';
 
   @override
   String get setNotifChartLocked =>
-      'Chart is locked — unlock to evaluate alerts.';
+      'கூற்று பூட்டப்பட்டுள்ளது — எச்சரிக்கைகளை மதிப்பீடு செய்ய திறக்கவும்.';
 
   @override
   String setNotifClientPrompt(String name) {
-    return 'Opt-in practitioner prompt (e.g. \"$name\'s Saturn Return is coming up; check in?\")';
+    return 'பயிற்சியாளர் விருப்பத்தேர்வு தூண்டுதல் (உதாரணம்: \"$name\'s Saturn Return is coming up; check in?\")';
   }
 
   @override
   String get setNotifAutoPersonal =>
-      'Automatic personal actionable alerts (unless opted out).';
+      'தானியங்கி தனிப்பட்ட செயல்படுத்தக்கூடிய எச்சரிக்கைகள் (விருப்பம் தேர்வு செய்யாவிட்டால்).';
 
   @override
-  String get setNotifOptInPersonal => 'Opt-in personal chart tracking.';
+  String get setNotifOptInPersonal =>
+      'விருப்பத்தேர்வு தனிப்பட்ட கூற்று கண்காணிப்பு.';
 
   @override
   String setNotifAlertTypesFor(String name) {
-    return 'Alert types for $name';
+    return '$name க்கான எச்சரிக்கை வகைகள்';
   }
 
   @override
-  String get setNotifWatchesTitle => 'Transit Watches — Any Upcoming Aspect';
+  String get setNotifWatchesTitle =>
+      'கோட்டம் கண்காணிப்பு — ஏதேனும் வரவிருக்கும் அம்சம்';
 
   @override
   String get setNotifWatchesBody =>
-      'Watch any transit you want, with or without a saved chart. Sky-only watches compare two moving bodies, or a body crossing a fixed zodiac degree, so you can track Jupiter trine Saturn, Mars entering Aries, or anything else. Chart-linked watches are created from Pattern Search.';
+      'நீங்கள் விரும்பும் எந்த கோட்டையும் கண்காணிக்கவும், சேமிக்கப்பட்ட கூற்றுடன் அல்லது இல்லாமலும். வானம் மட்டுமே கண்காணிப்பு இரண்டு நகரும் உடல்களை ஒப்பிடுகிறது, அல்லது ஒரு உடல் நிலையான ராசி பட்டையை கடக்கிறது, இதன் மூலம் நீங்கள் ஜூபிடர் டிரைன் சதுரன், மார்ஸ் நுழை ஏரிஸ், அல்லது ஏதேனும் ஒன்றை கண்காணிக்கலாம். கூற்று-இணைக்கப்பட்ட கண்காணிப்புகள் பேட்டர்ன் தேடலில் இருந்து உருவாக்கப்படுகின்றன.';
 
   @override
-  String get setNotifNoWatches => 'No transit watches yet.';
+  String get setNotifNoWatches => 'இன்னும் எந்த கோட்ட கண்காணிப்பும் இல்லை.';
 
   @override
-  String get setNotifNewTransitAlert => 'New transit alert';
+  String get setNotifNewTransitAlert => 'புதிய கோட்டம் எச்சரிக்கை';
 
   @override
-  String get setNotifChartBadge => 'Chart';
+  String get setNotifChartBadge => 'கூற்று';
 
   @override
   String setNotifLookaheadDays(int days) {
-    return 'Lookahead $days days';
+    return '$days நாட்கள் முன்னோட்டம்';
   }
 
   @override
-  String get setNotifDeleteWatch => 'Delete watch';
+  String get setNotifDeleteWatch => 'காண்கை நீக்கு';
 
   @override
-  String get setNotifNoClauses => 'No clauses';
+  String get setNotifNoClauses => 'எந்த விதிகளும் இல்லை';
 
   @override
-  String get setNotifBody => 'Body';
+  String get setNotifBody => 'உடல்';
 
   @override
-  String get setNotifFixedDegree => 'fixed degree';
+  String get setNotifFixedDegree => 'நிலையான பட்டை';
 
   @override
   String setNotifMoreClauses(int count) {
-    return ' +$count more';
+    return ' +$count மேலும்';
   }
 
   @override
@@ -4457,134 +4518,135 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get setNotifTransitSaved => 'Transit alert saved.';
+  String get setNotifTransitSaved => 'கோட்டம் எச்சரிக்கை சேமிக்கப்பட்டது.';
 
   @override
   String setNotifTransitSaveFailed(String error) {
-    return 'Could not save transit alert: $error';
+    return 'கோட்டம் எச்சரிக்கையை சேமிக்க முடியவில்லை: $error';
   }
 
   @override
   String setNotifTransitUpdateFailed(String error) {
-    return 'Could not update transit alert: $error';
+    return 'கடந்து செல்லும் எச்சரிக்கையை புதுப்பிக்க முடியவில்லை: $error';
   }
 
   @override
   String setNotifTransitDeleteFailed(String error) {
-    return 'Could not delete transit alert: $error';
+    return 'கடந்து செல்லும் எச்சரிக்கையை நீக்க முடியவில்லை: $error';
   }
 
   @override
-  String get setNotifErrAngle => 'Enter an aspect angle between 0° and 360°.';
+  String get setNotifErrAngle => '0° முதல் 360° வரையிலான கோணத்தை உள்ளிடவும்.';
 
   @override
-  String get setNotifErrOrb => 'Enter an orb between 0° and 30°.';
+  String get setNotifErrOrb => '0° முதல் 30° வரையிலான ஓர்பை உள்ளிடவும்.';
 
   @override
-  String get setNotifErrDegree => 'Enter a degree from 0 to 29.999°.';
+  String get setNotifErrDegree =>
+      '0 முதல் 29.999° வரையிலான பட்டியை உள்ளிடவும்.';
 
   @override
-  String get setNotifDialogTitle => 'New Transit Alert';
+  String get setNotifDialogTitle => 'புதிய கடந்து செல்லும் எச்சரிக்கை';
 
   @override
-  String get setNotifAlertName => 'Alert name (optional)';
+  String get setNotifAlertName => 'எச்சரிக்கை பெயர் (விருப்பம்)';
 
   @override
-  String get setNotifTransitingBody => 'Transiting body';
+  String get setNotifTransitingBody => 'கடந்து செல்லும் உடல்';
 
   @override
-  String get setNotifAspectAngle => 'Aspect angle (°)';
+  String get setNotifAspectAngle => 'கோண கோணம் (°)';
 
   @override
-  String get setNotifTarget => 'Target';
+  String get setNotifTarget => 'இலக்கு';
 
   @override
-  String get setNotifTargetSky => 'Another sky body';
+  String get setNotifTargetSky => 'மற்ற வான உடல்';
 
   @override
-  String get setNotifTargetFixed => 'Fixed zodiac degree';
+  String get setNotifTargetFixed => 'நிலை ராசி பட்டி';
 
   @override
-  String get setNotifTargetBody => 'Target body';
+  String get setNotifTargetBody => 'இலக்கு உடல்';
 
   @override
-  String get setNotifSign => 'Sign';
+  String get setNotifSign => 'ராசி';
 
   @override
-  String get setNotifDegreeField => 'Degree 0–29.999';
+  String get setNotifDegreeField => 'பட்டி 0–29.999';
 
   @override
-  String get setNotifOrb => 'Orb (°)';
+  String get setNotifOrb => 'ஓர்பு (°)';
 
   @override
-  String get setNotifLookahead => 'Lookahead';
+  String get setNotifLookahead => 'முன்பார்வை';
 
   @override
   String setNotifDaysN(int days) {
-    return '$days days';
+    return '$days நாட்கள்';
   }
 
   @override
-  String get setNotifOneYear => '1 year';
+  String get setNotifOneYear => '1 வருடம்';
 
   @override
-  String get setNotifTwoYears => '2 years';
+  String get setNotifTwoYears => '2 ஆண்டுகள்';
 
   @override
-  String get setNotifEnabled => 'Enabled';
+  String get setNotifEnabled => 'செயல்படுத்தப்பட்டது';
 
   @override
-  String get setNotifSaveAlert => 'Save alert';
+  String get setNotifSaveAlert => 'எச்சரிக்கையை சேமிக்கவும்';
 
   @override
   String shellCastingTo(String device) {
-    return 'Casting to $device';
+    return '$deviceக்கு ஒளிபரப்புகிறது';
   }
 
   @override
-  String get shellWideDisplay => 'Wide Display';
+  String get shellWideDisplay => 'விரிவான திரை';
 
   @override
-  String get shellRemote => 'Remote';
+  String get shellRemote => 'தூரநிலை';
 
   @override
-  String get shellUnfreeze => 'Unfreeze';
+  String get shellUnfreeze => 'மூடிவைக்கிறதை திறக்கவும்';
 
   @override
-  String get shellFreeze => 'Freeze';
+  String get shellFreeze => 'மூடிவைக்கவும்';
 
   @override
-  String get shellDisconnectCast => 'Disconnect cast';
+  String get shellDisconnectCast => 'ஒளிபரப்பை துண்டிக்கவும்';
 
   @override
-  String get shellParabolaWideDisplay => 'PARABOLA Wide Display';
+  String get shellParabolaWideDisplay => 'PARABOLA விரிவான திரை';
 
   @override
-  String get shellPeekPhoneUi => 'Peek Phone UI';
+  String get shellPeekPhoneUi => 'போன் UI-ஐ பார்க்கவும்';
 
   @override
-  String get shellUnfreezeTv => 'Unfreeze TV';
+  String get shellUnfreezeTv => 'TV-ஐ திறக்கவும்';
 
   @override
-  String get shellFreezeTv => 'Freeze TV';
+  String get shellFreezeTv => 'TV-ஐ மூடிவைக்கவும்';
 
   @override
-  String get shellHideCases => 'Hide Cases';
+  String get shellHideCases => 'கேஸ்களை மறைக்கவும்';
 
   @override
-  String get shellLoadCase => 'Load Case';
+  String get shellLoadCase => 'கேஸை ஏற்றவும்';
 
   @override
-  String get shellDisconnect => 'Disconnect';
+  String get shellDisconnect => 'துண்டிக்கவும்';
 
   @override
   String get shellVaultCasesOnStage => 'VAULT CASES ON STAGE';
 
   @override
-  String get shellCast3dGlobe => '3D Globe';
+  String get shellCast3dGlobe => '3D கோளம்';
 
   @override
-  String get shellCastNightSky => 'Night Sky';
+  String get shellCastNightSky => 'இரவு வானம்';
 
   @override
   String get shellCastOrrery => 'Orrery';
@@ -4593,16 +4655,17 @@ class AppLocalizationsTa extends AppLocalizations {
   String get shellTvStageView => 'TV STAGE VIEW';
 
   @override
-  String get shellPrevious => 'Previous';
+  String get shellPrevious => 'முந்தைய';
 
   @override
-  String get shellNext => 'Next';
+  String get shellNext => 'அடுத்து';
 
   @override
   String get shellStageTrackpad => 'STAGE TRACKPAD';
 
   @override
-  String get shellTrackpadHint => 'Drag to rotate TV Globe or Sky camera';
+  String get shellTrackpadHint =>
+      'கேட்கை சுழற்ற டிரேக் செய்யவும் TV Globe அல்லது Sky camera';
 
   @override
   String get shellZoomOut => 'Zoom Out';
@@ -4621,22 +4684,22 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get shellSpotlightEmpty =>
-      'Step time or load a chart to spotlight planetary telemetry.';
+      'காலத்தை முன்னேற்றவும் அல்லது கிரக தகவல்களை சுட்டிக்காட்ட ஒரு ஜாதகத்தை ஏற்றவும்.';
 
   @override
   String get shellCastPickerOpened =>
-      'System cast / wireless display picker opened.';
+      'சistem காஸ்ட் / வயர்லெஸ் டிஸ்பிளே தேர்வாளர் திறக்கப்பட்டது.';
 
   @override
   String get shellCastPickerMissing =>
-      'No native OS cast picker returned — use the LAN Smart-TV URL or Simulated TV Stage below.';
+      'இயல்பான OS காஸ்ட் தேர்வாளர் எதுவும் வழங்கவில்லை — LAN Smart-TV URL அல்லது Simulated TV Stage ஐப் பயன்படுத்தவும்.';
 
   @override
   String get shellCastStageTitle => 'WIDE DISPLAY & TV CAST STAGE';
 
   @override
   String get shellCastStageSubtitle =>
-      'Cast full desktop view to a TV/Monitor & use your phone as a remote';
+      'முழு டெஸ்க்டോப் காட்சியை TV/Monitor க்கு காஸ்ட் செய்யவும் மற்றும் உங்கள் போனை ரிமோட் sifatida பயன்படுத்தவும்';
 
   @override
   String get shellCastSystemDisplay => 'Chromecast / AirPlay / System Display';
@@ -4645,45 +4708,47 @@ class AppLocalizationsTa extends AppLocalizations {
   String get shellCastReceiversHeading => 'WIFI CHROMECAST & AIRPLAY RECEIVERS';
 
   @override
-  String get shellCastScanTooltip => 'Scan LAN for Chromecast & AirPlay TVs';
+  String get shellCastScanTooltip =>
+      'LAN க்கு Chromecast & AirPlay TVக்களை ஸ்கேன் செய்யவும்';
 
   @override
   String get shellCastScanning =>
-      'Scanning subnet (mDNS _googlecast._tcp & _airplay._tcp)...';
+      'சাব்நெட் ஸ்கேன் செய்யப்படுகிறது (mDNS _googlecast._tcp & _airplay._tcp)...';
 
   @override
   String get shellCastNoDevices =>
-      'No mDNS TVs answered yet. Tap Refresh or ensure phone & TV share one Wi-Fi subnet, or open the LAN TV URL below.';
+      'இன்னும் எந்த mDNS TVயும் பதிலளிக்கவில்லை. Refresh ஐத் தட்டவும் அல்லது போன் மற்றும் TV ஒரே Wi-Fi சাব்நெட் பகிர்ந்து கொள்கிறதா என்பதை உறுதி செய்யவும், அல்லது கீழே உள்ள LAN TV URL ஐ திறக்கவும்.';
 
   @override
   String shellCastConnecting(String device) {
-    return 'Connecting to $device...';
+    return '$device உடன் இணைக்கப்படுகிறது...';
   }
 
   @override
   String get shellCast => 'Cast';
 
   @override
-  String get shellStopLanReceiver => 'Stop LAN Smart-TV Web Receiver';
+  String get shellStopLanReceiver => 'LAN Smart-TV Web Receiver ஐ நிறுத்தவும்';
 
   @override
-  String get shellStartLanReceiver => 'Start LAN Smart-TV Web Receiver (FOSS)';
+  String get shellStartLanReceiver =>
+      'LAN Smart-TV Web Receiver ஐத் தொடங்கவும் (FOSS)';
 
   @override
   String get shellLanUrlHint =>
-      'Open or scan in any Smart TV, Chromecast Google-TV browser, or Desktop on Wi-Fi:';
+      'ஏதேனும் Smart TV, Chromecast Google-TV browser, அல்லது Wi-Fi இல் Desktop இல் திறக்கவும் அல்லது ஸ்கேன் செய்யவும்:';
 
   @override
   String shellConnectedWebTvs(int count) {
-    return 'Connected Web TVs: $count';
+    return 'இணைக்கப்பட்ட Web TVக்கள்: $count';
   }
 
   @override
-  String get shellCopyUrl => 'Copy URL';
+  String get shellCopyUrl => 'URL நகலெடுக்கவும்';
 
   @override
   String shellCopiedUrl(String url) {
-    return 'Copied $url';
+    return '$url நகலெடுக்கப்பட்டது';
   }
 
   @override
@@ -4696,19 +4761,19 @@ class AppLocalizationsTa extends AppLocalizations {
   String get shellPreviewTvStage => 'Preview TV Stage';
 
   @override
-  String get shellDisconnectStage => 'Disconnect Active Stage';
+  String get shellDisconnectStage => 'Active Stage ஐத் துண்டிக்கவும்';
 
   @override
   String get shellPairWsUrlLabel => 'Pair Receiver WebSocket URL (optional)';
 
   @override
   String shellConnectedAsRemote(String url) {
-    return 'Connected as remote to $url';
+    return '$url க்கு ரிமோட் হিসেবে இணைக்கப்பட்டது';
   }
 
   @override
   String shellCouldNotReach(String url) {
-    return 'Could not reach $url';
+    return '$url ஐ அடைய முடியவில்லை';
   }
 
   @override
@@ -4723,182 +4788,183 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get chartHubZrSubtitle =>
-      'L1–L8 periods, loosing of the bond and peak years';
+      'L1–L8 காலங்கள், பிணைப்பை விடுவித்தல் மற்றும் உச்சகாலங்கள்';
 
   @override
   String get chartHubDashas => 'Dashas';
 
   @override
   String get chartHubDashasSubtitle =>
-      'Vimshottari and other life-period timelines';
+      'Vimshottari மற்றும் பிற வாழ்க்கை கால வரைபடங்கள்';
 
   @override
-  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC lines and spherical parans';
+  String get chartHubAcgSubtitle =>
+      'MC/IC/ASC/DSC கோடிகள் மற்றும் கோளப் பரன்கள்';
 
   @override
-  String get chartHubLunations => 'Lunations';
+  String get chartHubLunations => 'சந்திரக் கட்டங்கள்';
 
   @override
   String get chartHubLunationsSubtitle =>
-      'New and full moons, eclipses, void-of-course windows';
+      'புதிய மற்றும் பூர்ண சந்திரன்கள், கிரகணங்கள், சந்திரக் கழிவு காலங்கள்';
 
   @override
-  String get chartHubPlanetarium => 'Planetarium';
+  String get chartHubPlanetarium => 'கிரக மண்டபம்';
 
   @override
   String get chartHubPlanetariumSubtitle =>
-      'Local sky dome and 3D heliocentric orbit view';
+      'இடம் சார்ந்த வான்கூபம் மற்றும் 3D சூரிய மையக் கক্ষக் காட்சி';
 
   @override
-  String get chartHubYearEphemeris => 'Year Ephemeris';
+  String get chartHubYearEphemeris => 'வருடக் கோள அட்டவணை';
 
   @override
   String get chartHubYearEphemerisSubtitle =>
-      'Twelve months of positions for this location';
+      'இடத்திற்கு பன்னிரண்டு மாத நிலைகள்';
 
   @override
-  String get chartHubPatternSearch => 'Pattern Search';
+  String get chartHubPatternSearch => 'மாதிரி தேடல்';
 
   @override
   String get chartHubPatternSearchSubtitle =>
-      'Multi-condition temporal research queries';
+      'பலநிபந்தனை கால ஆராய்ச்சி வினவல்கள்';
 
   @override
-  String get chartHubTimeline => 'Timeline Scrubber';
+  String get chartHubTimeline => 'கால வரிசை ஸ்க்ரபர்';
 
   @override
   String get chartHubTimelineSubtitle =>
-      'Scrub epochs and broadcast them across linked tabs';
+      'காலங்களை ஸ்க்ரப் செய்து இணைக்கப்பட்ட தாவல்களில் ஒளிபரப்பவும்';
 
   @override
-  String get chartStyleWheel => 'Wheel';
+  String get chartStyleWheel => 'சக்கரம்';
 
   @override
-  String get chartStyleWheelSemantic => 'Wheel chart';
+  String get chartStyleWheelSemantic => 'சக்கரக் காட்டம்';
 
   @override
-  String get chartStyleNorthSq => 'North Sq';
+  String get chartStyleNorthSq => 'வடக்கு சதுரம்';
 
   @override
-  String get chartStyleNorthSqSemantic => 'North Indian square chart';
+  String get chartStyleNorthSqSemantic => 'வடக்கிந்திய சதுரக் காட்டம்';
 
   @override
-  String get chartStyleSouthSq => 'South Sq';
+  String get chartStyleSouthSq => 'தெற்கு சதுரம்';
 
   @override
-  String get chartStyleSouthSqSemantic => 'South Indian square chart';
+  String get chartStyleSouthSqSemantic => 'தெற்கிந்திய சதுரக் காட்டம்';
 
   @override
-  String get chartStyleSky => 'Sky';
+  String get chartStyleSky => 'வானம்';
 
   @override
   String get chartStyleSkySemantic =>
-      'Actual sky, constellations along the ecliptic';
+      'உண்மையான வானம், கிரகவட்டத்தில் நட்சத்திரக் கூட்டங்கள்';
 
   @override
-  String get chartNakshatras => 'Nakshatras';
+  String get chartNakshatras => 'நட்சத்திரங்கள்';
 
   @override
-  String get chartVedicLabelAbbr => 'Planet abbreviations';
+  String get chartVedicLabelAbbr => 'கிரக சுருக்கங்கள்';
 
   @override
-  String get chartVedicLabelGlyphs => 'Planet glyphs';
+  String get chartVedicLabelGlyphs => 'கிரக குறியீடுகள்';
 
   @override
-  String get chartVedicLabelBoth => 'Glyphs and abbreviations';
+  String get chartVedicLabelBoth => 'குறியீடுகள் மற்றும் சுருக்கங்கள்';
 
   @override
-  String get chartVargaBackToD1 => 'Back to the birth chart, D1';
+  String get chartVargaBackToD1 => 'பிறக்கக் காட்டம் D1-க்கு திரும்பவும்';
 
   @override
   String chartVargaCurrentSemantic(String code, String name) {
-    return 'Divisional chart $code, $name. Choose another';
+    return 'பிரிவுக் காட்டம் $code, $name. மற்றொன்றைத் தேர்ந்தெடுக்கவும்';
   }
 
   @override
   String get chartVargaChooseSemantic =>
-      'Choose a divisional chart, D1 to D150';
+      'ஒரு பிரிவுக் காட்டத்தைத் தேர்ந்தெடுக்கவும், D1 முதல் D150 வரை';
 
   @override
   String chartDashaBalance(String balance) {
-    return 'Balance: $balance';
+    return 'நிலை: $balance';
   }
 
   @override
-  String get chartLahiriSidereal => 'Lahiri Sidereal';
+  String get chartLahiriSidereal => 'லஹிரி சிடீரியல்';
 
   @override
-  String get featAudioToneEarthDay => 'Earth day';
+  String get featAudioToneEarthDay => 'பூமி நாள்';
 
   @override
-  String get featAudioToneEarthYear => 'Earth year (Sun)';
+  String get featAudioToneEarthYear => 'பூமி வருடம் (சூரியன்)';
 
   @override
   String featAudioBasisSolarDay(Object value) {
-    return 'mean solar day, $value';
+    return 'சராசரி சூரிய நாள், $value';
   }
 
   @override
   String featAudioBasisTropicalYear(Object value) {
-    return 'tropical year, $value';
+    return 'ட்ரோபிக்கல் வருடம், $value';
   }
 
   @override
   String featAudioBasisSynodicMonth(Object value) {
-    return 'synodic month, $value';
+    return 'சினோடிக் மாதம், $value';
   }
 
   @override
   String featAudioBasisSiderealOrbit(Object value) {
-    return 'sidereal orbit, $value';
+    return 'சிடீரியல் கক্ষம், $value';
   }
 
   @override
   String featAudioClipRange(Object start, Object end) {
-    return '$start to $end';
+    return '$start முதல் $end வரை';
   }
 
   @override
   String featAudioGain(Object value) {
-    return 'gain $value';
+    return 'ஒலி வலிமை $value';
   }
 
   @override
   String featAudioFadeInSec(Object value) {
-    return 'fade in $value s';
+    return '$value வினாடியில் ஒளி வருதல்';
   }
 
   @override
   String featAudioFadeOutSec(Object value) {
-    return 'fade out $value s';
+    return '$value வினாடியில் ஒளி மறைதல்';
   }
 
   @override
   String featAudioOverlaidAt(Object time) {
-    return 'overlaid at $time';
+    return '$time-ல் ஒருசமயம் ஒலித்தல்';
   }
 
   @override
   String featAudioClipLabel(int n, int count, String label, String details) {
-    return 'Clip $n of $count: $label, $details';
+    return 'கிளிப் $n of $count: $label, $details';
   }
 
   @override
   String featAudioSineLabel(Object hz, Object length) {
-    return 'Sine tone at $hz Hz, $length long';
+    return '$hz Hz சைன் ஒலி, $length நீளம்';
   }
 
   @override
   String featAudioWaveLoading(Object length) {
-    return 'Waveform loading, source $length long';
+    return 'வெவ் ஃபார்ம் ஏற்றப்படுகிறது, மூலம் $length நீளம்';
   }
 
   @override
-  String get featAudioSilent => 'silent';
+  String get featAudioSilent => 'மௌனம்';
 
   @override
   String featAudioPeakDbfs(Object value) {
-    return 'peak $value dBFS';
+    return 'பீக் $value dBFS';
   }
 
   @override
@@ -4908,241 +4974,246 @@ class AppLocalizationsTa extends AppLocalizations {
     Object start,
     Object end,
   ) {
-    return 'Waveform: source $length long, $level, keeping $start to $end';
+    return 'வெவ் ஃபார்ம்: மூலம் $length நீளம், $level, $start முதல் $end வரை வைத்திருக்கிறது';
   }
 
   @override
-  String get featAudioKeySpace => 'Space';
+  String get featAudioKeySpace => 'ஸ்பேஸ்';
 
   @override
-  String get featAudioKeyDelete => 'Delete / Backspace';
+  String get featAudioKeyDelete => 'டெலீட் / பேக்ஸ்பேஸ்';
 
   @override
-  String get featAudioKeyRedo => 'Ctrl+Shift+Z or Ctrl+Y';
+  String get featAudioKeyRedo => 'Ctrl+Shift+Z அல்லது Ctrl+Y';
 
   @override
-  String get featAudioKeyLeftRight => 'Left / Right';
+  String get featAudioKeyLeftRight => 'இடது / வலது';
 
   @override
-  String get featAudioKeyDownUp => 'Down / Up';
+  String get featAudioKeyDownUp => 'கீழே / மேல்';
 
   @override
-  String get featAudioKeyShiftArrows => 'Shift + arrows';
+  String get featAudioKeyShiftArrows => 'ஷிஃப்ட் + அம்புகள்';
 
   @override
-  String get featAudioKeyAltUpDown => 'Alt+Up / Alt+Down';
+  String get featAudioKeyAltUpDown => 'Alt+மேல் / Alt+கீழே';
 
   @override
-  String get featAudioKeyF1 => 'F1 or ?';
+  String get featAudioKeyF1 => 'F1 அல்லது ?';
 
   @override
   String get featAudioDoPlay =>
-      'Play or stop (Enter activates the focused button)';
+      'வீடியோ அல்லது நிறுத்து (ஏற்கனவே கவனம் செலுத்தப்பட்ட பட்டனை Enter தட்டுவதன் மூலம் செயல்படுத்தவும்)';
 
   @override
-  String get featAudioDoSplit => 'Split the clip under the playhead';
+  String get featAudioDoSplit => 'பிளேஹெட்டில் உள்ள கிளிப்பை பிரிக்கவும்';
 
   @override
-  String get featAudioDoDelete => 'Delete the selected clip';
+  String get featAudioDoDelete => 'தேர்ந்தெடுக்கப்பட்ட கிளிப்பை நீக்கவும்';
 
   @override
-  String get featAudioDoUndo => 'Undo';
+  String get featAudioDoUndo => 'மீட்டவும்';
 
   @override
-  String get featAudioDoRedo => 'Redo';
+  String get featAudioDoRedo => 'மீண்டும் செய்யவும்';
 
   @override
-  String get featAudioDoIn => 'Move the in-point 0.1 s earlier / later';
+  String get featAudioDoIn =>
+      'இன்-புள்ளியை 0.1 வினாடி முன்பு / பின் நகர்த்தவும்';
 
   @override
-  String get featAudioDoOut => 'Move the out-point 0.1 s earlier / later';
+  String get featAudioDoOut =>
+      'அவுட்-புள்ளியை 0.1 வினாடி முன்பு / பின் நகர்த்தவும்';
 
   @override
-  String get featAudioDoNudge => 'Nudge by 1 s instead';
+  String get featAudioDoNudge => '1 வினாடி மூலம் தள்ளவும்';
 
   @override
-  String get featAudioDoMove => 'Move the selected clip up / down';
+  String get featAudioDoMove =>
+      'தேர்ந்தெடுக்கப்பட்ட கிளிப்பை மேல் / கீழே நகர்த்தவும்';
 
   @override
-  String get featAudioDoTab => 'Go to the next clip or control';
+  String get featAudioDoTab =>
+      'அடுத்த கிளிப் அல்லது கட்டுப்பாட்டிற்குச் செல்லவும்';
 
   @override
-  String get featAudioDoHelp => 'Show this list';
+  String get featAudioDoHelp => 'இந்த பட்டியலைக் காட்டவும்';
 
   @override
-  String get featAudioUntitled => 'Untitled';
+  String get featAudioUntitled => 'தலைப்பு இல்லை';
 
   @override
-  String get featAudioNothingUndo => 'Nothing to undo';
+  String get featAudioNothingUndo => 'மீட்ட எதுவும் இல்லை';
 
   @override
-  String get featAudioUndone => 'Undone';
+  String get featAudioUndone => 'மீட்டப்பட்டது';
 
   @override
-  String get featAudioNothingRedo => 'Nothing to redo';
+  String get featAudioNothingRedo => 'மீண்டும் செய்ய எதுவும் இல்லை';
 
   @override
-  String get featAudioRedone => 'Redone';
+  String get featAudioRedone => 'மீண்டும் செய்யப்பட்டது';
 
   @override
   String featAudioAddedLong(Object label, Object length) {
-    return 'Added $label, $length long';
+    return '$label சேர்க்கப்பட்டது, $length நீளம்';
   }
 
   @override
   String featAudioCouldNotAdd(Object path, Object error) {
-    return 'Could not add $path: $error';
+    return '$path சேர்க்க முடியவில்லை: $error';
   }
 
   @override
   String featAudioAdded(Object label) {
-    return 'Added $label';
+    return '$label சேர்க்கப்பட்டது';
   }
 
   @override
   String featAudioNoClipAt(Object time) {
-    return 'No clip under the playhead at $time';
+    return '$time இல் பிளேஹெட்டில் கிளிப் ஏதும் இல்லை';
   }
 
   @override
   String featAudioSplitAt(Object label, Object time) {
-    return 'Split $label at $time';
+    return '$time இல் $label பிரிக்கப்பட்டது';
   }
 
   @override
   String featAudioDeleted(Object label) {
-    return 'Deleted $label';
+    return '$label நீக்கப்பட்டது';
   }
 
   @override
   String featAudioDuplicated(Object label) {
-    return 'Duplicated $label';
+    return '$label நகலெடுக்கப்பட்டது';
   }
 
   @override
   String featAudioMovedTo(int n, int count) {
-    return 'Moved to position $n of $count';
+    return '$n Of $count நிலைக்கு நகர்த்தப்பட்டது';
   }
 
   @override
   String featAudioIn(Object time) {
-    return 'In $time';
+    return '$time இல்';
   }
 
   @override
   String featAudioOut(Object time) {
-    return 'Out $time';
+    return '$time வரை';
   }
 
   @override
-  String get featAudioSaveProject => 'Save project';
+  String get featAudioSaveProject => 'திட்டத்தைச் சேமிக்கவும்';
 
   @override
-  String get featAudioProjectName => 'Project name';
+  String get featAudioProjectName => 'திட்டத்தின் பெயர்';
 
   @override
   String featAudioSavedTo(Object name, Object path) {
-    return 'Saved \"$name\" to $path';
+    return '\"$name\" $path க்கு சேமிக்கப்பட்டது';
   }
 
   @override
   String featAudioCouldNotSave(Object error) {
-    return 'Could not save: $error';
+    return 'சேமிக்க முடியவில்லை: $error';
   }
 
   @override
-  String get featAudioSavedProjects => 'Saved audio projects';
+  String get featAudioSavedProjects => 'சேமிக்கப்பட்ட ஆடியோ திட்டங்கள்';
 
   @override
-  String get featAudioNoSaved => 'No saved projects yet. Use Save to keep one.';
+  String get featAudioNoSaved =>
+      'இன்னும் சேமிக்கப்பட்ட திட்டங்கள் இல்லை. சேமிக்க சேமி பொத்தானைப் பயன்படுத்தவும்.';
 
   @override
   String featAudioSavedAt(Object when) {
-    return 'Saved $when';
+    return '$when இல் சேமிக்கப்பட்டது';
   }
 
   @override
   String featAudioOpened(String name, int count) {
-    return 'Opened \"$name\", $count clips';
+    return '\"$name\" திறக்கப்பட்டது, $count கிளிப்கள்';
   }
 
   @override
   String featAudioCouldNotOpen(Object error) {
-    return 'Could not open: $error';
+    return 'திறக்க முடியவில்லை: $error';
   }
 
   @override
   String featAudioStoppedAt(Object time) {
-    return 'Stopped at $time';
+    return '$time இல் நிறுத்தப்பட்டது';
   }
 
   @override
   String featAudioPlayingFrom(Object time) {
-    return 'Playing from $time';
+    return '$time ildan வீசப்படுகிறது';
   }
 
   @override
   String featAudioCouldNotPlay(Object error) {
-    return 'Could not play: $error';
+    return 'வீச முடியவில்லை: $error';
   }
 
   @override
   String featAudioExported(Object length, Object peak, Object path) {
-    return 'Exported $length, peak $peak dBFS, to $path';
+    return '$length, உச்சம் $peak dBFS, $path க்கு ஏற்றுமதி செய்யப்பட்டது';
   }
 
   @override
   String featAudioExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'ஏற்றுமதி தோல்வி: $error';
   }
 
   @override
-  String get featAudioShortcuts => 'Keyboard shortcuts';
+  String get featAudioShortcuts => 'கீபோர்டு குறுக்குவழிகள்';
 
   @override
   String get featAudioShortcutsNote =>
-      'Shortcuts work when a text field is not focused. Arrow keys act on the selected clip.';
+      'ஒரு உரை தளம் கவனிக்கப்படாதபோது குறுக்குவழிகள் செயல்படும். தीरை கிளிப் தேர்ந்தெடுக்கப்பட்டிருக்கும் போது அம்பு கீகள் செயல்படும்.';
 
   @override
   String featAudioTitle(Object name) {
-    return 'Audio Studio · $name';
+    return 'ஆடியோ ஸ்டூடியோ · $name';
   }
 
   @override
-  String get featAudioUndoTip => 'Undo (Ctrl+Z)';
+  String get featAudioUndoTip => 'மீளமை (Ctrl+Z)';
 
   @override
-  String get featAudioRedoTip => 'Redo (Ctrl+Shift+Z)';
+  String get featAudioRedoTip => 'மீண்டும் செய் (Ctrl+Shift+Z)';
 
   @override
-  String get featAudioOpenSaved => 'Open saved project';
+  String get featAudioOpenSaved => 'சேமிக்கப்பட்ட திட்டத்தை திறக்கவும்';
 
   @override
-  String get featAudioShortcutsTip => 'Keyboard shortcuts (F1)';
+  String get featAudioShortcutsTip => 'கீபோர்டு குறுக்குவழிகள் (F1)';
 
   @override
   String get featAudioNoClips =>
-      'No clips yet. Add an audio file, a tone or a planetary tone.';
+      'இன்னும் கிளிப்கள் இல்லை. ஒரு ஆடியோ கோப்பு, ஒலி அல்லது கிரக ஒலியைச் சேர்க்கவும்.';
 
   @override
-  String get featAudioAddAudio => 'Add audio';
+  String get featAudioAddAudio => 'ஆடியோ சேர்க்கவும்';
 
   @override
-  String get featAudioFilePath => 'Audio file path';
+  String get featAudioFilePath => 'ஆடியோ கோப்பு பாதை';
 
   @override
-  String get featAudioAdd => 'Add';
+  String get featAudioAdd => 'சேர்க்கவும்';
 
   @override
-  String get featAudioBrowse => 'Browse…';
+  String get featAudioBrowse => 'தேடவும்…';
 
   @override
   String featAudioToneLabel(Object hz) {
-    return 'Tone $hz Hz';
+    return 'ஒலி $hz Hz';
   }
 
   @override
-  String get featAudioAddTone => 'Add tone';
+  String get featAudioAddTone => 'ஒலி சேர்க்கவும்';
 
   @override
   String featAudioToneMenu(
@@ -5155,160 +5226,161 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get featAudioAddPlanetary => 'Add planetary tone';
+  String get featAudioAddPlanetary => 'கிரக ஒலி சேர்க்கவும்';
 
   @override
-  String get featAudioRecent => 'Recent renders';
+  String get featAudioRecent => 'சமீபத்திய ரெண்டர்கள்';
 
   @override
   String featAudioAddAsClip(Object path) {
-    return 'Add $path as a clip';
+    return '$path ஐ ஒரு கிளிப் எனச் சேர்க்கவும்';
   }
 
   @override
-  String get featAudioPlayback => 'Playback';
+  String get featAudioPlayback => 'ஒலிப் பகுப்பு';
 
   @override
-  String get featAudioStopTip => 'Stop (Space)';
+  String get featAudioStopTip => 'நிறுத்தவும் (Space)';
 
   @override
-  String get featAudioPlayTip => 'Play (Space)';
+  String get featAudioPlayTip => 'வீசவும் (Space)';
 
   @override
   String featAudioPlayhead(Object time, Object total) {
-    return 'Playhead $time of $total';
+    return 'பிளேஹெட் $time of $total';
   }
 
   @override
-  String get featAudioSplitBtn => 'Split at playhead (S)';
+  String get featAudioSplitBtn => 'பிளேஹெட் இல் பிரிக்கவும் (S)';
 
   @override
-  String get featAudioWorking => 'Working';
+  String get featAudioWorking => 'செயல்படுகிறது';
 
   @override
   String get featAudioNoPlayback =>
-      'Playback is not available here; export the file to play it.';
+      'இங்கு ஒலிப் பகுப்பு கிடைக்கவில்லை; கோப்பை வீச ஏற்றுமதி செய்யவும்.';
 
   @override
   String featAudioAt(Object time) {
-    return 'at $time';
+    return '$time இல்';
   }
 
   @override
   String get featAudioOverlay => ' (overlay)';
 
   @override
-  String get featAudioMoveUp => 'Move up';
+  String get featAudioMoveUp => 'மேலே நகர்த்து';
 
   @override
-  String get featAudioMoveDown => 'Move down';
+  String get featAudioMoveDown => 'கீழே நகர்த்து';
 
   @override
-  String get featAudioDuplicate => 'Duplicate';
+  String get featAudioDuplicate => 'நகல் எடு';
 
   @override
-  String get featAudioToneHz => 'Tone (Hz)';
+  String get featAudioToneHz => 'தொனி (Hz)';
 
   @override
-  String get featAudioStartS => 'Start (s)';
+  String get featAudioStartS => 'தொடக்கம் (s)';
 
   @override
-  String get featAudioInS => 'In (s)';
+  String get featAudioInS => 'உள்ளே (s)';
 
   @override
-  String get featAudioEndS => 'End (s)';
+  String get featAudioEndS => 'முடிவு (s)';
 
   @override
-  String get featAudioOutS => 'Out (s)';
+  String get featAudioOutS => 'வெளியே (s)';
 
   @override
-  String get featAudioOverlayAtS => 'Overlay at (s)';
+  String get featAudioOverlayAtS => 'மேலே வை (s)';
 
   @override
-  String get featAudioAppendHint => 'append';
+  String get featAudioAppendHint => 'சேர்க்க';
 
   @override
-  String get featAudioGainLabel => 'Gain';
+  String get featAudioGainLabel => 'ஒலி வலிமை';
 
   @override
-  String get featAudioFadeIn => 'Fade in';
+  String get featAudioFadeIn => 'மெல்லத் தொடங்கு';
 
   @override
-  String get featAudioFadeOut => 'Fade out';
+  String get featAudioFadeOut => 'மெல்ல முடிவு';
 
   @override
-  String get featAudioProject => 'Project';
+  String get featAudioProject => 'திட்டம்';
 
   @override
-  String get featAudioNormalize => 'Normalize to −1 dBFS';
+  String get featAudioNormalize => '−1 dBFSக்கு சமப்படுத்து';
 
   @override
-  String get featAudioMasterGain => 'Master gain';
+  String get featAudioMasterGain => 'முதன்மை ஒலி வலிமை';
 
   @override
   String featAudioLength(Object length) {
-    return 'Length $length (limit 2 hours)';
+    return 'நீளம் $length (வரம்பு 2 மணி)';
   }
 
   @override
-  String get featAudioExport => 'Export';
+  String get featAudioExport => 'கட்டாயம் எடு';
 
   @override
   String featAudioNeedsFfmpeg(Object format) {
-    return '$format (needs ffmpeg)';
+    return '$format (ffmpeg தேவை)';
   }
 
   @override
   String featAudioExportSavedTo(Object path) {
-    return 'Saved to $path';
+    return '$pathக்கு சேமிக்கப்பட்டது';
   }
 
   @override
   String get featAudioNoPlayer =>
-      'No audio player found. Install pulseaudio-utils (paplay), pipewire (pw-play) or alsa-utils (aplay), or export the file to play it.';
+      'ஒலி வீடியோ வீரர் கிடைக்கவில்லை. pulseaudio-utils (paplay), pipewire (pw-play) அல்லது alsa-utils (aplay) நிறுவவும், அல்லது வீடியோவை வீடியோ செய்ய கட்டாயம் எடு.';
 
   @override
   String get chartWheelNotesOnTooltip =>
-      'Wheel notes appear when you point at or tap the wheel — tap to hide them';
+      'சக்கரக் குறிப்புகள் சக்கரத்தை நீங்கள் காட்டும்போது அல்லது தட்டும்போது தோன்றும் — மறைக்க தட்டவும்';
 
   @override
   String get chartWheelNotesOffTooltip =>
-      'Wheel notes are hidden — tap to show them';
+      'சக்கரக் குறிப்புகள் மறைக்கப்பட்டுள்ளன — காட்ட தட்டவும்';
 
   @override
-  String get chartWheelNotes => 'Wheel notes';
+  String get chartWheelNotes => 'சக்கரக் குறிப்புகள்';
 
   @override
-  String get chartWheelNotesOff => 'Wheel notes off';
+  String get chartWheelNotesOff => 'சக்கரக் குறிப்புகள் Away';
 
   @override
   String chartSettingsSourceReceivedTooltip(String source) {
-    return '$source active — tap to preview with My Defaults';
+    return '$source செயல்பாட்டில் உள்ளது — என் இயல்புகளுடன் முன்னோட்டத்தைப் பார்க்க தட்டவும்';
   }
 
   @override
   String chartSettingsSourceMineTooltip(String source) {
-    return 'Using My Defaults — tap to restore $source';
+    return 'என் இயல்புகள் பயன்படுத்தப்படுகின்றன — $sourceக்கு மீட்டரestore செய்ய தட்டவும்';
   }
 
   @override
-  String get chartSettingsReceived => 'Received';
+  String get chartSettingsReceived => 'பெறப்பட்டது';
 
   @override
-  String get chartSettingsMyDefaults => 'My Defaults';
+  String get chartSettingsMyDefaults => 'என் இயல்புகள்';
 
   @override
-  String get chartSettingsReceivedDefaults => 'Received Defaults';
+  String get chartSettingsReceivedDefaults => 'பெறப்பட்ட இயல்புகள்';
 
   @override
   String get chartTransitsHideTooltip =>
-      'Hide transits to view clean primary chart';
+      'சுத்தமான முதன்மை வரைபடத்தைப் பார்க்க சഞ്ചாரிகளை மறைக்கவும்';
 
   @override
-  String get chartTransitsShowTooltip => 'Show transits on natal chart';
+  String get chartTransitsShowTooltip =>
+      'ஜன்ம வரைபடத்தில் சഞ്ചாரிகளைக் காட்டவும்';
 
   @override
-  String get chartTransits => 'Transits';
+  String get chartTransits => 'சஞ்சாரிகள்';
 
   @override
   String chartQuickSettingsSemantic(String houses, String zodiac, int count) {
@@ -5318,7 +5390,7 @@ class AppLocalizationsTa extends AppLocalizations {
       other: '$count bodies',
       one: '1 body',
     );
-    return 'Chart settings: $houses houses, $zodiac, $_temp0';
+    return 'வரைபட அமைப்புகள்: $houses வீடுகள், $zodiac, $_temp0';
   }
 
   @override
@@ -5334,291 +5406,293 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String toolObsStrongestWeakest(Object strongest, Object weakest) {
-    return 'Strongest: $strongest • Weakest: $weakest';
+    return 'வலிமையானது: $strongest • பலவீனமானது: $weakest';
   }
 
   @override
   String toolObsSavTotal(Object total) {
-    return 'SAV Total: $total';
+    return 'SAV மொத்தம்: $total';
   }
 
   @override
   String toolObsSarvaChancha(Object value) {
-    return 'Sarva Chancha (with Lagna): $value';
+    return 'சர்வ சஞ்சை (லக்னுடன்): $value';
   }
 
   @override
   String toolObsActiveYogas(Object count) {
-    return 'Active Yogas detected: $count';
+    return 'செயல்பட்ட யோகங்கள் கண்டறியப்பட்டது: $count';
   }
 
   @override
   String toolObsPada(Object pada) {
-    return 'Pada $pada';
+    return 'பாத $pada';
   }
 
   @override
   String toolObsYearsShort(Object years) {
-    return '$years yrs';
+    return '$years வருடங்கள்';
   }
 
   @override
   String toolObsActivePartnerMoon(Object active, Object partner) {
-    return 'Active Moon: $active° • Partner/Target Moon: $partner°';
+    return 'செயலில் உள்ள சந்திரன்: $active° • பங்காளி/இலக்கு சந்திரன்: $partner°';
   }
 
   @override
-  String get toolObsWaterSide => 'water side';
+  String get toolObsWaterSide => 'நீர் பக்கம்';
 
   @override
-  String get toolObsFireSide => 'fire side';
+  String get toolObsFireSide => 'தீ பக்கம்';
 
   @override
   String toolObsOutsideJunctionOrb(Object name) {
-    return '$name (outside junction orb)';
+    return '$name (இணைப்பு வட்டம் ಹೊರಗೆ)';
   }
 
   @override
   String toolObsPartnerMoonDeg(Object deg) {
-    return 'Partner Moon (°): $deg°';
+    return 'பங்காளி சந்திரன் (°): $deg°';
   }
 
   @override
-  String get toolObsMuhurtaGeneral => 'general_auspicious';
+  String get toolObsMuhurtaGeneral => 'பொதுமனிதருக்கான சுபநேரம்';
 
   @override
-  String get toolObsMuhurtaTravel => 'travel';
+  String get toolObsMuhurtaTravel => 'பயணம்';
 
   @override
-  String get toolObsMuhurtaMarriage => 'marriage';
+  String get toolObsMuhurtaMarriage => 'திருமணம்';
 
   @override
-  String get toolObsMuhurtaBusiness => 'business';
+  String get toolObsMuhurtaBusiness => 'வணிகம்';
 
   @override
-  String get toolObsSixFoldShadbalaVirupas => 'Six-Fold Shadbala Virupas';
+  String get toolObsSixFoldShadbalaVirupas => 'ஆறு மடங்கு சத்பால வீருபாஸ்';
 
   @override
   String get toolObsComputeWithTheNativeLaminarOneCoreForExact6F =>
-      'Compute with the native Laminar One core for exact 6-fold planetary Virupas.';
+      'சரிவான 6 மடங்கு கிரக வீருபாஸுக்காக இயற்கை லமினார் ஒன் கோருடன் கணக்கிடவும்.';
 
   @override
-  String get toolObsTotal => 'Total';
+  String get toolObsTotal => 'மொத்தம்';
 
   @override
   String get toolObsSarvashtakavargaSav12RashiBindus =>
-      'Sarvashtakavarga (SAV) — 12 Rashi Bindus';
+      'சர்வாஷ்டகவர்க (SAV) — 12 ராசி பிந்து';
 
   @override
   String get toolObsAshtakavargaMatrixEvaluates7PlanetsAcross12S =>
-      'Ashtakavarga matrix evaluates 7 planets across 12 signs (337 Bindus).';
+      'அஷ்டகவர்க மேட்ரிக்ஸ் 12 ராசிகளில் 7 கிரகங்களை மதிப்பீடு செய்கிறது (337 பிந்து).';
 
   @override
   String get toolObsBhinnashtakavargaShodhanaPinda =>
-      'Bhinnashtakavarga & Shodhana Pinda';
+      'பின்னாஷ்டகவர்க & சோதன பிண்ட';
 
   @override
   String get toolObsClassicalParashariNabhasaYogas =>
-      'Classical Parashari & Nabhasa Yogas';
+      'கிளாசிக்கல் பராசரி & நாபாச யோகங்கள்';
 
   @override
   String get toolObsEvaluatesPanchaMahapurushaRajayogaDhanaKemad =>
-      'Evaluates Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa combinations natively.';
+      'பஞ்ச-மஹாபுருஷ, ராஜயோக, தன, கேமத்ரும, கஜகேசரி & நாபாச கலவைகளை இயற்கையாக மதிப்பீடு செய்கிறது.';
 
   @override
   String get toolObsSpecialLagnasUpagrahasArudhaPadas =>
-      'Special Lagnas, Upagrahas & Arudha Padas';
+      'சிறப்பு லக்ன, உபகிரக & அருத பதங்கள்';
 
   @override
-  String get toolObsPoint => 'Point';
+  String get toolObsPoint => 'புள்ளி';
 
   @override
-  String get toolObsSign => 'Sign';
+  String get toolObsSign => 'ராசி';
 
   @override
-  String get toolObsDeg => 'Deg';
+  String get toolObsDeg => 'டிகிரி';
 
   @override
   String get toolObsEvaluatesHoraGhatiBhavaVarnadaInduLagnaGulik =>
-      'Evaluates Hora, Ghati, Bhava, Varnada, Indu Lagna, Gulika/Mandi and A1..A12 natively.';
+      'ஹோரா, காதி, பாவ, வர்ணத, இண்டு லக்ன, குலிக/மண்டி மற்றும் A1..A12 ஐ இயற்கையாக மதிப்பீடு செய்கிறது.';
 
   @override
   String get toolObsKalachakraVimshottariDashaExplorer =>
-      'Kalachakra & Vimshottari Dasha Explorer';
+      'காலசக்கர & விம்ஷோத்தரி தசா এক্সப்ளோரர்';
 
   @override
   String get toolObsRashiBasedKalachakra5LevelVimshottariYogini =>
-      'Rashi-based Kalachakra & 5-level Vimshottari / Yogini';
+      'ராசி அடிப்படையிலான காலசக்கர & 5-நிலை விம்ஷோத்தரி / யோகினி';
 
   @override
-  String get toolObsDehaSign => 'Deha Sign';
+  String get toolObsDehaSign => 'தேஹ ராசி';
 
   @override
-  String get toolObsJeevaSign => 'Jeeva Sign';
+  String get toolObsJeevaSign => 'ஜீவ ராசி';
 
   @override
-  String get toolObsYears => 'Years';
+  String get toolObsYears => 'வருடங்கள்';
 
   @override
-  String get toolObsStart => 'Start';
+  String get toolObsStart => 'தொடக்கம்';
 
   @override
-  String get toolObsEnd => 'End';
+  String get toolObsEnd => 'முடிவு';
 
   @override
   String get toolObsJaiminiCharaKarakasKarakamshaCharaDasha =>
-      'Jaimini Chara Karakas, Karakamsha & Chara Dasha';
+      'ஜெயிமினி சారా கரகக்கள், கரகம்ஷா & சாரா தசா';
 
   @override
   String get toolObsCharaKarakasArudhaPadasRashiDashas =>
-      'Chara Karakas, Arudha Padas & Rashi Dashas';
+      'சாரா கரகக்கள், அருத பதங்கள் & ராசி தசாக்கள்';
 
   @override
   String get toolObsComputes78CharaKarakasAkDkAlUlArudhasAndChar =>
-      'Computes 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, and Chara Dasha spans natively.';
+      '7/8 சாரா கரகக்கள் (AK..DK), AL/UL அருதக்கள் மற்றும் சாரா தசா இடைவெளிகளை இயற்கையாக கணக்கிடுகிறது.';
 
   @override
-  String get toolObsRole => 'Role';
+  String get toolObsRole => 'பங்கு';
 
   @override
-  String get toolObsDegInSign => 'Deg in Sign';
+  String get toolObsDegInSign => 'ராசியில் டிகிரி';
 
   @override
-  String get toolObsSthiraFixedKarakas => 'Sthira (fixed) karakas';
+  String get toolObsSthiraFixedKarakas => 'ஸ்திரா (நிலை) கரகக்கள்';
 
   @override
-  String get toolObsSignifies => 'Signifies';
+  String get toolObsSignifies => 'குறிக்கிறது';
 
   @override
-  String get toolObsNaisargikaNaturalKarakas => 'Naisargika (natural) karakas';
+  String get toolObsNaisargikaNaturalKarakas => 'நைசார்கிகா (இயற்கை) கரகக்கள்';
 
   @override
-  String get toolObsBhavaHouseKarakas => 'Bhava (house) karakas';
+  String get toolObsBhavaHouseKarakas => 'பாவ (வீடு) கரகக்கள்';
 
   @override
-  String get toolObsHouse => 'House';
+  String get toolObsHouse => 'வீடு';
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'நட்சத்திர மைக்ரோ-மெட்ரிக்ஸ் & 36-புள்ளி அஷ்டக்கூடா';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => 'செயல்முறை சidereal சந்திரன்';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => 'அஷ்டக்கூடா ஸ்கோர்';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => 'நாடி தோஷம் (ரத்து செய்யப்பட்டது)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => 'நாடி தோஷம் உள்ளது';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => 'நாடி தோஷம் இல்லை';
 
   @override
   String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+      'வால்ட் சார்ட் சந்திரனுடன் ஒப்பிடு';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => 'புள்ளிகள்';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => 'அதிகபட்சம்';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => 'குறிப்பு';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => 'நாள் பஞ்சாங்கம் & அங்கங்கள்';
 
   @override
   String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+      'பாரம்பரிய 5-அங்க சidereal எபhemerிஸ்';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => 'வாரம் / ஆட்சியாளர்';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+      'தேர்வு முகூர்த்த ஸ்கேனர் (7-நாள் ஜன்னல்)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'UTC தொடக்கம்';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => 'ஸ்கோர்';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      'பஞ்சாங்க அங்கங்கள், அபிஜித்/ராகு காலம் & தாரபாலை சுத்தமாக மதிப்பீடு செய்கிறது.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'KP 249 சப்-லார்ட்ஸ் & தஜிகா வார்ஷபாலா';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'KP பிரஷ்ண சீட் (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => 'ஏற்று';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => 'சூரிய திரும்புதல் (தஜிகா)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => 'கஸ்ப்';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => 'நட்சத்திர ஆட்சியாளர்';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => 'சப் லார்ட்';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => 'சப்-சப்';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => 'மொத்த பாலா';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => 'வலிமை';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => 'இரட்டை சக்கர குறுக்கு அம்சங்கள்';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects =>
+      'வெளி வட்ட சஞ்சரிப்பு வட்ட அம்சங்கள்';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => 'உரத்த சஞ்சரிப்புகள் & சுழற்சிகள்';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects =>
+      'செயல்முறை அம்சங்கள் & அறைஞானக் களஞ்சியம்';
 
   @override
-  String get chartPanelAddTransits => '+ Transits';
+  String get chartPanelAddTransits => '+ சஞ்சரிப்புகள்';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => 'கார்டு அல்லது இணைப்பைட்டி';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return 'குறுக்கு அம்சங்கள் எதுவும் ஒர்ப் வரம்பிற்குள் இல்லை ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return 'தெளியான வடிகட்டி ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      'காலவரிசையில் எடுத்துக்காட்டப்பட்ட தீவிர உச்சிகளில் ஸ்க்ரப் செய்யவும் அல்லது கீழே கிரக சுழற்சிகளை ஆராயவும்.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => 'கிரக சுழற்சிகள்';
 
   @override
   String chartTransitingToNatal(
@@ -5627,457 +5701,464 @@ class AppLocalizationsTa extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return 'சஞ்சரிக்கும் $bodyA $aspect பிறவி $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return 'இரட்டை சக்கர சஞ்சரிப்பு காலவரிசை • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return 'எபhemerிஸ் காலவரிசை • $title';
   }
 
   @override
-  String get chartTimelineSaveMomentSemantic => 'Save this moment to the case';
+  String get chartTimelineSaveMomentSemantic =>
+      'இந்த தருணத்தை வழக்கில் சேமிக்க';
 
   @override
-  String get chartTimelineOpenMomentSemantic => 'Open this moment in a new tab';
+  String get chartTimelineOpenMomentSemantic =>
+      'இந்த தருணத்தை புதிய டேபில் திறக்க';
 
   @override
   String chartTimelineMomentLabel(String moment) {
-    return 'Timeline $moment';
+    return 'காலவரிசை $moment';
   }
 
   @override
-  String get chartTimelineSaveMoment => '+ Save Moment';
+  String get chartTimelineSaveMoment => '+ தருணத்தை சேமிக்க';
 
   @override
-  String get chartTimelineAddTab => '+ Tab';
+  String get chartTimelineAddTab => '+ டேப்';
 
   @override
-  String get chartTimelineExpand => 'Expand Timeline Scrubber';
+  String get chartTimelineExpand => 'காலவரிசை ஸ்க்ரப்பரை விரிவாக்க';
 
   @override
-  String get chartTimelineCollapse => 'Collapse Timeline Scrubber';
+  String get chartTimelineCollapse => 'காலவரிசை ஸ்க்ரப்பரை சுருக்க';
 
   @override
   String chartTimelineHorizonChip(int years) {
-    return '±${years}Y Horizon';
+    return '±${years}Y ஹரைசன்';
   }
 
   @override
   String chartTimelineCycleMapChip(int years) {
-    return '${years}Y Cycle Map ▾';
+    return '${years}Y சைக்கிள் மேப் ▾';
   }
 
   @override
-  String get chartTimelineFullEphemeris => 'Full Ephemeris';
+  String get chartTimelineFullEphemeris => 'முழு எபhemerிஸ்';
 
   @override
-  String get chartTimelineBiwheelTransits => 'Biwheel Transits';
+  String get chartTimelineBiwheelTransits => 'இரட்டை சக்கரக் கடத்தல்கள்';
 
   @override
-  String get chartTimelineDirectWheel => 'Direct Wheel';
+  String get chartTimelineDirectWheel => 'நேரடி சக்கரம்';
 
   @override
-  String get chartHorizonDialogTitle => 'Transit Horizon Window';
+  String get chartHorizonDialogTitle => 'கடத்தல் ஹரைசன் ஜன்னல்';
 
   @override
   String get chartHorizonDialogBody =>
-      'Center the symmetric orbital track around today with your chosen half-width.';
+      'உங்கள் தேர்ந்த அரை அகலத்துடன் இன்று சுற்றியுள்ள சமச்சிரக் கक्षा பாதையை மையப்படுத்தவும்.';
 
   @override
-  String get chartApply => 'Apply';
+  String get chartApply => 'பரப்புக';
 
   @override
-  String get chartCycleMapTitle => 'Orbital Cycle Map';
+  String get chartCycleMapTitle => 'கक्षा சைக்கிள் மேப்';
 
   @override
-  String get chartCycleMapAdjustTitle => 'Adjust Orbital Cycle Map';
+  String get chartCycleMapAdjustTitle => 'கक्षा சைக்கிள் மேப் சரிசெய்';
 
   @override
   String get chartCycleMapBody =>
-      'Plots slow planetary orbital returns (Saturn ~29.5y, Chiron ~50y, Uranus ~84y) across a selectable astronomical window from this chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      'இந்த சக்கரத்திலிருந்து தேர்ந்தெடுக்கக்கூடிய வானியல் விண்டோவில் சுற்றுப்புற கிரகக் கक्षा திரும்பல்களை (சனி ~29.5y, கைரான் ~50y, யுரேனஸ் ~84y) வரைபடம் செய்கிறது. இது தீவிரமாக ஒரு வடிவியல் சைக்கிள் மேப் மட்டுமே — ஆயுள் மதிப்பீடு அல்லது கவுண்ட்ட்டவுன் அல்ல. நீங்கள் எந்த நேரத்திலும் மையப்படுத்தப்பட்ட ±5Y ஹரைசனுக்கு திரும்பலாம்.';
 
   @override
-  String get chartCycleMapCustomYears => 'Custom Years (1 - 200)';
+  String get chartCycleMapCustomYears => 'சுயவரிசை ஆண்டுகள் (1 - 200)';
 
   @override
-  String get chartCycleMapOpen => 'Open Cycle Map';
+  String get chartCycleMapOpen => 'சைக்கிள் மேப் திறக்க';
 
   @override
   String get chartGlyphSemanticHint =>
-      'Double tap for its card. Swipe up or down to wind it one degree; more winding in the actions rotor.';
+      'அதன் அட்டைக்கு இருமுறைட்டி. ஒரு டிகிரி சுழற்ற மேலே அல்லது கீழே ஸ்வைப் செய்ய; அதிக சுழற்சி செயல்கள் ரோட்டரில் உள்ளது.';
 
   @override
-  String get chartActionWindForward10 => 'Wind forward 10 degrees';
+  String get chartActionWindForward10 => 'முன்பு 10 டிகிரி சுழற்ற';
 
   @override
-  String get chartActionWindBack10 => 'Wind back 10 degrees';
+  String get chartActionWindBack10 => 'பின்பு 10 டிகிரி சுழற்ற';
 
   @override
-  String get chartActionWindNextSign => 'Wind into the next sign';
+  String get chartActionWindNextSign => 'அடுத்த ராசிக்கு சுழற்ற';
 
   @override
-  String get chartActionWindPrevSign => 'Wind into the previous sign';
+  String get chartActionWindPrevSign => 'முந்திய ராசிக்கு சுழற்ற';
 
   @override
-  String get chartActionBackToNow => 'Back to now';
+  String get chartActionBackToNow => 'இப்போது திரும்ப';
 
   @override
-  String get chartActionReadChart => 'Read the whole chart';
+  String get chartActionReadChart => 'முழு சக்கரத்தை படிக்க';
 
   @override
   String chartHouseLower(String n) {
-    return 'house $n';
+    return 'வீடு $n';
   }
 
   @override
-  String get chartRoleDialogTitle => 'Chart Role, Alerts & Contact';
+  String get chartRoleDialogTitle =>
+      'சக்கர பங்கு, எச்சரிக்கைகள் மற்றும் தொடர்பு';
 
   @override
-  String get chartRoleSelf => 'Self (Investigator)';
+  String get chartRoleSelf => 'தனி (தடவுநர்)';
 
   @override
-  String get chartRolePersonal => 'Personal';
+  String get chartRolePersonal => 'தனிநபர்';
 
   @override
-  String get chartRoleClient => 'Client';
+  String get chartRoleClient => 'கிளையண்ட்';
 
   @override
-  String get chartRoleEvent => 'Event';
+  String get chartRoleEvent => 'நிகழ்வு';
 
   @override
-  String get chartRoleClientAlerts => 'Opt-in to Client Check-In Alerts';
+  String get chartRoleClientAlerts =>
+      'கிளையண்ட் சோதனை எச்சரிக்கைகளுக்கு ஒப்புதல் அளிக்க';
 
   @override
-  String get chartRoleEnableAlerts => 'Enable Alerts for this Chart';
+  String get chartRoleEnableAlerts => 'இந்த சக்கரத்திற்கு எச்சரிக்கைகளை இயக்க';
 
   @override
-  String get chartRoleContactInfo => 'Contact Info';
+  String get chartRoleContactInfo => 'தொடர்பு தகவல்';
 
   @override
   String chartRolePhone(String value) {
-    return 'Phone: $value';
+    return 'பேச்சு: $value';
   }
 
   @override
   String chartRoleEmail(String value) {
-    return 'Email: $value';
+    return 'மின்னஞ்சல்: $value';
   }
 
   @override
   String chartRoleAddress(String value) {
-    return 'Address: $value';
+    return 'முகவரி: $value';
   }
 
   @override
-  String get chartRoleExportVcf => 'Export .vcf';
+  String get chartRoleExportVcf => '.vcf ஏற்றுமதி';
 
   @override
-  String get shellAllLenses => 'All Lenses';
+  String get shellAllLenses => 'அனைத்து லென்ஸ்';
 
   @override
-  String get shellCustomize => 'Customize';
+  String get shellCustomize => 'தனிப்பயனாக்கு';
 
   @override
-  String get shellLensAstronomyOnly => 'Astronomy Only';
+  String get shellLensAstronomyOnly => 'வானியல் மட்டுமே';
 
   @override
-  String get shellLensHellenistic => 'Hellenistic + Astronomy';
+  String get shellLensHellenistic => 'ஹெல்லெனிஸ்டிக் + வானியல்';
 
   @override
-  String get shellLensVedic => 'Vedic + Astronomy';
+  String get shellLensVedic => 'வைதிக + வானியல்';
 
   @override
-  String get shellLensModern => 'Modern + Uranian';
+  String get shellLensModern => 'மోడர்ன் + யுரேனியன்';
 
   @override
-  String get shellAdjacentSystems => 'Adjacent Systems';
+  String get shellAdjacentSystems => 'அருகிலுள்ள அமைப்புகள்';
 
   @override
   String shellLensCounts(String description, int articles, int notes) {
-    return '$description ($articles entries • $notes notes)';
+    return '$description ($articles பதிவுகள் • $notes குறிப்புகள்)';
   }
 
   @override
   String get shellAdjacentSystemsNote =>
-      'Neighbouring systems such as Human Design and tarot are labelled separately from astrology and stay off until you switch them on from their article under Traditions in the Knowledgebase.';
+      'ஹ्यூமன் டிசைன் மற்றும் டாரோ போன்ற அருகிலுள்ள அமைப்புகள் ஜோதிடத்திலிருந்து தனியாகக் குறிக்கப்பட்டுள்ளன, அவற்றை அறிவு தளத்தில் உள்ள மரபுகளின் கீழ் உள்ள கட்டுரையிலிருந்து இயக்கும் வரை ஆஃப் ആയிருக்கும்.';
 
   @override
-  String get shellWallpaperSheetTitle => 'Chart Wallpaper & Frosted Glass';
+  String get shellWallpaperSheetTitle => 'சார್ಟ್ 월்பேப்பர் & ஃப்ரோஸ்டட் கிளாஸ்';
 
   @override
-  String get shellReset => 'Reset';
+  String get shellReset => 'மீட்டமை';
 
   @override
   String get shellWallpaperIntro =>
-      'Set a NASA sky backdrop or personal photo behind charts with optional iOS frosted-glass blur inside the chart wheel.';
+      'சார்ட்டுகளின் பின்னால் NASA வான்படலம் அல்லது தனிப்பட்ட புகைப்படத்தை வைக்கவும், சார்ட் சக்கரavin உள்ளே விருப்பத்தேர்வு iOS ஃப்ரோஸ்டட் கிளாஸ் பிளருடன்.';
 
   @override
-  String get shellWallpaperPresets => 'COSMIC & STUDIO PRESETS';
+  String get shellWallpaperPresets => 'காஸ்மிக் & ஸ்டூடியோ பிரீசெட்டுகள்';
 
   @override
-  String get shellYourWallpapers => 'YOUR WALLPAPERS';
+  String get shellYourWallpapers => 'உங்கள் 월்பேப்பர்கள்';
 
   @override
-  String get shellRemoveWallpaperTitle => 'Remove wallpaper';
+  String get shellRemoveWallpaperTitle => '월்பேப்பரை அகற்று';
 
   @override
   String shellRemoveWallpaperMessage(String name) {
-    return 'Remove \"$name\" from your wallpaper library?';
+    return '\"$name\"ஐ உங்கள் 월்பேப்பர் நூலகத்திலிருந்து அகற்ற விரும்புகிறீர்களா?';
   }
 
   @override
-  String get shellRemove => 'Remove';
+  String get shellRemove => 'அகற்று';
 
   @override
-  String get shellAddWallpaper => 'Add wallpaper';
+  String get shellAddWallpaper => '월்பேப்பர் சேர்க்க';
 
   @override
-  String get shellFrostedGlassHeader => 'Frosted Glass Wheel & Readability';
+  String get shellFrostedGlassHeader =>
+      'ஃப்ரோஸ்டட் கிளாஸ் சக்கரம் & வாசிப்பு திறன்';
 
   @override
-  String get shellFrostedGlassBlur => 'Frosted Glass Wheel Blur';
+  String get shellFrostedGlassBlur => 'ஃப்ரோஸ்டட் கிளாஸ் சக்கர பிளர்';
 
   @override
   String get shellFrostedGlassBlurSub =>
-      'Applies live Gaussian glass blur behind chart wheel geometry';
+      'சார்ட் சக்கர வடிவவியலின் பின்னால் லைவ் ಗாஸியன் கிளாஸ் பிளரை பயன்படுத்துகிறது';
 
   @override
-  String get shellGlassBlurRadius => 'Glass Blur Radius';
+  String get shellGlassBlurRadius => 'கிளாஸ் பிளர் ஆரம்';
 
   @override
-  String get shellWheelSurfaceTint => 'Wheel Surface Tint';
+  String get shellWheelSurfaceTint => 'சக்கர மேற்பரப்பு டிண்ட்';
 
   @override
-  String get shellWallpaperDimming => 'Wallpaper Dimming';
+  String get shellWallpaperDimming => '월்பேப்பர் மங்கலாக்குதல்';
 
   @override
-  String get shellGlyphSheetTitle => 'Planet Glyphs & Colors';
+  String get shellGlyphSheetTitle => 'கிரக சின்னங்கள் & நிறங்கள்';
 
   @override
-  String get shellResetAll => 'Reset all';
+  String get shellResetAll => 'அனைத்தையும் மீட்டமை';
 
   @override
   String get shellGlyphIntro =>
-      'Keep the classic symbols, type any Unicode or emoji character, or import your own artwork (PNG, JPG, WebP, SVG). Colours, phases and sunrise/sunset stay live on the wheel; glyph hit targets never move.';
+      'கிளாசிக் சின்னங்களைப் பயன்படுத்தவும், எந்த Unicode அல்லது எமோஜி எழுத்தையும் தட்டச்சு செய்யவும், அல்லது உங்களுடைய கலைப்பொருளை இறக்குமதி செய்யவும் (PNG, JPG, WebP, SVG). நிறங்கள், நிலைகள் மற்றும் சூரியoday/சூரியastamனம் சக்கரத்தில் லைவ் ആയிருக்கும்; சின்னம் ஹிட் இலக்குகள் எப்போதும் நகராது.';
 
   @override
-  String get shellGlyphPackHeader => 'GLYPH PACK';
+  String get shellGlyphPackHeader => 'சின்னம் பேக்';
 
   @override
-  String get shellGlyphClassic => 'Classic Symbols';
+  String get shellGlyphClassic => 'கிளாசிக் சின்னங்கள்';
 
   @override
-  String get shellGlyphClassicSub => 'Unicode planets, aspects and nodes';
+  String get shellGlyphClassicSub =>
+      'Unicode கிரகங்கள், அம்சங்கள் மற்றும் நோட்ஸ்';
 
   @override
-  String get shellGlyphEmojiPack => 'Emoji Pack';
+  String get shellGlyphEmojiPack => 'எமோஜி பேக்';
 
   @override
   String get shellGlyphEmojiPackSub =>
-      '🦜 Mercury · 🔪 Mars · 🐲 Rahu · 🐍 Ketu';
+      '🦜 புதன் · 🔪 செவ்வாய் · 🐲 ராகு · 🐍 கேது';
 
   @override
-  String get shellGlyphEmojiPaired => 'Emoji + Glyphs';
+  String get shellGlyphEmojiPaired => 'எமோஜி + சின்னங்கள்';
 
   @override
   String get shellGlyphEmojiPairedSub =>
-      'Classic symbols in their emoji\'s colour, emoji beside them';
+      'கிளாசிக் சின்னங்கள் அவற்றின் எமோஜியின் நிறத்தில், அவற்றின் பக்கத்தில் எமோஜி';
 
   @override
-  String get shellDynamicSunMoonHeader => 'DYNAMIC SUN & MOON';
+  String get shellDynamicSunMoonHeader => 'டைனமிக் சூரியன் & சந்திரன்';
 
   @override
-  String get shellDynamicSunMoon => 'Phase-aware Moon · horizon-aware Sun';
+  String get shellDynamicSunMoon => 'நிலை-விழி சந்திரன் · கிடை-விழி சூரியன்';
 
   @override
   String get shellDynamicSunMoonSub =>
-      'Moon waxes and wanes from the true Sun–Moon angle. The Sun shows sunrise/sunset glyphs within ±6° of the horizon.';
+      'சந்திரன் உண்மையான சூரியன்–சந்திரன் கோணத்திலிருந்து வளர்ந்து குறைகிறது. சூரியன் கிடை ±6° এর মধ্যে சூரியoday/சூரியastamன சின்னங்களைக் காட்டுகிறது.';
 
   @override
-  String get shellBodyGlyphsHeader => 'CELESTIAL BODY GLYPHS';
+  String get shellBodyGlyphsHeader => 'வான்பொருள் சின்னங்கள்';
 
   @override
   String get shellIcons8Credit =>
-      'Sunrise and sunset glyphs © Icons8 (icons8.com), used under the Icons8 free licence with attribution in Open Source Licenses.';
+      'சூரியoday மற்றும் சூரியastamன சின்னங்கள் © Icons8 (icons8.com), Icons8 இலவச உரிமத்தின் கீழ் attribution உடன் Open Source Licenses-ல் பயன்படுத்தப்படுகிறது.';
 
   @override
   String shellGlyphSymbolValue(String symbol) {
-    return 'Symbol $symbol';
+    return 'சின்னம் $symbol';
   }
 
   @override
-  String get shellGlyphCustomArtwork => 'Custom artwork';
+  String get shellGlyphCustomArtwork => 'சுய வடிவமைப்பு கலைப்பொருள்';
 
   @override
-  String get shellGlyphCustomColour => 'Custom colour';
+  String get shellGlyphCustomColour => 'சுய நிறம்';
 
   @override
-  String get shellGlyphClassicOne => 'Classic glyph';
+  String get shellGlyphClassicOne => 'பாரம்பரிய சின்னம்';
 
   @override
-  String get shellGlyphEmojiOne => 'Emoji pack';
+  String get shellGlyphEmojiOne => 'ஈமோஜி தொகுப்பு';
 
   @override
-  String get shellGlyphPairedOne => 'Glyph + emoji';
+  String get shellGlyphPairedOne => 'சின்னம் + ஈமோஜி';
 
   @override
-  String get shellGlyphTypeSymbol => 'Type a symbol or emoji';
+  String get shellGlyphTypeSymbol => 'சின்னம் அல்லது ஈமோஜி தட்டச்சு செய்யவும்';
 
   @override
-  String get shellGlyphImport => 'Import PNG or SVG';
+  String get shellGlyphImport => 'PNG அல்லது SVG இறக்கவும்';
 
   @override
-  String get shellGlyphResetBody => 'Reset this body';
+  String get shellGlyphResetBody => 'இந்த உடலை மீட்டமைக்கவும்';
 
   @override
-  String get shellGlyphColourTitle => 'Glyph Colour';
+  String get shellGlyphColourTitle => 'சின்னத்தின் நிறம்';
 
   @override
-  String get shellUseThemeColour => 'Use theme colour';
+  String get shellUseThemeColour => 'தீம் நிறத்தைப் பயன்படுத்தவும்';
 
   @override
-  String get shellGlyphSymbolTitle => 'Glyph Symbol';
+  String get shellGlyphSymbolTitle => 'சின்னத்தின் சின்னம்';
 
   @override
-  String get shellGlyphSymbolLabel => 'Unicode character, emoji or short text';
+  String get shellGlyphSymbolLabel =>
+      'யூனிகோட் எழுத்து, ஈமோஜி அல்லது சுருக்கமான உரை';
 
   @override
-  String get shellGlyphArtworkPathTitle => 'Glyph Artwork Path';
+  String get shellGlyphArtworkPathTitle => 'சின்னக் கலைப்பொருள் பாதை';
 
   @override
   String get shellGlyphArtworkPathLabel =>
-      'Path to .png / .jpg / .webp / .svg artwork';
+      '.png / .jpg / .webp / .svg கலைப்பொருளின் பாதை';
 
   @override
-  String get shellUseArtwork => 'Use Artwork';
+  String get shellUseArtwork => 'கலைப்பொருளைப் பயன்படுத்தவும்';
 
   @override
-  String get shellWallpaperPathTitle => 'Custom Wallpaper Image Path';
+  String get shellWallpaperPathTitle => 'சுய சுவர் காகிதப் படத்தின் பாதை';
 
   @override
-  String get shellWallpaperPathLabel => 'Path to .jpg / .png / .webp image';
+  String get shellWallpaperPathLabel => '.jpg / .png / .webp படத்தின் பாதை';
 
   @override
-  String get shellUsePhoto => 'Use Photo';
+  String get shellUsePhoto => 'படத்தைப் பயன்படுத்தவும்';
 
   @override
-  String get shellMoveToRecoveryBin => 'Move to Recovery Bin';
+  String get shellMoveToRecoveryBin => 'மீட்கல் பெட்டிக்கு நகர்த்தவும்';
 
   @override
-  String get chartFallbackChart => 'Chart';
+  String get chartFallbackChart => 'சரம்';
 
   @override
-  String get chartFallbackNatal => 'Natal Chart';
+  String get chartFallbackNatal => 'ஜாதக சரம்';
 
   @override
-  String get chartFallbackInner => 'Inner';
+  String get chartFallbackInner => 'உள்முகம்';
 
   @override
-  String get featAstDownloading => 'Downloading';
+  String get featAstDownloading => 'இறக்கப்படுகிறது';
 
   @override
-  String get featAstVerifying => 'Verifying and installing';
+  String get featAstVerifying => 'சரிபார்க்கப்பட்டு நிறுவப்படுகிறது';
 
   @override
   String featAstCompiled(Object date) {
-    return ' · compiled $date';
+    return ' · $dateல் தொகுக்கப்பட்டது';
   }
 
   @override
-  String get featAstTitle => 'Every Known Asteroid';
+  String get featAstTitle => 'எல்லா அறியப்பட்ட சிறு கிரகங்களும்';
 
   @override
   String featAstInstalled(Object count, Object built) {
-    return '$count minor planets from the Minor Planet Center$built. Search any of them in a chart\'s Asteroids tab and pin it to the wheel.';
+    return '$count சிறு கிரகங்கள் சிறு கிரக மையத்திலிருந்து$built. ஒரு சரத்தின் சிறு கிரகத் தாவலில் அவற்றில் எதையேனும் தேடி பinners செய்யலாம்.';
   }
 
   @override
   String featAstAbout(Object mb) {
-    return 'About 1.6 million minor planets from the Minor Planet Center: TNOs, centaurs, near-Earth objects, every named asteroid. Positions are integrated under the planets\' gravity, within about an arcsecond of JPL for 1950–2050. $mb MB download.';
+    return 'சிறு கிரக மையத்திலிருந்து சுமார் 1.6 மில்லியன் சிறு கிரகங்கள்: TNOக்கள், சென்டார்கள், பூமிக்கு அருகிலான பொருட்கள், ஒவ்வொரு பெயரிடப்பட்ட சிறு கிரகமும். நிலைகள் கிரகங்களின் ஈர்ப்பின் கீழ் ஒருங்கிணைக்கப்பட்டுள்ளன, 1950–2050 வரை JPLக்கு சுமார் ஒரு ஆர்க்செகண்ட் உள்ளே. $mb MB பதிவிறக்கம்.';
   }
 
   @override
   String featAstPhaseLabel(Object phase) {
-    return '$phase asteroid catalogue';
+    return '$phase சிறு கிரகக் களஞ்சியம்';
   }
 
   @override
   String featPercent(int n) {
-    return '$n percent';
+    return '$n சதவீதம்';
   }
 
   @override
   String featAstDownload(Object mb) {
-    return 'Download ($mb MB)';
+    return 'பதிவிறக்கம் ($mb MB)';
   }
 
   @override
-  String get featAstRemove => 'Remove download';
+  String get featAstRemove => 'பதிவிறக்கத்தை நீக்கவும்';
 
   @override
-  String get chartTechniquesShort => 'Techniques';
+  String get chartTechniquesShort => 'நுட்பங்கள்';
 
   @override
-  String get chartClientBadge => 'CLIENT';
+  String get chartClientBadge => 'கிளையண்ட்';
 
   @override
-  String get chartDashaExplorer => 'Explorer';
+  String get chartDashaExplorer => 'ஆய்வாளர்';
 
   @override
-  String get toolObsLotOfFortune => 'Lot of Fortune';
+  String get toolObsLotOfFortune => 'அனுக்ரஹ ஸ்தானம்';
 
   @override
-  String get toolObsLotOfSpirit => 'Lot of Spirit';
+  String get toolObsLotOfSpirit => 'ஆத்ம ஸ்தானம்';
 
   @override
-  String get toolObsLotOfEros => 'Lot of Eros';
+  String get toolObsLotOfEros => 'ஈரோஸ் ஸ்தானம்';
 
   @override
-  String get toolObsLotOfNecessity => 'Lot of Necessity';
+  String get toolObsLotOfNecessity => 'அவசிய ஸ்தானம்';
 
   @override
-  String get toolObsLotOfCourage => 'Lot of Courage';
+  String get toolObsLotOfCourage => 'தைரிய ஸ்தானம்';
 
   @override
-  String get toolObsLotOfVictory => 'Lot of Victory';
+  String get toolObsLotOfVictory => 'வெற்றி லோட்';
 
   @override
-  String get toolObsLotOfNemesis => 'Lot of Nemesis';
+  String get toolObsLotOfNemesis => 'நெமசிஸ் லோட்';
 
   @override
   String toolObsDisqualifications(Object count) {
-    return 'Disqualifications & Transfers ($count)';
+    return 'நீக்கங்கள் மற்றும் மாற்றங்கள் ($count)';
   }
 
   @override
   String toolObsSub(Object name) {
-    return 'Sub: $name';
+    return 'சப்: $name';
   }
 
   @override
   String toolObsHouses(Object hsys) {
-    return '$hsys houses';
+    return '$hsys வீடுகள்';
   }
 
   @override
   String toolObsBestElection(Object category) {
-    return 'Best election ($category)';
+    return 'சிறந்த தேர்வு ($category)';
   }
 
   @override
   String toolObsAlertNote(Object lead) {
-    return 'Auto-saved from Electional Lab with $lead lead time.';
+    return 'தேர்வு ஆய்வகத்தில் இருந்து $lead முன்னேற்பாட்டுடன் தானாக சேமிக்கப்பட்டது.';
   }
 
   @override
   String toolObsAlertSaved(Object lead) {
-    return 'Election alert saved ($lead lead).';
+    return 'தேர்வு எச்சரிக்கை சேமிக்கப்பட்டது ($lead முன்னேற்பாடு).';
   }
 
   @override
@@ -6085,17 +6166,17 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count candidate(s)',
+      other: '$count வாய்ப்புகள்',
     );
-    return '$charts charts scanned • $_temp0';
+    return '$charts சார்த்துகள் ஸ்கேன் செய்யப்பட்டது • $_temp0';
   }
 
   @override
-  String get toolObsPolarRegime => 'Polar regime — hours undefined';
+  String get toolObsPolarRegime => 'துருவ முறை — மணங்கள் வரையறுக்கப்படவில்லை';
 
   @override
   String toolObsDayRulerSunrise(Object ruler) {
-    return 'Day ruler: $ruler • sunrise-anchored';
+    return 'நாள் ஆட்சியாளர்: $ruler • சூரியோதய அடிப்படையிலான';
   }
 
   @override
@@ -6105,111 +6186,111 @@ class AppLocalizationsTa extends AppLocalizations {
     Object eighth,
     Object twelfth,
   ) {
-    return 'Severity: $severity • 6th lord $sixth • 8th lord $eighth • 12th lord $twelfth';
+    return 'தீவிரತೆ: $severity • 6வது வீட்டு ஆட்சியாளர் $sixth • 8வது வீட்டு ஆட்சியாளர் $eighth • 12வது வீட்டு ஆட்சியாளர் $twelfth';
   }
 
   @override
   String toolObsAlertsSaved(Object count) {
-    return '$count saved • lead time configurable per alert';
+    return '$count சேமிக்கப்பட்டது • எச்சரிக்கைக்கு முன்னேற்பாடு கட்டமைக்கக்கூடியது';
   }
 
   @override
   String toolObsLeadMinutes(Object minutes) {
-    return 'lead ${minutes}m';
+    return 'முன்னேற்பாடு $minutesமி';
   }
 
   @override
   String get toolObsDecennialsSubtitle =>
-      'Valens\' 129-month periods, the Persian annual orb lord, and diurnal-arc sectors';
+      'வாலன்ஸ் 129-மாத காலங்கள், பெர்சியன் வார್ಷಿಕ வட்டம் ஆட்சியாளர், மற்றும் தினவில் வட்ட துண்டுகள்';
 
   @override
   String toolObsBirthHour(Object hour) {
-    return 'Birth hour: $hour';
+    return 'பிறப்பு மணம்: $hour';
   }
 
   @override
-  String get toolObsSubLordHyphen => 'Sub-lord';
+  String get toolObsSubLordHyphen => 'சப் ஆட்சியாளர்';
 
   @override
-  String get toolObsUnifiedEpochBrief => 'Unified Epoch Brief';
+  String get toolObsUnifiedEpochBrief => 'ஒருங்கிணைக்கப்பட்ட கால சுருக்கம்';
 
   @override
   String get toolObsSiderealPanchangaCrossSystemAnchors =>
-      'Sidereal Panchanga + Cross-System Anchors';
+      'சidereal பஞ்சாங்கம் + குறுக்கு-முறை தளங்கள்';
 
   @override
-  String get toolObsTithiPhase => 'Tithi / Phase';
+  String get toolObsTithiPhase => 'திதி / நிலை';
 
   @override
-  String get toolObsJanmaActiveNakshatra => 'Janma / Active Nakshatra';
+  String get toolObsJanmaActiveNakshatra => 'ஜன்ம / செயலில் உள்ள நட்சத்திரம்';
 
   @override
-  String get toolObsVaraHoraLord => 'Vara / Hora Lord';
+  String get toolObsVaraHoraLord => 'வார / ஹோரா ஆட்சியாளர்';
 
   @override
-  String get toolObsMainGraphicalChart => 'Main Graphical Chart';
+  String get toolObsMainGraphicalChart => 'முதன்மை வரைபட சார்த்து';
 
   @override
-  String get toolObsDashaTimeline => 'Dasha Timeline';
+  String get toolObsDashaTimeline => 'தாச கால வரிசை';
 
   @override
-  String get toolObsZodiacalReleasing => 'Zodiacal Releasing';
+  String get toolObsZodiacalReleasing => 'ராசி விடுவிப்பு';
 
   @override
   String get toolObsLiveChartWheelVedicSquareOverlays =>
-      'Live Chart Wheel & Vedic Square Overlays';
+      'உயிர் சார்த்து சக்கரம் & வேத சதுரம் முகப்பு';
 
   @override
   String get toolObsPersistedCleanlyInsideDefaultChartSettings =>
-      'Persisted cleanly inside Default Chart Settings';
+      'இயல்புநிலை சார்த்து அமைப்புகளுக்குள் சுத்தமாக சேமிக்கப்பட்டது';
 
   @override
   String get toolObsAntisciaMirrorChords180 =>
-      'Antiscia Mirror Chords (180° − λ)';
+      'அன்டிஸியா கண்ணாடி இசைநாடிகள் (180° − λ)';
 
   @override
   String get toolObsContraAntisciaReflections360 =>
-      'Contra-Antiscia Reflections (360° − λ)';
+      'கونت்ரா-அன்டிஸியா பிரதிபலிப்புகள் (360° − λ)';
 
   @override
   String get toolObsEgyptianBoundsTermsTickRing =>
-      'Egyptian Bounds / Terms Tick Ring';
+      'ஜிப்திய எல்லைகள் / வார்த்தைகள் டிக் வட்டம்';
 
   @override
   String get toolObsSpecialLagnasUpagrahaMarkers =>
-      'Special Lagnas & Upagraha Markers';
+      'சிறப்பு லக்னங்கள் & உபகிரக குறிகள்';
 
   @override
-  String get toolObsJaiminiArudhaPadasAlUl => 'Jaimini Arudha Padas (AL / UL)';
+  String get toolObsJaiminiArudhaPadasAlUl => 'ஜைமினி அருத பாகங்கள் (AL / UL)';
 
   @override
   String get toolObsMasterAlmutenHighlightRing =>
-      'Master / Almuten Highlight Ring';
+      'முதன்மை / ஆல்முடன் வலியுறுத்தல் வட்டம்';
 
   @override
   String get toolObsEssentialDignitiesBoundsSect =>
-      'Essential Dignities, Bounds & Sect';
+      'அடிப்படை மரியாதைகள், எல்லைகள் & பிரிவு';
 
   @override
-  String get toolObsPlanet => 'Planet';
+  String get toolObsPlanet => 'கிரகம்';
 
   @override
-  String get toolObsPeregrine => 'Peregrine';
+  String get toolObsPeregrine => 'பெரெக்ரின்';
 
   @override
-  String get toolObsBoundsConvention => 'Bounds Convention';
+  String get toolObsBoundsConvention => 'எல்லை ஒப்பந்தம்';
 
   @override
   String get toolObsMasterOfTheNativityOikodespotesAlmutenFiguri =>
-      'Master of the Nativity (Oikodespotes / Almuten Figuris / Kurios)';
+      'ஜனனத்தின் முதன்மை (Oikodespotes / Almuten Figuris / Kurios)';
 
   @override
   String get toolObsModernOuterCoRulersOptedInUranusNeptunePluto =>
-      'Modern outer co-rulers opted in (Uranus/Neptune/Pluto) — Sun is never Master';
+      'நவீன வெளி இணை ஆட்சியாளர்கள் தேர்ந்தெடுக்கப்பட்டது (Uranus/Neptune/Pluto) — சூரியன் ஒருநாள் முதன்மை அல்ல';
 
   @override
   String get toolObsClassicalStewardSelectionSunIsNeverMasterOfT =>
-      'Classical steward selection — Sun is never Master of the Nativity';
+      'கிளாசிக்கல் நிர்வாக தேர்வு — சூரியன் ஒருநாள் ஜனனத்தின் முதன்மை அல்ல';
 
   @override
   String get toolObsPorphyryAntiochus => 'Porphyry / Antiochus';
@@ -6259,10 +6340,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'Computes Antiscia mirrors, Contra-Antiscia & close orb contacts natively.';
 
   @override
-  String get toolObsBody => 'Body';
+  String get toolObsBody => 'உடல்';
 
   @override
-  String get toolObsLongitude => 'Longitude';
+  String get toolObsLongitude => 'நீளம்';
 
   @override
   String get toolObsAntiscion => 'Antiscion';
@@ -6271,13 +6352,13 @@ class AppLocalizationsTa extends AppLocalizations {
   String get toolObsContraAntiscion => 'Contra-Antiscion';
 
   @override
-  String get toolObsBodyA => 'Body A';
+  String get toolObsBodyA => 'உடல் A';
 
   @override
-  String get toolObsKind => 'Kind';
+  String get toolObsKind => 'வகை';
 
   @override
-  String get toolObsBodyB => 'Body B';
+  String get toolObsBodyB => 'உடல் B';
 
   @override
   String get toolObsOrb => 'Orb';
@@ -6342,855 +6423,868 @@ class AppLocalizationsTa extends AppLocalizations {
   String get toolObsBoundLord => 'Bound Lord';
 
   @override
-  String get toolObsAges => 'Ages';
+  String get toolObsAges => 'வயது';
 
   @override
   String get toolObsAddeyHarmonicsLocalSpaceAzimuths90Dial =>
-      'Addey Harmonics, Local Space Azimuths & 90° Dial';
+      'அடே ஹார்மோனிக்ஸ், லோக்கல் ஸ்பேஸ் அசிமூத் & 90° டயல்';
 
   @override
-  String get toolObsHarmonic => 'Harmonic';
+  String get toolObsHarmonic => 'ஹார்மோனிக்';
 
   @override
-  String get toolObsStrengthSN => 'Strength S(n)';
+  String get toolObsStrengthSN => 'வலிமை S(n)';
 
   @override
-  String get toolObsAzimuth => 'Azimuth';
+  String get toolObsAzimuth => 'அசிமூத்';
 
   @override
-  String get toolObsAltitude => 'Altitude';
+  String get toolObsAltitude => 'உயரம்';
 
   @override
-  String get toolObsCardinalBearing => 'Cardinal Bearing';
+  String get toolObsCardinalBearing => 'முதன்மை திசை';
 
   @override
-  String get toolObsEntry => 'Entry';
+  String get toolObsEntry => 'ஒளிவு';
 
   @override
-  String get toolObs90Dial => '90° Dial';
+  String get toolObs90Dial => '90° டயல்';
 
   @override
-  String get toolObsModulusAxis => 'Modulus / Axis';
+  String get toolObsModulusAxis => 'மாடுலஸ் / அச்சு';
 
   @override
   String get toolObsComputesH1H12HarmonicResonanceTopocentricHor =>
-      'Computes H1–H12 harmonic resonance, topocentric horizon azimuths & Uranian 90° dial midpoints natively.';
+      'H1–H12 ஹார்மோனிக் ரெசொனன்ஸ், டோபோசென்ட்ரிக் ஹோரைசன் அசிமூத் & யுரேனியன் 90° டயல் மிட்பாயிண்டுகளை இயல்பாகக் கணக்கிடுகிறது.';
 
   @override
   String get toolObsUnavailableForThisChartMoment =>
-      'Unavailable for this chart moment.';
+      'இந்த சார்த்த தருணத்திற்கு கிடைக்கவில்லை.';
 
   @override
-  String get toolObsEpochUtc => 'Epoch (UTC)';
+  String get toolObsEpochUtc => 'எபோக் (UTC)';
 
   @override
-  String get toolObsDignity => 'Dignity';
+  String get toolObsDignity => 'மரபு';
 
   @override
   String get toolObsNoReturnFoundInTheSearchWindow =>
-      'No return found in the search window.';
+      'தேடல் ஜன்னலில் எந்த திரும்பியும் கிடைக்கவில்லை.';
 
   @override
   String get toolObsExplicitReturnInstantNotApproximate =>
-      'Explicit return instant (not approximate)';
+      'வெளிப்பட்ட திரும்பிய தருணம் (அனுமானம் அல்ல)';
 
   @override
-  String get toolObsReturnUtc => 'Return UTC';
+  String get toolObsReturnUtc => 'திரும்பிய UTC';
 
   @override
-  String get toolObsNatalTarget => 'Natal Target';
+  String get toolObsNatalTarget => 'ஜாதக இலக்கு';
 
   @override
   String get toolObsSecondaryProgressionDayForAYear =>
-      'Secondary Progression (day-for-a-year)';
+      'இரண்டாம் நிலை முன்னேற்றம் (ஒரு நாள் ஒரு வருடம்)';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneYearOfLife =>
-      'One ephemeris day after birth maps to one year of life';
+      'பிறப்புக்குப் பிந்தைய ஒரு எபhemerிஸ் நாள் வாழ்க்கையின் ஒரு வருடத்திற்கு சமம்';
 
   @override
   String get toolObsTertiaryProgressionDayForAMonth =>
-      'Tertiary Progression (day-for-a-month)';
+      'மூன்றாம் நிலை முன்னேற்றம் (ஒரு நாள் ஒரு மாதம்)';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneSiderealMo =>
-      'One ephemeris day after birth maps to one sidereal month of life';
+      'பிறப்புக்குப் பிந்தைய ஒரு எபhemerிஸ் நாள் வாழ்க்கையின் ஒரு சidereal மாதத்திற்கு சமம்';
 
   @override
   String get toolObsMinorProgressionMonthForAYear =>
-      'Minor Progression (month-for-a-year)';
+      'சிறு முன்னேற்றம் (ஒரு மாதம் ஒரு வருடம்)';
 
   @override
   String get toolObsOneSiderealMonthAfterBirthMapsToOneYearOfLif =>
-      'One sidereal month after birth maps to one year of life';
+      'பிறப்புக்குப் பிந்தைய ஒரு சidereal மாதம் வாழ்க்கையின் ஒரு வருடத்திற்கு சமம்';
 
   @override
-  String get toolObsSolarArcDirections => 'Solar Arc Directions';
+  String get toolObsSolarArcDirections => 'சூரிய வில் திசை';
 
   @override
   String get toolObsArcOfTheProgressedSunAppliedToEveryBody =>
-      'Arc of the progressed Sun applied to every body';
+      'முன்னேற்றப்பட்ட சூரியனின் வில் ஒவ்வொரு உடலுக்கும் பயன்படுத்தப்படுகிறது';
 
   @override
-  String get toolObsSolarReturn => 'Solar Return';
+  String get toolObsSolarReturn => 'சூரிய திரும்புதல்';
 
   @override
-  String get toolObsLunarReturn => 'Lunar Return';
+  String get toolObsLunarReturn => 'சந்திர திரும்புதல்';
 
   @override
   String get toolObsElectionalSearchFitnessRankedWindows =>
-      'Electional Search — Fitness-Ranked Windows';
+      'தேர்வு தேடல் — தகுதி அடிப்படையிலான ஜன்னல்கள்';
 
   @override
   String get toolObsNoWindowClearedThe55100ThresholdShowingBestA =>
-      'No window cleared the 55/100 threshold — showing best available instead';
+      'ஏதேனும் ஜன்னல் 55/100 வரம்பைக் கடக்கவில்லை — சிறந்த கிடைக்கும் விஷயத்தைக் காட்டுகிறது';
 
   @override
   String get toolObsNoCandidateScoredAboveTheThresholdWidenTheDa =>
-      'No candidate scored above the threshold. Widen the date range, lower the score threshold, or relax the void-of-course veto in the CLI.';
+      'ஏதேனும் வேட்பாளர் வரம்பிற்கு மேல் மதிப்பெண் பெறவில்லை. தேதிப் பரவலை விரிவாக்கவும், மதிப்பெண் வரம்பைக் குறைக்கவும், அல்லது CLI-ல் வோய்ட்-ஓஃப்-கோர்ஸ் வீட்டோவை தளர்த்தவும்.';
 
   @override
-  String get toolObsGrade => 'Grade';
+  String get toolObsGrade => 'தரம்';
 
   @override
-  String get toolObsDayRuler => 'Day Ruler';
+  String get toolObsDayRuler => 'நாள் ஆட்சியாளர்';
 
   @override
-  String get toolObsHourRuler => 'Hour Ruler';
+  String get toolObsHourRuler => 'மணி ஆட்சியாளர்';
 
   @override
-  String get toolObsMoon => 'Moon';
+  String get toolObsMoon => 'சந்திரன்';
 
   @override
-  String get toolObsPhase => 'Phase';
+  String get toolObsPhase => 'நிலை';
 
   @override
-  String get toolObsAlert2hBeforeBest => 'Alert 2h before best';
+  String get toolObsAlert2hBeforeBest =>
+      'சிறந்ததற்கு 2 மணி நேரத்திற்கு முன் எச்சரிக்கை';
 
   @override
-  String get toolObsAlert1hBefore => 'Alert 1h before';
+  String get toolObsAlert1hBefore => '1 மணி நேரத்திற்கு முன் எச்சரிக்கை';
 
   @override
-  String get toolObsAlert1DayBefore => 'Alert 1 day before';
+  String get toolObsAlert1DayBefore => '1 நாளுக்கு முன் எச்சரிக்கை';
 
   @override
-  String get toolObsUnequalPlanetaryHours => 'Unequal Planetary Hours';
+  String get toolObsUnequalPlanetaryHours => 'சமமற்ற கிரக மணிகள்';
 
   @override
   String get toolObsPlanetaryHoursAreUndefinedAtThisLatitudeDate =>
-      'Planetary hours are undefined at this latitude/date (Sun does not rise or set).';
+      'இந்த அகலம்/நாளுக்கு கிரக மணங்கள் வரையறுக்கப்படவில்லை (சூரியன் உதயமாகவோ அஸ்தமனமாகவோ இல்லை).';
 
   @override
-  String get toolObsDayNight => 'Day/Night';
+  String get toolObsDayNight => 'பகல்/இரவு';
 
   @override
-  String get toolObsRuler => 'Ruler';
+  String get toolObsRuler => 'ஆட்சியாளர்';
 
   @override
-  String get toolObsStartUtc => 'Start UTC';
+  String get toolObsStartUtc => 'தொடக்க UTC';
 
   @override
-  String get toolObsEndUtc => 'End UTC';
+  String get toolObsEndUtc => 'முடிவு UTC';
 
   @override
-  String get toolObsDay => 'Day';
+  String get toolObsDay => 'பகல்';
 
   @override
-  String get toolObsNight => 'Night';
+  String get toolObsNight => 'இரவு';
 
   @override
-  String get toolObsMundaneCycles => 'Mundane Cycles';
+  String get toolObsMundaneCycles => 'புவிச்சூழல் சுழற்சிகள்';
 
   @override
-  String get toolObsYear => 'Year';
+  String get toolObsYear => 'ஆண்டு';
 
   @override
-  String get toolObsIngressUtc => 'Ingress UTC';
+  String get toolObsIngressUtc => 'இன்கிரெஸ் UTC';
 
   @override
-  String get toolObsIngressSign => 'Ingress Sign';
+  String get toolObsIngressSign => 'இன்கிரெஸ் ராசி';
 
   @override
-  String get toolObsCycle => 'Cycle';
+  String get toolObsCycle => 'சுழற்சி';
 
   @override
-  String get toolObsTrigonShift => 'Trigon Shift';
+  String get toolObsTrigonShift => 'ட்ரிகான் ஸ்ஷிப்ட்';
 
   @override
   String get toolObsNoAriesIngressOrJupiterSaturnConjunctionInsi =>
-      'No Aries ingress or Jupiter–Saturn conjunction inside the searched window.';
+      'தேடப்பட்ட காலத்திற்குள் மேஷ இன்கிரெஸ் அல்லது வியாழன்-சனி யுக்பம் இல்லை.';
 
   @override
-  String get toolObsDecumbitureCrisisDays => 'Decumbiture — Crisis Days';
+  String get toolObsDecumbitureCrisisDays => 'டிகும்பிட்சர் — சங்கட நாட்கள்';
 
   @override
   String get toolObsNoDecumbitureReportForThisMoment =>
-      'No decumbiture report for this moment';
+      'இந்த தருணத்திற்கு டிகும்பிட்சர் அறிக்கை இல்லை';
 
   @override
   String get toolObsCastAChartToReadTheIllnessSignificatorsAndTh =>
-      'Cast a chart to read the illness significators and the septenary crisis days.';
+      'நோய் குறிக்கோள்களையும் ஏழு சங்கட நாட்களையும் வாசிக்க ஒரு ஜாதகத்தை உருவாக்கவும்.';
 
   @override
-  String get toolObsSavedElectionAlerts => 'Saved Election Alerts';
+  String get toolObsSavedElectionAlerts => 'சேமிக்கப்பட்ட தேர்வு எச்சரிக்கைகள்';
 
   @override
   String get toolObsSaveACandidateAboveOrUseParabolaElectionsAle =>
-      'Save a candidate above, or use `parabola elections alert-set` from the CLI.';
+      'மேலே உள்ள ஒரு வேட்பாளரை சேமிக்கவும், அல்லது CLI-யில் `parabola elections alert-set` ஐப் பயன்படுத்தவும்.';
 
   @override
-  String get toolObsDeleteAlert => 'Delete alert';
+  String get toolObsDeleteAlert => 'எச்சரிக்கையை நீக்கு';
 
   @override
   String get toolObsDecennialsLordOfTheOrbGauquelinSectors =>
-      'Decennials, Lord of the Orb & Gauquelin Sectors';
+      'டெசென்னியல்ஸ், ஆட்சியாளர் ஆஃப தி 오ர்ப் & கௌகுலின் செக்டர்கள்';
 
   @override
-  String get toolObsDecennialLordNow => 'Decennial lord now';
+  String get toolObsDecennialLordNow => 'தற்போதைய டெசென்னியல் ஆட்சியாளர்';
 
   @override
-  String get toolObsLordOfTheOrbThisYear => 'Lord of the orb this year';
+  String get toolObsLordOfTheOrbThisYear =>
+      'இந்த ஆண்டின் ஆஃப தி 오ர்ப் ஆட்சியாளர்';
 
   @override
-  String get toolObsSector => 'Sector';
+  String get toolObsSector => 'செக்டர்';
 
   @override
-  String get toolObsPlusZone => 'Plus zone';
+  String get toolObsPlusZone => 'பிளஸ் மண்டலம்';
 
   @override
-  String get setCdFilterHouses => 'Filter 22 house systems...';
+  String get setCdFilterHouses => '22 வீட்டு முறைகளை வடிகட்டவும்...';
 
   @override
   String get setCdFilterAyanamsas =>
-      'Filter ayanamsas (Lahiri, Fagan, Rohini...)';
+      'அயனಾಂசங்களை வடிகட்டவும் (லஹிரி, பகன், ரோஹினி...)';
 
   @override
-  String get setCdCustomBodySet => 'Custom Celestial Body Set';
+  String get setCdCustomBodySet => 'சுயவிருப்ப வான்பொருள் தொகுப்பு';
 
   @override
-  String get setCdApply => 'Apply';
+  String get setCdApply => 'வெளியிடு';
 
   @override
-  String get setCdTitle => 'DEFAULT CHART SETTINGS';
+  String get setCdTitle => 'இறுதி ஜாதக அமைப்புகள்';
 
   @override
-  String get setCdReset => 'Reset';
+  String get setCdReset => 'மீட்டமை';
 
   @override
-  String get setCdTagClockwise => 'Clockwise';
+  String get setCdTagClockwise => 'கடிகார திசை';
 
   @override
-  String get setCdTagDeclinations => 'Declinations';
+  String get setCdTagDeclinations => 'விலகங்கள்';
 
   @override
   String get setCdFilterOptions =>
-      'Filter 35+ chart options (e.g. harmonic, uranian, bounds, clockwise)...';
+      '35+ ஜாதக விருப்பங்களை வடிகட்டவும் (உதாரணம்: ஹார்மோனிக், யுரேனியன், பவுண்ட்ஸ், கடிகார திசை)...';
 
   @override
-  String get setCdClearSearch => 'Clear search';
+  String get setCdClearSearch => 'தேடலை நீக்கு';
 
   @override
-  String get setCdSecHouses => '1. HOUSES & ZODIAC SYSTEM';
+  String get setCdSecHouses => '1. வீடுகள் & ராசி முறை';
 
   @override
-  String get setCdHouseSystem => 'House System (22 Systems)';
+  String get setCdHouseSystem => 'வீட்டு முறை (22 முறைகள்)';
 
   @override
-  String get setCdZodiacMode => 'Zodiac Mode';
+  String get setCdZodiacMode => 'ராசி முறை';
 
   @override
-  String get setCdTropical => 'Tropical';
+  String get setCdTropical => 'ட்ரோபிகல்';
 
   @override
-  String get setCdSidereal => 'Sidereal';
+  String get setCdSidereal => 'சidereal';
 
   @override
-  String get setCdDraconic => 'Draconic (0°♈ = Node)';
+  String get setCdDraconic => 'டிராகோனிக் (0°♈ = நோட்)';
 
   @override
-  String get setCdCustomOffset => 'Custom Offset °';
+  String get setCdCustomOffset => 'கஸ்டம் ஆஃப்செட் °';
 
   @override
-  String get setCdActualSky => 'Actual sky';
+  String get setCdActualSky => 'உண்மையான வானம்';
 
   @override
-  String get setCdAyanamsa => 'Ayanamsa (47 Built-in Choices)';
+  String get setCdAyanamsa => 'அயனಾಂசம் (47 உள்ளமைக்கப்பட்ட தேர்வுகள்)';
 
   @override
-  String get setCdPrecessionPreset => 'Precession & Reference Frame Preset';
+  String get setCdPrecessionPreset =>
+      'ப்ரெசெஷன் & குறிப்பு கட்டமைப்பு பிரீசெட்';
 
   @override
-  String get setCdSecFrame => '2. ASTRONOMICAL FRAME & ODD MECHANICS';
+  String get setCdSecFrame => '2. வானிய கட்டமைப்பு & ஒற்றை இயக்கவியல்';
 
   @override
-  String get setCdObserverCenter => 'Observer Coordinate Center';
+  String get setCdObserverCenter => 'பார்வையாளர் ஒருங்கிணைப்பு மையம்';
 
   @override
-  String get setCdGeocentric => 'Geocentric';
+  String get setCdGeocentric => 'பூமி மையம்';
 
   @override
-  String get setCdTopocentric => 'Topocentric (Surface)';
+  String get setCdTopocentric => 'டோபோசென்ட்ரிக் (பரப்புகள்)';
 
   @override
-  String get setCdHeliocentric => 'Heliocentric (Sun Center)';
+  String get setCdHeliocentric => 'ஹீலியோசென்ட்ரிக் (சூரியன் மையம்)';
 
   @override
-  String get setCdBarycentric => 'Solar Barycentric';
+  String get setCdBarycentric => 'சூரிய பைரிசென்ட்ரிக்';
 
   @override
-  String get setCdPositionCalc => 'Position Calculation & Plane';
+  String get setCdPositionCalc => 'இடம் கணக்கீடு & தளம்';
 
   @override
-  String get setCdApparent => 'Apparent (Light-Time + Aberr)';
+  String get setCdApparent => 'உரைமை (ஒளி நேரம் + அபரேஷன்)';
 
   @override
-  String get setCdTrueGeometric => 'True Geometric (SEFLG_TRUEPOS)';
+  String get setCdTrueGeometric => 'உண்மை வடிவியல் (SEFLG_TRUEPOS)';
 
   @override
-  String get setCdAstrometric => 'Astrometric J2000-style';
+  String get setCdAstrometric => 'ஆஸ்ட்ரோமெட்ரிக் J2000-ஸ்டைல்';
 
   @override
-  String get setCdEclipticLon => 'Ecliptic Longitude';
+  String get setCdEclipticLon => 'ஈக்ளிப்டிக் நீளம்';
 
   @override
-  String get setCdEquatorialRa => 'Equatorial Right Ascension';
+  String get setCdEquatorialRa => 'இகுவேட்டோரியல் ரைட் அசென்ஷன்';
 
   @override
-  String get setCdDecreaseHarmonic => 'Decrease harmonic number';
+  String get setCdDecreaseHarmonic => 'ஹார்மோனிக் எண்ணைக் குறைக்க';
 
   @override
-  String get setCdIncreaseHarmonic => 'Increase harmonic number';
+  String get setCdIncreaseHarmonic => 'ஹார்மோனிக் எண்ணை அதிகரிக்க';
 
   @override
-  String get setCdNutation => 'Include Nutation (True Equinox)';
+  String get setCdNutation => 'நுட்டேஷனைச் சேர்க்க (உண்மை சமநோக்கு)';
 
   @override
-  String get setCdNutationSub => 'Disable for Mean Equinox (SEFLG_NONUT)';
+  String get setCdNutationSub => 'மீடன் சமநோக்குக்கு தடை செய் (SEFLG_NONUT)';
 
   @override
-  String get setCdLunarParallax => 'Topocentric Lunar Parallax';
+  String get setCdLunarParallax => 'டோபோசென்ட்ரிக் சந்திர பாரலக்ஸ்';
 
   @override
   String get setCdLunarParallaxSub =>
-      'Adjust Moon longitude for surface parallax (Jyotish/Observatory)';
+      'பரப்பு பாரலக்ஸுக்கு சந்திர நீளத்தை சரிசெய் (ஜோதிஷ்/வானியாலயம்)';
 
   @override
-  String get setCdBodyCollection => 'Default Body Collection';
+  String get setCdBodyCollection => 'இயல்பு உடல் சேகரிப்பு';
 
   @override
-  String get setCdBodiesStandard => 'Standard (Sun–Pluto + Chiron)';
+  String get setCdBodiesStandard => 'நிலை (சூரியன்–ப்ளூட்டோ + கைரான்)';
 
   @override
-  String get setCdBodiesClassical => 'Classical 7 Only';
+  String get setCdBodiesClassical => 'கிளாசிக்கல் 7 மட்டுமே';
 
   @override
-  String get setCdBodiesModern => 'Modern + 4 Asteroids';
+  String get setCdBodiesModern => 'மாடர்ன் + 4 அஸ்டராய்டுகள்';
 
   @override
-  String get setCdBodiesUranian => 'Uranian (8 Hamburg TNPs)';
+  String get setCdBodiesUranian => 'யுரேனியன் (8 ஹம்பர்க் TNPs)';
 
   @override
-  String get setCdBodiesMax => 'Maximalist (28 Points)';
+  String get setCdBodiesMax => 'மக்சிமலிஸ்ட் (28 புள்ளிகள்)';
 
   @override
-  String get setCdBodiesCustom => 'Custom Checklist...';
+  String get setCdBodiesCustom => 'கஸ்டம் செக்க்லிஸ்ட்...';
 
   @override
-  String get setCdNodesLilith => 'Lunar Nodes & Black Moon Lilith Flavor';
+  String get setCdNodesLilith => 'சந்திர நோட்ஸ் & கருசெவிலி லிலித் சுவார்';
 
   @override
-  String get setCdTrueNode => 'True Node';
+  String get setCdTrueNode => 'உண்மை நோட்';
 
   @override
-  String get setCdMeanNode => 'Mean Node';
+  String get setCdMeanNode => 'மீன் நோட்';
 
   @override
-  String get setCdNoLilith => 'No Lilith';
+  String get setCdNoLilith => 'லிலித் இல்லை';
 
   @override
-  String get setCdMeanLilith => 'Mean Lilith';
+  String get setCdMeanLilith => 'மீன் லிலித்';
 
   @override
-  String get setCdTrueLilith => 'True/Osc. Lilith';
+  String get setCdTrueLilith => 'உண்மை/ஆசில். லிலித்';
 
   @override
-  String get setCdInterpLilith => 'Interp. Lilith';
+  String get setCdInterpLilith => 'இன்டர்ப். லிலித்';
 
   @override
-  String get setCdMidpoints => 'Midpoints';
+  String get setCdMidpoints => 'மிட்பாயிண்ட்ஸ்';
 
   @override
-  String get setCdAdd => 'Add';
+  String get setCdAdd => 'சேர்';
 
   @override
-  String get setCdSouthNode => 'Include South Node (Ketu ☋)';
+  String get setCdSouthNode => 'தெற்கு நோடைச் சேர்க்க (கேது ☋)';
 
   @override
   String get setCdMajorAsteroids =>
-      'Include Major Asteroids (Ceres, Pallas, Juno, Vesta)';
+      'முக்கிய சிறு கிரகங்களைச் சேர்க்க (சீரஸ், பல்லாஸ், ஜூனோ, வெஸ்டா)';
 
   @override
-  String get setCdPholus => 'Include Centaur Pholus (Φ)';
+  String get setCdPholus => 'சென்டார் போலஸ் ಅನ್ನುச் சேர்க்க (Φ)';
 
   @override
-  String get setCdSelena => 'Include White Moon Selena (☾)';
+  String get setCdSelena => 'வெள்ளை நிலா செலீனா ಅನ್ನುச் சேர்க்க (☾)';
 
   @override
   String get setCdTnps =>
-      'Include All 8 Hamburg School TNPs (Cupido..Poseidon)';
+      'எல்லா 8 ஹம்பர்க் பள்ளீட்டு TNPs-ஐச் சேர்க்க (கூபிடோ..போசிடன்)';
 
   @override
-  String get setCdAsteroidRim =>
-      'Show NASA 300-Asteroid Rim Overlay by Default';
+  String get setCdAsteroidRim => 'நாடகமாக NASA 300-சிறு கிரக ஓவர்லே மட்டுமே';
 
   @override
   String get setCdAsteroidRimSub =>
-      'Computes minor planet positions from NAIF codes_300ast_20100725.';
+      'NAIF குறியீடுகளிலிருந்து சிறு கிரக நிலைகளை கணக்கிடுகிறது_300ast_20100725.';
 
   @override
-  String get setCdAsteroidTier => 'NASA 300-Asteroid Tier';
+  String get setCdAsteroidTier => 'NASA 300-சிறு கிரக தீர்';
 
   @override
-  String get setCdTierGoddess => 'Goddess 4';
+  String get setCdTierGoddess => 'தேவி 4';
 
   @override
-  String get setCdTierClassic => 'Classic 16';
+  String get setCdTierClassic => 'பாரம்பரிய 16';
 
   @override
-  String get setCdTierExtended => 'Extended 50';
+  String get setCdTierExtended => 'விரிவாக்கம் 50';
 
   @override
-  String get setCdTierAll => 'All 300';
+  String get setCdTierAll => 'எல்லா 300-உம்';
 
   @override
-  String get setCdAsteroidOrb => 'Asteroid Orb';
+  String get setCdAsteroidOrb => 'சிறு கிரக வட்டம்';
 
   @override
-  String get setCdAsteroidConjOnly => 'Conjunctions Only for Rim Asteroids';
+  String get setCdAsteroidConjOnly =>
+      'ஓவர்லே சிறு கிரகங்களுக்கு மட்டுமே ஒற்றைப்புள்ளி';
 
   @override
-  String get setCdSecAspects => '4. ASPECTS, ORBS & DECLINATIONS';
+  String get setCdSecAspects => '4. காடுகள், வட்டங்கள் & திசைமாறுதல்கள்';
 
   @override
-  String get setCdAspectSet => 'Aspect Tradition Set';
+  String get setCdAspectSet => 'காடுகள் மரபு தொகுப்பு';
 
   @override
-  String get setCdAspPtolemaic => 'Ptolemaic (5 Major)';
+  String get setCdAspPtolemaic => 'ப்டோலமிய (5 முக்கிய)';
 
   @override
-  String get setCdAspStandard => 'Standard (+ Quincunx)';
+  String get setCdAspStandard => 'நிலை (+ குவின்குன்க்ஸ்)';
 
   @override
-  String get setCdAspModern => 'Modern (+ 30°/45°/135°)';
+  String get setCdAspModern => 'நவீன (+ 30°/45°/135°)';
 
   @override
-  String get setCdAspKepler => 'Kepler Harmonics (Q/S/N/D)';
+  String get setCdAspKepler => 'கெப்லர் ஹார்மோனிக்ஸ் (Q/S/N/D)';
 
   @override
-  String get setCdAspWholeSign => 'Whole-Sign Hellenistic';
+  String get setCdAspWholeSign => 'முழு-குறி ஹெல்லெனிஸ்டிக்';
 
   @override
-  String get setCdAspUranian => 'Uranian Hard (8th Harmonic)';
+  String get setCdAspUranian => 'யுரேனியன் கடின (8வது ஹார்மோனிக்)';
 
   @override
-  String get setCdOrbProfile => 'Orb Tolerance Profile';
+  String get setCdOrbProfile => 'வட்டம் தகுந்தல் சுயவிவரம்';
 
   @override
-  String get setCdOrbStandard => 'Standard';
+  String get setCdOrbStandard => 'நிலை';
 
   @override
-  String get setCdOrbTight => 'Tight (0.6×)';
+  String get setCdOrbTight => 'கூடுதல் சுருக்கம் (0.6×)';
 
   @override
-  String get setCdOrbWide => 'Wide (1.35×)';
+  String get setCdOrbWide => 'விரிவு (1.35×)';
 
   @override
-  String get setCdOrbLuminary => 'Luminary Boost (+2°)';
+  String get setCdOrbLuminary => 'ஒளி வலுவு (+2°)';
 
   @override
-  String get setCdOrbMoiety => 'Classical Moiety (Planetary Orbs)';
+  String get setCdOrbMoiety => 'பாரம்பரிய மோஷிட்டி (கிரக வட்டங்கள்)';
 
   @override
-  String get setCdOrbHellenistic => 'Hellenistic Flat 3°';
+  String get setCdOrbHellenistic => 'ஹெல்லெனிஸ்டிக் சுமை 3°';
 
   @override
-  String get setCdOrbUranian => 'Uranian Flat 1.5°';
+  String get setCdOrbUranian => 'யுரேனியன் சுமை 1.5°';
 
   @override
-  String get setCdOrbCustom => 'Custom Scale';
+  String get setCdOrbCustom => 'சுயவிவர அளவு';
 
   @override
-  String get setCdApplyingOnly => 'Applying Aspects Only';
+  String get setCdApplyingOnly => 'பரப்பும் காடுகள் மட்டுமே';
 
   @override
   String get setCdApplyingOnlySub =>
-      'Hide separating aspects in list & analysis';
+      'பிரிவுபட்ட காடுகளை பட்டியலிலும் பகுப்பாய்விலும் மறைக்க';
 
   @override
   String get setCdParallels =>
-      'Include Parallel & Contra-Parallel (Declination)';
+      'பரலெல் & எதிர்-பரலெல் (திசைமாறுதல்) ஐச் சேர்க்க';
 
   @override
-  String get setCdSecDoctrines => '5. TRADITIONAL DOCTRINES & TIME-LORDS';
+  String get setCdSecDoctrines => '5. பாரம்பரிய கோட்பாடுகள் & கால-இயக்குநர்கள்';
 
   @override
-  String get setCdLotsSect => 'Hermetic Lots Sect Rule';
+  String get setCdLotsSect => 'ஹெர்மெடிக் லாட்ட்ஸ் சக்தி விதி';
 
   @override
-  String get setCdLotsDayNight => 'Day / Night Reverse (Valens)';
+  String get setCdLotsDayNight => 'நாள் / இரவு தலைகீழ் (வாலன்ஸ்)';
 
   @override
-  String get setCdLotsAlwaysDay => 'Always Day Formula (Ptolemy)';
+  String get setCdLotsAlwaysDay => 'எப்போதும் நாள் சூத்திரம் (ப்டோலமி)';
 
   @override
-  String get setCdLotsAlwaysNight => 'Always Night Formula';
+  String get setCdLotsAlwaysNight => 'எப்போதும் இரவு சூத்திரம்';
 
   @override
-  String get setCdSectBoundary => 'Sect Day / Night Boundary';
+  String get setCdSectBoundary => 'சக்தி நாள் / இரவு எல்லை';
 
   @override
-  String get setCdSectHorizon => 'True Horizon (ASC/DSC)';
+  String get setCdSectHorizon => 'உண்மை கிடைமட்டக் கோடு (ASC/DSC)';
 
   @override
-  String get setCdSectCivil => 'Civil Twilight (-6°)';
+  String get setCdSectCivil => 'சிவில் ட்வைலைட் (-6°)';
 
   @override
-  String get setCdSectWholeSign => 'Whole-Sign 7H–12H Above';
+  String get setCdSectWholeSign => 'ஹோல்-சைன் 7H–12H Above';
 
   @override
   String get setCdDignitiesFirdaria =>
-      'Planetary Dignities & Night Firdaria Rule';
+      'கிரக மரியாதை மற்றும் இரவு ஃபிர்டாரியா விதி';
 
   @override
-  String get setCdRulersTraditional => 'Traditional Rulers (7)';
+  String get setCdRulersTraditional => 'பாரம்பரிய ஆட்சியாளர்கள் (7)';
 
   @override
-  String get setCdRulersModern => 'Modern Outers First';
+  String get setCdRulersModern => 'புதிய வெளி கிரகங்கள் முதலில்';
 
   @override
-  String get setCdRulersBoth => 'Co-Rulership (Both)';
+  String get setCdRulersBoth => 'இரட்டை ஆட்சியாளரிடம் (இரண்டு)';
 
   @override
-  String get setCdFirdariaAbuMashar => 'Firdaria: Abu Ma\'shar Nodes';
+  String get setCdFirdariaAbuMashar => 'ஃபிர்டாரியா: அபு மஷார் நோட்ஸ்';
 
   @override
-  String get setCdFirdariaBonatti => 'Firdaria: Bonatti Variant';
+  String get setCdFirdariaBonatti => 'ஃபிர்டாரியா: போனாட்டி மாறுபாடு';
 
   @override
-  String get setCdDashaYear => 'Vedic Dasha System & Year Length Basis';
+  String get setCdDashaYear => 'வேத தாசா முறை மற்றும் வருட நீள அடிப்படை';
 
   @override
-  String get setCdVimshottari => 'Vimshottari (120y)';
+  String get setCdVimshottari => 'விம்ஷோத்தரி (120y)';
 
   @override
-  String get setCdYogini => 'Yogini (36y)';
+  String get setCdYogini => 'யோகினி (36y)';
 
   @override
-  String get setCdYearSolar => '365.2422d Solar';
+  String get setCdYearSolar => '365.2422d சூர்ய';
 
   @override
-  String get setCdYearJulian => '365.25d Julian';
+  String get setCdYearJulian => '365.25d ஜூலியன்';
 
   @override
-  String get setCdYearSidereal => '365.2564d Sidereal';
+  String get setCdYearSidereal => '365.2564d சித்ரை';
 
   @override
-  String get setCdYearSavana => '360d Savana';
+  String get setCdYearSavana => '360d சாவன';
 
   @override
   String get setCdModernMaster =>
-      'Allow modern outer planets as Master of the Nativity';
+      'புதிய வெளி கிரகங்களை ஜாதகத்தின் ஆட்சியாளராக அனுமதிக்க';
 
   @override
   String get setCdModernMasterSub =>
-      'Off by default (traditional). Allows Uranus, Neptune, and Pluto as co-rulers in Almuten, Oikodespotes, and Kurios. The Sun can never be Master.';
+      'இறுதியில் Away (பாரம்பரிய). யுரேனஸ், நெப்டியூஸ் மற்றும் ப்ளூட்டோவை ஆல்முடென், ஓயிகோடெபோடெஸ் மற்றும் குரியோஸில் கூட்டு ஆட்சியாளர்களாக அனுமதிக்கிறது. சூரியன் ஒருநாள் ஆட்சியாளராக இருக்க முடியாது.';
 
   @override
   String get setCdReadDashas =>
-      'Read Knowledgebase: Vimshottari & Yogini Dashas';
+      'அறிவுத்தளம் படிக்க: விம்ஷோத்தரி மற்றும் யோகினி தாசாக்கள்';
 
   @override
-  String get setCdSecWheel => '6. WHEEL GEOMETRY & VISUAL QUIRKS';
+  String get setCdSecWheel => '6. சக்கர வடிவியல் மற்றும் காட்சி சிறப்புகள்';
 
   @override
-  String get setCdLayoutStyle => 'Chart Layout Style';
+  String get setCdLayoutStyle => 'சார்ட்டு விண்டோ பாணி';
 
   @override
-  String get setCdLayoutWheel => 'Circular Wheel';
+  String get setCdLayoutWheel => 'வட்ட சக்கரம்';
 
   @override
-  String get setCdLayoutNorth => 'North Indian Square';
+  String get setCdLayoutNorth => 'வட இந்திய சதுரம்';
 
   @override
-  String get setCdLayoutSouth => 'South Indian 4×4';
+  String get setCdLayoutSouth => 'தென் இந்திய 4×4';
 
   @override
-  String get setCdVedicSymbols => 'Vedic Planet Symbols';
+  String get setCdVedicSymbols => 'வேத கிரக குறியீடுகள்';
 
   @override
-  String get setCdVedicAbbr => 'Jyotish Codes (Su, Mo)';
+  String get setCdVedicAbbr => 'ஜோதிட குறியீடுகள் (Su, Mo)';
 
   @override
-  String get setCdWesternGlyphs => 'Western Symbols (☉, ☽)';
+  String get setCdWesternGlyphs => 'பச்சிம குறியீடுகள் (☉, ☽)';
 
   @override
-  String get setCdBothGlyphs => 'Both (☉Su, ☽Mo)';
+  String get setCdBothGlyphs => 'இரண்டு (☉Su, ☽Mo)';
 
   @override
-  String get setCdVargaDefault => 'Default Vedic Varga Division (D1–D150)';
+  String get setCdVargaDefault => 'இறுதி வேத வர்க்க பிரிவு (D1–D150)';
 
   @override
   String get setCdReadSquare =>
-      'Read Knowledgebase: North & South Indian Square Charts';
+      'அறிவுத்தளம் படிக்க: வட மற்றும் தென் இந்திய சதுர சார்ட்கள்';
 
   @override
-  String get setCdAnchor => 'Wheel Anchor Orientation';
+  String get setCdAnchor => 'சக்கர நிலை திசை';
 
   @override
-  String get setCdAscLeft => 'ASC at Left (Standard)';
+  String get setCdAscLeft => 'ASC இடதுபுறம் (இறுதி)';
 
   @override
-  String get setCdAriesLeft => '0° Aries at Left';
+  String get setCdAriesLeft => '0° மேஷம் இடதுபுறம்';
 
   @override
-  String get setCdMcTop => 'MC at 12 O\'Clock';
+  String get setCdMcTop => 'MC 12 மணிக்கு மேல்';
 
   @override
-  String get setCdAscTop => 'ASC at Top';
+  String get setCdAscTop => 'ASC மேல்';
 
   @override
-  String get setCdSouthUp => 'Astronomical South-Up';
+  String get setCdSouthUp => 'வானியல் தென்-மேல்';
 
   @override
-  String get setCdCustomRotation => 'Custom Rotation °';
+  String get setCdCustomRotation => 'சுயநிலை சுழற்சி °';
 
   @override
-  String get setCdClockwise => 'Clockwise Zodiac Direction';
+  String get setCdClockwise => 'சடிகர திசை ராசி திசை';
 
   @override
   String get setCdClockwiseSub =>
-      'Invert wheel progression so signs advance clockwise';
+      'சக்கர முன்னேற்றத்தை தலைகீழாக்கி ராசிகள் சடிகர திசையில் முன்னேறும்';
 
   @override
-  String get setCdRingStyle => 'Zodiac Ring Subdivisions & Style';
+  String get setCdRingStyle => 'ராசி வலய பிரிவுகள் மற்றும் பாணி';
 
   @override
-  String get setCdRingStandard => 'Standard 5° Ticks';
+  String get setCdRingStandard => 'இறுதி 5° டிக்குகள்';
 
   @override
-  String get setCdRingElement => 'Element Tints';
+  String get setCdRingElement => 'தத்துவ நிறங்கள்';
 
   @override
-  String get setCdRingDecans => '36 Decans (10°)';
+  String get setCdRingDecans => '36 டெகான்கள் (10°)';
 
   @override
-  String get setCdRingBounds => 'Egyptian Terms / Bounds';
+  String get setCdRingBounds => 'ஜிப்திய பக்கங்கள் / எல்லைகள்';
 
   @override
-  String get setCdRingNakshatras => '27 Nakshatras (13°20\')';
+  String get setCdRingNakshatras => '27 நக்ஷத்திரங்கள் (13°20\')';
 
   @override
-  String get setCdWhatDecans => 'What are Decans?';
+  String get setCdWhatDecans => 'டெகான்கள் என்ன?';
 
   @override
-  String get setCdDegreeFormat => 'On-Chart Degree Format';
+  String get setCdDegreeFormat => 'வரைபடத்தில் டிகிரி வடிவம்';
 
   @override
-  String get setCdDegWhole => '15° Whole';
+  String get setCdDegWhole => '15° முழு';
 
   @override
-  String get setCdDegDecimal => '15.50° Decimal';
+  String get setCdDegDecimal => '15.50° தசமம்';
 
   @override
-  String get setCdShowAspectLines => 'Show Aspect Lines on New Charts';
+  String get setCdShowAspectLines =>
+      'புதிய வரைபடங்களில் அம்சக் கோடுகளைக் காட்டு';
 
   @override
-  String get setCdShowLots => 'Show Hermetic Lots on New Charts';
+  String get setCdShowLots =>
+      'புதிய வரைபடங்களில் ஹெர்மெட்டிக் லாட்டுகளைக் காட்டு';
 
   @override
-  String get setCdShowTransits => 'Show Transits by Default on Natal Charts';
+  String get setCdShowTransits =>
+      'ஜாதக வரைபடங்களில் டிரான்சிட்களை இயல்பாகக் காட்டு';
 
   @override
   String get setCdShowTransitsSub =>
-      'Off by default so natal charts open clean; toggle Transits anytime on the chart.';
+      'ஜாதக வரைபடங்கள் சுத்தமாக திறக்க இயல்பாக ஆஃப்; வரைபடத்தில் எப்போதாவது டிரான்சிட்களை இயக்கவும்.';
 
   @override
-  String get setCdShowDegreeRuler => 'Show On-Chart Degree Indicators & Ruler';
+  String get setCdShowDegreeRuler =>
+      'வரைபடத்தில் டிகிரி குறிகாட்டிகள் மற்றும் அளவுகோலைக் காட்டு';
 
   @override
-  String get setCdShowNakshatras => 'Show 27 Nakshatra Boundaries & Pictograms';
+  String get setCdShowNakshatras =>
+      '27 நக்ஷத்திர எல்லைகள் மற்றும் சித்திரங்களைக் காட்டு';
 
   @override
   String get setCdShowNakshatrasSub =>
-      'Draws exact 13°20\' Nakshatra sectors and pictograms on Circular, North, and South charts.';
+      'வட்ட, வடக்கு மற்றும் தெற்கு வரைபடங்களில் துல்லியமான 13°20\' நக்ஷத்திர துறைகள் மற்றும் சித்திரங்களை வரைகிறது.';
 
   @override
-  String get setCdShowRetro => 'Show Retrograde (℞) Badge on Wheel';
+  String get setCdShowRetro => 'சக்கரத்தில் வக்கிரம் (℞) பேஜைக் காட்டு';
 
   @override
-  String get setCdShowOob => 'Show Out-of-Bounds (⁺) Badge on Wheel';
+  String get setCdShowOob => 'சக்கரத்தில் எல்லை மீறிய (⁺) பேஜைக் காட்டு';
 
   @override
   String get setCdShowKarakas =>
-      'Show Jaimini Karaka Badges (AK … DK) on Wheel';
+      'சக்கரத்தில் ஜைமினி கரகா பேஜைகள் (AK … DK)-ஐக் காட்டு';
 
   @override
   String get setCdShowKarakasSub =>
-      'Atmakaraka, Darakaraka and the rest, ranked on sidereal degrees. Tap a planet to read about its role.';
+      'ஆத்மகரகா, தாரகரகா மற்றும் மீதி, நayana டிகிரிகளின் அடிப்படையில் தரவரிசை. ஒரு கிரகத்தைத் தட்டி அதன் பற்றி படிக்கவும்.';
 
   @override
-  String get setCdKarakaEight => 'Eight Karakas (Rank Rahu Too)';
+  String get setCdKarakaEight =>
+      'எட்டு கரகாக்கள் (ராகுவையும் தரவரிசைப்படுத்து)';
 
   @override
   String get setCdKarakaEightSub =>
-      'Off: seven karakas, Sun to Saturn. On: eight, with Rahu ranked on its degrees counted back from the end of its sign, adding the Pitrikaraka (father).';
+      'ஆஃப்: ஏழு கரகாக்கள், சூரியனில் இருந்து சனி வரை. ஆன்: எட்டு, ராகுவை அதன் ராசியின் முடிவில் இருந்து பின்னோக்கி எண்ணிய tarpdegrees-ன் அடிப்படையில் தரவரிசைப்படுத்துதல், பித்ரகரகா (தந்தை)-ஐச் சேர்த்தல்.';
 
   @override
-  String get chartKarakasChip => 'Karakas';
+  String get chartKarakasChip => 'கரகாக்கள்';
 
   @override
-  String get setCdShowArabicParts => 'Show Arabic Parts Catalog by Default';
+  String get setCdShowArabicParts => 'இயல்பாக அரபிக் பாக்கள் பட்டியலைக் காட்டு';
 
   @override
   String get setCdShowArabicPartsSub =>
-      'Off by default so charts stay clean; toggle per chart anytime in Lots.';
+      'வரைபடங்கள் சுத்தமாக இருக்க இயல்பாக ஆஃப்; எப்போதாவது லாட்டுகளில் ஒவ்வொரு வரைபடத்திற்காக இயக்கவும்.';
 
   @override
-  String get setCdShowStars => 'Show Fixed Stars on New Charts';
+  String get setCdShowStars =>
+      'புதிய வரைபடங்களில் நிலையான நட்சத்திரங்களைக் காட்டு';
 
   @override
   String get setCdShowStarsSub =>
-      'Off by default; enable Fixed Stars anytime from the Stars tab or menu.';
+      'இயல்பாக ஆஃப்; நட்சத்திரங்கள் தாவரம் அல்லது மெனுவில் இருந்து எப்போதாவது இயக்கவும்.';
 
   @override
-  String get setCdStarCatalog => 'Default Fixed Star Catalog';
+  String get setCdStarCatalog => 'இயல்பாக நிலையான நட்சத்திர பகுப்பு';
 
   @override
-  String get setCdStarsRoyal => 'Royal 4';
+  String get setCdStarsRoyal => 'ராயல் 4';
 
   @override
-  String get setCdStarsBehenian => 'Behenian 15';
+  String get setCdStarsBehenian => 'பெஹேனியன் 15';
 
   @override
-  String get setCdStarsMajor => 'Major 30';
+  String get setCdStarsMajor => 'மேஜர் 30';
 
   @override
-  String get setCdStarsAll => 'All Stars';
+  String get setCdStarsAll => 'அனைத்து நட்சத்திரங்களும்';
 
   @override
-  String get setCdStarsConjOnly => 'Fixed Stars: Conjunctions Only by Default';
+  String get setCdStarsConjOnly =>
+      'நிலையான நட்சத்திரங்கள்: இயல்பாக ஒற்றை இணைப்புகள் மட்டுமே';
 
   @override
   String get setCdStarsConjOnlySub =>
-      'Show only stars tightly conjunct a natal planet or angle within orb.';
+      'ஒரே வட்டத்தில் ஒரு ஜாதக கிரகம் அல்லது கோணத்துடன் மட்டுமே நட்சத்திரங்களைக் காட்டு.';
 
   @override
-  String get setCdSecWorkflow => '7. WORKFLOW & INVESTIGATOR PROFILE';
+  String get setCdSecWorkflow => '7. பணிப்புகு மற்றும் விசாரணை சுயவிவரம்';
 
   @override
-  String get setCdTimePrecision => 'Default Birth Time Precision';
+  String get setCdTimePrecision => 'இயல்பாக பிறப்பு நேர துல்லியம்';
 
   @override
-  String get setCdTimelineSpan => 'Default Embedded Timeline Span';
+  String get setCdTimelineSpan => 'இயல்பாக eingebட் செய்யப்பட்ட கால வரிசை அளவு';
 
   @override
-  String get setCdSpan5y => '±5Y Horizon';
+  String get setCdSpan5y => '±5Y வீசி';
 
   @override
-  String get setCdSpan120y => '120Y Cycle Map';
+  String get setCdSpan120y => '120Y சுழற்சி வரைபடம்';
 
   @override
-  String get setCdSetupProfile => 'Set Up Investigator Profile';
+  String get setCdSetupProfile => 'விசாரணை சுயவிவரத்தை அமைக்கவும்';
 
   @override
-  String get setCdLinkNatal => 'Link or create your personal natal chart case';
+  String get setCdLinkNatal =>
+      'உங்கள் தனிப்பட்ட ஜாதக வரைபடக் கேஸை இணைக்கவும் அல்லது உருவாக்கவும்';
 
   @override
-  String get setCdResetAll => 'Reset All Chart Defaults to Standard';
+  String get setCdResetAll =>
+      'அனைத்து வரைபட இயல்புகளையும் தரநிலைக்கு மீட்டரேட் செய்';
 
   @override
   String toolObsVargaFlips(Object count, Object vargas) {
-    return '$count cusp/planet flips across $vargas';
+    return '$count சந்தி/கிரக மாறுதல்கள் $vargas வார்க்கulam-களில்';
   }
 
   @override
   String toolObsVargaMatrix(Object count) {
-    return '22-Varga Lagna & Domain Matrix ($count)';
+    return '22-வர்க்க லக்ன & டொமைன் மேட்ரிக்ஸ் ($count)';
   }
 
   @override
   String toolObsCliSquareGrid(Object varga) {
-    return '$varga CLI Square Reference Grid';
+    return '$varga CLI சதுர குறிப்பு கிரிட்';
   }
 
   @override
-  String get toolObsChartStyle => 'Chart Style:';
+  String get toolObsChartStyle => 'வரைபட பாணி:';
 
   @override
-  String get toolObsNorthSq => 'North Sq';
+  String get toolObsNorthSq => 'வடக்கு சதுரம்';
 
   @override
-  String get toolObsSouthSq => 'South Sq';
+  String get toolObsSouthSq => 'தெற்கு சதுரம்';
 
   @override
   String get toolObsDetectsSignBoundaryFlipsInFastVargasD60D150 =>
-      'Detects sign boundary flips in fast Vargas (D60–D150)';
+      'விரைவான வர்க்கங்களில் (D60–D150) ராசி எல்லை மாறுதல்களைக் கண்டறிகிறது';
 
   @override
   String get toolObsNoTSensitivityFlipsDetectedYetForTheActiveOf =>
-      'No ±Δt sensitivity flips detected yet for the active offsets.';
+      'செயல்பட்ட ஆஃப்செட்டுகளுக்கு இன்னும் ±Δt உணர்தல் மாறுதல்கள் கண்டறியப்படவில்லை.';
 
   @override
-  String get toolObsTSec => 'Δt (sec)';
+  String get toolObsTSec => 'Δt (வினாடி)';
 
   @override
-  String get toolObsShifted => 'Shifted';
+  String get toolObsShifted => 'இடமாறப்பட்டது';
 
   @override
-  String get toolObsSanskritDomain => 'Sanskrit / Domain';
+  String get toolObsSanskritDomain => 'சanskrit / டொமைன்';
 
   @override
-  String get toolObsLagnaSign => 'Lagna Sign';
+  String get toolObsLagnaSign => 'லக்ன ராசி';
 
   @override
-  String get chartNoLocationGeneralSky => 'No location — general sky';
+  String get chartNoLocationGeneralSky => 'இடம் இல்லை — பொதுவான வானம்';
 
   @override
   String chartBirthMoment(String moment) {
-    return 'Birth: $moment';
+    return 'பிறப்பு: $moment';
   }
 
   @override
-  String get chartOuterRingAction => 'Outer ring';
+  String get chartOuterRingAction => 'வெளி வட்டம்';
 
   @override
-  String get chartSaveAsTab => 'Save as tab';
+  String get chartSaveAsTab => 'டேப் ஆக சேமிக்க';
 
   @override
-  String get chartNewTab => 'New tab';
+  String get chartNewTab => 'புதிய டேப்';
 
   @override
-  String get chartNoHouses => 'No houses';
+  String get chartNoHouses => 'வீடுகள் இல்லை';
 
   @override
-  String get chartDaySect => 'Day sect';
+  String get chartDaySect => 'நாள் பிரிவு';
 
   @override
-  String get chartNightSect => 'Night sect';
+  String get chartNightSect => 'இரவு பிரிவு';
 
   @override
-  String get chartSavedChart => 'Saved chart';
+  String get chartSavedChart => 'சேமிக்கப்பட்ட வரைபடம்';
 
   @override
   String chartTapToManage(String status) {
-    return '$status. Tap to manage.';
+    return '$status. நிர்வகிக்கட்டும்.';
   }
 
   @override
-  String get chartManageSavedChart => 'Manage saved chart';
+  String get chartManageSavedChart => 'சேமிக்கப்பட்ட வரைபடத்தை நிர்வகிக்க';
 
   @override
-  String get chartSaveChart => 'Save chart';
+  String get chartSaveChart => 'வரைபடத்தை சேமிக்க';
 
   @override
   String chartWindingOverlay(String body, String direction, String delta) {
@@ -7198,865 +7292,884 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get chartWindingForward => 'FORWARD';
+  String get chartWindingForward => 'முன்பு';
 
   @override
-  String get chartWindingBackward => 'BACKWARD';
+  String get chartWindingBackward => 'பின்பு';
 
   @override
   String get chartWindingHint =>
-      'Smooth watch-hand winding · Houses normalize on release';
+      'மென்மையான கைமணி சுழற்சி · விடுவிக்கும்போது வீடுகள் இயல்பாக்கப்படும்';
 
   @override
   String chartSpeed(String value) {
-    return 'Speed $value°/d';
+    return 'வேகம் $value°/நாள்';
   }
 
   @override
-  String get chartCloseInspector => 'Close inspector';
+  String get chartCloseInspector => 'சோதனையாளர் மூட';
 
   @override
   String chartUncertaintyChip(String deg) {
-    return 'UNCERTAINTY ±$deg°';
+    return 'நிச்சயமற்ற தன்மை ±$deg°';
   }
 
   @override
   String chartSignsChip(String signs) {
-    return 'SIGNS: $signs';
+    return 'ராசிகள்: $signs';
   }
 
   @override
-  String get chartRetrogradeBadge => 'RETROGRADE ℞';
+  String get chartRetrogradeBadge => 'வக்கிரம் ℞';
 
   @override
   String get chartRetrogradeSummary =>
-      'Apparent backward motion from Earth-planet orbital parallax (dλ/dt < 0).';
+      'பூமி-கிரக சுற்றுப்பாதை பாரலாக்ஸ் காரணமாகத் தெரிவது போன்ற பின்பு நகர்வு (dλ/dt < 0).';
 
   @override
-  String get chartOobBadge => 'OUT OF BOUNDS';
+  String get chartOobBadge => 'எல்லை மீறியது';
 
   @override
   String get chartOobSummary =>
-      'Declination exceeds Earth’s ±23.44° solstice obliquity due to orbital inclination.';
+      'சுற்றுப்பாதை சாயலால் பூமியின் ±23.44° வனக்கால சாயலைத் தாண்டும் சாய்வு.';
 
   @override
-  String get chartActiveMahadasha => 'ACTIVE MAHADASHA';
+  String get chartActiveMahadasha => 'செயல்பட்ட மகதசை';
 
   @override
-  String get chartActiveAntardasha => 'ACTIVE ANTARDASHA';
+  String get chartActiveAntardasha => 'செயல்பட்ட அந்தரதசை';
 
   @override
-  String get chartActivePratyantardasha => 'ACTIVE PRATYANTARDASHA';
+  String get chartActivePratyantardasha => 'செயல்பட்ட பிரத்யந்தரதசை';
 
   @override
-  String get chartPhaseSummary => 'Laminar One optical phase & illumination.';
+  String get chartPhaseSummary => 'லமினார் ஒன் ஒளி நிலை மற்றும் ஒளிர்வு.';
 
   @override
   String chartApparentMag(String value) {
-    return 'Apparent mag: $value';
+    return 'தெரிவிடும் அளவு: $value';
   }
 
   @override
   String chartGeocentricDist(String value) {
-    return 'Geocentric dist: $value AU';
+    return 'பூமி மைய தூரம்: $value AU';
   }
 
   @override
   String get chartApsisSummary =>
-      'Live Keplerian orbital distance position between closest apsis (Periapsis/Perigee) and farthest apsis (Apoapsis/Apogee).';
+      'அருகிலை அப்சிஸिसு (பெரியபசிஸ்/பெரிகி) மற்றும் தூர அப்சிஸிசு (அபோபசிஸ்/அபோகி) இடையே வாழ் கெப்லரியன் சுற்றுப்பாதை தூர நிலை.';
 
   @override
   String get chartSeasonSummary =>
-      'Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.';
+      'லமினார் ஒன் ஜே2000 சமநிலை வெக்டர்கள் + ஐஏயூ/நாசா சுழற்சி துருவ திசையிலிருந்து கணக்கிடப்பட்ட வாழ் பருவம்.';
 
   @override
   String chartNasaScience(String body) {
-    return 'NASA $body Science';
+    return 'நாசா $body அறிவியல்';
   }
 
   @override
   String chartNasaScienceSummary(String body) {
-    return 'View Full-HD NASA imagery, physical orbital stats, and reference links for $body.';
+    return '$body-க்கு முழு-எச்்டி நாசா பிம்பங்கள், இயற்பியல் சுற்றுப்பாதை புள்ளிவிவரங்கள் மற்றும் குறிப்பு இணைப்புகளைப் பார்க்கவும்.';
   }
 
   @override
   String get chartActualSkyNotDefined =>
-      'Sign, decan, nakshatra and dignity are not defined in Actual-Sky mode.';
+      'உண்மை வான முறையில் ராசி, டெகான், நக்ஷத்திரம் மற்றும் மரியாதை வரையறுக்கப்படவில்லை.';
 
   @override
   String chartDecanPill(String roman, String ruler) {
-    return 'Decan $roman ($ruler)';
+    return 'டெகான் $roman ($ruler)';
   }
 
   @override
-  String get chartJumpDignities => 'Dignities';
+  String get chartJumpDignities => 'மரியாதைகள்';
 
   @override
-  String get chartJumpAntiscia => 'Antiscia';
+  String get chartJumpAntiscia => 'அன்டிசியா';
 
   @override
-  String get chartJumpMaster => 'Master of Nativity';
+  String get chartJumpMaster => 'ஜனனத்தின் ஆளுநர்';
 
   @override
-  String get chartAspectsToBody => 'ASPECTS TO BODY';
+  String get chartAspectsToBody => 'உடலுக்கு அம்சங்கள்';
 
   @override
-  String get chartStepBackward => 'Step chart backward';
+  String get chartStepBackward => 'பின்புறம் படி';
 
   @override
   String chartWoundBackwardTo(String moment) {
-    return 'Wound backward to $moment';
+    return '$moment-க்கு பின்புறம் சுழற்றப்பட்டது';
   }
 
   @override
-  String get chartStepForward => 'Step chart forward';
+  String get chartStepForward => 'முன்புறம் படி';
 
   @override
   String chartWoundForwardTo(String moment) {
-    return 'Wound forward to $moment';
+    return '$moment-க்கு முன்புறம் சுழற்றப்பட்டது';
   }
 
   @override
   String setCdTagBodies(int count) {
-    return '$count bodies';
+    return '$count உடல்கள்';
   }
 
   @override
   String setCdCustomShift(String deg) {
-    return 'Custom Zodiac Shift: $deg°';
+    return 'சுய ராசி நகர்வு: $deg°';
   }
 
   @override
   String setCdElevation(String m) {
-    return 'Observer Elevation Above Sea Level: $m m';
+    return 'பார்வையாளர் கடல்மட்டத்திற்கு மேல் உயரம்: $m மீ';
   }
 
   @override
   String setCdHarmonic(String h) {
-    return 'Harmonic Chart Multiplier: H$h';
+    return 'ஒற்றை சுருள் சுருள் பெருக்கி: H$h';
   }
 
   @override
   String setCdSecBodies(int count) {
-    return '3. CELESTIAL BODIES & ODD POINTS ($count ACTIVE)';
+    return '3. வான cuerpos மற்றும் ஒற்றை புள்ளிகள் ($count செயல்படும்)';
   }
 
   @override
   String setCdOrbMultiplier(String x) {
-    return 'Custom Orb Multiplier: $x×';
+    return 'சுய சுற்றுப்பாதை பெருக்கி: $x×';
   }
 
   @override
   String setCdParallelsSub(String deg) {
-    return 'Detects declination matches within ±$deg°';
+    return '±$deg° வரையிலான வீழ்ச்சி பொருத்தங்களைக் கண்டறிகிறது';
   }
 
   @override
   String setCdWheelOffset(String deg) {
-    return 'Custom Wheel Offset: $deg°';
+    return 'சுய சக்கர இடமாற்றம்: $deg°';
   }
 
   @override
   String setCdSpread(String deg) {
-    return 'Planet Anti-Collision Spread: $deg°';
+    return 'கிரக மோதல் தடை பரவல்: $deg°';
   }
 
   @override
   String setCdStarOrb(String deg) {
-    return 'Fixed Star Orb: $deg°';
+    return 'நிலை நட்சத்திர சுற்றுப்பாதை: $deg°';
   }
 
   @override
-  String get setCdPrecExact => 'EXACT';
+  String get setCdPrecExact => 'சரி';
 
   @override
-  String get setCdPrecNoon => 'NOON';
+  String get setCdPrecNoon => 'மதியம்';
 
   @override
-  String get setCdPrecSunrise => 'SUNRISE';
+  String get setCdPrecSunrise => 'சூரிய உதயம்';
 
   @override
-  String get setCdPrecUnknown => 'UNKNOWN';
+  String get setCdPrecUnknown => 'தெரியாதது';
 
   @override
   String setCdInvestigator(String name) {
-    return 'Investigator: $name';
+    return 'ஆய்வாளர்: $name';
   }
 
   @override
   String setCdTradition(String name) {
-    return 'Tradition: $name';
+    return 'பாரம்பரியம்: $name';
   }
 
   @override
   String featTsQuickTitle(Object code) {
-    return '$code Sky Timeline';
+    return '$code வான கால வரிசை';
   }
 
   @override
-  String get featTsSelectCity => 'Select Observer City';
+  String get featTsSelectCity => 'பார்வையாளர் நகரத்தைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get featTsSearchCity => 'Search city';
+  String get featTsSearchCity => 'நகரத்தை தேடவும்';
 
   @override
-  String get featTsNoCities => 'No matching cities found';
+  String get featTsNoCities => 'ஒத்த நகரங்கள் எதுவும் கிடைக்கவில்லை';
 
   @override
-  String get featTsUnknown => 'Unknown';
+  String get featTsUnknown => 'தெரியாதது';
 
   @override
-  String get featTsCustomTitleDefault => 'Custom Sky Timeline';
+  String get featTsCustomTitleDefault => 'சுய வான கால வரிசை';
 
   @override
-  String get featTsCustomSpanTitle => 'Custom Timeline Span';
+  String get featTsCustomSpanTitle => 'சுய கால வரிசை இடைவெளி';
 
   @override
   String get featTsCustomHelp =>
-      'Enter ISO dates (2026-01-01), BCE years (500 BCE or -0499-01-01), whole years (1969), JD (2451545), or \"now\".';
+      'ISO நாள்களை உள்ளிடவும் (2026-01-01), BCE ஆண்டுகள் (500 BCE அல்லது -0499-01-01), முழு ஆண்டுகள் (1969), JD (2451545), அல்லது \"now\".';
 
   @override
-  String get featTsTimelineTitle => 'Timeline Title';
+  String get featTsTimelineTitle => 'காலவரிசை தலைப்பு';
 
   @override
-  String get featTsStartDate => 'Start Date / Epoch';
+  String get featTsStartDate => 'தொடக்க நாள் / எபோக்';
 
   @override
-  String get featTsStartHint => 'e.g. 500 BCE or 2020-01-01';
+  String get featTsStartHint => 'உதா. 500 BCE அல்லது 2020-01-01';
 
   @override
-  String get featTsEndDate => 'End Date / Epoch';
+  String get featTsEndDate => 'முடிவுநாள் / எபோக்';
 
   @override
-  String get featTsEndHint => 'e.g. 2026-01-01 or now';
+  String get featTsEndHint => 'உதா. 2026-01-01 அல்லது now';
 
   @override
   String get featTsParseError =>
-      'Could not parse one or both dates. Try YYYY-MM-DD or \"500 BCE\".';
+      'ஒன்று அல்லது இரண்டு நாள்களையும் பகுப்பாய்வு செய்ய முடியவில்லை. YYYY-MM-DD அல்லது \"500 BCE\" என முயற்சிக்கவும்.';
 
   @override
-  String get featTsDatesMustDiffer => 'Start and end dates must differ.';
+  String get featTsDatesMustDiffer =>
+      'தொடக்க மற்றும் முடிவுநாள் வேறாக இருக்க வேண்டும்.';
 
   @override
-  String get featTsCustomSpan => 'Custom Span';
+  String get featTsCustomSpan => 'சுயவிரல் காலம்';
 
   @override
-  String get featTsApplySpan => 'Apply Span';
+  String get featTsApplySpan => 'காலத்தை பயன்படுத்து';
 
   @override
-  String get featTsPresetYearTitle => 'Current Year Overview';
+  String get featTsPresetYearTitle => 'தற்போதைய ஆண்டின் சுருக்கம்';
 
   @override
   String get featTsPresetYearSub =>
-      'All solar ingresses, stations, and Full/New Moons';
+      'அனைத்து சூரிய நுழைவுகள், நிலைநிறுத்தங்கள் மற்றும் பௌர்ணமி/அமாவாசை';
 
   @override
-  String get featTsPresetLunationTitle => 'Lunation Window (32 Days)';
+  String get featTsPresetLunationTitle => 'சந்திரக் கிடங்கு (32 நாட்கள்)';
 
   @override
   String get featTsPresetLunationSub =>
-      'Full synodic lunar cycle around scrubbed date';
+      'சுத்திகரிக்கப்பட்ட நாளைச் சுற்றியுள்ள முழு சங்கம சந்திர சுழற்சி';
 
   @override
-  String get featTsPresetDecadeTitle => 'Decade Overview (10 Years)';
+  String get featTsPresetDecadeTitle => 'பதினாண்டு சுருக்கம் (10 ஆண்டுகள்)';
 
   @override
   String get featTsPresetDecadeSub =>
-      'Outer planet ingresses and major conjunctions';
+      'வெளி கிரக நுழைவுகள் மற்றும் முக்கிய இணைப்புகள்';
 
   @override
-  String get featTsPresetCenturyTitle => 'Century Sweeper (100 Years)';
+  String get featTsPresetCenturyTitle => 'நூற்றாண்டு சுத்து (100 ஆண்டுகள்)';
 
   @override
   String get featTsPresetCenturySub =>
-      'Long-wave secular Jupiter-Saturn-Pluto cycles';
+      'நீண்ட அலை ஜூபிடர்-சனி-ப்ளூட்டோ சுழற்சிகள்';
 
   @override
-  String get featTsPresetSaturnTitle => 'Saturn Return Window';
+  String get featTsPresetSaturnTitle => 'சனி திரும்பும் கிடங்கு';
 
   @override
   String featTsPresetSaturnSub(Object anchor) {
-    return 'Biwheel reference at $anchor across ~29.5y cycle';
+    return '$anchor இல் இருசக்கரக் குறிப்பு ~29.5y சுழற்சியின் வழியே';
   }
 
   @override
-  String get featTsPresetHorizonTitle => 'Transit Horizon (±5Y Centered)';
+  String get featTsPresetHorizonTitle => 'கடைசி வானம் (±5Y மையம்)';
 
   @override
   String get featTsPresetHorizonSub =>
-      'Symmetric orbital window around current sky without countdown framing';
+      'தற்போதைய வானத்தைச் சுற்றிய சமச்சீர்ந்த கক্ষக் கிடங்கு, எண்ணிக்கை கட்டமைப்பு இல்லாமல்';
 
   @override
-  String get featTsPresetFullTitle => 'Full DE441 Ephemeris (~30,000 Years)';
+  String get featTsPresetFullTitle => 'முழு DE441 எபhemeris (~30,000 ஆண்டுகள்)';
 
   @override
-  String get featTsPresetFullSub =>
-      'Explore the entire JPL DE441 deep-time horizon';
+  String get featTsPresetFullSub => 'முழு JPL DE441 ஆழக்கால வானத்தை ஆராய்க';
 
   @override
-  String get featTsAnchorCase => 'case chart';
+  String get featTsAnchorCase => 'கேஸ் சார்ட்';
 
   @override
-  String get featTsAnchorJd => 'scrubbed JD';
+  String get featTsAnchorJd => 'சுத்திகரிக்கப்பட்ட JD';
 
   @override
-  String get featTsAutoTimelines => 'AUTO-GENERATED TIMELINES';
+  String get featTsAutoTimelines => 'தானாக உருவாக்கப்பட்ட காலவரிசைகள்';
 
   @override
-  String get featTsCaseMaps => 'CASE ORBITAL CYCLE MAPS';
+  String get featTsCaseMaps => 'கேஸ் கಕ್ಷ சுழற்சி வரைபடங்கள்';
 
   @override
   String featTsCaseMapTitle(Object title) {
-    return '$title — 120Y Orbital Cycle Map';
+    return '$title — 120Y கಕ್ಷ சுழற்சி வரைபடம்';
   }
 
   @override
-  String get featTsCaseMapSub => 'Scrub with case chart pinned on outer wheel';
+  String get featTsCaseMapSub =>
+      'கேஸ் சார்ட்டை வெளிச்சக்கரத்தில் பinners செய்து சுத்திகரிக்க';
 
   @override
-  String get featTsLocation => 'Location';
+  String get featTsLocation => 'இடம்';
 
   @override
-  String get featTsGeneralSky => 'General Sky';
+  String get featTsGeneralSky => 'பொதுவான வானம்';
 
   @override
-  String get featTsTitle => 'Time Scrubber';
+  String get featTsTitle => 'கால சுத்திகரிப்பு';
 
   @override
-  String get featTsApply => 'APPLY';
+  String get featTsApply => 'பயன்படுத்து';
 
   @override
-  String get featTsOpenChart => 'Open full chart at scrubbed time';
+  String get featTsOpenChart =>
+      'சுத்திகரிக்கப்பட்ட நேரத்தில் முழு சார்ட்டை திறக்க';
 
   @override
   String featTsLocationChip(Object place) {
-    return 'Location: $place';
+    return 'இடம்: $place';
   }
 
   @override
-  String get featTsCity => 'City';
+  String get featTsCity => 'நகரம்';
 
   @override
-  String get featTsHouseSystem => 'House System';
+  String get featTsHouseSystem => 'வீட்டு முறை';
 
   @override
-  String get featTsWholeSign => 'Whole Sign (W)';
+  String get featTsWholeSign => 'முழு ராசி (W)';
 
   @override
-  String get featTsEqual => 'Equal (E)';
+  String get featTsEqual => 'சமம் (E)';
 
   @override
   String featTsHouses(Object hsys) {
-    return 'Houses: $hsys';
+    return 'வீடுகள்: $hsys';
   }
 
   @override
-  String get featTsAuto => 'Auto';
+  String get featTsAuto => 'தானாக';
 
   @override
   String featTsQuickSpan(Object code) {
-    return 'Quick span preset $code';
+    return 'விரைவு வீசு $code';
   }
 
   @override
-  String get featTsLocatedDial => 'LOCATED DIAL';
+  String get featTsLocatedDial => 'இடமுள்ள வட்டம்';
 
   @override
-  String get featTsHouselessSky => 'HOUSELESS SKY';
+  String get featTsHouselessSky => 'வீடற்ற வானம்';
 
   @override
-  String get featTsAspectsOn => 'ASPECTS ON';
+  String get featTsAspectsOn => 'காணங்கள் ஆன்';
 
   @override
-  String get featTsAspectsOff => 'ASPECTS OFF';
+  String get featTsAspectsOff => 'காணங்கள் ஆஃப்';
 
   @override
-  String get featTsScrubHint => 'Scrub timeline to inspect planetary telemetry';
+  String get featTsScrubHint =>
+      'காலவரிசையை ஸ்க்ரப் செய்து கிரக தகவல்களை ஆய்வு செய்யவும்';
 
   @override
-  String get featTsTelemetry => 'TIMELINE TELEMETRY';
+  String get featTsTelemetry => 'காலவரிசை தகவல்கள்';
 
   @override
-  String get featTsRelevant => 'RELEVANT TRANSITS & ASPECTS';
+  String get featTsRelevant => 'பொருத்தமான கிரகசஞ்சாரங்கள் மற்றும் காணங்கள்';
 
   @override
-  String get featTsBodies => 'BODIES';
+  String get featTsBodies => 'பொருள்கள்';
 
   @override
   String featTsHouseAbbr(Object n) {
-    return 'H$n';
+    return 'வீடு$n';
   }
 
   @override
-  String get featTsCrossAspects => 'CROSS-ASPECTS TO REFERENCE';
+  String get featTsCrossAspects => 'குறுக்குக்காணங்கள் குறிப்புக்கு';
 
   @override
   String featTsActiveAspects(int count) {
-    return 'ACTIVE ASPECTS ($count)';
+    return 'செயலில் உள்ள காணங்கள் ($count)';
   }
 
   @override
-  String get featTsRefConnector => 'ref ';
+  String get featTsRefConnector => 'குறிப்பு ';
 
   @override
   String shellCrashPrompt(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'PARABOLA ran into $count problems last time.',
-      one: 'PARABOLA ran into a problem last time.',
+      other: 'PARABOLA கடைசி முறை $count பிரச்சினைகளை சந்தித்தது.',
+      one: 'PARABOLA கடைசி முறை ஒரு பிரச்சினையை சந்தித்தது.',
     );
     return '$_temp0';
   }
 
   @override
-  String get shellReport => 'Report';
+  String get shellReport => 'அறிக்கை';
 
   @override
   String shellNoChartMatches(String query) {
-    return 'No saved chart matches \"$query\".';
+    return '\"$query\"க்கு ஏதேனும் சேமிக்கப்பட்ட வரைபடம் பொருந்தவில்லை.';
   }
 
   @override
-  String get shellAttachFileTitle => 'Attach Received File to Case';
+  String get shellAttachFileTitle => 'பெறப்பட்ட கோப்பை வழக்கில் இணைக்கவும்';
 
   @override
-  String get shellAttachCreateNewCase => 'Create new Case for this file';
+  String get shellAttachCreateNewCase =>
+      'இந்த கோப்பிற்கு புதிய வழக்கை உருவாக்கவும்';
 
   @override
-  String get shellAttachNewCaseTitle => 'New Case Title';
+  String get shellAttachNewCaseTitle => 'புதிய வழக்கு தலைப்பு';
 
   @override
-  String get shellAttachNewCaseHint => 'e.g. Incoming Evidence';
+  String get shellAttachNewCaseHint => 'உதாரணம்: வரும் ஆதாரம்';
 
   @override
-  String get shellAttachTargetCase => 'Target Case';
+  String get shellAttachTargetCase => 'இலக்கு வழக்கு';
 
   @override
-  String get shellAttachCaption => 'Caption (optional)';
+  String get shellAttachCaption => 'குறிப்பு (விருப்பம்)';
 
   @override
-  String get shellAttach => 'Attach';
+  String get shellAttach => 'இணைக்கவும்';
 
   @override
   String shellAttachedToCase(String file) {
-    return 'Attached \"$file\" to case';
+    return '\"$file\" வழக்கில் இணைக்கப்பட்டது';
   }
 
   @override
-  String get shellThisCase => 'this case';
+  String get shellThisCase => 'இந்த வழக்கு';
 
   @override
   String shellMoveCaseToBinTitle(String title) {
-    return 'Move \"$title\" to Recovery Bin?';
+    return '\"$title\" மீட்பு பெட்டிக்கு நகர்த்த வேண்டுமா?';
   }
 
   @override
   String get shellMoveCaseToBinMessage =>
-      'This case and its charts, notes, ZR pages, and media will be moved to the Recovery Bin so you can restore them anytime.';
+      'இந்த வழக்கும் அதன் வரைபடங்கள், குறிப்புகள், ZR பக்கங்கள் மற்றும் ஊடகங்களும் மீட்பு பெட்டிக்கு நகர்த்தப்படும், எனவே நீங்கள் எப்போதும் மீட்டெடுக்கலாம்.';
 
   @override
   String shellCouldNotDeleteCase(String error) {
-    return 'Could not delete case: $error';
+    return 'வழக்கை நீக்க முடியவில்லை: $error';
   }
 
   @override
   String shellMovedCaseToBin(String title) {
-    return 'Moved \"$title\" to Recovery Bin.';
+    return '\"$title\" மீட்பு பெட்டிக்கு நகர்த்தப்பட்டது.';
   }
 
   @override
-  String get shellUndo => 'UNDO';
+  String get shellUndo => 'மீட்டமைக்கவும்';
 
   @override
-  String get shellAppearanceTooltip => 'Appearance, Accessibility & Advanced';
+  String get shellAppearanceTooltip => 'காட்சி, அணுகல்தன்மை மற்றும் மேம்பட்ட';
 
   @override
-  String get shellDiagnosticsTooltip => 'System Diagnostics & Intent Bus';
+  String get shellDiagnosticsTooltip => 'முறைமை சோதனை மற்றும் நோட்டு பேஸ்';
 
   @override
-  String get shellMoreOptionsTooltip => 'More Options & Lenses';
+  String get shellMoreOptionsTooltip => 'மேலும் விருப்பங்கள் மற்றும் லென்ஸ்';
 
   @override
-  String get shellMenuCreateShare => 'Create & Share: Stickers, Videos, Posts';
+  String get shellMenuCreateShare =>
+      'உருவாக்கம் மற்றும் பகிர்வு: ஸ்டிக்கர்கள், வீடியோக்கள், பதிவுகள்';
 
   @override
-  String get shellMenuReportProblem => 'Report a Problem';
+  String get shellMenuReportProblem => 'ஒரு பிரச்சினையை அறிக்கையிடவும்';
 
   @override
-  String get shellSupportParabola => 'Support PARABOLA';
+  String get shellSupportParabola => 'PARABOLAக்கு ஆதரவு அளிக்கவும்';
 
   @override
-  String get shellMenuQrImport => 'Scan or Import Chart QR';
+  String get shellMenuQrImport =>
+      'வரைபட QR-ஐ ஸ்கேன் செய்யவும் அல்லது இறக்கவும்';
 
   @override
-  String get shellMenuMassImport => 'Import Chart Files';
+  String get shellMenuMassImport => 'வரைபட கோப்புகளை இறக்கவும்';
 
   @override
   String get shellMenuCast => 'Cast / Wide TV Stage';
 
   @override
-  String get shellMenuWallpaper => 'Chart Wallpaper & Glass';
+  String get shellMenuWallpaper => 'சார்ட்டு சுவர் காகிதம் & கிளாஸ்';
 
   @override
-  String get shellMenuContribute => 'Contribute to KB';
+  String get shellMenuContribute => 'KB-க்கு பங்களிக்கவும்';
 
   @override
-  String get shellMenuBackup => 'Vault Backup & Sync';
+  String get shellMenuBackup => 'வால்ட் பேக்அப் & சிங்க்';
 
   @override
-  String get shellRecoveryBin => 'Recovery Bin';
+  String get shellRecoveryBin => 'மீட்கல் பேட்டி';
 
   @override
-  String get shellMenuThemes => 'Themes & Accessibility';
+  String get shellMenuThemes => 'தீம்கள் & அணுகல்திறன்';
 
   @override
-  String get shellMenuDisableMultiTab => 'Disable Multi-Tab Browser';
+  String get shellMenuDisableMultiTab => 'பல-டேப் பிரவுசரை தடைசெய்';
 
   @override
-  String get shellMenuEnableMultiTab => 'Enable Multi-Tab Browser';
+  String get shellMenuEnableMultiTab => 'பல-டேப் பிரவுசரை இயக்க';
 
   @override
-  String get shellMenuNewDesktopWindow => 'New Desktop Window';
+  String get shellMenuNewDesktopWindow => 'புதிய டெஸ்க்டாப் ஜன்னல்';
 
   @override
-  String get shellMenuIntentBus => 'Aphelion Intent Bus';
+  String get shellMenuIntentBus => 'அப்ஹீலியன் இன்டென்ட் பஸ்';
 
   @override
-  String get shellEmptyVaultTitle => 'Your PARABOLA Vault is Empty';
+  String get shellEmptyVaultTitle => 'உங்கள் PARABOLA வால்ட் காலியாக உள்ளது';
 
   @override
   String get shellEmptyVaultBody =>
-      'Create your first natal, event, relationship, or investigation chart — or restore from a .parabola-backup archive.';
+      'உங்கள் முதல் ஜாதக, நிகழ்வு, உறவு அல்லது விசாரணை சார்ட்டை உருவாக்கவும் — அல்லது .parabola-backup காப்பகத்தில் இருந்து மீட்டமைக்கவும்.';
 
   @override
-  String get shellCreateFirstChart => 'Create First Chart';
+  String get shellCreateFirstChart => 'முதல் சார்ட்டை உருவாக்கு';
 
   @override
-  String get shellRestoreBackup => 'Restore Backup';
+  String get shellRestoreBackup => 'பேக்அபை மீட்டமைக்கு';
 
   @override
-  String get shellSetUpProfile => 'Set Up Investigator Profile';
+  String get shellSetUpProfile => 'விசாரணையாளர் சுயவிவரத்தை அமைக்க';
 
   @override
-  String get shellImportRivalCharts => 'Import Rival Charts';
+  String get shellImportRivalCharts => 'எதிராளி சார்ட்டுகளை இறக்கவும்';
 
   @override
   String shellNoCasesMatch(String query) {
-    return 'No cases match \"$query\".';
+    return '\"$query\" உடன் பொருந்தும் வழக்குகள் ஏதும் இல்லை.';
   }
 
   @override
-  String get shellNavNow => 'Now';
+  String get shellNavNow => 'இப்போது';
 
   @override
-  String get shellNewCaseTooltip => 'New case';
+  String get shellNewCaseTooltip => 'புதிய வழக்கு';
 
   @override
-  String get shellContributeEntry => 'Contribute Knowledge Entry';
+  String get shellContributeEntry => 'அறிவு பதிவை பங்களிக்கவும்';
 
   @override
-  String get shellKbArticlesLenses => 'Articles & Lenses';
+  String get shellKbArticlesLenses => 'கட்டுரைகள் & லென்ஸ்';
 
   @override
   String get caseImportNativeMissing =>
-      'Native astrology core library is not loaded; build libparabola_cli to import files.';
+      'ஊடக ஜோதிட மைய நூலகம் ஏற்றப்படவில்லை; கோப்புகளை இறக்க libparabola_cli-ஐ உருவாக்கவும்.';
 
   @override
   String caseImportSelectedFiles(int count) {
-    return '$count selected files';
+    return '$count தேர்ந்தெடுக்கப்பட்ட கோப்புகள்';
   }
 
   @override
   String get caseImportNoChartsInFiles =>
-      'No valid birth/event charts found in selected file(s).';
+      'தேர்ந்தெடுக்கப்பட்ட கோப்பு(கள்)లో சரியான ஜாதக/நிகழ்வு சார்ட்டுகள் எதுவும் கிடைக்கவில்லை.';
 
   @override
   String caseImportPreviewFailed(String error) {
-    return 'Preview failed: $error';
+    return 'முன்பார்வை தோல்வி: $error';
   }
 
   @override
-  String get caseImportEnterPath => 'Enter a file path or pick a file.';
+  String get caseImportEnterPath =>
+      'ஒரு கோப்பு பாதையை உள்ளிடவும் அல்லது கோப்பைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get caseImportPasteFirst => 'Paste or extract chart text first.';
+  String get caseImportPasteFirst =>
+      'முதலில் சார்ட்டு உரையை ஒட்டவும் அல்லது எடுக்கவும்.';
 
   @override
   String get caseImportNoDateRows =>
-      'Could not detect valid birth/event date rows in input.';
+      'உள்ளீட்டில் சரியான பிறப்பு/நிகழ்வு தேதி வரிசைகள் கண்டறியப்படவில்லை.';
 
   @override
   String caseImportParseFailed(String error) {
-    return 'Parse failed: $error';
+    return 'பகுப்பாய்வு தோல்வி: $error';
   }
 
   @override
-  String get caseImportEnterUrl => 'Enter a webpage URL to fetch.';
+  String get caseImportEnterUrl => 'பெறுவதற்கு ஒரு வலைப்பக்க URL-ஐ உள்ளிடவும்.';
 
   @override
   String caseImportUrlFailed(String error) {
-    return 'URL extraction failed: $error';
+    return 'URL எடுத்தல் தோல்வி: $error';
   }
 
   @override
   String caseImportGeminiFailed(String error) {
-    return 'Gemini extraction failed: $error';
+    return 'ஜெமினி எடுத்தல் தோல்வி: $error';
   }
 
   @override
   String get caseImportPromptCopied =>
-      'Copied Assistant Extraction Prompt! Paste it into Gemini / Apple Intelligence / ChatGPT and paste or share the JSON back.';
+      'உதவியாளர் எடுத்தல் தகவல் நகல் எடுக்கப்பட்டது! அதை ஜெமினி / ஆபிள் இன்டெலிஜென்ஸ் / சாட்ஜிபிடியில் ஒட்டவும் மற்றும் JSON-ஐ மீண்டும் ஒட்டவும் அல்லது பகிரவும்.';
 
   @override
   String get caseImportDetailsCopied =>
-      'Import details copied. Describe the issue and send the report.';
+      'இறக்க விவரங்கள் நகல் எடுக்கப்பட்டது. பிரச்சனையை விவரிக்கவும் மற்றும் அறிக்கையை அனுப்பவும்.';
 
   @override
   String caseImportImported(int count) {
-    return 'Imported $count chart(s)';
+    return '$count சார்ட்டு(கள்) இறக்கப்பட்டது';
   }
 
   @override
   String caseImportImportedInbox(int count) {
-    return 'Imported $count chart(s) into Inbox for sorting';
+    return '$count சார்ட்டு(கள்) வரிசைப்படுத்துவதற்காக இன்பாக்ஸில் இறக்கப்பட்டது';
   }
 
   @override
   String caseImportFailed(String error) {
-    return 'Import failed: $error';
+    return 'இறக்கம் தோல்வி: $error';
   }
 
   @override
-  String get caseImportTitle => 'RIVAL IMPORT & AI EXTRACT';
+  String get caseImportTitle => 'எதிராளி இறக்க & AI எடுத்தல்';
 
   @override
-  String get caseImportTabFiles => 'Files';
+  String get caseImportTabFiles => 'கோப்புகள்';
 
   @override
-  String get caseImportTabPaste => 'Paste';
+  String get caseImportTabPaste => 'ஒட்ட';
 
   @override
   String get caseImportTabAi => 'AI & Web';
 
   @override
-  String get caseImportFilesHeading => 'Mass-Import Rival Chart Files';
+  String get caseImportFilesHeading =>
+      'எதிராளி چار்ட் கோப்புகளை பெருமளவில் இறக்கவும்';
 
   @override
   String get caseImportFilesIntro =>
-      'Pick one or multiple exports from Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, or CSV/TSV/JSON.';
+      'Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, அல்லது CSV/TSV/JSON ஆகியவற்றில் ஒன்றை அல்லது பலவற்றைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get caseImportPickFiles => 'Pick Rival Files or Exports';
+  String get caseImportPickFiles =>
+      'எதிராளி கோப்புகள் அல்லது ஏற்றுமதிகளைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get caseImportPathLabel => 'Or enter file path directly';
+  String get caseImportPathLabel =>
+      'அல்லது கோப்பு பாதையை நேரடitamente உள்ளிடவும்';
 
   @override
-  String get caseImportPreview => 'Preview';
+  String get caseImportPreview => 'முன்பார்வை';
 
   @override
   String caseImportSelected(String files) {
-    return 'Selected: $files';
+    return 'தேர்ந்தெடுக்கப்பட்டது: $files';
   }
 
   @override
   String caseImportFormatsHeading(int count) {
-    return 'SUPPORTED RIVAL & STANDARD FORMATS ($count)';
+    return 'ஆதரிக்கப்படும் எதிராளி மற்றும் தரநிலை வடிவங்கள் ($count)';
   }
 
   @override
-  String get caseImportFormatAuto => 'Auto-detect any format';
+  String get caseImportFormatAuto => 'எந்த வடிவத்தையும் தானாகக் கண்டறியவும்';
 
   @override
-  String get caseImportFormatSmartText => 'Smart Webpage HTML / Natural Text';
+  String get caseImportFormatSmartText =>
+      'ஸ்மார்ட் வலைப்பக்க HTML / இயற்கை உரை';
 
   @override
-  String get caseImportFormatHintLabel => 'Format Hint';
+  String get caseImportFormatHintLabel => 'வடிவம் குறிப்பு';
 
   @override
   String get caseImportPasteLabel =>
-      'Paste XML, JSON, QCK, AAF, Astrolog script, Astro-Seek URL(s), or plain text bio';
+      'XML, JSON, QCK, AAF, Astrolog ஸ்கிரிப்ட், Astro-Seek URL(கள்), அல்லது எளிய உரை வாழ்க்கை வரலாற்றை ஒட்டவும்';
 
   @override
-  String get caseImportParsePreview => 'Parse & Preview';
+  String get caseImportParsePreview => 'பகுப்பாய்வு மற்றும் முன்பார்வை';
 
   @override
   String get caseImportUrlHeading =>
-      'Webpage & URL Extractor (Offline Heuristic + AI)';
+      'வலைப்பக்கம் மற்றும் URL எக்ஸ்ட்ராக்டர் (ஆஃப்லைன் ஹியூரிஸ்டிக் + AI)';
 
   @override
   String get caseImportUrlIntro =>
-      'Fetch an Astro-Seek, Astrotheme, Astrodienst, or Wikipedia bio page and extract birth date, time, and city directly into PARABOLA.';
+      'ஒரு Astro-Seek, Astrotheme, Astrodienst, அல்லது Wikipedia வாழ்க்கை வரலாற்றுப் பக்கத்தை எடுத்து, பிறந்த நாள், நேரம் மற்றும் நகரத்தை நேரடியாக PARABOLA-வில் எடுக்கவும்.';
 
   @override
-  String get caseImportFetchUrl => 'Fetch URL & Extract Offline';
+  String get caseImportFetchUrl => 'URL-ஐ எடுத்து ஆஃப்லைனில் எடுக்கவும்';
 
   @override
   String get caseImportAssistantHeading =>
-      'Assistant Task Handoff (Gemini / Apple Intelligence / Siri)';
+      'உதவியாளர் பணி கൈமாற்றம் (Gemini / Apple Intelligence / Siri)';
 
   @override
   String get caseImportAssistantIntro =>
-      'Ask Gemini, Apple Intelligence, or Siri Shortcuts to read what is on your screen using our structured `parabola-extract-v1` task prompt, or highlight text on Android and choose \"Cast in PARABOLA\".';
+      'எமது கட்டமைக்கப்பட்ட `parabola-extract-v1` பணி தூண்டலைப் பயன்படுத்தி Gemini, Apple Intelligence, அல்லது Siri சுருக்குகுறியீடுகளை கேட்டு உங்கள் திரையில் உள்ளவற்றை வாசிக்கவும், அல்லது Android-ல் உரையை எடுத்துக்காட்டி \"Cast in PARABOLA\" என்பதைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get caseImportCopyPrompt => 'Copy Task Prompt for Assistant';
+  String get caseImportCopyPrompt => 'உதவியாளருக்காக பணி தூண்டலை நகலெடு';
 
   @override
   String get caseImportGeminiHeading =>
-      'Direct Gemini Vision / Text Extraction (BYOK)';
+      'நேரடி Gemini Vision / உரை எடுத்தல் (BYOK)';
 
   @override
-  String get caseImportGeminiKey => 'Gemini API Key (stored locally only)';
+  String get caseImportGeminiKey =>
+      'Gemini API கீ (உள்ளூர் மட்டத்தில் மட்டுமே சேமிக்கப்படுகிறது)';
 
   @override
-  String get caseImportRememberKey => 'Remember key locally';
+  String get caseImportRememberKey =>
+      'உள்ளூர் மட்டத்தில் கீயை நினைவில் கொள்ளவும்';
 
   @override
-  String get caseImportGeminiModel => 'Gemini Model';
+  String get caseImportGeminiModel => 'Gemini மாடல்';
 
   @override
-  String get caseImportGeminiFast => 'gemini-2.5-flash (Fast Multimodal)';
+  String get caseImportGeminiFast => 'gemini-2.5-flash (விரைவான பன்மொழி)';
 
   @override
-  String get caseImportGeminiPro => 'gemini-2.5-pro (High Precision)';
+  String get caseImportGeminiPro => 'gemini-2.5-pro (உயர் துல்லியம்)';
 
   @override
-  String get caseImportPickScreenshot => 'Pick Screenshot';
+  String get caseImportPickScreenshot => 'திரை படத்தைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get caseImportExtractGemini => 'Extract with Gemini';
+  String get caseImportExtractGemini => 'Gemini மூலம் எடுக்கவும்';
 
   @override
-  String get caseImportEditSource => 'Edit Source';
+  String get caseImportEditSource => 'மூலத்தைத் திருத்தவும்';
 
   @override
   String caseImportPreviewCount(int count, String format) {
-    return '$count chart(s) • $format';
+    return '$count چار்ட்(கள்) • $format';
   }
 
   @override
-  String get caseImportDetected => 'detected';
+  String get caseImportDetected => 'கண்டறியப்பட்டது';
 
   @override
-  String get caseImportDestinationMode => 'Destination Mode';
+  String get caseImportDestinationMode => 'இடைமodus';
 
   @override
   String get caseImportModeSmart =>
-      'Smart (1 opens unsaved • 2+ saves to Import Inbox)';
+      'ஸ்மார்ட் (1 திறக்காத தாவலைத் திறக்கும் • 2+ இறக்குமதி பெட்டியில் சேமிக்கும்)';
 
   @override
-  String get caseImportModeInbox => 'Always Import into Inbox Case for Sorting';
+  String get caseImportModeInbox =>
+      'எப்போதும் வரிசைப்படுத்துவதற்கான இறக்குமதி பெட்டியில் இறக்கவும்';
 
   @override
-  String get caseImportModeExisting => 'Add All to Existing Case';
+  String get caseImportModeExisting =>
+      'அனைத்தையும் தற்போதைய விவரத்தில் சேர்க்கவும்';
 
   @override
-  String get caseImportModeSeparate => 'Create Separate Case per Chart';
+  String get caseImportModeSeparate =>
+      'ஒவ்வொரு چار்டிற்கும் தனித்தனியான விவரத்தை உருவாக்கவும்';
 
   @override
-  String get caseImportTargetCase => 'Target Case';
+  String get caseImportTargetCase => 'இலக்கு விவரம்';
 
   @override
-  String get caseImportCaseFallback => 'Case';
+  String get caseImportCaseFallback => 'விவரம்';
 
   @override
-  String get caseImportInboxTitle => 'Optional Import Inbox Case Title';
+  String get caseImportInboxTitle =>
+      'விருப்பமான இறக்குமதி பெட்டி விவரத் தலைப்பு';
 
   @override
-  String get caseImportOpenNow => 'Open Chart Now (Unsaved Tab)';
+  String get caseImportOpenNow =>
+      'இப்போதே چار்டைத் திறக்கவும் (சேமிக்கப்படாத தாவல்)';
 
   @override
   String caseImportCommit(int count) {
-    return 'Import $count Chart(s)';
+    return '$count چار்ட்(கள்) இறக்கவும்';
   }
 
   @override
-  String get caseImportReportIssue => 'Report an Import Issue';
+  String get caseImportReportIssue => 'இறக்குவது பற்றிய பிரச்சினையை தெரிவிக்க';
 
   @override
-  String get caseImportChartFallback => 'Chart';
+  String get caseImportChartFallback => 'ஜாதகம்';
 
   @override
-  String get caseImportLocationUnknown => 'Location Unknown';
+  String get caseImportLocationUnknown => 'இடம் தெரியவில்லை';
 
   @override
   String caseImportMoreCharts(int count) {
-    return '+ $count more charts in batch…';
+    return '+ $count மேலும் ஜாதகங்கள் தொகுப்பில்…';
   }
 
   @override
-  String get chartUnpinFromWheel => 'Unpin from wheel';
+  String get chartUnpinFromWheel => 'சக்கரத்திலிருந்து நீக்கு';
 
   @override
   String chartTabPlanets(int count) {
-    return 'Planets ($count)';
+    return 'கிரகங்கள் ($count)';
   }
 
   @override
-  String get chartTabHouses => 'Houses';
+  String get chartTabHouses => 'வீடுகள்';
 
   @override
   String chartTabLots(int count) {
-    return 'Lots ($count)';
+    return 'லோட்ஸ் ($count)';
   }
 
   @override
   String chartTabAspects(int count) {
-    return 'Aspects ($count)';
+    return 'அம்சங்கள் ($count)';
   }
 
   @override
   String chartTabMidpoints(int count) {
-    return 'Midpoints ($count)';
+    return 'நடுப்புள்ளிகள் ($count)';
   }
 
   @override
   String chartTabStarsCount(int count) {
-    return 'Stars ($count)';
+    return 'நட்சத்திரங்கள் ($count)';
   }
 
   @override
-  String get chartTabStars => 'Stars';
+  String get chartTabStars => 'நட்சத்திரங்கள்';
 
   @override
   String chartTabAsteroidsCount(int count) {
-    return 'Asteroids ($count)';
+    return 'சூழ் கிரகங்கள் ($count)';
   }
 
   @override
   String get chartLotsNotInActualSky =>
-      'Lots are not defined in Actual-Sky mode: they are read by 30° sign.';
+      'லோட்ஸ் உண்மையான வானத்தில் வரையறுக்கப்படவில்லை: அவை 30° ராசியால் வாசிக்கப்படுகின்றன.';
 
   @override
   String get chartDashasNotInActualSky =>
-      'Dashas are not defined in Actual-Sky mode: they are counted from nakshatras.';
+      'தசைகள் உண்மையான வானத்தில் வரையறுக்கப்படவில்லை: அவை நட்சத்திரங்களிலிருந்து எண்ணப்படுகின்றன.';
 
   @override
   String get chartDashaTabEmpty =>
-      'Open the full Vimshottari & Yogini Dasha Explorer or wait for Sidereal ephemeris analysis.';
+      'முழு விம்ஷோத்தரி & யோகினி தசை ஆராய்ச்சியைத் திறக்க அல்லது சidereal எபhemeris பகுப்பாய்வுக்காக காத்திருக்க.';
 
   @override
-  String get chartOpenDashaExplorer => 'Open Dasha Explorer (L1–L5)';
+  String get chartOpenDashaExplorer => 'தசை ஆராய்ச்சியைத் திறக்க (L1–L5)';
 
   @override
   String chartBakedDasha(String system) {
-    return 'BAKED $system DASHA';
+    return 'BAKED $system தசை';
   }
 
   @override
-  String get chartDashaAlertsActive => 'Dasha Alerts Active';
+  String get chartDashaAlertsActive => 'தசை எச்சரிக்கைகள் செயல்படுத்தப்பட்டன';
 
   @override
-  String get chartDashaAlertsSubscribe => 'Subscribe Dasha Alerts';
+  String get chartDashaAlertsSubscribe => 'தசை எச்சரிக்கைகளுக்கு சந்தா செய்ய';
 
   @override
-  String get chartDashaGuideTooltip => 'Vimshottari Dasha Guide';
+  String get chartDashaGuideTooltip => 'விம்ஷோத்தரி தசை வழிகாட்டி';
 
   @override
   String chartNakshatraPadaLord(String nakshatra, String pada, String lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (பாதம் $pada) • சுவாமி: $lord';
   }
 
   @override
@@ -8066,155 +8179,157 @@ class AppLocalizationsTa extends AppLocalizations {
     String lord,
     String ayanamsa,
   ) {
-    return '$nakshatra (Pada $pada) • Lord: $lord • Ayanamsa: $ayanamsa';
+    return '$nakshatra (பாதம் $pada) • சுவாமி: $lord • அயனಾಂசம்: $ayanamsa';
   }
 
   @override
   String chartBirthBalanceActive(String balance, String active) {
-    return 'Birth Balance: $balance • Active: $active';
+    return 'பிறப்பு சமநிலை: $balance • செயல்படும்: $active';
   }
 
   @override
-  String get chartOpenFullDashaExplorer => 'Open Full Dasha Explorer (L1–L5)';
+  String get chartOpenFullDashaExplorer =>
+      'முழு தசை ஆராய்ச்சியைத் திறக்க (L1–L5)';
 
   @override
-  String get chartDashaBalanceSuffix => ' (bal)';
+  String get chartDashaBalanceSuffix => ' (மீதி)';
 
   @override
-  String get chartActiveBadge => 'ACTIVE';
+  String get chartActiveBadge => 'செயல்படும்';
 
   @override
-  String get chartNoPlanetaryData => 'No planetary data.';
+  String get chartNoPlanetaryData => 'கிரகத் தரவு ஏதும் இல்லை.';
 
   @override
   String get chartActualSkyPlanetsNote =>
-      'Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart\'s place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.';
+      'உண்மையான வானம்: ஒவ்வொரு உடலும் IAU நಕ್ಷತ್ರமண்டலத்தில் உள்ளது, அது ஜாதகத்தின் இடத்திலிருந்து வலது ஏறுதல் மற்றும் வீழ்ச்சியால் வைக்கப்பட்டுள்ளது. அம்சங்கள் மற்றும் நட்சத்திரத் தொடர்புகள் வானத்தில் உண்மையான கோணங்கள். ராசிகள், வலிமை, ஆட்சி, எல்லைகள், பாகங்கள் மற்றும் நட்சத்திரங்கள் உண்மையான வானத்தில் வரையறுக்கப்படவில்லை.';
 
   @override
   String chartDegFrom(String deg, String name) {
-    return '$deg° from $name';
+    return '$deg° $name-லிருந்து';
   }
 
   @override
   String chartSignsList(String signs) {
-    return 'Signs: $signs';
+    return 'ராசிகள்: $signs';
   }
 
   @override
-  String get chartHousesOmitted => 'Omitted (Houseless)';
+  String get chartHousesOmitted => 'நீக்கப்பட்டது (வீடற்ற)';
 
   @override
-  String get chartMetaZodiac => 'Zodiac';
+  String get chartMetaZodiac => 'ராசி சக்கரம்';
 
   @override
-  String get chartMetaAyanamsa => 'Ayanamsa';
+  String get chartMetaAyanamsa => 'அயனಾಂசம்';
 
   @override
-  String get chartMetaObliquity => 'Obliquity';
+  String get chartMetaObliquity => 'சாய்வு';
 
   @override
   String get chartHouselessNote =>
-      'House cusps and local horizon angles (Ascendant, Midheaven) are omitted because exact birth time or geographic coordinates are unknown. Planetary longitudes reflect the uncertain window.';
+      'வீட்டு எல்லைகள் மற்றும் உள்ளூர் கிடைமட்ட கோணங்கள் (உதயலக்னம், மத்தியகிடைமட்டம்) தவிர்க்கப்பட்டன, ஏனெனில் துல்லியமான பிறப்பு நேரம் அல்லது புவியியல் ஆயத்தொலைவுகள் தெரியவில்லை. கிரக நீளங்கள் நிச்சயமற்ற காலavinை பிரதிபலிக்கின்றன.';
 
   @override
-  String get chartAngleAsc => 'Ascendant (ASC)';
+  String get chartAngleAsc => 'உதயலக்னம் (ASC)';
 
   @override
-  String get chartAngleMc => 'Midheaven (MC)';
+  String get chartAngleMc => 'மத்தியகிடைமட்டம் (MC)';
 
   @override
-  String get chartAngleDsc => 'Descendant (DSC)';
+  String get chartAngleDsc => 'அஸ்தலக்னம் (DSC)';
 
   @override
-  String get chartAngleIc => 'Imum Coeli (IC)';
+  String get chartAngleIc => 'இமும் கோலி (IC)';
 
   @override
-  String get chartMetaSect => 'Sect';
+  String get chartMetaSect => 'செக்ட்';
 
   @override
-  String get chartSectDay => 'Day';
+  String get chartSectDay => 'நாள்';
 
   @override
-  String get chartSectNight => 'Night';
+  String get chartSectNight => 'இரவு';
 
   @override
-  String get chartCardinalAngles => 'CARDINAL ANGLES';
+  String get chartCardinalAngles => 'கார்டினல் கோணங்கள்';
 
   @override
-  String get chartHouseCusps => 'HOUSE CUSPS';
+  String get chartHouseCusps => 'வீட்டு சிமிழ்கள்';
 
   @override
-  String get chartSiderealFingerprint => 'SIDEREAL REPRODUCIBILITY FINGERPRINT';
+  String get chartSiderealFingerprint => 'சidereal நகலெடுக்கக்கூடிய கைச்சினை';
 
   @override
-  String get chartObservatoryButton => 'OBSERVATORY';
+  String get chartObservatoryButton => 'வான்கோடிடலம்';
 
   @override
   String get chartLotsUnavailable =>
-      'Hermetic Lots unavailable (requires Sun & classical planets).';
+      'ஹெர்மெட்டிக் லோட்டுகள் கிடைக்கவில்லை (சூரியன் மற்றும் கிளாசிக்கல் கிரகங்கள் தேவை).';
 
   @override
   String chartLotOf(String name, String house) {
-    return 'Lot of $name (H$house)';
+    return '$name லோட் (H$house)';
   }
 
   @override
-  String get chartLotFortune => 'Fortune';
+  String get chartLotFortune => 'பொருள்';
 
   @override
-  String get chartLotSpirit => 'Spirit';
+  String get chartLotSpirit => 'ஆன்மா';
 
   @override
-  String get chartLotEros => 'Eros';
+  String get chartLotEros => 'ஈரோஸ்';
 
   @override
-  String get chartLotNecessity => 'Necessity';
+  String get chartLotNecessity => 'அவசியம்';
 
   @override
-  String get chartLotCourage => 'Courage';
+  String get chartLotCourage => 'தைரம்';
 
   @override
-  String get chartLotVictory => 'Victory';
+  String get chartLotVictory => 'வெற்றி';
 
   @override
-  String get chartLotNemesis => 'Nemesis';
+  String get chartLotNemesis => 'நெமசிஸ்';
 
   @override
   String get toolPlanSearchCityLabel =>
-      'Search city (changes elevation & skyline)';
+      'நகரத்தை தேடு (உயரம் மற்றும் வானவரையை மாற்றும்)';
 
   @override
-  String get toolPlanCase => 'Case';
+  String get toolPlanCase => 'கேஸ்';
 
   @override
   String toolPlanSuperimposedAnnounce(Object label) {
-    return '$label superimposed on the sky.';
+    return '$label வானத்தில் superimposed செய்யப்பட்டது.';
   }
 
   @override
   String toolPlanSkyOfAnnounce(Object label, Object moment) {
-    return 'Sky of $label, $moment.';
+    return '$label-ன் வானம், $moment.';
   }
 
   @override
-  String get toolPlanTitle => 'PLANETARIUM';
+  String get toolPlanTitle => 'பிளanetாரியம்';
 
   @override
-  String get toolPlanObserver => 'Observer';
+  String get toolPlanObserver => 'பார்வையாளர்';
 
   @override
-  String get toolPlanGeocentric => 'Geocentric Ephemeris';
+  String get toolPlanGeocentric => 'பூமிமையக் கிரகநிலை அட்டவணை';
 
   @override
   String toolPlanWindingTo(Object label) {
-    return 'Winding to $label';
+    return '$label-க்கு சுழல்கிறது';
   }
 
   @override
-  String get toolPlanTranslucentGround => 'Translucent Ground';
+  String get toolPlanTranslucentGround => 'பрозраக மண்';
 
   @override
-  String get toolPlanRaDecDome => 'RA/Dec Dome • Equator Horizontal';
+  String get toolPlanRaDecDome =>
+      'RA/Dec குப்போலம் • சமவெட்டுவircle கிடைமட்டமாக';
 
   @override
   String toolPlanOrreryPitch(Object deg) {
@@ -8229,254 +8344,255 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String toolPlanWindBackTo(Object label) {
-    return 'Wind back to $label';
+    return '$label-க்கு பின்னோக்கிச் செல்';
   }
 
   @override
   String toolPlanWindForwardTo(Object label) {
-    return 'Wind forward to $label';
+    return '$label-க்கு முன்னோக்கிச் செல்';
   }
 
   @override
-  String get toolPlanPause => 'Pause';
+  String get toolPlanPause => 'நிறுத்து';
 
   @override
-  String get toolPlanAnimate => 'Animate';
+  String get toolPlanAnimate => 'ஏனிமேஷன்';
 
   @override
-  String get toolPlanWind => 'Wind';
+  String get toolPlanWind => 'சுழல்';
 
   @override
   String toolPlanSuperimpose(Object label) {
-    return 'Superimpose $label';
+    return '$label-ஐ superimpose செய்';
   }
 
   @override
   String toolPlanFromCentre(Object offset) {
-    return '$offset from the centre moment';
+    return '$offset மைய நிமிடத்திலிருந்து';
   }
 
   @override
-  String get toolPlanChartsHeading => 'CHARTS IN THIS CASE';
+  String get toolPlanChartsHeading => 'இந்த கேஸில் உள்ள சார்த்துகள்';
 
   @override
-  String get toolPlanObserverHorizonLocation => 'Observer Horizon Location';
+  String get toolPlanObserverHorizonLocation => 'பார்வையாளர் கிடைமட்ட இடம்';
 
   @override
   String get toolPlanTypeACityNameEGDenverTokyoZermatt =>
-      'Type a city name (e.g. Denver, Tokyo, Zermatt)';
+      'ஒரு நகரத்தின் பெயரை தட்டச்சு செய்யவும் (உதாரணம்: Denver, Tokyo, Zermatt)';
 
   @override
   String get toolPlanTapToSetObserverHorizonLocation =>
-      'Tap to set Observer Horizon Location';
+      'பார்வையாளர் கிடைமட்ட இடத்தை அமைக்க தட்டவும்';
 
   @override
   String get toolPlanCastPlanetariumToWideDisplay =>
-      'Cast Planetarium to Wide Display';
+      'பிரதிபலிக்க வिस्तரিত திரையில்';
 
   @override
-  String get toolPlanChartsInThisCase => 'Charts in this case';
+  String get toolPlanChartsInThisCase => 'இந்த சಂದರ್ಭத்தில் வரைபடங்கள்';
 
   @override
-  String get toolPlanResetCameraView => 'Reset Camera View';
+  String get toolPlanResetCameraView => 'கேமரா காட்சியை மீட்டமை';
 
   @override
-  String get toolPlanNightSky => 'NIGHT SKY';
+  String get toolPlanNightSky => 'இரவுக் வானம்';
 
   @override
-  String get toolPlanSolarSystem => 'SOLAR SYSTEM';
+  String get toolPlanSolarSystem => 'சூரிய குடும்பம்';
 
   @override
-  String get toolPlanArCamera => 'AR CAMERA';
+  String get toolPlanArCamera => 'AR கேமரா';
 
   @override
-  String get toolPlanZenith => 'Zenith';
+  String get toolPlanZenith => 'மேல்நோக்கி';
 
   @override
-  String get toolPlanTop => 'Top';
+  String get toolPlanTop => 'மேல்';
 
   @override
-  String get toolPlanOblique => 'Oblique';
+  String get toolPlanOblique => 'சாய்வு';
 
   @override
-  String get toolPlanEdge => 'Edge';
+  String get toolPlanEdge => 'எல்லை';
 
   @override
-  String get toolPlanClickToInspect => 'Click to inspect';
+  String get toolPlanClickToInspect => 'சோதிக்க கிளிக் செய்யவும்';
 
   @override
-  String get toolPlanClearSelection => 'Clear selection';
+  String get toolPlanClearSelection => 'தேர்வை நீக்கு';
 
   @override
   String get toolPlanNoEarlierChartInThisCase =>
-      'No earlier chart in this case';
+      'இந்த சಂದರ್ಭத்தில் முந்தைய வரைபடம் இல்லை';
 
   @override
-  String get toolPlanWindTheSkyBackward => 'Wind the sky backward';
+  String get toolPlanWindTheSkyBackward => 'வானத்தை பின்புறமாக சுழற்று';
 
   @override
-  String get toolPlanNow => 'Now';
+  String get toolPlanNow => 'இப்போது';
 
   @override
-  String get toolPlanChartTime => 'Chart Time';
+  String get toolPlanChartTime => 'வரைபட நேரம்';
 
   @override
-  String get toolPlanNoLaterChartInThisCase => 'No later chart in this case';
+  String get toolPlanNoLaterChartInThisCase =>
+      'இந்த சಂದರ್ಭத்தில் பிந்தைய வரைபடம் இல்லை';
 
   @override
   String get toolPlanTranslucentGroundEnabledBelowHorizonPlanetsA =>
-      'Translucent ground enabled. Below-horizon planets are visible underfoot.';
+      'பரிமள மண் இயக்கப்பட்டது. கீழ்நோக்கி கிரகங்கள் கால் கீழே தெரியும்.';
 
   @override
   String get toolPlanOpaqueDarkSkyHorizonRestored =>
-      'Opaque dark-sky horizon restored.';
+      'இரைசிய இருள் வான எல்லை மீட்டமைக்கப்பட்டது.';
 
   @override
-  String get toolPlanConstellations => 'Constellations';
+  String get toolPlanConstellations => 'நಕ್ಷத்திரக் கூட்டங்கள்';
 
   @override
-  String get toolPlanStarLabels => 'Star Labels';
+  String get toolPlanStarLabels => 'நಕ್ಷத்திர பெயர்கள்';
 
   @override
-  String get toolPlanEcliptic => 'Ecliptic';
+  String get toolPlanEcliptic => 'சூரிய வட்டம்';
 
   @override
-  String get toolPlanEquator => 'Equator';
+  String get toolPlanEquator => 'சமவெட்டுரு';
 
   @override
-  String get toolPlanHorizon => 'Horizon';
+  String get toolPlanHorizon => 'வான எல்லை';
 
   @override
-  String get toolPlanHouses => 'Houses';
+  String get toolPlanHouses => 'வீடுகள்';
 
   @override
-  String get toolPlanDarkSky => 'Dark Sky';
+  String get toolPlanDarkSky => 'இரைசிய வானம்';
 
   @override
-  String get toolPlanAnglesVertex => 'Angles & Vertex';
+  String get toolPlanAnglesVertex => 'கோணங்கள் & Vertex';
 
   @override
-  String get toolPlanLots => 'Lots';
+  String get toolPlanLots => 'லாட்டுகள்';
 
   @override
-  String get toolPlanAtlasFigures => 'Atlas Figures';
+  String get toolPlanAtlasFigures => 'அட்லஸ் உருவங்கள்';
 
   @override
-  String get toolPlanSignFigures => 'Sign Figures';
+  String get toolPlanSignFigures => 'ராசி உருவங்கள்';
 
   @override
-  String get toolPlanNakshatras => 'Nakshatras';
+  String get toolPlanNakshatras => 'நக்ஷத்திரங்கள்';
 
   @override
-  String get toolPlanOrbits => 'Orbits';
+  String get toolPlanOrbits => 'வட்டங்கள்';
 
   @override
-  String get toolPlanZodiacSightline => 'Zodiac Sightline';
+  String get toolPlanZodiacSightline => 'ஜோடிக் பார்வை கோடு';
 
   @override
-  String get toolPlanScrubWindow => 'Scrub window';
+  String get toolPlanScrubWindow => 'ஸ்க்ரப் விண்டோ';
 
   @override
   String get toolPlanSuperimposeThisChartOnTheSky =>
-      'Superimpose this chart on the sky';
+      'இந்த வரைபடத்தை வானத்தின் மீது ஒருங்கிடு';
 
   @override
-  String get shellAllTraditionsShown => 'All traditions shown';
+  String get shellAllTraditionsShown => 'அனைத்து மரபுகளும் காட்டப்பட்டன';
 
   @override
   String shellLensesActive(int count) {
-    return '$count tradition lenses active';
+    return '$count மரபு லென்ஸ் செயல்பாட்டில் உள்ளன';
   }
 
   @override
-  String get shellToolsEphemerisHeader => 'EPHEMERIS & SKY TOOLS';
+  String get shellToolsEphemerisHeader => 'ஜாதக பஞ்சாங்கம் & வானக் கருவிகள்';
 
   @override
-  String get shellToolHereNow => 'Here & Now Sky Chart';
+  String get shellToolHereNow => 'இங்கு & இப்போது வான வரைபடம்';
 
   @override
   String get shellToolHereNowSub =>
-      'Open real-time sky ephemeris with Timeline Scrubber';
+      'நேரடி வான ஜாதக பஞ்சாங்கத்தை தைம் ஸ்க்ரபருடன் திறக்கு';
 
   @override
   String get shellToolPlanetariumSub =>
-      'Sky positions, altitude/azimuth & NASA body cards';
+      'வானநிலை, உயரம்/அசைமுத்து & NASA உடல் அட்டவணைகள்';
 
   @override
   String get shellToolTimelineSub =>
-      'Scrub arbitrary time spans with transit activity spikes';
+      'எந்த காலத்தையும் ஸ்க்ரப் செய்யவும், சഞ്ചார செயல்பாட்டு உச்சங்களுடன்';
 
   @override
-  String get shellToolPatterns => 'Aspect & Pattern Search';
+  String get shellToolPatterns => 'அம்சம் மற்றும் வடிவ தேடல்';
 
   @override
   String get shellToolPatternsSub =>
-      'Find exact synods, retrogrades & harmonic aspects';
+      'சரிவிகிரகங்கள், பிரதிவலிப்பு மற்றும் ஹார்மோனிக் அம்சங்களைக் கண்டறியவும்';
 
   @override
-  String get shellToolSidereal => 'Sidereal Observatory';
+  String get shellToolSidereal => 'சidereal வானாலயம்';
 
   @override
   String get shellToolSiderealSub =>
-      'Precession, ayanamsha models & fixed star alignment';
+      'ப்ரெசெஷன், அயனಾಂச மாதிரிகள் மற்றும் நிலையான நட்சத்திர சீரமைப்பு';
 
   @override
   String get shellToolObservatory =>
-      'Advanced Observatory Hub (Jyotish & Tropical)';
+      'மேம்பட்ட வானாலய மையம் (ஜோதிட & ட்ரோபிகல்)';
 
   @override
   String get shellToolObservatorySub =>
-      'Shodashavarga D1–D150, Shadbala, Ashtakavarga, Jaimini, KP, Almuten & Query Lab';
+      'ஷோடஷவர்கா D1–D150, ஷட்பாலா, அஷ்டகவர்கா, ஜைமினி, KP, ஆல்மூட்டன் மற்றும் கேள்வி ஆய்வகம்';
 
   @override
-  String get shellToolCreateShare => 'Create & Share';
+  String get shellToolCreateShare => 'ஒரு மற்றும் பகிர்';
 
   @override
   String get shellToolCreateShareSub =>
-      'Sticker Studio, scripted chart videos, carousels & share defaults';
+      'ஸ்டிக்கர் ஸ்டூடியோ, ஸ்கிரிப்டட் சார்ட் வீடியோக்கள், கேரூசெல்கள் மற்றும் பகிர்வு இயல்புகள்';
 
   @override
-  String get shellToolWidgets => 'OS Widgets & Custom Studio';
+  String get shellToolWidgets => 'OS விஜெட் மற்றும் கஸ்டம் ஸ்டூடியோ';
 
   @override
   String get shellToolWidgetsSub =>
-      'Vedic & Tropical widgets, custom slots, PowerGlove & PNG cards';
+      'வீதிக் & ட்ரோபிகல் விஜெட், கஸ்டம் ஸ்லாட்டுகள், பவர்க்ளவ் & PNG கார்டுகள்';
 
   @override
-  String get shellToolCircles => 'Circles';
+  String get shellToolCircles => 'வட்டங்கள்';
 
   @override
   String get shellToolCirclesSub =>
-      'The people closest to you, and how your charts cross';
+      'உங்களுக்கு மிகவும் நெருக்கமானவர்கள், மற்றும் உங்கள் சார்ட்கள் எவ்வாறு சந்திக்கின்றன';
 
   @override
-  String get shellToolMultiWheel => 'Multi-Wheel Workspace';
+  String get shellToolMultiWheel => 'மல்டி-வீல் பணி இடம்';
 
   @override
   String get shellToolMultiWheelSub =>
-      'Up to six wheels on one shared timeline';
+      'ஒரு பகிரப்பட்ட காலவரிசையில் ஆறு வீல்கள் வரை';
 
   @override
-  String get shellToolYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get shellToolYearEphemeris => 'ஆண்டு எபெமரிஸ் (கடைசி வழி)';
 
   @override
   String get shellToolYearEphemerisSub =>
-      'Fallback table when exact birth time is unavailable';
+      'சரிவிகிரக நேரம் கிடைக்காதபோது மாற்று அட்டவணை';
 
   @override
-  String get shellToolLanSync => 'LAN Sync & Unlimited Device Pairing';
+  String get shellToolLanSync => 'LAN சிங்க் மற்றும் வரையற்ற சாதன இணைப்பு';
 
   @override
   String shellToolLanServing(int count) {
-    return 'Serving • $count paired';
+    return 'சேவையிடுகிறது • $count இணைக்கப்பட்டது';
   }
 
   @override
   String get shellToolLanSyncSub =>
-      'Pair unlimited PARABOLA devices over local WebSocket';
+      'உள்ளூர் WebSocket மூலம் வரையற்ற PARABOLA சாதனங்களை இணைக்கவும்';
 
   @override
-  String get shellToolsKnowledgeHeader => 'KNOWLEDGE & PERSONALIZATION';
+  String get shellToolsKnowledgeHeader => 'அறிவு மற்றும் தனிப்பயனாக்கம்';
 
   @override
   String get shellToolContributeSub =>
@@ -8491,8 +8607,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get shellToolIntentBus => 'Aphelion System Intent Bus';
 
   @override
-  String get shellToolIntentBusSub =>
-      'Execute CLI / daemon intent commands directly';
+  String get shellToolIntentBusSub => 'CLI / daemon intent commands directly';
 
   @override
   String get shellToolPowerGlove => 'PARABOLA PowerGlove Studio';
@@ -8540,526 +8655,538 @@ class AppLocalizationsTa extends AppLocalizations {
       'Translucent iOS BackdropFilter blur behind the chart wheel.';
 
   @override
-  String get setApWallpaperControls => 'Wallpaper, Photo & Blur Controls';
+  String get setApWallpaperControls =>
+      'வால்பேப்பர், புகைப்படம் மற்றும் மங்கலக் கட்டுப்பாடுகள்';
 
   @override
-  String get setApGlyphs => 'Planet Glyphs & Colors';
+  String get setApGlyphs => 'கிரகக் குறியீடுகள் மற்றும் நிறங்கள்';
 
   @override
-  String get setApGlyphsDefault => 'Theme symbols • Dynamic Sun & Moon on';
+  String get setApGlyphsDefault =>
+      'தீம் குறியீடுகள் • இயற்கை சூரியன் மற்றும் சந்திரன் இயல்பாக உள்ளது';
 
   @override
-  String get setApLensesHeader => 'KNOWLEDGEBASE TRADITION LENSES';
+  String get setApLensesHeader => 'அறிவகumpf பார்வை மரபுகள்';
 
   @override
-  String get setApLenses => 'Active Tradition Lenses';
+  String get setApLenses => 'செயல்பட்ட பார்வை மரபுகள்';
 
   @override
-  String get setApLensesAll => 'Showing all traditions & terms';
+  String get setApLensesAll =>
+      'அனைத்து மரபுகள் மற்றும் சொற்களும் காட்டப்படுகின்றன';
 
   @override
-  String get setApTypeface => 'Typeface';
+  String get setApTypeface => 'எழுத்துரு';
 
   @override
-  String get setApSystem => 'System';
+  String get setApSystem => 'முறை';
 
   @override
-  String get setApColorblindSafe => 'Colorblind Safe';
+  String get setApColorblindSafe => 'நிறக் குறைபாட்டுக்கு பாதுகாப்பானது';
 
   @override
-  String get setApAspectDash => 'Aspect Dash Geometry';
+  String get setApAspectDash => 'கோணக் கீல்க் வடிவியல்';
 
   @override
-  String get setApDashPatterns => 'Geometric Aspect Line Patterns';
+  String get setApDashPatterns => 'வடிவியல் கோணக் கோட்டு வடிவங்கள்';
 
   @override
   String get setApDashPatternsSub =>
-      'Draws solid, dashed, dotted & dot-dash geometry on aspect chords so color is never the sole indicator.';
+      'கோணக் கீல்களில் திடமான, கீல்க், புள்ளி மற்றும் புள்ளி-கீல்க் வடிவங்களை வரைகிறது, இதனால் நிறம் மட்டுமே குறிக்கோளாக இருக்காது.';
 
   @override
-  String get setApDashOn => 'Geometric aspect dash patterns enabled';
+  String get setApDashOn => 'வடிவியல் கோணக் கீல்க் வடிவங்கள் இயக்கப்பட்டுள்ளன';
 
   @override
   String get setApDashDefault =>
-      'Geometric aspect dash patterns set to theme default';
+      'வடிவியல் கோணக் கீல்க் வடிவங்கள் தீம் இயல்பாக அமைக்கப்பட்டுள்ளது';
 
   @override
-  String get setApSelectTheme => 'SELECT THEME';
+  String get setApSelectTheme => 'தீமைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get setApBadgeDefault => 'DEFAULT';
+  String get setApBadgeDefault => 'இயல்பானது';
 
   @override
-  String get setApBadgeLiquid => 'LIQUID GLASS';
+  String get setApBadgeLiquid => 'திரவ கண்ணாடி';
 
   @override
-  String get setApBadgeFrosted => 'FROSTED GLASS';
+  String get setApBadgeFrosted => 'மங்கலான கண்ணாடி';
 
   @override
-  String get setApBadgeTerminal => 'TERMINAL';
+  String get setApBadgeTerminal => 'முனையம்';
 
   @override
-  String get setApBadgeColorblind => 'COLORBLIND';
+  String get setApBadgeColorblind => 'நிறக் குறைபாடு';
 
   @override
-  String get setApBadgeCustom => 'CUSTOM';
+  String get setApBadgeCustom => 'சுயவிருப்பம்';
 
   @override
-  String get setApDeleteThemeTitle => 'Delete Custom Theme?';
+  String get setApDeleteThemeTitle => 'சுயவிருப்பத் தீமை நீக்கப்படுமா?';
 
   @override
-  String get setApDeleteTheme => 'Delete Theme';
+  String get setApDeleteTheme => 'தீமை நீக்கு';
 
   @override
-  String get setApDuplicate => 'Duplicate Active Theme Into Custom Studio';
+  String get setApDuplicate =>
+      'செயல்பட்ட தீமை சுயவிருப்ப ஸ்டுடியோவுக்கு நகலெடுக்கவும்';
 
   @override
   String get setApBackup =>
-      'Backup & Cloud Sync (Manual File / iCloud / Drive)';
+      'பேக்அப் மற்றும் கிளவுட் சிங்க் (கೈமுறை கோப்பு / iCloud / Drive)';
 
   @override
-  String get setApContrastAudit => 'LIVE WCAG 2.1 CONTRAST AUDIT';
+  String get setApContrastAudit => 'உயிர் WCAG 2.1 ஒருமைப்பாடு தணிப்பு';
 
   @override
-  String get setApAaaPass => 'AAA PASS';
+  String get setApAaaPass => 'AAA தேர்ச்சி';
 
   @override
-  String get setApAaPass => 'AA PASS';
+  String get setApAaPass => 'AA தேர்ச்சி';
 
   @override
-  String get setApCheckContrast => 'CHECK CONTRAST';
+  String get setApCheckContrast => 'ஒருமைப்பாடு சரிபார்க்கவும்';
 
   @override
-  String get setApThemeName => 'Theme Display Name';
+  String get setApThemeName => 'தீம் প্রদর্শন பெயர்';
 
   @override
-  String get setApThemeSlug => 'Theme ID Slug';
+  String get setApThemeSlug => 'தீம் ஐடி ஸ்லக்';
 
   @override
-  String get setApThemeSlugHint => 'e.g. midnight_amber';
+  String get setApThemeSlugHint => 'உதா. midnight_amber';
 
   @override
-  String get setApDarkMode => 'Dark Brightness Mode';
+  String get setApDarkMode => 'இரவு ஒளி முறை';
 
   @override
-  String get setApColorblindDash => 'Colorblind Safe & Aspect Dash Geometry';
+  String get setApColorblindDash =>
+      'நிறக் குறைபாட்டுக்கு பாதுகாப்பானது மற்றும் கோணக் கீல்க் வடிவியல்';
 
   @override
-  String get setApSurfaceStyle => 'Surface Material Style';
+  String get setApSurfaceStyle => 'மேற்பரப்பு பொருள் பாணி';
 
   @override
-  String get setApSurfApple => 'Apple Frosted';
+  String get setApSurfApple => 'ஆப்பிள் மங்கலானது';
 
   @override
-  String get setApSurfLiquid => 'Liquid Glass (Specular)';
+  String get setApSurfLiquid => 'திரவ கண்ணாடி (சுருக்கம்)';
 
   @override
-  String get setApSurfHeavy => 'Frosted Glass (Heavy)';
+  String get setApSurfHeavy => 'மங்கலான கண்ணாடி (அதிக)';
 
   @override
-  String get setApSurfTerminal => 'Terminal / Matrix';
+  String get setApSurfTerminal => 'முனையம் / மேட்ரிக்ஸ்';
 
   @override
-  String get setApSurfClassic => 'Classic Observatory';
+  String get setApSurfClassic => 'கிளாசிக் வானியல் மையம்';
 
   @override
-  String get setApSurfFlat => 'Flat High Contrast';
+  String get setApSurfFlat => 'சமமான உயர் மாறுபாடு';
 
   @override
-  String get setApColBackground => 'Background';
+  String get setApColBackground => 'பின்புலம்';
 
   @override
-  String get setApColSurface => 'Card Surface';
+  String get setApColSurface => 'கார்டு மேற்பரப்பு';
 
   @override
-  String get setApColHighlight => 'Highlight Surface';
+  String get setApColHighlight => 'உரக்கட்டி மேற்பரப்பு';
 
   @override
-  String get setApColPrimary => 'Primary Accent';
+  String get setApColPrimary => 'முதன்மை வண்ணம்';
 
   @override
-  String get setApColSecondary => 'Secondary Accent';
+  String get setApColSecondary => 'இரண்டாம் நிலை வண்ணம்';
 
   @override
-  String get setApColText => 'Body Text';
+  String get setApColText => 'உரை';
 
   @override
-  String get setApColMuted => 'Muted Text';
+  String get setApColMuted => 'மந்த உரை';
 
   @override
-  String get setApColFire => 'Fire Element';
+  String get setApColFire => 'தெக்னு தத்துவம்';
 
   @override
-  String get setApColWater => 'Water Element';
+  String get setApColWater => 'நீர் தத்துவம்';
 
   @override
-  String get setApSaveActivate => 'Save & Activate Custom Theme';
+  String get setApSaveActivate =>
+      'சேமித்து தனிப்பயனாக்கப்பட்ட கருப்பையை செயல்படுத்து';
 
   @override
-  String get setApCopiedJson => 'Copied custom theme JSON';
+  String get setApCopiedJson => 'தனிப்பயனாக்கப்பட்ட JSON நகலெடுக்கப்பட்டது';
 
   @override
-  String get setApExportJson => 'Export JSON';
+  String get setApExportJson => 'JSON ஏற்றுமதி';
 
   @override
-  String get setApDisplayReading => 'DISPLAY & READING';
+  String get setApDisplayReading => 'காட்சி மற்றும் வாசிப்பு';
 
   @override
   String get setApDisplayReadingSub =>
-      'Saved on this device. These add to your phone\'s own text and display size settings.';
+      'இந்த சாதனத்தில் சேமிக்கப்பட்டுள்ளது. இது உங்கள் போனின் சொந்த உரை மற்றும் காட்சி அளவு அமைப்புகளுடன் சேர்க்கப்படும்.';
 
   @override
-  String get setApHighVis => 'High visibility';
+  String get setApHighVis => 'உயர் தெரிவுத்திறன்';
 
   @override
   String get setApHighVisSub =>
-      'Solid surfaces instead of glass, stronger text and borders, bigger icons and tap targets, and line patterns on aspects.';
+      'கண்ணாடி பதிவுக்கு பதிலாக திடமான மேற்பரப்புகள், வலுவான உரை மற்றும் எல்லைகள், பெரிய ஐகான்கள் மற்றும் தட்டுதல் இலக்குகள், மற்றும் அம்சங்களில் கோடு மாதிரிகள்.';
 
   @override
   String get setApSystemContrastOn =>
-      'System (on: phone asks for more contrast)';
+      'மேலோட்டம் (இயக்கு: போன் அதிக மாறுபாட்டைக் கேட்கிறது)';
 
   @override
-  String get setApSystemContrast => 'System (follows phone contrast)';
+  String get setApSystemContrast =>
+      'மேலோட்டம் (போன் மாறுபாட்டைப் பின்பற்றுகிறது)';
 
   @override
-  String get setApOn => 'On';
+  String get setApOn => 'இருக்க';
 
   @override
-  String get setApOff => 'Off';
+  String get setApOff => 'நீக்க';
 
   @override
-  String get setApIntelMono => 'Intel One Mono typeface';
+  String get setApIntelMono => 'இன்டெல் ஒன் மோனோ எழுத்துரு';
 
   @override
   String get setApIntelMonoSub =>
-      'Monospaced letters with very distinct shapes: Il1 O0 rn m';
+      'மிகவும் தனித்துவமான வடிவங்களைக் கொண்ட ஒரே இடைவெளி எழுத்துக்கள்: Il1 O0 rn m';
 
   @override
   String get setApDisplaySizeSub =>
-      'Enlarges everything: icons, buttons, spacing and text.';
+      'அனைத்தையும் பெருக்கிறது: ஐகான்கள், பொத்தான்கள், இடைவெளி மற்றும் உரை.';
 
   @override
-  String get setApClock => 'Clock';
+  String get setApClock => 'மணி';
 
   @override
-  String get setApClockPhone => 'Phone setting';
+  String get setApClockPhone => 'போன் அமைப்பு';
 
   @override
-  String get setApClock12 => '12-hour (6:12 PM)';
+  String get setApClock12 => '12-மணி (6:12 PM)';
 
   @override
-  String get setApClock24 => '24-hour (18:12)';
+  String get setApClock24 => '24-மணி (18:12)';
 
   @override
-  String get setApResetDisplay => 'Reset display & reading';
+  String get setApResetDisplay => 'காட்சி மற்றும் வாசிப்பை மீட்டமைச்சு';
 
   @override
-  String get setApBlindHeader => 'BLIND & SCREEN-READER ASTROLOGY';
+  String get setApBlindHeader => 'குரல் மற்றும் திரை வாசகி ஜோதிடம்';
 
   @override
   String get setApBlindIntro =>
-      'Spoken narration converts zodiac/planet symbols (☉ ♄ △ ℞) and degrees into natural speech, maps chart wheels onto a 12-hour analog clock (9 o\'clock = Ascendant), and exposes live planetarium targets to VoiceOver, TalkBack, Orca & NVDA.';
+      'பேசும் வரிவடிவம் ராசி/கிரக குறியீடுகள் (☉ ♄ △ ℞) மற்றும் டிகிரிகளை இயல்பான பேச்சாக மாற்றுகிறது, சக்கர வரைபடங்களை 12-மணி பகல் மணி கடிகாரமாக வரைபடம் செய்கிறது (9 மணி = லக்னம்), மற்றும் வாழ் கிரகவான இலக்குகளை VoiceOver, TalkBack, Orca & NVDA-வுக்கு வெளிப்படுத்துகிறது.';
 
   @override
-  String get setApReaderMode => 'Screen Reader Astrology Mode';
+  String get setApReaderMode => 'திரை வாசகி ஜோதிட முறை';
 
   @override
   String get setApReaderModeSub =>
-      'Enables full semantic trees on charts, wheels, globes & planetarium domes.';
+      'வரைபடங்கள், சக்கரங்கள், கோள்கள் மற்றும் கிரகவான குப்போலங்களில் முழு பொருள் மரங்களை செயல்படுத்துகிறது.';
 
   @override
-  String get setApReaderModeOn => 'Screen reader astrology mode enabled.';
+  String get setApReaderModeOn => 'திரை வாசகி ஜோதிட முறை செயல்படுத்தப்பட்டது.';
 
   @override
-  String get setApReaderModeOff => 'Screen reader astrology mode disabled.';
+  String get setApReaderModeOff => 'திரை வாசகி ஜோதிட முறை நீக்கப்பட்டது.';
 
   @override
-  String get setApClockFace => '12-Hour Clock-Face Wheel Orientation';
+  String get setApClockFace => '12-மணி கடிகார முகப்பு சக்கர திசை';
 
   @override
   String get setApClockFaceSub =>
-      'Speaks wheel position as clock hours (9 o\'clock rising, 12 o\'clock meridian).';
+      'சக்கர நிலையை கடிகார மணிகளாக பேசுகிறது (9 மணி எழுந்திருக்கும், 12 மணி மத்திய வட்டம்).';
 
   @override
-  String get setApAnnounceWinding => 'Announce Time Winding & Planet Changes';
+  String get setApAnnounceWinding =>
+      'நேர சுழற்சி மற்றும் கிரக மாற்றங்களை அறிவித்தல்';
 
   @override
-  String get setApHoverTooltips => 'Wheel Hover Tooltips';
+  String get setApHoverTooltips => 'சக்கர ஹோவர் தூண்டல் குறிப்புகள்';
 
   @override
   String get setApHoverTooltipsSub =>
-      'Show planet, sign and decan notes when you point at or tap the wheel. Turn off for a clean chart.';
+      'சக்கரத்தை நீங்கள் காட்டும்போதோ அல்லது தட்டும்போதோ கிரகம், ராசி மற்றும் பக்ஷம் குறிப்புகளைக் காட்டவும். சுத்தமான வரைபடத்திற்கு Away செய்யவும்.';
 
   @override
-  String get setApReduceMotion => 'Reduce Motion Animations';
+  String get setApReduceMotion => 'கடைசி அசைவுகளைக் குறைக்க';
 
   @override
-  String get setApVerbosity => 'Spoken Narration Verbosity';
+  String get setApVerbosity => 'பேசும் விவரிப்பு அளவு';
 
   @override
-  String get setApConcise => 'Concise';
+  String get setApConcise => 'சுருக்கமானது';
 
   @override
-  String get setApStandard => 'Standard';
+  String get setApStandard => 'நிலையானது';
 
   @override
-  String get setApDetailed => 'Detailed';
+  String get setApDetailed => 'வिस्तரமானது';
 
   @override
   String get setApTestAnnouncementText =>
       'PARABOLA Screen Reader test: Sun at 10 degrees 28 minutes Capricorn, in the 10th House, at 12 o\'clock on the wheel.';
 
   @override
-  String get setApTestSent => 'Sent test screen-reader announcement';
+  String get setApTestSent => 'சோதனை திரை வாசிப்பு அறிவிப்பு அனுப்பப்பட்டது';
 
   @override
-  String get setApTestAnnouncement => 'Test Screen Reader Announcement';
+  String get setApTestAnnouncement => 'சோதனை திரை வாசிப்பு அறிவிப்பு';
 
   @override
-  String get setApDevOptions => 'Developer Options';
+  String get setApDevOptions => 'மேம்படுத்துநர் விருப்பங்கள்';
 
   @override
   String get setApDevIntro =>
-      'Developer tools are hidden by default to keep everyday charts uncluttered. Enable Developer Options to inspect the Aphelion Daemon IPC console, intent bus logs, and sidereal benchmarks.';
+      'மேம்படுத்துநர் கருவிகள் இயல்பாக மறைக்கப்பட்டுள்ளன, அன்றாட வரைபடங்கள் சுருக்கமின்றி இருக்க வேண்டும். மேம்படுத்துநர் விருப்பங்களை இயக்கி, Aphelion Daemon IPC கன்சோல், intent bus பதிவுகள் மற்றும் சidereal அளவுகோல்களை ஆய்வு செய்யவும்.';
 
   @override
   String get setApDevOptionsSub =>
-      'Show System Diagnostics, Aphelion Intent Console, and advanced debug tools.';
+      'சistem تشخیص, Aphelion Intent Console மற்றும் மேம்பட்ட தவறு சோதனை கருவிகளைக் காட்டு.';
 
   @override
-  String get setApDiagnostics => 'DIAGNOSTICS & BENCHMARKS';
+  String get setApDiagnostics => 'சistem تشخیص மற்றும் அளவுகோல்கள்';
 
   @override
-  String get setApOpenDiagnostics => 'Open System Diagnostics & Intent Bus';
+  String get setApOpenDiagnostics =>
+      'சistem تشخیص மற்றும் Intent Bus திறக்கவும்';
 
   @override
-  String get setApOpenStudio => 'Open PARABOLA PowerGlove Studio';
+  String get setApOpenStudio => 'PARABOLA PowerGlove Studio திறக்கவும்';
 
   @override
-  String get setApOpenGuide => 'Open PARABOLA PowerGlove Language Guide';
+  String get setApOpenGuide => 'PARABOLA PowerGlove மொழி வழிகாட்டி திறக்கவும்';
 
   @override
-  String get setApOpenSidereal => 'Open Sidereal Diagnostics & Benchmarks';
+  String get setApOpenSidereal =>
+      'சidereal تشخیص மற்றும் அளவுகோல்கள் திறக்கவும்';
 
   @override
-  String get setApTabsHeader => 'BROWSER TABS & DESKTOP WINDOWS';
+  String get setApTabsHeader =>
+      'இணையதளத் தாவல்கள் மற்றும் டெஸ்க்‌டாப் ஜன்னல்கள்';
 
   @override
-  String get setApMultiTab => 'Multi-Tab Browser Mode';
+  String get setApMultiTab => 'பல தாவல் இணையதள முறை';
 
   @override
   String get setApMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs with Split View & epoch sync.';
+      'வரைபடங்கள், வழக்குகள் மற்றும் கருவிகளை பிரிக்கப்பட்ட காட்சி மற்றும் epoch ஒத்திசைவுடன் இணையான தாவல்களில் திறக்கவும்.';
 
   @override
-  String get setApMultiWindow => 'Multiple Desktop Windows';
+  String get setApMultiWindow => 'பல டெஸ்க்‌டாப் ஜன்னல்கள்';
 
   @override
   String get setApMultiWindowSub =>
-      'Allow popping tabs, charts, and cases into independent desktop OS windows.';
+      'தாவல்கள், வரைபடங்கள் மற்றும் வழக்குகளை சுயாதீன டெஸ்க்‌டாப் OS ஜன்னல்களில் திறக்க அனுமதி அளிக்கவும்.';
 
   @override
-  String get setApLocationHeader => 'LOCATION & TIMEZONE';
+  String get setApLocationHeader => 'இடம் மற்றும் நேர மண்டலம்';
 
   @override
-  String get setApCurrentLocation => 'Current Location';
+  String get setApCurrentLocation => 'தற்போதைய இடம்';
 
   @override
-  String get setApLocationUnavailable => 'Location not available';
+  String get setApLocationUnavailable => 'இடம் கிடைக்கவில்லை';
 
   @override
   String get setApDetectFailed =>
-      'Could not detect location. Try setting it manually below.';
+      'இடத்தை கண்டறிய முடியவில்லை. கீழே கைமுறையாக அமைக்க முயற்சிக்கவும்.';
 
   @override
-  String get setApResetLocationTitle => 'Reset Location to Auto-Detect?';
+  String get setApResetLocationTitle => 'இடத்தை தானாகக் கண்டறிய மீட்டரிடுக?';
 
   @override
-  String get setApResetAuto => 'Reset to Auto-Detect';
+  String get setApResetAuto => 'தானாகக் கண்டறிய மீட்டரிடு';
 
   @override
-  String get setApEditManual => 'Edit Manual Location';
+  String get setApEditManual => 'கைமுறை இடத்தை திருத்தவும்';
 
   @override
-  String get setApSetManual => 'Set Manual Location';
+  String get setApSetManual => 'கைமுறை இடத்தை அமைக்கவும்';
 
   @override
-  String get setApLocName => 'Location Name (e.g. Brooklyn, NY)';
+  String get setApLocName => 'இடத்தின் பெயர் (உதாரணம்: Brooklyn, NY)';
 
   @override
-  String get setApLatitude => 'Latitude';
+  String get setApLatitude => 'அக்சான்சு';
 
   @override
-  String get setApLongitude => 'Longitude';
+  String get setApLongitude => 'ரேகான்சு';
 
   @override
-  String get setApTimezone => 'Timezone (e.g. America/New_York)';
+  String get setApTimezone => 'நேர மண்டலம் (உதாரணம்: America/New_York)';
 
   @override
-  String get setApErrName => 'Please enter a location name.';
+  String get setApErrName => 'இடத்தின் பெயரை உள்ளிடவும்.';
 
   @override
-  String get setApErrLat => 'Enter a valid latitude (-90 to 90).';
+  String get setApErrLat => 'சரிவான அக்சான்சை உள்ளிடவும் (-90 முதல் 90 வரை).';
 
   @override
-  String get setApErrLon => 'Enter a valid longitude (-180 to 180).';
+  String get setApErrLon => 'சரிவான ரேகான்சை உள்ளிடவும் (-180 முதல் 180 வரை).';
 
   @override
-  String get setApErrTz => 'Please enter a timezone.';
+  String get setApErrTz => 'நேர மண்டலத்தை உள்ளிடவும்.';
 
   @override
-  String get setApManualSaved => 'Manual location saved.';
+  String get setApManualSaved => 'கைமுறை இடம் சேமிக்கப்பட்டது.';
 
   @override
   String get setApHex => 'Hex (#RRGGBB)';
 
   @override
   String toolSidComparisonError(Object error) {
-    return 'Comparison error: $error';
+    return 'ஒப்பிடல் பிழை: $error';
   }
 
   @override
-  String get toolSidBody => 'Body';
+  String get toolSidBody => 'உடல்';
 
   @override
   String toolSidOps(Object count) {
-    return '$count ops';
+    return '$count செயல்பாடுகள்';
   }
 
   @override
-  String get toolSidSiderealObservatory => 'SIDEREAL OBSERVATORY';
+  String get toolSidSiderealObservatory => 'நட்சத்திர வானாலயம்';
 
   @override
-  String get toolSidReload => 'Reload';
+  String get toolSidReload => 'மீட்ட�்ச்செலுத்து';
 
   @override
-  String get toolSidCompare => 'Compare';
+  String get toolSidCompare => 'ஒப்பிடு';
 
   @override
-  String get toolSidDrift => 'Drift';
+  String get toolSidDrift => 'சரிவு';
 
   @override
-  String get toolSidDiagnostics => 'Diagnostics';
+  String get toolSidDiagnostics => 'நோயறிதல்';
 
   @override
-  String get toolSidBenchmarks => 'Benchmarks';
+  String get toolSidBenchmarks => 'மீள்பரிசோதனை';
 
   @override
-  String get toolSidComparedConfigurations => 'COMPARED CONFIGURATIONS';
+  String get toolSidComparedConfigurations => 'ஒப்பிடப்பட்ட அமைப்புகள்';
 
   @override
   String get toolSidNativeLibparabolaSoNotLoadedShowingPreviewSa =>
-      'Native libparabola.so not loaded — showing preview sample coordinates.';
+      'Native libparabola.so ஏற்றப்படவில்லை — முன்னோட்ட மாதிரி ஆயத்தொடர்புகள் காட்டப்படுகின்றன.';
 
   @override
-  String get toolSidEpochSweepHorizon => 'EPOCH SWEEP HORIZON';
+  String get toolSidEpochSweepHorizon => 'கால swept வட்டாரம்';
 
   @override
-  String get toolSidModern18002200 => 'Modern (1800–2200)';
+  String get toolSidModern18002200 => 'நவீன (1800–2200)';
 
   @override
-  String get toolSidHistorical10002500 => 'Historical (-1000–2500)';
+  String get toolSidHistorical10002500 => 'வரலாற்று (-1000–2500)';
 
   @override
-  String get toolSidDeepTime50005000 => 'Deep Time (-5000–5000)';
+  String get toolSidDeepTime50005000 => 'ஆழ்காலம் (-5000–5000)';
 
   @override
-  String get toolSidNoDriftSeriesLoaded => 'No drift series loaded.';
+  String get toolSidNoDriftSeriesLoaded => 'சரிவு வரிசை ஏற்றப்படவில்லை.';
 
   @override
   String get toolSidAyanamshaProgressionPrecessionalDivergence =>
-      'AYANAMSHA PROGRESSION & PRECESSIONAL DIVERGENCE';
+      'அயனಾಂச முன்னேற்றம் & ப்ரெசெஷனல் பிரிவுபாடு';
 
   @override
-  String get toolSidReproducibilityFingerprint => 'REPRODUCIBILITY FINGERPRINT';
+  String get toolSidReproducibilityFingerprint =>
+      'மீள்புரிவுத்திறன் கைச்ச்சுவடு';
 
   @override
-  String get toolSidCopyFingerprint => 'Copy Fingerprint';
+  String get toolSidCopyFingerprint => 'கைச்ச்சுவட்டை நகல் எடு';
 
   @override
-  String get toolSidFingerprintCopied => 'Fingerprint copied';
+  String get toolSidFingerprintCopied => 'கைச்ச்சுவடு நகலாக்கப்பட்டது';
 
   @override
-  String get toolSidEphemeris => 'Ephemeris';
+  String get toolSidEphemeris => 'கிரகநூல்';
 
   @override
   String get toolSidDeSpan => 'DE Span';
 
   @override
-  String get toolSidPrecession => 'Precession';
+  String get toolSidPrecession => 'ப்ரெசெஷன்';
 
   @override
-  String get toolSidCitation => 'Citation';
+  String get toolSidCitation => 'மேற்கோள்';
 
   @override
-  String get toolSidNutation => 'Nutation';
+  String get toolSidNutation => 'நூட்டேஷன்';
 
   @override
-  String get toolSidFrameBias => 'Frame Bias';
+  String get toolSidFrameBias => 'பிரேம் பைஸ்';
 
   @override
-  String get toolSidRefFrame => 'Ref Frame';
+  String get toolSidRefFrame => 'மூல பிரேம்';
 
   @override
-  String get toolSidProjection => 'Projection';
+  String get toolSidProjection => 'பிரஜெக்ஷன்';
 
   @override
-  String get toolSidValidSpan => 'Valid Span';
+  String get toolSidValidSpan => 'செல்லுபடியாகும் Span';
 
   @override
-  String get toolSidOrthogonality => 'Orthogonality';
+  String get toolSidOrthogonality => 'ஆர்த்தோகனாலிட்டி';
 
   @override
-  String get toolSidFlags => 'Flags';
+  String get toolSidFlags => 'கொடிகள்';
 
   @override
-  String get toolSidRunning7WorkloadSuite => 'RUNNING 7-WORKLOAD SUITE...';
+  String get toolSidRunning7WorkloadSuite => '7-பணிசுமை தகடு இயங்குகிறது...';
 
   @override
   String get toolSidRun7WorkloadSiderealBenchmark =>
-      'RUN 7-WORKLOAD SIDEREAL BENCHMARK';
+      '7-பணிசுமை நட்சத்திர மீள்பரிசோதனையை இயக்கு';
 
   @override
   String get toolSidMeasuresTlsCachedSingleTransforms10BodyChart =>
-      'Measures TLS-cached single transforms, 10-body charts, 1k & 1M parallel Rayon 3D frame batches, multi-epoch DE441 sweeps, 6,000-day ayanamsha evaluations, and 5x5 matrix comparisons.';
+      'TLS-கேஷ் செய்யப்பட்ட ஒற்றை மாற்றங்கள், 10-உடல் சுருள்கள், 1k & 1M இணài Rayon 3D பிரேம் batches, multi-epoch DE441 sweeps, 6,000-நாள் அயனಾಂச மதிப்பீடுகள், மற்றும் 5x5 மேட்ரிக்ஸ் ஒப்பிடல்களை அளவிடுகிறது.';
 
   @override
-  String get shellCustomPhoto => 'Custom Photo';
+  String get shellCustomPhoto => 'சுயசரிதை புகைப்படம்';
 
   @override
-  String get shellSettingsHomeHeader => 'HOME';
+  String get shellSettingsHomeHeader => 'முகப்பு';
 
   @override
-  String get shellSetKeyboard => 'Keyboard Shortcuts';
+  String get shellSetKeyboard => 'கீபோர்டு குறுக்குவழிகள்';
 
   @override
   String get shellSetKeyboardSub =>
-      'Every action, rebindable; export and import your keys (press ? anywhere)';
+      'ஒவ்வொரு செயலும் மறுபரிமாறக்கூடியது; உங்கள் கீக்களை ஏற்றுமதி மற்றும் இறக்குமதி செய்யவும் (இடைமேல் ? அழுத்தவும்)';
 
   @override
   String get shellSetLink => 'PARABOLA Link';
 
   @override
   String get shellSetLinkSub =>
-      'Let your scripts and apps use PARABOLA on this device: data in, astrology out';
+      'உங்கள் ஸ்கிரிப்ட்கள் மற்றும் செயலிகள் இந்த சாதனத்தில் PARABOLA-வைப் பயன்படுத்த அனுமதிக்கவும்: தரவு உள்ளே, ஜோதிடம் வெளியே';
 
   @override
-  String get shellSetHomeNow => 'Open to Here & Now';
+  String get shellSetHomeNow => 'இங்கே மற்றும் இப்போது திறக்கவும்';
 
   @override
   String get shellSetHomeNowSub =>
-      'Start on the live chart of this moment where you are; cases get their own tab';
+      'இப்போதுள்ள நேரத்தில், இங்குள்ள வாழ்கை சுவரொட்டியில் தொடங்கு; ஒவ்வொரு விவகாரமும் தனித்தனியே டேப் பெறும்';
 
   @override
-  String get shellSettingsAppearanceHeader => 'APPEARANCE & CHART GLASS';
+  String get shellSettingsAppearanceHeader => 'காட்சி மற்றும் சுவரொட்டி சுவர்';
 
   @override
-  String get shellSetThemes => 'Themes, Accessibility & Screen Reader';
+  String get shellSetThemes => 'தீமைகள், அணுகல்திறன் மற்றும் திரை வாசிப்பு';
 
   @override
   String get shellSetThemesSub =>
-      'Palettes, custom colors, high contrast & spoken wheel';
+      'நிறக் கலவைகள், தனிப்பயனாக்கப்பட்ட நிறங்கள், உயர் ஒருமைப்பாடு மற்றும் பேசும் சக்கரம்';
 
   @override
   String shellWallpaperBlurSummary(String wallpaper, int blur) {
@@ -9067,150 +9194,156 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get shellSettingsKnowledgeHeader => 'KNOWLEDGE & ALERTS';
+  String get shellSettingsKnowledgeHeader => 'அறிவு மற்றும் எச்சரிக்கைகள்';
 
   @override
-  String get shellAllLensesEnabled => 'All lenses enabled';
+  String get shellAllLensesEnabled => 'அனைத்து லென்ஸ்-களும் இயக்கப்பட்டன';
 
   @override
-  String get shellSetOpenKb => 'Open Knowledgebase Screen';
+  String get shellSetOpenKb => 'அறிவகுப்பு திரையை திறங்கு';
 
   @override
   String get shellSetOpenKbSub =>
-      'Browse NASA reference, traditions & custom articles';
+      'NASA குறிப்பு, மரபுகள் மற்றும் தனிப்பயனாக்கப்பட்ட கட்டுரைகளை உலாவு';
 
   @override
-  String get shellSetNotifications => 'Notification Bus & Client Alerts';
+  String get shellSetNotifications =>
+      'அறிவிப்பு பேஸ் மற்றும் வாடிக்கையாளர் எச்சரிக்கைகள்';
 
   @override
   String get shellSetNotificationsSub =>
-      'Advance transits, lunations, ZR shifts & opt-in client check-ins';
+      'முன்னேறும் கடந்து செல்வுகள், பூர்ணிமை, ZR நகர்வுகள் மற்றும் விருப்ப அடிப்படையிலான வாடிக்கையாளர் சரிபார்ப்புகள்';
 
   @override
-  String get shellSetBackup => 'Vault Backup, Encryption & Sync';
+  String get shellSetBackup =>
+      'வால்ட் நகலெடுத்தல், குறியாக்கம் மற்றும் ஒத்திசைவு';
 
   @override
   String get shellSetBackupSub =>
-      'Full-vault or selective encryption, encrypted backups & Recovery Bin';
+      'முழு வால்ட் அல்லது தேர்ந்தெடுக்கப்பட்ட குறியாக்கம், குறியாக்கப்பட்ட நகல்கள் மற்றும் மீட்பு பெட்டி';
 
   @override
   String get shellSetRecoveryBinSub =>
-      'Restore deleted cases, notes, media & overwritten chart revisions';
+      'நீக்கப்பட்ட விவகாரங்கள், குறிப்புகள், ஊடகங்கள் மற்றும் எழுதப்பட்ட சுவரொட்டி திருத்தங்களை மீட்டெடு';
 
   @override
-  String get shellSettingsDevHeader => 'DEVELOPER & DIAGNOSTICS';
+  String get shellSettingsDevHeader => 'மேம்படுத்துநர் மற்றும் நோயறிதல்';
 
   @override
-  String get shellSetDevOptions => 'Developer Options';
+  String get shellSetDevOptions => 'மேம்படுத்துநர் விருப்பங்கள்';
 
   @override
   String get shellSetDevOptionsSub =>
-      'Show daemon & ephemeris diagnostic controls';
+      'டேமன் மற்றும் எபhemerিস் நோயறிதல் கட்டுப்பாடுகளைக் காட்டு';
 
   @override
   String get shellSetIntentConsole => 'Aphelion Intent Bus Console';
 
   @override
-  String get shellSetIntentConsoleSub => 'Run raw daemon intent commands';
+  String get shellSetIntentConsoleSub => 'மூல டேமன் நோக்க கட்டளைகளை இயக்கு';
 
   @override
   String get shellSetPowerGlove => 'PARABOLA PowerGlove Studio & Guide';
 
   @override
   String get shellSetPowerGloveSub =>
-      'Complex cross-time queries & `.pcalc.json` Case scripts';
+      'சிக்கலான கால இடைப்பட்ட வினவல்கள் மற்றும் `.pcalc.json` விவகார ஸ்கிரிப்ட்கள்';
 
   @override
-  String get shellSettingsInvestigatorHeader => 'INVESTIGATOR & CHART DEFAULTS';
+  String get shellSettingsInvestigatorHeader =>
+      'தேடுபவர் மற்றும் சுவரொட்டி இயல்புகள்';
 
   @override
-  String get shellProfile => 'Profile';
+  String get shellProfile => 'சுயவிவரம்';
 
   @override
-  String get shellSetProfileSub => 'Set up your personal profile & natal case';
+  String get shellSetProfileSub =>
+      'உங்கள் தனிப்பட்ட சுயவிவரம் மற்றும் பிறவி விவகாரத்தை அமைappa';
 
   @override
-  String get shellSetLocation => 'Here & Now Location';
+  String get shellSetLocation => 'இங்கே மற்றும் இப்போது இடம்';
 
   @override
-  String get shellSettingsWorkspaceHeader => 'WORKSPACE, TABS & WINDOWS';
+  String get shellSettingsWorkspaceHeader =>
+      'பணி இடம், டேப்கள் மற்றும் ஜன்னல்கள்';
 
   @override
-  String get shellSetMultiTab => 'Multi-Tab Browser Mode';
+  String get shellSetMultiTab => 'பல-டேப் உலாவி முறை';
 
   @override
   String get shellSetMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs & Split View';
+      'சுவரொட்டிகள், விவகாரங்கள் மற்றும் கருவிகளை இணை டேப்களிலும் பிரிக்கப்பட்ட காட்சியிலும் திறங்கு';
 
   @override
-  String get shellSetMultiWindow => 'Multiple Desktop Windows';
+  String get shellSetMultiWindow => 'பல மெசைனா ஜன்னல்கள்';
 
   @override
   String get shellSetMultiWindowSub =>
-      'Pop charts & cases into independent OS windows on desktop';
+      'சுவரொட்டிகள் மற்றும் விவகாரங்களை மெசைனாவில் சுதந்திரமான இயக்க முறைமை ஜன்னல்களில் வைக்க';
 
   @override
-  String get shellSetReopenTabs => 'Reopen Tabs on Startup';
+  String get shellSetReopenTabs => 'தொடக்கத்தில் டேப்களை மீண்டும் திறங்கு';
 
   @override
   String get shellSetReopenTabsSub =>
-      'Restore saved workspace tabs between sessions';
+      'சேமிக்கப்பட்ட பணி இடம் டேப்களை அமர்வுகளுக்கு இடையே மீட்டெடு';
 
   @override
-  String get shellSetTabBarPosition => 'Tab Bar Position';
+  String get shellSetTabBarPosition => 'டேப் பட்டை நிலை';
 
   @override
-  String get shellTop => 'Top';
+  String get shellTop => 'மேல்';
 
   @override
-  String get shellBottom => 'Bottom';
+  String get shellBottom => 'கீழ்';
 
   @override
   String get shellSetNewWindowSub =>
-      'Launch an independent PARABOLA workspace window';
+      'சுதந்திரமான PARABOLA பணி இடம் ஜன்னலைத் தொடங்கு';
 
   @override
-  String get shellSettingsAboutHeader => 'ABOUT & OPEN SOURCE';
+  String get shellSettingsAboutHeader => 'பற்றி மற்றும் திறந்த மூலம்';
 
   @override
-  String get shellSetSupportSub => 'Voluntary sponsorships & community links';
+  String get shellSetSupportSub =>
+      'சுயசர்ப்பு நன்கொடugal மற்றும் சமூக இணைப்புகள்';
 
   @override
-  String get shellSetReport => 'Report a Problem or Idea';
+  String get shellSetReport => 'ஒரு பிரச்சினை அல்லது யோசனையை தெரிவிக்க';
 
   @override
   String get shellSetReportSub =>
-      'Goes to the developer. Anonymous unless you add your email.';
+      'மேம்படுத்துநருக்கு செல்கிறது. நீங்கள் மின்னஞ்சலைச் சேர்க்காவிட்டால் பெயரற்றதாக இருக்கும்.';
 
   @override
-  String get shellVersion => 'Version';
+  String get shellVersion => 'பதிப்பு';
 
   @override
-  String get shellSetLicenses => 'Open-Source Licenses & Attributions';
+  String get shellSetLicenses => 'திறந்த மூல உரிமைகள் மற்றும் அங்கீகாரங்கள்';
 
   @override
   String setApCustomImageDim(int percent) {
-    return 'Custom image • Dim $percent%';
+    return 'சுயசெய்த புகைப்படம் • மங்கல் $percent%';
   }
 
   @override
   String setApPresetBlur(String name, String blur) {
-    return '$name • Blur $blur';
+    return '$name • மங்கல் $blur';
   }
 
   @override
   String setApGlyphsCustomOn(int count) {
-    return '$count customised • Dynamic Sun & Moon on';
+    return '$count சுயசெய்த • தகடான சூரியன் மற்றும் சந்திரன் ஆன்';
   }
 
   @override
   String setApGlyphsCustomOff(int count) {
-    return '$count customised • Dynamic Sun & Moon off';
+    return '$count சுயசெய்த • தகடான சூரியன் மற்றும் சந்திரன் ஆஃப்';
   }
 
   @override
   String setApLensesActive(int count, String names) {
-    return '$count lenses active ($names)';
+    return '$count லென்ஸ் செயலில் ($names)';
   }
 
   @override
@@ -9225,141 +9358,141 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String setApLowContrast(String ratio) {
-    return 'Low Contrast ($ratio:1)';
+    return 'குறைந்த ஒருமைப்பாடு ($ratio:1)';
   }
 
   @override
   String setApThemeCardActive(String name, String subtitle) {
-    return '$name theme. $subtitle. Currently active.';
+    return '$name தீம். $subtitle. தற்போது செயலில் உள்ளது.';
   }
 
   @override
   String setApThemeCardInactive(String name, String subtitle) {
-    return '$name theme. $subtitle. Double tap to activate.';
+    return '$name தீம். $subtitle. செயல்படுத்த இருமுறை தட்டவும்.';
   }
 
   @override
   String setApThemeActivated(String name) {
-    return 'Activated $name theme.';
+    return '$name தீம் செயல்படுத்தப்பட்டது.';
   }
 
   @override
   String setApDeleteThemeTooltip(String name) {
-    return 'Delete custom theme $name';
+    return 'சுயசெய்த தீம் $name ಅನ್ನು நீக்கவும்';
   }
 
   @override
   String setApDeleteThemeBody(String name) {
-    return 'Delete custom theme \"$name\" from your Vault?';
+    return 'உங்கள் வால்ட்டில் இருந்து சுயசெய்த தீம் \"$name\" ಅನ್ನು நீக்க விரும்புகிறீர்களா?';
   }
 
   @override
   String setApAuditTextBg(String ratio) {
-    return 'Text/Bg $ratio:1';
+    return 'உரி/பின்பு $ratio:1';
   }
 
   @override
   String setApAuditTextCard(String ratio) {
-    return 'Text/Card $ratio:1';
+    return 'உரி/கார்டு $ratio:1';
   }
 
   @override
   String setApAuditMuted(String ratio) {
-    return 'Muted $ratio:1';
+    return 'மூடப்பட்ட $ratio:1';
   }
 
   @override
   String setApThemeSavedAnnounce(String name) {
-    return 'Saved and activated custom theme $name.';
+    return 'சேமிக்கப்பட்டு சுயசெய்த தீம் $name செயல்படுத்தப்பட்டது.';
   }
 
   @override
   String setApThemeSavedSnack(String name) {
-    return 'Saved & activated \"$name\"';
+    return 'சேமிக்கப்பட்டது & செயல்படுத்தப்பட்டது \"$name\"';
   }
 
   @override
   String setApTextSize(int percent) {
-    return 'Text size: $percent%';
+    return 'உரி அளவு: $percent%';
   }
 
   @override
   String setApDisplaySize(int percent) {
-    return 'Display size: $percent%';
+    return 'பரிமாண அளவு: $percent%';
   }
 
   @override
   String setApPercentSpoken(int percent) {
-    return '$percent percent';
+    return '$percent சதவீதம்';
   }
 
   @override
   String setApDisplayCapped(String max, String applied) {
-    return 'This screen fits up to $max%, so $applied% is used here. Larger screens use the full size.';
+    return 'இந்த திரை அதிகபட்சமாக $max% வரை ஏற்றுக்கொள்ளும், எனவே இங்கு $applied% பயன்படுத்தப்படுகிறது. பெரிய திரைகள் முழு அளவைப் பயன்படுத்தும்.';
   }
 
   @override
   String setApLocSource(String source) {
-    return 'Source: $source';
+    return 'மூலம்: $source';
   }
 
   @override
-  String get setApLocFallback => ' (fallback)';
+  String get setApLocFallback => ' (பிரதியேக)';
 
   @override
-  String get setApLocManualActive => ' • Manual override active';
+  String get setApLocManualActive => ' • கைமுறை தடை செயலில் உள்ளது';
 
   @override
-  String get setApDetecting => 'Detecting…';
+  String get setApDetecting => 'கண்டறிகிறதே…';
 
   @override
-  String get setApUseCurrent => 'Use Current Location';
+  String get setApUseCurrent => 'தற்போதைய இடத்தைப் பயன்படுத்தவும்';
 
   @override
   String get setApResetLocationBody =>
-      'This will clear your manual location override and let PARABOLA detect your location automatically again.';
+      'இது உங்கள் கைமுறை இடத் தடையை நீக்கி, PARABOLA தானாகவே உங்கள் இடத்தை மீண்டும் கண்டறிய அனுமதிக்கும்.';
 
   @override
   String get setApManualNote =>
-      'The manual override is used for “Here & Now” skies and as the default location when creating new charts. Auto-detection is resumed when you clear the override.';
+      'கைமுறை தடை “இங்கு மற்றும் இப்போது” வானங்களுக்கும், புதிய வரைபடங்களை உருவாக்கும்போது இயல்புநிலை இடத்திற்கும் பயன்படுத்தப்படுகிறது. தடையை நீக்கும்போது தானாகக் கண்டறிதல் மீண்டும் தொடங்கும்.';
 
   @override
   String get setApManualDialogIntro =>
-      'Enter your location coordinates. PARABOLA will use this instead of auto-detected GPS for “Here & Now” charts.';
+      'உங்கள் இடத்தcue-ஐ உள்ளிடவும். PARABOLA “இங்கு மற்றும் இப்போது” வரைபடங்களுக்கு தானாகக் கண்டறியப்பட்ட GPS-க்கு பதிலாக இதைப் பயன்படுத்தும்.';
 
   @override
   String setApSetLocationFailed(String error) {
-    return 'Failed to set location: $error';
+    return 'இடத்தை அமைக்கத் தவறியது: $error';
   }
 
   @override
   String setApPickColor(String name) {
-    return 'Pick $name Color';
+    return '$name நிறத்தை தேர்ந்தெடுக்கவும்';
   }
 
   @override
-  String get featPsPhaseNewMoon => 'New Moon';
+  String get featPsPhaseNewMoon => 'புதிய சந்திரன்';
 
   @override
-  String get featPsPhaseWaxingCrescent => 'Waxing Crescent';
+  String get featPsPhaseWaxingCrescent => 'வளர்ந்து வரும் சந்திரன்';
 
   @override
-  String get featPsPhaseFirstQuarter => 'First Quarter';
+  String get featPsPhaseFirstQuarter => 'முதல் காலம்';
 
   @override
-  String get featPsPhaseWaxingGibbous => 'Waxing Gibbous';
+  String get featPsPhaseWaxingGibbous => 'வளர்ந்து வரும் சந்திரன்';
 
   @override
-  String get featPsPhaseFullMoon => 'Full Moon';
+  String get featPsPhaseFullMoon => 'பௌர்ணமி';
 
   @override
-  String get featPsPhaseWaningGibbous => 'Waning Gibbous';
+  String get featPsPhaseWaningGibbous => 'குறைந்து வரும் சந்திரன்';
 
   @override
-  String get featPsPhaseLastQuarter => 'Last Quarter';
+  String get featPsPhaseLastQuarter => 'கடைசி காலம்';
 
   @override
-  String get featPsPhaseWaningCrescent => 'Waning Crescent';
+  String get featPsPhaseWaningCrescent => 'குறையும் சந்திரன்';
 
   @override
   String get featPsEngineUnavailable =>
@@ -9493,462 +9626,467 @@ class AppLocalizationsTa extends AppLocalizations {
       'TIME HORIZON & SCAN ORDER (DE441 FULL 30,390-YEAR RANGE)';
 
   @override
-  String get featPsAllTime => 'All Time (13,200 BCE – 17,191 CE)';
+  String get featPsAllTime => 'அனைத்து காலம் (13,200 BCE – 17,191 CE)';
 
   @override
-  String get featPsPm500 => '±500 Years';
+  String get featPsPm500 => '±500 ஆண்டுகள்';
 
   @override
-  String get featPsCustomYears => 'Custom Years';
+  String get featPsCustomYears => 'பிரத்யேக ஆண்டுகள்';
 
   @override
-  String get featPsStartYear => 'Start Year (neg = BCE)';
+  String get featPsStartYear => 'தொடக்க ஆண்டுகள் (neg = BCE)';
 
   @override
-  String get featPsEndYear => 'End Year';
+  String get featPsEndYear => 'முடிவு ஆண்டுகள்';
 
   @override
-  String get featPsNearest => 'Nearest';
+  String get featPsNearest => 'அருகிலுள்ள';
 
   @override
-  String get featPsChronological => 'Chronological';
+  String get featPsChronological => 'காலவரிசை';
 
   @override
-  String get featPsReverse => 'Reverse';
+  String get featPsReverse => 'பின்வரிசை';
 
   @override
   String featPsMax(int n) {
-    return 'Max $n';
+    return 'அதிகபட்சம் $n';
   }
 
   @override
-  String get featPsScanning => 'SCANNING DE441...';
+  String get featPsScanning => 'DE441 ஸ்கேன் செய்யப்படுகிறது...';
 
   @override
-  String get featPsSearchTime => 'SEARCH ACROSS TIME';
+  String get featPsSearchTime => 'காலம் முழுவதும் தேடு';
 
   @override
-  String get featPsSaveWatch => 'Save Alert Watch';
+  String get featPsSaveWatch => 'எச்சரிக்கை கண்காணிப்பை சேமிக்க';
 
   @override
   String featPsMatchesBanner(Object count, Object ms, Object evals) {
-    return '$count MATCHES  •  $ms ms  •  $evals evals';
+    return '$count பொருத்தங்கள்  •  $ms ms  •  $evals மதிப்பீடுகள்';
   }
 
   @override
   String featPsGroupLabel(Object phase, Object count) {
-    return '$phase lunar phase, $count matches';
+    return '$phase நில நிலை, $count பொருத்தங்கள்';
   }
 
   @override
   String featPsReadGuide(Object phase) {
-    return 'Read $phase Knowledgebase Guide';
+    return '$phase அறிவு அடிப்படை வழிகாட்டியை படிக்க';
   }
 
   @override
-  String get featPsNoPhaseMatches => 'No matches in this lunar phase.';
+  String get featPsNoPhaseMatches => 'இந்த நில நிலையில் பொருத்தங்கள் இல்லை.';
 
   @override
-  String get featPsMidpoint => 'Midpoint…';
+  String get featPsMidpoint => 'நடுப்புள்ளி…';
 
   @override
-  String get featPsNatalFixed => 'Natal/Fixed°';
+  String get featPsNatalFixed => 'ஜாதக/நிலை°';
 
   @override
-  String get featPsSkyBody => 'Sky Body';
+  String get featPsSkyBody => 'வானப் பொருள்';
 
   @override
-  String get featPsLon => 'Lon °';
+  String get featPsLon => 'நீளம் °';
 
   @override
-  String get featPsOrb => 'Orb °';
+  String get featPsOrb => 'ஆர்ப் °';
 
   @override
-  String get featPsApplyingOnly => 'Applying Only';
+  String get featPsApplyingOnly => 'மட்டுமே நெருங்குதல்';
 
   @override
-  String get featPsRemoveClause => 'Remove clause';
+  String get featPsRemoveClause => 'வகுப்பை நீக்கவும்';
 
   @override
   String featPsEclipse(Object kind) {
-    return 'ECLIPSE: $kind';
+    return 'கிரಹணம்: $kind';
   }
 
   @override
   String featPsWindow(Object start, Object end, Object days, Object orb) {
-    return 'Window: $start  →  $end  (${days}d, peak orb $orb°)';
+    return 'விண்டு: $start  →  $end  ($days நாட்கள், உச்ச ஆர்ப் $orb°)';
   }
 
   @override
-  String get featPsApplying => 'applying';
+  String get featPsApplying => 'நெருங்குதல்';
 
   @override
-  String get featPsSeparating => 'separating';
+  String get featPsSeparating => 'பிரிவுபடுத்துதல்';
 
   @override
   String featPsPass(Object n, Object date) {
-    return 'Pass $n: $date';
+    return 'பাস் $n: $date';
   }
 
   @override
-  String get featPsOpenChart => 'Open Chart';
+  String get featPsOpenChart => 'வரைபடத்தை திறக்கவும்';
 
   @override
   String get featPsUpcoming =>
-      'UPCOMING LIFECYCLE RETURNS & PUSH NOTIFICATIONS';
+      'வரவிருக்கும் வாழ்க்கை சுழற்சிகள் மற்றும் தள்ளிவிடுதல் அறிவிப்புகள்';
 
   @override
   String get featPsUpcomingSub =>
-      'Automatically scans saved Vault Cases for approaching Saturn Returns (5° applying orb), Saturn Oppositions/Squares, Jupiter Returns, Uranus Oppositions, Nodal/Chiron Returns, plus custom Watch Rules—each linked to Knowledgebase preparation guides.';
+      'சேமிக்கப்பட்ட வால்ட் கேஸ்களை தானாக ஸ்கேன் செய்து, நெருங்கும் சனி திரும்புதல் (5° நெருங்கும் ஆர்ப்), சனி எதிர்ப்பு/சதுரம், Guru திரும்புதல், Uranus எதிர்ப்பு, நோடு/Ciron திரும்புதல், மேலும் பிரத்யேக வாட்ச் விதிகளை உள்ளடக்குகிறது—ஒவ்வொன்றும் அறிவு அடிப்படை தயாரிப்பு வழிகாட்டிகளுடன் இணைக்கப்பட்டுள்ளது.';
 
   @override
-  String get featPsNext30d => 'Next 30 days';
+  String get featPsNext30d => 'அடுத்த 30 நாட்கள்';
 
   @override
-  String get featPsNext6m => 'Next 6 months';
+  String get featPsNext6m => 'அடுத்த 6 மாதங்கள்';
 
   @override
-  String get featPsNext1y => 'Next 1 year';
+  String get featPsNext1y => 'அடுத்த 1 வருடம்';
 
   @override
-  String get featPsNext2y => 'Next 2 years';
+  String get featPsNext2y => 'அடுத்த 2 ஆண்டுகள்';
 
   @override
-  String get featPsNext5y => 'Next 5 years';
+  String get featPsNext5y => 'அடுத்த 5 ஆண்டுகள்';
 
   @override
-  String get featPsScanAlerts => 'Scan Alerts';
+  String get featPsScanAlerts => 'அறிவிப்புகளை ஸ்கேன் செய்யவும்';
 
   @override
   String get featPsNoAlerts =>
-      'No lifecycle returns or custom watches fall inside the selected lookahead window. Increase lookahead (e.g. 2–5 years) or save a custom Pattern Watch.';
+      'தேர்ந்தெடுக்கப்பட்ட முன்னோட்ட விண்டுவிற்குள் வாழ்க்கை சுழற்சிகள் அல்லது பிரத்யேக வாட்ச்கள் இல்லை. முன்னோட்டத்தை அதிகரிக்கவும் (உதாரணமாக 2–5 ஆண்டுகள்) அல்லது பிரத்யேக பேட்டர்ன் வாட்சை சேமிக்கவும்.';
 
   @override
-  String get featPsAboutToBegin => 'ABOUT TO BEGIN';
+  String get featPsAboutToBegin => 'தொடங்கவுள்ளது';
 
   @override
-  String get featPsExactImminent => 'EXACT IMMINENT';
+  String get featPsExactImminent => 'சரியாக வரவுள்ளது';
 
   @override
-  String get featPsActiveWindow => 'ACTIVE WINDOW';
+  String get featPsActiveWindow => 'செயலில் உள்ள விண்டு';
 
   @override
   String featPsAlertDates(Object start, Object peak, Object end) {
-    return 'Enters orb: $start  •  Peak: $peak  •  Exits: $end';
+    return 'ஒர்ப் நுழைவு: $start  •  உச்சம்: $peak  •  வெளியேறுதல்: $end';
   }
 
   @override
-  String get featPsSendPush => 'Send Push Notification';
+  String get featPsSendPush => 'புஷ் அறிவிப்பு அனுப்பு';
 
   @override
-  String get featPsSavedRules => 'SAVED CUSTOM PATTERN WATCH RULES';
+  String get featPsSavedRules =>
+      'சேமிக்கப்பட்ட தனிப்பட்ட மாதிரி கண்காணிப்பு விதிகள்';
 
   @override
-  String get featPsWatch => 'Watch';
+  String get featPsWatch => 'காண்';
 
   @override
   String featPsLookahead(int days) {
-    return 'Lookahead: $days days';
+    return 'முன்பார்வை: $days நாட்கள்';
   }
 
   @override
-  String get featPsDeleteWatch => 'Delete saved watch';
+  String get featPsDeleteWatch => 'சேமிக்கப்பட்ட கண்காணிப்பை நீக்கு';
 
   @override
-  String get shellRefreshSky => 'Refresh Current Sky';
+  String get shellRefreshSky => 'தற்போதைய வானத்தை புதுப்பிக்க';
 
   @override
-  String get shellOpenLiveSkyWheel => 'Open Live Sky Chart Wheel';
+  String get shellOpenLiveSkyWheel => 'உயிருள்ள வான வரைபட சக்கரத்தை திறக்க';
 
   @override
   String shellLiveTransitMoment(String place) {
-    return '$place • Live Transit Moment';
+    return '$place • உயிருள்ள கடந்த தருணம்';
   }
 
   @override
   String get shellInspectTransitsHint =>
-      'Inspect transits, angles & exact positions now.';
+      'இப்போதே கடந்தங்கள், கோணங்கள் மற்றும் துல்லியமான நிலைகளை ஆய்வு செய்.';
 
   @override
-  String get shellPlanetariumCardHint => 'Sky dome, altitude & horizon view';
+  String get shellPlanetariumCardHint =>
+      'வான குன்றம், உயரம் மற்றும் கிடைமட்டக் காட்சி';
 
   @override
-  String get shellPlanetariumButton => 'PLANETARIUM';
+  String get shellPlanetariumButton => 'வானாலயம்';
 
   @override
-  String get shellExploreKbSubBooks => 'NASA science & books';
+  String get shellExploreKbSubBooks => 'NASA அறிவியல் & புத்தகங்கள்';
 
   @override
-  String get shellExploreKbSub => 'NASA science & concepts';
+  String get shellExploreKbSub => 'NASA அறிவியல் & கருத்துக்கள்';
 
   @override
-  String get shellExploreLibrary => 'Resource Library';
+  String get shellExploreLibrary => 'வள நூலகம்';
 
   @override
-  String get shellExploreLibrarySub => 'Classic texts, public domain';
+  String get shellExploreLibrarySub => 'பாரம்பரிய நூல்கள், பொது துறை';
 
   @override
-  String get shellExploreTimeScrubber => 'Time Scrubber';
+  String get shellExploreTimeScrubber => 'கால ஸ்க்ரபர்';
 
   @override
-  String get shellExploreTimeScrubberSub => 'Deep-time dial';
+  String get shellExploreTimeScrubberSub => 'ஆழ்கால சக்கரம்';
 
   @override
-  String get shellExploreAspectSearch => 'Aspect Search';
+  String get shellExploreAspectSearch => 'கோண தேடல்';
 
   @override
-  String get shellExploreAspectSearchSub => 'All-time patterns';
+  String get shellExploreAspectSearchSub => 'எல்லா கால மாதிரிகளும்';
 
   @override
-  String get shellExploreBackupSub => 'Cloud & vault';
+  String get shellExploreBackupSub => 'கிளவுட் & வால்ட்';
 
   @override
-  String get shellExploreAppearanceSub => 'Themes & accessibility';
+  String get shellExploreAppearanceSub => 'தீமைகள் & அணுகல்திறன்';
 
   @override
-  String get shellExploreMassImportSub => 'From other apps';
+  String get shellExploreMassImportSub => 'மற்ற செயலிகளில் இருந்து';
 
   @override
-  String get shellExploreHeader => 'EXPLORE & TOOLS';
+  String get shellExploreHeader => 'ஆராய்ச்சி & கருவிகள்';
 
   @override
-  String get chartPinOntoWheel => 'Pin onto wheel';
+  String get chartPinOntoWheel => 'சக்கரத்தில் பிணைக்க';
 
   @override
-  String get chartPinStar => 'Pin star onto wheel';
+  String get chartPinStar => 'நட்சத்திரத்தை சக்கரத்தில் பிணைக்க';
 
   @override
   String chartPinNamed(String name) {
-    return 'Pin $name onto the wheel';
+    return '$name ஐ சக்கரத்தில் பிணைக்க';
   }
 
   @override
-  String get chartPinAsteroid => 'Pin asteroid onto wheel';
+  String get chartPinAsteroid => 'சூரியகூழ் கிரகத்தை சக்கரத்தில் பிணைக்க';
 
   @override
-  String get chartArabicPartsTitle => 'Arabic Parts Catalog (150+ Parts)';
+  String get chartArabicPartsTitle =>
+      'அரபிக் பாகங்கள் பட்டியல் (150+ பாகங்கள்)';
 
   @override
   String get chartArabicPartsSubtitle =>
-      'Off by default to keep charts uncluttered; browse & pin parts to the wheel.';
+      'வரைபடங்களை சுத்தமாக வைத்திருக்க இயல்பாக Away; பாகங்களை தேடி சக்கரத்தில் பிணைக்க.';
 
   @override
   String chartArabicPartsPlotPinned(int count) {
-    return 'Plot Pinned Parts on Wheel ($count)';
+    return 'சக்கரத்தில் பிணைக்கப்பட்ட பாகங்களை வரைபடமாக்கு ($count)';
   }
 
   @override
   String get chartArabicPartsPinHint =>
-      'Tap any pin icon below to toggle its ◇ diamond marker on the chart.';
+      'கீழே உள்ள எந்த பின் ஐகானையும் தட்டி அதன் ◇ வajara குறியீட்டை வரைபடத்தில் ஒளிவு/மறைவு செய்.';
 
   @override
   String get chartArabicPartsSearchHint =>
-      'Search Arabic parts, formulas, topics...';
+      'அரபிக் பாகங்கள், சூத்திரங்கள், தலைப்புகள் தேடு...';
 
   @override
-  String get chartArabicPartsTraditional => 'Traditional';
+  String get chartArabicPartsTraditional => 'பாரம்பரியம்';
 
   @override
   String chartArabicPartsShowing(int count) {
-    return 'Showing $count parts';
+    return '$count பாகங்கள் காட்டப்படுகிறது';
   }
 
   @override
   String chartArabicPartsShowingOf(int count, int total) {
-    return 'Showing $count of $total parts';
+    return '$total பாகங்களில் $count பாகங்கள் காட்டப்படுகிறது';
   }
 
   @override
-  String get chartArabicPartsDayFormulas => ' • Day formulas';
+  String get chartArabicPartsDayFormulas => ' • நாள் சூத்திரங்கள்';
 
   @override
-  String get chartArabicPartsNightFormulas => ' • Night formulas';
+  String get chartArabicPartsNightFormulas => ' • இரவு சூத்திரங்கள்';
 
   @override
-  String get chartArabicPartsNoMatch => 'No Arabic parts match this filter.';
+  String get chartArabicPartsNoMatch =>
+      'இந்த வடிகட்ட실에 ஏற்றவ-Arabic பாகங்கள் ஏதும் இல்லை.';
 
   @override
-  String get chartArabicCatAll => 'All';
+  String get chartArabicCatAll => 'அனைத்து';
 
   @override
-  String get chartArabicCatHermetic => 'Hermetic';
+  String get chartArabicCatHermetic => 'ஹெர்மெட்டிக்';
 
   @override
-  String get chartArabicCatLove => 'Love & Family';
+  String get chartArabicCatLove => 'காதல் & குடும்பம்';
 
   @override
-  String get chartArabicCatCareer => 'Career & Wealth';
+  String get chartArabicCatCareer => 'தொழில் & செலவு';
 
   @override
-  String get chartArabicCatMind => 'Mind & Spirit';
+  String get chartArabicCatMind => 'மனம் & ஆன்மீகம்';
 
   @override
-  String get chartArabicCatHealth => 'Health & Crisis';
+  String get chartArabicCatHealth => 'ஆரோக்கியம் & நெருக்கடி';
 
   @override
-  String get chartArabicCatTravel => 'Travel & Destiny';
+  String get chartArabicCatTravel => 'பயணம் & நாச்செந்து';
 
   @override
-  String get chartArabicCatGeneral => 'General';
+  String get chartArabicCatGeneral => 'பொதுவான';
 
   @override
   String chartStarsCatalogSubtitle(int count) {
-    return 'Precessed J2000 catalog ($count stars); off by default.';
+    return 'பிரசெஸ்டு J2000 கேட்டலாக் ($count நட்சத்திரங்கள்); இயல்பாக ஆஃப்.';
   }
 
   @override
-  String get chartStarsPreset => 'Star Catalog Preset';
+  String get chartStarsPreset => 'நட்சத்திர கேட்டலாக் பிரீசெட்';
 
   @override
-  String get chartStarsAll => 'All Stars';
+  String get chartStarsAll => 'அனைத்து நட்சத்திரங்கள்';
 
   @override
-  String get chartStarsConjunctionOrb => 'Conjunction Orb';
+  String get chartStarsConjunctionOrb => 'இணைப்பு வட்டம்';
 
   @override
   String chartConjunctionsOnly(String deg) {
-    return 'Conjunctions Only (≤ $deg°)';
+    return 'இணைப்புகள் மட்டுமே (≤ $deg°)';
   }
 
   @override
   String get chartStarsPinnedHint =>
-      'Pinned stars remain visible even without a tight contact.';
+      'பின்னingi நட்சத்திரங்கள் நெருக்கமான தொடர்பு இல்லாமலும் தெரியும்.';
 
   @override
-  String get chartStarsFilterHint =>
-      'Filter stars, Bayer designation, nature...';
+  String get chartStarsFilterHint => 'நட்சத்திரங்கள், பையர் பெயரிடல், தன்மை...';
 
   @override
   String chartStarsNoneWithinOrb(String deg) {
-    return 'No fixed stars within $deg° of planets or angles. Turn off Conjunctions Only or widen orb to browse all stars.';
+    return 'கிரகங்கள் அல்லது கோணங்களுக்கு $deg° உள்ளே நிலை நட்சத்திரங்கள் இல்லை. இணைப்புகள் மட்டுமே என்பதை ஆஃப் செய்யவும் அல்லது வட்டத்தை விரிவாக்கவும்.';
   }
 
   @override
-  String get chartStarsNoMatch => 'No fixed stars match the current search.';
+  String get chartStarsNoMatch =>
+      'தற்போதைய தேடலில் எந்த நிலை நட்சத்திரமும் பொருந்தவில்லை.';
 
   @override
-  String get chartRoyalStarPrefix => 'Royal Star • ';
+  String get chartRoyalStarPrefix => 'ராயல் நட்சத்திரம் • ';
 
   @override
   String chartMag(String value) {
-    return 'Mag $value';
+    return 'மேக்னிடியூட் $value';
   }
 
   @override
-  String get chartNoAspectsWithinOrb => 'No major aspects within orb.';
+  String get chartNoAspectsWithinOrb =>
+      'வட்டத்திற்குள் முக்கியக் கோணங்கள் இல்லை.';
 
   @override
-  String get chartApplying => 'Applying';
+  String get chartApplying => 'இணைகிறது';
 
   @override
-  String get chartSeparating => 'Separating';
+  String get chartSeparating => 'பிரிகிறது';
 
   @override
   String chartAspectInfoTooltip(String aspect) {
-    return '$aspect angle geometry & astronomy info';
+    return '$aspect கோண வடிவியல் மற்றும் வானியல் தகவல்';
   }
 
   @override
-  String get chartAspectCertain => 'CERTAIN';
+  String get chartAspectCertain => 'நிச்சயம்';
 
   @override
   String chartAspectTimeDependent(int percent) {
-    return 'TIME-DEP $percent%';
+    return 'கால-சார்ந்த $percent%';
   }
 
   @override
-  String get chartApplyingShort => 'APP';
+  String get chartApplyingShort => 'இண';
 
   @override
-  String get chartSeparatingShort => 'SEP';
+  String get chartSeparatingShort => 'பிரி';
 
   @override
-  String get chartNoMidpoints => 'No midpoints available.';
+  String get chartNoMidpoints => 'நடுமையங்கள் கிடைக்கவில்லை.';
 
   @override
   String chartMidpointSemantic(String pair, int deg, int min, String sign) {
-    return '$pair midpoint at $deg degrees $min minutes $sign';
+    return '$pair நடுமையம் $deg டிகிரி $min நிமிடங்கள் $sign';
   }
 
   @override
-  String get chartAsteroidsShowOnWheel => 'Show Asteroids on Wheel';
+  String get chartAsteroidsShowOnWheel => 'சக்கரத்தில் சிறு கிரகங்களைக் காட்டு';
 
   @override
   String chartAsteroidsFullCatalog(int count) {
-    return 'Every known minor planet: $count from the Minor Planet Center, with JPL fits for the largest 300.';
+    return 'ஒவ்வொரு அறியப்பட்ட சிறு கிரகமும்: சிறு கிரக மையத்திலிருந்து $count, மிகப்பெரிய 300-க்கு JPL பொருத்தங்களுடன்.';
   }
 
   @override
   String get chartAsteroids300Catalog =>
-      'NASA/JPL NAIF 300-Asteroid Ephemeris (300 bodies). Get the full catalogue in Chart Defaults.';
+      'NASA/JPL NAIF 300-சிறு கிரக எபhemeris (300 உடல்கள்). முழு கேட்டலாக் கிராஃப்ட் டிபால்ட்டுகளில் உள்ளது.';
 
   @override
-  String get chartAsteroidsTier => 'Asteroid Catalog Tier';
+  String get chartAsteroidsTier => 'சிறு கிரக கேட்டலாக் தீர்';
 
   @override
-  String get chartAsteroidsAll300 => 'All 300';
+  String get chartAsteroidsAll300 => 'அனைத்து 300-ம்';
 
   @override
   String chartAsteroidsAspectOrb(String deg) {
-    return 'Aspect Orb ($deg°)';
+    return 'கோண வட்டம் ($deg°)';
   }
 
   @override
   String chartAsteroidsSearchAll(int count) {
-    return 'Search $count minor planets by name, number or designation…';
+    return '$count சிறு கிரகங்களை பெயர், எண் அல்லது பெயரிடல் மூலம் தேடு…';
   }
 
   @override
   String get chartAsteroidsFilterHint =>
-      'Filter by name, MPC number, or orbit class...';
+      'பெயர், MPC எண் அல்லது சுற்றுப்பாதை வகுப்பினால் வடிகட்டவும்...';
 
   @override
-  String get chartAsteroidsAddFromCatalogue => 'Add from the catalogue';
+  String get chartAsteroidsAddFromCatalogue => 'கேட்டலாக் నుండి சேர்க்க';
 
   @override
   String chartAsteroidsNoneWithinOrb(String deg) {
-    return 'No asteroid conjunctions within $deg°. Turn off Conjunctions Only or widen orb to browse.';
+    return '$deg° உள்ளே சிறு கிரக இணைப்புகள் இல்லை. இணைப்புகள் மட்டுமே என்பதை ஆஃப் செய்யவும் அல்லது வட்டத்தை விரிவாக்கவும்.';
   }
 
   @override
   String get chartAsteroidsEnableHint =>
-      'Enable asteroids or widen catalog tier to inspect positions.';
+      'சிறு கிரகங்களை இயக்கவும் அல்லது நிலைகளை ஆய்வு செய்ய கேட்டலாக் தீரை விரிவாக்கவும்.';
 
   @override
-  String get chartAsteroid => 'Asteroid';
+  String get chartAsteroid => 'சூரியக்கூழ்';
 
   @override
-  String get shellSearchCasesHint => 'Search cases by name, city, or date...';
+  String get shellSearchCasesHint => 'பெயர், நகரம் அல்லது நாள் மூலம் தேடு...';
 
   @override
   String shellFilterAll(int count) {
-    return 'All ($count)';
+    return 'அனைத்து ($count)';
   }
 
   @override
   String shellFilterNatal(int count) {
-    return 'Natal ($count)';
+    return 'ஜாதகம் ($count)';
   }
 
   @override
   String shellFilterEvent(int count) {
-    return 'Event ($count)';
+    return 'நிகழ்வு ($count)';
   }
 
   @override
-  String get shellClientBadge => 'CLIENT';
+  String get shellClientBadge => 'கிளையண்ட்';
 
   @override
   String get shellLockedCaseHint =>
-      'Encrypted & Locked Case • Tap to unlock inside workspace';
+      'என்க்ரிப்ட் செய்யப்பட்ட மற்றும் பூட்டப்பட்ட வழக்கு • பணி இடத்தில் தட்டி திறக்கவும்';
 
   @override
   String shellChartCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count charts',
-      one: '$count chart',
+      other: '$count சுருள்கள்',
+      one: '$count சுருள்',
     );
     return '$_temp0';
   }
@@ -9958,8 +10096,8 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count notes',
-      one: '$count note',
+      other: '$count குறிப்புகள்',
+      one: '$count குறிப்பு',
     );
     return '$_temp0';
   }
@@ -9971,134 +10109,136 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String shellMediaCount(int count) {
-    return '$count media';
+    return '$count ஊடகம்';
   }
 
   @override
-  String get shellOpenPrimaryChart => 'Open Primary Chart Wheel';
+  String get shellOpenPrimaryChart => 'முதன்மை சுருள் சக்கரத்தை திறக்கவும்';
 
   @override
-  String get shellOpenCaseWorkspace => 'Open Case Workspace';
+  String get shellOpenCaseWorkspace => 'வழக்கு பணி இடத்தை திறக்கவும்';
 
   @override
-  String get shellOpenInBrowserTab => 'Open in Browser Tab';
+  String get shellOpenInBrowserTab => 'பிரவுசர் டேப்பில் திறக்கவும்';
 
   @override
-  String get shellOpenInNewWindow => 'Open in New Window';
+  String get shellOpenInNewWindow => 'புதிய ஜன்னலில் திறக்கவும்';
 
   @override
-  String get shellAddChartToCase => 'Add Chart to Case';
+  String get shellAddChartToCase => 'வழக்கில் சுருளைச் சேர்க்கவும்';
 
   @override
-  String get shellShareViaQr => 'Share via QR Code';
+  String get shellShareViaQr => 'QR குறியீட்டு மூலம் பகிரவும்';
 
   @override
-  String get shellEditLegacyEntry => 'Edit Legacy Entry';
+  String get shellEditLegacyEntry => 'பழைய பதிவை திருத்தவும்';
 
   @override
   String toolDashaFailed(Object error) {
-    return 'Failed to compute Dashas: $error';
+    return 'தசை கணக்கீடு தோல்வி: $error';
   }
 
   @override
   String toolDashaSubscribed(Object system) {
-    return 'Subscribed to $system Dasha transition alerts for this chart.';
+    return 'இந்த சுருளுக்கு $system தசை மாற்ற எச்சரிக்கைகளுக்கு சந்தா செய்யப்பட்டது.';
   }
 
   @override
   String toolDashaSubscribeFailed(Object error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return 'தசை எச்சரிக்கை சந்தா புதுப்பிக்க முடியவில்லை: $error';
   }
 
   @override
   String toolDashaNakLine(Object nakshatra, Object pada, Object lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (பாத $pada) • சுவாமி: $lord';
   }
 
   @override
   String toolDashaTraversed(Object pct) {
-    return '$pct% trav.';
+    return '$pct% கடந்தது.';
   }
 
   @override
   String toolDashaBirthBalance(Object balance) {
-    return 'Birth Balance: $balance';
+    return 'பிறப்பு சமநிலை: $balance';
   }
 
   @override
   String toolDashaActive(Object summary) {
-    return 'ACTIVE DASHA: $summary';
+    return 'செயலில் உள்ள தசை: $summary';
   }
 
   @override
   String toolDashaNextAd(Object lord) {
-    return 'Next AD -> $lord';
+    return 'அடுத்த AD -> $lord';
   }
 
   @override
   String toolDashaNextMd(Object lord) {
-    return 'Next MD -> $lord';
+    return 'அடுத்த MD -> $lord';
   }
 
   @override
   String toolDashaDrillHint(Object level) {
-    return 'TAP ANY PERIOD TO DRILL DOWN TO L$level (PRANADASHA)';
+    return 'எந்தக் காலத்தையும் தட்டி L$level (பிரணதசை) வரை ஆழமாக செல்லவும்';
   }
 
   @override
-  String get toolDashaBalanceBadge => 'BALANCE';
+  String get toolDashaBalanceBadge => 'சமநிலை';
 
   @override
-  String get toolDashaActiveBadge => 'ACTIVE';
+  String get toolDashaActiveBadge => 'செயலில் உள்ளது';
 
   @override
   String get toolDashaCouldNotComputeDashaPeriodsForThisChart =>
-      'Could not compute Dasha periods for this chart.';
+      'இந்த சுருளுக்கு தசை காலங்களை கணக்கிட முடியவில்லை.';
 
   @override
   String get toolDashaParabolaCoreEngineUnavailableInThisEnvironme =>
-      'PARABOLA core engine unavailable in this environment.';
+      'PARABOLA மைய இயந்திரம் இந்தச் சூழலில் கிடைக்கவில்லை.';
 
   @override
   String get toolDashaUnsubscribedFromDashaAlertsForThisChart =>
-      'Unsubscribed from Dasha alerts for this chart.';
+      'இந்த சுருளுக்கான தசை எச்சரிக்கைகளிலிருந்து சந்தா ரத்து செய்யப்பட்டது.';
 
   @override
-  String get toolDashaJumpToActiveDashaNow => 'Jump to Active Dasha (Now)';
+  String get toolDashaJumpToActiveDashaNow =>
+      'செயலில் உள்ள தசைக்கு (இப்போது) செல்லவும்';
 
   @override
   String get toolDashaDashaTransitionAlertsEnabled =>
-      'Dasha Transition Alerts Enabled';
+      'தசை மாற்ற எச்சரிக்கைகள் இயக்கப்பட்டன';
 
   @override
   String get toolDashaSubscribeToDashaTransitionAlerts =>
-      'Subscribe to Dasha Transition Alerts';
+      'தசை மாற்ற எச்சரிக்கைகளுக்கு சந்தா செய்யவும்';
 
   @override
-  String get toolDashaExportDashaTimeline => 'Export Dasha Timeline';
+  String get toolDashaExportDashaTimeline =>
+      'தசை காலவரிசையை ஏற்றுமதி செய்யவும்';
 
   @override
-  String get toolDashaVimshottari120y => 'Vimshottari (120y)';
+  String get toolDashaVimshottari120y => 'விம்ஷோத்தரி (120y)';
 
   @override
-  String get toolDashaYogini36y => 'Yogini (36y)';
+  String get toolDashaYogini36y => 'யோகினி (36y)';
 
   @override
-  String get toolDashaMoon => 'Moon';
+  String get toolDashaMoon => 'சந்திரன்';
 
   @override
-  String get toolDashaYearLengthBasis => 'Year Length Basis';
+  String get toolDashaYearLengthBasis => 'ஆண்டு நீள அடிப்படை';
 
   @override
-  String get toolDashaBphsGuide => 'BPHS Guide';
+  String get toolDashaBphsGuide => 'BPHS வழிகாட்டி';
 
   @override
   String get toolDashaLahiriSiderealAutoApplied =>
-      'Lahiri Sidereal Auto-Applied';
+      'லஹிரி சிடீரியல் தானாகப் பயன்படுத்தப்பட்டது';
 
   @override
   String get toolDashaVimshottariYoginiDashasAlwaysRequireSidereal =>
-      'Vimshottari/Yogini Dashas always require sidereal Nakshatras; Lahiri (SE_SIDM_LAHIRI=1) is automatically applied on tropical charts.';
+      'விம்ஷோத்தரி/யோகினி தாசங்கள் எப்போதும் சிடீரியல் நக்ஷத்திரங்களை தேவைப்படுகின்றன; லஹிரி (SE_SIDM_LAHIRI=1) த்ரோபிகல் چار்டுகளில் தானாகப் பயன்படுத்தப்படுகிறது.';
 
   @override
   String get chartApplyingLetter => 'A';
@@ -10107,1744 +10247,1798 @@ class AppLocalizationsTa extends AppLocalizations {
   String get chartSeparatingLetter => 'S';
 
   @override
-  String get chartZodiacSystemHeading => 'ZODIAC SYSTEM';
+  String get chartZodiacSystemHeading => 'சடரி முறை';
 
   @override
   String chartFilterAyanamsas(int count) {
-    return 'Filter $count ayanamsas...';
+    return '$count அயனಾಂசங்களை வடிகட்ட...';
   }
 
   @override
-  String get chartTrackedBodies => 'TRACKED BODIES';
+  String get chartTrackedBodies => 'கவனிக்கப்படும் பொருட்கள்';
 
   @override
   String get chartTrackedBodiesHint =>
-      'Tap a category to show or hide it. Long-press it to show only that category, or long-press a body to sort it into your own.';
+      'ஒரு பிரிவை தட்டி காட்ட அல்லது மறைக்கவும். நீண்ட அழுத்தம் செய்து அதை மட்டுமே காட்டவும், அல்லது ஒரு பொருளை நீண்ட அழுத்தம் செய்து உங்களுக்கென வரிசைப்படுத்தவும்.';
 
   @override
-  String get chartFewerPoints => 'Fewer points';
+  String get chartFewerPoints => 'குறைவான புள்ளிகள்';
 
   @override
-  String get chartAdvancedPoints => 'Advanced points: angles, lots, asteroids…';
+  String get chartAdvancedPoints =>
+      'மேம்பட்ட புள்ளிகள்: கோணங்கள், லாட்டுகள், கிரகவெட்டுகள்…';
 
   @override
   String get chartMidpointsHint =>
-      'Add only the midpoints you work with; each one then shows on the wheel, in aspects, ACG and everywhere this chart is used.';
+      'நீங்கள் பயன்படுத்தும் மத்திய புள்ளிகளை மட்டுமே சேர்க்கவும்; ஒவ்வொன்றும் சக்கரத்தில், அம்சங்களில், ACG மற்றும் இந்த چار்ட் பயன்படுத்தப்படும் அனைத்து இடங்களிலும் காட்டப்படும்.';
 
   @override
-  String get chartAddMidpoint => 'Add midpoint';
+  String get chartAddMidpoint => 'மத்திய புள்ளியைச் சேர்க்க';
 
   @override
   String chartConjunctionOrbValue(String deg) {
-    return 'Conjunction Orb: $deg°';
+    return 'இணைப்பு வட்டம்: $deg°';
   }
 
   @override
-  String get chartOverlayAntiscia => 'Antiscia (180° − λ)';
+  String get chartOverlayAntiscia => 'அன்டிஷியா (180° − λ)';
 
   @override
-  String get chartOverlayContraAntiscia => 'Contra-Antiscia';
+  String get chartOverlayContraAntiscia => 'கونت்ரா-அன்டிஷியா';
 
   @override
-  String get chartOverlayBounds => 'Bounds Ring';
+  String get chartOverlayBounds => 'பெறுகள் வட்டம்';
 
   @override
-  String get chartOverlaySpecialLagnas => 'Special Lagnas';
+  String get chartOverlaySpecialLagnas => 'சிறப்பு லக்னங்கள்';
 
   @override
-  String get chartOverlayArudha => 'Arudha Padas';
+  String get chartOverlayArudha => 'அரு஢ பாகங்கள்';
 
   @override
-  String get chartOverlayAlmuten => 'Almuten Ring';
+  String get chartOverlayAlmuten => 'அல்முடன் வட்டம்';
 
   @override
   String toolZrLotSpan(Object lot, Object years) {
-    return 'Lot of $lot (${years}y)';
+    return '$lot லாட்டு ($years ஆண்டுகள்)';
   }
 
   @override
   String toolZrSavedPage(Object title) {
-    return 'Saved ZR page \"$title\" to case.';
+    return '\"$title\" சேமிக்கப்பட்ட ZR பக்கம் கேஸில் சேமிக்கப்பட்டது.';
   }
 
   @override
   String get toolZrComputeUnavailable =>
-      'Could not compute Zodiacal Releasing — houses/Ascendant or classical planets unavailable for this chart.';
+      'சடரி விடுவிப்பை கணக்கிட முடியவில்லை — இந்த چار்டிற்கு வீடுகள்/உதய லக்னம் அல்லது கிளாசிக்கல் கிரகங்கள் கிடைக்கவில்லை.';
 
   @override
   String toolZrComputeFailed(Object error) {
-    return 'Failed to compute Zodiacal Releasing: $error';
+    return 'சடரி விடுவிப்பை கணக்கிடுவதில் தோல்வி: $error';
   }
 
   @override
   String toolZrSubperiodsFailed(Object error) {
-    return 'Failed to load subperiods: $error';
+    return 'துணை காலங்களை ஏற்றுவதில் தோல்வி: $error';
   }
 
   @override
   String toolZrExpandFailed(Object error) {
-    return 'Could not expand active period: $error';
+    return 'செயல்பட்ட காலத்தை விரிவாக்க முடியவில்லை: $error';
   }
 
   @override
   String toolZrDrillHint(String lot, int level) {
-    return 'LOT OF $lot • TAP TO DRILL DOWN TO L$level';
+    return '$lot லாட்டு • L$level-க்கு கீழே செல்ல தட்டவும்';
   }
 
   @override
   String toolZrRuledBy(Object ruler) {
-    return 'ruled by $ruler';
+    return '$ruler ஆள்கிறது';
   }
 
   @override
   String get toolZrVaultStorageRequiresNativeCoreLibrary =>
-      'Vault storage requires native core library.';
+      'வால்ட் சேமிப்புக்கு நேட்டிவ் கோர் லைப்ரரி தேவை.';
 
   @override
-  String get toolZrSaveZrInvestigationToCase => 'Save ZR Investigation to Case';
+  String get toolZrSaveZrInvestigationToCase => 'ZR விசாரணையை கேஸில் சேமிக்க';
 
   @override
-  String get toolZrTargetCaseChart => 'Target Case & Chart';
+  String get toolZrTargetCaseChart => 'இலக்கு கேஸ் & چار்ட்';
 
   @override
-  String get toolZrCreateCaseFirst => 'Create Case First';
+  String get toolZrCreateCaseFirst => 'முதலில் கேஸை உருவாக்கவும்';
 
   @override
-  String get toolZrBookmarkTitle => 'Bookmark Title';
+  String get toolZrBookmarkTitle => 'புக்மார்க் தலைப்பு';
 
   @override
-  String get toolZrResearchNotesOptional => 'Research Notes (Optional)';
+  String get toolZrResearchNotesOptional => 'ஆராய்ச்சி குறிப்புகள் (விருப்பம்)';
 
   @override
-  String get toolZrSaveToCase => 'Save to Case';
+  String get toolZrSaveToCase => 'கேஸில் சேமிக்க';
 
   @override
-  String get toolZrFailedToSaveZrPage => 'Failed to save ZR page.';
+  String get toolZrFailedToSaveZrPage => 'ZR பக்கத்தை சேமிப்பதில் தோல்வி.';
 
   @override
-  String get toolZrNoChartSelected => 'No chart selected.';
+  String get toolZrNoChartSelected => 'எந்த چار்டும் தேர்ந்தெடுக்கப்படவில்லை.';
 
   @override
   String get toolZrCurrentDateIsOutsideThis100YearZrSpan =>
-      'Current date is outside this 100-year ZR span.';
+      'தற்போதைய நாள் இந்த 100 ஆண்டுகள் ZR வரம்பிற்கு வெளியே உள்ளது.';
 
   @override
-  String get toolZrZodiacalReleasing => 'ZODIACAL RELEASING';
+  String get toolZrZodiacalReleasing => 'சடரி விடுவிப்பு';
 
   @override
-  String get toolZrExportZrReport => 'Export ZR Report';
+  String get toolZrExportZrReport => 'ZR அறிக்கையை ஏற்றுமதி செய்யவும்';
 
   @override
-  String get toolZrNoPeriodsComputed => 'No periods computed.';
+  String get toolZrNoPeriodsComputed => 'காலம் கணக்கிடப்படவில்லை.';
 
   @override
-  String get toolZrActive => 'ACTIVE';
+  String get toolZrActive => 'செயலில்';
 
   @override
-  String get caseWsNativeUnavailable =>
-      'Parabola native library is unavailable.';
+  String get caseWsNativeUnavailable => 'Parabola இயற்கை நூலகம் கிடைக்கவில்லை.';
 
   @override
   String caseWsLoadFailed(String caseId) {
-    return 'Could not load case \"$caseId\".';
+    return 'கேஸ் \"$caseId\"ஐ ஏற்ற முடியவில்லை.';
   }
 
   @override
-  String get caseWsMoveToBin => 'Move to Recovery Bin';
+  String get caseWsMoveToBin => 'மீட்கல் பெட்டிக்கு நகர்த்தவும்';
 
   @override
   String caseWsMovedToBin(String label) {
-    return 'Moved \"$label\" to Recovery Bin.';
+    return '\"$label\" மீட்கல் பெட்டிக்கு நகர்த்தப்பட்டது.';
   }
 
   @override
-  String get caseWsUndo => 'UNDO';
+  String get caseWsUndo => 'மீட்டவும்';
 
   @override
-  String get caseWsCaseTitleLabel => 'Case Title';
+  String get caseWsCaseTitleLabel => 'கேஸ் தலைப்பு';
 
   @override
-  String get caseWsCategoryLabel => 'Category';
+  String get caseWsCategoryLabel => 'வகை';
 
   @override
-  String get caseWsTagsLabel => 'Tags (comma separated)';
+  String get caseWsTagsLabel => 'குறிச்சொற்கள் (கமா பிரிப்பு)';
 
   @override
-  String get caseWsTagsHint => 'client, synastry, career';
+  String get caseWsTagsHint => 'வாடிக்கையாளர், சினாஸ்ட்ரி, தொழில்';
 
   @override
-  String get caseWsSummaryLabel => 'Summary / Research Question';
+  String get caseWsSummaryLabel => 'சுருக்கம் / ஆராய்ச்சி கேள்வி';
 
   @override
-  String get caseWsAttachMediaTitle => 'Attach Case Media / Document';
+  String get caseWsAttachMediaTitle => 'கேஸ் ஊடகம் / ஆவணத்தை இணைக்கவும்';
 
   @override
-  String get caseWsChooseFiles => 'Choose Files from Device';
+  String get caseWsChooseFiles =>
+      'சாதனத்தில் இருந்து கோப்புகளைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get caseWsRemoveAttachment => 'Remove attachment';
+  String get caseWsRemoveAttachment => 'இணைப்பை அகற்றவும்';
 
   @override
-  String get caseWsCaptionLabel => 'Caption / Description';
+  String get caseWsCaptionLabel => 'கேப்ஷன் / விளக்கம்';
 
   @override
-  String get caseWsCaptionHint => 'e.g. Birth certificate scan';
+  String get caseWsCaptionHint => 'உதாரணம்: பிறந்த சான்றிதழ் ஸ்கேன்';
 
   @override
-  String get caseWsHideManualPath => 'Hide manual path';
+  String get caseWsHideManualPath => 'கைமுறை பாதையை மறைக்கவும்';
 
   @override
-  String get caseWsShowManualPath => 'Or enter local file path manually';
+  String get caseWsShowManualPath =>
+      'அல்லது உள்ளூர் கோப்பு பாதையை கைமுறையாக உள்ளிடவும்';
 
   @override
-  String get caseWsSourcePathLabel => 'Source File Path';
+  String get caseWsSourcePathLabel => 'மூல கோப்பு பாதை';
 
   @override
-  String get caseWsSelectFileOrPath => 'Select a file or enter a path.';
+  String get caseWsSelectFileOrPath =>
+      'ஒரு கோப்பைத் தேர்ந்தெடுக்கவும் அல்லது ஒரு பாதையை உள்ளிடவும்.';
 
   @override
-  String get caseWsFileMissing => 'File does not exist on disk.';
+  String get caseWsFileMissing => 'கோப்பு டிஸ்க்கில் இல்லை.';
 
   @override
-  String get caseWsAttach => 'Attach';
+  String get caseWsAttach => 'இணைக்கவும்';
 
   @override
-  String get caseWsOpenPlanetarium => 'Open in Planetarium';
+  String get caseWsOpenPlanetarium => 'பிளanetாரியத்தில் திறக்கவும்';
 
   @override
-  String get caseWsOpenNewWindow => 'Open Case in New Window';
+  String get caseWsOpenNewWindow => 'புதிய ஜன்னலில் கேஸைத் திறக்கவும்';
 
   @override
-  String get caseWsShareMenuTooltip => 'Share, Wallpaper & Lenses';
+  String get caseWsShareMenuTooltip => 'பகிர்வு, சுவர் காகிதம் & லென்ஸ்';
 
   @override
-  String get caseWsMenuShareCase => 'Share Case (QR / Quick Share / AirDrop)';
+  String get caseWsMenuShareCase =>
+      'கேஸைப் பகிரவும் (QR / விரைவுப் பகிர்வு / AirDrop)';
 
   @override
-  String get caseWsMenuExportCase => 'Export Case / Send to Drive / LAN';
+  String get caseWsMenuExportCase =>
+      'கேஸை ஏற்றுமதி செய்யவும் / டிரைவுக்கு அனுப்பவும் / LAN';
 
   @override
-  String get caseWsMenuImportQr => 'Import QR or .parabola Bundle';
+  String get caseWsMenuImportQr =>
+      'QR அல்லது .parabola பக்கேஜை இறக்குமதி செய்யவும்';
 
   @override
-  String get caseWsMenuMassImport => 'Mass Import Rival Charts';
+  String get caseWsMenuMassImport =>
+      'பல்வேறு வரைபடங்களை பெருமளவில் இறக்குமதி செய்யவும்';
 
   @override
-  String get caseWsMenuMakePost => 'Make a Post (Media Studio)';
+  String get caseWsMenuMakePost => 'ஒரு பதிவை உருவாக்கவும் (மீடியா ஸ்டூடியோ)';
 
   @override
-  String get caseWsMenuAlerts => 'Alerts for People in This Case';
+  String get caseWsMenuAlerts => 'இந்த கேஸில் உள்ள நபர்களுக்கான எச்சரிக்கைகள்';
 
   @override
-  String get caseWsMenuCast => 'Cast to Wide Display';
+  String get caseWsMenuCast => 'விரிவான திரையிட ஒளிபரப்பு செய்யவும்';
 
   @override
-  String get caseWsMenuWallpaper => 'Wallpaper & Glass';
+  String get caseWsMenuWallpaper => 'சுவர் காகிதம் & கிளாஸ்';
 
   @override
-  String get caseWsMenuLenses => 'Tradition Lenses';
+  String get caseWsMenuLenses => 'பாரம்பரிய லென்ஸ்';
 
   @override
-  String get caseWsMenuImportContact => 'Import Contact / .vcf Card';
+  String get caseWsMenuImportContact =>
+      'தொடர்பு / .vcf கார்டை இறக்குமதி செய்யவும்';
 
   @override
-  String get caseWsMenuUnlockCase => 'Unlock Encrypted Case';
+  String get caseWsMenuUnlockCase =>
+      'என்க்ரிப்ட் செய்யப்பட்ட கேஸைத் திறக்கவும்';
 
   @override
-  String get caseWsMenuManageEncryption => 'Manage Case Encryption / Lock';
+  String get caseWsMenuManageEncryption =>
+      'கேஸ் என்க்ரிப்ஷன் / பூட்டை நிர்வகிக்கவும்';
 
   @override
-  String get caseWsMenuEncryptCase => 'Encrypt Case Alone';
+  String get caseWsMenuEncryptCase => 'கேஸை மட்டுமே என்க்ரிப்ட் செய்யவும்';
 
   @override
-  String get caseWsEditDetailsTooltip => 'Edit Case Details';
+  String get caseWsEditDetailsTooltip => 'கேஸ் விவரங்களை திருத்து';
 
   @override
-  String get caseWsAddChartButton => 'ADD CHART';
+  String get caseWsAddChartButton => 'சார್ಟ್ சேர்க்க';
 
   @override
-  String get caseWsTabCompare => 'Compare';
+  String get caseWsTabCompare => 'ஒப்பிடு';
 
   @override
   String caseWsTabNotes(int count) {
-    return 'Notes & Docs ($count)';
+    return 'குறிப்புகள் & ஆவணங்கள் ($count)';
   }
 
   @override
   String caseWsTabZr(int count) {
-    return 'ZR Pages ($count)';
+    return 'ZR பக்கங்கள் ($count)';
   }
 
   @override
   String caseWsTabMedia(int count) {
-    return 'Media ($count)';
+    return 'மீடியா ($count)';
   }
 
   @override
-  String get caseWsTabFamily => 'Family Tree';
+  String get caseWsTabFamily => 'குடும்ப மரம்';
 
   @override
   String caseWsTabSheets(int count) {
-    return 'Sheets ($count)';
+    return 'ஷீட்டுகள் ($count)';
   }
 
   @override
   String caseWsTabCalculations(int count) {
-    return 'Calculations ($count)';
+    return 'கணக்கீடுகள் ($count)';
   }
 
   @override
   String caseWsCategoryChartCount(String category, int count) {
-    return '$category • $count chart(s)';
+    return '$category • $count சார்ட்(கள்)';
   }
 
   @override
-  String get caseWsThisCase => 'This Case';
+  String get caseWsThisCase => 'இந்த கேஸ்';
 
   @override
   String caseWsLockedTitle(String title) {
-    return '$title is Encrypted & Locked';
+    return '$title குறியாக்கம் செய்யப்பட்டு பூட்டப்பட்டுள்ளது';
   }
 
   @override
   String get caseWsLockedSubtitle =>
-      'Authenticate with your device lock or item passphrase to decrypt charts, notes, ZR sessions, and media.';
+      'சார்ட்டுகள், குறிப்புகள், ZR அமர்வுகள் மற்றும் மீடியாவை மறைமுகப்படுத்த, உங்கள் சாதன பூட்டு அல்லது பொருள் கடவுச்சொல்லை பயன்படுத்தி அங்கீகரிக்கவும்.';
 
   @override
-  String get caseWsNoCharts => 'This case does not have any charts yet.';
+  String get caseWsNoCharts => 'இந்த கேஸில் இன்னும் எந்த சார்ட்டும் இல்லை.';
 
   @override
   String get caseWsNoChartsHint =>
-      'Add a natal chart, partner chart, event, or year-only profile.';
+      'ஜாதக சார்ட், ஜோடி சார்ட், நிகழ்வு அல்லது வருட மட்டுமே சுயவிவரத்தைச் சேர்க்கவும்.';
 
   @override
-  String get caseWsAddFirstChart => 'Add First Chart';
+  String get caseWsAddFirstChart => 'முதல் சார்ட்டைச் சேர்க்க';
 
   @override
   String caseWsChartCount(int count) {
-    return '$count chart(s)';
+    return '$count சார்ட்(கள்)';
   }
 
   @override
   String caseWsMoveSelected(int count) {
-    return 'Move ($count)';
+    return 'கிளiske ($count)';
   }
 
   @override
-  String get caseWsBulkSort => 'Bulk Sort';
+  String get caseWsBulkSort => 'பலவித வரிசைப்படுத்து';
 
   @override
   String get caseWsEncryptedChartSubtitle =>
-      'Encrypted chart — unlock to view chart wheel or details.';
+      'குறியாக்கம் செய்யப்பட்ட சார்ட் — சார்ட் சக்கரம் அல்லது விவரங்களைப் பார்க்க பூட்டを開ிக்கவும்.';
 
   @override
-  String get caseWsPrimaryChart => 'Primary Chart';
+  String get caseWsPrimaryChart => 'முதன்மை சார்ட்';
 
   @override
-  String get caseWsSetPrimaryChart => 'Set as Primary Chart';
+  String get caseWsSetPrimaryChart => 'முதன்மை சார்ட்டாக அமைக்க';
 
   @override
-  String get caseWsHouseless => 'HOUSELESS';
+  String get caseWsHouseless => 'வீடற்ற';
 
   @override
   String caseWsDateLine(String date, String precision) {
-    return 'Date: $date ($precision)';
+    return 'நாள்: $date ($precision)';
   }
 
   @override
   String caseWsTimeLine(String time) {
-    return 'Time: $time';
+    return 'நேரம்: $time';
   }
 
   @override
   String caseWsLocationLine(String place) {
-    return 'Location: $place';
+    return 'இடம்: $place';
   }
 
   @override
-  String get caseWsCoordinates => 'Coordinates';
+  String get caseWsCoordinates => 'அடையாள எண்கள்';
 
   @override
-  String get caseWsLocationUnknown => 'Location: Unknown';
+  String get caseWsLocationUnknown => 'இடம்: தெரியாதது';
 
   @override
-  String get caseWsActionChartWheel => 'Chart Wheel';
+  String get caseWsActionChartWheel => 'சார்ட் சக்கரம்';
 
   @override
-  String get caseWsActionInTab => 'In Tab';
+  String get caseWsActionInTab => 'டேபில்';
 
   @override
-  String get caseWsActionYearEphemeris => 'Year Ephemeris';
+  String get caseWsActionYearEphemeris => 'வருட எஃபெமரிஸ்';
 
   @override
-  String get caseWsActionSky => 'Sky';
+  String get caseWsActionSky => 'வானம்';
 
   @override
-  String get caseWsActionPatternSearch => 'Pattern Search & Returns';
+  String get caseWsActionPatternSearch => 'மாதிரி தேடல் & திரும்பங்கள்';
 
   @override
-  String get caseWsActionMove => 'Move / New Case';
+  String get caseWsActionMove => 'கிளiske / புதிய கேஸ்';
 
   @override
-  String get caseWsClientAlertsOn => 'Client • Alerts ON';
+  String get caseWsClientAlertsOn => 'வாடிக்கையாளர் • எச்சரிக்கைகள் ON';
 
   @override
-  String get caseWsClient => 'Client';
+  String get caseWsClient => 'வாடிக்கையாளர்';
 
   @override
-  String get caseWsAlertsOn => 'Alerts ON';
+  String get caseWsAlertsOn => 'எச்சரிக்கைகள் ON';
 
   @override
-  String get caseWsDesignationAlerts => 'Designation & Alerts';
+  String get caseWsDesignationAlerts => 'பெயரிடல் & எச்சரிக்கைகள்';
 
   @override
-  String get caseWsContact => 'Contact';
+  String get caseWsContact => 'தொடர்பு';
 
   @override
-  String get caseWsAddContact => 'Add Contact';
+  String get caseWsAddContact => 'தொடர்பைச் சேர்க்க';
 
   @override
-  String get caseWsLockDecrypt => 'Lock / Decrypt';
+  String get caseWsLockDecrypt => 'பூட்டி / மறைக்கப்பட்டதை திறக்க';
 
   @override
-  String get caseWsEncrypt => 'Encrypt';
+  String get caseWsEncrypt => 'மறைக்க';
 
   @override
-  String get caseWsDeleteChartTooltip => 'Delete Chart';
+  String get caseWsDeleteChartTooltip => 'சார트를 நீக்கு';
 
   @override
   String caseWsDeleteChartTitle(String label) {
-    return 'Move chart \"$label\" to Recovery Bin?';
+    return '\"$label\" சாரத்தை மீட்பு பெட்டிக்கு நகர்த்துவீங்களா?';
   }
 
   @override
   String get caseWsDeleteChartMessage =>
-      'You can restore this chart or any of its earlier revisions from the Recovery Bin.';
+      'இந்த சாரத்தை அல்லது அதன் முந்தைய பதிப்புகளை மீட்பு பெட்டியில் இருந்து மீட்டெடுக்கலாம்.';
 
   @override
   String get caseWsCompareNeedsChart =>
-      'Add at least one chart to run Bi-Wheel comparison.';
+      'Bi-Wheel ஒப்பீட்டை இயக்க குறைந்தது ஒரு சாரத்தைச் சேர்க்கவும்.';
 
   @override
-  String get caseWsCurrentSkyLive => 'Current Sky (Live Transits)';
+  String get caseWsCurrentSkyLive => 'தற்போதைய வானம் (உயிர் கிரகச் சഞ്ചாரம்)';
 
   @override
   String get caseWsMultiWheelHeading =>
-      'MULTI-WHEEL RINGS (CONCENTRIC + LIVE TRANSIT SCRUB)';
+      'பல சக்கர வட்டங்கள் (சமகேಂದ್ರ + உயிர் கிரகச் சஞ்சாரம்)';
 
   @override
-  String get caseWsInnerWheel => 'Inner Wheel (A)';
+  String get caseWsInnerWheel => 'உள்ள சக்கரம் (A)';
 
   @override
-  String get caseWsOuterWheel => 'Outer Wheel (B)';
+  String get caseWsOuterWheel => 'வெளி சக்கரம் (B)';
 
   @override
-  String get caseWsComparing => 'Comparing...';
+  String get caseWsComparing => 'ஒப்பிடுகிறோம்...';
 
   @override
   String caseWsInnerLegend(String label) {
-    return 'Inner: $label';
+    return 'உள்ளது: $label';
   }
 
   @override
   String caseWsRingLegend(String label) {
-    return 'Ring: $label';
+    return 'வட்டம்: $label';
   }
 
   @override
   String caseWsOuterTransitLegend(String moment) {
-    return 'Outer Transit: $moment';
+    return 'வெளி சஞ்சாரம்: $moment';
   }
 
   @override
-  String get caseWsSpanHorizon => '±5Y Horizon';
+  String get caseWsSpanHorizon => '±5Y எல்லை';
 
   @override
-  String get caseWsSpanCycleMap => 'Cycle Map 120Y';
+  String get caseWsSpanCycleMap => 'சுழற்சி வரைபடம் 120Y';
 
   @override
   String caseWsSpanCycleMapYears(int years) {
-    return 'Cycle Map ${years}Y';
+    return 'சுழற்சி வரைபடம் ${years}Y';
   }
 
   @override
-  String get caseWsSpanFull => 'Full Ephem';
+  String get caseWsSpanFull => 'முழு எபhemeris';
 
   @override
   String caseWsCrossAspects(int count) {
-    return 'CROSS-ASPECTS ($count)';
+    return 'குறுக்கு கோணங்கள் ($count)';
   }
 
   @override
-  String get caseWsNoCrossAspects => 'No exact cross-aspects within orb.';
+  String get caseWsNoCrossAspects =>
+      'வரம்பிற்குள் துல்லியமான குறுக்கு கோணங்கள் இல்லை.';
 
   @override
-  String get caseWsCertain => 'CERTAIN';
+  String get caseWsCertain => 'நிச்சயம்';
 
   @override
-  String get caseWsTimeDependent => 'TIME-DEP';
+  String get caseWsTimeDependent => 'நேர சார்ந்தது';
 
   @override
-  String get caseWsOuterInInner => 'OUTER (B) PLANETS IN INNER (A) HOUSES';
+  String get caseWsOuterInInner => 'வெளி (B) கிரகங்கள் உள்ள (A) வீடுகளில்';
 
   @override
-  String get caseWsInnerInOuter => 'INNER (A) PLANETS IN OUTER (B) HOUSES';
+  String get caseWsInnerInOuter => 'உள்ள (A) கிரகங்கள் வெளி (B) வீடுகளில்';
 
   @override
-  String get caseWsCycleMapTitle => 'Orbital Cycle Map';
+  String get caseWsCycleMapTitle => 'வட்ட சுழற்சி வரைபடம்';
 
   @override
   String get caseWsCycleMapBody =>
-      'Plots slow planetary orbital returns across a selectable window from the primary chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      'முதன்மை சாரத்திலிருந்து தேர்ந்தெடுக்கப்பட்ட கால இடைவெளியில் மெதுவான கிரக வட்ட திருப்பங்களை வரைபடமாக்குகிறது. இது மட்டுமே ஒரு வடிவியல் சுழற்சி வரைபடம் — ஆயுள் மதிப்பீடு அல்லது கவுண்ட்ட்டவுன் அல்ல. நீங்கள் எந்த நேரத்திலும் மையப்படுத்தப்பட்ட ±5Y எல்லைக்கு திரும்பலாம்.';
 
   @override
-  String get caseWsOpenCycleMap => 'Open Cycle Map';
+  String get caseWsOpenCycleMap => 'சுழற்சி வரைபடத்தை திறக்க';
 
   @override
-  String get caseWsNotesLockedTitle => 'Case Notes are Locked';
+  String get caseWsNotesLockedTitle => 'கேஸ் குறிப்புகள் பூட்டப்பட்டுள்ளன';
 
   @override
   String get caseWsNotesLockedSubtitle =>
-      'Unlock this encrypted case to read or add notes.';
+      'குறிப்புகளை வாசிக்க அல்லது சேர்க்க இந்த என்க்ரிப்ட் செய்யப்பட்ட கேஸை திறக்கவும்.';
 
   @override
-  String get caseWsNotesHeading => 'INVESTIGATION NOTES & SYNTHESIS';
+  String get caseWsNotesHeading => 'தடசனக் குறிப்புகள் மற்றும் ஒருங்கிணைப்பு';
 
   @override
-  String get caseWsNewDocument => 'New Document';
+  String get caseWsNewDocument => 'புதிய ஆவணம்';
 
   @override
-  String get caseWsJournalEntry => 'Journal Entry';
+  String get caseWsJournalEntry => 'ஜர்னல் பதிவு';
 
   @override
-  String get caseWsNoNotes => 'No notes saved in this case yet.';
+  String get caseWsNoNotes =>
+      'இந்த கேஸில் இன்னும் குறிப்புகள் சேமிக்கப்படவில்லை.';
 
   @override
   String caseWsEncryptedNote(String title) {
-    return '$title (Encrypted Note)';
+    return '$title (மறைக்கப்பட்ட குறிப்பு)';
   }
 
   @override
-  String get caseWsEncryptNote => 'Encrypt Note Alone';
+  String get caseWsEncryptNote => 'குறிப்பை மட்டும் மறைக்க';
 
   @override
-  String get caseWsManageNoteEncryption => 'Manage Note Encryption / Lock';
+  String get caseWsManageNoteEncryption =>
+      'குறிப்பு மறைப்பு / பூட்டலை நிர்வகிக்க';
 
   @override
-  String get caseWsEditNote => 'Edit Note';
+  String get caseWsEditNote => 'குறிப்பை திருத்து';
 
   @override
-  String get caseWsDeleteNote => 'Delete Note';
+  String get caseWsDeleteNote => 'குறிப்பை நீக்கு';
 
   @override
   String caseWsDeleteNoteTitle(String title) {
-    return 'Move note \"$title\" to Recovery Bin?';
+    return '\"$title\" குறிப்பை மீட்பு பெட்டிக்கு நகர்த்துவீங்களா?';
   }
 
   @override
   String get caseWsDeleteNoteMessage =>
-      'The note will be kept safely in the Recovery Bin until you restore or purge it.';
+      'நீங்கள் அதை மீட்டெடுக்க அல்லது நீக்கும் வரை குறிப்பு பாதுகாப்பாக மீட்பு பெட்டியில் வைக்கப்படும்.';
 
   @override
-  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
+  String get caseWsZrLockedTitle =>
+      'சேமிக்கப்பட்ட ZR அமர்வுகள் பூட்டப்பட்டுள்ளன';
 
   @override
   String get caseWsZrLockedSubtitle =>
-      'Unlock this encrypted case to view Zodiacal Releasing studies.';
+      'இந்த குறியாக்கப்பட்ட விவரத்தை திறக்க, ஜோதிட விமர்சனங்களைப் பார்க்கவும்.';
 
   @override
   String get caseWsNoZr =>
-      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
+      'இன்னும் எந்த ஜோதிட விமர்சன பக்கங்களும் புக்மார்க் செய்யப்படவில்லை.\nஎந்த ஒரு வரைபடத்தின் ஜோதிட காலவரிசையைத் திறக்கவும் மற்றும் \"சேமிக்க\" ஐயை அழுத்தவும்.';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (Encrypted ZR Study)';
+    return '$title (குறியாக்கப்பட்ட ஜோதிட ஆய்வு)';
   }
 
   @override
-  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
+  String get caseWsEncryptZr => 'ஜோதிட ஆய்வை மட்டுமே குறியாக்கவும்';
 
   @override
-  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
+  String get caseWsManageZrEncryption =>
+      'ஜோதிட குறியாக்கம் / பூட்டை நிர்வகிக்கவும்';
 
   @override
-  String get caseWsDeleteZr => 'Delete ZR Page';
+  String get caseWsDeleteZr => 'ஜோதிட பக்கத்தை நீக்கவும்';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return 'Move ZR page \"$title\" to Recovery Bin?';
+    return '\"$title\" ஜோதிட பக்கத்தை மீட்பு பெட்டிக்கு நகர்த்த வேண்டுமா?';
   }
 
   @override
   String get caseWsDeleteZrMessage =>
-      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
+      'இந்த சேமிக்கப்பட்ட ஜோதிட ஆய்வை எப்போதும் மீட்பு பெட்டியிலிருந்து மீட்டெடுக்கலாம்.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return 'No viewer found for \"$filename\" — try Share to send to another app.';
+    return '\"$filename\" க்கான பார்வையாளர் கிடைக்கவில்லை — பகிர்வை முயற்சிக்கவும்.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'Case Media is Locked';
+  String get caseWsMediaLockedTitle => 'கேஸ் ஊடகங்கள் பூட்டப்பட்டுள்ளன';
 
   @override
   String get caseWsMediaLockedSubtitle =>
-      'Unlock this encrypted case to view encrypted attachments.';
+      'இந்த குறியாக்கப்பட்ட விவரத்தை திறக்க, குறியாக்கப்பட்ட இணைப்புகளைப் பார்க்கவும்.';
 
   @override
-  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
+  String get caseWsMediaHeading => 'கேஸ் ஆவணங்கள் & புகைப்படங்கள்';
 
   @override
-  String get caseWsAttachFile => 'Attach File';
+  String get caseWsAttachFile => 'கோப்பை இணைக்கவும்';
 
   @override
-  String get caseWsNoMedia => 'No media files attached to this case yet.';
+  String get caseWsNoMedia =>
+      'இந்த விவரத்திற்கு இன்னும் ஊடகக் கோப்புகள் இணைக்கப்படவில்லை.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (Encrypted Media)';
+    return '$filename (குறியாக்கப்பட்ட ஊடகம்)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • Encrypted';
+  String get caseWsEncryptedSuffix => ' • குறியாக்கப்பட்ட';
 
   @override
-  String get caseWsShare => 'Share';
+  String get caseWsShare => 'பகிரவும்';
 
   @override
-  String get caseWsEncryptMedia => 'Encrypt Media Alone';
+  String get caseWsEncryptMedia => 'ஊடகத்தை மட்டுமே குறியாக்கவும்';
 
   @override
-  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
+  String get caseWsManageMediaEncryption =>
+      'ஊடக குறியாக்கம் / பூட்டை நிர்வகிக்கவும்';
 
   @override
-  String get caseWsShareFile => 'Share File';
+  String get caseWsShareFile => 'கோப்பை பகிரவும்';
 
   @override
-  String get caseWsRemoveMedia => 'Remove Media';
+  String get caseWsRemoveMedia => 'ஊடகத்தை நீக்கவும்';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return 'Move media \"$filename\" to Recovery Bin?';
+    return '\"$filename\" ஊடகத்தை மீட்பு பெட்டிக்கு நகர்த்த வேண்டுமா?';
   }
 
   @override
   String get caseWsDeleteMediaMessage =>
-      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
+      'இணைப்பு கோப்பு மற்றும் அதன் கேப்ஷன் மெட்டாடேட்டா இரண்டும் மீட்பு பெட்டியிலிருந்து மீட்டெடுக்கக்கூடியவை.';
 
   @override
-  String get caseWsUnlock => 'Unlock';
+  String get caseWsUnlock => 'திறக்கவும்';
 
   @override
-  String get caseWsUnlockItem => 'Unlock Item';
+  String get caseWsUnlockItem => 'உருப்படியைத் திறக்கவும்';
 
   @override
   String get caseWsNoKeyringKey =>
-      'No legacy Linux Keyring key found for this item.';
+      'இந்த உருப்பಡிக்கு எந்த பாரம்பரிய லினக்ஸ் கீரிங் கீயும் கிடைக்கவில்லை.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'திறக்குதல் தோல்வி: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return 'Unlock $label';
+    return '$label-ஐ திறக்கவும்';
   }
 
   @override
-  String get caseWsItemPassphrase => 'Item Passphrase';
+  String get caseWsItemPassphrase => 'உருப்படி கடவுச்சொல்';
 
   @override
   String caseWsUnlockReason(String label) {
-    return 'Unlock \"$label\"';
+    return '\"$label\"-ஐ திறக்கவும்';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return 'Protect \"$label\" with your device lock';
+    return '\"$label\"-ஐ உங்கள் சாதன பூட்டுடன் பாதுகாக்கவும்';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'Encryption failed: $error';
+    return 'குறியாக்கம் தோல்வி: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'Security: $label';
+    return 'பாதுகாப்பு: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'This $scope is encrypted and currently unlocked in memory.';
+    return 'இந்த $scope குறியாக்கப்பட்டுள்ளது மற்றும் தற்போது நினைவகத்தில் திறக்கப்பட்டுள்ளது.';
   }
 
   @override
-  String get caseWsLockNow => 'Lock Now';
+  String get caseWsLockNow => 'இப்போது பூட்டவும்';
 
   @override
-  String get caseWsRemoveEncryption => 'Remove Encryption';
+  String get caseWsRemoveEncryption => 'குறியாக்கத்தை நீக்கவும்';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'Could not remove encryption: $error';
+    return 'குறியாக்கத்தை நீக்க முடியவில்லை: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
+  String get caseWsClientAlertsOptIn =>
+      'கிளையண்ட் சீக்-இன் எச்சரிக்கைகளுக்கு ஒப்புக்கொள்ளவும்';
 
   @override
-  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
+  String get caseWsChartAlertsOptIn =>
+      'இந்த வரைபடத்திற்கு முன்கூட்டிய எச்சரிக்கைகளை இயக்கவும்';
 
   @override
   String get caseWsAlertsDescription =>
-      'Sends upcoming lunations, transits & lifecycle returns.';
+      'அடுத்து வரும் சந்திர திதிகள், கிரக சஞ்சாரங்கள் மற்றும் வாழ்க்கை திரும்பல்களை அனுப்புகிறது.';
 
   @override
-  String get caseWsImportOsContact => 'Import OS Contact';
+  String get caseWsImportOsContact => 'OS தொடர்பு கொள்பவரை இறக்குமதி செய்யவும்';
 
   @override
-  String get caseWsContactExported => 'Exported contact to device Contacts.';
+  String get caseWsContactExported =>
+      'தொடர்பு கொள்பவர் சாதனம் தொடர்பு கொள்பவர்களுக்கு ஏற்றுமதி செய்யப்பட்டது.';
 
   @override
-  String get caseWsContactExportFailed => 'Could not export contact to device.';
+  String get caseWsContactExportFailed =>
+      'தொடர்பு கொள்பவரை சாதனத்திற்கு ஏற்றுமதி செய்ய முடியவில்லை.';
 
   @override
-  String get caseWsExportToContacts => 'Export to Contacts';
+  String get caseWsExportToContacts =>
+      'தொடர்பு கொள்பவர்களுக்கு ஏற்றுமதி செய்யவும்';
 
   @override
-  String get caseWsExportVcf => 'Export .vcf';
+  String get caseWsExportVcf => '.vcf ஐ ஏற்றுமதி செய்யவும்';
 
   @override
-  String get caseWsSaveContact => 'Save Contact';
+  String get caseWsSaveContact => 'தொடர்பு கொள்பவரை சேமிக்கவும்';
 
   @override
-  String get caseWsCalcLockedTitle => 'Case Calculations are Locked';
+  String get caseWsCalcLockedTitle => 'கேஸ் கணக்கீடுகள் பூட்டப்பட்டுள்ளன';
 
   @override
   String get caseWsCalcLockedSubtitle =>
-      'Unlock this encrypted Case to inspect `.pcalc.json` calculation artifacts.';
+      'இந்த குறியிடப்பட்ட கேஸை திறந்து `.pcalc.json` கணக்கீட்டு கலைப்பொருட்களை ஆய்வு செய்யவும்.';
 
   @override
   String caseWsCalcHeading(int count) {
-    return 'SAVED `.pcalc.json` SCRIPT CALCULATIONS ($count)';
+    return 'சேமிக்கப்பட்ட `.pcalc.json` ஸ்கிரிப்ட் கணக்கீடுகள் ($count)';
   }
 
   @override
-  String get caseWsNewCalculation => 'New Calculation';
+  String get caseWsNewCalculation => 'புதிய கணக்கீடு';
 
   @override
   String get caseWsNoCalcsPowerGlove =>
-      'No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.';
+      'இந்த கேஸில் இன்னும் `.pcalc.json` கணக்கீடுகள் இல்லை. PowerGlove Studio-வில் ஒரு வினவலை இயக்கி முடிவுகளை இங்கு இணைக்கவும்.';
 
   @override
-  String get caseWsNoCalcs => 'No saved calculations in this Case.';
+  String get caseWsNoCalcs =>
+      'இந்த கேஸில் சேமிக்கப்பட்ட கணக்கீடுகள் ஏதும் இல்லை.';
 
   @override
-  String get caseWsCalcLocked => 'Encrypted `.pcalc.json` item is locked.';
+  String get caseWsCalcLocked =>
+      'குறியிடப்பட்ட `.pcalc.json` பொருள் பூட்டப்பட்டுள்ளது.';
 
   @override
-  String get caseWsEncryptCalc => 'Encrypt Calculation';
+  String get caseWsEncryptCalc => 'கணக்கீட்டை குறியிடவும்';
 
   @override
-  String get caseWsManageEncryption => 'Manage Encryption';
+  String get caseWsManageEncryption => 'குறியீட்டை நிர்வகிக்கவும்';
 
   @override
-  String get caseWsExportCalc => 'Export / Send Calculation';
+  String get caseWsExportCalc => 'கணக்கீட்டை ஏற்றுமதி / அனுப்பவும்';
 
   @override
-  String get caseWsMoveCalcToBin => 'Move Calculation to Recovery Bin';
+  String get caseWsMoveCalcToBin => 'கணக்கீட்டை மீட்பு பெட்டிக்கு நகர்த்தவும்';
 
   @override
-  String get caseWsRerunPowerGlove => 'Re-run in PowerGlove Studio';
+  String get caseWsRerunPowerGlove =>
+      'PowerGlove Studio-வில் மீண்டும் இயக்கவும்';
 
   @override
-  String get setBkPackaging => 'Packaging & computing BLAKE3 digest...';
+  String get setBkPackaging =>
+      'பேக்கேஜிங் மற்றும் BLAKE3 சுருக்கம் கணக்கிடப்படுகிறது...';
 
   @override
-  String get setBkExportFailed => 'Manual backup export failed';
+  String get setBkExportFailed => 'கைமுறைப் பேக்அப் ஏற்றுமதி தோல்வியடைந்தது';
 
   @override
-  String get setBkSaveArchive => 'Save Backup Archive';
+  String get setBkSaveArchive => 'பேக்அப் காப்பகத்தை சேமிக்கவும்';
 
   @override
-  String get setBkDestPath => 'Destination .parabola-backup File Path';
+  String get setBkDestPath => 'இடைநிலை .parabola-backup கோப்பு பாதை';
 
   @override
-  String get setBkSaveBackup => 'Save Backup';
+  String get setBkSaveBackup => 'பேக்அபை சேமிக்கவும்';
 
   @override
-  String get setBkPreparingShare => 'Preparing shareable archive...';
+  String get setBkPreparingShare =>
+      'பகிரக்கூடிய காப்பகத்தை தயாரಿಸப்படுகிறது...';
 
   @override
-  String get setBkShareFailed => 'Share failed';
+  String get setBkShareFailed => 'பகிர்வு தோல்வியடைந்தது';
 
   @override
-  String get setBkSharedBackup => 'Shared Backup';
+  String get setBkSharedBackup => 'பகிரப்பட்ட பேக்அப்';
 
   @override
-  String get setBkShareTitle => 'Share PARABOLA Vault Backup';
+  String get setBkShareTitle => 'PARABOLA வால்ட் பேக்அபை பகிரவும்';
 
   @override
-  String get setBkShareOpened => 'Opened OS share sheet for backup archive.';
+  String get setBkShareOpened =>
+      'பேக்அப் காப்பகத்திற்கு OS பகிர்வு தாள் திறக்கப்பட்டது.';
 
   @override
-  String get setBkOpenFile => 'Open Backup File';
+  String get setBkOpenFile => 'பேக்அப் கோப்பை திறக்கவும்';
 
   @override
-  String get setBkArchivePath => 'Path to .parabola-backup archive';
+  String get setBkArchivePath => '.parabola-backup காப்பகத்தின் பாதை';
 
   @override
-  String get setBkInspect => 'Inspect Backup';
+  String get setBkInspect => 'பேக்அபை ஆய்வு செய்யவும்';
 
   @override
   String get setBkVerifying =>
-      'Verifying BLAKE3 checksum & archive structure...';
+      'BLAKE3 சரிபார்ப்பு மற்றும் காப்பக கட்டமைப்பை சரிபார்க்கிறது...';
 
   @override
-  String get setBkDecrypting => 'Decrypting and verifying encrypted backup...';
+  String get setBkDecrypting =>
+      'குறியாக்கப்பட்ட பேக்அபை திறக்கவும் மற்றும் சரிபார்க்கிறது...';
 
   @override
-  String get setBkVerified => 'Verified Vault Backup';
+  String get setBkVerified => 'சரிபார்க்கப்பட்ட வால்ட் பேக்அப்';
 
   @override
-  String get setBkStrategy => 'Restore Strategy';
+  String get setBkStrategy => 'மீட்பு உத்தி';
 
   @override
-  String get setBkMerge => 'Merge (Safe)';
+  String get setBkMerge => 'இணைக்கவும் (பாதுகாப்பானது)';
 
   @override
-  String get setBkReplace => 'Replace All (Snapshots First)';
+  String get setBkReplace => 'அனைத்தையும் மாற்றவும் (முதலில் சnapshotகள்)';
 
   @override
   String get setBkMergeSub =>
-      'Keeps your existing Cases & custom themes and merges non-colliding entries from the backup.';
+      'உங்கள் தற்போதைய கேஸ்கள் மற்றும் தனிப்பட்ட கருப்பொருள்களை வைத்து, மோதலற்ற பதிவுகளை பேக்அபிலிருந்து இணைக்கிறது.';
 
   @override
   String get setBkReplaceSub =>
-      'Saves a local pre-restore safety snapshot first, then replaces your Vault with the backup contents.';
+      'முதலில் உள்ளூர் மீட்பு பாதுகாப்பு சnapshot சேமிக்கப்படுகிறது, பின்னர் உங்கள் வால்ட்டை பேக்அப் உள்ளடக்கங்களால் மாற்றுகிறது.';
 
   @override
-  String get setBkRestoreVault => 'Restore Vault';
+  String get setBkRestoreVault => 'வால்ட்டை மீட்டமைக்கவும்';
 
   @override
-  String get setBkCreatingSnapshot => 'Creating local Vault snapshot...';
+  String get setBkCreatingSnapshot =>
+      'உள்ளூர் வால்ட்டு ஸ்னாப்ஷட் உருவாக்கப்படுகிறது...';
 
   @override
-  String get setBkSnapshotFailed => 'Snapshot failed';
+  String get setBkSnapshotFailed => 'ஸ்னாப்ஷட் தோல்வி';
 
   @override
-  String get setBkUploadingIcloud => 'Uploading Vault backup to iCloud...';
+  String get setBkUploadingIcloud =>
+      'வால்ட்டு பேக்கப் ஐகிளவுக்கு பதிவேற்றம் செய்யப்படுகிறது...';
 
   @override
-  String get setBkIcloudUnavailable => 'iCloud backup unavailable';
+  String get setBkIcloudUnavailable => 'ஐகிள் பேக்கப் கிடைக்கவில்லை';
 
   @override
-  String get setBkBackedUpIcloud => 'Backed up Vault to Apple iCloud.';
+  String get setBkBackedUpIcloud =>
+      'வால்ட்டு ஆபிள் ஐகிளில் பேக்கப் செய்யப்பட்டது.';
 
   @override
-  String get setBkSetDriveFolder => 'Set Google Drive Sync Folder';
+  String get setBkSetDriveFolder => 'கூகுள் டிரைவ் சிங்க் ஃபோல்டரை அமைக்கவும்';
 
   @override
-  String get setBkDriveFolderPath => 'Local Google Drive / Sync Directory Path';
+  String get setBkDriveFolderPath =>
+      'உள்ளூர் கூகுள் டிரைவ் / சிங்க் டைரக்டரி பாதை';
 
   @override
-  String get setBkLinkFolder => 'Link Folder';
+  String get setBkLinkFolder => 'ஃபோல்டரை இணைக்கவும்';
 
   @override
-  String get setBkWritingFolder => 'Writing backup to Drive sync folder...';
+  String get setBkWritingFolder =>
+      'டிரைவ் சிங்க் ஃபோல்டருக்கு பேக்கப் எழுதப்படுகிறது...';
 
   @override
-  String get setBkFolderSyncFailed => 'Folder sync failed';
+  String get setBkFolderSyncFailed => 'ஃபோல்டர் சிங்க் தோல்வி';
 
   @override
   String get setBkSavedSaf =>
-      'Saved backup to Android Storage Access Framework folder.';
+      'ஆண்ட்ராய்டு ஸ்டோரேஜ் অ্যাক்சஸ் ஃப்ரேம்வொர்க் ஃபோல்டரில் பேக்கப் சேமிக்கப்பட்டது.';
 
   @override
   String get setBkEnterClientId =>
-      'Enter your Google OAuth 2.0 Client ID or use \"Paste OAuth Token\" / Sync Folder.';
+      'உங்கள் கூகுள் OAUTH 2.0 கிளைன்ட் ஐடிஐ உள்ளிடவும் அல்லது \"பேஸ்ட் OAUTH டோக்கன்\" / சிங்க் ஃபோல்டரைப் பயன்படுத்தவும்.';
 
   @override
   String get setBkWaitingGoogle =>
-      'Waiting for Google Drive browser authorization...';
+      'கூகுள் டிரைவ் பிரவுசர் அனுமதிக்காக காத்திருக்கிறது...';
 
   @override
-  String get setBkGoogleSignInFailed => 'Google Drive sign-in failed';
+  String get setBkGoogleSignInFailed => 'கூகுள் டிரைவ் சைன்-இன் தோல்வி';
 
   @override
   String get setBkGoogleConnected =>
-      'Connected Google Drive via OAuth 2.0 PKCE.';
+      'OAUTH 2.0 PKCE வழியாக கூகுள் டிரைவ் இணைக்கப்பட்டது.';
 
   @override
-  String get setBkPasteTokenTitle => 'Paste Google Drive OAuth Access Token';
+  String get setBkPasteTokenTitle =>
+      'கூகுள் டிரைவ் OAUTH அணுகல் டோக்கனைப் பேஸ்ட் செய்யவும்';
 
   @override
-  String get setBkBearerToken => 'Bearer Access Token (ya29...)';
+  String get setBkBearerToken => 'பேரரர் அணுகல் டோக்கன் (ya29...)';
 
   @override
-  String get setBkConnect => 'Connect';
+  String get setBkConnect => 'இணைக்கவும்';
 
   @override
-  String get setBkTokenConnected => 'Connected Google Drive session token.';
+  String get setBkTokenConnected =>
+      'கூகுள் டிரைவ் சেশন டோக்கன் இணைக்கப்பட்டது.';
 
   @override
-  String get setBkUploadingDrive => 'Uploading Vault backup to Google Drive...';
+  String get setBkUploadingDrive =>
+      'வால்ட்டு பேக்கப் கூகுள் டிரைவுக்கு பதிவேற்றம் செய்யப்படுகிறது...';
 
   @override
-  String get setBkDriveUploadFailed => 'Google Drive upload failed';
+  String get setBkDriveUploadFailed => 'கூகுள் டிரைவ் பதிவேற்றம் தோல்வி';
 
   @override
   String get setBkInventory => 'PARABOLA VAULT INVENTORY';
 
   @override
   String get setBkIncludes =>
-      'Includes cases, charts, themes, tradition lenses, wallpapers & custom Knowledgebase entries.';
+      'கேஸ்கள், چار்ட்கள், தீமைகள், பாரம்பரிய லென்ஸ்கள், 월்பேப்பர்கள் மற்றும் தனிப்பயனாக்கப்பட்ட நாலேஜ் பேஸ் பதிவுகளை உள்ளடக்கியது.';
 
   @override
-  String get setBkIncludeMedia => 'Include Case Media Attachments';
+  String get setBkIncludeMedia => 'கேஸ் மீடியா இணைப்புகளை உள்ளடக்கவும்';
 
   @override
   String get setBkIncludeMediaSub =>
-      'Turn off for fast chart/theme-only archives.';
+      'விரைவான چار்ட்/தீமை மட்டுமே ஆർക്കைவுக்கு Away செய்யவும்.';
 
   @override
-  String get setBkOfflineHeader => 'OFFLINE MANUAL FILE BACKUP';
+  String get setBkOfflineHeader => 'ஆஃப்லைன் கைமுறைப் கோப்பு பேக்கப்';
 
   @override
   String get setBkOfflineIntro =>
-      'Export your entire Vault—Cases, charts, notes, ZR logs, custom themes, pattern watches, and optional media—to a single BLAKE3-verified .parabola-backup file with zero cloud account required.';
+      'உங்கள் முழு வால்ட்டை—கேஸ்கள், چار்ட்கள், குறிப்புகள், ZR லாக்கள், தனிப்பயனாக்கப்பட்ட தீமைகள், பேட்டர்ன் வாட்ச்கள் மற்றும் விருப்பமான மீடியாவை—ஒரு BLAKE3-சரிபார்க்கப்பட்ட .parabola-backup கோப்பாக ஏற்றுமதி செய்யவும், எந்த கிளவுக் கணக்கும் தேவையில்லை.';
 
   @override
-  String get setBkExportFile => 'Export Backup to File';
+  String get setBkExportFile => 'பேக்கப் கோப்பாக ஏற்றுமதி செய்யவும்';
 
   @override
-  String get setBkRestoreFile => 'Restore from File';
+  String get setBkRestoreFile => 'கோப்பிலிருந்து மீட்டமைக்கவும்';
 
   @override
-  String get setBkQuickSnapshot => 'Quick Local Snapshot';
+  String get setBkQuickSnapshot => 'விரைவான உள்ளூர் ஸ்னாப்ஷட்';
 
   @override
-  String get setBkLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setBkLanTitle => 'LAN சிங்க் & வரையறுக்காத சாதன ஜோடி இணைப்பு';
 
   @override
   String get setBkNoSnapshots =>
-      'No local snapshots yet. Tap \"Export Backup to File\" or \"Quick Local Snapshot\".';
+      'இன்னும் உள்ளூர் ஸ்னாப்ஷட்கள் இல்லை. \"பேக்கப் கோப்பாக ஏற்றுமதி செய்யவும்\" அல்லது \"விரைவான உள்ளூர் ஸ்னாப்ஷட்\" ஐ தட்டவும்.';
 
   @override
-  String get setBkRestore => 'Restore';
+  String get setBkRestore => 'மீட்டமைக்கவும்';
 
   @override
-  String get setBkShare => 'Share';
+  String get setBkShare => 'பகிரவும்';
 
   @override
-  String get setBkDeleteSnapshotTitle => 'Delete Local Snapshot?';
+  String get setBkDeleteSnapshotTitle =>
+      'உள்ளூர் ஸ்னாப்ஷட் ಅನ್ನು நீக்க விரும்புகிறீர்களா?';
 
   @override
-  String get setBkDeletePermanently => 'Delete Permanently';
+  String get setBkDeletePermanently => 'நிரந்தரமாக நீக்கவும்';
 
   @override
-  String get setBkDelete => 'Delete';
+  String get setBkDelete => 'நீக்கவும்';
 
   @override
-  String get setBkIcloudHeader => 'APPLE ICLOUD DRIVE';
+  String get setBkIcloudHeader => 'ஆபிள் ஐகிள் டிரைவ்';
 
   @override
-  String get setBkAvailable => 'Available';
+  String get setBkAvailable => 'கிடைக்கிறது';
 
   @override
-  String get setBkPickerFallback => 'Picker Fallback';
+  String get setBkPickerFallback => 'பிக்கர் தற்காலிகம்';
 
   @override
-  String get setBkAppleOrFolder => 'Apple Devices / Sync Folder';
+  String get setBkAppleOrFolder => 'ஆபிள் சாதனங்கள் / சிங்க் ஃபோல்டர்';
 
   @override
   String get setBkIcloudNoEntitlement =>
-      'On iOS/macOS without a provisioned iCloud entitlement, backing up opens the native Files / iCloud Drive Save sheet directly.';
+      'iOS/macOS இல் வழங்கப்பட்ட iCloud உரிமை இல்லாமல், பேக்அப் இயல்பான Files / iCloud Drive சேமிப்பு தாளைத் திறக்கும்.';
 
   @override
   String get setBkIcloudNonApple =>
-      'On non-Apple OSes you can mirror backups to an exported .parabola-backup file or configure PARABOLA_ICLOUD_DIR, then restore seamlessly on iOS/macOS.';
+      'ஆபிள் அல்லாத OS-களில், ஏற்றுமதி செய்யப்பட்ட .parabola-backup கோப்பிற்கு பேக்அப்களை பிரதிபலிக்கலாம் அல்லது PARABOLA_ICLOUD_DIR ஐ அமைக்கலாம், பின்னர் iOS/macOS இல் தடையின்றி மீட்டமைக்கலாம்.';
 
   @override
-  String get setBkPreferIcloud => 'Prefer iCloud as Auto-Backup Destination';
+  String get setBkPreferIcloud => 'தானியங்கி பேக்அப் இடமாக iCloud ஐ விரும்பு';
 
   @override
-  String get setBkBackupIcloudNow => 'Back Up Vault to iCloud Now';
+  String get setBkBackupIcloudNow => 'இப்போது iCloud க்கு வால்டை பேக்அப் செய்';
 
   @override
-  String get setBkNoIcloud => 'No iCloud backups listed yet.';
+  String get setBkNoIcloud => 'இன்னும் iCloud பேக்அப்கள் பட்டியலிடப்படவில்லை.';
 
   @override
-  String get setBkDownloadRestore => 'Download & Restore';
+  String get setBkDownloadRestore => 'பதிவிறக்கம் & மீட்டமை';
 
   @override
-  String get setBkDeleteIcloud => 'Delete iCloud Archive';
+  String get setBkDeleteIcloud => 'iCloud ஆவணத்தை நீக்கு';
 
   @override
-  String get setBkDeleteIcloudTitle => 'Delete iCloud Archive?';
+  String get setBkDeleteIcloudTitle => 'iCloud ஆவணத்தை நீக்குவீரா?';
 
   @override
   String get setBkSyncFolderHeader =>
-      'SYNC FOLDER (SAF / NEXTCLOUD / DRIVE — FOSS)';
+      'சிங்க் ஃபோல்டர் (SAF / NEXTCLOUD / DRIVE — FOSS)';
 
   @override
   String get setBkSafSub =>
-      'Uses standard Android Storage Access Framework (F-Droid compliant). Select \"My Drive\" in Google Drive or any cloud provider folder.';
+      'நிலையான Android Storage Access Framework ஐ பயன்படுத்துகிறது (F-Droid இணக்கமானது). Google Drive இல் \"My Drive\" ஐ அல்லது எந்த கிளவுட் ஃபோல்டரையும் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get setBkDesktopFolderSub =>
-      'Works automatically with Google Drive for Desktop, Nextcloud, Syncthing, or any synced directory.';
+      'Google Drive for Desktop, Nextcloud, Syncthing, அல்லது எந்த சிங்க் செய்யப்பட்ட தகடோடு தானாக செயல்படும்.';
 
   @override
-  String get setBkChooseFolder => 'Choose Drive / Sync Folder';
+  String get setBkChooseFolder =>
+      'டிரைவ் / சிங்க் ஃபோல்டரைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get setBkSyncNow => 'Sync to Folder Now';
+  String get setBkSyncNow => 'இப்போது ஃபோல்டருக்கு சிங்க் செய்';
 
   @override
-  String get setBkGdriveHeader => 'DIRECT GOOGLE DRIVE API (OAUTH 2.0 PKCE)';
+  String get setBkGdriveHeader => 'தடையற்ற Google Drive API (OAUTH 2.0 PKCE)';
 
   @override
-  String get setBkConnected => 'Connected';
+  String get setBkConnected => 'இணைக்கப்பட்டது';
 
   @override
-  String get setBkDisconnected => 'Disconnected';
+  String get setBkDisconnected => 'இணைப்பு துண்டிக்கப்பட்டது';
 
   @override
   String get setBkClientId => 'Google OAuth 2.0 Client ID (Desktop / Loopback)';
 
   @override
-  String get setBkAppData => 'Use Hidden App Data Folder (drive.appdata)';
+  String get setBkAppData =>
+      'மறைப்பட்ட ஆப್ தரவு ஃபோல்டரைப் பயன்படுத்து (drive.appdata)';
 
   @override
   String get setBkAppDataSub =>
-      'Off = stores inside visible \"PARABOLA Backups\" Drive folder (drive.file).';
+      'முடிவு = \"PARABOLA Backups\" Drive ஃபோல்டருக்குள் சேமிக்கும் (drive.file).';
 
   @override
-  String get setBkConnectDrive => 'Connect Google Drive';
+  String get setBkConnectDrive => 'Google Drive ஐ இணைக்கவும்';
 
   @override
-  String get setBkPasteToken => 'Paste OAuth Token';
+  String get setBkPasteToken => 'OAuth டோக்கனை ஒட்டவும்';
 
   @override
-  String get setBkUploadDrive => 'Upload Vault to Google Drive';
+  String get setBkUploadDrive => 'Google Drive க்கு வால்டை பதிவேற்று';
 
   @override
-  String get setBkRefreshList => 'Refresh List';
+  String get setBkRefreshList => 'பட்டியலை புதுப்பிக்கவும்';
 
   @override
-  String get setBkDisconnect => 'Disconnect';
+  String get setBkDisconnect => 'இணைப்பை துண்டிக்கவும்';
 
   @override
-  String get setBkNoRemote => 'No remote backups found yet.';
+  String get setBkNoRemote => 'இன்னும் தொலைதூர பேக்அப்கள் கிடைக்கவில்லை.';
 
   @override
-  String get setBkDeleteRemote => 'Delete Remote Backup';
+  String get setBkDeleteRemote => 'தொலைதூர பேக்அபை நீக்கு';
 
   @override
-  String get setBkDeleteRemoteTitle => 'Delete Remote Backup?';
+  String get setBkDeleteRemoteTitle => 'தொலைதூர பேக்அபை நீக்குவீரா?';
 
   @override
-  String get setBkKindCase => 'CASE';
+  String get setBkKindCase => 'கேஸ்';
 
   @override
-  String get setBkKindChart => 'CHART';
+  String get setBkKindChart => 'சார்ட்';
 
   @override
-  String get setBkKindRevision => 'REVISION';
+  String get setBkKindRevision => 'திருத்தம்';
 
   @override
-  String get setBkKindNote => 'NOTE';
+  String get setBkKindNote => 'குறிப்பு';
 
   @override
   String get setBkKindZr => 'ZR';
 
   @override
-  String get setBkKindMedia => 'MEDIA';
+  String get setBkKindMedia => 'மீடியா';
 
   @override
-  String get setBkPurgeFailed => 'Purge failed';
+  String get setBkPurgeFailed => 'சுத்தம் செய்யுதல் தோல்வி';
 
   @override
-  String get setBkEmptyBinTitle => 'Empty Recovery Bin permanently?';
+  String get setBkEmptyBinTitle =>
+      'மீட்பு குப்பைத் தொட்டியை நிரந்தரமாக காலி செய்வீரா?';
 
   @override
-  String get setBkEmptyPermanently => 'Empty Permanently';
+  String get setBkEmptyPermanently => 'நிரந்தரமாக காலி செய்';
 
   @override
-  String get setBkEmptyBinFailed => 'Empty Bin failed';
+  String get setBkEmptyBinFailed => 'குப்பைத் தொட்டியை காலி செய்வது தோல்வி';
 
   @override
-  String get setBkBinTitle => 'Vault Recovery Bin';
+  String get setBkBinTitle => 'வால்ட் மீட்பு குப்பைத் தொட்டி';
 
   @override
-  String get setBkEmptyBin => 'Empty Bin';
+  String get setBkEmptyBin => 'குப்பைத் தொட்டி காலியாக உள்ளது';
 
   @override
   String get setBkBinIntro =>
-      'Deleted cases, charts, notes, ZR pages, and media are moved here instead of being erased. Overwritten charts also keep up to 50 automatic prior revisions.';
+      'நீக்கப்பட்ட வழக்குகள், வரைபடங்கள், குறிப்புகள், ZR பக்கங்கள் மற்றும் ஊடகங்கள் இங்கு நகர்த்தப்படுகின்றன, அழிக்கப்படவில்லை. மீதிவரையிடப்பட்ட வரைபடங்கள் அதிகபட்சம் 50 தானியங்கி முந்தைய திருத்தங்களையும் வைத்திருக்கும்.';
 
   @override
-  String get setBkBinEmpty => 'Recovery Bin is Empty';
+  String get setBkBinEmpty => 'மீட்கும் தொட்டி காலியாக உள்ளது';
 
   @override
   String get setBkBinEmptySub =>
-      'Deleted charts, notes, and pre-overwrite chart revisions will appear here automatically.';
+      'நீக்கப்பட்ட வரைபடங்கள், குறிப்புகள் மற்றும் மீதிவரையிடுவதற்கு முன் வரைபட திருத்தங்கள் தானாக இங்கு தோன்றும்.';
 
   @override
-  String get setBkPriorRevision => 'Prior revision snapshot';
+  String get setBkPriorRevision => 'முந்தைய திருத்த சnapshot';
 
   @override
-  String get setBkSoftDeleted => 'Soft-deleted';
+  String get setBkSoftDeleted => 'மென்மை நீக்கம் செய்யப்பட்டது';
 
   @override
-  String get setBkPurge => 'Purge';
+  String get setBkPurge => 'சுத்தம் செய்';
 
   @override
   String get setBkTitle => 'BACKUP & CLOUD SYNC';
 
   @override
-  String get setBkTabManual => 'Manual File';
+  String get setBkTabManual => 'கைமுறை கோப்பு';
 
   @override
-  String get setBkTabSyncFolder => 'Sync Folder';
+  String get setBkTabSyncFolder => 'இணைப்பு கோப்பு';
 
   @override
-  String get setBkRecoveryBin => 'Recovery Bin';
+  String get setBkRecoveryBin => 'மீட்கும் தொட்டி';
 
   @override
-  String get setBkPlatformLock => 'Platform Lock';
+  String get setBkPlatformLock => 'தள பூட்டல்';
 
   @override
-  String get setBkUnencrypted => 'Unencrypted (Plaintext Vault)';
+  String get setBkUnencrypted =>
+      'என்க்ரிப்ட் செய்யப்படவில்லை (பிளைன்டெக்ஸ்ட் வால்ட்)';
 
   @override
   String get setBkCustomPassphrase =>
-      'Custom Passphrase (Argon2id + XChaCha20)';
+      'சுயவிருப்ப கடவுச்சொல் (Argon2id + XChaCha20)';
 
   @override
-  String get setBkSecurityHeader => 'VAULT ENCRYPTION & SECURITY';
+  String get setBkSecurityHeader => 'வால்ட் என்க்ரிப్షன் & பாதுகாப்பு';
 
   @override
-  String get setBkUnlocked => 'UNLOCKED';
+  String get setBkUnlocked => 'பூட்டை திறக்கப்பட்டது';
 
   @override
-  String get setBkLocked => 'LOCKED';
+  String get setBkLocked => 'பூட்டப்பட்டது';
 
   @override
-  String get setBkOff => 'OFF';
+  String get setBkOff => 'ஆஃப்';
 
   @override
   String get setBkEncryptPassphraseOnly =>
-      'Encrypt the full Vault using a custom passphrase (Argon2id + XChaCha20-Poly1305), or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+      'சுயவிருப்ப கடவுச்சொல்லைப் பயன்படுத்தி முழு வால்ட்டையும் என்க்ரிப்ட் செய்யவும் (Argon2id + XChaCha20-Poly1305), அல்லது எந்தவொரு பணி இடத்திற்குள் உள்ள தனித்தனியான வழக்குகள், வரைபடங்கள், குறிப்புகள், கணக்கீடுகள், ZR பக்கங்கள் மற்றும் ஊடகங்களையும் என்க்ரிப்ட் செய்யவும்.';
 
   @override
-  String get setBkEnableEncryption => 'Enable Vault Encryption';
+  String get setBkEnableEncryption => 'வால்ட் என்க்ரிப్షனை இயக்கவும்';
 
   @override
-  String get setBkLockNow => 'Lock Vault Now';
+  String get setBkLockNow => 'இப்போதே வால்ட்டை பூட்டவும்';
 
   @override
-  String get setBkChangePassphrase => 'Change Passphrase / Mode';
+  String get setBkChangePassphrase => 'கடவுச்சொல் / முறையை மாற்றவும்';
 
   @override
-  String get setBkDisableEncryption => 'Disable Encryption';
+  String get setBkDisableEncryption => 'என்க்ரிப్షனை தடைசெய்';
 
   @override
-  String get setBkLock => 'Lock';
+  String get setBkLock => 'பூட்டு';
 
   @override
-  String get setBkUnlock => 'Unlock';
+  String get setBkUnlock => 'பூட்டை திறக்க';
 
   @override
   String get setBkArchiveHeader =>
-      'ARCHIVE ENCRYPTION & SELECTIVE BACKUP SCOPE';
+      'ஆർക്കிவ் என்க்ரிப్షன் & தேர்ந்தெடுக்கப்பட்ட பேக்அப் வரம்பு';
 
   @override
   String get setBkEncryptBackups =>
-      'Encrypt Created Backups (.parabola-backup)';
+      'ஒரு பேக்அப்பை என்க்ரிப்ட் செய்யவும் (.parabola-backup)';
 
   @override
   String get setBkEncryptBackupsSub =>
-      'Seals archive contents with XChaCha20-Poly1305 and strips plaintext case titles.';
+      'ஆর্কிவ் உள்ளடக்கங்களை XChaCha20-Poly1305 மூலம் மூடுகிறது மற்றும் பிளைன்டெக்ஸ்ட் வழக்குத் தலைப்புகளை நீக்குகிறது.';
 
   @override
-  String get setBkUseVaultKey => 'Use Vault Key';
+  String get setBkUseVaultKey => 'வால்ட் கீயைப் பயன்படுத்தவும்';
 
   @override
-  String get setBkBackupPassphrase => 'Backup Passphrase';
+  String get setBkBackupPassphrase => 'பேக்அப் கடவுச்சொல்';
 
   @override
-  String get setBkChange => 'Change';
+  String get setBkChange => 'மாற்று';
 
   @override
   String get setBkSelective =>
-      'Selective Backup (Specific Cases, Charts, Notes or ZR)';
+      'தேர்ந்தெடுக்கப்பட்ட பேக்அப் (குறிப்பிட்ட வழக்குகள், வரைபடங்கள், குறிப்புகள் அல்லது ZR)';
 
   @override
-  String get setBkFullVault => 'Currently backing up the complete Vault.';
+  String get setBkFullVault =>
+      'தற்போது முழு வால்ட்டையும் பேக்அப் செய்து வருகிறது.';
 
   @override
   String get setBkIncludeThemes =>
-      'Include UI themes, knowledge & pattern watches';
+      'யூஐ தீமைகள், அறிவு மற்றும் மாதிரி கண்காணிப்புகளை உள்ளடக்கவும்';
 
   @override
   String get setBkNoUnlockedCases =>
-      'No unlocked cases available for selection.';
+      'தேர்ந்தெடுக்க திறக்கப்பட்ட வழக்குகள் ஏதுமில்லை.';
 
   @override
   String get setBkUnlockToSelect =>
-      'Unlock case to select individual charts/notes/ZR pages.';
+      'தனித்தனியான வரைபடங்கள்/குறிப்புகள்/ZR பக்கங்களைத் தேர்ந்தெடுக்க வழக்கை பூட்டை திறக்கவும்.';
 
   @override
   String get setBkSelectAtLeastOne =>
-      'Select at least one case, chart, note, or ZR page for selective backup (or turn off Selective Backup).';
+      'தேர்ந்தெடுக்கப்பட்ட பேக்அபுக்காக குறைந்தபட்சம் ஒரு வழக்கு, வரைபடம், குறிப்பு அல்லது ZR பக்கத்தைத் தேர்ந்தெடுக்கவும் (அல்லது தேர்ந்தெடுக்கப்பட்ட பேக்அபை தடைசெய்யவும்).';
 
   @override
   String get setBkAuthEncrypt =>
-      'Authenticate to encrypt this PARABOLA backup archive';
+      'இந்த PARABOLA ஆর্কிவை என்க்ரிப்ட் செய்ய நிரூபிக்கவும்';
 
   @override
   String get setBkDeviceLockCancelled =>
-      'Device lock authentication was cancelled.';
+      'சாதன பூட்டல் நிரூபணம் ரத்து செய்யப்பட்டது.';
 
   @override
-  String get setBkPassphrase => 'Passphrase';
+  String get setBkPassphrase => 'கடவுச்சொல்';
 
   @override
-  String get setBkUsePassphrase => 'Use Passphrase';
+  String get setBkUsePassphrase => 'கடவுச்சொறைப் பயன்படுத்து';
 
   @override
-  String get setBkUnlockEncrypted => 'Unlock Encrypted Backup';
+  String get setBkUnlockEncrypted =>
+      'என்க்ரிப்ட் செய்யப்பட்ட பேக்அப் திறக்கவும்';
 
   @override
-  String get setBkDecryptArchive => 'Decrypt Archive';
+  String get setBkDecryptArchive => 'ஆர்கைவை டிக்ரிப்ட் செய்யவும்';
 
   @override
-  String get setBkDecryptReason => 'Decrypt PARABOLA backup archive';
+  String get setBkDecryptReason =>
+      'PARABOLA பேக்அப் ஆர்கைவை டிக்ரிப்ட் செய்யவும்';
 
   @override
   String get setBkDeviceAuthWasCancelled =>
-      'Device authentication was cancelled.';
+      'சாதன அங்கீகாரம் ரத்து செய்யப்பட்டது.';
 
   @override
   String get setBkBindReason =>
-      'Bind PARABOLA Vault encryption key to your device lock';
+      'PARABOLA வால்ட் என்க்ரிப్షன் கீயை உங்கள் சாதன பூட்டுடன் இணைக்கவும்';
 
   @override
-  String get setBkDeviceAuthCancelled => 'Device authentication cancelled.';
+  String get setBkDeviceAuthCancelled => 'சாதன அங்கீகாரம் ரத்து செய்யப்பட்டது.';
 
   @override
-  String get setBkEncrypting => 'Encrypting PARABOLA Vault at rest...';
+  String get setBkEncrypting =>
+      'PARABOLA வால்ட்டை ஓய்வில் என்க்ரிப்ட் செய்கிறது...';
 
   @override
-  String get setBkEncryptionEnabled => 'Full-Vault encryption enabled.';
+  String get setBkEncryptionEnabled =>
+      'முழு-வால்ட் என்க்ரிப्शன் இயக்கப்பட்டது.';
 
   @override
-  String get setBkUpdatingPolicy => 'Updating Vault passphrase & policy...';
+  String get setBkUpdatingPolicy =>
+      'வால்ட் கடவுச்சொல் மற்றும் கொள்கை புதுப்பிக்கிறது...';
 
   @override
-  String get setBkUpdatedSecurity => 'Updated Vault security settings.';
+  String get setBkUpdatedSecurity =>
+      'வால்ட் பாதுகாப்பு அமைப்புகள் புதுப்பிக்கப்பட்டது.';
 
   @override
   String get setBkPassphraseRequired =>
-      'Vault passphrase is required to decrypt.';
+      'டிக்ரிப்ட் செய்ய வால்ட் கடவுச்சொல் தேவை.';
 
   @override
   String get setBkVerifyDisable =>
-      'Verify device lock to disable Vault encryption';
+      'வால்ட் என்க்ரிப्शன் நிராகரிக்க சாதன பூட்டை சரிபார்க்கவும்';
 
   @override
   String get setBkStillEncrypted =>
-      'Device authentication cancelled; Vault remains encrypted.';
+      'சாதன அங்கீகாரம் ரத்து செய்யப்பட்டது; வால்ட் என்க்ரிப்ட் செய்யப்பட்ட நிலையிலேயே உள்ளது.';
 
   @override
   String get setBkNoKeyring =>
-      'No Linux Keyring key found and Vault session is locked.';
+      'லினக்ஸ் கீரிங் கீ கிடைக்கவில்லை மற்றும் வால்ட் அமர்வு பூட்டப்பட்டுள்ளது.';
 
   @override
   String get setBkDecryptingFiles =>
-      'Verifying & decrypting Vault files to plaintext...';
+      'வால்ட் கோப்புகளை சரிபார்த்து தூய உரையாக டிக்ரிப்ட் செய்கிறது...';
 
   @override
-  String get setBkEncryptionDisabled => 'Disabled Vault encryption.';
+  String get setBkEncryptionDisabled =>
+      'வால்ட் என்க்ரிபション நிராகரிக்கப்பட்டது.';
 
   @override
-  String get setBkItemPassphrase => 'Item Passphrase';
+  String get setBkItemPassphrase => 'பொருள் கடவுச்சொல்';
 
   @override
   String chartPhotoOf(String title) {
-    return 'Photo: $title';
+    return 'புகைப்படம்: $title';
   }
 
   @override
-  String get chartGoDeeper => 'Go deeper';
+  String get chartGoDeeper => 'மேலும் ஆழமாக செல்லவும்';
 
   @override
-  String get chartFullArticle => 'Full article';
+  String get chartFullArticle => 'முழு கட்டுரை';
 
   @override
   String chartHouseOrdinal(String ordinal) {
-    return '$ordinal house';
+    return '$ordinal வீடு';
   }
 
   @override
-  String get chartRetrogradeWord => 'retrograde';
+  String get chartRetrogradeWord => 'வக்கிரம்';
 
   @override
-  String get chartWhatItMeans => 'What it means';
+  String get chartWhatItMeans => 'இதன் பொருள் என்ன';
 
   @override
-  String get chartInThisChart => 'In this chart';
+  String get chartInThisChart => 'இந்த சரத்தில்';
 
   @override
   String chartInSign(String sign) {
-    return 'In $sign';
+    return '$sign இல்';
   }
 
   @override
   String chartInHouseOrdinal(String ordinal) {
-    return 'In the $ordinal house';
+    return '$ordinal வீட்டில்';
   }
 
   @override
-  String get chartJaiminiKaraka => 'Jaimini karaka';
+  String get chartJaiminiKaraka => 'ஜைமினி கரகா';
 
   @override
   String chartBodyAspectsIntro(String body) {
-    return 'How $body works with other bodies here, tightest first.';
+    return '$body இங்கு பிற உடல்களுடன் எவ்வாறு செயல்படுகிறது, மிகவும் நெருக்கமானவை முதலில்.';
   }
 
   @override
   String chartDignityDomicile(String body) {
-    return '$body is at home here (domicile): its nature flows freely.';
+    return '$body இங்கு வீட்டில் உள்ளது (டமிசைல்): தனது தன்மை சுதந்திரமாக ஓடுகிறது.';
   }
 
   @override
   String chartDignityExaltation(String body) {
-    return '$body is exalted here: honoured and at its best.';
+    return '$body இங்கு உயர்த்தப்பட்டுள்ளது: மரியாதை அளிக்கப்பட்டது மற்றும் தனது சிறந்த நிலையில் உள்ளது.';
   }
 
   @override
   String chartDignityDetriment(String body) {
-    return '$body is in detriment here: working against the sign\'s grain.';
+    return '$body இங்கு கேதனத்தில் உள்ளது: சின்னத்தின் திசையில் எதிராக செயல்படுகிறது.';
   }
 
   @override
   String chartDignityFall(String body) {
-    return '$body is in fall here: its expression is muted.';
+    return '$body இங்கு வீழ்ச்சியில் உள்ளது: தனது வெளிப்பாடு மuted ஆக உள்ளது.';
   }
 
   @override
   String chartDignityPeregrine(String body, String sign, String ruler) {
-    return '$body acts through $sign\'s style, guided by its ruler $ruler.';
+    return '$body $sign இன் பாணியின் வழியாக செயல்படுகிறது, அதன் ஆளுநரால் $ruler வழிநடத்தப்படுகிறது.';
   }
 
   @override
-  String get chartElementFire => 'Fire';
+  String get chartElementFire => 'தெளி';
 
   @override
-  String get chartElementEarth => 'Earth';
+  String get chartElementEarth => 'பூமி';
 
   @override
-  String get chartElementAir => 'Air';
+  String get chartElementAir => 'காற்று';
 
   @override
-  String get chartElementWater => 'Water';
+  String get chartElementWater => 'நீர்';
 
   @override
-  String get chartModalityCardinal => 'Cardinal';
+  String get chartModalityCardinal => 'கார்டினல்';
 
   @override
-  String get chartModalityFixed => 'Fixed';
+  String get chartModalityFixed => 'நிலை';
 
   @override
-  String get chartModalityMutable => 'Mutable';
+  String get chartModalityMutable => 'மாறுபடும்';
 
   @override
   String chartRuledBy(String ruler) {
-    return 'ruled by $ruler';
+    return '$ruler ஆள்கிறது';
   }
 
   @override
   String chartRuledByModern(String ruler, String modern) {
-    return 'ruled by $ruler (modern: $modern)';
+    return '$ruler ஆள்கிறது (நவீனம்: $modern)';
   }
 
   @override
-  String get chartArticleUnavailable => 'This article is not available.';
+  String get chartArticleUnavailable => 'இந்த கட்டுரை கிடைக்கவில்லை.';
 
   @override
-  String get chartKeyIdeas => 'Key ideas';
+  String get chartKeyIdeas => 'முக்கிய கருத்துக்கள்';
 
   @override
-  String get chartTagEmpty => 'Nothing else is filed under this tag yet.';
+  String get chartTagEmpty =>
+      'இந்த டேக் கீழே இன்னும் ஏதும் பதிவேற்றப்படவில்லை.';
 
   @override
-  String get chartTagArticles => 'Articles that mention it:';
+  String get chartTagArticles => 'இதைக் குறிப்பிடும் கட்டுரைகள்:';
 
   @override
   String get caseWsActionZr => 'ZR';
 
   @override
-  String get chartCustomizeLenses => 'Customize Lenses';
+  String get chartCustomizeLenses => 'லென்ஸ்களை தனிப்பயனாக்கு';
 
   @override
   String get chartNoLensNotes =>
-      'No notes match active tradition lenses. Tap \"Customize Lenses\" to enable more.';
+      'செயலில் உள்ள மரபு லென்ஸ்களுடன் ஏதேனும் குறிப்புகள் பொருந்தவில்லை. மேலும் சಕ್ರিয়ப்படுத்த \"லென்ஸ்களை தனிப்பயனாக்கு\" என்பதைக் கிளிக் செய்யவும்.';
 
   @override
-  String get chartOpenArticle => 'Open Article';
+  String get chartOpenArticle => 'கட்டுரையை திறக்கு';
 
   @override
   String chartOrbValue(String deg) {
-    return 'Orb $deg°';
+    return 'ஆர்ப் $deg°';
   }
 
   @override
-  String get chartKbLinks => 'KNOWLEDGEBASE LINKS';
+  String get chartKbLinks => 'அறிவகள இணைப்புகள்';
 
   @override
   String get chartTransitContextFallback =>
-      'Astronomical transit geometry & ephemeris context';
+      'வானியல் கடந்து செல்லும் வடிவியல் மற்றும் எபhemeris சூழல்';
 
   @override
   String toolAcgKbLink(Object slug) {
-    return 'Knowledgebase Link: $slug';
+    return 'அறிவகள இணைப்பு: $slug';
   }
 
   @override
-  String get toolAcgAstrocartography => 'Astrocartography';
+  String get toolAcgAstrocartography => 'ஆஸ்ட்ரோகார்டோகிராபி';
 
   @override
   String toolAcgOrb(Object deg) {
-    return 'Orb $deg°';
+    return 'ஆர்ப் $deg°';
   }
 
   @override
   String toolAcgCitiesTab(Object count) {
-    return 'Cities ($count)';
+    return 'நகரங்கள் ($count)';
   }
 
   @override
   String toolAcgParansTab(Object count) {
-    return 'Parans ($count)';
+    return 'பரன்ஸ் ($count)';
   }
 
   @override
   String toolAcgLinesTab(Object count) {
-    return 'Lines ($count)';
+    return 'வரிகள் ($count)';
   }
 
   @override
   String toolAcgNear(Object place) {
-    return 'near $place';
+    return '$place அருகில்';
   }
 
   @override
   String toolAcgBand(Object band) {
-    return 'Band: $band';
+    return 'பட்டை: $band';
   }
 
   @override
-  String get toolAcgZenith => 'Zenith';
+  String get toolAcgZenith => 'மேல்நோக்கி';
 
   @override
   String toolAcgAngleExplainer(Object angle) {
-    return '$angle Explainer';
+    return '$angle விளக்கம்';
   }
 
   @override
   String get toolAcgFailedToComputeAstrocartographyLines =>
-      'Failed to compute astrocartography lines.';
+      'ஆஸ்ட்ரோகார்டோகிராபி வரிகளைக் கணக்கிட முடியவில்லை.';
 
   @override
-  String get toolAcgAstronomicalMechanics => 'Astronomical Mechanics';
+  String get toolAcgAstronomicalMechanics => 'வானியல் இயக்கவியல்';
 
   @override
-  String get toolAcgAstrologicalInterpretation => 'Astrological Interpretation';
+  String get toolAcgAstrologicalInterpretation => 'ஜோதிட விளக்கம்';
 
   @override
   String get toolAcgFullLongFormEssaysAndRelocatedChartCaseStudi =>
-      'Full long-form essays and relocated chart case studies will link directly to this URI once the compiled PARABOLA Knowledgebase is bundled.';
+      'முழு நீளக் கட்டுரைகள் மற்றும் இடமாற்றப்பட்ட சート் வழக்குகள், ஒருங்கிணைக்கப்பட்ட PARABOLA அறிவகளம் இணைக்கப்பட்டவுடன் இந்த URI-க்கு நேரடியாக இணைக்கப்படும்.';
 
   @override
-  String get toolAcgChooseBodies => 'Choose Bodies';
+  String get toolAcgChooseBodies => 'உடல்களைத் தேர்ந்தெடுக்க';
 
   @override
-  String get toolAcgBodiesOnTheMap => 'Bodies on the map';
+  String get toolAcgBodiesOnTheMap => 'வரைபடத்தில் உடல்கள்';
 
   @override
-  String get toolAcgCast3dGlobeToWideDisplay => 'Cast 3D Globe to Wide Display';
+  String get toolAcgCast3dGlobeToWideDisplay =>
+      '3D கோளத்தை விரிவான திரைக்கு ஒளிபரப்பு செய்யவும்';
 
   @override
-  String get toolAcgExportAcgReport => 'Export ACG Report';
+  String get toolAcgExportAcgReport => 'ACG அறிக்கையை ஏற்றுமதி செய்யவும்';
 
   @override
-  String get toolAcgRecomputeLinesParans => 'Recompute Lines & Parans';
+  String get toolAcgRecomputeLinesParans =>
+      'வரிகள் மற்றும் பரனzmannை மீண்டும் கணக்கிடவும்';
 
   @override
   String get toolAcgInteractive3dSphericalGlobeHoverClickLinesOr =>
-      'Interactive 3D Spherical Globe • Hover & Click Lines or Parans';
+      'இன்டராக்டிவ் 3D கோள வட்டம் • வரிகள் அல்லது பரனzmannை ஹோவர் மற்றும் கிளிக் செய்யவும்';
 
   @override
   String get toolAcg2dEquirectangularMapGlobalLatitudeBands =>
-      '2D Equirectangular Map • Global Latitude Bands';
+      '2D சமநிலை வரைபடம் • உலகளாவிய அகலப் பட்டைகள்';
 
   @override
-  String get toolAcgMore => 'More';
+  String get toolAcgMore => 'மேலும்';
 
   @override
   String get toolAcgOpenOrComputeANatalChartFirstToProjectPlanet =>
-      'Open or compute a natal chart first to project planetary lines, Parans, and zeniths onto the 3D globe.';
+      'கிரக வரிகள், பரனzmann மற்றும் மேல்நோக்கிகளை 3D கோளத்தில் திட்டமிட, முதலில் ஒரு பிறவிச்சார트를 திறக்கவும் அல்லது கணக்கிடவும்.';
 
   @override
-  String get toolAcg3dGlobe => '3D GLOBE';
+  String get toolAcg3dGlobe => '3D கோளம்';
 
   @override
-  String get toolAcg2dMap => '2D MAP';
+  String get toolAcg2dMap => '2D வரைபடம்';
 
   @override
-  String get toolAcgAllPlanets => 'All Planets';
+  String get toolAcgAllPlanets => 'அனைத்து கிரகங்களும்';
 
   @override
   String get toolAcgZoomInOrMouseWheelPinch =>
-      'Zoom In (or mouse wheel / pinch)';
+      'ஊடுருவு (மவுஸ் சக்கரம் / பிட்ச்)';
 
   @override
-  String get toolAcgZoomOut => 'Zoom Out';
+  String get toolAcgZoomOut => 'ஊடுருவு வெளியே';
 
   @override
   String get toolAcgCenterGlobeOnBirthLocation =>
-      'Center Globe on Birth Location';
+      'பிறந்த இடத்தில் பூமியை மையப்படுத்து';
 
   @override
-  String get toolAcgPauseAutoSpin => 'Pause Auto-Spin';
+  String get toolAcgPauseAutoSpin => 'தானாக சுழல்வதை நிறுத்து';
 
   @override
-  String get toolAcgAutoSpinEarthGlobe => 'Auto-Spin Earth Globe';
+  String get toolAcgAutoSpinEarthGlobe => 'பூமியை தானாக சுழற்று';
 
   @override
-  String get toolAcgClickToPin => 'Click to pin';
+  String get toolAcgClickToPin => 'பின்னிட கிளிக் செய்';
 
   @override
-  String get toolAcgCenterGlobe => 'Center Globe';
+  String get toolAcgCenterGlobe => 'பூமியை மையப்படுத்து';
 
   @override
   String get toolAcgFilterCitiesLinesOrLatitudeBands =>
-      'Filter cities, lines, or latitude bands...';
+      'நகரங்கள், கோடுகள் அல்லது அக்சானtha பட்டைகளை வடிகட்டு...';
 
   @override
   String get toolAcgNoCityMarkersWithinOrbFilter =>
-      'No city markers within orb/filter.';
+      'ஆரம்ப வரம்பிற்குள் நகர குறிகள் இல்லை.';
 
   @override
   String get toolAcgNoSphericalParansMatchFilter =>
-      'No spherical parans match filter.';
+      'வடிவமைப்பு பரன்ஸ் வடிகட்ட기와 பொருந்தவில்லை.';
 
   @override
   String setBkExported(String hash, String dest) {
-    return 'Exported backup (BLAKE3 $hash) to $dest';
+    return 'ஏற்றுமதி செய்யப்பட்ட நகல் (BLAKE3 $hash) $dest-க்கு அனுப்பப்பட்டது';
   }
 
   @override
   String setBkSnapshotSavedCancelled(String hash) {
-    return 'Local snapshot saved (BLAKE3 $hash); external Save-As cancelled.';
+    return 'உள்ளூர் சுருக்கம் சேமிக்கப்பட்டது (BLAKE3 $hash); வெளிப்புற சேமிப்பு ரத்து செய்யப்பட்டது.';
   }
 
   @override
   String setBkSavedSnapshotAt(String path) {
-    return 'Saved snapshot at $path';
+    return '$path-இல் சுருக்கம் சேமிக்கப்பட்டது';
   }
 
   @override
   String setBkCasesIncluded(String cases) {
-    return 'Cases included: $cases';
+    return 'சேர்க்கப்பட்ட வழக்குகள்: $cases';
   }
 
   @override
   String setBkRestoring(String mode) {
-    return 'Restoring Vault data ($mode mode)...';
+    return 'வால்ட் தரவை மீட்டெடுத்தல் ($mode முறை)...';
   }
 
   @override
   String setBkRestored(String cases, String charts, String kb, String mode) {
-    return 'Restored $cases cases, $charts charts & $kb custom KB entries ($mode mode).';
+    return '$cases வழக்குகள், $charts சார்த்திகள் மற்றும் $kb தனிப்பயன் KB பதிவுகள் மீட்டெடுத்தல் ($mode முறை).';
   }
 
   @override
   String setBkFetchingIcloud(String name) {
-    return 'Fetching \"$name\" from iCloud...';
+    return 'iCloud-லிருந்து \"$name\" பெறப்படுகிறது...';
   }
 
   @override
   String setBkLinkedFolder(String path) {
-    return 'Linked sync folder: $path';
+    return 'இணைக்கப்பட்ட சinkகு ஃபோல்டர்: $path';
   }
 
   @override
   String setBkUploadedDrive(String name, String hash) {
-    return 'Uploaded $name to Google Drive ($hash).';
+    return '$name Google Drive-க்கு பதிவேற்றப்பட்டது ($hash).';
   }
 
   @override
-  String get setBkVerifiedWord => 'verified';
+  String get setBkVerifiedWord => 'சரிபார்க்கப்பட்டது';
 
   @override
   String setBkDownloadingDrive(String name) {
-    return 'Downloading \"$name\" from Google Drive...';
+    return 'Google Drive-லிருந்து \"$name\" பதிவிறக்கம் செய்யப்படுகிறது...';
   }
 
   @override
   String setBkPillCases(int count) {
-    return '$count Cases';
+    return '$count வழக்குகள்';
   }
 
   @override
   String setBkPillCharts(int count) {
-    return '$count Charts';
+    return '$count சார்த்திகள்';
   }
 
   @override
   String setBkPillNotes(int count) {
-    return '$count Notes';
+    return '$count குறிப்புகள்';
   }
 
   @override
   String setBkPillMedia(int count) {
-    return '$count Media Files';
+    return '$count ஊடக கோப்புகள்';
   }
 
   @override
   String setBkPillThemes(String themes, String watches) {
-    return '$themes Themes • $watches Watches';
+    return '$themes தீம்கள் • $watches வாட்ச்கள்';
   }
 
   @override
   String setBkPillKb(String kb, String notes) {
-    return '$kb Custom KB • $notes KB Notes';
+    return '$kb தனிப்பயன் KB • $notes KB குறிப்புகள்';
   }
 
   @override
   String setBkLastBackup(String time, String provider) {
-    return 'Last backup: $time ($provider)';
+    return 'கடைசி நகல்: $time ($provider)';
   }
 
   @override
   String setBkLocalSnapshots(int count) {
-    return 'LOCAL SNAPSHOTS ($count)';
+    return 'உள்ளூர் சுருக்கங்கள் ($count)';
   }
 
   @override
   String setBkDeleteSnapshotBody(String name) {
-    return 'Permanently delete backup archive \"$name\"?';
+    return '\"$name\" நகல் கோப்பை நிரந்தமாக நீக்க விரும்புகிறீர்களா?';
   }
 
   @override
   String setBkIcloudActive(String path) {
-    return 'Private iCloud container active ($path). Backups sync automatically across your signed-in iPhone, iPad, and Mac.';
+    return 'தனிப்பட்ட iCloud கொள்கை செயலில் உள்ளது ($path). உங்கள் iPhone, iPad மற்றும் Mac-களில் நகல்கள் தானாக சinkகு செய்யப்படும்.';
   }
 
   @override
   String setBkIcloudArchives(int count) {
-    return 'ICLOUD ARCHIVES ($count)';
+    return 'ICLOVE ஆർക്കைவுகள் ($count)';
   }
 
   @override
   String setBkDeleteIcloudBody(String name) {
-    return 'Permanently delete \"$name\" from iCloud Drive?';
+    return '\"$name\"-ஐ iCloud Drive-லிருந்து நிரந்தமாக நீக்க விரும்புகிறீர்களா?';
   }
 
   @override
   String setBkLinkedFolderLabel(String path) {
-    return 'Linked Folder: $path';
+    return 'இணைக்கப்பட்ட ஃபோல்டர்: $path';
   }
 
   @override
   String setBkRemoteBackups(int count) {
-    return 'REMOTE GOOGLE DRIVE BACKUPS ($count)';
+    return 'தூர Google Drive நகல்கள் ($count)';
   }
 
   @override
   String setBkDeleteRemoteBody(String name) {
-    return 'Permanently delete \"$name\" from Google Drive?';
+    return '\"$name\"-ஐ Google Drive-லிருந்து நிரந்தமாக நீக்க விரும்புகிறீர்களா?';
   }
 
   @override
   String setBkRestoredItem(String name) {
-    return 'Restored \"$name\" back into the Vault.';
+    return '\"$name\" மீண்டும் வால்ட்டில் மீட்டெடுத்தல்.';
   }
 
   @override
   String setBkPurgeTitle(String name) {
-    return 'Delete \"$name\" Permanently?';
+    return '\"$name\"-ஐ நிரந்தமாக நீக்க விரும்புகிறீர்களா?';
   }
 
   @override
   String setBkPurgeBody(String name) {
-    return 'This removes \"$name\" from the Recovery Bin permanently and cannot be undone.';
+    return 'இது \"$name\"-ஐ மீட்பு பெட்டியிலிருந்து நிரந்தமாக நீக்குகிறது மற்றும் இது திரும்பப் பெற முடியாதது.';
   }
 
   @override
   String setBkEmptyBinBody(int count) {
-    return 'Permanently erase all $count item(s) currently stored in the Recovery Bin? This cannot be undone.';
+    return 'மீட்பு பெட்டியில் தற்போது சேமிக்கப்பட்டுள்ள அனைத்து $count பொருட்களையும் நிரந்தமாக நீக்க விரும்புகிறீர்களா? இது திரும்பப் பெற முடியாதது.';
   }
 
   @override
   String setBkBinEmptied(int count) {
-    return 'Emptied Recovery Bin ($count item(s)).';
+    return 'மீட்கல் பெட்டி காலியாகப்பட்டது ($count பொருள்).';
   }
 
   @override
   String setBkCaseLabel(String title) {
-    return 'Case: $title';
+    return 'கேஸ்: $title';
   }
 
   @override
   String setBkRecoveryBinCount(int count) {
-    return 'Recovery Bin ($count)';
+    return 'மீட்கல் பெட்டி ($count)';
   }
 
   @override
   String setBkPlatformPlusPassphrase(String platform) {
-    return '$platform + Custom Passphrase';
+    return '$platform + தனிப்பயனாக்கப்பட்ட கடவுச்சொல்';
   }
 
   @override
   String setBkModeAutoLockOff(String mode) {
-    return 'Mode: $mode • Auto-lock: Off';
+    return 'மோடு: $mode • தானாக பூட்டுதல்: Away';
   }
 
   @override
   String setBkModeAutoLock(String mode, int minutes) {
-    return 'Mode: $mode • Auto-lock: ${minutes}m';
+    return 'மோடு: $mode • தானாக பூட்டுதல்: $minutesமி';
   }
 
   @override
   String setBkEncryptWithPlatform(String platform) {
-    return 'Encrypt the full Vault using $platform and/or a custom passphrase, or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+    return '$platform மற்றும்/அல்லது தனிப்பயனாக்கப்பட்ட கடவுச்சொல்லைப் பயன்படுத்தி முழு வால்ட்டை என்க்ரிப்ட் செய்யவும், அல்லது ஏதேனும் ஒரு வேலையிடத்தில் உள்ள தனித்தனியான கேஸ்கள், چار்ட்கள், குறிப்புகள், கணக்கீடுகள், ZR பக்கங்கள் மற்றும் ஊடகங்களை என்க்ரிப்ட் செய்யவும்.';
   }
 
   @override
   String setBkEncryptedItems(int count) {
-    return 'Selectively Encrypted Items ($count)';
+    return 'தேர்ந்தெடுக்கப்பட்ட என்க்ரிப்ட் செய்யப்பட்ட பொருட்கள் ($count)';
   }
 
   @override
-  String get setBkUnlockedInSession => 'Unlocked in session';
+  String get setBkUnlockedInSession => 'செஷனில் திறக்கப்பட்டது';
 
   @override
-  String get setBkLockedWord => 'Locked';
+  String get setBkLockedWord => 'பூட்டப்பட்டது';
 
   @override
   String setBkPassphraseSetHint(String hint) {
-    return 'Passphrase set (hint: $hint)';
+    return 'கடவுச்சொல் அமைக்கப்பட்டது (குறிப்பு: $hint)';
   }
 
   @override
-  String get setBkPassphraseSetNoHint => 'Passphrase set (no hint)';
+  String get setBkPassphraseSetNoHint =>
+      'கடவுச்சொல் அமைக்கப்பட்டது (குறிப்பு இல்லை)';
 
   @override
   String setBkSelectedSummary(
@@ -11853,119 +12047,120 @@ class AppLocalizationsTa extends AppLocalizations {
     String notes,
     String zr,
   ) {
-    return '$cases cases, $charts charts, $notes notes, $zr ZR selected';
+    return '$cases கேஸ்கள், $charts چار்ட்கள், $notes குறிப்புகள், $zr ZR தேர்ந்தெடுக்கப்பட்டது';
   }
 
   @override
   String setBkDisableFailed(String error) {
-    return 'Could not disable encryption: $error';
+    return 'என்க்ரிப्शனை முடக்க முடியவில்லை: $error';
   }
 
   @override
   String setBkUnlockItem(String name) {
-    return 'Unlock $name';
+    return '$name-ஐ திறக்கவும்';
   }
 
   @override
   String setBkAuthUnavailable(String name) {
-    return 'Authentication unavailable or cancelled for $name.';
+    return '$name-க்கு அங்கீகாரம் கிடைக்கவில்லை அல்லது ரத்து செய்யப்பட்டது.';
   }
 
   @override
   String setBkDecryptingItem(String name) {
-    return 'Decrypting $name...';
+    return '$name-ஐ டீக்ரிப்ட் செய்கிறது...';
   }
 
   @override
   String setBkUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'திறக்குதல் தோல்வி: $error';
   }
 
   @override
   String setBkVerifyFailed(String error) {
-    return 'Backup verification failed: $error';
+    return 'பேக்அப் சரிபார்ப்பு தோல்வி: $error';
   }
 
   @override
   String setBkRestoreFailed(String error) {
-    return 'Restore failed: $error';
+    return 'மீட்டமைக்க முடியவில்லை: $error';
   }
 
   @override
   String setBkIcloudDownloadFailed(String error) {
-    return 'Could not download iCloud backup: $error';
+    return 'iCloud பேக்அபை பதிவிறக்கம் செய்ய முடியவில்லை: $error';
   }
 
   @override
   String setBkDriveDownloadFailed(String error) {
-    return 'Google Drive download failed: $error';
+    return 'Google Drive பதிவிறக்கம் தோல்வி: $error';
   }
 
   @override
   String setBkEnableFailed(String error) {
-    return 'Failed enabling Vault encryption: $error';
+    return 'வால்ட்டு என்க்ரிப्शனை இயக்க முடியவில்லை: $error';
   }
 
   @override
   String setBkUpdateFailed(String error) {
-    return 'Update failed: $error';
+    return 'புதுப்பிப்பு தோல்வி: $error';
   }
 
   @override
   String chartWheelAscAt9(String pos) {
-    return 'Ascendant at 9 o\'clock ($pos)';
+    return 'உயர்ந்த புள்ளி 9 மணிக்கு ($pos)';
   }
 
   @override
-  String get chartWheelHouselessDial => 'Houseless dial';
+  String get chartWheelHouselessDial => 'வீடற்ற சக்கரம்';
 
   @override
   String chartWheelMcNear12(String pos) {
-    return ', Midheaven near 12 o\'clock ($pos)';
+    return ', மத்திய வானம் 12 மணிக்கு அருகில் ($pos)';
   }
 
   @override
   String chartWheelSemantic(int count, String angles) {
-    return 'Astrological chart wheel with $count celestial bodies. $angles.';
+    return '$count வான்பொருட்களுடன் ஜோதிட சக்கரம். $angles.';
   }
 
   @override
-  String get chartWheelAxisAsc => 'Ascendant (9 o\'clock left horizon)';
+  String get chartWheelAxisAsc => 'உயர்ந்த புள்ளி (9 மணி இடது கிடங்கு)';
 
   @override
-  String get chartWheelAxisMc => 'Midheaven (top meridian)';
+  String get chartWheelAxisMc => 'மத்திய வானம் (மேல் மீரிடianus)';
 
   @override
-  String get chartWheelAxisDsc => 'Descendant (3 o\'clock right horizon)';
+  String get chartWheelAxisDsc => 'கீழ்ந்த புள்ளி (3 மணி வலது கிடங்கு)';
 
   @override
-  String get chartWheelAxisIc => 'Imum Coeli (bottom meridian)';
+  String get chartWheelAxisIc => 'இமும் கோலி (கீழ் மீரிடianus)';
 
   @override
-  String get toolHdNoChart => 'The core returned no Human Design chart.';
+  String get toolHdNoChart =>
+      'மையம் எந்த ஹியூமன் டிசைன் چار்டையும் வழங்கவில்லை.';
 
   @override
   String toolHdTitle(Object name) {
-    return 'Human Design · $name';
+    return 'ஹியூமன் டிசைன் · $name';
   }
 
   @override
-  String get toolHdType => 'Type';
+  String get toolHdType => 'வகை';
 
   @override
-  String get toolHdAuthority => 'Authority';
+  String get toolHdAuthority => 'அதிகாரம்';
 
   @override
-  String get toolHdProfile => 'Profile';
+  String get toolHdProfile => 'ப்ரொஃபைல்';
 
   @override
-  String get toolHdDefinition => 'Definition';
+  String get toolHdDefinition => 'வரையறை';
 
   @override
-  String get toolHdIncarnationCross => 'Incarnation cross';
+  String get toolHdIncarnationCross => 'இன்கார்னேஷன் க்ராஸ்';
 
   @override
-  String get toolHdGates => 'gates';
+  String get toolHdGates => 'கேட்ஸ்';
 
   @override
   String toolHdGateLineSemantics(Object gate, Object line) {
@@ -11973,140 +12168,142 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get toolHdPersonalityBirth => 'Personality (birth)';
+  String get toolHdPersonalityBirth => 'பிறந்தபோது ஆள்மனம்';
 
   @override
-  String get toolHdDesignSun88Earlier => 'Design (Sun 88° earlier)';
+  String get toolHdDesignSun88Earlier => 'வடிவம் (சூரியன் 88° முன்பு)';
 
   @override
   String get toolHdHumanDesignIsAModernSynthesisNotATraditional =>
-      'Human Design is a modern synthesis, not a traditional astrological technique.';
+      'ஹியூமன் டிசைன் என்பது ஒரு நவீன ஒருங்கிணைப்பு, பாரம்பரிய ஜோதிட நுட்பம் அல்ல.';
 
   @override
-  String get toolHdAboutHumanDesign => 'About Human Design';
+  String get toolHdAboutHumanDesign => 'ஹியூமன் டிசைன் பற்றி';
 
   @override
-  String get toolStudioMake => 'MAKE';
+  String get toolStudioMake => 'ஒரு';
 
   @override
-  String get toolStudioShareDefaults => 'SHARE DEFAULTS';
+  String get toolStudioShareDefaults => 'பகிர்வு இயல்புகள்';
 
   @override
-  String get toolStudioCreateShare => 'Create & Share';
+  String get toolStudioCreateShare => 'ஒரு & பகிர்';
 
   @override
-  String get toolStudioStickerStudio => 'Sticker Studio';
+  String get toolStudioStickerStudio => 'ஸ்டிக்கர் ஸ்டூடியோ';
 
   @override
   String get toolStudioRetrogradeAspectAndVibeStickersWithYourOwnWo =>
-      'Retrograde, aspect and vibe stickers with your own words, icon and colour';
+      'பின்வலி, கோணம் மற்றும் வீப் ஸ்டிக்கர்கள் உங்கள் சொற்கள், ஐகான் மற்றும் நிறத்துடன்';
 
   @override
-  String get toolStudioMotionStudio => 'Motion Studio';
+  String get toolStudioMotionStudio => 'மோஷன் ஸ்டூடியோ';
 
   @override
   String get toolStudioScriptOrRecordChartVideosTooltipsPopUpOnTheP =>
-      'Script or record chart videos: tooltips pop up on the planets you pick';
+      'சரிவு வீடியோக்களை எழுத அல்லது பதிவு செய்யவும்: தேர்ந்தெடுக்கப்பட்ட கிரகங்களில் டூல்டிப்கள் தோன்றும்';
 
   @override
-  String get toolStudioCarouselStudio => 'Carousel Studio';
+  String get toolStudioCarouselStudio => 'காரூசல் ஸ்டூடியோ';
 
   @override
   String get toolStudioTurnAChartIntoA916SlideCarouselToPost =>
-      'Turn a chart into a 9:16 slide carousel to post';
+      'ஒரு சுருக்கத்தை 9:16 ஸ்லைடு காரூசலாக மாற்றி பதிவிடவும்';
 
   @override
-  String get toolStudioAudioStudio => 'Audio Studio';
+  String get toolStudioAudioStudio => 'ஆடியோ ஸ்டூடியோ';
 
   @override
   String get toolStudioCutFadeAndMixNarrationMusicBedsAndPlanetaryT =>
-      'Cut, fade and mix narration, music beds and planetary tones';
+      'கதைசுருக்கம், இசை அடுக்குகள் மற்றும் கிரக ஒலிகளை வெட்டி, மங்கিয়ে கலக்கவும்';
 
   @override
-  String get toolStudioWidgetsCards => 'Widgets & Cards';
+  String get toolStudioWidgetsCards => 'விட்ஜெட்டுகள் & கார்டுகள்';
 
   @override
   String get toolStudioHomeScreenWidgetsAndPngCards =>
-      'Home-screen widgets and PNG cards';
+      'முகப்பு திரை விட்ஜெட்டுகள் மற்றும் PNG கார்டுகள்';
 
   @override
   String get toolStudioEveryShareSheetStartsWithTheseYouCanStillCha =>
-      'Every share sheet starts with these. You can still change them each time.';
+      'ஒவ்வொரு பகிர்வு தாளும் இவற்றுடன் தொடங்கும். நீங்கள் ஒவ்வொரு முறையும் இவற்றை மாற்றலாம்.';
 
   @override
-  String get toolStudioShowTheChartCodeFirst => 'Show the chart code first';
+  String get toolStudioShowTheChartCodeFirst =>
+      'முதலில் சுருக்கக் குறியீட்டை காட்டவும்';
 
   @override
   String get toolStudioAShortCodePeopleCanTypeBeforeTheQr =>
-      'A short code people can type, before the QR';
+      'கியூஆர்-க்கு முன்பு மக்கள் தட்டச்சு செய்யக்கூடிய ஒரு சுருக்கக் குறியீடு';
 
   @override
-  String get toolStudioIncludeNotes => 'Include notes';
+  String get toolStudioIncludeNotes => 'குறிப்புகளைச் சேர்க்கவும்';
 
   @override
   String get toolStudioIncludeZodiacalReleasingPages =>
-      'Include Zodiacal Releasing pages';
+      'சோடியாகல் ரிலீசிங் பக்கங்களைச் சேர்க்கவும்';
 
   @override
-  String get toolStudioDieCutStickers => 'Die-cut stickers';
+  String get toolStudioDieCutStickers => 'டை-கட் ஸ்டிக்கர்கள்';
 
   @override
   String get toolStudioTransparentBackgroundWithAWhitePeelOffEdge =>
-      'Transparent background with a white peel-off edge';
+      'வெள்ளை பீல்-ஆஃப் எஜுடன் வெளிப்படையான பின்னணி';
 
   @override
-  String get toolStudioQrStyle => 'QR style';
+  String get toolStudioQrStyle => 'கியூஆர் ஸ்டைல்';
 
   @override
-  String get featLunSolarEclipse => 'Solar Eclipse';
+  String get featLunSolarEclipse => 'சூரியன் கிரகணம்';
 
   @override
-  String get featLunLunarEclipse => 'Lunar Eclipse';
+  String get featLunLunarEclipse => 'சந்திரன் கிரகணம்';
 
   @override
-  String get featLunPrenatal => 'Prenatal Syzygy';
+  String get featLunPrenatal => 'பிறப்புக்கு முன்பு சிசிசி';
 
   @override
-  String get featLunCycleNew => 'Cycle New Moon';
+  String get featLunCycleNew => 'சுழற்சி புது நிலவு';
 
   @override
-  String get featLunCycleFull => 'Cycle Full Moon';
+  String get featLunCycleFull => 'சுழற்சி பவுர்ணமி';
 
   @override
-  String get featLunPrevEclipse => 'Previous Eclipse';
+  String get featLunPrevEclipse => 'முந்தைய கிரகணம்';
 
   @override
-  String get featLunPrevSameSign => 'Previous Same-Sign';
+  String get featLunPrevSameSign => 'முந்தைய ஒரே ராசி';
 
   @override
-  String get featLunNoChart => 'No chart selected.';
+  String get featLunNoChart => 'எந்த சுருக்கமும் தேர்ந்தெடுக்கப்படவில்லை.';
 
   @override
-  String get featLunScanFailed => 'Could not scan lunations.';
+  String get featLunScanFailed => 'சந்திர சுழற்சிகளை ஸ்கேன் செய்ய முடியவில்லை.';
 
   @override
   String featLunScanError(Object error) {
-    return 'Failed to scan lunations: $error';
+    return 'சந்திர சுழற்சிகளை ஸ்கேன் செய்ய தோல்வி: $error';
   }
 
   @override
-  String get featLunTitle => 'LUNATIONS & FORENSICS';
+  String get featLunTitle => 'சந்திர சுழற்சிகள் & ஃபோரென்சிக்ஸ்';
 
   @override
-  String get featLunWindow => 'WINDOW:';
+  String get featLunWindow => 'விண்டோ:';
 
   @override
   String featLunDaysShort(Object n) {
-    return '${n}d';
+    return '$nந்';
   }
 
   @override
   String featLunTimeline(int days, int count) {
-    return 'TIMELINE (±$days DAYS • $count EVENTS · TAP TO OPEN CHART)';
+    return 'காலவரிசை (±$days நாட்கள் • $count நிகழ்வுகள் · தட்டி சுருக்கத்தை திறக்கவும்)';
   }
 
   @override
-  String get featLunNone => 'No lunations found in range.';
+  String get featLunNone =>
+      'பரিসரத்தில் சந்திர சங்கமங்கள் எதுவும் கிடைக்கவில்லை.';
 
   @override
   String get featLunVoc => 'MOON VOID OF COURSE';
@@ -12243,187 +12440,190 @@ class AppLocalizationsTa extends AppLocalizations {
   String get setWpDeepSky => 'Deep Sky';
 
   @override
-  String get setWpGalacticCenter => 'Galactic Core';
+  String get setWpGalacticCenter => 'காலக்டிக் கோர்';
 
   @override
-  String get setWpLunarEclipse => 'Blood Moon';
+  String get setWpLunarEclipse => 'இரத்த நிலா';
 
   @override
-  String get setWpSolarEclipse => 'Solar Corona';
+  String get setWpSolarEclipse => 'சூரிய மண்டலம்';
 
   @override
-  String get setWpSaturn => 'Saturn Rings';
+  String get setWpSaturn => 'சனி வலைகள்';
 
   @override
-  String get setWpEarthOrbit => 'Earth Orbit';
+  String get setWpEarthOrbit => 'பூமி சுற்றுப்பாதை';
 
   @override
-  String get setWpDesertJoshuaTree => 'Desert Milky Way';
+  String get setWpDesertJoshuaTree => 'மரபூமி பால்வெளி';
 
   @override
-  String get setWpCanyonGrandCanyon => 'Canyon Rim';
+  String get setWpCanyonGrandCanyon => 'கனியன் எஜ்';
 
   @override
-  String get setWpStarTrailsArches => 'Star Trails';
+  String get setWpStarTrailsArches => 'நಕ್ಷத்திர பாதைகள்';
 
   @override
-  String get setWpLakeMcdonald => 'Lake Night';
+  String get setWpLakeMcdonald => 'ஏரி இரவு';
 
   @override
-  String get setWpPrairieGlacier => 'Prairie Galaxy';
+  String get setWpPrairieGlacier => 'பிரேரி வானம்';
 
   @override
-  String get setWpMoonsetYellowstone => 'Moonset';
+  String get setWpMoonsetYellowstone => 'நிலைமறைவு';
 
   @override
-  String get setWpAuroraMoonGlacierBay => 'Aurora & Moon';
+  String get setWpAuroraMoonGlacierBay => 'ஆரோரா & நிலா';
 
   @override
-  String get setWpAuroraBorealForest => 'Boreal Aurora';
+  String get setWpAuroraBorealForest => 'போரியல் ஆரோரா';
 
   @override
-  String get setWpMidnightAurora => 'Cupertino Twilight';
+  String get setWpMidnightAurora => 'கூபர்டினோ மாலை';
 
   @override
-  String get setWpNoneSub => 'Theme background';
+  String get setWpNoneSub => 'தீம் பக்கগ্রவுண்ட்';
 
   @override
-  String get setWpSolarEclipseSub => 'Totality corona';
+  String get setWpSolarEclipseSub => 'முழுக்க மண்டலம்';
 
   @override
-  String get setWpMidnightAuroraSub => 'Ambient gradient';
+  String get setWpMidnightAuroraSub => 'சுற்றுப்புற கிரேடியன்ட்';
 
   @override
-  String get toolGuideTitle => 'PARABOLA PowerGlove Guide';
+  String get toolGuideTitle => 'PARABOLA PowerGlove வழிகாட்டி';
 
   @override
   String get toolGuideNeedsDevOptions =>
-      'Enable Developer Options to access the PowerGlove Guide.';
+      'PowerGlove வழிகாட்டியை அணுக டெவலப்பர் விருப்பங்களை இயக்கவும்.';
 
   @override
-  String get toolGuideSearchHint => 'Search syntax, predicates, or recipes...';
+  String get toolGuideSearchHint =>
+      'தேடல் வாக்கியம், предиகேட்ஸ், அல்லது ரெசிபிகள்...';
 
   @override
   String toolGuideOverview(Object count) {
-    return 'Language Overview ($count)';
+    return 'மொழி மேலோட்டம் ($count)';
   }
 
   @override
   String toolGuideFunctions(Object count) {
-    return 'Built-In Predicates & Functions ($count)';
+    return 'உள்ளீடு предиகேட்ஸ் & செயல்பாடுகள் ($count)';
   }
 
   @override
   String toolGuideRecipes(Object count) {
-    return 'Ready-To-Run Recipes ($count)';
+    return 'தயாராக உள்ள ரெசிபிகள் ($count)';
   }
 
   @override
-  String get toolGuideLoadInPowergloveStudio => 'Load in PowerGlove Studio';
+  String get toolGuideLoadInPowergloveStudio =>
+      'PowerGlove Studio-வில் ஏற்றவும்';
 
   @override
   String featYeActivityTitle(Object year) {
-    return '$year Activity Timeline';
+    return '$year செயல்பாடு காலவரிசை';
   }
 
   @override
-  String get featYeObserverLocation => 'Observer Location';
+  String get featYeObserverLocation => 'பார்வையாளர் இடம்';
 
   @override
   String get featYeLibUnavailable =>
-      'LaminarOne ephemeris library is unavailable in this environment.';
+      'இந்தச் சூழலில் LaminarOne எபhemerிஸ் நூலகம் கிடைக்கவில்லை.';
 
   @override
   String featYeComputeFailed(Object year) {
-    return 'Failed to compute ephemeris breakdown for $year.';
+    return '$year எபhemerிஸ் பிரிவைக் கணக்கிட முடியவில்லை.';
   }
 
   @override
   String featYeLoadError(Object year, Object error) {
-    return 'Error loading $year ephemeris: $error';
+    return '$year எபhemerிஸை ஏற்றுவதில் பிழை: $error';
   }
 
   @override
-  String get featYeSelectYear => 'Select Ephemeris Year';
+  String get featYeSelectYear => 'எபhemerிஸ் ஆண்டைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get featYeYearLabel => 'Year (YYYY)';
+  String get featYeYearLabel => 'ஆண்டு (YYYY)';
 
   @override
-  String get featYeYearHint => 'e.g. 1998 or 2026';
+  String get featYeYearHint => 'உதா. 1998 அல்லது 2026';
 
   @override
-  String get featYeLoadYear => 'Load Year';
+  String get featYeLoadYear => 'ஆண்டை ஏற்றவும்';
 
   @override
   String featYeMonthProfile(Object month, Object year) {
-    return '$month $year Profile';
+    return '$month $year சுயவிவரம்';
   }
 
   @override
   String featYeAddedMonth(Object month, Object year, Object caseTitle) {
-    return 'Added $month $year profile to $caseTitle.';
+    return '$month $year சுயவிவரம் $caseTitle-க்கு சேர்க்கப்பட்டது.';
   }
 
   @override
-  String get featYeAddMonthFailed => 'Could not add month profile to case.';
+  String get featYeAddMonthFailed =>
+      'மாத சுயவிவரத்தை கேஸில் சேர்க்க முடியவில்லை.';
 
   @override
-  String get featYeObserverHorizon => 'Observer Horizon';
+  String get featYeObserverHorizon => 'பார்வையாளர் கிடைமட்டக் கோடு';
 
   @override
-  String get featYeTropical => 'Tropical';
+  String get featYeTropical => 'ட்ரோபிகல்';
 
   @override
-  String get featYeSidereal => 'Sidereal';
+  String get featYeSidereal => 'சidereல்';
 
   @override
   String featYeTitle(Object year) {
-    return '$year EPHEMERIS';
+    return '$year எபhemerிஸ்';
   }
 
   @override
-  String get featYePrevYear => 'Previous Year';
+  String get featYePrevYear => 'முந்திய வருடம்';
 
   @override
-  String get featYeNextYear => 'Next Year';
+  String get featYeNextYear => 'அடுத்த வருடம்';
 
   @override
-  String get featYeExport => 'Export Year Ephemeris';
+  String get featYeExport => 'வருட ஜோதிட அட்டவணை ஏற்றுமதி';
 
   @override
   String featYeExportTitle(Object year) {
-    return 'Year Ephemeris $year';
+    return 'வருட ஜோதிட அட்டவணை $year';
   }
 
   @override
-  String get featYeToSidereal => 'Switch to Sidereal (Lahiri)';
+  String get featYeToSidereal => 'சidereal (Lahiri) ಗೆ மாறவும்';
 
   @override
-  String get featYeToTropical => 'Switch to Tropical';
+  String get featYeToTropical => 'Tropical ಗೆ மாறவும்';
 
   @override
-  String get featYeNoData => 'No ephemeris data available.';
+  String get featYeNoData => 'ஜோதிட அட்டவணை தரம் கிடையாது.';
 
   @override
-  String get featYeResidencies => 'ANNUAL PLANETARY RESIDENCIES & RETROGRADES';
+  String get featYeResidencies => 'வருட கிரக வசம் & பிரதிவலி';
 
   @override
   String featYeMonthByMonth(Object year) {
-    return 'MONTH-BY-MONTH EPHEMERIS ($year)';
+    return 'மாதம்-மாதம் ஜோதிட அட்டவணை ($year)';
   }
 
   @override
   String get featYeNoMonthly =>
-      'No monthly breakdown records generated for this year.';
+      'இந்த வருடத்திற்கு மாதवार விபரங்கள் உருவாக்கப்படவில்லை.';
 
   @override
   String featYeActivityHeader(Object year) {
-    return 'YEAR ACTIVITY & SCRUBBABLE TIMELINE ($year)';
+    return 'வருட செயல்பாடு & ஸ்க்ரப்பபிள் டைம்லைன் ($year)';
   }
 
   @override
-  String get featYeFallbackBadge => 'MINIMAL-DATA FALLBACK • YEAR ONLY';
+  String get featYeFallbackBadge => 'குறைந்த தரம் பக்கம் • வருடம் மட்டுமே';
 
   @override
   String featYeCounts(
@@ -12432,266 +12632,270 @@ class AppLocalizationsTa extends AppLocalizations {
     Object lunations,
     Object aspects,
   ) {
-    return '$ingresses ingresses • $stations stations • $lunations lunations • $aspects aspects';
+    return '$ingresses நுழைவுகள் • $stations நிலைகள் • $lunations சந்திரனங்கள் • $aspects கோணங்கள்';
   }
 
   @override
   String get featYeLastResort =>
-      'Last-resort annual ephemeris for charts with only a year (no month, day, or birth time). Scrub the activity curve below or inspect sign residencies and retrograde intervals across all 12 months.';
+      'மட்டுமே வருடம் மட்டுமே உள்ள சート்களுக்கான கடைசி வருட ஜோதிட அட்டவணை (மாதம், நாள், அல்லது பிறக்க நேரம் இல்லை). கீழே உள்ள செயல்பாட்டு வளையத்தை ஸ்க்ரப் செய்யவும் அல்லது 12 மாதங்களெல்லாம் கிரக வசம் மற்றும் பிரதிவலி இடைவெளிகளை சரிபார்க்கவும்.';
 
   @override
   String get featYeGlobalProfile =>
-      'Global Geocentric Profile (No Specific Horizon)';
+      'உலகளாவிய பூமி மைய சுயவிவரம் (குறிப்பிட்ட கிழக்கு இல்லை)';
 
   @override
-  String get featYeYearWheel => 'YEAR CHART WHEEL';
+  String get featYeYearWheel => 'வருட சート வளையம்';
 
   @override
   String featYeSparseProfile(Object year) {
-    return '$year Sparse Profile';
+    return '$year குறுகிய சுயவிவரம்';
   }
 
   @override
-  String get featYeOpenScrubbed => 'OPEN SCRUBBED MOMENT';
+  String get featYeOpenScrubbed => 'ஸ்க்ரப்பட Moment திறக்கவும்';
 
   @override
   String featYeMomentChart(Object date) {
-    return '$date Chart';
+    return '$date சート்';
   }
 
   @override
-  String get featYePlanetarium => 'PLANETARIUM';
+  String get featYePlanetarium => 'கிரக மண்டபம்';
 
   @override
   String featYeSky(Object year) {
-    return '$year Sky';
+    return '$year வானம்';
   }
 
   @override
   String featYeSpan(Object min, Object max) {
-    return 'Span $min°–$max°';
+    return 'விரிவு $min°–$max°';
   }
 
   @override
-  String get featYeAllEvents => 'All Events';
+  String get featYeAllEvents => 'அனைத்து நிகழ்வுகள்';
 
   @override
-  String get featYeLunationsEclipses => 'Lunations & Eclipses';
+  String get featYeLunationsEclipses => 'சந்திரனங்கள் & கிரகணங்கள்';
 
   @override
-  String get featYeOuterAspects => 'Outer Aspects';
+  String get featYeOuterAspects => 'வெளி கோணங்கள்';
 
   @override
-  String get featYeAddMonthChart => 'Add Month Chart';
+  String get featYeAddMonthChart => 'மாத சート் சேர்க்கவும்';
 
   @override
-  String get featYeHouseless => 'Houseless';
+  String get featYeHouseless => 'வீடு இல்லை';
 
   @override
-  String get featYeSparseWheel => 'Sparse Wheel';
+  String get featYeSparseWheel => 'குறுகிய வளையம்';
 
   @override
-  String get featYeNoMonthEvents => 'No major filtered events in this month.';
+  String get featYeNoMonthEvents =>
+      'இந்த மாதத்தில் பெரிய வடிகட்டப்பட்ட நிகழ்வுகள் இல்லை.';
 
   @override
-  String get featYeSky2 => 'Sky →';
+  String get featYeSky2 => 'வானம் →';
 
   @override
-  String get toolStickerColourCyan => 'Cyan';
+  String get toolStickerColourCyan => 'சயான்';
 
   @override
-  String get toolStickerColourViolet => 'Violet';
+  String get toolStickerColourViolet => 'வயலெட்';
 
   @override
-  String get toolStickerColourPink => 'Pink';
+  String get toolStickerColourPink => 'பிங்க்';
 
   @override
-  String get toolStickerColourRose => 'Rose';
+  String get toolStickerColourRose => 'ரோஸ்';
 
   @override
-  String get toolStickerColourEmber => 'Ember';
+  String get toolStickerColourEmber => 'எம்பர்';
 
   @override
-  String get toolStickerColourGold => 'Gold';
+  String get toolStickerColourGold => 'பொன்';
 
   @override
-  String get toolStickerColourMint => 'Mint';
+  String get toolStickerColourMint => 'மಿಂ்ட்';
 
   @override
-  String get toolStickerColourPeriwinkle => 'Periwinkle';
+  String get toolStickerColourPeriwinkle => 'பெரிவிங்கில்';
 
   @override
-  String get toolStickerShareOpened => 'Opened the share sheet.';
+  String get toolStickerShareOpened => 'பகிர்வு தாள் திறக்கப்பட்டது.';
 
   @override
-  String get toolStickerShareFailed => 'Couldn\'t open a share target.';
+  String get toolStickerShareFailed => 'பகிர்வு இலக்கை திறக்க முடியவில்லை.';
 
   @override
   String toolStickerPackFull(Object max) {
-    return 'Your pack is full ($max). Remove one first.';
+    return 'உங்கள் பேக் நிரம்பியுள்ளது ($max). முதலில் ஒன்றை நீக்கவும்.';
   }
 
   @override
-  String get toolStickerAdded => 'Added to your sticker pack.';
+  String get toolStickerAdded => 'உங்கள் ஸ்டிக்கர் பேக்கில் சேர்க்கப்பட்டது.';
 
   @override
   String get toolStickerSavedPhoneSync =>
-      'Saved. The keyboard pack syncs on a phone.';
+      'சேமிக்கப்பட்டது. போன் பேக்போர்டு பேக் சிங்க் ஆகும்.';
 
   @override
-  String get toolStickerRemoved => 'Removed from your sticker pack.';
+  String get toolStickerRemoved =>
+      'உங்கள் ஸ்டிக்கர் பேக்கிலிருந்து நீக்கப்பட்டது.';
 
   @override
-  String get toolStickerBigText => 'Big text';
+  String get toolStickerBigText => 'பெரிய உரை';
 
   @override
-  String get toolStickerLeaveEmpty => 'Leave empty for the original';
+  String get toolStickerLeaveEmpty => 'மூலத்திற்கு காலியாக விட்டுவிடவும்';
 
   @override
   String get toolStickerAllowedChars =>
-      'Letters, numbers and basic punctuation';
+      'எழுத்துக்கள், எண்கள் மற்றும் அடிப்படை நிறுத்தற்குறிகள்';
 
   @override
-  String get toolStickerSmallText => 'Small text';
+  String get toolStickerSmallText => 'சிறிய உரை';
 
   @override
-  String get toolStickerOriginal => 'Original';
+  String get toolStickerOriginal => 'மூலம்';
 
   @override
   String toolStickerMyPack(Object count) {
-    return 'MY PACK ($count)';
+    return 'எனது பேக் ($count)';
   }
 
   @override
   String toolStickerColourSemantics(Object name) {
-    return '$name colour';
+    return '$name நிறம்';
   }
 
   @override
-  String get toolStickerStartFrom => 'START FROM';
+  String get toolStickerStartFrom => 'தொடங்க';
 
   @override
-  String get toolStickerWords => 'WORDS';
+  String get toolStickerWords => 'சொற்கள்';
 
   @override
-  String get toolStickerIcon => 'ICON';
+  String get toolStickerIcon => 'அனிகான்';
 
   @override
-  String get toolStickerColour => 'COLOUR';
+  String get toolStickerColour => 'நிறம்';
 
   @override
-  String get toolStickerStickerStudio => 'Sticker Studio';
+  String get toolStickerStickerStudio => 'ஸ்டிக்கர் ஸ்டூடியோ';
 
   @override
   String get toolStickerStickersNeedTheParabolaCore =>
-      'Stickers need the PARABOLA core.';
+      'ஸ்டிக்கர்களுக்கு PARABOLA கோர் தேவை.';
 
   @override
-  String get toolStickerShare => 'Share';
+  String get toolStickerShare => 'பகிர்';
 
   @override
-  String get toolStickerAddToMyStickerPack => 'Add to my sticker pack';
+  String get toolStickerAddToMyStickerPack => 'எனது ஸ்டிக்கர் பேக்கில் சேர்க்க';
 
   @override
   String get toolStickerStickersYouAddShowUpInYourKeyboardAndMessage =>
-      'Stickers you add show up in your keyboard and Messages sticker pack.';
+      'நீங்கள் சேர்க்கும் ஸ்டிக்கர்கள் உங்கள் பேக்போர்டு மற்றும் செய்தி ஸ்டிக்கர் பேக்கில் தோன்றும்.';
 
   @override
-  String get toolStickerRemoveFromPack => 'Remove from pack';
+  String get toolStickerRemoveFromPack => 'பேக்கிலிருந்து நீக்கு';
 
   @override
   String toolMediaComputeFailed(Object name) {
-    return 'Couldn\'t compute $name\'s chart.';
+    return '$name\'sin சார்த்தை கணக்கிட முடியவில்லை.';
   }
 
   @override
   String toolMediaSlidesReady(Object count) {
-    return '$count slides ready. Post caption copied.';
+    return '$count ஸ்லைட்கள் தயாராகிவிட்டன. பதிவு கேப்ஷன் நகலெடுக்கப்பட்டது.';
   }
 
   @override
   String toolMediaSlidesSaved(Object path) {
-    return 'Slides saved to $path. Post caption copied.';
+    return 'ஸ்லைட்கள் $path-க்கு சேமிக்கப்பட்டது. பதிவு கேப்ஷன் நகலெடுக்கப்பட்டது.';
   }
 
   @override
   String toolMediaExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'ஏற்றுமதி தோல்வி: $error';
   }
 
   @override
-  String get toolMediaWhoAbout => 'Who is it about?';
+  String get toolMediaWhoAbout => 'யாரைப் பற்றி?';
 
   @override
   String toolMediaPickTwo(Object count) {
-    return 'Pick two people ($count/2)';
+    return 'இரண்டு நபர்களைத் தேர்ந்தெடுக்க ($count/2)';
   }
 
   @override
   String get toolMediaSaveChartFirst =>
-      'Save a birth chart first (yours, a friend\'s or a celebrity\'s), then come back.';
+      'முதலில் ஒரு பிறப்பு சார்த்தையை சேமிக்கவும் (உங்கள், நண்பரின் அல்லது பிரபலத்தின்), பின்னர் வரவும்.';
 
   @override
-  String get toolMediaMakeSlides => 'Make slides';
+  String get toolMediaMakeSlides => 'ஸ்லைட்கள் உருவாக்கு';
 
   @override
-  String get toolMediaChooseTemplate => 'Choose a template and who it\'s about';
+  String get toolMediaChooseTemplate =>
+      'ஒரு டெம்ப்ளேட்டையும் யாரைப் பற்றி என்பதையும் தேர்ந்தெடுக்க';
 
   @override
-  String get toolMediaYouBadge => 'YOU';
+  String get toolMediaYouBadge => 'நீ';
 
   @override
-  String get toolMediaCelebrityBadge => 'CELEBRITY';
+  String get toolMediaCelebrityBadge => 'பிரபலம்';
 
   @override
   String toolMediaSlideSemantics(Object index, Object total, Object alt) {
-    return 'Slide $index of $total: $alt';
+    return 'ஸ்லைடு $index of $total: $alt';
   }
 
   @override
   String toolMediaShareSlides(Object count) {
-    return 'Share $count slides';
+    return '$count ஸ்லைட்களை பகிர்';
   }
 
   @override
-  String get toolMediaEditText => 'Edit text';
+  String get toolMediaEditText => 'உரையை திருத்து';
 
   @override
-  String get toolMediaShareYourSlides => 'Share your slides';
+  String get toolMediaShareYourSlides => 'உங்கள் ஸ்லைட்களை பகிர்';
 
   @override
-  String get toolMediaMediaStudio => 'Media Studio';
+  String get toolMediaMediaStudio => 'மீடியா ஸ்டூடியோ';
 
   @override
-  String get toolMediaWhatAreYouMaking => 'What are you making?';
+  String get toolMediaWhatAreYouMaking => 'நீங்கள் என்ன உருவாக்குகிறீர்கள்?';
 
   @override
-  String get toolMediaShowBirthDateTimePlace => 'Show birth date, time & place';
+  String get toolMediaShowBirthDateTimePlace =>
+      'பிறப்பு நாள், நேரம் மற்றும் இடத்தை காட்டு';
 
   @override
   String get toolMediaOffByDefaultToProtectPrivacy =>
-      'Off by default to protect privacy';
+      'தனியுரிமையை பாதுகாக்க இயல்பாக ஆஃப்';
 
   @override
-  String get toolMediaPublicForCelebrities => 'Public for celebrities';
+  String get toolMediaPublicForCelebrities => 'பிரபலங்களுக்கு பொது';
 
   @override
-  String get toolMediaAddASmallParabolaTag => 'Add a small PARABOLA tag';
+  String get toolMediaAddASmallParabolaTag => 'சிறிய PARABOLA டேக் சேர்க்க';
 
   @override
-  String get toolMediaMakingImages => 'Making images…';
+  String get toolMediaMakingImages => 'பிம்பங்கள் உருவாக்கப்படுகிறது…';
 
   @override
   String get toolMotionNoCore =>
-      'The PARABOLA core isn\'t available here, so scripts can\'t be compiled.';
+      'PARABOLA மையம் இங்கு கிடைக்கவில்லை, எனவே ஸ்கிரிப்ட்கள் கம்பைல் செய்ய முடியாது.';
 
   @override
   String get toolMotionNoCompiler =>
-      'This build of the PARABOLA core has no motion script compiler yet.';
+      'PARABOLA மையத்தின் இந்த 빌্ড میں இயக்க ஸ்கிரிப்ட் கம்பைலர் இல்லை.';
 
   @override
   String toolMotionScriptError(Object message) {
-    return 'Script error. $message';
+    return 'ஸ்கிரிப்ட் பிழை. $message';
   }
 
   @override
@@ -12699,56 +12903,56 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       warnings,
       locale: localeName,
-      other: ', $warnings warnings.',
+      other: ', $warnings பிழைகள்.',
       zero: '.',
     );
-    return 'Compiled. $duration long, $overlays overlays$_temp0';
+    return 'கம்பைல் செய்யப்பட்டது. $duration நீளம், $overlays ஓவர்லேக்கள்$_temp0';
   }
 
   @override
   String toolMotionAddedTooltip(Object body, Object time) {
-    return 'Added $body tooltip at $time';
+    return '$body டூல்டிப் $time இல் சேர்க்கப்பட்டது';
   }
 
   @override
   String toolMotionAddedCaption(Object time) {
-    return 'Added caption at $time';
+    return 'கேப்ஷன் $time இல் சேர்க்கப்பட்டது';
   }
 
   @override
   String get toolMotionRecordingAnnounce =>
-      'Recording. Tap planets on the preview to add tooltips.';
+      'பதிவாக்கப்படுகிறது. டூல்டிப்கள் சேர்க்க முன்னோட்டத்தில் கிரகங்களை தட்டவும்.';
 
   @override
-  String get toolMotionRecordingStopped => 'Recording stopped.';
+  String get toolMotionRecordingStopped => 'பதிவை நிறுத்தப்பட்டது.';
 
   @override
   String get toolMotionExportingAnnounce =>
-      'Exporting video. This can take a minute.';
+      'வீடியோ ஏற்றுமதி செய்யப்படுகிறது. இது ஒரு நிமிடம் வரை எடுக்கலாம்.';
 
   @override
   String toolMotionSavedTo(Object path) {
-    return 'Saved to $path';
+    return '$path இல் சேமிக்கப்பட்டது';
   }
 
   @override
   String toolMotionExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'ஏற்றுமதி தோல்வி: $error';
   }
 
   @override
   String toolMotionReady(Object duration) {
-    return 'Ready · $duration';
+    return 'தயார் · $duration';
   }
 
   @override
   String toolMotionLine(Object line) {
-    return 'Line $line';
+    return 'வரி $line';
   }
 
   @override
   String toolMotionGoToLine(Object line) {
-    return 'Go to line $line in the script';
+    return 'ஸ்கிரிப்டில் வரி $lineக்கு செல்';
   }
 
   @override
@@ -12757,43 +12961,43 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get toolMotionFieldSign => 'Sign';
+  String get toolMotionFieldSign => 'ராசி';
 
   @override
-  String get toolMotionFieldDegree => 'Degree';
+  String get toolMotionFieldDegree => 'டிகிரி';
 
   @override
-  String get toolMotionFieldHouse => 'House';
+  String get toolMotionFieldHouse => 'வீடு';
 
   @override
-  String get toolMotionFieldRetrograde => 'Retrograde';
+  String get toolMotionFieldRetrograde => 'வக்கிரம்';
 
   @override
-  String get toolMotionFieldSpeed => 'Speed';
+  String get toolMotionFieldSpeed => 'வேகம்';
 
   @override
-  String get toolMotionFieldAspect => 'Aspect';
+  String get toolMotionFieldAspect => 'அம்சம்';
 
   @override
-  String get toolMotionFieldOrb => 'Orb';
+  String get toolMotionFieldOrb => 'ஆர்ப்';
 
   @override
   String get toolMotionScreenRecorderHint =>
-      'To save a video, start your phone\'s screen recorder, then tap Play clean.';
+      'வீடியோ சேமிக்க, உங்கள் போனின் திரை பதிவாளர் துவக்கப்பட்டு, பின்னர் Play clean ஐ தட்டவும்.';
 
   @override
-  String get toolMotionBackToStart => 'Back to start';
+  String get toolMotionBackToStart => 'தொடக்கத்திற்கு திரும்ப';
 
   @override
   String get toolMotionTheCompilerReturnedNothing =>
-      'The compiler returned nothing.';
+      'கம்பைலர் எதுவும் திருப்பிவிடவில்லை.';
 
   @override
   String get toolMotionTheCompilerReturnedNoVideoSpec =>
-      'The compiler returned no video spec.';
+      'கம்பைலர் வீடியோ விவரத்தை திருப்பிவிடவில்லை.';
 
   @override
-  String get toolMotionYourCaption => 'Your caption';
+  String get toolMotionYourCaption => 'உங்கள் கேப்ஷன்';
 
   @override
   String get toolMotionMotionStudio => 'Motion Studio';
@@ -12802,84 +13006,85 @@ class AppLocalizationsTa extends AppLocalizations {
   String get toolMotionMotionScript => 'Motion script';
 
   @override
-  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enter compiles';
+  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enter கம்பைல் செய்கிறது';
 
   @override
-  String get toolMotionCompile => 'Compile';
+  String get toolMotionCompile => 'கம்பைல்';
 
   @override
-  String get toolMotionScriptCheatSheet => 'Script cheat-sheet';
+  String get toolMotionScriptCheatSheet => 'ஸ்கிரிப்ட் சீட்';
 
   @override
   String get toolMotionCompileTheScriptToPreviewIt =>
-      'Compile the script to preview it.';
+      'முன்னோட்டத்திற்கு ஸ்கிரிப்டை கம்பைல் செய்யவும்.';
 
   @override
   String get toolMotionPreviewRecordingPlanetsAreButtonsThatAddTool =>
-      'Preview, recording. Planets are buttons that add tooltips.';
+      'முன்னோட்டம், பதிவாக்கம். கிரகங்கள் டூல்டிப்கள் சேர்க்கும் பொத்தான்கள்.';
 
   @override
-  String get toolMotionVideoPreview => 'Video preview';
+  String get toolMotionVideoPreview => 'வீடியோ முன்னோட்டம்';
 
   @override
-  String get toolMotionPause => 'Pause';
+  String get toolMotionPause => 'நிறுத்து';
 
   @override
-  String get toolMotionPlay => 'Play';
+  String get toolMotionPlay => 'பிளே';
 
   @override
-  String get toolMotionLoopOn => 'Loop on';
+  String get toolMotionLoopOn => 'மறுநடப்பு ஆன்';
 
   @override
-  String get toolMotionLoopOff => 'Loop off';
+  String get toolMotionLoopOff => 'மறுநடப்பு ஆஃப்';
 
   @override
-  String get toolMotionStopRecording => 'Stop recording';
+  String get toolMotionStopRecording => 'பதிவை நிறுத்து';
 
   @override
-  String get toolMotionRecord => 'Record';
+  String get toolMotionRecord => 'பதிவு';
 
   @override
-  String get toolMotionCaptionAtNow => 'Caption at now';
+  String get toolMotionCaptionAtNow => 'இப்போது கேப்ஷன்';
 
   @override
   String get toolMotionTapPlanetsOnThePreviewToAddTooltipsAtTheCurr =>
-      'Tap planets on the preview to add tooltips at the current time.';
+      'தற்போதைய நேரத்தில் கருவிகளைச் சேர்ப்பதற்கு முன்னோட்டத்தில் கிரகங்களை தட்டவும்.';
 
   @override
   String get toolMotionRecordPlaysFromTheStartEachPlanetYouTapAddsA =>
-      'Record plays from the start; each planet you tap adds a 3-second tooltip.';
+      'பதிவு தொடக்கத்திலிருந்து இயங்கும்; நீங்கள் தட்டும் ஒவ்வொரு கிரகமும் 3-வினாடி கருவியைச் சேர்க்கும்.';
 
   @override
   String get toolMotionFactsRecordedTooltipsShow =>
-      'Facts recorded tooltips show';
+      'பதிவுசெய்யப்பட்ட தகவல்கள் கருவிகளைக் காட்டுகின்றன';
 
   @override
-  String get toolMotionCustomTextOptional => 'Custom text (optional)';
+  String get toolMotionCustomTextOptional => 'சுயவரifat உரை (விருப்பம்)';
 
   @override
   String get toolMotionUsedInsteadOfTheFactsAboveAndForCaptions =>
-      'Used instead of the facts above, and for captions';
+      'மேலுள்ள தகவல்களுக்குப் பதிலாகவும், கேப்ஷன்களுக்கும் பயன்படுத்தப்படுகிறது';
 
   @override
-  String get toolMotionPlayClean => 'Play clean';
+  String get toolMotionPlayClean => 'சுத்தமாக இயக்கு';
 
   @override
-  String get toolMotionExporting => 'Exporting…';
+  String get toolMotionExporting => ' ஏற்றுமதி செய்யப்படுகிறது…';
 
   @override
-  String get toolMotionExportVideo => 'Export video';
+  String get toolMotionExportVideo => 'வீடியோவை ஏற்றுமதி செய்யவும்';
 
   @override
   String get toolMotionCleanPlaybackStartsIn3TapAnywhereToExit =>
-      'Clean playback starts in 3. Tap anywhere to exit.';
+      'சுத்தமான இயக்கம் 3 வினாடியில் தொடங்கும். வெளியேற எங்காவது தட்டவும்.';
 
   @override
-  String get toolMotionCleanPlaybackTapToExit => 'Clean playback. Tap to exit.';
+  String get toolMotionCleanPlaybackTapToExit =>
+      'சுத்தமான இயக்கம். வெளியேற தட்டவும்.';
 
   @override
   String toolConsoleSyntaxValid(Object steps) {
-    return 'Syntax valid • Est. steps: $steps';
+    return 'வாக்கியமுறை சரியானது • மதிப்பிடப்பட்ட படிகள்: $steps';
   }
 
   @override
@@ -12887,84 +13092,85 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count diagnostic(s)',
+      other: '$count சோதனை(கள்)',
     );
-    return '$_temp0 • Est. steps: $steps';
+    return '$_temp0 • மதிப்பிடப்பட்ட படிகள்: $steps';
   }
 
   @override
   String toolConsoleFlightRecorder(Object count) {
-    return 'Flight Recorder ($count)';
+    return 'பறவைப் பதிவி ($count)';
   }
 
   @override
-  String get toolConsoleDeveloperConsole => 'Developer Console';
+  String get toolConsoleDeveloperConsole => 'மேம்படுத்துநர் கன்சோல்';
 
   @override
   String get toolConsoleDeveloperOptionsRequired =>
-      'Developer Options Required';
+      'மேம்படுத்துநர் விருப்பங்கள் தேவை';
 
   @override
   String get toolConsoleEnableDeveloperOptionsInThemesAccessibilityA =>
-      'Enable Developer Options in Themes & Accessibility -> Advanced to unlock Aphelion Intent Bus Debugging and PARABOLA PowerGlove Studio.';
+      'தீம் மற்றும் அணுகல் -> மேம்பட்ட விருப்பங்களில் மேம்படுத்துநர் விருப்பங்களை இயக்கவும். Aphelion Intent Bus Debugging மற்றும் PARABOLA PowerGlove Studio-வை திறக்க.';
 
   @override
   String get toolConsoleAphelionDeveloperConsole =>
-      'Aphelion Developer Console';
+      'Aphelion மேம்படுத்துநர் கன்சோல்';
 
   @override
-  String get toolConsoleLanguageGuide => 'Language Guide';
+  String get toolConsoleLanguageGuide => 'மொழி வழிகாட்டி';
 
   @override
-  String get toolConsoleIntentBusDebug => 'Intent Bus & Debug';
+  String get toolConsoleIntentBusDebug => 'இன்டென்ட் பஸ் மற்றும் டீபக்';
 
   @override
-  String get toolConsoleConnectedApheliond => 'Connected: apheliond';
+  String get toolConsoleConnectedApheliond => 'இணைக்கப்பட்டது: apheliond';
 
   @override
-  String get toolConsoleInProcessFfi => 'In-Process FFI';
+  String get toolConsoleInProcessFfi => 'இடைசெயல்முறை FFI';
 
   @override
-  String get toolConsoleRefreshDiagnostics => 'Refresh Diagnostics';
+  String get toolConsoleRefreshDiagnostics => 'சோதனைகளை புதுப்பிக்கவும்';
 
   @override
   String get toolConsoleAphelionIntentExpressionOrJsonCommand =>
-      'Aphelion Intent Expression or JSON Command';
+      'Aphelion இன்டென்ட் வெளிப்பாடு அல்லது JSON கட்டளை';
 
   @override
-  String get toolConsoleExecuteIntent => 'Execute Intent';
+  String get toolConsoleExecuteIntent => 'இன்டென்ட்டை இயக்கவும்';
 
   @override
-  String get toolConsoleRuntimeMetrics => 'Runtime Metrics';
+  String get toolConsoleRuntimeMetrics => 'இடைநிலை அளவீடுகள்';
 
   @override
-  String get toolConsoleClearRecorder => 'Clear Recorder';
+  String get toolConsoleClearRecorder => 'பதிவியை நீக்கவும்';
 
   @override
-  String get toolConsoleLoadRecipeExample => 'Load Recipe Example';
+  String get toolConsoleLoadRecipeExample => 'மரபு உதாரணத்தை ஏற்றவும்';
 
   @override
   String get toolConsoleQuickSyntaxTokensMobileFriendly =>
-      'Quick Syntax Tokens (Mobile-Friendly)';
+      'விரைவான வாக்கியமுறை டோக்கன்கள் (மொபைல்-நட்பு)';
 
   @override
-  String get toolConsoleTargetCasePcalcJson => 'Target Case (.pcalc.json)';
+  String get toolConsoleTargetCasePcalcJson => 'இலக்கு வழக்கு (.pcalc.json)';
 
   @override
   String get toolConsoleCreateNewCaseAutomatically =>
-      'Create New Case Automatically';
+      'புதிய வழக்கை தானாக உருவாக்கவும்';
 
   @override
-  String get toolConsoleTitleOpt => 'Title (opt)';
+  String get toolConsoleTitleOpt => 'தலைப்பு (விருப்பம்)';
 
   @override
-  String get toolConsoleDryRunPreview => 'Dry Run Preview';
+  String get toolConsoleDryRunPreview => 'சோதனை முன்னோட்டம்';
 
   @override
-  String get toolConsoleCalculating => 'Calculating...';
+  String get toolConsoleCalculating => 'கணக்கிடுக்கிறது...';
 
   @override
-  String get toolConsoleRunOpenInCase => 'Run & Open in Case';
+  String get toolConsoleRunOpenInCase =>
+      'இயக்கவும் மற்றும் வழக்கில் திறக்கவும்';
 
   @override
   String chartKarakaSentence(
@@ -12973,16 +13179,16 @@ class AppLocalizationsTa extends AppLocalizations {
     String code,
     String meaning,
   ) {
-    return '$body is the $karaka ($code): $meaning';
+    return '$body என்பது $karaka ($code): $meaning';
   }
 
   @override
   String get setBkLanBlurb =>
-      'Pair any number of devices with PARABOLA installed — phones, tablets, desktops and servers — over local WebSocket for remote chart open and two-way Vault sync. Coming next: live collaboration and integrated content creation across paired devices.';
+      'PARABOLA நிறுவப்பட்ட எந்த எண்ணிக்கையிலான சாதனங்களையும் இணைக்கவும் — போன், டேப்லெட், டெஸ்க்டாப் மற்றும் சர்வர் — உள்ளூர் WebSocket மூலம் தொலைநிலை வரைபடத் திறப்பிற்கும் இருபுற Vault சிங்க்-க்கும். அடுத்து: இணைக்கப்பட்ட சாதனங்களில் நேரடி ஒத்துழைப்பு மற்றும் ஒருங்கிணைக்கப்பட்ட உள்ளடக்க உருவாக்கம்.';
 
   @override
   String setApCustomDerived(String name) {
-    return 'Custom theme derived from $name';
+    return '$name-லிருந்து பெறப்பட்ட தனிப்பயன் கருப்பு';
   }
 
   @override
@@ -12992,208 +13198,212 @@ class AppLocalizationsTa extends AppLocalizations {
     String degree,
     String sign,
   ) {
-    return '$body stations $direction at $degree° $sign';
+    return '$body $degree° $sign-ல் $direction நிலைநிறுத்தப்படுகிறது';
   }
 
   @override
   String astroEventIngress(String body, String sign) {
-    return '$body enters $sign';
+    return '$body $sign-உள்ளே நுழைகிறது';
   }
 
   @override
   String astroEventIngressRx(String body, String sign) {
-    return '$body enters $sign (retrograde)';
+    return '$body $sign-உள்ளே நுழைகிறது (வக்கிரம்)';
   }
 
   @override
   String astroEventNewMoon(String sign) {
-    return 'New Moon in $sign';
+    return '$sign-ல் புதிய நிலவு';
   }
 
   @override
   String astroEventFullMoon(String sign) {
-    return 'Full Moon in $sign';
+    return '$sign-ல் முழு நிலவு';
   }
 
   @override
   String astroEventStationDirection(String direction) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': 'பின்வலி',
+      'other': 'நேரடி',
     });
     return '$_temp0';
   }
 
   @override
-  String get adsHidePlacement => 'Hide this placement';
+  String get adsHidePlacement => 'இந்த இடத்தை மறைக்கவும்';
 
   @override
-  String get adsHideForNow => 'Hide for now';
+  String get adsHideForNow => 'இப்போது மறைக்கவும்';
 
   @override
-  String get adsTurnOffPlacements => 'Turn off sponsor placements';
+  String get adsTurnOffPlacements => 'நலன்பெறும் இடங்களை தடை செய்யவும்';
 
   @override
   String get adsPlacementsTurnedOff =>
-      'Sponsor placements are off. You can turn them back on in Support PARABOLA.';
+      'நலன்பெறும் இடங்கள் தடை செய்யப்பட்டன. PARABOLA-வை ஆதரிப்பில் அவற்றை மீண்டும் இயக்கலாம்.';
 
   @override
-  String get adsShowPlacementsTitle => 'Show sponsor placements';
+  String get adsShowPlacementsTitle => 'நலன்பெறும் இடங்களை காட்டவும்';
 
   @override
   String get adsShowPlacementsSubtitle =>
-      'Off unless you turn it on. When off, no ad network is contacted.';
+      'நீங்கள் இயக்கும் வரை Away. Away-வில், எந்த விளம்பர வலையமைப்பும் தொடர்பு கொள்ளாது.';
 
   @override
-  String get photoAdd => 'Add photo';
+  String get photoAdd => 'புகைப்படம் சேர்க்கவும்';
 
   @override
-  String get photoChange => 'Change photo';
+  String get photoChange => 'புகைப்படம் மாற்றவும்';
 
   @override
-  String get photoEditDescription => 'Edit description';
+  String get photoEditDescription => 'விவரத்தை திருத்தவும்';
 
   @override
-  String get photoRemove => 'Remove photo';
+  String get photoRemove => 'புகைப்படம் அகற்றவும்';
 
   @override
   String photoOf(String label) {
-    return 'Photo of $label';
+    return '$label-ன் புகைப்படம்';
   }
 
   @override
-  String get photoLocked => 'Photo locked';
+  String get photoLocked => 'புகைப்படம் பூட்டப்பட்டது';
 
   @override
   String photoOptionsFor(String label) {
-    return 'Photo options for $label';
+    return '$label-க்கான புகைப்பட விருப்பங்கள்';
   }
 
   @override
-  String get photoDescribeTitle => 'Describe this photo';
+  String get photoDescribeTitle => 'இந்த புகைப்படத்தை விவரிக்கவும்';
 
   @override
-  String get photoDescribeLabel => 'Description for screen readers';
+  String get photoDescribeLabel => 'திரை வாசகருக்கான விவரம்';
 
   @override
   String get photoDescribeHint =>
-      'What would someone see? For example: Ada smiling on a beach at sunset.';
+      'யாராவது என்ன காண்பார்கள்? உதாரணம்: Ada மாலை நேர கடலில் சிரிக்கிறார்.';
 
   @override
   String photoAddedFor(String label) {
-    return 'Photo added for $label';
+    return '$label-க்காக புகைப்படம் சேர்க்கப்பட்டது';
   }
 
   @override
-  String get photoDescriptionUpdated => 'Photo description updated';
+  String get photoDescriptionUpdated => 'புகைப்பட விவரம் புதுப்பிக்கப்பட்டது';
 
   @override
-  String get photoRemoved => 'Photo removed';
+  String get photoRemoved => 'புகைப்படம் அகற்றப்பட்டது';
 
   @override
   String photoFailed(String error) {
-    return 'Couldn\'t update the photo: $error';
+    return 'புகைப்படத்தை புதுப்பிக்க முடியவில்லை: $error';
   }
 
   @override
   String get numerologyUnlockBlurb =>
-      'An optional lens adds Pythagorean and Indian number meanings: a Life Path, a birthday number and, if you type a name, a name number, on a small card in the chart view, plus articles on each number. Numerology is a symbolic practice, not a predictive one, and you will be asked to read a short note before it turns on.';
+      'ஒரு விருப்பமான லென்ஸ் பைதகோரியன் மற்றும் இந்திய எண் அர்த்தங்களைச் சேர்க்கிறது: ஒரு வாழ்க்கை பாதி, ஒரு பிறந்த நாள் எண் மற்றும், நீங்கள் பெயரை தட்டச்சு செய்தால், ஒரு பெயர் எண், வரைபடக் காட்டியில் ஒரு சிறு அட்டையில், மேலும் ஒவ்வொரு எண்ணைப் பற்றிய கட்டுரைகள். எண்கோட்பாடு ஒரு சம்பலப் பயிற்சி, கணிப்பொறி அல்ல, மற்றும் இது இயக்கப்படுவதற்கு முன் நீங்கள் ஒரு சுருக்கமான குறிப்பை வாசிக்க வேண்டும்.';
 
   @override
-  String get numerologyUnlockTurnOn => 'Turn on the Numerology lens';
+  String get numerologyUnlockTurnOn => 'எண்கோட்பாடு லென்ஸை இயக்கவும்';
 
   @override
-  String get numerologyUnlockTurnOff => 'Turn off the Numerology lens';
+  String get numerologyUnlockTurnOff => 'எண்கோட்பாடு லென்ஸை தடை செய்யவும்';
 
   @override
-  String get numerologyUnlockOnMessage => 'The Numerology lens is on.';
+  String get numerologyUnlockOnMessage => 'எண்கோட்பாடு லென்ஸ் இயக்கப்பட்டது.';
 
   @override
-  String get numerologyUnlockOffMessage => 'The Numerology lens is off.';
+  String get numerologyUnlockOffMessage =>
+      'எண்கோட்பாடு லென்ஸ் தடை செய்யப்பட்டது.';
 
   @override
-  String get numerologyDisclaimerTitle => 'Before you turn on numerology';
+  String get numerologyDisclaimerTitle => 'எண்கோட்பாட்டை இயக்குவதற்கு முன்';
 
   @override
   String get numerologyDisclaimerBody =>
-      'Numbers are everywhere: dates, times, prices, number plates. If you look for patterns among them you will always find some. That is how attention works, not a sign that the numbers mean something.\n\nNumerology is a symbolic, cultural practice with a long history. It is not a science and it cannot predict anything.\n\nPlease don\'t make decisions about your health, money, relationships or safety from numbers alone.\n\nIf numbers start to feel like they are sending you messages, or you notice you keep checking them and find it hard to stop, step away from them for a while and talk to someone you trust or to a professional.';
+      'எண்கள் எங்கும் உள்ளன: நாள்கள், நேரங்கள், விலைகள், எண் தகடுகள். நீங்கள் அவற்றில் மாதிரிகளை தேடினால், எப்போதும் சிலவற்றைக் கண்டுபிடிப்பீர்கள். இது கவனம் செய்வது எப்படி செய்கிறது, எண்கள் ஏதோ அர்த்தம் வைத்துள்ளன என்பதற்கான அறிகுறி அல்ல.\n\nஎண்கோட்பாடு நீண்ட வரலாற்று கொண்ட ஒரு சம்பல, கலாச்சாரப் பயிற்சி. இது அறிவியல் அல்ல மற்றும் எதையும் கணிக்க முடியாது.\n\nஉங்கள் ஆரோக்கியம், பணம், உறவுகள் அல்லது பாதுகாப்பு பற்றிய முடிவுகளை மட்டுமே எண்களால் எடுக்க வேண்டாம்.\n\nஎண்கள் உங்களுக்குச் செய்தியை அனுப்புகின்றன என்று தோன்றினால், அல்லது நீங்கள் அவற்றை தொடர்ந்து சரிபார்த்து நிறுத்துவதை கடினமாக உணரினால், அவற்றில் இருந்து சில நாட்கள் விலகி, நம்பக்கூடிய ஒருவரிடம் அல்லது நிபுணருடன் பேசுங்கள்.';
 
   @override
-  String get numerologyDisclaimerAccept => 'I understand';
+  String get numerologyDisclaimerAccept => 'நான் புரிந்துகொண்டேன்';
 
   @override
-  String get numerologyDisclaimerCancel => 'Cancel';
+  String get numerologyDisclaimerCancel => 'ரத்து செய்யவும்';
 
   @override
-  String get numerologyDisclaimerClose => 'Close';
+  String get numerologyDisclaimerClose => 'மூடவும்';
 
   @override
   String get numerologyReminder =>
-      'Symbolic, not predictive. Don\'t decide anything from numbers alone.';
+      'சம்பலம், கணிப்பொறி அல்ல. மட்டுமே எண்களால் எதையும் முடிவு செய்ய வேண்டாம்.';
 
   @override
-  String get numerologyReminderOpen => 'Read the full note';
+  String get numerologyReminderOpen => 'முழு குறிப்பை வாசிக்கவும்';
 
   @override
-  String get numerologyCardTitle => 'Numerology';
+  String get numerologyCardTitle => 'எண் ஜோதிடம்';
 
   @override
-  String get numerologyCardBadge => 'ADJACENT SYSTEM';
+  String get numerologyCardBadge => 'அருகிலுள்ள முறை';
 
   @override
-  String get numerologyTraditionWestern => 'Western';
+  String get numerologyTraditionWestern => 'பச்சிம';
 
   @override
-  String get numerologyTraditionHindu => 'Hindu';
+  String get numerologyTraditionHindu => 'இந்து';
 
   @override
-  String get numerologyTraditionSemantic => 'Numerology tradition';
+  String get numerologyTraditionSemantic => 'எண் ஜோதிட முறை';
 
   @override
-  String get numerologyNameLabel => 'Name (optional)';
+  String get numerologyNameLabel => 'பெயர் (விருப்பம்)';
 
   @override
-  String get numerologyNameHint => 'Type a name to add a name number';
+  String get numerologyNameHint =>
+      'பெயர் எண்ணை சேர்ப்பதற்கு பெயரை தட்டச்சு செய்யவும்';
 
   @override
-  String get numerologyCompute => 'Compute';
+  String get numerologyCompute => 'கணக்கிடு';
 
   @override
-  String get numerologyRecompute => 'Recompute';
+  String get numerologyRecompute => 'மீண்டும் கணக்கிடு';
 
   @override
-  String get numerologySave => 'Save to chart';
+  String get numerologySave => 'வரைபடத்தில் சேமி';
 
   @override
-  String get numerologyRemove => 'Remove from chart';
+  String get numerologyRemove => 'வரைபடத்தில் இருந்து நீக்கு';
 
   @override
-  String get numerologySavedMessage => 'Numerology saved with this chart.';
+  String get numerologySavedMessage =>
+      'எண் ஜோதிடம் இந்த வரைபடத்துடன் சேமிக்கப்பட்டது.';
 
   @override
-  String get numerologyRemovedMessage => 'Numerology removed from this chart.';
+  String get numerologyRemovedMessage =>
+      'எண் ஜோதிடம் இந்த வரைபடத்திலிருந்து நீக்கப்பட்டது.';
 
   @override
-  String get numerologyStoredNote => 'Saved with this chart.';
+  String get numerologyStoredNote => 'இந்த வரைபடத்துடன் சேமிக்கப்பட்டது.';
 
   @override
   String get numerologyAdHocNote =>
-      'This chart is not in a case, so the numbers can\'t be saved with it.';
+      'இந்த வரைபடம் ஒரு வழக்கில் இல்லை, எனவே எண்களை அதனுடன் சேமிக்க முடியாது.';
 
   @override
-  String get numerologyLifePath => 'Life Path';
+  String get numerologyLifePath => 'வாழ்க்கை பாதை';
 
   @override
-  String get numerologyBirthday => 'Birthday number';
+  String get numerologyBirthday => 'பிறந்தநாள் எண்';
 
   @override
-  String get numerologyNameNumber => 'Name number';
+  String get numerologyNameNumber => 'பெயர் எண்';
 
   @override
-  String get numerologyMulank => 'Mulank (birth-day number)';
+  String get numerologyMulank => 'மூலக் (பிறந்தநாள் எண்)';
 
   @override
-  String get numerologyBhagyank => 'Bhagyank (destiny number)';
+  String get numerologyBhagyank => 'பக்யக் (விதி எண்)';
 
   @override
   String numerologyRowSemantic(String label, int number, String meaning) {
@@ -13207,89 +13417,90 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get numerologyNeedsExactDate =>
-      'Numerology needs a full birth date. This chart records only part of it, so no numbers are shown rather than a guess.';
+      'எண் ஜோதிடத்திற்கு முழு பிறந்த தேவை. இந்த வரைபடம் அதன் ஒரு பகுதியை மட்டுமே பதிவு செய்கிறது, எனவே எண்கள் காட்டப்படவில்லை, ஊகிக்கவில்லை.';
 
   @override
   String get numerologyNameNoLetters =>
-      'That name has no letters from A to Z to count, so there is no name number for it.';
+      'அந்த பெயரில் எண்ணிக்கைக்கு A முதல் Z வரையிலான எழுத்துகள் இல்லை, எனவே அதற்கு பெயர் எண் இல்லை.';
 
   @override
   String numerologyFailed(String reason) {
-    return 'Couldn\'t compute: $reason';
+    return 'கணக்கிட முடியவில்லை: $reason';
   }
 
   @override
-  String get photoShareIncludeInFile => 'Include photos in the file';
+  String get photoShareIncludeInFile => 'கோப்பில் புகைப்படங்களை சேர்க்க';
 
   @override
   String get photoShareIncludeHint =>
-      'Photos travel in the shared file, AirDrop and Quick Share, not in the QR code.';
+      'புகைப்படங்கள் பகிரப்பட்ட கோப்பு, AirDrop மற்றும் Quick Share-ல் பயணிக்கின்றன, QR குறியீட்டில் அல்ல.';
 
   @override
-  String get adsOptInTitle => 'Show sponsor placements?';
+  String get adsOptInTitle => 'நலன்கொடுப்பாளர் இடங்களை காட்டலாமா?';
 
   @override
   String get adsOptInBody =>
-      'This copy of PARABOLA can show small sponsor placements. They stay off unless you turn them on, and you can change this at any time in Support PARABOLA. Every feature works the same either way.';
+      'PARABOLA-வின் இந்த நகல் சிறிய நலன்கொடுப்பாளர் இடங்களை காட்டலாம். அவை நீங்கள் இயக்கும் வரை Away இருக்கும், மற்றும் Support PARABOLA-வில் எந்த நேரத்திலும் இதை மாற்றலாம். இரண்டு வழிகளிலும் ஒவ்வொரு அம்சமும் ஒரே மாதிரியாக செயல்படும்.';
 
   @override
   String get adsOptInMobileData =>
-      'If you say yes, ads come from Google AdMob. Google\'s consent form asks for your choice first where the law requires it, and AdMob may collect device identifiers and ad interactions. Nothing from your charts or vault is ever shared.';
+      'நீங்கள் ஆம் என்று சொன்னால், விளம்பரங்கள் Google AdMob-லிருந்து வருகின்றன. சட்டம் கோரும் இடங்களில் Google-வின் ஒப்புதல்வடிவம் முதலில் உங்கள் தேர்வை கேட்கிறது, மற்றும் AdMob சாதன அடையாளங்கள் மற்றும் விளம்பர தொடர்புகளை சேகரிக்கலாம். உங்கள் வரைபடங்கள் அல்லது வால்ட்டில் இருந்து எதுவும் பகிரப்படாது.';
 
   @override
   String get adsOptInDesktopData =>
-      'If you say yes, ads come from Flutter Ads (Voyant Networks), which receives a random ID made only for this app, your platform, your device type and the app\'s name. No cross-app tracking, and nothing from your charts or vault is ever shared.';
+      'நீங்கள் ஆம் என்று சொன்னால், விளம்பரங்கள் Flutter Ads (Voyant Networks)-லிருந்து வருகின்றன, இது இந்த செயலிக்கு மட்டுமே செய்யப்பட்ட ஒரு தற்செயல் ID-ஐ, உங்கள் தளம், உங்கள் சாதன வகை மற்றும் செயலியின் பெயரைப் பெறுகிறது. எந்த குறுக்கு-செயலி கண்காணிப்பும் இல்லை, மற்றும் உங்கள் வரைபடங்கள் அல்லது வால்ட்டில் இருந்து எதுவும் பகிரப்படாது.';
 
   @override
   String get adsOptInHouseData =>
-      'On this platform the only placement is a card from the Department, which loads nothing from the internet.';
+      'இந்த தளத்தில் ஒரே ஒரு இடம் துறையின் அட்டை மட்டுமே, இது இணையத்திலிருந்து எதுவும் ஏற்றவில்லை.';
 
   @override
   String get adsOptInNoData =>
-      'If you say no, no ad code runs and nothing is sent to any ad network.';
+      'நீங்கள் இல்லை என்று சொன்னால், எந்த விளம்பரக் குறியும் இயக்கப்படாது மற்றும் எந்த விளம்பர வலையிலும் எதுவும் அனுப்பப்படாது.';
 
   @override
-  String get adsOptInDecline => 'Keep off';
+  String get adsOptInDecline => 'Away வைக்க';
 
   @override
-  String get adsOptInAccept => 'Turn on';
+  String get adsOptInAccept => 'இயக்கு';
 
   @override
   String get adsOptInAccepted =>
-      'Sponsor placements are on. You can turn them off at any time in Support PARABOLA.';
+      'நலன்கொடுப்பாளர் இடங்கள் இயக்கப்பட்டுள்ளன. நீங்கள் எந்த நேரத்திலும் Support PARABOLA-வில் அவற்றை Away செய்யலாம்.';
 
   @override
-  String get adsWhyAdsTitle => 'Why ads?';
+  String get adsWhyAdsTitle => 'விளம்பரங்கள் ஏன்?';
 
   @override
-  String get adsWhyAdsSubtitle => 'Opens deptoftheunseen.science';
+  String get adsWhyAdsSubtitle => 'deptoftheunseen.science திறக்கிறது';
 
   @override
-  String get calAddToCalendar => 'Add to calendar';
+  String get calAddToCalendar => 'நாள்காட்டியில் சேர்க்க';
 
   @override
-  String get calTransitsMenu => 'Transits to calendar';
+  String get calTransitsMenu => 'நாள்காட்டிக்கு மாறங்கள்';
 
   @override
   String calTransitsTitle(String name) {
-    return 'Transits to $name';
+    return '$nameக்கு மாறுகோள்';
   }
 
   @override
   String get calTransitsSubtitle =>
-      'Every exact transit from the Sun to Pluto to this chart over twelve months. Choose one to add it to your calendar.';
+      'சூரியனில் இருந்து ப்ளூட்டோ வரையிலான அனைத்து துல்லிய மாறுகோள்களும் பன்னிரண்டு மாதங்களுக்கு இந்த ஜாதகத்திற்கு பொருந்தும். ஒன்று தேர்ந்தெடுத்து உங்கள் க್ಯலண்டரில் சேர்க்கவும்.';
 
   @override
   String calFrom(String date) {
-    return 'From $date';
+    return '$date முதல்';
   }
 
   @override
-  String get calNoTransits => 'No exact transits in these twelve months.';
+  String get calNoTransits =>
+      'இந்த பன்னிரண்டு மாதங்களில் துல்லிய மாறுகோள் ஏதும் இல்லை.';
 
   @override
   String calLoadFailed(String reason) {
-    return 'Couldn\'t find transits: $reason';
+    return 'மாறுகோள்களைக் கண்டுபிடிக்கவில்லை: $reason';
   }
 
   @override
@@ -13303,13 +13514,14 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get calOpened => 'Opened in your calendar. Save it there to keep it.';
+  String get calOpened =>
+      'உங்கள் க್ಯலண்டரில் திறக்கப்பட்டது. அங்கு சேமித்து வைக்கவும்.';
 
   @override
-  String get calNotOpened => 'Couldn\'t open a calendar app.';
+  String get calNotOpened => 'க್ಯலண்டர் செயலியைத் திறக்க முடியவில்லை.';
 
   @override
-  String get calElectionPick => 'Choose a window to add';
+  String get calElectionPick => 'சேர்க்க ஒரு காலத்தை தேர்ந்தெடுக்கவும்';
 
   @override
   String calElectionScore(String score, String grade) {
@@ -13332,16 +13544,16 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get sourcesReadButton => 'Read traditional sources';
+  String get sourcesReadButton => 'பாரம்பரிய ஆதாரங்களைப் படிக்க';
 
   @override
   String sourcesButtonSemantics(String topic, int passages, int books) {
-    return 'Read traditional sources about $topic: $passages passages in $books bundled books';
+    return '$topic பற்றிய பாரம்பரிய ஆதாரங்களைப் படிக்க: $books இணைக்கப்பட்ட நூல்களில் $passages பகுதிகள்';
   }
 
   @override
   String sourcesPickerTitle(String topic) {
-    return 'Read about $topic in';
+    return '$topic பற்றி படிக்க';
   }
 
   @override
@@ -13349,8 +13561,8 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count passages',
-      one: '1 passage',
+      other: '$count பகுதிகள்',
+      one: '1 பகுதி',
     );
     return '$_temp0';
   }
@@ -13362,12 +13574,12 @@ class AppLocalizationsTa extends AppLocalizations {
     int count,
     String topic,
   ) {
-    return '$title, $author: $count passages about $topic';
+    return '$title, $author: $topic பற்றி $count பகுதிகள்';
   }
 
   @override
   String sourcesPassageOf(int index, int total, String topic) {
-    return 'Passage $index of $total about $topic';
+    return '$topic பற்றிய பகுதி $index of $total';
   }
 
   @override
@@ -13378,710 +13590,715 @@ class AppLocalizationsTa extends AppLocalizations {
     String book,
     String location,
   ) {
-    return 'Passage $index of $total about $topic, $book, $location';
+    return '$book, $location இல் $topic பற்றிய பகுதி $index of $total';
   }
 
   @override
-  String get sourcesPrevPassage => 'Previous passage';
+  String get sourcesPrevPassage => 'முந்திய பகுதி';
 
   @override
-  String get sourcesNextPassage => 'Next passage';
+  String get sourcesNextPassage => 'அடுத்த பகுதி';
 
   @override
   String sourcesMoreInBook(String topic) {
-    return 'More about $topic in this book';
+    return 'இந்த நூலில் $topic பற்றி மேலும்';
   }
 
   @override
   String get sourcesRankedNote =>
-      'Ranked by how much each passage says about the topic; chapter headings that name it count most.';
+      'ஒவ்வொரு பகுதியும் தலைப்பைப் பற்றி எவ்வளவு கூறுகிறது என்பதன் அடிப்படையில் வரிசைப்படுத்தப்பட்டுள்ளது; தலைப்பை பெயரிடும் அத்தியாயத் தலைப்புகள் அதிகம் கணக்கிடப்படும்.';
 
   @override
   String sourcesOpenFailed(String title) {
-    return 'Couldn\'t open $title';
+    return '$title திறக்க முடியவில்லை';
   }
 
   @override
-  String get shellSetConnectionsHeader => 'CONNECTIONS & SHARING';
+  String get shellSetConnectionsHeader => 'இணைப்புகள் & பகிர்வு';
 
   @override
-  String get connSheetTitle => 'Connections & Sharing';
+  String get connSheetTitle => 'இணைப்புகள் & பகிர்வு';
 
   @override
-  String get connToolsSub => 'Share, cast and pair devices in one place';
+  String get connToolsSub =>
+      'பகிரவும், ஒளிபரப்பவும் மற்றும் சாதனங்களை ஜோடி செய்யும் ஒரு இடம்';
 
   @override
-  String get connShareTitle => 'Share';
+  String get connShareTitle => 'பகிர்';
 
   @override
   String get connShareSub =>
-      'Share your profile from Home, or the chart or case you have open';
+      'முகப்பில் உங்கள் சுயவிவரத்தைப் பகிரவும், அல்லது திறந்துள்ள ஜாதகம் அல்லது வழக்கைப் பகிரவும்';
 
   @override
-  String get connCastSub => 'Send the chart to a TV or wide display';
+  String get connCastSub =>
+      'ஜாதகத்தை தொலைக்காட்சி அல்லது விரிவான திரையில் அனுப்பவும்';
 
   @override
-  String get shellSetAutoReconnect => 'Reconnect Paired Devices Automatically';
+  String get shellSetAutoReconnect =>
+      'ஜோடி செய்யப்பட்ட சாதனங்களை தானாக இணைக்கவும்';
 
   @override
   String get shellSetAutoReconnectSub =>
-      'Retry a silent authenticated connection when a paired device comes back online; no new pairing code';
+      'ஜோடி செய்யப்பட்ட சாதனம் மீண்டும் ஆன்லைனில் வரும் போது மௌனமான அங்கீகரிக்கப்பட்ட இணைப்பை மீண்டும் முயற்சிக்கவும்; புதிய ஜோடி குறியீடு தேவையில்லை';
 
   @override
-  String get connManagePeers => 'Manage Paired Devices';
+  String get connManagePeers => 'ஜோடி செய்யப்பட்ட சாதனங்களை நிர்வகிக்கவும்';
 
   @override
   String get connManagePeersSub =>
-      'See paired devices, permissions and sync addresses';
+      'ஜோடி செய்யப்பட்ட சாதனங்கள், அனுமதிகள் மற்றும் சிங்க்கரிப்பு முகவரிகளைப் பார்க்கவும்';
 
   @override
-  String get connOpenSettings => 'Connection Settings';
+  String get connOpenSettings => 'இணைப்பு அமைப்புகள்';
 
   @override
   String get connOpenSettingsSub =>
-      'Choose which share, cast and pairing controls appear';
+      'எந்த பகிர்வு, ஒளிபரப்பு மற்றும் ஜோடி செய்யும் கட்டுப்பாடுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்';
 
   @override
   String get connAllHidden =>
-      'Share, cast and LAN sync are all hidden. Turn one back on in Settings.';
+      'பகிர்வு, ஒளிபரப்பு மற்றும் LAN சிங்க்கரிப்பு அனைத்தும் மறைக்கப்பட்டுள்ளன. அமைப்புகளில் ஒன்றை மீண்டும் ஆன் செய்யவும்.';
 
   @override
   String connPeersPaired(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count paired devices',
-      one: '1 paired device',
-      zero: 'No paired devices',
+      other: '$count ஜோடி செய்யப்பட்ட சாதனங்கள்',
+      one: '1 ஜோடி செய்யப்பட்ட சாதனம்',
+      zero: 'ஜோடி செய்யப்பட்ட சாதனங்கள் ஏதும் இல்லை',
     );
     return '$_temp0';
   }
 
   @override
-  String get printAction => 'Print';
+  String get printAction => 'அச்சிடு';
 
   @override
-  String get printTitle => 'Print preview';
+  String get printTitle => 'அச்சிடும் முன்னோட்டம்';
 
   @override
-  String get printNothingHere =>
-      'There is nothing to print on this screen yet.';
+  String get printNothingHere => 'இந்த திரையில் அச்சிட எதுவும் இல்லை.';
 
   @override
-  String get printPreparing => 'Preparing pages…';
+  String get printPreparing => 'பக்கங்கள் தயாராகிறது…';
 
   @override
   String printFailed(String error) {
-    return 'Could not prepare the document: $error';
+    return 'ஆவணத்தை தயார செய்ய முடியவில்லை: $error';
   }
 
   @override
   String printFooter(String date, int page, int pages) {
-    return 'PARABOLA · $date · Page $page of $pages';
+    return 'PARABOLA · $date · பக்கம் $page of $pages';
   }
 
   @override
   String printPageOf(int page, int pages) {
-    return 'Page $page of $pages';
+    return 'பக்கம் $page of $pages';
   }
 
   @override
   String printPreparingPages(int done, int total) {
-    return 'Preparing page $done of $total';
+    return 'பக்கம் $done of $total தயாராகிறது';
   }
 
   @override
   String get printOpenedInViewer =>
-      'Opened in your PDF viewer. Print from there.';
+      'உங்கள் PDF வೀಕ್ಷிப்பாளர் திறக்கப்பட்டது. அங்கிருந்து அச்சிடவும்.';
 
   @override
   String get printUnavailable =>
-      'This device has no way to print. Save the PDF instead.';
+      'இந்த சாதனத்தில் அச்சிடும் வழி இல்லை. PDF-ஐ சேமிக்கவும்.';
 
   @override
   String printSaved(String path) {
-    return 'Saved to $path';
+    return '$path இல் சேமிக்கப்பட்டது';
   }
 
   @override
-  String get printSavePdf => 'Save as PDF';
+  String get printSavePdf => 'PDF ஆக சேமிக்கவும்';
 
   @override
-  String get printPaper => 'Paper';
+  String get printPaper => 'காகிதம்';
 
   @override
-  String get printPortrait => 'Portrait';
+  String get printPortrait => 'நிலை';
 
   @override
-  String get printLandscape => 'Landscape';
+  String get printLandscape => 'அடர்ந்த நிலை';
 
   @override
-  String get printBlackAndWhite => 'Black and white';
+  String get printBlackAndWhite => 'கருப்பு மற்றும் வெள்ளை';
 
   @override
-  String get printInclude => 'Include';
+  String get printInclude => 'சேர்க்க';
 
   @override
-  String get printNothingIncluded => 'Choose at least one part to print.';
+  String get printNothingIncluded =>
+      'அச்சிட குறைந்தது ஒரு பகுதியைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get printScreenPicture => 'Picture of the screen';
+  String get printScreenPicture => 'திரையின் படம்';
 
   @override
-  String get printSecChart => 'Chart';
+  String get printSecChart => 'சரம்';
 
   @override
-  String get printSecBirth => 'Birth data';
+  String get printSecBirth => 'பிறந்த தகவல்';
 
   @override
-  String get printSecPositions => 'Positions';
+  String get printSecPositions => 'நிலைகள்';
 
   @override
-  String get printSecMap => 'Map';
+  String get printSecMap => 'வரைபடம்';
 
   @override
-  String get printSecFamily => 'Family tree';
+  String get printSecFamily => 'குடும்ப மரம்';
 
   @override
-  String get printSecPeople => 'People';
+  String get printSecPeople => 'பேர்';
 
   @override
-  String get printMajorPeriods => 'Major periods';
+  String get printMajorPeriods => 'பெரிய காலங்கள்';
 
   @override
-  String get printSubPeriods => 'Sub-periods';
+  String get printSubPeriods => 'சிறு காலங்கள்';
 
   @override
-  String get printResults => 'Results';
+  String get printResults => 'பலன்கள்';
 
   @override
-  String get printScript => 'Script';
+  String get printScript => 'எழுத்து';
 
   @override
-  String get printCalculation => 'Calculation';
+  String get printCalculation => 'கணக்கு';
 
   @override
-  String get printRun => 'Calculated';
+  String get printRun => 'கணக்கிடப்பட்டது';
 
   @override
-  String get printHits => 'Hits';
+  String get printHits => 'குறிக்கோள்';
 
   @override
-  String get printDate => 'Date';
+  String get printDate => 'நாள்';
 
   @override
-  String get printTime => 'Time';
+  String get printTime => 'நேரம்';
 
   @override
-  String get printPlace => 'Place';
+  String get printPlace => 'இடம்';
 
   @override
-  String get printCoordinates => 'Coordinates';
+  String get printCoordinates => 'அமர்வுகள்';
 
   @override
-  String get printUniversalTime => 'Universal time';
+  String get printUniversalTime => 'பொதுவான நேரம்';
 
   @override
-  String get printHouseSystem => 'House system';
+  String get printHouseSystem => 'வீட்டு முறை';
 
   @override
-  String get printSystem => 'System';
+  String get printSystem => 'முறை';
 
   @override
-  String get printZodiac => 'Zodiac';
+  String get printZodiac => 'ராசி சக்கரம்';
 
   @override
-  String get printAyanamsa => 'Ayanamsa';
+  String get printAyanamsa => 'அயனಾಂசம்';
 
   @override
-  String get printNakshatra => 'Nakshatra';
+  String get printNakshatra => 'நட்சத்திரம்';
 
   @override
-  String get printNakshatraLord => 'Nakshatra lord';
+  String get printNakshatraLord => 'நட்சத்திர சுவாமி';
 
   @override
-  String get printBirthBalance => 'Balance at birth';
+  String get printBirthBalance => 'பிறப்பில் சமநிலை';
 
   @override
-  String get printNow => 'now';
+  String get printNow => 'இப்போது';
 
   @override
-  String get printColPosition => 'Position';
+  String get printColPosition => 'இடம்';
 
   @override
-  String get printColMotion => 'Motion';
+  String get printColMotion => 'நடப்பு';
 
   @override
-  String get printColDeclination => 'Declination';
+  String get printColDeclination => 'விலகம்';
 
   @override
-  String get printColCusp => 'Cusp';
+  String get printColCusp => 'கஸ்ப்';
 
   @override
-  String get printColFormula => 'Formula';
+  String get printColFormula => 'சூத்திரம்';
 
   @override
-  String get printColLevel => 'Level';
+  String get printColLevel => 'நிலை';
 
   @override
-  String get printColNotes => 'Notes';
+  String get printColNotes => 'குறிப்புகள்';
 
   @override
-  String get printColPeriod => 'Period';
+  String get printColPeriod => 'காலம்';
 
   @override
-  String get printColYears => 'Years';
+  String get printColYears => 'ஆண்டுகள்';
 
   @override
-  String get printColAngle => 'Angle';
+  String get printColAngle => 'கோணம்';
 
   @override
-  String get printColCountry => 'Country';
+  String get printColCountry => 'நாடு';
 
   @override
-  String get printColDistance => 'Distance';
+  String get printColDistance => 'தூரம்';
 
   @override
-  String get printColLatitude => 'Latitude';
+  String get printColLatitude => 'அக்சांசம்';
 
   @override
-  String get printColNear => 'Near';
+  String get printColNear => 'அருகே';
 
   @override
-  String get printColDetails => 'Details';
+  String get printColDetails => 'விவரங்கள்';
 
   @override
   String printDegPerDay(String speed) {
-    return '$speed°/day';
+    return '$speed°/நாள்';
   }
 
   @override
   String printKm(String km) {
-    return '$km km';
+    return '$km கி.மீ';
   }
 
   @override
-  String get printOutOfBounds => 'out of bounds';
+  String get printOutOfBounds => 'எல்லைக்கு வெளியே';
 
   @override
-  String get printZrPeak => 'peak';
+  String get printZrPeak => 'உச்சம்';
 
   @override
-  String get printZrPrePeak => 'before the peak';
+  String get printZrPrePeak => 'உச்சத்திற்கு முன்';
 
   @override
-  String get printZrPostPeak => 'after the peak';
+  String get printZrPostPeak => 'உச்சத்திற்குப் பின்';
 
   @override
-  String get printZrForeshadowing => 'foreshadowing';
+  String get printZrForeshadowing => 'முன்னுரை';
 
   @override
-  String get printZrLoosing => 'loosing of the bond';
+  String get printZrLoosing => 'பிணத்தின் விடுபடல்';
 
   @override
-  String get printWheelLabel => 'Chart wheel';
+  String get printWheelLabel => 'சக்கர சுவரோபம்';
 
   @override
   String printBiwheelCaption(String outer) {
-    return 'Inner wheel: natal. Outer wheel: $outer.';
+    return 'உள்ள சக்கரம்: ஜாதகம். வெளிச்சக்கரம்: $outer.';
   }
 
   @override
   String printPhotoOf(String name) {
-    return 'Photo of $name';
+    return '$name புகைப்படம்';
   }
 
   @override
-  String get printLocked => 'Locked. Unlock the vault to print this.';
+  String get printLocked => 'பூட்டப்பட்டது. இதை அச்சிட வால்ட்டை திறக்கவும்.';
 
   @override
-  String get printAcgMapLabel => 'World map with planetary lines';
+  String get printAcgMapLabel => 'கிரக ரேகங்களுடன் உலக வரைபடம்';
 
   @override
   String get printAcgLegend =>
-      'Solid lines: Midheaven and Ascendant. Dashed lines: Imum Coeli and Descendant. Small circles mark where each planet was overhead. The double ring marks the birthplace.';
+      'நேரடி ரேகைகள்: மத்திய வானம் மற்றும் உதயம். தடித்த ரேகைகள்: கீழ் வானம் மற்றும் அஸ்தம். சிறிய வட்டங்கள் ஒவ்வொரு கிரகமும் மேல் வானத்தில் இருந்த இடத்தை குறிக்கின்றன. இரட்டை வட்டம் பிறப்பிடத்தை குறிக்கிறது.';
 
   @override
-  String get printAcgPerPlanet => 'One map per planet';
+  String get printAcgPerPlanet => 'ஒவ்வொரு கிரகத்திற்கும் ஒரு வரைபடம்';
 
   @override
-  String get printAcgCities => 'Cities near the lines';
+  String get printAcgCities => 'ரேகங்களுக்கு அருகிலுள்ள நகரங்கள்';
 
   @override
-  String get printAcgParans => 'Parans';
+  String get printAcgParans => 'பரன்ஸ்';
 
   @override
   String printFamilyTitle(String name) {
-    return '$name — family tree';
+    return '$name — குடும்ப மரம்';
   }
 
   @override
   String printFamilyLabel(int count) {
-    return 'Family tree of $count people';
+    return '$count நபர்களின் குடும்ப மரம்';
   }
 
   @override
   String get printFamilyLegend =>
-      'Lines down: parent to child. Double lines: partners. Dashed lines: siblings.';
+      'கீழே செல்லும் ரேகைகள்: பெற்றோர் முதல் குழந்தை வரை. இரட்டை ரேகைகள்: துணைகள். தடித்த ரேகைகள்: சகோதரர்கள்.';
 
   @override
-  String get printParents => 'Parents';
+  String get printParents => 'பெற்றோர்';
 
   @override
-  String get printPartners => 'Partners';
+  String get printPartners => 'சகர்கள்';
 
   @override
-  String get printChildren => 'Children';
+  String get printChildren => 'பிள்ளைகள்';
 
   @override
-  String get progTitle => 'Progressions & solar arc';
+  String get progTitle => 'புரோக்ரெஷன்ஸ் & சோலார் ARC';
 
   @override
   String get progSubtitle =>
-      'Where the chart has moved to, next to where it began';
+      'நட்சத்திரக் குரல் எங்கே நகர்ந்துள்ளது, அது தொடங்கிய இடத்துடன் ஒப்பிடுக';
 
   @override
-  String get progSecondary => 'Secondary';
+  String get progSecondary => 'இரண்டாம் நிலை';
 
   @override
-  String get progSolarArc => 'Solar arc';
+  String get progSolarArc => 'சூரிய ARC';
 
   @override
-  String get progTertiary => 'Tertiary';
+  String get progTertiary => 'மூன்றாம் நிலை';
 
   @override
-  String get progMinor => 'Minor';
+  String get progMinor => 'சிறு';
 
   @override
-  String get progSecondaryFull => 'Secondary progressions';
+  String get progSecondaryFull => 'இரண்டாம் நிலை పురோக்ரெஷன்';
 
   @override
-  String get progSolarArcFull => 'Solar arc directions';
+  String get progSolarArcFull => 'சூரிய ARC திசைகள்';
 
   @override
-  String get progTertiaryFull => 'Tertiary progressions';
+  String get progTertiaryFull => 'மூன்றாம் நிலை పురோக்ரெஷன்';
 
   @override
-  String get progMinorFull => 'Minor progressions';
+  String get progMinorFull => 'சிறு పురோக்ரெஷன்';
 
   @override
   String get progSecondaryHelp =>
-      'One day after birth stands for one year of life.';
+      'பிறந்ததற்கு ஒரு நாள் பிந்தையது வாழ்க்கையின் ஒரு வருடத்திற்கு சமம்.';
 
   @override
   String get progSolarArcHelp =>
-      'Every point moves by the distance the progressed Sun has travelled, about one degree a year.';
+      'ஒவ்வொரு புள்ளியும் పురோக்ரெஷன் சூரியன் பயணித்த தூரத்தால் நகர்கிறது, ஆண்டுக்கு சுமார் ஒரு டிகிரி.';
 
   @override
   String get progTertiaryHelp =>
-      'One day after birth stands for one lunar month of life.';
+      'பிறந்ததற்கு ஒரு நாள் பிந்தையது வாழ்க்கையின் ஒரு சந்திர மாதத்திற்கு சமம்.';
 
   @override
   String get progMinorHelp =>
-      'One lunar month after birth stands for one year of life.';
+      'பிறந்ததற்கு ஒரு சந்திர மாதம் பிந்தையது வாழ்க்கையின் ஒரு வருடத்திற்கு சமம்.';
 
   @override
-  String get progDate => 'Date';
+  String get progDate => 'நாள்';
 
   @override
   String progAgeValue(String age) {
-    return 'Age $age';
+    return 'வயது $age';
   }
 
   @override
-  String get progArc => 'Arc';
+  String get progArc => 'ARC';
 
   @override
-  String get progProgressedDay => 'Progressed moment';
+  String get progProgressedDay => 'புரோக்ரெஷன் தருணம்';
 
   @override
-  String get progAYearBack => 'One year back';
+  String get progAYearBack => 'ஒரு வருடம் ಹಿಂದு';
 
   @override
-  String get progAYearOn => 'One year on';
+  String get progAYearOn => 'ஒரு வருடம் பிந்தைய';
 
   @override
-  String get progAMonthBack => 'One month back';
+  String get progAMonthBack => 'ஒரு மாதம் ಹಿಂದு';
 
   @override
-  String get progAMonthOn => 'One month on';
+  String get progAMonthOn => 'ஒரு மாதம் பிந்தைய';
 
   @override
-  String get progToday => 'Today';
+  String get progToday => 'இன்று';
 
   @override
-  String get progPickDate => 'Choose a date';
+  String get progPickDate => 'ஒரு நாளைத் தேர்வு செய்யவும்';
 
   @override
-  String get progContacts => 'Contacts to the natal chart';
+  String get progContacts => 'ஜன்மக் குரலுடன் தொடர்புகள்';
 
   @override
   String get progNoContacts =>
-      'No exact contacts within one degree on this date.';
+      'இந்த நாளில் ஒரு டிகிரிக்குள் துல்லியமான தொடர்புகள் இல்லை.';
 
   @override
-  String get progNatalHouse => 'Natal house';
+  String get progNatalHouse => 'ஜன்ம வீடு';
 
   @override
-  String get progLunations => 'Progressed new and full moons';
+  String get progLunations => 'புரோக்ரெஷன் புதிய மற்றும் பூர்ண சந்திரன்கள்';
 
   @override
-  String get progNewMoon => 'Progressed new moon';
+  String get progNewMoon => 'புரோக்ரெஷன் புதிய சந்திரன்';
 
   @override
-  String get progFullMoon => 'Progressed full moon';
+  String get progFullMoon => 'புரோக்ரெஷன் பூர்ண சந்திரன்';
 
   @override
-  String get progOpenInChart => 'Open in the full chart view';
+  String get progOpenInChart => 'முழு குரல் காட்டியில் திறக்கவும்';
 
   @override
-  String get progRelated => 'More timing techniques';
+  String get progRelated => 'மேலும் நேரம் நுட்பங்கள்';
 
   @override
-  String get progTransits => 'Transits timeline';
+  String get progTransits => 'கடத்தங்கள் கால வரைபடம்';
 
   @override
-  String get progProfections => 'Profections';
+  String get progProfections => 'புரோஃபெக்ஷன்ஸ்';
 
   @override
-  String get progPrimary => 'Primary directions';
+  String get progPrimary => 'முதன்மை திசைகள்';
 
   @override
-  String get progReturns => 'Solar and lunar returns';
+  String get progReturns => 'சூரிய மற்றும் சந்திர திரும்பல்கள்';
 
   @override
-  String get progZr => 'Zodiacal releasing';
+  String get progZr => 'ஜோதிட விடுவது';
 
   @override
   String get progNeedsChart =>
-      'Choose a chart to see its progressions and solar arc.';
+      'அதன் పురோக்ரெஷன்ஸ் மற்றும் சூரிய ARC-ஐ காண ஒரு குரலைத் தேர்வு செய்யவும்.';
 
   @override
   String get progNoHouses =>
-      'This chart has no exact time or place, so houses and angles are left out.';
+      'இந்த சுவராசியில் சரியான நேரம் மற்றும் இடம் இல்லாததால், வீடுகள் மற்றும் கோணங்கள் நீக்கப்பட்டுள்ளன.';
 
   @override
   String progFailed(String error) {
-    return 'Could not calculate this date: $error';
+    return 'இந்த நாளைக் கணக்கிட முடியவில்லை: $error';
   }
 
   @override
   String get progCardHint =>
-      'Secondary, solar arc, tertiary and minor, for any date';
+      'இரண்டாம் நிலை, சூரிய வில், மூன்றாம் நிலை மற்றும் சிறு, எந்த நாளுக்கும்';
 
   @override
-  String get printArabicParts => 'Arabic parts';
+  String get printArabicParts => 'அரபிக் பகுதிகள்';
 
   @override
-  String get printFixedStars => 'Fixed stars';
+  String get printFixedStars => 'நிலை நட்சத்திரங்கள்';
 
   @override
-  String get printAsteroids => 'Asteroids';
+  String get printAsteroids => 'சூழ் கிரகங்கள்';
 
   @override
-  String get printOrPdf => 'Print or save as PDF';
+  String get printOrPdf => 'அச்சிடு அல்லது PDF ஆக சேமி';
 
   @override
   String progExactAround(String date) {
-    return 'exact around $date';
+    return '$date சுற்றி துல்லியமாக';
   }
 
   @override
-  String get printYearSigns => 'Signs through the year';
+  String get printYearSigns => 'ஆண்டில் ராசிகள்';
 
   @override
-  String get printPeak => 'Exact (UTC)';
+  String get printPeak => 'துல்லியமாக (UTC)';
 
   @override
-  String get printDateUtc => 'Date (UTC)';
+  String get printDateUtc => 'நாள் (UTC)';
 
   @override
-  String get printStartUtc => 'Start (UTC)';
+  String get printStartUtc => 'தொடக்கம் (UTC)';
 
   @override
-  String get printEndUtc => 'End (UTC)';
+  String get printEndUtc => 'முடிவு (UTC)';
 
   @override
   String chartShowBodyAspectLines(String body) {
-    return 'Show $body\'s aspect lines';
+    return '$body\'ன் கோண கோடுகளைக் காட்டு';
   }
 
   @override
-  String get caseCreateTypeFamily => 'Family';
+  String get caseCreateTypeFamily => 'குடும்பம்';
 
   @override
-  String get chartLinkAddExisting => 'Add existing chart…';
+  String get chartLinkAddExisting => 'இருப்பதைச் சேர்க்க…';
 
   @override
-  String get chartLinkAddExistingTitle => 'Add a chart from your vault';
+  String get chartLinkAddExistingTitle =>
+      'உங்கள் வால்ட்டில் உள்ள ஒரு சுவராசியைச் சேர்க்க';
 
   @override
   String get chartLinkAddExistingIntro =>
-      'The chart stays in its own case and shows here too. Edits made in either case change the same chart.';
+      'சுவராசி தனது சொந்த கேஸில் உள்ளது மற்றும் இங்கும் காட்டப்படும். எந்த கேஸில் செய்யப்பட்ட திருத்தமும் ஒரே சுவராசியை மாற்றும்.';
 
   @override
-  String get chartLinkSearchLabel => 'Search charts by name, case or date';
+  String get chartLinkSearchLabel =>
+      'பெயர், கேஸ் அல்லது நாளின்படி சுவராசிகளைத் தேடு';
 
   @override
-  String get chartLinkNoCharts => 'No other charts to add yet.';
+  String get chartLinkNoCharts => 'இன்னும் சேர்க்க வேறெந்த சுவராசியும் இல்லை.';
 
   @override
   String chartLinkNoMatch(String query) {
-    return 'Nothing matches “$query”.';
+    return '“$query” பொருந்துவது எதுவும் இல்லை.';
   }
 
   @override
   String chartLinkPickSubtitle(String caseTitle, String date) {
-    return 'In $caseTitle · $date';
+    return '$caseTitle · $date';
   }
 
   @override
   String chartLinkAdded(String chart, String caseTitle) {
-    return '$chart added to $caseTitle';
+    return '$chart $caseTitle க்கு சேர்க்கப்பட்டது';
   }
 
   @override
   String chartLinkFailed(String error) {
-    return 'Could not add the chart: $error';
+    return 'சுவராசியைச் சேர்க்க முடியவில்லை: $error';
   }
 
   @override
-  String get chartLinkAlsoAdd => 'Also add to…';
+  String get chartLinkAlsoAdd => 'மேலும் சேர்க்க…';
 
   @override
   String chartLinkAlsoAddTitle(String chart) {
-    return 'Also show $chart in another case';
+    return '$chart ஐ வேறொரு கேஸிலும் காட்டு';
   }
 
   @override
-  String get chartLinkCaseSearchLabel => 'Search cases';
+  String get chartLinkCaseSearchLabel => 'கேஸ்களைத் தேடு';
 
   @override
-  String get chartLinkNoCases => 'There is no other case to add it to.';
+  String get chartLinkNoCases => 'இதைச் சேர்க்க வேறெந்த கேஸும் இல்லை.';
 
   @override
-  String get chartLinkBadge => 'Linked';
+  String get chartLinkBadge => 'இணைக்கப்பட்டது';
 
   @override
   String chartLinkedFrom(String caseTitle) {
-    return 'Linked from case $caseTitle';
+    return '$caseTitle கேஸில் இருந்து இணைக்கப்பட்டது';
   }
 
   @override
   String chartLinkRemove(String chart, String caseTitle) {
-    return 'Remove $chart from this case (it stays in $caseTitle)';
+    return '$chart ஐ இந்த கேஸில் இருந்து நீக்கு (அது $caseTitle இல் உள்ளது)';
   }
 
   @override
   String chartLinkRemoved(String chart) {
-    return '$chart removed from this case';
+    return '$chart இந்த கேஸில் இருந்து நீக்கப்பட்டது';
   }
 
   @override
-  String get familyAddMember => 'Add family member';
+  String get familyAddMember => 'குடும்ப உறுப்பினரைச் சேர்க்க';
 
   @override
-  String get familyNewPerson => 'New person';
+  String get familyNewPerson => 'புதிய நபர்';
 
   @override
   String get familyMemberHint =>
-      'Add people from any case in your vault, or create a new chart, then connect them with relationships.';
+      'உங்கள் வால்ட்டில் உள்ள எந்த கேஸிலிருந்தும் நபர்களைச் சேர்க்க, அல்லது புதிய சுவராசியை உருவாக்க, பின்னர் அவர்களை உறவுகளுடன் இணைக்க.';
 
   @override
-  String get globePickerTitle => 'Pick a place on the globe';
+  String get globePickerTitle => 'பூமியில் ஒரு இடத்தைத் தேர்வு செய்';
 
   @override
-  String get globePickerAction => 'Pick on globe';
+  String get globePickerAction => 'பூமியில் தேர்வு செய்';
 
   @override
-  String get globePickerButtonTooltip => 'Find the place on a globe';
+  String get globePickerButtonTooltip => 'பூமியில் இடத்தைத் தேடு';
 
   @override
   String get globePickerIntro =>
-      'Drag to turn the globe, pinch or scroll to zoom, tap to drop a pin. You can also search for a city or type coordinates.';
+      'பூமியைச் சுழற்ற இழுக்க, பெருக்க சுருக்க அல்லது ஸ்க்ரோல் செய்ய, பின் வைக்க தட்டுக. நீங்கள் ஒரு நகரத்தைத் தேடலாம் அல்லது ஒருங்கிணைப்புகளை தட்டச்சு செய்யலாம்.';
 
   @override
-  String get globePickerSearchLabel => 'Search for a city';
+  String get globePickerSearchLabel => 'ஒரு நகரத்தைத் தேடு';
 
   @override
   String globePickerNoMatch(String query) {
-    return 'No city matches “$query”. Tap the globe or type coordinates instead.';
+    return '“$query” க்கு ஏதேனும் நகரம் பொருந்தவில்லை. பூமியை தட்டவும் அல்லது ஆயத்தொடர்புகளை தட்டச்சு செய்யவும்.';
   }
 
   @override
   String get globePickerGlobeLabel =>
-      'Globe. Arrow keys move the pin, plus and minus zoom, Enter confirms.';
+      'பூமி. அம்பு விசைகள் பின் ಅನ್ನು நகர்த்துகின்றன, பிளஸ் மற்றும் மைனஸ் பெருக்குகின்றன, Enter உறுதிப்படுத்துகிறது.';
 
   @override
-  String get globePickerNoPin => 'No pin yet';
+  String get globePickerNoPin => 'இன்னும் பின் இல்லை';
 
   @override
   String get globePickerNoPinHint =>
-      'Tap the globe, search for a city, or type coordinates.';
+      'பூமியை தட்டவும், நகரத்தை தேடவும், அல்லது ஆயத்தொடர்புகளை தட்டச்சு செய்யவும்.';
 
   @override
-  String get globePickerLatLabel => 'Latitude (degrees)';
+  String get globePickerLatLabel => 'அக்சಾಂஷா (டிகிரி)';
 
   @override
-  String get globePickerLonLabel => 'Longitude (degrees)';
+  String get globePickerLonLabel => 'ரேகಾಂஷா (டிகிரி)';
 
   @override
-  String get globePickerNorth => 'north';
+  String get globePickerNorth => 'வடக்கு';
 
   @override
-  String get globePickerSouth => 'south';
+  String get globePickerSouth => 'தெற்கு';
 
   @override
-  String get globePickerEast => 'east';
+  String get globePickerEast => 'கிழக்கு';
 
   @override
-  String get globePickerWest => 'west';
+  String get globePickerWest => 'மேற்கு';
 
   @override
-  String get globePickerHemiN => 'N';
+  String get globePickerHemiN => 'வ';
 
   @override
-  String get globePickerHemiS => 'S';
+  String get globePickerHemiS => 'தெ';
 
   @override
-  String get globePickerHemiE => 'E';
+  String get globePickerHemiE => 'கி';
 
   @override
-  String get globePickerHemiW => 'W';
+  String get globePickerHemiW => 'மே';
 
   @override
-  String get globePickerApplyCoords => 'Go to coordinates';
+  String get globePickerApplyCoords => 'ஆயத்தொடர்புகளுக்குச் செல்';
 
   @override
   String get globePickerBadCoords =>
-      'Latitude must be 0–90 and longitude 0–180.';
+      'அக்சಾಂஷா 0–90 மற்றும் ரேகಾಂஷா 0–180 ஆக இருக்க வேண்டும்.';
 
   @override
-  String get globePickerNudgeNorth => 'Move pin north';
+  String get globePickerNudgeNorth => 'பினை வடக்கே நகர்த்து';
 
   @override
-  String get globePickerNudgeSouth => 'Move pin south';
+  String get globePickerNudgeSouth => 'பினை தெற்கே நகர்த்து';
 
   @override
-  String get globePickerNudgeEast => 'Move pin east';
+  String get globePickerNudgeEast => 'பினை கிழக்கே நகர்த்து';
 
   @override
-  String get globePickerNudgeWest => 'Move pin west';
+  String get globePickerNudgeWest => 'பினை மேற்கே நகர்த்து';
 
   @override
-  String get globePickerZoomIn => 'Zoom in';
+  String get globePickerZoomIn => 'பெருக்கு';
 
   @override
-  String get globePickerZoomOut => 'Zoom out';
+  String get globePickerZoomOut => 'குறுக்கு';
 
   @override
   String globePickerNear(String city, String km) {
-    return 'Near $city, $km km';
+    return '$city அருகே, $km கி.மீ';
   }
 
   @override
   String globePickerTimezone(String tz) {
-    return 'Time zone: $tz';
+    return 'நேர மண்டலம்: $tz';
   }
 
   @override
@@ -14090,544 +14307,548 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get globePickerUse => 'Use this place';
+  String get globePickerUse => 'இந்த இடத்தைப் பயன்படுத்து';
 
   @override
-  String get globePickerCancel => 'Cancel';
+  String get globePickerCancel => 'ரத்து';
 
   @override
-  String get lwTitle => 'Desktop chart widgets';
+  String get lwTitle => 'டெஸ்க்‌டாப் چار்ட் விஜெட்‌கள்';
 
   @override
-  String get lwStudioEntry => 'Desktop chart widget';
+  String get lwStudioEntry => 'டெஸ்க்‌டாப் چار்ட் விஜெட்';
 
   @override
   String get lwIntro =>
-      'A live chart wheel that sits on your desktop. Each widget runs in its own small window.';
+      'உங்கள் டெஸ்க்‌டாபில் அமர்ந்து இருக்கும் ஒரு வாழும் چار்ட் சக்கரம். ஒவ்வொரு விஜெட்‌യും தனது சிறிய ஜன்னலில் இயங்கும்.';
 
   @override
-  String get lwAdd => 'Add widget';
+  String get lwAdd => 'விஜெட் சேர்க்க';
 
   @override
-  String get lwEdit => 'Edit widget';
+  String get lwEdit => 'விஜெட் திருத்து';
 
   @override
-  String get lwEmpty => 'No desktop widgets yet.';
+  String get lwEmpty => 'இன்னும் டெஸ்க்‌டாப் விஜெட்‌கள் இல்லை.';
 
   @override
-  String get lwSkyNow => 'Sky now';
+  String get lwSkyNow => 'இப்போதைய வானம்';
 
   @override
-  String get lwChart => 'Chart';
+  String get lwChart => 'چار்ட்';
 
   @override
-  String get lwWidgetName => 'Name';
+  String get lwWidgetName => 'பெயர்';
 
   @override
-  String get lwTransits => 'Show transits on an outer ring';
+  String get lwTransits => 'வெளி வட்டத்தில் கிரக சஞ்சாரத்தை காட்டு';
 
   @override
-  String get lwAspects => 'Show aspect lines';
+  String get lwAspects => 'அம்சக் கோடுகளைக் காட்டு';
 
   @override
   String lwSize(int px) {
-    return 'Size: $px px';
+    return 'அளவு: $px பிக்சல்';
   }
 
   @override
   String lwOpacity(int percent) {
-    return 'Opacity: $percent%';
+    return 'தெளிவு: $percent%';
   }
 
   @override
-  String get lwRefresh => 'Refresh';
+  String get lwRefresh => 'புதுப்பிக்க';
 
   @override
-  String get lwRefreshLive => 'Live (whenever something visibly moves)';
+  String get lwRefreshLive => 'உயிருடன் (எதுவும் தெரியும் போது)';
 
   @override
-  String get lwEvery10s => 'Every 10 seconds';
+  String get lwEvery10s => 'ஒவ்வொரு 10 விநாடிக்கும்';
 
   @override
-  String get lwEvery30s => 'Every 30 seconds';
+  String get lwEvery30s => 'ஒவ்வொரு 30 விநாடிக்கும்';
 
   @override
-  String get lwEvery1m => 'Every minute';
+  String get lwEvery1m => 'ஒவ்வொரு நிமிடத்திற்கும்';
 
   @override
-  String get lwEvery5m => 'Every 5 minutes';
+  String get lwEvery5m => 'ஒவ்வொரு 5 நிமிடங்களுக்கும்';
 
   @override
-  String get lwEvery15m => 'Every 15 minutes';
+  String get lwEvery15m => 'ஒவ்வொரு 15 நிமிடங்களுக்கும்';
 
   @override
-  String get lwEvery1h => 'Every hour';
+  String get lwEvery1h => 'ஒவ்வொரு மணிக்கும்';
 
   @override
-  String get lwPosition => 'Position';
+  String get lwPosition => 'இடம்';
 
   @override
-  String get lwAnchorTopLeft => 'Top left';
+  String get lwAnchorTopLeft => 'மேல் இடது';
 
   @override
-  String get lwAnchorTopRight => 'Top right';
+  String get lwAnchorTopRight => 'மேல் வலது';
 
   @override
-  String get lwAnchorBottomLeft => 'Bottom left';
+  String get lwAnchorBottomLeft => 'கீழ் இடது';
 
   @override
-  String get lwAnchorBottomRight => 'Bottom right';
+  String get lwAnchorBottomRight => 'கீழ் வலது';
 
   @override
-  String get lwAnchorCenter => 'Center';
+  String get lwAnchorCenter => 'மையம்';
 
   @override
   String lwMarginX(int px) {
-    return 'Distance from the side: $px px';
+    return 'பக்கத்திலிருந்து தூரம்: $px பிக்சல்';
   }
 
   @override
   String lwMarginY(int px) {
-    return 'Distance from the top or bottom: $px px';
+    return 'மேல் அல்லது கீழ் தூரம்: $px பிக்சல்';
   }
 
   @override
-  String get lwMonitor => 'Screen';
+  String get lwMonitor => 'மோனிட்டர்';
 
   @override
-  String get lwMonitorPrimary => 'Main screen';
+  String get lwMonitorPrimary => 'முதன்மை திரை';
 
   @override
   String lwMonitorN(int n) {
-    return 'Screen $n';
+    return 'திரை $n';
   }
 
   @override
-  String get lwSave => 'Save';
+  String get lwSave => 'சேமிக்க';
 
   @override
-  String get lwCancel => 'Cancel';
+  String get lwCancel => 'ரத்து';
 
   @override
-  String get lwStart => 'Show on desktop';
+  String get lwStart => 'டெஸ்க்டாப்பில் காட்டு';
 
   @override
-  String get lwStop => 'Close widget';
+  String get lwStop => 'விட்ஜெட்டை மூடு';
 
   @override
-  String get lwDelete => 'Delete';
+  String get lwDelete => 'அழிக்க';
 
   @override
-  String get lwNotRunning => 'Not running';
+  String get lwNotRunning => 'இருந்தவில்லை';
 
   @override
   String lwRunningMode(String mode) {
-    return 'Running: $mode';
+    return 'இருப்பது: $mode';
   }
 
   @override
-  String get lwModeLayerShell => 'on the desktop layer';
+  String get lwModeLayerShell => 'டெஸ்க்டாப் அடுக்கில்';
 
   @override
-  String get lwModeKeepBelow => 'borderless window kept below others';
+  String get lwModeKeepBelow => 'பிரேம் இல்லாத ஜன்னல், மற்றவற்றுக்குக் கீழே';
 
   @override
   String get lwModeUnpositioned =>
-      'borderless window kept below others (this desktop chooses where it goes)';
+      'பிரேம் இல்லாத ஜன்னல், மற்றவற்றுக்குக் கீழே (இந்த டெஸ்க்டாப் அதன் இடத்தை தேர்ந்தெடுக்கிறது)';
 
   @override
-  String get lwModeDesktopLevel => 'on the desktop level';
+  String get lwModeDesktopLevel => 'டெஸ்க்டாப் நிலையில்';
 
   @override
   String get lwModeToolWindow =>
-      'borderless window at the bottom, no taskbar button';
+      'பிரேம் இல்லாத ஜன்னல், கீழே, பணிபட்டை பொத்தான் இல்லை';
 
   @override
-  String get lwModeUnknown => 'window';
+  String get lwModeUnknown => 'ஜன்னல்';
 
   @override
-  String get lwAutostart => 'Start with my session';
+  String get lwAutostart => 'எனது அமர்வுடன் தொடங்கு';
 
   @override
   String lwAutostartWritten(String path) {
-    return 'Added to session startup: $path';
+    return 'அமர்வுத் தொடக்கத்தில் சேர்க்கப்பட்டது: $path';
   }
 
   @override
-  String get lwAutostartRemoved => 'Removed from session startup.';
+  String get lwAutostartRemoved =>
+      'அமர்வுத் தொடக்கத்தில் இருந்து நீக்கப்பட்டது.';
 
   @override
   String get lwSupportLayerShell =>
-      'Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.';
+      'உங்கள் டெஸ்க்டாப் டெஸ்க்டாப்-அடுக்கு விஜெட்டுகளை ஆதரிக்கிறது (wlr-layer-shell, KDE Plasma, Sway, Hyprland, niri மற்றும் COSMIC போன்றவை): விஜெட் உங்கள் ஜன்னல்களுக்குக் கீழே இருக்கும்.';
 
   @override
   String get lwSupportGnome =>
-      'GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.';
+      'GNOME ஆப்ஸை டெஸ்க்டாப் அடுக்கில் ஜன்னல்களை வைக்க அனுமதிக்கவில்லை, எனவே விஜெட் மற்றவற்றுக்குக் கீழே வைக்கப்பட்ட பிரேம் இல்லாத ஜன்னலாக திறக்கப்படும்.';
 
   @override
   String get lwSupportX11 =>
-      'On X11 the widget opens as a borderless window kept below others.';
+      'X11-ல் விஜெட் மற்றவற்றுக்குக் கீழே வைக்கப்பட்ட பிரேம் இல்லாத ஜன்னலாக திறக்கப்படும்.';
 
   @override
   String get lwSupportWindows =>
-      'On Windows the widget is a borderless window with no taskbar button, kept below other windows.';
+      'Windows-ல் விஜெட் பணிபட்டை பொத்தான் இல்லாத பிரேம் இல்லாத ஜன்னல், மற்ற ஜன்னல்களுக்குக் கீழே இருக்கும்.';
 
   @override
   String get lwSupportMac =>
-      'On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.';
+      'macOS-ல் விஜெட் ஒவ்வொரு Space-லும் டெஸ்க்டாப் நிலையில் இருக்கும் மற்றும் Dock மற்றும் ஆப் சுவிட்சரில் இருந்து தவிர்க்கப்படும்.';
 
   @override
   String get lwDesktopOnly =>
-      'Desktop widgets are available on Linux, Windows and macOS.';
+      'டெஸ்க்டாப் விஜெட்டுகள் லினக்ஸ், விண்டோஸ் மற்றும் மெக்கோஸில் கிடைக்கின்றன.';
 
   @override
-  String get lwMenuRefresh => 'Refresh now';
+  String get lwMenuRefresh => 'தற்போது புதுப்பிக்க';
 
   @override
-  String get lwMenuTransitsOn => 'Show transits';
+  String get lwMenuTransitsOn => 'கோಚரத்தை காட்டு';
 
   @override
-  String get lwMenuTransitsOff => 'Hide transits';
+  String get lwMenuTransitsOff => 'கோచரத்தை மறை';
 
   @override
-  String get lwMenuOpen => 'Open in PARABOLA';
+  String get lwMenuOpen => 'PARABOLA-வில் திற';
 
   @override
-  String get lwMenuSettings => 'Widget settings';
+  String get lwMenuSettings => 'விஜெட்டு அமைப்புகள்';
 
   @override
-  String get lwMenuClose => 'Close widget';
+  String get lwMenuClose => 'விஜெட்டை மூடு';
 
   @override
   String get lwWheelHint =>
-      'Press Enter for the widget menu, R to refresh, T to show or hide transits.';
+      'விஜெட்டு மெனுவுக்கு Enter அழுத்தவும், புதுப்பிக்க R, கோಚரத்தை காட்ட அல்லது மறைக்க T அழுத்தவும்.';
 
   @override
-  String get lwLoading => 'Loading chart…';
+  String get lwLoading => 'வடிவம் ஏற்றப்படுகிறது…';
 
   @override
   String lwError(String reason) {
-    return 'Couldn\'t draw the chart: $reason';
+    return 'வடிவத்தை வரைய முடியவில்லை: $reason';
   }
 
   @override
   String lwStartFailed(String reason) {
-    return 'Couldn\'t start the widget: $reason';
+    return 'விஜெட்டை தொடங்க முடியவில்லை: $reason';
   }
 
   @override
-  String get wwTitle => 'Home screen chart wheel';
+  String get wwTitle => 'முகப்பு திரை வட்ட வடிவம்';
 
   @override
   String get wwIntro =>
-      'A big chart wheel for your home screen. Add it from your home screen\'s widget list, then choose here what it shows.';
+      'உங்கள் முகப்பு திரைக்கு பெரிய வட்ட வடிவம். உங்கள் முகப்பு திரையின் விஜெட்டுப் பட்டியலில் இருந்து சேர்த்து, பின்னர் இங்கே அது எதைக் காட்ட வேண்டும் என்று தேர்வு செய்யவும்.';
 
   @override
   String get wwLiveAndroid =>
-      'The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.';
+      'திரை ஆனபோதெல்லாம் அதில் ஏதேனும் தெரியும் போது வட்டம் தானாக மறுபடி வருகிறது. PARABOLA மூடியிருக்கவும் இது செயல்படும்.';
 
   @override
   String get wwLiveIos =>
-      'PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.';
+      'நீங்கள் PARABOLA-வை திறக்கும் போது அடுத்த 12 மணி நேரத்திற்கான வட்டத்தை அது தயாரಿಸುತ್ತದೆ. அது தற்போதையதாக இருக்க நாள் குறைந்தது இரண்டு முறை திறக்கவும்.';
 
   @override
   String get wwPrivacy =>
-      'When the vault is locked, the widget shows the sky now, without names.';
+      'பெட்டி பூட்டப்பட்டிருக்கும்போது, விஜெட்டு பெயர்களின்றி தற்போதைய வானத்தை காட்டும்.';
 
   @override
-  String get wwPreview => 'Preview';
+  String get wwPreview => 'முன்பார்வை';
 
   @override
-  String get wwSave => 'Save and update widget';
+  String get wwSave => 'சேமித்து விஜெட்டை புதுப்பிக்க';
 
   @override
-  String get wwSaved => 'Chart wheel widget updated.';
+  String get wwSaved => 'வட்ட வடிவ விஜெட்டு புதுப்பிக்கப்பட்டது.';
 
   @override
-  String get wwSaveFailed => 'The widget could not be updated. Try again.';
+  String get wwSaveFailed =>
+      'விஜெட்டை புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
 
   @override
-  String get toolPlanStandInside => 'Stand inside this sky';
+  String get toolPlanStandInside => 'இந்த வானத்தில் நில்';
 
   @override
   String get toolPlanSkyAppMissing =>
-      'PARABOLA Sky is not installed on this device.';
+      'இந்த சாதனத்தில் PARABOLA Sky நிறுவப்பட்டಿಲ್ಲ.';
 
   @override
   String setLanRevokeConfirm(Object name) {
-    return '$name stops syncing until you pair it again.';
+    return '$name மீண்டும் இணைக்கும் வரை சிங்க் செய்ய நிறுத்தும்.';
   }
 
   @override
-  String get setLinkRevoke => 'Revoke';
+  String get setLinkRevoke => 'ரெவோக் செய்ய';
 
   @override
   String get setLinkRevokeConfirm =>
-      'Apps that use this token lose access at once. It can\'t be restored; you would make a new one.';
+      'இந்த டோக்கனை பயன்படுத்தும் செயலிகள் உடனடியாக அணுகத்தை இழக்கும். இது மீட்டெடுக்க முடியாது; நீங்கள் புதிய ஒன்றை உருவாக்க வேண்டும்.';
 
   @override
   String get setLinkSeriesConfirm =>
-      'All its data points are deleted. This can\'t be undone.';
+      'அனைத்து தரவுப் புள்ளிகளும் நீக்கப்படும். இதை திருப்பி பெற முடியாது.';
 
   @override
-  String get shellRemoved => 'Removed';
+  String get shellRemoved => 'நீக்கப்பட்டது';
 
   @override
   String shellRemovedNamed(Object name) {
-    return '$name removed';
+    return '$name நீக்கப்பட்டது';
   }
 
   @override
-  String get shellResetDone => 'Back to the defaults';
+  String get shellResetDone => 'இயல்புநிலைக்கு திருப்பப்பட்டது';
 
   @override
   String dashUnpinNamed(Object name) {
-    return 'Unpin $name';
+    return '$name-ஐ அலட்சியப்படுத்து';
   }
 
   @override
-  String get shellUndoFailed => 'Couldn\'t bring that back';
+  String get shellUndoFailed => 'அதை மீட்டெடுக்க முடியவில்லை';
 
   @override
   String toolZrAge(int from, int to) {
-    return 'Age $from–$to';
+    return 'வயது $from–$to';
   }
 
   @override
-  String get sessTitle => 'Live session';
+  String get sessTitle => 'உடனடி அமர்வு';
 
   @override
-  String get sessEntrySub => 'Look at charts together, or record a video';
+  String get sessEntrySub =>
+      'ஒரே மாதிரியாக வடிவங்களைப் பார்க்க, அல்லது வீடியோ பதிவு செய்ய';
 
   @override
   String get sessIntro =>
-      'Look at a chart together: you share the chart and the moment, everyone points and talks over it, and you can record it with your face in the corner. For now guests join on this device; joining from other devices comes next.';
+      'ஒரே வடிவத்தைப் பார்க்க: நீங்கள் வடிவத்தையும் தருணத்தையும் பகிர்ந்து கொள்கிறீர்கள், அனைவரும் சுட்டி பேசுகிறார்கள், மற்றும் உங்கள் முகத்தை மூலையில் வைத்து பதிவு செய்யலாம். தற்போது விருந்தினர்கள் இந்த சாதனத்தில் மட்டுமே இணைகிறார்கள்; பிற சாதனங்களில் இணைப்பு வரவுள்ளது.';
 
   @override
   String sessHostingSub(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people are here.',
-      one: '1 person is here.',
-      zero: 'Nobody has joined yet.',
+      other: '$count நபர்கள் இங்கே உள்ளனர்.',
+      one: '1 நபர் இங்கே உள்ளது.',
+      zero: 'யாரும் இன்னும் இணையவில்லை.',
     );
-    return 'You\'re hosting. $_temp0';
+    return 'நீங்கள் வீட்டாளர். $_temp0';
   }
 
   @override
   String get sessGuestSub =>
-      'You\'re following the host\'s chart. Your pointer and notes are shared with everyone here.';
+      'நீங்கள் வீட்டாளரின் வடிவத்தைப் பின்பற்றுகிறீர்கள். உங்கள் சுட்டி மற்றும் குறிப்புகள் இங்கே உள்ள அனைவருக்கும் பகிரப்படும்.';
 
   @override
-  String get sessEnded => 'This session has ended.';
+  String get sessEnded => 'இந்த அமர்வு முடிந்துவிட்டது.';
 
   @override
-  String get sessHostHeader => 'Host a session';
+  String get sessHostHeader => 'அமர்வை வீட்டாளராக நடத்து';
 
   @override
-  String get sessTitleLabel => 'Session name';
+  String get sessTitleLabel => 'அமர்வின் பெயர்';
 
   @override
-  String get sessTitleHint => 'Tuesday class, Saturn return chat…';
+  String get sessTitleHint => 'செவ்வாய் வகுப்பு, சனி திரும்புதல் சாட்சி…';
 
   @override
-  String get sessStart => 'Start session';
+  String get sessStart => 'அமர்வைத் தொடங்கு';
 
   @override
-  String get sessJoinHeader => 'Join a session';
+  String get sessJoinHeader => 'அமர்வில் இணை';
 
   @override
-  String get sessInviteLabel => 'Invite link';
+  String get sessInviteLabel => 'அழைப்பு இணைப்பு';
 
   @override
-  String get sessYourName => 'Your name';
+  String get sessYourName => 'உங்கள் பெயர்';
 
   @override
-  String get sessConsentTitle => 'I agree to be recorded';
+  String get sessConsentTitle => 'பதிவிடுவதற்கு ஒப்புக்கொள்கிறேன்';
 
   @override
   String get sessConsentSub =>
-      'The host can record only when everyone here has agreed. You can change your mind at any time.';
+      'இங்குள்ள அனைவரும் ஒப்புக்கொள்ளும்போதே ஹோஸ்ட் பதிவு செய்ய முடியும். நீங்கள் எந்த நேரத்திலும் உங்கள் முடிவை மாற்றிக்கொள்ளலாம்.';
 
   @override
   String get sessConsentWithdrawSub =>
-      'Turning this off stops any recording at once.';
+      'இதை ஆட-disable செய்யும்போது பதிவு உடனடியாக நிறுத்தப்படும்.';
 
   @override
-  String get sessJoin => 'Join';
+  String get sessJoin => 'இணை';
 
   @override
-  String get sessGuest => 'Guest';
+  String get sessGuest => 'விருந்தினர்';
 
   @override
-  String get sessInviteHeader => 'Invite someone';
+  String get sessInviteHeader => 'யாரையாவது அழை';
 
   @override
-  String get sessGuestNameLabel => 'Their name';
+  String get sessGuestNameLabel => 'அவரது பெயர்';
 
   @override
-  String get sessMakeInvite => 'Make invite';
+  String get sessMakeInvite => 'அழைப்பு உருவாக்கு';
 
   @override
   String get sessInviteCopied =>
-      'Invite link copied. It works for this one person until the session ends.';
+      'அழைப்பு இணைப்பு நகலெடுக்கப்பட்டது. அமர்வு முடியும் வரை இந்த ஒரே நபருக்கு இது வேலை செய்யும்.';
 
   @override
-  String get sessCopyInvite => 'Copy invite link';
+  String get sessCopyInvite => 'அழைப்பு இணைப்பை நகலெடு';
 
   @override
   String get sessInviteNote =>
-      'Each invite is for one person and stops working when the session ends. For now, guests join on this device.';
+      'ஒவ்வொரு அழைப்பும் ஒரே நபருக்காகவும், அமர்வு முடியும் வரை மட்டுமே வேலை செய்யும். தற்போது விருந்தினர்கள் இந்த சாதனத்தில் மட்டுமே இணைவார்கள்.';
 
   @override
-  String get sessPeopleHeader => 'People';
+  String get sessPeopleHeader => 'நபர்கள்';
 
   @override
-  String get sessNobodyYet => 'Nobody invited yet.';
+  String get sessNobodyYet => 'இன்னும் யாரும் அழைக்கப்படவில்லை.';
 
   @override
-  String get sessHere => 'Here';
+  String get sessHere => 'இங்கே';
 
   @override
-  String get sessInvited => 'Invited';
+  String get sessInvited => 'அழைக்கப்பட்டது';
 
   @override
-  String get sessAgreedToRecording => 'Agreed to recording';
+  String get sessAgreedToRecording => 'பதிவுக்கு ஒப்புக்கொண்டது';
 
   @override
   String sessRemoveNamed(String name) {
-    return 'Remove $name';
+    return '$name-ஐ நீக்கு';
   }
 
   @override
   String sessWaitingConsent(String names) {
-    return 'Recording waits for a yes from $names.';
+    return '$names-லிருந்து ஒப்புதலுக்காக பதிவு காத்திருக்கிறது.';
   }
 
   @override
-  String get sessRecordHeader => 'Record';
+  String get sessRecordHeader => 'பதிவு';
 
   @override
   String get sessRecordSub =>
-      'Records PARABOLA\'s window only, never other apps or notifications. Videos are saved in your vault\'s recordings folder.';
+      'PARABOLA-வின் விண்டோ மட்டுமே பதிவு செய்யப்படும், மற்ற செயலிகள் அல்லது அறிவிப்புகள் அல்ல. வீடியோக்கள் உங்கள் வால்டின் பதிவுகள் ஃபோல்டரில் சேமிக்கப்படும்.';
 
   @override
   String get sessRecordUnsupported =>
-      'Recording from inside PARABOLA works on computers for now. On a phone, use its own screen recorder.';
+      'PARABOLA-விற்குள் பதிவிடுவது தற்போது கணினிகளில் மட்டுமே வேலை செய்கிறது. போனில், அதன் சொந்த திரை பதிவைப் பயன்படுத்தவும்.';
 
   @override
-  String get sessFacecam => 'Facecam';
+  String get sessFacecam => 'முகக் கேமரா';
 
   @override
   String get sessFacecamSub =>
-      'Your camera in a bubble over the chart. Drag it where you like; it appears in the recording.';
+      'வரைபடத்தின் மேல் ஒரு குமிழியில் உங்கள் கேமரா. விரும்பிய இடத்திற்கு இழுக்கவும்; பதிவில் இது தோன்றும்.';
 
   @override
-  String get sessFacecamLabel => 'Your camera';
+  String get sessFacecamLabel => 'உங்கள் கேமரா';
 
   @override
-  String get sessFacecamHint => 'Drag to move';
+  String get sessFacecamHint => 'நகருங்கள் நகர்த்த';
 
   @override
-  String get sessFacecamSize => 'Facecam size';
+  String get sessFacecamSize => 'முகக் கேமரா அளவு';
 
   @override
   String sessFacecamSizeValue(int px) {
-    return '$px pixels';
+    return '$px பிக்சல்கள்';
   }
 
   @override
-  String get sessShapeRound => 'Circle';
+  String get sessShapeRound => 'வட்டம்';
 
   @override
-  String get sessShapeFrame => 'Frame';
+  String get sessShapeFrame => 'பிரேம்';
 
   @override
-  String get sessMicrophone => 'Microphone';
+  String get sessMicrophone => 'மைக்ரோஃபோன்';
 
   @override
-  String get sessRecordSession => 'Record session';
+  String get sessRecordSession => 'அமர்வைப் பதிவு செய்';
 
   @override
-  String get sessRecord => 'Record';
+  String get sessRecord => 'பதிவு செய்';
 
   @override
-  String get sessStopRecording => 'Stop recording';
+  String get sessStopRecording => 'பதிவை நிறுத்து';
 
   @override
   String sessSaved(String path) {
-    return 'Saved to $path';
+    return '$path-ல் சேமிக்கப்பட்டது';
   }
 
   @override
   String get sessErrNothingRecorded =>
-      'Nothing was recorded. Check that ffmpeg is installed.';
+      'ஏதும் பதிவு செய்யப்படவில்லை. ffmpeg நிறுவப்பட்டுள்ளதா என்று சரிபார்க்கவும்.';
 
   @override
   String get sessErrInvalidInvite =>
-      'That isn\'t a PARABOLA invite for this device. Ask the host for a new link.';
+      'இது இந்த சாதனத்திற்கான PARABOLA அழைப்பு அல்ல. புதிய இணைப்பை ஹோஸ்டிடம் கேளுங்கள்.';
 
   @override
   String get sessErrNoFfmpeg =>
-      'Recording needs ffmpeg. Install it, for example from your package manager, then try again.';
+      'பதிவுக்காக ffmpeg தேவை. உங்கள் பேக்கேஜ் மேலாளர் மூலம் நிறுவி, மீண்டும் முயற்சிக்கவும்.';
 
   @override
   String get sessErrNoCamera =>
-      'No camera found. Plug one in, or check that PARABOLA may use it.';
+      'கேமரா எதுவும் கிடைக்கவில்லை. ஒன்றை இணைக்கவும், அல்லது PARABOLA அதைப் பயன்படுத்த அனுமதி আছে என்று சரிபார்க்கவும்.';
 
   @override
   String get sessErrCameraStopped =>
-      'The camera stopped. Turn the facecam off and on again.';
+      'கேமரா நிறுத்தப்பட்டது. முகக்கேமராவை மட்டும் ஆஃப் செய்து மீண்டும் ஆன் செய்யவும்.';
 
   @override
   String get sessErrNotReady =>
-      'PARABOLA isn\'t ready to record yet. Try again in a moment.';
+      'PARABOLA இன்னும் பதிவு செய்ய தயாராக இல்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.';
 
   @override
-  String get sessNotesHeader => 'Notes';
+  String get sessNotesHeader => 'குறிப்புகள்';
 
   @override
-  String get sessNoNotes => 'Questions and notes from everyone appear here.';
+  String get sessNoNotes =>
+      'அனைத்து நபர்களின் கேள்விகள் மற்றும் குறிப்புகள் இங்கு தோன்றும்.';
 
   @override
-  String get sessNoteLabel => 'Write a note';
+  String get sessNoteLabel => 'ஒரு குறிப்பை எழுதவும்';
 
   @override
-  String get sessSend => 'Send';
+  String get sessSend => 'அனுப்பவும்';
 
   @override
-  String get sessRaiseHand => '✋ Raise hand';
+  String get sessRaiseHand => '✋ கையை உயர்த்தவும்';
 
   @override
-  String get sessRaisedHand => '✋ raised a hand';
+  String get sessRaisedHand => '✋ கையை உயர்த்தினார்';
 
   @override
-  String get sessEnd => 'End session';
+  String get sessEnd => 'அமர்வை முடிக்கவும்';
 
   @override
-  String get sessLeave => 'Leave session';
+  String get sessLeave => 'அமர்வை விட்டு வெளியேறவும்';
 
   @override
-  String get sessClose => 'Close';
+  String get sessClose => 'மூடவும்';
 
   @override
-  String get sessHost => 'Host';
+  String get sessHost => 'ஹோஸ்ட்';
 
   @override
-  String get sessRecordingBadge => 'Recording';
+  String get sessRecordingBadge => 'பதிவாகும்';
 
   @override
-  String get sessRecordingStarted => 'Recording started.';
+  String get sessRecordingStarted => 'பதிவு தொடங்கியது.';
 
   @override
-  String get sessRecordingStopped => 'Recording stopped.';
+  String get sessRecordingStopped => 'பதிவு நிறுத்தப்பட்டது.';
 
   @override
   String get sessInviteHint => 'parabola-session://…';
 
   @override
-  String get sessRecordingFileName => 'PARABOLA recording';
+  String get sessRecordingFileName => 'PARABOLA பதிவு';
 
   @override
   String sessNoteFrom(String name) {
@@ -14636,34 +14857,34 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get shellAboutAstrologyNote =>
-      'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
+      'PARABOLA வானத்தை துல்லியமாக கணக்கிடுகிறது. ஜோதிட வாசனைகள் சிந்தனை மற்றும் மகிழ்ச்சிக்காக மட்டுமே, மருத்துவ, சட்ட அல்லது நிதி முடிவுகளுக்காக அல்ல.';
 
   @override
-  String get kbSectionStarContacts => 'With the planets and angles';
+  String get kbSectionStarContacts => 'கிரகங்கள் மற்றும் கோணங்களுடன்';
 
   @override
-  String get kbSectionStarMagic => 'Magic and talismans';
+  String get kbSectionStarMagic => 'மாயம் மற்றும் தலisman';
 
   @override
-  String get kbSectionStarMansions => 'Nakshatra and lunar mansion';
+  String get kbSectionStarMansions => 'நட்சத்திரம் மற்றும் சந்திர மாளிகை';
 
   @override
-  String get kbStarMagicStone => 'Stone';
+  String get kbStarMagicStone => 'கல்';
 
   @override
-  String get kbStarMagicPlant => 'Plant';
+  String get kbStarMagicPlant => 'செடி';
 
   @override
-  String get kbStarMagicSigil => 'Sigil';
+  String get kbStarMagicSigil => 'சிகில்';
 
   @override
-  String get kbStarMagicUse => 'Use';
+  String get kbStarMagicUse => 'பயன்பாடு';
 
   @override
-  String get kbStarNakshatra => 'Nakshatra';
+  String get kbStarNakshatra => 'நட்சத்திரம்';
 
   @override
-  String get kbStarLunarMansion => 'Lunar mansion';
+  String get kbStarLunarMansion => 'சந்திர மாளிகை';
 
   @override
   String chartStarContactSemantics(
@@ -14672,14 +14893,14 @@ class AppLocalizationsTa extends AppLocalizations {
     String orb,
     String reading,
   ) {
-    return '$target conjunct $star, orb $orb degrees. $reading Opens the article on $star.';
+    return '$target $star-உடன் ஒத்திருக்கிறது, வட்டம் $orb டிகிரி. $reading $star பற்றிய கட்டுரையை திறக்கிறது.';
   }
 
   @override
-  String get chartStarsRoyalBehenian => 'Royal + Behenian';
+  String get chartStarsRoyalBehenian => 'ராயல் + பேஹேனியன்';
 
   @override
-  String get setCdStarsRoyalBehenian => 'Royal + Behenian';
+  String get setCdStarsRoyalBehenian => 'ராயல் + பேஹேனியன்';
 
   @override
   String chartStarContactHeading(String target, String orb) {
@@ -14687,17 +14908,17 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get caseHowCasesWork => 'How cases work';
+  String get caseHowCasesWork => 'கேஸ்கள் எவ்வாறு செயல்படுகின்றன';
 
   @override
-  String get caseOpenWithoutSaving => 'Open without saving';
+  String get caseOpenWithoutSaving => 'சேமிக்காமல் திறக்கவும்';
 
   @override
-  String get chartMenuSaveAsCase => 'Save as case';
+  String get chartMenuSaveAsCase => 'கேஸாக சேமிக்கவும்';
 
   @override
   String suggestionDirect(String title) {
-    return 'What about $title?';
+    return '$title பற்றி என்ன?';
   }
 
   @override
@@ -14706,270 +14927,269 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get suggestionHint => 'Opens the article';
+  String get suggestionHint => 'கட்டுரையை திறக்கிறது';
 
   @override
   String chartSkyVisibleMargin(String mag) {
-    return 'Visible from here, $mag mag above the sky\'s limit';
+    return 'இங்கிருந்து தெரிகிறது, வானத்தின் எல்லைக்கு மேல் $mag magnitude';
   }
 
   @override
-  String get chartSkyNotVisible => 'Not visible from here at this moment';
+  String get chartSkyNotVisible => 'இங்கிருந்து இப்போது தெரியவில்லை';
 
   @override
   String chartPhasisLine(String event, String date) {
-    return 'Phasis: $event, $date';
+    return 'பாசிஸ்: $event, $date';
   }
 
   @override
   String chartPhasisEvent(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'heliacal_rising': 'heliacal rising',
-      'heliacal_setting': 'heliacal setting',
-      'evening_first': 'first evening appearance',
-      'morning_last': 'last morning appearance',
-      'station_retrograde': 'station, turning retrograde',
-      'station_direct': 'station, turning direct',
-      'other': 'appearance',
+      'heliacal_rising': 'சூரிய உதயத்துடன் தோற்றம்',
+      'heliacal_setting': 'சூரிய அஸ்தமனத்துடன் மறைவு',
+      'evening_first': 'மாலை முதல் தோற்றம்',
+      'morning_last': 'காலை கடைசி தோற்றம்',
+      'station_retrograde': 'நிலை, பின்னவலிக்கு மாறுதல்',
+      'station_direct': 'நிலை, நேரடிக்கு மாறுதல்',
+      'other': 'தோற்றம்',
     });
     return '$_temp0';
   }
 
   @override
   String chartHouseInMundo(String n) {
-    return 'in mundo: house $n';
+    return 'in mundo: வீடு $n';
   }
 
   @override
   String chartOrbitElements(String a, String e, String i, String p) {
-    return 'a $a AU • e $e • i $i° • period $p yr';
+    return 'a $a AU • e $e • i $i° • காலம் $p வருடம்';
   }
 
   @override
   String chartOrbitDistance(String min, String max) {
-    return 'Sun distance $min–$max AU';
+    return 'சூரியன் தூரம் $min–$max AU';
   }
 
   @override
-  String get featSkyKindEclipses => 'Eclipses';
+  String get featSkyKindEclipses => 'கிரಹணங்கள்';
 
   @override
-  String get featSkyKindHeliacal => 'Heliacal risings & settings';
+  String get featSkyKindHeliacal => 'ஹீலιακல் எழுதல்கள் & மறைவுகள்';
 
   @override
-  String get featSkyKindOccultations => 'Occultations';
+  String get featSkyKindOccultations => 'மறைப்புகள்';
 
   @override
-  String get featSkyEclipseTotal => 'total';
+  String get featSkyEclipseTotal => 'முழு';
 
   @override
-  String get featSkyEclipseAnnular => 'annular';
+  String get featSkyEclipseAnnular => 'வளைய';
 
   @override
-  String get featSkyEclipseHybrid => 'hybrid';
+  String get featSkyEclipseHybrid => 'இருசம்மென';
 
   @override
-  String get featSkyEclipsePartial => 'partial';
+  String get featSkyEclipsePartial => 'பகுதி';
 
   @override
-  String get featSkyEclipsePenumbral => 'penumbral';
+  String get featSkyEclipsePenumbral => 'பெனம்ப்ரல்';
 
   @override
   String featSkyEclipseSolar(Object type, Object magnitude) {
-    return 'Solar eclipse ($type), magnitude $magnitude';
+    return 'சூரிய கிரಹணம் ($type), அளவு $magnitude';
   }
 
   @override
   String featSkyEclipseLunar(Object type, Object magnitude) {
-    return 'Lunar eclipse ($type), magnitude $magnitude';
+    return 'சந்திர கிரಹணம் ($type), அளவு $magnitude';
   }
 
   @override
   String featSkyEclipseSaros(Object series, Object member) {
-    return 'Saros series $series, member $member';
+    return 'சாரோஸ் தொடர் $series, உறுப்பு $member';
   }
 
   @override
   String featSkyEclipseSeen(Object time, Object magnitude) {
-    return 'Visible from your place: greatest at $time, magnitude $magnitude';
+    return 'உங்கள் இடத்திலிருந்து தெரிகிறது: அதிகபட்சம் $time, அளவு $magnitude';
   }
 
   @override
-  String get featSkyEclipseUnseen => 'Not visible from your place';
+  String get featSkyEclipseUnseen => 'உங்கள் இடத்திலிருந்து தெரியவில்லை';
 
   @override
   String featSkyHeliacalRising(Object body) {
-    return '$body rises heliacally: first seen again before dawn';
+    return '$body ஹீலιακலாக எழுகிறது: பகல்தோளுக்கு முன்பு மீண்டும் முதலில் தெரிகிறது';
   }
 
   @override
   String featSkyHeliacalSetting(Object body) {
-    return '$body sets heliacally: last seen after dusk';
+    return '$body ஹீலιακலாக மறைகிறது: மாலைநேரத்திற்குப் பிறகு கடைசியாக தெரிகிறது';
   }
 
   @override
   String featSkyHeliacalEveningFirst(Object body) {
-    return '$body first appears in the evening sky';
+    return '$body மாலை வானத்தில் முதலில் தோன்றுகிறது';
   }
 
   @override
   String featSkyHeliacalMorningLast(Object body) {
-    return '$body is last seen in the morning sky';
+    return '$body காலை வானத்தில் கடைசியாக தெரிகிறது';
   }
 
   @override
   String featSkyOccults(Object target) {
-    return 'Moon occults $target, visible from your place';
+    return 'சந்திரன் $target-ஐ மறைக்கிறது, உங்கள் இடத்திலிருந்து தெரிகிறது';
   }
 
   @override
   String featSkyPlaceNote(Object place) {
-    return 'Visibility is computed for $place';
+    return 'காணக்கூடியது $place-க்கு கணக்கிடப்பட்டது';
   }
 
   @override
-  String get lotCardAbout => 'About this lot';
+  String get lotCardAbout => 'இந்த லாட்டைப் பற்றி';
 
   @override
-  String get lotCardHowZr => 'How Zodiacal Releasing works';
+  String get lotCardHowZr => 'சோடியாகல் ரிலீசிங் எவ்வாறு செயல்படுகிறது';
 
   @override
-  String get lotCardRelease => 'Release from this lot';
+  String get lotCardRelease => 'இந்த லாட்டிலிருந்து விடுவிக்க';
 
   @override
   String lotCardDay(String formula) {
-    return 'By day: $formula';
+    return 'நாள்: $formula';
   }
 
   @override
   String lotCardNight(String formula) {
-    return 'By night: $formula';
+    return 'இரவு: $formula';
   }
 
   @override
-  String get lotCardTapHint => 'Opens an explanation of this lot';
+  String get lotCardTapHint => 'இந்த லாட்டின் விளக்கத்தை திறக்கிறது';
 
   @override
   String kbReleaseFromLot(String name) {
-    return 'Release from the Lot of $name';
+    return 'லாட் ஆஃப் $name-லிருந்து விடுவிக்க';
   }
 
   @override
-  String get shellMyChart => 'My chart';
+  String get shellMyChart => 'எனது ஜாதகம்';
 
   @override
-  String get shellMyChartSetUp => 'My chart: add your birth details';
+  String get shellMyChartSetUp =>
+      'எனது ஜாதகம்: உங்கள் பிறவிப் விவரங்களைச் சேர்க்க';
 
   @override
-  String get kbFactsGeneralHeading => 'KEY FACTS';
+  String get kbFactsGeneralHeading => 'முக்கிய தகவல்கள்';
 
   @override
-  String get chartMansions => 'Mansions';
+  String get chartMansions => 'மன்சன்ஸ்';
 
   @override
-  String get chartMansionsSemantic => 'Lunar mansions, the Moon\'s 28 stations';
+  String get chartMansionsSemantic => 'சந்திர மன்சன்ஸ், சந்திரனின் 28 நிலைகள்';
 
   @override
-  String get chartMansionsEqual => 'Equal';
+  String get chartMansionsEqual => 'சமம்';
 
   @override
-  String get chartMansionsEqualSemantic =>
-      '28 equal mansions counted from 0° Aries';
+  String get chartMansionsEqualSemantic => '0° மேஷம் முதல் 28 சமமான வீடுகள்';
 
   @override
-  String get chartMansionsStars => 'By the stars';
+  String get chartMansionsStars => 'நட்சத்திரங்களின்படி';
 
   @override
-  String get chartMansionsStarsSemantic =>
-      'Mansions measured from their marker stars';
+  String get chartMansionsStarsSemantic => 'அனைத்து 28 வீடுகளும்';
 
   @override
-  String get chartMansionsAll => 'All 28';
+  String get chartMansionsAll => 'அனைத்து 28 வீடுகளும்';
 
   @override
   String chartMansionTitle(String name, String number) {
-    return '$name · mansion $number';
+    return '$name · வீடு $number';
   }
 
   @override
   String chartMoonMansion(String name, String number) {
-    return 'Moon in $name, lunar mansion $number';
+    return 'சந்திரன் $name-இல், சந்திர வீடு $number';
   }
 
   @override
   String chartMansionSpan(String from, String to) {
-    return 'From $from to $to';
+    return '$from முதல் $to வரை';
   }
 
   @override
   String chartMansionStar(String star) {
-    return 'Marker star: $star';
+    return 'குறிப்பு நட்சத்திரம்: $star';
   }
 
   @override
-  String get setCdMansions => 'Lunar Mansions on New Charts';
+  String get setCdMansions => 'புதிய வரைபடங்களில் சந்திர வீடுகள்';
 
   @override
-  String get setCdMansionsOff => 'Off';
+  String get setCdMansionsOff => 'முடக்கம்';
 
   @override
-  String get setCdMansionsEqual => '28 equal parts';
+  String get setCdMansionsEqual => '28 சமமான பகுதிகள்';
 
   @override
-  String get setCdMansionsStars => 'By their stars';
+  String get setCdMansionsStars => 'அனைத்து 28 வீடுகளும்';
 
   @override
-  String get setCdWhatMansions => 'What are lunar mansions?';
+  String get setCdWhatMansions => 'சந்திர வீடுகள் என்ன?';
 
   @override
-  String get kbSectionMansionNatal => 'Born with the Moon here';
+  String get kbSectionMansionNatal => 'இங்கு சந்திரனுடன் பிறந்தவர்';
 
   @override
-  String get kbSectionMansionTiming => 'Choosing times';
+  String get kbSectionMansionTiming => 'நேரத்தை தேர்ந்தெடுத்தல்';
 
   @override
-  String get kbMansionFavours => 'Good for';
+  String get kbMansionFavours => 'நல்லது';
 
   @override
-  String get kbMansionAvoid => 'Best avoided';
+  String get kbMansionAvoid => 'தவிர்க்கவும்';
 
   @override
-  String get kbMansionPurpose => 'Purpose';
+  String get kbMansionPurpose => 'நோக்கம்';
 
   @override
-  String get kbMansionImage => 'Image';
+  String get kbMansionImage => 'பிம்பம்';
 
   @override
-  String get kbMansionMaterial => 'Material';
+  String get kbMansionMaterial => 'பொருள்';
 
   @override
-  String get kbMansionIncense => 'Incense';
+  String get kbMansionIncense => 'சம்பிரணி';
 
   @override
-  String get kbMansionSpirit => 'Lord of the mansion';
+  String get kbMansionSpirit => 'வீட்டின் ஆண்டவர்';
 
   @override
   String get skyZodiacHint =>
-      'Real constellations, true positions seen from the place, and the fixed stars.';
+      'உண்மையான நಕ್ಷத்திர மண்டலங்கள், இடத்திலிருந்து காணப்படும் உண்மையான நிலைகள், மற்றும் நிலை நட்சத்திரங்கள்.';
 
   @override
   String skyBodyIn(String body, String constellation) {
-    return '$body in $constellation';
+    return '$body $constellation-இல்';
   }
 
   @override
   String skyNearBoundary(String constellation, String deg) {
-    return 'Near the boundary with $constellation ($deg°)';
+    return '$constellation எல்லையுடன் அருகில் ($deg°)';
   }
 
   @override
   String skyFromBoundary(String deg, String constellation) {
-    return '$deg° from the $constellation boundary';
+    return '$constellation எல்லையிலிருந்து $deg°';
   }
 
   @override
   String skySpokenBoundary(String base, String deg, String constellation) {
-    return '$base, $deg degrees from the $constellation boundary';
+    return '$base, $constellation எல்லையிலிருந்து $deg டிகிரி';
   }
 
   @override
@@ -14979,99 +15199,100 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String skyEclipticLatitude(String deg) {
-    return '$deg° from the ecliptic';
+    return 'சூரிய வட்டத்திலிருந்து $deg°';
   }
 
   @override
   String skyStarMag(String mag) {
-    return 'Fixed star, magnitude $mag';
+    return 'நிலை நட்சத்திரம், அளவு $mag';
   }
 
   @override
   String skyStarSpoken(String star, String constellation, String mag) {
-    return '$star, fixed star in $constellation, magnitude $mag';
+    return '$star, $constellation-இல் நிலை நட்சத்திரம், அளவு $mag';
   }
 
   @override
   String skyOpenStar(String star) {
-    return 'Read about $star';
+    return '$star பற்றி படிக்க';
   }
 
   @override
   String skyBandSummary(String from, String to, String held) {
-    return 'Actual sky, from $from to $to degrees along the ecliptic. $held.';
+    return 'சூரிய வட்டத்தில் $from முதல் $to டிகிரி வரையுள்ள உண்மையான வானம். $held.';
   }
 
   @override
   String get skyBandHint =>
-      'Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.';
+      'வானத்தில் நகர்வது માટે மேல் அல்லது கீழ் ஸ்வைப் செய்யவும். பேன் செய்ய இழுக்கவும், ஜூம் செய்ய பிட்ச் செய்யவும். அடுத்த பெயர்付 நட்சத்திரத்திற்கு N அழுத்தவும்.';
 
   @override
   String skyOffLeft(String label) {
-    return '$label, off to the left';
+    return '$label, இடதுபுறம் வெளியே';
   }
 
   @override
   String skyOffRight(String label) {
-    return '$label, off to the right';
+    return '$label, வலதுபுறம் வெளியே';
   }
 
   @override
   String skyConstellation(String constellation) {
-    return '$constellation, constellation';
+    return '$constellation, நಕ್ಷத்திர மண்டலம்';
   }
 
   @override
   String skyConstellationHolds(String constellation, String bodies) {
-    return '$constellation, constellation, holds $bodies';
+    return '$constellation, நಕ್ಷத்திர மண்டலம், $bodies வைத்துள்ளது';
   }
 
   @override
-  String get skyAnd => ' and ';
+  String get skyAnd => ' மற்றும் ';
 
   @override
-  String get skyLookNorth => 'Look further north';
+  String get skyLookNorth => 'மேலே வடக்கு நோக்கி பார்க்கவும்';
 
   @override
-  String get skyLookSouth => 'Look further south';
+  String get skyLookSouth => 'தென்கு மேலும் பார்க்க';
 
   @override
-  String get almTitle => 'Almanac';
+  String get almTitle => 'ஆல்மனாக்';
 
   @override
-  String get almSubtitle => 'Planting by the signs';
+  String get almSubtitle => 'ராசிகளின்படி விதைப்பு';
 
   @override
   String get almFeatureSub =>
-      'Moon signs, the Man of Signs and best days for garden and farm work';
+      'சந்திர ராசிகள், சைன் மேன் மற்றும் தோட்ட மற்றும் விவசாய பணிகளுக்கான சிறந்த நாட்கள்';
 
   @override
   String get almHeritageNote =>
-      'This is the old almanac way of working by the Moon, kept here as heritage from Appalachian and American farm families. It is folklore, not growing advice: your soil, your weather and your seed packet still have the last word.';
+      'இது சந்திரனைப் பயன்படுத்தி வேலை செய்யும் பழைய ஆல்மனாக் முறை, அப்பாலேசியன் மற்றும் அமெரிக்க விவசாயக் குடும்பங்களின் பாரம்பரியமாக இங்கு வைக்கப்பட்டுள்ளது. இது பழங்கதை, வளர்ப்பு ஆலோசனை அல்ல: உங்கள் மண், உங்கள் வானிலை மற்றும் உங்கள் விதைப் பேகெட் மட்டுமே கடைசி வார்த்தையை சொல்கிறது.';
 
   @override
-  String get almReadTradition => 'Planting by the signs';
+  String get almReadTradition => 'ராசிகளின்படி விதைப்பு';
 
   @override
-  String get almReadManOfSigns => 'The Man of Signs';
+  String get almReadManOfSigns => 'சைன் மேன்';
 
   @override
-  String get almReadLore => 'Almanac lore';
+  String get almReadLore => 'ஆல்மனாக் பழங்கதை';
 
   @override
   String almPlaceNote(String zone, String place) {
-    return 'Days run midnight to midnight in $zone, for $place.';
+    return 'நாட்கள் மidden Rathiri வரை $zone, $place-க்கு.';
   }
 
   @override
-  String get almZodiacMenu => 'Which signs';
+  String get almZodiacMenu => 'எந்த ராசிகள்';
 
   @override
-  String get almZodiacTropical => 'Tropical signs, as most almanacs';
+  String get almZodiacTropical =>
+      'ட்ரோபிகல் ராசிகள், பெரும்பாலான ஆல்மனாக்களைப் போல';
 
   @override
   String get almZodiacSidereal =>
-      'Sidereal signs, closer to the stars the Moon is among';
+      'சidereal ராசிகள், சந்திரன் இருப்பது நட்சத்திரங்களுக்கு நெருக்கமானவை';
 
   @override
   String almFertility(String rating) {
@@ -15086,10 +15307,10 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String almElement(String element) {
     String _temp0 = intl.Intl.selectLogic(element, {
-      'fire': 'Fire sign',
-      'earth': 'Earth sign',
-      'air': 'Air sign',
-      'other': 'Water sign',
+      'fire': 'தீ ராசி',
+      'earth': 'பூமி ராசி',
+      'air': 'காற்று ராசி',
+      'other': 'நீர் ராசி',
     });
     return '$_temp0';
   }
@@ -15097,45 +15318,45 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String almBodyPart(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
-      'head': 'the head',
-      'neck': 'the neck',
-      'arms': 'the arms',
-      'breast': 'the breast',
-      'heart': 'the heart',
-      'bowels': 'the bowels',
-      'loins': 'the loins',
-      'secrets': 'the secrets',
-      'thighs': 'the thighs',
-      'knees': 'the knees',
-      'legs': 'the legs',
-      'other': 'the feet',
+      'head': 'தலை',
+      'neck': 'கழுத்து',
+      'arms': 'கைகள்',
+      'breast': 'மார்பு',
+      'heart': 'இடயம்',
+      'bowels': 'குடல்',
+      'loins': 'மரை',
+      'secrets': 'ரகசியங்கள்',
+      'thighs': 'மூங்கில்',
+      'knees': 'மூட்டு',
+      'legs': 'கால்கள்',
+      'other': 'கால்கள்',
     });
     return '$_temp0';
   }
 
   @override
   String almMoonIn(String sign) {
-    return 'Moon in $sign';
+    return 'சந்திரன் $sign இல்';
   }
 
   @override
   String almSignsIn(String part) {
-    return 'The signs are in $part';
+    return 'ராசிகள் $part இல் உள்ளன';
   }
 
   @override
-  String get almLight => 'Light of the Moon (waxing)';
+  String get almLight => 'சந்திரனின் ஒளி (வடிகட்டும்)';
 
   @override
-  String get almDark => 'Dark of the Moon (waning)';
+  String get almDark => 'சந்திரனின் இருள் (குறையும்)';
 
   @override
   String almQuarter(String quarter) {
     String _temp0 = intl.Intl.selectLogic(quarter, {
-      '1': 'First quarter',
-      '2': 'Second quarter',
-      '3': 'Third quarter',
-      'other': 'Fourth quarter',
+      '1': 'முதல் காலம்',
+      '2': 'இரண்டாம் காலம்',
+      '3': 'மூன்றாம் காலம்',
+      'other': 'நான்காம் காலம்',
     });
     return '$_temp0';
   }
@@ -15143,27 +15364,27 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String almPhaseEvent(String kind, String time) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'first_quarter': 'First quarter',
-      'full_moon': 'Full Moon',
-      'other': 'Last quarter',
+      'new_moon': 'அமாவாசை',
+      'first_quarter': 'முதல் காலம்',
+      'full_moon': 'பௌர்ணமி',
+      'other': 'கடைசி காலம்',
     });
-    return '$_temp0 at $time';
+    return '$_temp0 $time மணிக்கு';
   }
 
   @override
   String almSignChange(String sign, String time) {
-    return 'The Moon enters $sign at $time';
+    return 'சந்திரன் $sign க்குள் $time மணிக்கு நுழைகிறது';
   }
 
   @override
-  String get almGoodFor => 'Good for';
+  String get almGoodFor => 'இதற்கு நல்லது';
 
   @override
-  String get almAvoid => 'Better to wait';
+  String get almAvoid => 'காத்திருப்பது நல்லது';
 
   @override
-  String get almNothingToday => 'The almanac says nothing either way today.';
+  String get almNothingToday => 'இன்று ஆல்மனாக் ஏதும் சொல்லவில்லை.';
 
   @override
   String almVerdict(String verdict) {
@@ -15284,16 +15505,16 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get almBestDaysTitle => 'Best days for…';
+  String get almBestDaysTitle => 'சிறந்த நாட்கள்…';
 
   @override
   String almBestDaysHint(String days) {
-    return 'The next $days days, best first.';
+    return 'அடுத்த $days நாட்கள், சிறந்தது முதலில்.';
   }
 
   @override
   String almBestDaysNone(String days) {
-    return 'No good days for this in the next $days days. The signs come round again; look at a later month.';
+    return 'அடுத்த $days நாட்களில் இதற்கு நல்ல நாட்கள் இல்லை. ராசிகள் மீண்டும் வருகின்றன; பóźniejs் மாதத்தைப் பார்க்கவும்.';
   }
 
   @override
@@ -15303,7 +15524,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String sign,
     String quarter,
   ) {
-    return '$date: $verdict. Moon in $sign, $quarter.';
+    return '$date: $verdict. சந்திரன் $sign இல், $quarter.';
   }
 
   @override
@@ -15312,187 +15533,187 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get almAlertMe => 'Remind me the evening before the next good day';
+  String get almAlertMe => 'அடுத்த நல்ல நாளின் மாலையில் நினைவுபடுத்துக';
 
   @override
   String almAlertOn(String job) {
-    return 'Reminder on: $job. It comes the evening before.';
+    return 'நினைவுபடுத்துதல் ஆன்: $job. அது மாலையில் வருகிறது.';
   }
 
   @override
   String almAlertOff(String job) {
-    return 'Reminder off: $job.';
+    return 'நினைவுபடுத்துதல் ஆஃப்: $job.';
   }
 
   @override
-  String get almLoading => 'Turning the almanac page…';
+  String get almLoading => 'ஆல்மனாக் பக்கத்தை திருப்புகிறோம்…';
 
   @override
   String almLoadFailed(String reason) {
-    return 'The almanac page would not open: $reason';
+    return 'ஆல்மனாக் பக்கம் திறக்கவில்லை: $reason';
   }
 
   @override
   String get almLightDarkNote =>
-      'Light and dark follow the almanacs: waxing is the light of the Moon, waning the dark. Some old-timers kept the dark nights for the last three nights before the new Moon.';
+      'ஒளி மற்றும் இருள் ஆல்மனாக்களைப் பின்பற்றுகிறது: வடிகட்டும் சந்திரனின் ஒளி, குறையும் இருள். சில பழையவர்கள் புதிய சந்திரனுக்கு முன்பு கடைசி மூன்று இரவுகளை இருள் இரவுகளாக வைத்தனர்.';
 
   @override
-  String get almNotifCategory => 'Almanac: planting by the signs';
+  String get almNotifCategory => 'ஆல்மனாக்: ராசிகளின்படி விதைப்பு';
 
   @override
   String get almNotifJobsHint =>
-      'Remind me the evening before the next good day to:';
+      'அடுத்த நல்ல நாளுக்கு முன் வாரத்திற்கு நினைவுபடுத்த:';
 
   @override
-  String get cyclesSectionTitle => 'Cyclic Index';
+  String get cyclesSectionTitle => 'சுழற்சி குறியீடு';
 
   @override
   String get cyclesIntro =>
-      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+      'குரு, சனி, யுரேனஸ், நெப்டூன் மற்றும் ப்ளூட்டோ ஆகிய ஐந்து கிரகங்களுக்கு இடையே உள்ள பத்து கோணங்களைக் கூட்டவும். குறைந்த மொத்தம் மெதுவான கிரகங்கள் வானின் ஒரு பகுதியில் ஒன்றாகக் குவிந்திருக்கும் மற்றும் அவற்றின் சுழற்சிகள் சில ஒன்றாகத் தொடங்கும் என்பதைக் குறிக்கும்; அதிக மொத்தம் அவை பரவியிருப்பதைக் குறிக்கும். பார்பால்ட் குறைந்தவற்றை सामूहಿಕ அழுத்தத்தின் நேரங்களாகவும், அதிகமானவற்றை அமைதியான காலங்களாகவும் வாசித்தார். 1080° என்பது உயர்ந்த எல்லை, ஐந்து கிரகங்கள் அதிகபட்சமாகப் பரவியிருக்கும் போது.';
 
   @override
   String cyclesValueOn(String date) {
-    return 'On $date';
+    return '$date அன்று';
   }
 
   @override
   String cyclesRising(String from, String to) {
-    return 'Rising, from the $from low toward the $to high';
+    return 'உயர்ந்து வருகிறது, $from குறைந்த நிலದಿಂದ $to உயர்ந்த நிலை நோக்கி';
   }
 
   @override
   String cyclesFalling(String from, String to) {
-    return 'Falling, from the $from high toward the $to low';
+    return 'குறைந்து வருகிறது, $from உயர்ந்த நிலದಿಂದ $to குறைந்த நிலை நோக்கி';
   }
 
   @override
   String cyclesNextLow(String date, String value) {
-    return 'Next low: $date, $value°';
+    return 'அடுத்த குறைவு: $date, $value°';
   }
 
   @override
   String cyclesNextHigh(String date, String value) {
-    return 'Next high: $date, $value°';
+    return 'அடுத்த உயர்வு: $date, $value°';
   }
 
   @override
   String cyclesChartLabel(String from, String to) {
-    return 'Cyclic index chart, $from to $to';
+    return 'சுழற்சி குறியீடு வரைபடம், $from முதல் $to வரை';
   }
 
   @override
   String cyclesValueSpoken(String date, String value) {
-    return 'On $date the index is $value degrees';
+    return '$date அன்று குறியீடு $value டிகிரி உள்ளது';
   }
 
   @override
-  String get cyclesScrub => 'Date on the chart';
+  String get cyclesScrub => 'வரைபடத்தில் நாள்';
 
   @override
   String cyclesZoomYears(int years) {
-    return '$years years';
+    return '$years ஆண்டுகள்';
   }
 
   @override
-  String get cyclesToday => 'Today';
+  String get cyclesToday => 'இன்று';
 
   @override
   String cyclesPairsHeader(String date) {
-    return 'The ten pairs on $date';
+    return '$date அன்று பத்து ஜோடிகள்';
   }
 
   @override
   String cyclesSpan(String deg) {
-    return 'All five lie within $deg° of the zodiac';
+    return 'ஐந்து கிரகங்கள் அனைத்தும் ராசிக்கோளில் $deg° வரையிலேயே உள்ளன';
   }
 
   @override
-  String get cyclesWaxing => 'waxing';
+  String get cyclesWaxing => 'வளரும்';
 
   @override
-  String get cyclesWaning => 'waning';
+  String get cyclesWaning => 'குறையும்';
 
   @override
   String cyclesPairSpoken(String a, String b, String deg, String phase) {
-    return '$a and $b, $deg degrees apart, $phase';
+    return '$a மற்றும் $b, $deg டிகிரி தூரத்தில், $phase';
   }
 
   @override
   String get cyclesLoading =>
-      'Adding up three centuries of slow-planet angles…';
+      'மூன்று நூற்றாண்டுகளின் மெதுவான கிரக கோணங்களைக் கூட்டுகிறோம்…';
 
   @override
   String get cyclesUnavailable =>
-      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
+      'சுழற்சி குறியீட்டிற்கு கிரக எபிமெரிஸ் தேவை, இது தற்போது கிடைக்கவில்லை.';
 
   @override
-  String get stargazeTitle => 'Stargazing';
+  String get stargazeTitle => 'நಕ್ಷத்திரப் பார்வை';
 
   @override
   String get stargazeToolSub =>
-      'Dark nights, planets, the Milky Way and alerts';
+      'இரவு, கிரகங்கள், பால்வீதி மற்றும் எச்சரிக்கைகள்';
 
   @override
   String get stargazeLensHint =>
-      'Tonight\'s dark hours, planets and the Milky Way';
+      'இன்று இரவின் இருள் மணிகள், கிரகங்கள் மற்றும் பால்வீதி';
 
   @override
-  String get stargazeTonightButton => 'Tonight';
+  String get stargazeTonightButton => 'இன்று இரவு';
 
   @override
   String stargazeTonightFrom(String place) {
-    return 'Tonight from $place';
+    return '$place-லிருந்து இன்று இரவு';
   }
 
   @override
-  String get stargazeChangePlace => 'Change place';
+  String get stargazeChangePlace => 'இடத்தை மாற்று';
 
   @override
-  String get stargazeNeedPlaceTitle => 'Where do you look up from?';
+  String get stargazeNeedPlaceTitle => 'நீங்கள் எங்கிருந்து பார்க்கிறீர்கள்?';
 
   @override
   String get stargazeNeedPlaceBody =>
-      'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.';
+      'உங்கள் இடத்தை தேர்ந்தெடுக்கவும், PARABOLA உங்களுக்கான இருள் மணிகள், கிரகங்கள் மற்றும் வான்வெளி தீயை இந்த சாதனத்தில் தீரும்படி செய்கிறது.';
 
   @override
-  String get stargazeChoosePlace => 'Choose a place';
+  String get stargazeChoosePlace => 'ஒரு இடத்தை தேர்ந்தெடுக்கவும்';
 
   @override
-  String get stargazeLoading => 'Reading tonight\'s sky…';
+  String get stargazeLoading => 'இன்று இரவின் வானை வாசிக்கிறது…';
 
   @override
   String stargazeError(String reason) {
-    return 'The sky couldn\'t be worked out: $reason';
+    return 'வானத்தை தீர்மானிக்க முடியவில்லை: $reason';
   }
 
   @override
-  String get stargazeRetry => 'Try again';
+  String get stargazeRetry => 'மீண்டும் முயற்சி';
 
   @override
-  String get stargazeSunset => 'Sunset';
+  String get stargazeSunset => 'சூரிய அஸ்தமனம்';
 
   @override
-  String get stargazeSunrise => 'Sunrise';
+  String get stargazeSunrise => 'சூரிய உதயம்';
 
   @override
-  String get stargazeDarkFrom => 'Dark from';
+  String get stargazeDarkFrom => 'இருள் தொடக்கம்';
 
   @override
-  String get stargazeDarkUntil => 'Dark until';
+  String get stargazeDarkUntil => 'இருள் முடிவு';
 
   @override
   String stargazeDuration(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours மணி $minutes நிமிடம்';
   }
 
   @override
   String stargazeDarkHours(String duration) {
-    return '$duration of true darkness';
+    return '$duration உண்மையான இருள்';
   }
 
   @override
   String get stargazeNoDarkness =>
-      'No truly dark sky tonight: twilight or moonlight lasts all night.';
+      'இன்று இரவு உண்மையான இருள் வானம் இல்லை: மாலை மங்கல் அல்லது நிலாவெளி முழு இரவும் நீடிக்கிறது.';
 
   @override
   String stargazeTimelineSemantics(
@@ -15501,59 +15722,60 @@ class AppLocalizationsTa extends AppLocalizations {
     String moon,
     String sunrise,
   ) {
-    return 'Tonight\'s sky from noon to noon. $sunset. $dark. $moon. $sunrise.';
+    return 'இன்று இரவின் வானம் மத்தியனம் முதல் மத்தியனம் வரை. $sunset. $dark. $moon. $sunrise.';
   }
 
   @override
   String stargazeSunsetAt(String time) {
-    return 'Sunset at $time';
+    return '$time-க்கு சூரிய அஸ்தமனம்';
   }
 
   @override
   String stargazeSunriseAt(String time) {
-    return 'Sunrise at $time';
+    return '$time-க்கு சூரிய உதயம்';
   }
 
   @override
-  String get stargazeNoSunset => 'The Sun does not set';
+  String get stargazeNoSunset => 'சூரியன் அஸ்தமனம் ஆகவில்லை';
 
   @override
-  String get stargazeNoSunrise => 'The Sun does not rise';
+  String get stargazeNoSunrise => 'சூரியன் உதயம் ஆகவில்லை';
 
   @override
   String stargazeDarkSpan(String from, String until) {
-    return 'Truly dark from $from to $until';
+    return '$from-லிருந்து $until வரை உண்மையான இருள்';
   }
 
   @override
   String stargazeMoonLine(String phase, String percent) {
-    return '$phase, $percent% lit';
+    return '$phase, $percent% ஒளி';
   }
 
   @override
   String stargazeMoonrise(String time) {
-    return 'Moonrise $time';
+    return 'நிலை உதயம் $time';
   }
 
   @override
   String stargazeMoonset(String time) {
-    return 'Moonset $time';
+    return 'நிலை அஸ்தமனம் $time';
   }
 
   @override
-  String get stargazeMoonNoRiseSet => 'No moonrise or moonset tonight';
+  String get stargazeMoonNoRiseSet =>
+      'இன்று இரவு நிலை உதயம் அல்லது அஸ்தமனம் இல்லை';
 
   @override
-  String get stargazeLegendDark => 'True darkness';
+  String get stargazeLegendDark => 'உண்மையான இருள்';
 
   @override
-  String get stargazeLegendMoon => 'Moon up';
+  String get stargazeLegendMoon => 'நிலை மேலே';
 
   @override
-  String get stargazeLegendCore => 'Milky Way core';
+  String get stargazeLegendCore => 'பால்வீதி மையம்';
 
   @override
-  String get stargazeMilkyWayTitle => 'Milky Way core';
+  String get stargazeMilkyWayTitle => 'பால்வீதி மையம்';
 
   @override
   String stargazeCoreWindow(
@@ -15563,26 +15785,27 @@ class AppLocalizationsTa extends AppLocalizations {
     String alt,
     String dir,
   ) {
-    return 'Up in a dark sky $from–$until. Best at $best, $alt° high in the $dir.';
+    return 'இரவில் $from–$until வரை. $best க்கு சிறந்தது, $dir திசையில் $alt° உயரத்தில்.';
   }
 
   @override
   String get stargazeCoreNotTonight =>
-      'Not up in a dark sky tonight. The best nights are listed below.';
+      'இன்று இரவு இருளில் கிடையாது. சிறந்த இரவுகள் கீழே பட்டியலிடப்பட்டுள்ளன.';
 
   @override
   String stargazeCoreLow(String alt) {
-    return 'Too low from here: at this latitude the core never climbs above $alt°.';
+    return 'இங்கிருந்து மிகக் குறைந்த நிலையில் உள்ளது: இந்த அக்சಾಂசத்தில் மையம் ஒருபோதும் $alt° க்கு மேல் ஏறாது.';
   }
 
   @override
-  String get stargazeCoreNever => 'The core never rises at this latitude.';
+  String get stargazeCoreNever =>
+      'இந்த அக்சಾಂசத்தில் மையம் ஒருபோதும் எழுந்துவராது.';
 
   @override
-  String get stargazePlanetsTitle => 'Planets tonight';
+  String get stargazePlanetsTitle => 'இன்று இரவு கிரகங்கள்';
 
   @override
-  String get stargazeNoPlanets => 'No planets in a dark enough sky tonight.';
+  String get stargazeNoPlanets => 'இன்று இரவு இருளில் போதுமான கிரகங்கள் இல்லை.';
 
   @override
   String stargazePlanetLine(
@@ -15592,216 +15815,217 @@ class AppLocalizationsTa extends AppLocalizations {
     String dir,
     String mag,
   ) {
-    return '$when. Best at $time, $alt° high in the $dir. Magnitude $mag.';
+    return '$when. $time க்கு சிறந்தது, $dir திசையில் $alt° உயரத்தில். மagniitude $mag.';
   }
 
   @override
-  String get stargazeEvening => 'Evening';
+  String get stargazeEvening => 'மாலை';
 
   @override
-  String get stargazeMorning => 'Before dawn';
+  String get stargazeMorning => 'இறைவுக்கு முன்';
 
   @override
-  String get stargazeAllNight => 'All night';
+  String get stargazeAllNight => 'முழு இரவு';
 
   @override
-  String get stargazeBinoculars => 'Binoculars';
+  String get stargazeBinoculars => 'இரட்டைக் கண்ணாடி';
 
   @override
-  String get stargazeTelescope => 'Telescope';
+  String get stargazeTelescope => 'தூர்பீசி';
 
   @override
-  String get stargazeDirN => 'north';
+  String get stargazeDirN => 'வடக்கு';
 
   @override
-  String get stargazeDirNE => 'northeast';
+  String get stargazeDirNE => 'வடகிழக்கு';
 
   @override
-  String get stargazeDirE => 'east';
+  String get stargazeDirE => 'கிழக்கு';
 
   @override
-  String get stargazeDirSE => 'southeast';
+  String get stargazeDirSE => 'தென்கிழக்கு';
 
   @override
-  String get stargazeDirS => 'south';
+  String get stargazeDirS => 'தெற்கு';
 
   @override
-  String get stargazeDirSW => 'southwest';
+  String get stargazeDirSW => 'தென்கிழக்கு';
 
   @override
-  String get stargazeDirW => 'west';
+  String get stargazeDirW => 'மேற்கு';
 
   @override
-  String get stargazeDirNW => 'northwest';
+  String get stargazeDirNW => 'வடமேற்கு';
 
   @override
-  String get stargazeUpcomingTitle => 'Coming up';
+  String get stargazeUpcomingTitle => 'வரவுள்ளது';
 
   @override
-  String get stargazeUpcomingLoading => 'Scanning the coming year…';
+  String get stargazeUpcomingLoading => 'வரவுள்ள ஆண்டை ஸ்கேன் செய்கிறோம்…';
 
   @override
   String get stargazeUpcomingEmpty =>
-      'Nothing major from here in the coming year. New moons still bring dark nights.';
+      'இங்கிருந்து வரவுள்ள ஆண்டில் பெரியவென எதுவும் இல்லை. புதியநாள்கள் இன்னும் இருளான இரவுகளை கொண்டு வருகின்றன.';
 
   @override
-  String get stargazeAlertMe => 'Alert me';
+  String get stargazeAlertMe => 'எனக்கு எச்சரிக்கை';
 
   @override
-  String get stargazeAlertSet => 'Alert set';
+  String get stargazeAlertSet => 'எச்சரிக்கை அமைக்கப்பட்டது';
 
   @override
   String stargazeAlertMeFor(String event) {
-    return 'Alert me: $event';
+    return 'எனக்கு எச்சரிக்கை: $event';
   }
 
   @override
   String stargazeAlertSetFor(String event) {
-    return 'Alert set: $event';
+    return 'எச்சரிக்கை அமைக்கப்பட்டது: $event';
   }
 
   @override
-  String get stargazeAlertSaved => 'You\'ll get a reminder a few hours before.';
+  String get stargazeAlertSaved =>
+      'மூணு மணி நேரத்திற்கு முன்பு உங்களுக்கு நினைவூட்டல் கிடைக்கும்.';
 
   @override
-  String get stargazeAlertRemoved => 'Alert removed.';
+  String get stargazeAlertRemoved => 'எச்சரிக்கை நீக்கப்பட்டது.';
 
   @override
   String stargazeAlertFailed(String reason) {
-    return 'The alert couldn\'t be saved: $reason';
+    return 'எச்சரிக்கை சேமிக்க முடியவில்லை: $reason';
   }
 
   @override
-  String get stargazeAlertSettings => 'Automatic stargazing alerts';
+  String get stargazeAlertSettings =>
+      'தானியங்கி நட்சத்திரப் பார்வை எச்சரிக்கைகள்';
 
   @override
   String stargazeEvParadeEvening(int count) {
-    return '$count planets in the evening sky';
+    return '$count கிரகங்கள் மாலை வானத்தில்';
   }
 
   @override
   String stargazeEvParadeMorning(int count) {
-    return '$count planets before dawn';
+    return '$count கிரகங்கள் இறைவுக்கு முன்';
   }
 
   @override
   String stargazeEvShower(String name) {
-    return '$name peak';
+    return '$name உச்சம்';
   }
 
   @override
   String stargazeEvShowerSub(String rate, String moon) {
-    return 'Up to $rate meteors an hour. $moon';
+    return 'மணிக்கு அதிகபட்சம் $rate வான்வெதிய்கள். $moon';
   }
 
   @override
-  String get stargazeMoonNone => 'No Moon in the way.';
+  String get stargazeMoonNone => 'சந்திரன் வழியில் இல்லை.';
 
   @override
-  String get stargazeMoonSome => 'Some moonlight.';
+  String get stargazeMoonSome => 'சில சந்திர ஒளி உள்ளது.';
 
   @override
-  String get stargazeMoonStrong => 'A bright Moon hides the faint ones.';
+  String get stargazeMoonStrong => 'பிரகாசமான சந்திரன் மங்கியவற்றை மறைக்கிறது.';
 
   @override
-  String get stargazeEvMilkyWay => 'Milky Way core night';
+  String get stargazeEvMilkyWay => 'பால்வழி மைய இரவு';
 
   @override
   String stargazeEvMilkyWaySub(String duration) {
-    return '$duration with the core up in a dark sky';
+    return '$duration மையம் இருளான வானத்தில் உள்ளது';
   }
 
   @override
-  String get stargazeEvDarkWeekend => 'New-moon weekend';
+  String get stargazeEvDarkWeekend => 'அமாவாசை வாரಾಂತ್ಯம்';
 
   @override
   String stargazeEvDarkWeekendSub(String duration) {
-    return '$duration of true darkness on Saturday night';
+    return 'சனிக்கிழமை இரவில் $duration நாள் நிழலற்ற இருள்';
   }
 
   @override
-  String get stargazeEvSolarEclipse => 'Solar eclipse visible here';
+  String get stargazeEvSolarEclipse => 'இங்கே சூரியன் கிரಹணம் தெரியும்';
 
   @override
-  String get stargazeEvLunarEclipse => 'Lunar eclipse visible here';
+  String get stargazeEvLunarEclipse => 'இங்கே சந்திரன் கிரஹணம் தெரியும்';
 
   @override
   String stargazeEvEclipseSub(String type, String mag) {
-    return '$type, magnitude $mag from here';
+    return '$type, இங்கிருந்து $mag அளவு';
   }
 
   @override
-  String get stargazeEclTotal => 'Total';
+  String get stargazeEclTotal => 'முழு';
 
   @override
-  String get stargazeEclAnnular => 'Annular';
+  String get stargazeEclAnnular => 'வலய';
 
   @override
-  String get stargazeEclHybrid => 'Hybrid';
+  String get stargazeEclHybrid => 'இருசம்மை';
 
   @override
-  String get stargazeEclPartial => 'Partial';
+  String get stargazeEclPartial => 'பகுதி';
 
   @override
-  String get stargazeEclPenumbral => 'Penumbral';
+  String get stargazeEclPenumbral => 'பெனம்ப்ரல்';
 
   @override
   String stargazeEvOccultation(String body) {
-    return 'The Moon covers $body';
+    return 'சந்திரன் $body-ஐ மறைக்கிறது';
   }
 
   @override
-  String get stargazeShowerQUA => 'Quadrantids';
+  String get stargazeShowerQUA => 'குவாட்ரண்டிட்ஸ்';
 
   @override
-  String get stargazeShowerLYR => 'Lyrids';
+  String get stargazeShowerLYR => 'லிரிட்ஸ்';
 
   @override
-  String get stargazeShowerETA => 'Eta Aquariids';
+  String get stargazeShowerETA => 'ஈட்டா அக்வாரிட்ஸ்';
 
   @override
-  String get stargazeShowerSDA => 'Southern Delta Aquariids';
+  String get stargazeShowerSDA => 'தெற்கு டெல்டா அக்வாரிட்ஸ்';
 
   @override
-  String get stargazeShowerPER => 'Perseids';
+  String get stargazeShowerPER => 'பெர்செனிட்ஸ்';
 
   @override
-  String get stargazeShowerSTA => 'Southern Taurids';
+  String get stargazeShowerSTA => 'தெற்கு டாரைட்ஸ்';
 
   @override
-  String get stargazeShowerORI => 'Orionids';
+  String get stargazeShowerORI => 'ஓரியனிட்ஸ்';
 
   @override
-  String get stargazeShowerNTA => 'Northern Taurids';
+  String get stargazeShowerNTA => 'வடக்கு டாரைட்ஸ்';
 
   @override
-  String get stargazeShowerLEO => 'Leonids';
+  String get stargazeShowerLEO => 'லியோனிட்ஸ்';
 
   @override
-  String get stargazeShowerGEM => 'Geminids';
+  String get stargazeShowerGEM => 'ஜெமினிட்ஸ்';
 
   @override
-  String get stargazeShowerURS => 'Ursids';
+  String get stargazeShowerURS => 'உர்சிட்ஸ்';
 
   @override
-  String get stargazeCatHeader => 'Stargazing at your saved place';
+  String get stargazeCatHeader => 'உங்கள் சேமித்த இடத்தில் வானத்தைப் பார்த்தல்';
 
   @override
-  String get stargazeCatHint =>
-      'Off until you switch them on. Events you tap \"Alert me\" on always arrive.';
+  String get stargazeCatHint => 'உங்கள் சேமித்த இடத்தில் வானத்தைப் பார்த்தல்';
 
   @override
-  String get stargazeCatParades => 'Planet parades';
+  String get stargazeCatParades => 'கிரக வீதி';
 
   @override
-  String get stargazeCatMeteors => 'Meteor shower peaks';
+  String get stargazeCatMeteors => 'வடிகட்டி வீசுதல் உச்சம்';
 
   @override
-  String get stargazeCatMilkyWay => 'Milky Way dark nights';
+  String get stargazeCatMilkyWay => 'பால்வழி இருள் இரவுகள்';
 
   @override
-  String get stargazeCatDarkWeekends => 'New-moon dark weekends';
+  String get stargazeCatDarkWeekends => 'அமாவாசை இருள் வாரಾಂತ್ಯங்கள்';
 
   @override
-  String get stargazeCatEclipses => 'Eclipses visible from your place';
+  String get stargazeCatEclipses => 'உங்கள் இடத்திலிருந்து தெரியும் கிரஹணங்கள்';
 }

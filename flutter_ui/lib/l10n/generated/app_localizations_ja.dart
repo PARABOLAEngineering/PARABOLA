@@ -208,11 +208,11 @@ class AppLocalizationsJa extends AppLocalizations {
       'すべてはあなたのデバイス上で動作します。アカウントなし、トラッキングなし、クラウド依存なし。あなたのチャート、ノート、研究はあなたの保管庫に留まり、コードは自由でオープンソースです。';
 
   @override
-  String get welcomeImportInviteTitle => 'Bring your charts with you?';
+  String get welcomeImportInviteTitle => 'チャートを持ち込みますか？';
 
   @override
   String get welcomeImportInviteBody =>
-      'Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files.';
+      'Astro Gold、Solar Fire、TimePassages、その他のアプリから出生チャートをインポート（.sfcht、.chd、.qck、.aaf、.zbsなど）。メニュー › チャートファイルをインポートからいつでも可能です。';
 
   @override
   String get profileManageSubtitle => '連携したネイタルケース、主要流派、言語、およびチャートの初期設定を管理します。';
@@ -471,7 +471,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get kbSectionClarifyingTerms => '用語の整理';
 
   @override
-  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+  String get kbSectionDisagreements => '実務家の間で意見が分かれる点';
 
   @override
   String get kbSectionInDepth => '詳細解説';
@@ -658,266 +658,265 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navBackToDashboard => 'ダッシュボード';
 
   @override
-  String get astroBodySun => 'Sun';
+  String get astroBodySun => '太陽';
 
   @override
-  String get astroBodyMoon => 'Moon';
+  String get astroBodyMoon => '月';
 
   @override
-  String get astroBodyMercury => 'Mercury';
+  String get astroBodyMercury => '水星';
 
   @override
-  String get astroBodyVenus => 'Venus';
+  String get astroBodyVenus => '金星';
 
   @override
-  String get astroBodyMars => 'Mars';
+  String get astroBodyMars => '火星';
 
   @override
-  String get astroBodyJupiter => 'Jupiter';
+  String get astroBodyJupiter => '木星';
 
   @override
-  String get astroBodySaturn => 'Saturn';
+  String get astroBodySaturn => '土星';
 
   @override
-  String get astroBodyUranus => 'Uranus';
+  String get astroBodyUranus => '天王星';
 
   @override
-  String get astroBodyNeptune => 'Neptune';
+  String get astroBodyNeptune => '海王星';
 
   @override
-  String get astroBodyPluto => 'Pluto';
+  String get astroBodyPluto => '冥王星';
 
   @override
-  String get astroBodyEarth => 'Earth';
+  String get astroBodyEarth => '地球';
 
   @override
-  String get astroBodyChiron => 'Chiron';
+  String get astroBodyChiron => 'キロン';
 
   @override
-  String get astroBodyCeres => 'Ceres';
+  String get astroBodyCeres => 'ケレス';
 
   @override
-  String get astroBodyPallas => 'Pallas';
+  String get astroBodyPallas => 'パラス';
 
   @override
-  String get astroBodyJuno => 'Juno';
+  String get astroBodyJuno => 'ジュノー';
 
   @override
-  String get astroBodyVesta => 'Vesta';
+  String get astroBodyVesta => 'ウェスタ';
 
   @override
-  String get astroBodyNorthNode => 'North Node';
+  String get astroBodyNorthNode => 'ドラゴンヘッド';
 
   @override
-  String get astroBodySouthNode => 'South Node';
+  String get astroBodySouthNode => 'ドラゴンテイル';
 
   @override
-  String get astroBodyTrueNode => 'True Node';
+  String get astroBodyTrueNode => '真のノード';
 
   @override
-  String get astroBodyMeanNode => 'Mean Node';
+  String get astroBodyMeanNode => '平均ノード';
 
   @override
-  String get astroBodyLilith => 'Lilith';
+  String get astroBodyLilith => 'リリス';
 
   @override
-  String get astroBodyAscendant => 'Ascendant';
+  String get astroBodyAscendant => 'アセンダント';
 
   @override
-  String get astroBodyMidheaven => 'Midheaven';
+  String get astroBodyMidheaven => 'ミディアム・コエリ';
 
   @override
-  String get astroBodyDescendant => 'Descendant';
+  String get astroBodyDescendant => 'ディセンダント';
 
   @override
-  String get astroBodyImumCoeli => 'Imum Coeli';
+  String get astroBodyImumCoeli => 'イムム・コエリ';
 
   @override
-  String get astroBodyVertex => 'Vertex';
+  String get astroBodyVertex => 'バーテックス';
 
   @override
-  String get astroBodyFortune => 'Part of Fortune';
+  String get astroBodyFortune => 'フォーチュナ';
 
   @override
-  String get astroSignAries => 'Aries';
+  String get astroSignAries => '牡羊座';
 
   @override
-  String get astroSignTaurus => 'Taurus';
+  String get astroSignTaurus => '牡牛座';
 
   @override
-  String get astroSignGemini => 'Gemini';
+  String get astroSignGemini => '双子座';
 
   @override
-  String get astroSignCancer => 'Cancer';
+  String get astroSignCancer => '蟹座';
 
   @override
-  String get astroSignLeo => 'Leo';
+  String get astroSignLeo => '獅子座';
 
   @override
-  String get astroSignVirgo => 'Virgo';
+  String get astroSignVirgo => '乙女座';
 
   @override
-  String get astroSignLibra => 'Libra';
+  String get astroSignLibra => '天秤座';
 
   @override
-  String get astroSignScorpio => 'Scorpio';
+  String get astroSignScorpio => '蠍座';
 
   @override
-  String get astroSignSagittarius => 'Sagittarius';
+  String get astroSignSagittarius => '射手座';
 
   @override
-  String get astroSignCapricorn => 'Capricorn';
+  String get astroSignCapricorn => '山羊座';
 
   @override
-  String get astroSignAquarius => 'Aquarius';
+  String get astroSignAquarius => '水瓶座';
 
   @override
-  String get astroSignPisces => 'Pisces';
+  String get astroSignPisces => '魚座';
 
   @override
-  String get astroAspectConjunction => 'Conjunction';
+  String get astroAspectConjunction => 'コンジャンクション';
 
   @override
-  String get astroAspectOpposition => 'Opposition';
+  String get astroAspectOpposition => 'オポジション';
 
   @override
-  String get astroAspectTrine => 'Trine';
+  String get astroAspectTrine => 'トライン';
 
   @override
-  String get astroAspectSquare => 'Square';
+  String get astroAspectSquare => 'スクエア';
 
   @override
-  String get astroAspectSextile => 'Sextile';
+  String get astroAspectSextile => 'セクスタイル';
 
   @override
-  String get astroAspectQuincunx => 'Quincunx';
+  String get astroAspectQuincunx => 'クインカンクス';
 
   @override
-  String get astroAspectSemisextile => 'Semisextile';
+  String get astroAspectSemisextile => 'セミセクスタイル';
 
   @override
-  String get astroAspectSemisquare => 'Semisquare';
+  String get astroAspectSemisquare => 'セミスクエア';
 
   @override
-  String get astroAspectSesquiquadrate => 'Sesquiquadrate';
+  String get astroAspectSesquiquadrate => 'セスクイクォードレート';
 
   @override
-  String get astroAspectQuintile => 'Quintile';
+  String get astroAspectQuintile => 'クインタイル';
 
   @override
-  String get astroAspectBiquintile => 'Biquintile';
+  String get astroAspectBiquintile => 'バイクインタイル';
 
   @override
-  String get caseCoursePresent => 'Present course';
+  String get caseCoursePresent => '現在のコース';
 
   @override
   String caseCourseProgress(int done, int total) {
-    return 'Lessons · $done of $total complete';
+    return 'レッスン · $done / $total 完了';
   }
 
   @override
   String caseCourseMissingDoc(String id) {
-    return 'Missing document ($id)';
+    return 'ドキュメントが見つかりません ($id)';
   }
 
   @override
   String caseCourseLessonComplete(int number) {
-    return 'Lesson $number complete';
+    return 'レッスン $number 完了';
   }
 
   @override
-  String get caseFamilyKindParent => 'is a parent of';
+  String get caseFamilyKindParent => '親';
 
   @override
-  String get caseFamilyKindChild => 'is a child of';
+  String get caseFamilyKindChild => '子';
 
   @override
-  String get caseFamilyKindPartner => 'is the partner of';
+  String get caseFamilyKindPartner => 'パートナー';
 
   @override
-  String get caseFamilyKindSibling => 'is a sibling of';
+  String get caseFamilyKindSibling => '兄弟姉妹';
 
   @override
-  String get caseFamilyAddRelationship => 'Add relationship';
+  String get caseFamilyAddRelationship => '関係を追加';
 
   @override
-  String get caseFamilyAdd => 'Add';
+  String get caseFamilyAdd => '追加';
 
   @override
-  String get caseFamilyOpenChart => 'Open chart';
+  String get caseFamilyOpenChart => 'チャートを開く';
 
   @override
   String caseFamilyRemoveLink(String relation) {
-    return 'Remove: $relation';
+    return '削除: $relation';
   }
 
   @override
   String caseFamilyNamesJoin(String first, String second) {
-    return '$first and $second';
+    return '$first と $second';
   }
 
   @override
   String caseFamilyGeneration(int number) {
-    return 'generation $number';
+    return '第 $number 世代';
   }
 
   @override
   String caseFamilyChildOf(String names) {
-    return 'child of $names';
+    return '$names の子';
   }
 
   @override
   String caseFamilyPartnerOf(String names) {
-    return 'partner of $names';
+    return '$names のパートナー';
   }
 
   @override
   String caseFamilyParentOf(String names) {
-    return 'parent of $names';
+    return '$names の親';
   }
 
   @override
   String get caseFamilyEmptyHint =>
-      'Link this case\'s charts as parents, partners and siblings to see the family tree and what repeats down the generations.';
+      'このケースのチャートを親、パートナー、兄弟姉妹としてリンクし、家系図と世代を超えて繰り返されるパターンを確認してください。';
 
   @override
-  String get caseFamilyTapHint =>
-      'Tap a person to open their chart or change their links.';
+  String get caseFamilyTapHint => '人物をタップしてチャートを開くか、リンクを変更してください。';
 
   @override
-  String get caseFamilyPatternsHeading => 'Patterns down the generations';
+  String get caseFamilyPatternsHeading => '世代を超えるパターン';
 
   @override
   String caseFamilyPatternFallback(String body, String sign) {
-    return '$body in $sign';
+    return '$sign の $body';
   }
 
   @override
-  String get chartTwilightTitle => 'TWILIGHT CHART';
+  String get chartTwilightTitle => 'トワイライトチャート';
 
   @override
   String chartTwilightSunAbove(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° above the horizon, $when ($phase).';
+    return 'トワイライトチャート: 太陽は地平線より $deg° 上、$when ($phase)。';
   }
 
   @override
   String chartTwilightSunBelow(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° below the horizon, $when ($phase).';
+    return 'トワイライトチャート: 太陽は地平線より $deg° 下、$when ($phase)。';
   }
 
   @override
-  String get chartTwilightAtSunrise => 'at sunrise';
+  String get chartTwilightAtSunrise => '日の出時';
 
   @override
-  String get chartTwilightAtSunset => 'at sunset';
+  String get chartTwilightAtSunset => '日の入り時';
 
   @override
   String chartTwilightBeforeSunrise(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunrise',
-      one: '1 minute before sunrise',
+      other: '$count 分前日の出',
+      one: '日の出 1 分前',
     );
     return '$_temp0';
   }
@@ -927,8 +926,8 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunrise',
-      one: '1 minute after sunrise',
+      other: '$count分後の日の出',
+      one: '日の出後1分',
     );
     return '$_temp0';
   }
@@ -938,8 +937,8 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunset',
-      one: '1 minute before sunset',
+      other: '$count分前の日没',
+      one: '日没前1分',
     );
     return '$_temp0';
   }
@@ -949,95 +948,94 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunset',
-      one: '1 minute after sunset',
+      other: '$count分後の日没',
+      one: '日没後1分',
     );
     return '$_temp0';
   }
 
   @override
-  String get chartTwilightPhaseCivil => 'civil twilight';
+  String get chartTwilightPhaseCivil => '市民薄明';
 
   @override
-  String get chartTwilightPhaseNautical => 'nautical twilight';
+  String get chartTwilightPhaseNautical => '海事薄明';
 
   @override
-  String get chartTwilightPhaseAstronomical => 'astronomical twilight';
+  String get chartTwilightPhaseAstronomical => '天文薄明';
 
   @override
-  String get chartTwilightByAltitudeDay => 'By altitude this is a day chart';
+  String get chartTwilightByAltitudeDay => '高度により昼のチャートです';
 
   @override
-  String get chartTwilightByAltitudeNight =>
-      'By altitude this is a night chart';
+  String get chartTwilightByAltitudeNight => '高度により夜のチャートです';
 
   @override
   String get chartTwilightAmbiguousTail =>
-      ', but authors disagree this close to the horizon: compare the lots both ways.';
+      '、ただし地平線付近では著者の見解が分かれます：両方のロットを比較してください。';
 
   @override
   String chartTwilightSunriseSunset(String sunrise, String sunset) {
-    return 'Sunrise $sunrise · Sunset $sunset';
+    return '日の出 $sunrise · 日没 $sunset';
   }
 
   @override
-  String get chartTwilightDawn => 'Dawn';
+  String get chartTwilightDawn => '夜明け';
 
   @override
-  String get chartTwilightDusk => 'Dusk';
+  String get chartTwilightDusk => '黄昏';
 
   @override
-  String get chartTwilightLot => 'Lot';
+  String get chartTwilightLot => 'ロット';
 
   @override
-  String get chartTwilightAsDayChart => 'As a day chart';
+  String get chartTwilightAsDayChart => '昼のチャートとして';
 
   @override
-  String get chartTwilightAsNightChart => 'As a night chart';
+  String get chartTwilightAsNightChart => '夜のチャートとして';
 
   @override
-  String get featSkyKindStations => 'Stations';
+  String get featSkyKindStations => '留点';
 
   @override
-  String get featSkyKindIngresses => 'Ingresses';
+  String get featSkyKindIngresses => '宮入り';
 
   @override
-  String get featSkyKindLunations => 'New & full Moons';
+  String get featSkyKindLunations => '新月・満月';
 
   @override
-  String get featSkyKindMoonIngress => 'Moon sign changes';
+  String get featSkyKindMoonIngress => '月の星座移動';
 
   @override
-  String get featSkyPhaseNew => 'New Moon phase';
+  String get featSkyPhaseNew => '新月';
 
   @override
-  String get featSkyPhaseWaxingCrescent => 'waxing crescent Moon';
+  String get featSkyPhaseWaxingCrescent => '三日月';
 
   @override
-  String get featSkyPhaseFirstQuarter => 'first quarter Moon';
+  String get featSkyPhaseFirstQuarter => '上弦の月';
 
   @override
-  String get featSkyPhaseWaxingGibbous => 'waxing gibbous Moon';
+  String get featSkyPhaseWaxingGibbous => '十三夜の月';
 
   @override
-  String get featSkyPhaseFull => 'Full Moon phase';
+  String get featSkyPhaseFull => '満月';
 
   @override
-  String get featSkyPhaseWaningGibbous => 'waning gibbous Moon';
+  String get featSkyPhaseWaningGibbous => '寝待月';
 
   @override
-  String get featSkyPhaseLastQuarter => 'last quarter Moon';
+  String get featSkyPhaseLastQuarter => '下弦の月';
 
   @override
-  String get featSkyPhaseWaningCrescent => 'waning crescent Moon';
+  String get featSkyPhaseWaningCrescent => '明け方の月';
 
   @override
   String featSkyJournalEntry(Object entry) {
-    return 'journal entry $entry';
+    return 'ジャーナルエントリ $entry';
   }
 
   @override
-  String get featSkyNoEventsShort => 'no events';
+  String get featSkyNoEventsShort => 'イベントなし';
 
   @override
   String featSkyDayLabel(Object date, Object events, Object phase) {
@@ -1046,269 +1044,267 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String featSkyExportedSnack(int count, String month) {
-    return 'Copied $count events for $month as an .ics calendar';
+    return '$count件のイベントを$monthの.icsカレンダーとしてコピーしました';
   }
 
   @override
   String featSkyExportedSavedSuffix(Object path) {
-    return ' and saved to $path — open it to add them to your calendar app';
+    return '、$pathに保存しました — 開いてカレンダーアプリに追加してください';
   }
 
   @override
-  String get featSkyTitle => 'Sky Calendar';
+  String get featSkyTitle => 'スカイカレンダー';
 
   @override
-  String get featSkyShowGrid => 'Show month grid';
+  String get featSkyShowGrid => '月間グリッドを表示';
 
   @override
-  String get featSkyShowAgenda => 'Show agenda list';
+  String get featSkyShowAgenda => 'アジェンダリストを表示';
 
   @override
-  String get featSkyExportTooltip => 'Export .ics (copies to clipboard)';
+  String get featSkyExportTooltip => '.icsを書き出し（クリップボードにコピー）';
 
   @override
-  String get featSkyLoading => 'Loading sky events';
+  String get featSkyLoading => 'スカイイベントを読み込み中';
 
   @override
-  String get featPreviousMonth => 'Previous month';
+  String get featPreviousMonth => '前月';
 
   @override
-  String get featNextMonth => 'Next month';
+  String get featNextMonth => '来月';
 
   @override
-  String get featToday => 'Today';
+  String get featToday => '今日';
 
   @override
-  String get featSkyNoEventsDay => 'No events this day.';
+  String get featSkyNoEventsDay => '本日のイベントはありません';
 
   @override
-  String get featSkyNoEventsMonth => 'No events this month.';
+  String get featSkyNoEventsMonth => '今月のイベントはありません';
 
   @override
-  String get featSkyCaseFallback => 'Case';
+  String get featSkyCaseFallback => 'ケース';
 
   @override
   String get featSkyDayPattern => 'EEEE d MMMM y';
 
   @override
-  String get setKeysTitle => 'Keyboard Shortcuts';
+  String get setKeysTitle => 'キーボードショートカット';
 
   @override
-  String get setKeysExportTooltip => 'Export shortcuts';
+  String get setKeysExportTooltip => 'ショートカットを書き出す';
 
   @override
-  String get setKeysImportTooltip => 'Import shortcuts';
+  String get setKeysImportTooltip => 'ショートカットを読み込む';
 
   @override
-  String get setMoreTooltip => 'More';
+  String get setMoreTooltip => 'その他';
 
   @override
-  String get setKeysResetAllDone => 'All shortcuts reset to their defaults.';
+  String get setKeysResetAllDone => 'すべてのショートカットをデフォルトにリセットしました';
 
   @override
-  String get setKeysResetAll => 'Reset all to defaults';
+  String get setKeysResetAll => 'すべてをデフォルトにリセット';
 
   @override
-  String get setKeysChartGroupPrefix => 'Chart · ';
+  String get setKeysChartGroupPrefix => 'チャート · ';
 
   @override
   String get setKeysIntro =>
-      '\"Mod\" is ⌘ on a Mac and Ctrl elsewhere. Chart shortcuts work while a chart is open; plain keys pause while you type in a text field.';
+      '「Mod」はMacでは⌘、それ以外ではCtrlです。チャートショートカットはチャートを開いている間機能します。テキストフィールドに入力中は通常キーは一時停止します。';
 
   @override
-  String get setKeysExportedShared =>
-      'Shortcuts exported, and copied to the clipboard.';
+  String get setKeysExportedShared => 'ショートカットを書き出し、クリップボードにコピーしました';
 
   @override
-  String get setKeysExportedClipboard =>
-      'Shortcuts copied to the clipboard as JSON.';
+  String get setKeysExportedClipboard => 'ショートカットをJSON形式でクリップボードにコピーしました';
 
   @override
-  String get setKeysFromFile => 'From a file';
+  String get setKeysFromFile => 'ファイルから';
 
   @override
-  String get setKeysFromClipboard => 'From the clipboard';
+  String get setKeysFromClipboard => 'クリップボードから';
 
   @override
-  String get setKeysImported => 'Shortcuts imported.';
+  String get setKeysImported => 'ショートカットを読み込みました';
 
   @override
-  String get setKeysNoShortcut => 'no shortcut';
+  String get setKeysNoShortcut => 'ショートカットなし';
 
   @override
-  String get setKeysOrSeparator => ', or ';
+  String get setKeysOrSeparator => '、または ';
 
   @override
   String setKeysRemoveTooltip(String key) {
-    return 'Remove $key';
+    return '$keyを削除';
   }
 
   @override
   String setKeysAddTooltip(String action) {
-    return 'Add a shortcut for $action';
+    return '$actionにショートカットを追加';
   }
 
   @override
   String setKeysResetActionTooltip(String action) {
-    return 'Reset $action to default';
+    return '$actionをデフォルトにリセット';
   }
 
   @override
-  String get setKeysInUseTitle => 'Already in use';
+  String get setKeysInUseTitle => 'すでに使用中';
 
   @override
   String setKeysInUseBody(String key, String actions) {
-    return '$key is used by $actions. Use it here too?';
+    return '$keyは$actionsで使用されています。こちらでも使用しますか？';
   }
 
   @override
-  String get setKeysUseIt => 'Use it';
+  String get setKeysUseIt => '使用する';
 
   @override
   String setKeysAdded(String action, String key) {
-    return '$action: $key added.';
+    return '$action: $keyを追加しました。';
   }
 
   @override
   String setKeysRecordTitle(String action) {
-    return 'New shortcut for $action';
+    return '$actionの新しいショートカット';
   }
 
   @override
-  String get setKeysPressNow => 'Press the keys now.';
+  String get setKeysPressNow => 'キーを押してください。';
 
   @override
-  String get shellMomentSavingAs => 'Saving this moment as';
+  String get shellMomentSavingAs => 'この瞬間を保存中';
 
   @override
-  String get shellMomentSaveAsQuestion => 'Save this moment as?';
+  String get shellMomentSaveAsQuestion => 'この瞬間を保存しますか？';
 
   @override
-  String get shellTabNewTab => 'New Tab';
+  String get shellTabNewTab => '新規タブ';
 
   @override
-  String get shellTabChart => 'Chart';
+  String get shellTabChart => 'チャート';
 
   @override
-  String get shellTabCase => 'Case';
+  String get shellTabCase => 'ケース';
 
   @override
-  String get shellTabPlanetarium => 'Planetarium';
+  String get shellTabPlanetarium => 'プラネタリウム';
 
   @override
-  String get shellTabTimeline => 'Timeline';
+  String get shellTabTimeline => 'タイムライン';
 
   @override
-  String get shellTabPatternSearch => 'Pattern Search';
+  String get shellTabPatternSearch => 'パターン検索';
 
   @override
-  String get shellTabSiderealLab => 'Sidereal Lab';
+  String get shellTabSiderealLab => '恒星暦ラボ';
 
   @override
-  String get shellTabMassImport => 'Mass Import';
+  String get shellTabMassImport => '一括インポート';
 
   @override
-  String get shellTabYearEphemeris => 'Year Ephemeris';
+  String get shellTabYearEphemeris => '年表';
 
   @override
-  String get shellTabZodiacalReleasing => 'Zodiacal Releasing';
+  String get shellTabZodiacalReleasing => 'ゾディアカルリリース';
 
   @override
-  String get shellTabAstrocartography => 'Astrocartography';
+  String get shellTabAstrocartography => 'アストロカートグラフィー';
 
   @override
-  String get shellTabLunations => 'Lunations';
+  String get shellTabLunations => 'ルネーション';
 
   @override
-  String get shellTabSkyCalendar => 'Sky Calendar';
+  String get shellTabSkyCalendar => 'スカイカレンダー';
 
   @override
-  String get shellTabAppearance => 'Appearance';
+  String get shellTabAppearance => '外観';
 
   @override
-  String get shellTabChartDefaults => 'Chart Defaults';
+  String get shellTabChartDefaults => 'チャート設定';
 
   @override
-  String get shellTabBackupSync => 'Backup & Sync';
+  String get shellTabBackupSync => 'バックアップと同期';
 
   @override
   String casePresenterSlideLabel(int number, int total, String heading) {
-    return 'Slide $number of $total: $heading';
+    return 'スライド $number / $total: $heading';
   }
 
   @override
-  String get casePresenterScreenBlanked => 'Screen blanked';
+  String get casePresenterScreenBlanked => '画面を消灯しました';
 
   @override
-  String get casePresenterBlankedLabel => 'Screen blanked. Press F to return.';
+  String get casePresenterBlankedLabel => '画面を消灯しました。Fキーで戻ります。';
 
   @override
-  String get casePresenterEmpty => 'This document is empty';
+  String get casePresenterEmpty => 'このドキュメントは空です';
 
   @override
   String casePresenterElapsed(String clock) {
-    return 'Elapsed $clock';
+    return '経過時間 $clock';
   }
 
   @override
-  String get casePresenterSpeakerNotes => 'Speaker notes';
+  String get casePresenterSpeakerNotes => 'スピーカーノート';
 
   @override
-  String get casePresenterNoNotes => 'None';
+  String get casePresenterNoNotes => 'なし';
 
   @override
-  String get casePresenterLastSlide => 'Last slide';
+  String get casePresenterLastSlide => '最後のスライド';
 
   @override
   String casePresenterNextSlide(String heading) {
-    return 'Next: $heading';
+    return '次: $heading';
   }
 
   @override
-  String get casePresenterExitTooltip => 'Exit presenter (Esc)';
+  String get casePresenterExitTooltip => 'プレゼンターを終了 (Esc)';
 
   @override
-  String get casePresenterPrevTooltip => 'Previous slide (Left arrow)';
+  String get casePresenterPrevTooltip => '前のスライド (左矢印)';
 
   @override
-  String get casePresenterNextTooltip => 'Next slide (Right arrow)';
+  String get casePresenterNextTooltip => '次のスライド (右矢印)';
 
   @override
-  String get casePresenterShowTooltip => 'Show slide (F)';
+  String get casePresenterShowTooltip => 'スライドを表示 (F)';
 
   @override
-  String get casePresenterBlankTooltip => 'Blank screen (F)';
+  String get casePresenterBlankTooltip => '画面を消灯 (F)';
 
   @override
-  String get chartContextPickerTitle => 'Select Saved Vault Chart';
+  String get chartContextPickerTitle => '保存済みのボルトチャートを選択';
 
   @override
   String get chartContextPickerEmpty =>
-      'No saved charts in Vault yet. Try Live Sky Now or create a New Case.';
+      'ボルトに保存済みのチャートはありません。ライブスカイまたは新規ケースをお試しください。';
 
   @override
-  String get chartContextCustomTitle => 'Custom Date, Time & City';
+  String get chartContextCustomTitle => 'カスタム日付、時刻、都市';
 
   @override
-  String get chartContextMomentLabel => 'Chart / Moment Label';
+  String get chartContextMomentLabel => 'チャート / モーメントラベル';
 
   @override
-  String get chartContextCitySearchLabel => 'Search Offline City (GeoNames)';
+  String get chartContextCitySearchLabel => 'オフライン都市検索 (GeoNames)';
 
   @override
-  String get chartContextCitySearchHint => 'e.g. Varanasi, Athens, New York';
+  String get chartContextCitySearchHint => '例: Varanasi, Athens, New York';
 
   @override
-  String get chartContextSearchCitiesTooltip => 'Search cities';
+  String get chartContextSearchCitiesTooltip => '都市を検索';
 
   @override
-  String get chartContextLatLabel => 'Lat (°)';
+  String get chartContextLatLabel => '緯度 (°)';
 
   @override
-  String get chartContextLonLabel => 'Lon (°)';
+  String get chartContextLonLabel => '経度 (°)';
 
   @override
-  String get chartContextApply => 'Apply Context';
+  String get chartContextApply => 'コンテキストを適用';
 
   @override
   String get chartContextBadgeVault => 'VAULT';
@@ -1326,75 +1322,71 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chartContextBadgeChart => 'CHART';
 
   @override
-  String get setLinkNewTokenTitle => 'New access token';
+  String get setLinkNewTokenTitle => '新しいアクセストークン';
 
   @override
-  String get setLinkTokenNameLabel => 'Name';
+  String get setLinkTokenNameLabel => '名前';
 
   @override
-  String get setLinkTokenNameHint => 'e.g. Bitcoin script';
+  String get setLinkTokenNameHint => '例: Bitcoin script';
 
   @override
-  String get setLinkCreate => 'Create';
+  String get setLinkCreate => '作成';
 
   @override
-  String get setLinkTokenCreatedAnnounce =>
-      'Token created and copied. It will not be shown again.';
+  String get setLinkTokenCreatedAnnounce => 'トークンを作成しコピーしました。再表示はされません。';
 
   @override
-  String get setLinkCopyTokenTitle => 'Copy your token now';
+  String get setLinkCopyTokenTitle => 'トークンをコピー';
 
   @override
   String get setLinkCopyTokenBody =>
-      'It is on your clipboard. PARABOLA keeps only a fingerprint of it, so it cannot show it again.';
+      'クリップボードにコピーされました。PARABOLAは指紋のみを保持するため、再表示はできません。';
 
   @override
   String get setLinkHeaderLocalApi => 'LOCAL API';
 
   @override
-  String get setLinkEnabledTitle =>
-      'Let scripts and apps on this device connect';
+  String get setLinkEnabledTitle => 'このデバイス上のスクリプトやアプリの接続を許可';
 
   @override
   String setLinkEnabledOn(String port) {
-    return 'On at http://127.0.0.1:$port. Nothing outside this device can reach it.';
+    return 'http://127.0.0.1:$port でオン。このデバイス外からはアクセスできません。';
   }
 
   @override
-  String get setLinkEnabledOff =>
-      'Off. PARABOLA never connects out; scripts you run send data in.';
+  String get setLinkEnabledOff => 'オフ。PARABOLAは外部に接続しません。実行するスクリプトがデータを送信します。';
 
   @override
   String get setLinkHeaderTokens => 'ACCESS TOKENS';
 
   @override
   String setLinkTokenScopes(String scopes) {
-    return 'Can: $scopes';
+    return '許可: $scopes';
   }
 
   @override
   String setLinkRevokeTooltip(String name) {
-    return 'Revoke $name';
+    return '$name を失効';
   }
 
   @override
   String setLinkRevokedAnnounce(String name) {
-    return 'Revoked $name.';
+    return '$name を失効しました。';
   }
 
   @override
-  String get setLinkNewToken => 'New token';
+  String get setLinkNewToken => '新規トークン';
 
   @override
-  String get setLinkNewTokenSubtitle =>
-      'One per script or app, with only what it needs';
+  String get setLinkNewTokenSubtitle => 'スクリプトまたはアプリごとに1つ、必要な権限のみを付与';
 
   @override
   String get setLinkHeaderRules => 'RULES';
 
   @override
   String setLinkDeleteRuleTooltip(String name) {
-    return 'Delete rule $name';
+    return 'ルール $name を削除';
   }
 
   @override
@@ -1402,584 +1394,577 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String setLinkSeriesPoints(int count) {
-    return '$count points';
+    return '$count ポイント';
   }
 
   @override
   String setDeleteNamedTooltip(String name) {
-    return 'Delete $name';
+    return '$name を削除';
   }
 
   @override
   String get setLinkHeaderAlerts => 'RECENT ALERTS';
 
   @override
-  String get setLinkTryIt => 'Try it';
+  String get setLinkTryIt => '試す';
 
   @override
-  String get setLinkCopyExample => 'Copy example';
+  String get setLinkCopyExample => '例をコピー';
 
   @override
-  String get setLinkExampleCopied => 'Example copied.';
+  String get setLinkExampleCopied => '例をコピーしました。';
 
   @override
   String get setLinkReference =>
       'Full reference: docs/LINK_API.md. A Bitcoin example that relates prices to transits to its genesis chart is in examples/link/.';
 
   @override
-  String get caseDocUntitled => 'Untitled Document';
+  String get caseDocUntitled => '無題のドキュメント';
 
   @override
-  String get caseDocHtmlCopied => 'HTML copied to the clipboard';
+  String get caseDocHtmlCopied => 'HTMLをクリップボードにコピーしました';
 
   @override
   String caseDocHtmlCopiedSaved(String path) {
-    return 'HTML copied and saved to $path';
+    return 'HTMLをコピーし、$path に保存しました';
   }
 
   @override
-  String get caseDocInsertChart => 'Insert chart';
+  String get caseDocInsertChart => 'チャートを挿入';
 
   @override
-  String get caseDocInsertSheet => 'Insert sheet';
+  String get caseDocInsertSheet => 'シートを挿入';
 
   @override
-  String get caseDocInsertDoc => 'Insert doc';
+  String get caseDocInsertDoc => 'ドキュメントを挿入';
 
   @override
-  String get caseDocSaveFailed => 'Could not save the document';
+  String get caseDocSaveFailed => 'ドキュメントを保存できませんでした';
 
   @override
-  String get caseDocSaved => 'Document saved';
+  String get caseDocSaved => 'ドキュメントを保存しました';
 
   @override
   String get caseDocBodyHint =>
-      '# Heading\n\nWrite here. **bold**, *italic*, - lists, > quotes.\nInsert a chart or sheet from the toolbar to embed it.';
+      '# 見出し\n\nここに記入してください。**太字**、*斜体*、- リスト、> 引用。\nツールバーからチャートまたはシートを挿入して埋め込むことができます。';
 
   @override
-  String get caseDocDiscardTitle => 'Discard unsaved changes?';
+  String get caseDocDiscardTitle => '保存されていない変更を破棄しますか？';
 
   @override
-  String get caseDocKeepEditing => 'Keep editing';
+  String get caseDocKeepEditing => '編集を続ける';
 
   @override
-  String get caseDocDiscard => 'Discard';
+  String get caseDocDiscard => '破棄';
 
   @override
-  String get caseDocTitleHint => 'Document title';
+  String get caseDocTitleHint => 'ドキュメントタイトル';
 
   @override
-  String get caseDocUnpinTooltip => 'Unpin from top';
+  String get caseDocUnpinTooltip => 'トップからピンを外す';
 
   @override
-  String get caseDocPinTooltip => 'Pin to top';
+  String get caseDocPinTooltip => 'トップにピン留め';
 
   @override
-  String get caseDocPreviewTooltip => 'Preview';
+  String get caseDocPreviewTooltip => 'プレビュー';
 
   @override
-  String get caseDocCopyMarkdownTooltip => 'Copy as Markdown';
+  String get caseDocCopyMarkdownTooltip => 'Markdownとしてコピー';
 
   @override
-  String get caseDocCopiedMarkdown => 'Copied as Markdown';
+  String get caseDocCopiedMarkdown => 'Markdownとしてコピーしました';
 
   @override
-  String get caseDocPresentTooltip => 'Present';
+  String get caseDocPresentTooltip => '表示';
 
   @override
-  String get caseDocCourseTooltip => 'Course view';
+  String get caseDocCourseTooltip => 'コース表示';
 
   @override
-  String get caseDocExportHtmlTooltip => 'Export HTML';
+  String get caseDocExportHtmlTooltip => 'HTML書き出し';
 
   @override
-  String get caseDocToolHeading => 'Heading';
+  String get caseDocToolHeading => '見出し';
 
   @override
-  String get caseDocToolBold => 'Bold';
+  String get caseDocToolBold => '太字';
 
   @override
-  String get caseDocToolItalic => 'Italic';
+  String get caseDocToolItalic => '斜体';
 
   @override
-  String get caseDocToolBulleted => 'Bulleted list';
+  String get caseDocToolBulleted => '箇条書き';
 
   @override
-  String get caseDocToolNumbered => 'Numbered list';
+  String get caseDocToolNumbered => '番号付きリスト';
 
   @override
-  String get caseDocToolQuote => 'Quote';
+  String get caseDocToolQuote => '引用';
 
   @override
-  String get caseDocToolDivider => 'Divider';
+  String get caseDocToolDivider => '区切り線';
 
   @override
-  String get caseDocChartButton => 'Chart';
+  String get caseDocChartButton => 'チャート';
 
   @override
-  String get caseDocSheetButton => 'Sheet';
+  String get caseDocSheetButton => 'シート';
 
   @override
-  String get caseDocInsertLesson => 'Insert lesson';
+  String get caseDocInsertLesson => 'レッスン挿入';
 
   @override
-  String get caseDocUntitledShort => 'Untitled';
+  String get caseDocUntitledShort => '無題';
 
   @override
   String caseDocWordCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count words',
+      other: '$count 単語',
     );
     return '$_temp0';
   }
 
   @override
   String caseDocWordCountUnsaved(String words) {
-    return '$words · unsaved';
+    return '$words · 未保存';
   }
 
   @override
   String caseDocMissingChart(String id) {
-    return 'Missing chart ($id)';
+    return 'チャートがありません ($id)';
   }
 
   @override
   String caseDocChartSemantics(String label, String when, String facts) {
-    return 'Chart: $label. $when. $facts';
+    return 'チャート: $label。$when。$facts';
   }
 
   @override
-  String get caseDocLesson => 'Lesson';
+  String get caseDocLesson => 'レッスン';
 
   @override
   String caseDocMissingSheet(String id) {
-    return 'Missing sheet ($id)';
+    return 'シートがありません ($id)';
   }
 
   @override
   String caseDocMoreRows(int count) {
-    return '… $count more rows in the sheet';
+    return '… $count 行追加';
   }
 
   @override
-  String get toolKbRemoveFactoidTooltip => 'Remove Contributed Factoid';
+  String get toolKbRemoveFactoidTooltip => '寄稿事項を削除';
 
   @override
   String toolKbPublicDomainPlateCredit(Object credit) {
-    return 'Public Domain Plate • $credit';
+    return 'パブリックドメインプレート • $credit';
   }
 
   @override
-  String get toolKbCloseFullscreenTooltip => 'Close Fullscreen';
+  String get toolKbCloseFullscreenTooltip => 'フルスクリーンを閉じる';
 
   @override
-  String get toolKbNasaImagery => 'NASA Imagery';
+  String get toolKbNasaImagery => 'NASA画像';
 
   @override
-  String get toolKbPublicDomainPlate => 'Public Domain Plate';
+  String get toolKbPublicDomainPlate => 'パブリックドメインプレート';
 
   @override
   String toolKbNasaPhotoSemantics(Object title, Object id) {
-    return 'NASA Public Domain photography: $title ($id)';
+    return 'NASAパブリックドメイン写真: $title ($id)';
   }
 
   @override
   String toolKbIllustrationSemantics(Object title, Object id) {
-    return 'Public Domain illustration: $title ($id)';
+    return 'パブリックドメインイラスト: $title ($id)';
   }
 
   @override
-  String get toolKbArchive => 'Archive';
+  String get toolKbArchive => 'アーカイブ';
 
   @override
-  String get toolKbNasaPublicDomain => 'NASA Public Domain';
+  String get toolKbNasaPublicDomain => 'NASAパブリックドメイン';
 
   @override
-  String get toolKbEditEntryTooltip => 'Edit Entry';
+  String get toolKbEditEntryTooltip => 'エントリを編集';
 
   @override
-  String get toolKbDeleteEntryTooltip => 'Delete Entry';
+  String get toolKbDeleteEntryTooltip => 'エントリを削除';
 
   @override
-  String get toolKbDeleteEntryTitle => 'Delete Knowledgebase Entry?';
+  String get toolKbDeleteEntryTitle => 'ナレッジベースエントリを削除しますか？';
 
   @override
   String toolKbDeleteEntryMessage(Object title) {
-    return 'Delete \"$title\" from your personal Knowledgebase?';
+    return '「$title」を個人のナレッジベースから削除しますか？';
   }
 
   @override
   String toolKbDeletedEntry(Object title) {
-    return 'Deleted \"$title\"';
+    return '「$title」を削除しました';
   }
 
   @override
-  String get toolKbNasaPortal => 'NASA Portal';
+  String get toolKbNasaPortal => 'NASAポータル';
 
   @override
-  String get toolKbSourcePlate => 'Source Plate';
+  String get toolKbSourcePlate => 'ソースプレート';
 
   @override
-  String get toolKbMyContribution => 'MY CONTRIBUTION';
+  String get toolKbMyContribution => 'マイコントリビューション';
 
   @override
   String toolKbAgeLabel(Object age) {
-    return 'Age $age';
+    return '年齢 $age';
   }
 
   @override
-  String get toolKbBirthZero => 'Birth (0)';
+  String get toolKbBirthZero => '誕生 (0)';
 
   @override
-  String get toolKbEntryNotesHeading => 'ENTRY NOTES & CONTENT';
+  String get toolKbEntryNotesHeading => 'エントリーノートとコンテンツ';
 
   @override
-  String get toolKbPracticalNotesHeading => 'PRACTICAL / STUDY NOTES';
+  String get toolKbPracticalNotesHeading => '実践／学習ノート';
 
   @override
-  String get toolKbChartApplicationHeading => 'CHART APPLICATION & STUDY NOTES';
+  String get toolKbChartApplicationHeading => 'チャート応用と学習ノート';
 
   @override
-  String get toolKbAllLenses => 'All Lenses';
+  String get toolKbAllLenses => 'すべてのレンズ';
 
   @override
   String get toolKbNoFactoids =>
-      'No tradition factoids yet. Tap \"Add Factoid\" to contribute one under any tradition lens.';
+      '伝統のファクトイドはまだありません。「ファクトイドを追加」をタップし、任意の伝統レンズの下に投稿してください。';
 
   @override
   String toolKbFactoidsHidden(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count factoid(s) hidden by active tradition lenses.',
+      other: '$count 件のファクトイドがアクティブな伝統レンズによって非表示になっています。',
     );
     return '$_temp0';
   }
 
   @override
-  String get toolKbRunPatternButton => 'RUN THIS PATTERN ACROSS ALL OF TIME';
+  String get toolKbRunPatternButton => 'このパターンを全時間に適用';
 
   @override
-  String get toolKbRelatedHeading => 'RELATED KNOWLEDGEBASE ENTRIES';
+  String get toolKbRelatedHeading => '関連ナレッジベースエントリ';
 
   @override
-  String get toolKbSourcesHeading => 'SOURCES & ATTRIBUTION';
+  String get toolKbSourcesHeading => 'ソースと帰属';
 
   @override
   String toolKbEnterRange(Object min, Object max) {
-    return 'Enter $min–$max';
+    return '$min–$maxを入力';
   }
 
   @override
   String toolKbJumpToAgeHint(Object max) {
-    return 'Jump to Age (0–$max)';
+    return '年齢にジャンプ（0–$max）';
   }
 
   @override
-  String get toolKbAllSigns360 => 'All Signs (360)';
+  String get toolKbAllSigns360 => '全サイン（360）';
 
   @override
   String toolKbSabianDegreeHint(Object sign) {
-    return 'Degree 1–30 in $sign';
+    return '$signの度数 1–30';
   }
 
   @override
-  String get toolKbAboutSabian => 'About Sabian Symbols';
+  String get toolKbAboutSabian => 'サビアンシンボルについて';
 
   @override
-  String get toolKbNoEntriesMatch =>
-      'No entries match the current tradition lenses or filters.';
+  String get toolKbNoEntriesMatch => '現在の伝統レンズまたはフィルターに一致するエントリはありません。';
 
   @override
-  String get toolKbActivateAllLenses => 'Activate All Lenses';
+  String get toolKbActivateAllLenses => 'すべてのレンズを有効化';
 
   @override
-  String get toolKbAddCustomEntry => 'Add Custom Entry';
+  String get toolKbAddCustomEntry => 'カスタムエントリを追加';
 
   @override
-  String get toolKbMyNote => 'MY NOTE';
+  String get toolKbMyNote => 'マイノート';
 
   @override
-  String get toolExperimentalBadge => 'EXPERIMENTAL';
+  String get toolExperimentalBadge => '実験的';
 
   @override
   String get toolExpHumanDesignBlurb =>
-      'An experimental lens adds Human Design readings next to the astrology. It is a separate system and is labelled as such.';
+      '実験的なレンズにより、占星術の隣にヒューマンデザインのリーディングが追加されます。別システムであり、その旨がラベル付けされています。';
 
   @override
-  String get toolExpHumanDesignTurnOn => 'Turn on the Human Design lens';
+  String get toolExpHumanDesignTurnOn => 'ヒューマンデザインレンズをオンにする';
 
   @override
-  String get toolExpHumanDesignTurnOff => 'Turn off the Human Design lens';
+  String get toolExpHumanDesignTurnOff => 'ヒューマンデザインレンズをオフにする';
 
   @override
-  String get toolExpHumanDesignOnMessage => 'The Human Design lens is on.';
+  String get toolExpHumanDesignOnMessage => 'ヒューマンデザインレンズはオンです。';
 
   @override
-  String get toolExpHumanDesignOffMessage => 'The Human Design lens is off.';
+  String get toolExpHumanDesignOffMessage => 'ヒューマンデザインレンズはオフです。';
 
   @override
   String get toolExpTarotBlurb =>
-      'An optional lens adds the Golden Dawn tarot correspondences: tables of the trumps, the 36 decan cards and the court cards, and the matching card on decan, sign and planet articles. Tarot is a separate system and is labelled as such.';
+      'オプションのレンズにより、ゴールデン・ドーンのタロット対応表が追加されます。大アルカナ、36のデカン・カード、コートカードの表、およびデカン、サイン、惑星の記事における対応カードです。タロットは別システムであり、その旨がラベル付けされています。';
 
   @override
-  String get toolExpTarotTurnOn => 'Turn on the Tarot lens';
+  String get toolExpTarotTurnOn => 'タロットレンズをオンにする';
 
   @override
-  String get toolExpTarotTurnOff => 'Turn off the Tarot lens';
+  String get toolExpTarotTurnOff => 'タロットレンズをオフにする';
 
   @override
-  String get toolExpTarotOnMessage => 'The Tarot lens is on.';
+  String get toolExpTarotOnMessage => 'タロットレンズはオンです。';
 
   @override
-  String get toolExpTarotOffMessage => 'The Tarot lens is off.';
+  String get toolExpTarotOffMessage => 'タロットレンズはオフです。';
 
   @override
-  String get chartTabsOpenNewTitle => 'Open New Chart Tab';
+  String get chartTabsOpenNewTitle => '新しいチャートタブを開く';
 
   @override
-  String get chartTabsCurrentSkyNow => 'Current Sky (Now)';
+  String get chartTabsCurrentSkyNow => '現在の空（今）';
 
   @override
-  String get chartTabsCurrentSkyCaseHint =>
-      'Opens unsaved transit/moment tab or save into case';
+  String get chartTabsCurrentSkyCaseHint => '未保存のトランジット／モーメントタブを開くか、ケースに保存';
 
   @override
-  String get chartTabsCurrentSkyScratchHint =>
-      'Opens in a new unsaved scratch tab';
+  String get chartTabsCurrentSkyScratchHint => '新しい未保存のスクラッチタブで開く';
 
   @override
-  String get chartTabsMassImport => 'Mass Import / Paste / AI Extract';
+  String get chartTabsMassImport => '一括インポート／貼り付け／AI抽出';
 
   @override
-  String get chartTabsMassImportHint =>
-      'Import from rival apps, URLs, or text into tabs';
+  String get chartTabsMassImportHint => ' rival アプリ、URL、またはテキストからタブにインポート';
 
   @override
-  String get chartTabsChartsInCase => 'CHARTS IN THIS CASE';
+  String get chartTabsChartsInCase => 'このケースのチャート';
 
   @override
   String chartTabsOpenTabsTitle(int count) {
-    return 'Open Chart Tabs ($count)';
+    return 'チャートタブを開く（$count）';
   }
 
   @override
   String chartTabsSavedIn(String caseTitle) {
-    return 'Saved in $caseTitle';
+    return '$caseTitleに保存済み';
   }
 
   @override
-  String get chartTabsCaseFallback => 'Case';
+  String get chartTabsCaseFallback => 'ケース';
 
   @override
-  String get chartTabsUnsavedTab => 'Unsaved chart tab';
+  String get chartTabsUnsavedTab => '未保存のチャートタブ';
 
   @override
-  String get chartTabsCloseTab => 'Close tab';
+  String get chartTabsCloseTab => 'タブを閉じる';
 
   @override
   String chartTabsCaseSubtitle(String caseTitle) {
-    return 'Case: $caseTitle';
+    return 'ケース: $caseTitle';
   }
 
   @override
-  String get chartTabsScratchWorkspace => 'Unsaved Scratch Workspace';
+  String get chartTabsScratchWorkspace => '未保存のスクラッチワークスペース';
 
   @override
-  String get chartTabsTitle => 'Chart Tabs';
+  String get chartTabsTitle => 'チャートタブ';
 
   @override
-  String get chartTabsMoveAttach => 'Move / Attach / Unattach';
+  String get chartTabsMoveAttach => '移動 / 添付 / 外す';
 
   @override
-  String get chartTabsSaveToCase => 'Save Chart to Case';
+  String get chartTabsSaveToCase => 'チャートをケースに保存';
 
   @override
   String chartTabsSwitchTooltip(int count) {
-    return 'Switch open chart tabs ($count)';
+    return '開いているチャートタブを切り替え ($count)';
   }
 
   @override
-  String get chartTabsOpenNewTooltip => 'Open new chart tab';
+  String get chartTabsOpenNewTooltip => '新しいチャートタブを開く';
 
   @override
-  String get chartTabsNoneOpen => 'No chart tabs open.';
+  String get chartTabsNoneOpen => '開いているチャートタブはありません。';
 
   @override
-  String get chartTabsOpenTab => 'Open Chart Tab';
+  String get chartTabsOpenTab => 'チャートタブを開く';
 
   @override
-  String get shellAssignTabGroupTitle => 'Assign Tab Group';
+  String get shellAssignTabGroupTitle => 'タブグループを割り当てる';
 
   @override
-  String get shellGroupNameLabel => 'Group Name (leave blank to clear)';
+  String get shellGroupNameLabel => 'グループ名（空欄で解除）';
 
   @override
-  String get shellGroupNameHint => 'e.g. Case Study, Transits, Synod';
+  String get shellGroupNameHint => '例: ケーススタディ, トランジット, シノッド';
 
   @override
-  String get shellClearGroup => 'Clear Group';
+  String get shellClearGroup => 'グループを解除';
 
   @override
-  String get shellApply => 'Apply';
+  String get shellApply => '適用';
 
   @override
-  String get shellBiwheelNeedsAnotherTab =>
-      'Open another chart tab first to compare in a Biwheel.';
+  String get shellBiwheelNeedsAnotherTab => 'バイホイールで比較するには、まず別のチャートタブを開いてください。';
 
   @override
   String shellCompareWith(String title) {
-    return 'Compare \"$title\" with...';
+    return '\"$title\" と比較...';
   }
 
   @override
-  String get shellDuplicateTab => 'Duplicate Tab';
+  String get shellDuplicateTab => 'タブを複製';
 
   @override
-  String get shellUnpinTab => 'Unpin Tab';
+  String get shellUnpinTab => 'タブのピンを外す';
 
   @override
-  String get shellPinTab => 'Pin Tab';
+  String get shellPinTab => 'タブをピン留め';
 
   @override
-  String get shellEditTabGroup => 'Assign / Edit Tab Group';
+  String get shellEditTabGroup => 'タブグループを割り当て / 編集';
 
   @override
-  String get shellUnlinkEpochSync => 'Unlink Epoch Time Sync';
+  String get shellUnlinkEpochSync => 'エポックタイム同期を解除';
 
   @override
-  String get shellLinkEpochSync => 'Link Epoch Time Across Panes';
+  String get shellLinkEpochSync => 'エポックタイムをペイン間で同期';
 
   @override
   String get shellLinkEpochSyncHint =>
-      'Scrubbing/winding one linked chart updates sibling linked charts';
+      'リンクされたチャートの1つをスクラブ/巻き戻すと、同期された兄弟チャートも更新されます';
 
   @override
-  String get shellOpenInSplitView => 'Open Alongside in Split View';
+  String get shellOpenInSplitView => '分割ビューで横に開く';
 
   @override
-  String get shellCompareInBiwheel => 'Compare in Biwheel...';
+  String get shellCompareInBiwheel => 'バイホイールで比較...';
 
   @override
-  String get shellPopOutWindow => 'Pop Out to New Desktop Window';
+  String get shellPopOutWindow => '新しいデスクトップウィンドウにポップアウト';
 
   @override
-  String get shellMoveTabLeft => 'Move Tab Left';
+  String get shellMoveTabLeft => 'タブを左に移動';
 
   @override
-  String get shellMoveTabRight => 'Move Tab Right';
+  String get shellMoveTabRight => 'タブを右に移動';
 
   @override
-  String get shellCloseTab => 'Close Tab';
+  String get shellCloseTab => 'タブを閉じる';
 
   @override
-  String get shellCloseOtherTabs => 'Close Other Unpinned Tabs';
+  String get shellCloseOtherTabs => 'ピン留めされていない他のタブを閉じる';
 
   @override
   String shellWorkspaceTabsCount(int count) {
-    return 'Workspace Tabs ($count)';
+    return 'ワークスペースタブ ($count)';
   }
 
   @override
-  String get shellTabOptions => 'Tab options';
+  String get shellTabOptions => 'タブオプション';
 
   @override
-  String get shellCloseTabTooltip => 'Close tab';
+  String get shellCloseTabTooltip => 'タブを閉じる';
 
   @override
-  String get shellRecentlyClosedHeading => 'RECENTLY CLOSED';
+  String get shellRecentlyClosedHeading => '最近閉じたタブ';
 
   @override
-  String get shellReopen => 'Reopen';
+  String get shellReopen => '再開';
 
   @override
-  String get shellToggleSplitView => 'Toggle Split View';
+  String get shellToggleSplitView => '分割ビューを切り替え';
 
   @override
   String shellAllTabsTooltip(int count) {
-    return 'All Tabs & Recently Closed ($count)';
+    return 'すべてのタブと最近閉じたタブ ($count)';
   }
 
   @override
-  String get shellOpenNewWindow => 'Open New Desktop Window';
+  String get shellOpenNewWindow => '新しいデスクトップウィンドウを開く';
 
   @override
-  String get shellNewWindow => 'New Window';
+  String get shellNewWindow => '新しいウィンドウ';
 
   @override
   String shellSplitBanner(String left, String right) {
-    return 'Split: $left  |  $right';
+    return '分割: $left  |  $right';
   }
 
   @override
-  String get shellBiwheel => 'Biwheel';
+  String get shellBiwheel => '二重円';
 
   @override
-  String get shellSyncPanesTooltip => 'Sync epoch winding across both panes';
+  String get shellSyncPanesTooltip => '両パネルでエポック巻き戻しを同期';
 
   @override
-  String get shellSwapPanes => 'Swap Left & Right Panes';
+  String get shellSwapPanes => '左右パネルを入れ替え';
 
   @override
-  String get shellExitSplitView => 'Exit Split View';
+  String get shellExitSplitView => '分割ビューを終了';
 
   @override
-  String get shellNewTabLiveSky => 'Live Sky Chart';
+  String get shellNewTabLiveSky => 'ライブスカイチャート';
 
   @override
-  String get shellNewTabLiveSkySub => 'Current UTC sky wheel & transits';
+  String get shellNewTabLiveSkySub => '現在のUTC天球円盤とトランジット';
 
   @override
-  String get shellNewTabCastChart => 'Cast New Chart';
+  String get shellNewTabCastChart => '新規チャート作成';
 
   @override
-  String get shellNewTabCastChartSub => 'Natal, event, horary or sparse date';
+  String get shellNewTabCastChartSub => 'ネイタル、イベント、ホラリー、または不確定日付';
 
   @override
-  String get shellNewTabCasesVault => 'Cases Vault';
+  String get shellNewTabCasesVault => 'ケースボルト';
 
   @override
-  String get shellNewTabCasesVaultSub => 'Browse all saved subjects & files';
+  String get shellNewTabCasesVaultSub => '保存済みの被験者とファイルをすべて閲覧';
 
   @override
-  String get shellNewTabPlanetarium => 'Live Planetarium';
+  String get shellNewTabPlanetarium => 'ライブプラネタリウム';
 
   @override
-  String get shellNewTabPlanetariumSub => 'Local horizon, alt/az & bodies';
+  String get shellNewTabPlanetariumSub => '地平線、高度方位、天体';
 
   @override
-  String get shellNewTabTimeline => 'Timeline Scrubber';
+  String get shellNewTabTimeline => 'タイムラインスクラブ';
 
   @override
-  String get shellNewTabTimelineSub => 'Peak ZR, transits & progressions';
+  String get shellNewTabTimelineSub => 'ピークZR、トランジット、プログレッション';
 
   @override
-  String get shellNewTabSkyCalendarSub =>
-      'Stations, ingresses & Moons by month; export .ics';
+  String get shellNewTabSkyCalendarSub => '停止点、入宮、月相を月別表示；.ics書き出し';
 
   @override
-  String get shellNewTabPatternsSub => 'Exact synods, stations & signatures';
+  String get shellNewTabPatternsSub => '正合、停止点、シグネチャー';
 
   @override
-  String get shellNewTabMassImportSub =>
-      'Import AAF, Astro.com, Solar Fire, URLs';
+  String get shellNewTabMassImportSub => 'AAF、Astro.com、Solar Fire、URLをインポート';
 
   @override
-  String get shellNewTabKbSub => 'Houses, dignities, profections & firdaria';
+  String get shellNewTabKbSub => 'ハウス、ディグニティ、プロフェクション、フィルダリア';
 
   @override
-  String get shellNewTabSiderealSub => 'Precession, ayanamsha & benchmarks';
+  String get shellNewTabSiderealSub => '歳差、アヤナムシャ、ベンチマーク';
 
   @override
   String get shellNewTabHeading => 'PARABOLA WORKSPACE • NEW TAB';
 
   @override
-  String get shellRecentlyClosedTabsHeading => 'RECENTLY CLOSED TABS';
+  String get shellRecentlyClosedTabsHeading => '最近閉じたタブ';
 
   @override
-  String get shellRecentCasesHeading => 'RECENT CASES';
+  String get shellRecentCasesHeading => '最近のケース';
 
   @override
   String shellRecentCaseSubtitle(String category, int count) {
@@ -1987,26 +1972,26 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get shellOpenCaseInNewWindow => 'Open Case in New Window';
+  String get shellOpenCaseInNewWindow => '新規ウィンドウでケースを開く';
 
   @override
-  String get featCirclesRingInner => 'Inner circle';
+  String get featCirclesRingInner => '内側の円';
 
   @override
-  String get featCirclesRingClose => 'Close';
+  String get featCirclesRingClose => '閉じる';
 
   @override
-  String get featCirclesRingWider => 'Wider';
+  String get featCirclesRingWider => '広げる';
 
   @override
-  String get featCirclesUnnamed => 'Unnamed';
+  String get featCirclesUnnamed => '無題';
 
   @override
-  String get featCirclesNobodyYetShort => 'nobody yet';
+  String get featCirclesNobodyYetShort => 'まだ誰もいません';
 
   @override
   String featCirclesRingSummary(Object ring, Object names) {
-    return '$ring: $names.';
+    return '$ring: $names。';
   }
 
   @override
@@ -2016,82 +2001,81 @@ class AppLocalizationsJa extends AppLocalizations {
     Object name,
     Object bodyB,
   ) {
-    return 'your $bodyA $aspect $name\'s $bodyB';
+    return 'あなたの$bodyA $aspect $nameの$bodyB';
   }
 
   @override
   String featCirclesSaveFailed(Object name) {
-    return 'Could not save the change to $name.';
+    return '$nameへの変更を保存できませんでした。';
   }
 
   @override
   String featCirclesRemoved(Object name) {
-    return '$name removed from your circles.';
+    return '$nameをあなたのサークルから削除しました。';
   }
 
   @override
   String featCirclesMoved(Object name, Object ring) {
-    return '$name moved to $ring.';
+    return '$nameを$ringに移動しました。';
   }
 
   @override
   String get featCirclesEveryoneAdded =>
-      'Everyone saved is already in your circles. Add a person first.';
+      '保存済みの全員はすでにあなたのサークルにいます。まず人物を追加してください。';
 
   @override
-  String get featCirclesAddTitle => 'Add to your circles';
+  String get featCirclesAddTitle => 'サークルに追加';
 
   @override
   String featCirclesWhichCircle(Object name) {
-    return 'Which circle for $name?';
+    return '$nameをどのサークルに入れますか？';
   }
 
   @override
   String featCirclesMoveOrRemove(Object name) {
-    return 'Move or remove $name';
+    return '$nameを移動または削除';
   }
 
   @override
   String featCirclesMoveTo(Object ring) {
-    return 'Move to $ring';
+    return '$ringに移動';
   }
 
   @override
-  String get featCirclesRemove => 'Remove from circles';
+  String get featCirclesRemove => 'サークルから削除';
 
   @override
   String featCirclesYouAnd(Object name) {
-    return 'You and $name';
+    return 'あなたと$name';
   }
 
   @override
   String featCirclesCompatibility(Object score, Object verdict) {
-    return 'Compatibility $score/100 — $verdict';
+    return '相性 $score/100 — $verdict';
   }
 
   @override
-  String get featCirclesWhereCross => 'Where your charts cross';
+  String get featCirclesWhereCross => 'ホロスコープの交差点';
 
   @override
-  String get featCirclesNoCross => 'No close cross-aspects.';
+  String get featCirclesNoCross => '密接なクロスアスペクトはありません。';
 
   @override
   String featCirclesAspectOrb(Object aspect, Object orb) {
-    return '$aspect, orb $orb°';
+    return '$aspect、オーブ $orb°';
   }
 
   @override
-  String get featCirclesDependsOnBirthTime => ' (depends on birth time)';
+  String get featCirclesDependsOnBirthTime => '（出生時刻に依存）';
 
   @override
-  String get featCirclesActiveNow => 'Active now for you both';
+  String get featCirclesActiveNow => '現在、お二人に有効です';
 
   @override
-  String get featCirclesNoSharedTransit =>
-      'No transit is touching both charts right now.';
+  String get featCirclesNoSharedTransit => '現在、両方のチャートに影響するトランジットはありません。';
 
   @override
-  String get featCirclesOpenSynastry => 'Open synastry biwheel';
+  String get featCirclesOpenSynastry => 'シナストリー・ビホイールを開く';
 
   @override
   String featCirclesSharedTransit(
@@ -2100,383 +2084,382 @@ class AppLocalizationsJa extends AppLocalizations {
     Object theirs,
     Object name,
   ) {
-    return 'Transiting $body: $mine for you, $theirs for $name';
+    return 'トランジット $body: あなたには $mine、$name には $theirs';
   }
 
   @override
   String get featCirclesTitle => 'Circles';
 
   @override
-  String get featCirclesAddPerson => 'Add a person';
+  String get featCirclesAddPerson => '人を追加';
 
   @override
-  String get featCirclesList => 'List';
+  String get featCirclesList => 'リスト';
 
   @override
-  String get featCirclesDiagram => 'Diagram';
+  String get featCirclesDiagram => '図';
 
   @override
-  String get featCirclesEmpty =>
-      'Save a chart for yourself and the people you love to start.';
+  String get featCirclesEmpty => '自分と愛する人のチャートを保存して始めましょう。';
 
   @override
-  String get featCirclesMeLabel => 'Me (your chart)';
+  String get featCirclesMeLabel => '私（あなたのチャート）';
 
   @override
-  String get featCirclesNobodyYet => 'Nobody yet.';
+  String get featCirclesNobodyYet => 'まだ登録されていません。';
 
   @override
-  String get featCirclesMe => 'Me';
+  String get featCirclesMe => '私';
 
   @override
-  String get featCirclesOpensHint => 'Opens how your charts cross';
+  String get featCirclesOpensHint => 'チャートの交差を表示';
 
   @override
   String setLanListening(String port, String url) {
-    return 'LAN WebSocket listening on port $port ($url)';
+    return 'LAN WebSocket がポート $port ($url) でリッスン中';
   }
 
   @override
-  String get setLanServerStopped => 'LAN WebSocket server stopped.';
+  String get setLanServerStopped => 'LAN WebSocket サーバーを停止しました。';
 
   @override
   String setLanServerError(String error) {
-    return 'Server error: $error';
+    return 'サーバーエラー: $error';
   }
 
   @override
   String setLanPairingOpen(String code) {
-    return 'Pairing window open for 120s — verification code $code';
+    return 'ペアリングウィンドウを開きました（120秒間）— 確認コード $code';
   }
 
   @override
   String setLanPairingOpenFailed(String error) {
-    return 'Could not open pairing window: $error';
+    return 'ペアリングウィンドウを開けませんでした: $error';
   }
 
   @override
   String get setLanPastePairUri =>
-      'Paste a parabola-pair://v1 URI or scan the host QR.';
+      'parabola-pair://v1 URI を貼り付けるか、ホスト QR コードをスキャンしてください。';
 
   @override
   String setLanPairedWith(String name, String fingerprint) {
-    return 'Paired with $name ($fingerprint)';
+    return '$name ($fingerprint) とペアリング済み';
   }
 
   @override
   String setLanPairingFailed(String error) {
-    return 'Pairing failed: $error';
+    return 'ペアリングに失敗しました: $error';
   }
 
   @override
   String setLanSyncComplete(String name, String local, String remote) {
-    return '2-Way Sync with $name complete (local +$local cases, remote +$remote cases)';
+    return '$name との双方向同期が完了しました（ローカル +$local 件、リモート +$remote 件）';
   }
 
   @override
   String setLanSyncFailed(String error) {
-    return 'Vault sync failed: $error';
+    return 'Vault 同期に失敗しました: $error';
   }
 
   @override
-  String get setLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setLanTitle => 'LAN 同期と無制限デバイスペアリング';
 
   @override
-  String get setLanRefreshTooltip => 'Refresh LAN Status';
+  String get setLanRefreshTooltip => 'LAN ステータスを更新';
 
   @override
-  String get setLanServerTitle => 'Local-Network WebSocket Server';
+  String get setLanServerTitle => 'ローカルネットワーク WebSocket サーバー';
 
   @override
   String setLanListeningOn(String url) {
-    return 'Listening on $url';
+    return '$url でリッスン中';
   }
 
   @override
   String get setLanServerStoppedHint =>
-      'Server stopped. Paired devices require this server running to push charts or sync Vaults.';
+      'サーバーが停止しています。ペアリング済みデバイスでチャートをプッシュしたり Vault を同期するには、このサーバーを起動する必要があります。';
 
   @override
-  String get setLanDeviceName => 'This Device Name';
+  String get setLanDeviceName => 'このデバイス名';
 
   @override
-  String get setLanWsPort => 'WS Port';
+  String get setLanWsPort => 'WS ポート';
 
   @override
-  String get setLanSettingsSaved => 'Saved LAN device settings.';
+  String get setLanSettingsSaved => 'LAN デバイス設定を保存しました。';
 
   @override
-  String get setLanAutoStart => 'Auto-start WebSocket server on desktop launch';
+  String get setLanAutoStart => 'デスクトップ起動時に WebSocket サーバーを自動起動';
 
   @override
-  String get setLanPairingTitle => 'Intentional Zero-Trust Device Pairing';
+  String get setLanPairingTitle => '意図的ゼロトラストデバイスペアリング';
 
   @override
   String get setLanPairingClosedHint =>
-      'Pairing is strictly CLOSED unless you explicitly open a temporary single-use window below — preventing unauthorized LAN vault access.';
+      'ペアリングは明示的に一時的な単回使用ウィンドウを開かない限り厳密に閉じられています — 不正なLAN金庫アクセスを防止します。';
 
   @override
-  String get setLanPairNewDevice => 'Pair New Device (Open Temporary Window)';
+  String get setLanPairNewDevice => '新しいデバイスをペアリング（一時ウィンドウを開く）';
 
   @override
   String setLanCodeLeft(String code, int seconds) {
-    return 'Code: $code • ${seconds}s left';
+    return 'コード: $code • 残り$seconds秒';
   }
 
   @override
   String setLanCodeOpen(String code) {
-    return 'Code: $code • Open';
+    return 'コード: $code • 開く';
   }
 
   @override
-  String get setLanCopiedUri => 'Copied pairing URI';
+  String get setLanCopiedUri => 'ペアリングURIをコピーしました';
 
   @override
-  String get setLanCopyUri => 'Copy URI';
+  String get setLanCopyUri => 'URIをコピー';
 
   @override
-  String get setLanCloseWindow => 'Close Window';
+  String get setLanCloseWindow => 'ウィンドウを閉じる';
 
   @override
-  String get setLanPairAsClient => 'Pair This Instance as Client';
+  String get setLanPairAsClient => 'このインスタンスをクライアントとしてペアリング';
 
   @override
-  String get setLanScanQrTooltip => 'Scan Host QR';
+  String get setLanScanQrTooltip => 'ホストQRをスキャン';
 
   @override
-  String get setLanPair => 'Pair';
+  String get setLanPair => 'ペアリング';
 
   @override
   String setLanPairedInstances(int count) {
-    return 'Paired PARABOLA Instances ($count)';
+    return 'ペアリング済みPARABOLAインスタンス（$count）';
   }
 
   @override
   String get setLanUnlimitedHint =>
-      'Unlimited paired instances supported — each peer holds its own independent 256-bit XChaCha20-Poly1305 shared key and permissions.';
+      'ペアリングインスタンスは無制限にサポート — 各ピアは独自の独立した256ビットXChaCha20-Poly1305共有鍵と権限を保持します。';
 
   @override
-  String get setLanNoPeers => 'No paired instances yet.';
+  String get setLanNoPeers => 'ペアリング済みのインスタンスはまだありません。';
 
   @override
   String setLanKeyFingerprint(String fingerprint, String url) {
-    return 'Key Fingerprint: $fingerprint • $url';
+    return '鍵フィンガープリント: $fingerprint • $url';
   }
 
   @override
-  String get setLanIncomingClient => 'incoming client';
+  String get setLanIncomingClient => '受信クライアント';
 
   @override
-  String get setLanRevokeDevice => 'Revoke Device';
+  String get setLanRevokeDevice => 'デバイスを無効化';
 
   @override
-  String get setLanAllowRemoteOpen => 'Allow remote open on this screen';
+  String get setLanAllowRemoteOpen => 'この画面でのリモートオープンを許可';
 
   @override
-  String get setLanAllowVaultSync => 'Allow Vault synchronization';
+  String get setLanAllowVaultSync => '金庫の同期を許可';
 
   @override
-  String get setLanTwoWaySync => '2-Way Vault Sync';
+  String get setLanTwoWaySync => '双方向金庫同期';
 
   @override
-  String get setLanRoadmapTitle => 'On the roadmap: live collaboration';
+  String get setLanRoadmapTitle => 'ロードマップ: ライブコラボレーション';
 
   @override
   String get setLanRoadmapBody =>
-      'Paired devices already exchange sealed chart handoffs and Vault snapshots over this session channel. Next it grows into shared live charts, co-edited notes and research boards, and integrated content creation — your observatory, occupied.';
+      'ペアリング済みデバイスはすでにこのセッションチャネルを通じて密封されたチャート引き継ぎと金庫スナップショットを交換しています。次に共有ライブチャート、共同編集ノートとリサーチボード、統合コンテンツ作成へと発展します — あなたの天文台、占有中。';
 
   @override
-  String get caseSheetUntitled => 'Untitled sheet';
+  String get caseSheetUntitled => '無題のシート';
 
   @override
   String caseSheetChartsTitle(String fields) {
-    return 'Charts: $fields';
+    return 'チャート: $fields';
   }
 
   @override
-  String get caseSheetColumnsFromCharts => 'Columns from charts';
+  String get caseSheetColumnsFromCharts => 'チャートから列';
 
   @override
-  String get caseSheetBuild => 'Build';
+  String get caseSheetBuild => '構築';
 
   @override
-  String get caseSheetImportCsv => 'Import CSV';
+  String get caseSheetImportCsv => 'CSVをインポート';
 
   @override
   String get caseSheetCsvHint =>
-      'Paste CSV here. The first row names the columns.\nPrice history from a broker or Yahoo Finance works as is.';
+      'ここにCSVを貼り付けてください。最初の行が列名になります。\nブローカーやYahoo Financeの価格履歴はそのまま使用できます。';
 
   @override
-  String get caseSheetImport => 'Import';
+  String get caseSheetImport => 'インポート';
 
   @override
-  String get caseSheetImported => 'Imported sheet';
+  String get caseSheetImported => 'シートをインポートしました';
 
   @override
-  String get caseSheetNewFromCharts => 'New sheet from charts';
+  String get caseSheetNewFromCharts => 'チャートから新しいシートを作成';
 
   @override
-  String get caseSheetBlank => 'Blank sheet';
+  String get caseSheetBlank => '空白のシート';
 
   @override
-  String get caseSheetConnectSource => 'Connect a source';
+  String get caseSheetConnectSource => 'ソースを接続';
 
   @override
-  String get caseSheetTemplateTooltip => 'Start from a template';
+  String get caseSheetTemplateTooltip => 'テンプレートから開始';
 
   @override
-  String get caseSheetTemplates => 'Templates';
+  String get caseSheetTemplates => 'テンプレート';
 
   @override
-  String get caseSheetTemplatePriceHistory => 'Price history';
+  String get caseSheetTemplatePriceHistory => '価格履歴';
 
   @override
-  String get caseSheetTemplateTradeLedger => 'Trade ledger';
+  String get caseSheetTemplateTradeLedger => 'トレード台帳';
 
   @override
-  String get caseSheetTemplateEventLog => 'Event log';
+  String get caseSheetTemplateEventLog => 'イベントログ';
 
   @override
   String get caseSheetEmptyHint =>
-      'Spreadsheets live inside the case: tabulate your charts, track events, graph a column.';
+      'スプレッドシートはケース内に存在します: チャートを表形式化し、イベントを追跡し、列をグラフ化します。';
 
   @override
-  String get caseSheetConnectedSemantics => 'Connected sheet';
+  String get caseSheetConnectedSemantics => '接続済みシート';
 
   @override
-  String get caseSheetSemantics => 'Sheet';
+  String get caseSheetSemantics => 'シート';
 
   @override
   String caseSheetRowsColumns(int rows, int columns) {
-    return '$rows rows · $columns columns';
+    return '$rows行 · $columns列';
   }
 
   @override
-  String get caseSheetYourLocation => 'Your location';
+  String get caseSheetYourLocation => '現在地';
 
   @override
   String get caseSheetOk => 'OK';
 
   @override
-  String get caseSheetSaved => 'Sheet saved';
+  String get caseSheetSaved => 'シートを保存';
 
   @override
   String caseSheetRefreshed(int count) {
-    return 'Refreshed: $count rows';
+    return '更新: $count行';
   }
 
   @override
   String caseSheetRefreshFailed(String error) {
-    return 'Could not refresh: $error';
+    return '更新に失敗: $error';
   }
 
   @override
   String caseSheetFilled(int count) {
-    return '$count filled';
+    return '$count件入力済み';
   }
 
   @override
   String caseSheetStats(String sum, String avg, String min, String max) {
-    return 'Σ $sum · avg $avg · min $min · max $max';
+    return 'Σ $sum · 平均 $avg · 最小 $min · 最大 $max';
   }
 
   @override
-  String get caseSheetRefreshTooltip => 'Refresh from source';
+  String get caseSheetRefreshTooltip => 'ソースから更新';
 
   @override
-  String get caseSheetCopyCsvTooltip => 'Copy as CSV';
+  String get caseSheetCopyCsvTooltip => 'CSVとしてコピー';
 
   @override
-  String get caseSheetCopiedCsv => 'Copied as CSV';
+  String get caseSheetCopiedCsv => 'CSVとしてコピー済み';
 
   @override
-  String get caseSheetDeleteTooltip => 'Delete sheet';
+  String get caseSheetDeleteTooltip => 'シートを削除';
 
   @override
   String caseSheetConnectedTo(String host, String format) {
-    return 'Connected to $host ($format)';
+    return '$host ($format) に接続';
   }
 
   @override
   String caseSheetFetchedAt(String time) {
-    return ' · fetched $time UTC';
+    return ' · $time UTC に取得';
   }
 
   @override
   String caseSheetCastPlaceTooltip(String place) {
-    return 'Where charts are cast: $place';
+    return 'チャート作成場所: $place';
   }
 
   @override
-  String get caseSheetChartColumn => 'Chart';
+  String get caseSheetChartColumn => 'チャート';
 
   @override
   String caseSheetCellPrompt(String column, int number) {
-    return '$column · row $number';
+    return '$column · $number行目';
   }
 
   @override
   String caseSheetCastTooltip(String date) {
-    return 'Cast $date as a chart';
+    return '$date をチャート化';
   }
 
   @override
-  String get caseSheetAddRow => 'Row';
+  String get caseSheetAddRow => '行';
 
   @override
-  String get caseSheetAddColumn => 'Column';
+  String get caseSheetAddColumn => '列';
 
   @override
-  String get caseSheetRemoveLastRow => 'Last row';
+  String get caseSheetRemoveLastRow => '最終行';
 
   @override
-  String get caseSheetColumnsHeading => 'Columns';
+  String get caseSheetColumnsHeading => '列';
 
   @override
-  String get caseSheetRenameColumn => 'Rename column';
+  String get caseSheetRenameColumn => '列名を変更';
 
   @override
-  String get caseSheetGraph => 'Graph';
+  String get caseSheetGraph => 'グラフ';
 
   @override
-  String get caseSheetModeBars => 'Bars';
+  String get caseSheetModeBars => '棒';
 
   @override
-  String get caseSheetModeLine => 'Line';
+  String get caseSheetModeLine => '折れ線';
 
   @override
-  String get caseSheetModeCandles => 'Candles';
+  String get caseSheetModeCandles => 'ローソク';
 
   @override
-  String get caseSheetSkyEvents => 'Sky events';
+  String get caseSheetSkyEvents => '天体現象';
 
   @override
-  String get caseSheetSkyStations => 'Stations';
+  String get caseSheetSkyStations => '留点';
 
   @override
-  String get caseSheetSkyIngresses => 'Ingresses';
+  String get caseSheetSkyIngresses => '宮入り';
 
   @override
-  String get caseSheetSkyLunations => 'New & full Moons';
+  String get caseSheetSkyLunations => '新月・満月';
 
   @override
   String caseSheetSkyEventsInRange(int count) {
-    return 'Sky events in this range ($count)';
+    return 'この範囲の天体現象 ($count)';
   }
 
   @override
   String caseSheetGraphCandles(String column) {
-    return 'Candlestick graph of $column';
+    return '$column のローソク足グラフ';
   }
 
   @override
   String caseSheetGraphLine(String column) {
-    return 'Line graph of $column';
+    return '$column の折れ線グラフ';
   }
 
   @override
   String caseSheetGraphBars(String column) {
-    return 'Bar graph of $column';
+    return '$column の棒グラフ';
   }
 
   @override
@@ -2488,171 +2471,167 @@ class AppLocalizationsJa extends AppLocalizations {
     String last,
     String lastValue,
   ) {
-    return '$count periods, $rising closed higher than they opened. From $first at $firstValue to $last at $lastValue.';
+    return '$count期間、$rising期間は始値より終値が高く終了。$first の $firstValue から $last の $lastValue まで。';
   }
 
   @override
   String caseSheetGraphSkyMarked(int count) {
-    return '$count sky events marked, listed below.';
+    return '$count件の天体現象にマーク、以下にリスト表示。';
   }
 
   @override
-  String get caseFeedErrorUnreachable =>
-      'could not reach the address (offline, or the address is wrong)';
+  String get caseFeedErrorUnreachable => 'アドレスに到達できません（オフライン、またはアドレスが間違っています）';
 
   @override
-  String get caseFeedErrorTimeout => 'the source took too long to answer';
+  String get caseFeedErrorTimeout => 'ソースの応答に時間がかかりすぎました';
 
   @override
-  String get caseFeedErrorScheme => 'Enter an address starting with https://';
+  String get caseFeedErrorScheme => 'https:// で始まるアドレスを入力してください';
 
   @override
   String caseFeedErrorStatus(String status) {
-    return 'The source answered $status';
+    return 'ソースが $status を返しました';
   }
 
   @override
-  String get caseFeedErrorTooLarge => 'The source is larger than 20 MB';
+  String get caseFeedErrorTooLarge => 'ソースが20 MBを超えています';
 
   @override
-  String get caseFeedErrorEmpty => 'The source is empty';
+  String get caseFeedErrorEmpty => 'ソースは空です';
 
   @override
-  String get caseFeedErrorNoItems =>
-      'No items found: is this an RSS or Atom feed?';
+  String get caseFeedErrorNoItems => 'アイテムが見つかりません。RSSまたはAtomフィードですか？';
 
   @override
-  String get caseFeedErrorNoRecords => 'No list of records found in the JSON';
+  String get caseFeedErrorNoRecords => 'JSONにレコードのリストが見つかりません';
 
   @override
-  String get caseFeedFormatCsv => 'CSV table';
+  String get caseFeedFormatCsv => 'CSVテーブル';
 
   @override
-  String get caseFeedFormatRss => 'RSS / Atom feed';
+  String get caseFeedFormatRss => 'RSS / Atomフィード';
 
   @override
-  String get caseFeedExampleAlphaName => 'Daily prices (Alpha Vantage, CSV)';
+  String get caseFeedExampleAlphaName => '日次価格（Alpha Vantage、CSV）';
 
   @override
   String get caseFeedExampleAlphaHelp =>
-      'The demo key only serves IBM. Get a free key at alphavantage.co, then change symbol= and apikey=. Columns arrive as timestamp, open, high, low, close, volume, so candles and sky events work at once.';
+      'デモキーはIBMのみ対応です。alphavantage.coで無料キーを取得し、symbol=とapikey=を変更してください。列はtimestamp, open, high, low, close, volumeの順で届くため、ローソク足と天体現象がすぐに動作します。';
 
   @override
-  String get caseFeedExampleRssName => 'A news or blog feed (RSS)';
+  String get caseFeedExampleRssName => 'ニュースまたはブログフィード（RSS）';
 
   @override
   String get caseFeedExampleRssHelp =>
-      'Any RSS or Atom address (blogs, podcasts, news, YouTube channels). Each item becomes a dated row.';
+      '任意のRSSまたはAtomアドレス（ブログ、ポッドキャスト、ニュース、YouTubeチャンネルなど）。各アイテムが日付付きの行になります。';
 
   @override
-  String get caseFeedExampleJsonName => 'A JSON API';
+  String get caseFeedExampleJsonName => 'JSON API';
 
   @override
   String get caseFeedExampleJsonHelp =>
-      'A list of records, or [[timestamp, value], …] pairs; timestamps become dates.';
+      'レコードのリスト、または[[timestamp, value], …]のペア。タイムスタンプが日付になります。';
 
   @override
   String get caseSourceIntro =>
-      'A connected sheet loads its rows from an address on the internet and refreshes when you tap Refresh. PARABOLA contacts only the address you enter, and only when you connect or refresh. Anything with dates can be graphed and overlaid with stations, ingresses and lunations.';
+      '接続されたシートはインターネット上のアドレスから行を読み込み、リフレッシュをタップすると更新されます。PARABOLAは入力したアドレスにのみ、接続時またはリフレッシュ時にのみアクセスします。日付を含むものはすべてグラフ化でき、ステーション、イングレス、ルネーションを重ねて表示できます。';
 
   @override
-  String get caseSourceAddress => 'Address (https://…)';
+  String get caseSourceAddress => 'アドレス（https://…）';
 
   @override
-  String get caseSourceSheetName => 'Sheet name (optional)';
+  String get caseSourceSheetName => 'シート名（オプション）';
 
   @override
-  String get caseSourceDetectFormat => 'Detect format';
+  String get caseSourceDetectFormat => 'フォーマットを検出';
 
   @override
   String caseSourceConnectFailed(String error) {
-    return 'Could not connect: $error';
+    return '接続できませんでした：$error';
   }
 
   @override
-  String get caseSourceExamples => 'Examples';
+  String get caseSourceExamples => '例';
 
   @override
-  String get caseSourceUse => 'Use';
+  String get caseSourceUse => '使用';
 
   @override
   String get caseSourceOwnData =>
-      'Your own data: any address that returns CSV works — a published Google Sheet (File → Share → Publish to web → CSV), a broker or exchange export link, a file on your own server. Addresses that need a login or an API key in a header aren\'t supported; keys passed in the address are.';
+      '独自のデータ：CSVを返す任意のアドレス（公開Googleスプレッドシート（ファイル → 共有 → ウェブに公開 → CSV）、ブローカーや取引所のエクスポートリンク、自社サーバー上のファイルなど）。ログインやヘッダー内のAPIキーが必要なアドレスはサポートされていません。アドレス内に渡されたキーは利用可能です。';
 
   @override
-  String get caseSourceConnect => 'Connect';
+  String get caseSourceConnect => '接続';
 
   @override
-  String get toolKbFactoidTextHint =>
-      'Historical definition, geometric formula, or study note...';
+  String get toolKbFactoidTextHint => '歴史的定義、幾何学的公式、または学習ノート…';
 
   @override
-  String get toolKbArticleBodyHint =>
-      'Document definitions, formulas, primary historical citations, or observation notes...';
+  String get toolKbArticleBodyHint => '定義、公式、主要な歴史的引用、または観測ノートを記載…';
 
   @override
   String toolLibNoArchiveUrl(Object title) {
-    return 'No external archival URL registered for $title.';
+    return '$title に登録された外部アーカイブURLはありません。';
   }
 
   @override
   String toolLibOpenedArchiveRef(Object title) {
-    return 'Opened archival reference for \"$title\" in browser.';
+    return 'ブラウザで「$title」のアーカイブ参照を開きました。';
   }
 
   @override
   String toolLibBrowserFailed(Object url) {
-    return 'Could not launch external browser for $url.';
+    return '$url の外部ブラウザを起動できませんでした。';
   }
 
   @override
-  String get toolLibViewerEpub => 'EPUB Reader';
+  String get toolLibViewerEpub => 'EPUBリーダー';
 
   @override
-  String get toolLibViewerPdf => 'PDF / Drive Viewer';
+  String get toolLibViewerPdf => 'PDF / ドライブビューア';
 
   @override
-  String get toolLibViewerBrowser => 'System Browser';
+  String get toolLibViewerBrowser => 'システムブラウザ';
 
   @override
   String toolLibOpenedIn(Object title, Object author, Object viewer) {
-    return 'Opened \"$title\" ($author) in $viewer.';
+    return '$viewer で「$title」（$author）を開きました。';
   }
 
   @override
   String toolLibOpenedIaRecord(Object title) {
-    return 'Opened Internet Archive record for \"$title\" in browser.';
+    return 'ブラウザで「$title」のインターネットアーカイブレコードを開きました。';
   }
 
   @override
   String toolLibNoViewer(Object title, Object path) {
-    return 'No configured ebook, PDF, or browser viewer handled \"$title\" (staged at $path).';
+    return '「$title」（$path にステージ済み）を処理できる電子書籍、PDF、またはブラウザビューアが設定されていません。';
   }
 
   @override
   String toolLibIntro(Object count) {
-    return 'Opens directly in your configured ebook reader, Google Drive / PDF viewer, or desktop browser ($count offline EPUBs bundled).';
+    return '設定済みの電子書籍リーダー、Googleドライブ/PDFビューア、またはデスクトップブラウザで直接開きます（オフラインEPUB $count 内蔵）。';
   }
 
   @override
   String toolLibEditionLicense(Object edition, Object license) {
-    return 'Edition & License: $edition ($license)';
+    return 'エディション＆ライセンス：$edition（$license）';
   }
 
   @override
-  String get toolLibOpenInViewer => 'Open in Viewer';
+  String get toolLibOpenInViewer => 'ビューアで開く';
 
   @override
-  String get toolLibOpenArchive => 'Open Archive';
+  String get toolLibOpenArchive => 'アーカイブを開く';
 
   @override
-  String get toolLibOfflineEpub => 'OFFLINE EPUB';
+  String get toolLibOfflineEpub => 'オフラインEPUB';
 
   @override
-  String get toolLibCatalogRef => 'CATALOG REF';
+  String get toolLibCatalogRef => 'カタログ参照';
 
   @override
-  String get toolLibClassical => 'Classical';
+  String get toolLibClassical => 'クラシック';
 
   @override
   String get toolLibJyotishSidereal => 'Jyotish & Sidereal';
@@ -2676,60 +2655,59 @@ class AppLocalizationsJa extends AppLocalizations {
   String get toolLibFormatBrowserHtml => 'Browser HTML';
 
   @override
-  String get toolKbAddFactoidTitle => 'Add Factoid or Note';
+  String get toolKbAddFactoidTitle => 'Factoid or Noteを追加';
 
   @override
-  String get toolKbAddFactoidIntro =>
-      'Tag this note under a tradition lens so users can filter by it.';
+  String get toolKbAddFactoidIntro => '伝統のレンズでタグ付けし、ユーザーがフィルタできるようにします。';
 
   @override
-  String get toolKbCustomTradLabel => 'Or Custom Tradition Tag (optional)';
+  String get toolKbCustomTradLabel => 'カスタム伝統タグ（オプション）';
 
   @override
-  String get toolKbCustomTradHint => 'e.g. horary, electional';
+  String get toolKbCustomTradHint => '例：horary, electional';
 
   @override
-  String get toolKbTermLabel => 'Term / Header (optional)';
+  String get toolKbTermLabel => '用語 / ヘッダー（オプション）';
 
   @override
-  String get toolKbTermHint => 'e.g. Almuten, Nakshatra Lord, 90° Axis';
+  String get toolKbTermHint => '例：Almuten, Nakshatra Lord, 90° Axis';
 
   @override
   String get toolKbFactoidTextLabel => 'Factoid / Knowledge Note *';
 
   @override
-  String get toolKbTagsLabel => 'Tags (comma separated)';
+  String get toolKbTagsLabel => 'タグ（カンマ区切り）';
 
   @override
   String get toolKbTagsHint => 'research, historical';
 
   @override
-  String get toolKbSaveFactoid => 'Save Factoid';
+  String get toolKbSaveFactoid => 'Factoidを保存';
 
   @override
-  String get toolKbEditEntryTitle => 'Edit Knowledgebase Entry';
+  String get toolKbEditEntryTitle => 'ナレッジベースエントリを編集';
 
   @override
-  String get toolKbContributeTitle => 'Contribute to Knowledgebase';
+  String get toolKbContributeTitle => 'ナレッジベースに貢献';
 
   @override
   String get toolKbStoredInVault =>
-      'Stored in your Vault (knowledge_user.json) and included automatically in all PARABOLA backups.';
+      'Vault（knowledge_user.json）に保存され、すべてのPARABOLAバックアップに自動的に含まれます。';
 
   @override
   String get toolKbSymbolLabel => 'Sym';
 
   @override
-  String get toolKbCustomTitleLabel => 'Custom Title *';
+  String get toolKbCustomTitleLabel => 'カスタムタイトル *';
 
   @override
-  String get toolKbCustomTitleHint => 'e.g. Egyptian Bounds / Profection Notes';
+  String get toolKbCustomTitleHint => '例：Egyptian Bounds / Profection Notes';
 
   @override
-  String get toolKbSubtitleLabel => 'Subtitle (optional)';
+  String get toolKbSubtitleLabel => 'サブタイトル（オプション）';
 
   @override
-  String get toolKbSubtitleHint => 'Short summary line';
+  String get toolKbSubtitleHint => '短い概要行';
 
   @override
   String get toolKbCategoryHeading => 'CATEGORY';
@@ -2738,33 +2716,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get toolKbLensesHeading => 'TRADITION LENSES (SELECT ALL THAT APPLY)';
 
   @override
-  String get toolKbCustomTradsLabel =>
-      'Custom Tradition Tag(s) (optional, comma-separated)';
+  String get toolKbCustomTradsLabel => 'カスタム伝統タグ（オプション、カンマ区切り）';
 
   @override
-  String get toolKbCustomTradsHint => 'e.g. horary, electional, cosmobiology';
+  String get toolKbCustomTradsHint => '例：horary, electional, cosmobiology';
 
   @override
-  String get toolKbKeywordsLabel => 'Keywords / Custom Tags (comma-separated)';
+  String get toolKbKeywordsLabel => 'キーワード / カスタムタグ（カンマ区切り）';
 
   @override
-  String get toolKbKeywordsHint => 'e.g. dignity, reception, midterm';
+  String get toolKbKeywordsHint => '例：dignity, reception, midterm';
 
   @override
-  String get toolKbArticleBodyLabel => 'Article Content / Notes *';
+  String get toolKbArticleBodyLabel => '記事コンテンツ / ノート *';
 
   @override
-  String get toolKbStudyNotesLabel => 'Study / Reference Notes (optional)';
+  String get toolKbStudyNotesLabel => '学習 / 参考ノート（オプション）';
 
   @override
-  String get toolKbTitleBodyRequired =>
-      'Title and article content are required.';
+  String get toolKbTitleBodyRequired => 'タイトルと記事コンテンツは必須です。';
 
   @override
-  String get toolKbUpdateEntry => 'Update Entry';
+  String get toolKbUpdateEntry => 'エントリを更新';
 
   @override
-  String get toolKbSaveContribution => 'Save Contribution';
+  String get toolKbSaveContribution => '貢献を保存';
 
   @override
   String get toolLibTitle =>
@@ -2777,1647 +2753,1625 @@ class AppLocalizationsJa extends AppLocalizations {
   String get toolLibMenuTooltip => 'Viewer Format & Share Options';
 
   @override
-  String get toolLibOpenAsEpub => 'Open as EPUB (Ebook App)';
+  String get toolLibOpenAsEpub => 'EPUBとして開く（Ebook App）';
 
   @override
-  String get toolLibOpenAsPdf => 'Open as PDF (Google Drive / Preview)';
+  String get toolLibOpenAsPdf => 'PDFで開く（Google Drive / プレビュー）';
 
   @override
-  String get toolLibOpenInBrowser => 'Open in Browser (HTML)';
+  String get toolLibOpenInBrowser => 'ブラウザで開く（HTML）';
 
   @override
-  String get toolLibShareEpub => 'Share / Send EPUB File';
+  String get toolLibShareEpub => 'EPUBファイルを共有／送信';
 
   @override
-  String get toolLibOpenArchiveOrg => 'Open Archive.org Source Page';
+  String get toolLibOpenArchiveOrg => 'Archive.orgソースページを開く';
 
   @override
   String chartHouseN(String n) {
-    return 'House $n';
+    return 'ハウス$n';
   }
 
   @override
-  String get chartStageModeAcgGlobe => 'ASTROCARTOGRAPHY GLOBE';
+  String get chartStageModeAcgGlobe => 'アストロカートグラフィーグローブ';
 
   @override
-  String get chartStageModeNightSky => 'NIGHT SKY PLANETARIUM';
+  String get chartStageModeNightSky => 'ナイトスカイプラネタリウム';
 
   @override
-  String get chartStageModeOrrery => 'SOLAR SYSTEM ORRERY';
+  String get chartStageModeOrrery => 'ソーラーシステムオラリー';
 
   @override
-  String get chartStageModeSynastry => 'SYNASTRY STAGE';
+  String get chartStageModeSynastry => 'シナストリーステージ';
 
   @override
-  String get chartStageModeZr => 'ZODIACAL RELEASING';
+  String get chartStageModeZr => 'ゾディアカルリリース';
 
   @override
-  String get chartStageModeYearEphemeris => 'ANNUAL EPHEMERIS';
+  String get chartStageModeYearEphemeris => '年表エフェメリス';
 
   @override
-  String get chartStageModeWheel => 'NATAL & TRANSIT WHEEL';
+  String get chartStageModeWheel => 'ネイタル＆トランジットホイール';
 
   @override
-  String get chartStageDefaultTitle => 'PARABOLA STAGE';
+  String get chartStageDefaultTitle => 'PARABOLA ステージ';
 
   @override
-  String get chartStageFrozen => 'FROZEN';
+  String get chartStageFrozen => 'フリーズ';
 
   @override
-  String get chartStageWideDisplay => 'WIDE DISPLAY';
+  String get chartStageWideDisplay => 'ワイドディスプレイ';
 
   @override
-  String get chartStageClosePreview => 'Close Preview';
+  String get chartStageClosePreview => 'プレビューを閉じる';
 
   @override
   String get chartStageZrEmpty =>
-      'Select a chart with location & birth time to display L1 Zodiacal Releasing chapters.';
+      '位置と出生時間のあるチャートを選択してL1ゾディアカルリリースチャプターを表示してください。';
 
   @override
   String chartStageSpotlight(String name) {
-    return 'SPOTLIGHT: $name';
+    return 'スポットライト：$name';
   }
 
   @override
-  String get chartStagePlanetaryPositions => 'PLANETARY POSITIONS';
+  String get chartStagePlanetaryPositions => '惑星位置';
 
   @override
   String chartStageGeometryReady(String where) {
-    return 'Chart geometry ready ($where) • Adjust via phone remote.';
+    return 'チャート幾何学準備完了（$where） • 電話リモートで調整。';
   }
 
   @override
-  String get chartStageHouseless => 'Houseless';
+  String get chartStageHouseless => 'ハウスなし';
 
   @override
-  String get chartStageBody => 'Body';
+  String get chartStageBody => '天体';
 
   @override
-  String get chartStageKeyAspects => 'KEY ASPECTS';
+  String get chartStageKeyAspects => '主要アスペクト';
 
   @override
-  String get chartStageHermeticLots => 'HERMETIC LOTS';
+  String get chartStageHermeticLots => 'ヘルメティックロット';
 
   @override
-  String get chartStageNoBirthplace => 'No birthplace (sky only)';
+  String get chartStageNoBirthplace => '出生地なし（空のみ）';
 
   @override
-  String get chartStageSkyRightNow => 'The sky right now';
+  String get chartStageSkyRightNow => '現在の空';
 
   @override
-  String get chartStagePaused => 'PAUSED';
+  String get chartStagePaused => '一時停止';
 
   @override
-  String get chartStageSwitchViewsHint => '← → on your phone to switch views';
+  String get chartStageSwitchViewsHint => 'スマホで← → を押してビューを切り替え';
 
   @override
-  String get chartStageBigSun => 'SUN';
+  String get chartStageBigSun => '太陽';
 
   @override
-  String get chartStageBigMoon => 'MOON';
+  String get chartStageBigMoon => '月';
 
   @override
-  String get chartStageBigRising => 'RISING';
+  String get chartStageBigRising => 'アセンダント';
 
   @override
-  String get chartStagePlanets => 'PLANETS';
+  String get chartStagePlanets => '惑星';
 
   @override
-  String get chartStageTightestAspects => 'TIGHTEST ASPECTS';
+  String get chartStageTightestAspects => '最もタイトなアスペクト';
 
   @override
-  String get chartStageTvChart => 'Chart';
+  String get chartStageTvChart => 'チャート';
 
   @override
-  String get chartStageTvGlobe => 'Globe';
+  String get chartStageTvGlobe => 'グローブ';
 
   @override
-  String get chartStageTvNightSky => 'Night Sky';
+  String get chartStageTvNightSky => 'ナイトスカイ';
 
   @override
-  String get chartStageTvOrrery => 'Orrery';
+  String get chartStageTvOrrery => 'オラリー';
 
   @override
-  String get chartStageTvReleasing => 'Releasing';
+  String get chartStageTvReleasing => 'リリース';
 
   @override
   String shellExportSavedLocally(String path) {
-    return 'Saved locally -> $path';
+    return 'ローカルに保存しました -> $path';
   }
 
   @override
   String shellExportLocalSaveFailed(String error) {
-    return 'Local save failed: $error';
+    return 'ローカル保存に失敗しました：$error';
   }
 
   @override
-  String get shellConnectGoogleDrive => 'Connect Google Drive';
+  String get shellConnectGoogleDrive => 'Google Driveに接続';
 
   @override
   String get shellConnectGoogleDriveBody =>
-      'Sign in to Google Drive in Vault Backup & Sync to upload exported files directly into your \"PARABOLA Exports\" folder.';
+      'Vault Backup & SyncでGoogle Driveにサインインし、エクスポートしたファイルを「PARABOLA Exports」フォルダに直接アップロードします。';
 
   @override
-  String get shellOpenCloudSync => 'Open Cloud Sync';
+  String get shellOpenCloudSync => 'クラウド同期を開く';
 
   @override
   String shellUploadedToDrive(String file) {
-    return 'Uploaded to Google Drive -> $file';
+    return 'Google Driveにアップロードしました -> $file';
   }
 
   @override
   String shellDriveUploadFailed(String error) {
-    return 'Google Drive upload failed: $error';
+    return 'Google Driveへのアップロードに失敗しました: $error';
   }
 
   @override
   String shellShareOpened(String file) {
-    return 'Opened share sheet for $file';
+    return '$fileの共有シートを開きました';
   }
 
   @override
-  String get shellShareUnavailable => 'Share unavailable on this platform.';
+  String get shellShareUnavailable => 'このプラットフォームでは共有できません。';
 
   @override
   String shellShareFailed(String error) {
-    return 'Share failed: $error';
+    return '共有に失敗しました: $error';
   }
 
   @override
   String shellSentToPeer(String message) {
-    return 'Sent to peer -> $message';
+    return 'ピアに送信しました -> $message';
   }
 
   @override
-  String get shellDelivered => 'Delivered';
+  String get shellDelivered => '配信済み';
 
   @override
   String shellLanDeliveryFailed(String error) {
-    return 'LAN delivery failed: $error';
+    return 'LAN配信に失敗しました: $error';
   }
 
   @override
-  String get shellExportSendTitle => 'Export & Send Document';
+  String get shellExportSendTitle => 'ドキュメントをエクスポートして送信';
 
   @override
-  String get shellExportFormatHeading => 'Format (CLI Parity)';
+  String get shellExportFormatHeading => '形式 (CLI Parity)';
 
   @override
-  String get shellFormatText => 'Text';
+  String get shellFormatText => 'テキスト';
 
   @override
-  String get shellSaveLocally => 'Save Locally';
+  String get shellSaveLocally => 'ローカルに保存';
 
   @override
-  String get shellExportToDrive => 'Export to Google Drive';
+  String get shellExportToDrive => 'Google Driveにエクスポート';
 
   @override
-  String get shellConnectExportToDrive => 'Connect & Export to Drive';
+  String get shellConnectExportToDrive => '接続してDriveにエクスポート';
 
   @override
-  String get shellShare => 'Share';
+  String get shellShare => '共有';
 
   @override
-  String get shellSendToPairedHeading => 'Send to Paired Desktop / LAN Device';
+  String get shellSendToPairedHeading => 'ペアリング済みデスクトップ / LANデバイスに送信';
 
   @override
-  String get shellPairManage => 'Pair / Manage';
+  String get shellPairManage => 'ペア / 管理';
 
   @override
   String get shellNoPairedPeers =>
-      'No paired PARABOLA instances yet. Tap \"Pair / Manage\" to intentionally pair with desktop over LAN WebSocket.';
+      'ペアリング済みのPARABOLAインスタンスはありません。「ペア / 管理」をタップしてLAN WebSocket経由でデスクトップと意図的にペアリングしてください。';
 
   @override
-  String get shellDestinationDevice => 'Destination Paired Device';
+  String get shellDestinationDevice => '送信先のペアリング済みデバイス';
 
   @override
-  String get shellOpenImmediately => 'Open immediately on destination screen';
+  String get shellOpenImmediately => '送信先画面で即座に開く';
 
   @override
-  String get shellOpenOnPairedNow => 'Open on Paired Device Now';
+  String get shellOpenOnPairedNow => 'ペアリング済みデバイスで今すぐ開く';
 
   @override
-  String get shellSendToPaired => 'Send to Paired Device';
+  String get shellSendToPaired => 'ペアリング済みデバイスに送信';
 
   @override
-  String get featMwModeNatal => 'Natal';
+  String get featMwModeNatal => 'ネイタル';
 
   @override
-  String get featMwModeTransits => 'Transits';
+  String get featMwModeTransits => 'トランジット';
 
   @override
-  String get featMwModeProgressed => 'Progressed';
+  String get featMwModeProgressed => 'プログレッション';
 
   @override
-  String get featMwModeSolarReturn => 'Solar Return';
+  String get featMwModeSolarReturn => 'ソーラーリターン';
 
   @override
-  String get featMwHereNow => 'Here & Now';
+  String get featMwHereNow => 'ここ・今';
 
   @override
   String featMwNotCast(Object chart, Object mode, Object date) {
-    return '$chart, $mode wheel, $date. Not cast yet.';
+    return '$chart、$modeホイール、$date。まだ作成されていません。';
   }
 
   @override
   String featMwSummary(Object chart, Object mode, Object date, Object parts) {
-    return '$chart, $mode wheel for $date. $parts. Double tap to open in the full chart view.';
+    return '$chart、$modeホイール（$date）。$parts。ダブルタップでフルチャートビューを開きます。';
   }
 
   @override
   String featMwSolarReturnTitle(Object chart) {
-    return '$chart — Solar Return';
+    return '$chart — ソーラーリターン';
   }
 
   @override
-  String get featMwTitle => 'Multi-Wheel';
+  String get featMwTitle => 'マルチホイール';
 
   @override
   String featMwWheels(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count wheels',
-      one: '1 wheel',
+      other: '$countホイール',
+      one: '1ホイール',
     );
     return '$_temp0';
   }
 
   @override
   String featMwBackOne(Object unit) {
-    return 'Back one $unit';
+    return '$unit戻る';
   }
 
   @override
   String featMwForwardOne(Object unit) {
-    return 'Forward one $unit';
+    return '$unit進む';
   }
 
   @override
-  String get featMwUnitHour => 'hour';
+  String get featMwUnitHour => '時間';
 
   @override
-  String get featMwUnitDay => 'day';
+  String get featMwUnitDay => '日';
 
   @override
-  String get featMwUnitMonth => 'month';
+  String get featMwUnitMonth => '月';
 
   @override
-  String get featMwUnitYear => 'year';
+  String get featMwUnitYear => '年';
 
   @override
-  String get featMwHour => 'Hour';
+  String get featMwHour => '時';
 
   @override
-  String get featMwDay => 'Day';
+  String get featMwDay => '日';
 
   @override
-  String get featMwMonth => 'Month';
+  String get featMwMonth => '月';
 
   @override
-  String get featMwYear => 'Year';
+  String get featMwYear => '年';
 
   @override
   String featMwSharedMoment(Object date) {
-    return 'Shared moment $date';
+    return '共有の瞬間 $date';
   }
 
   @override
-  String get featNow => 'Now';
+  String get featNow => '現在';
 
   @override
-  String get featCasting => 'Casting…';
+  String get featCasting => 'キャスト中…';
 
   @override
-  String get featEngineUnavailable => 'Engine unavailable';
+  String get featEngineUnavailable => 'エンジン利用不可';
 
   @override
   String setWsSavedSynced(String title) {
-    return 'Saved widget \"$title\" & synced OS timeline.';
+    return 'ウィジェット「$title」を保存しOSタイムラインを同期しました。';
   }
 
   @override
   String setWsPinOpened(String size) {
-    return 'Launcher pin dialog opened for $size widget.';
+    return '$sizeウィジェットのランチャーピンダイアログを開きました。';
   }
 
   @override
   String get setWsPinUnsupported =>
-      'Launcher pinning not supported here — long-press home screen to add PARABOLA widget.';
+      'ここではランチャーピンはサポートされていません。ホーム画面を長押ししてPARABOLAウィジェットを追加してください。';
 
   @override
-  String get setWsBodiesSheetTitle => 'Bodies on this widget';
+  String get setWsBodiesSheetTitle => 'このウィジェットの天体';
 
   @override
-  String get setWsTabPresets => 'Presets';
+  String get setWsTabPresets => 'プリセット';
 
   @override
-  String get setWsTabMine => 'My Widgets';
+  String get setWsTabMine => 'マイウィジェット';
 
   @override
-  String get setWsTabCustom => 'Custom Builder';
+  String get setWsTabCustom => 'カスタムビルダー';
 
   @override
-  String get setWsTabShare => 'Share & Install';
+  String get setWsTabShare => 'シェア＆インストール';
 
   @override
-  String get setWsTitle => 'OS Widgets & Custom Studio';
+  String get setWsTitle => 'OSウィジェット＆カスタムスタジオ';
 
   @override
-  String get setWsSyncAllTooltip => 'Sync all timelines to OS';
+  String get setWsSyncAllTooltip => 'すべてのタイムラインをOSに同期';
 
   @override
   String setWsSyncedTo(String platform) {
-    return 'Widget timelines synced to $platform.';
+    return 'ウィジェットタイムラインを$platformに同期しました。';
   }
 
   @override
   String setWsEvaluatedLocally(String platform) {
-    return 'Evaluated timelines locally ($platform).';
+    return 'タイムラインをローカルで評価しました（$platform）。';
   }
 
   @override
-  String get setWsSizeLockInline => 'Lock Inline';
+  String get setWsSizeLockInline => 'インラインをロック';
 
   @override
-  String get setWsSizeLockRing => 'Lock Ring';
+  String get setWsSizeLockRing => 'リングをロック';
 
   @override
-  String get setWsSizeLockRect => 'Lock Rect';
+  String get setWsSizeLockRect => '長方形をロック';
 
   @override
-  String get setWsSizeSmall => 'Small 2x2';
+  String get setWsSizeSmall => '小 2x2';
 
   @override
-  String get setWsSizeMedium => 'Medium 4x2';
+  String get setWsSizeMedium => '中 4x2';
 
   @override
-  String get setWsSizeLarge => 'Large 4x4';
+  String get setWsSizeLarge => '大 4x4';
 
   @override
   String setWsFilterAll(int count) {
-    return 'All ($count)';
+    return 'すべて（$count）';
   }
 
   @override
-  String get setWsTradVedic => 'VEDIC';
+  String get setWsTradVedic => 'ヴェーダ';
 
   @override
-  String get setWsTradTropical => 'TROPICAL';
+  String get setWsTradTropical => 'トロピカル';
 
   @override
-  String get setWsTradHybrid => 'HYBRID';
+  String get setWsTradHybrid => 'ハイブリッド';
 
   @override
-  String get setWsTradCustom => 'CUSTOM';
+  String get setWsTradCustom => 'カスタム';
 
   @override
-  String get setWsSaveSync => 'Save & Sync';
+  String get setWsSaveSync => '保存＆同期';
 
   @override
-  String get setWsCard => 'Card';
+  String get setWsCard => 'カード';
 
   @override
-  String get setWsNoSavedTitle => 'No Saved Widgets Yet';
+  String get setWsNoSavedTitle => '保存済みウィジェットはありません';
 
   @override
   String get setWsNoSavedBody =>
-      'Save any preset or craft your own mix of 26 Vedic/Tropical slots or PowerGlove formulas.';
+      'プリセットを保存するか、26のヴェーダ/トロピカルスロットまたはPowerGloveフォーミュラから独自の組み合わせを作成してください。';
 
   @override
-  String get setWsDeleteWidget => 'Delete widget';
+  String get setWsDeleteWidget => 'ウィジェットを削除';
 
   @override
-  String get setWsDeleteSavedWidget => 'Delete saved widget';
+  String get setWsDeleteSavedWidget => '保存済みウィジェットを削除';
 
   @override
   String setWsWallpaperLabel(String name) {
-    return 'Widget wallpaper: $name';
+    return 'ウィジェット壁紙: $name';
   }
 
   @override
-  String get setWsWallpaperHeader => 'WALLPAPER';
+  String get setWsWallpaperHeader => '壁紙';
 
   @override
-  String get setWsTheme => 'Theme';
+  String get setWsTheme => 'テーマ';
 
   @override
-  String get setWsModeSlots => 'No-Code Modular Slots';
+  String get setWsModeSlots => 'ノーコード モジュラースロット';
 
   @override
-  String get setWsModeFormula => 'Custom PowerGlove Formula';
+  String get setWsModeFormula => 'カスタム パワーグローブ数式';
 
   @override
-  String get setWsWidgetTitle => 'Widget Title';
+  String get setWsWidgetTitle => 'ウィジェットタイトル';
 
   @override
-  String get setWsPrivacyRedact => 'Redact Personal if Locked';
+  String get setWsPrivacyRedact => 'ロック時に個人情報を非表示';
 
   @override
-  String get setWsPrivacyNatal => 'Show Linked Natal Always';
+  String get setWsPrivacyNatal => 'リンクされた出生図を常に表示';
 
   @override
-  String get setWsPrivacySky => 'Sky Only';
+  String get setWsPrivacySky => '空のみ';
 
   @override
-  String get setWsLinkedCase => 'Optional Linked Case (Dasha / Transits / ZR)';
+  String get setWsLinkedCase => 'オプションのリンクケース（ダーシャ / トランジット / ZR）';
 
   @override
-  String get setWsNoneSkyOnly => 'None (Sky Only)';
+  String get setWsNoneSkyOnly => 'なし（空のみ）';
 
   @override
   String setWsPickSlots(int count) {
-    return 'Pick up to 6 calculation metrics ($count/6 selected):';
+    return '最大6つの計算指標を選択（$count/6 選択済み）:';
   }
 
   @override
-  String get setWsBodies => 'Bodies';
+  String get setWsBodies => '天体';
 
   @override
-  String get setWsMidpoint => 'Midpoint';
+  String get setWsMidpoint => '中点';
 
   @override
   String get setWsFormulaHeader =>
-      'Sandboxed PowerGlove Formula (max 512 evaluation steps, offline & deterministic):';
+      'サンドボックス化されたパワーグローブ数式（最大512ステップ評価、オフライン＆決定論的）:';
 
   @override
-  String get setWsEvaluateFormula => 'Evaluate Formula';
+  String get setWsEvaluateFormula => '数式を評価';
 
   @override
-  String get setWsLivePreview => 'LIVE PREVIEW';
+  String get setWsLivePreview => 'ライブプレビュー';
 
   @override
-  String get setWsSaveCustom => 'Save Custom Widget & Sync OS';
+  String get setWsSaveCustom => 'カスタムウィジェットを保存＆OS同期';
 
   @override
   String setWsCustomItem(String title) {
-    return 'Custom: $title';
+    return 'カスタム: $title';
   }
 
   @override
-  String get setWsExportTarget => 'Widget to Export / Pin';
+  String get setWsExportTarget => 'エクスポート／ピン留めするウィジェット';
 
   @override
-  String get setWsShareCardHeader =>
-      'Social / Stories PNG Share Card (Offline Rasterizer)';
+  String get setWsShareCardHeader => 'ソーシャル／ストーリーズ PNGシェアカード（オフラインラスタライザ）';
 
   @override
-  String get setWsAspectStory => '9:16 Story';
+  String get setWsAspectStory => '9:16 ストーリーズ';
 
   @override
-  String get setWsAspectSquare => '1:1 Square';
+  String get setWsAspectSquare => '1:1 正方形';
 
   @override
-  String get setWsAspectWide => '16:9 Wide';
+  String get setWsAspectWide => '16:9 ワイド';
 
   @override
-  String get setWsRenderCard => 'Render Card PNG';
+  String get setWsRenderCard => 'カードPNGをレンダリング';
 
   @override
-  String get setWsShareCard => 'Share / Save PNG';
+  String get setWsShareCard => 'シェア／PNG保存';
 
   @override
   String setWsPlatformInstall(String platform) {
-    return 'Platform Installation ($platform)';
+    return 'プラットフォームインストール（$platform）';
   }
 
   @override
   String get setWsSupportsSummary =>
-      'Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.';
+      'Android AppWidgets（小／中／大）、iOS/macOS WidgetKit App Groups、Windows Adaptive Cards、Web <parabola-widget>に対応。';
 
   @override
-  String get setWsPinAndroidSmall => 'Pin Android Small';
+  String get setWsPinAndroidSmall => 'Android 小をピン留め';
 
   @override
-  String get setWsPinMedium => 'Medium';
+  String get setWsPinMedium => '中';
 
   @override
-  String get setWsPinLarge => 'Large';
+  String get setWsPinLarge => '大';
 
   @override
-  String get setWsCopyAdaptive => 'Copy Windows 11 Adaptive Card v1.5 JSON';
+  String get setWsCopyAdaptive => 'Windows 11 Adaptive Card v1.5 JSONをコピー';
 
   @override
-  String get setWsCopyAdaptiveTooltip => 'Copy Adaptive Card JSON';
+  String get setWsCopyAdaptiveTooltip => 'Adaptive Card JSONをコピー';
 
   @override
-  String get setWsCopiedAdaptive => 'Copied Adaptive Card v1.5 JSON.';
+  String get setWsCopiedAdaptive => 'Adaptive Card v1.5 JSONをコピーしました。';
 
   @override
-  String get setWsCopyEmbed => 'Copy Web <parabola-widget> Embed Snippet';
+  String get setWsCopyEmbed => 'Web <parabola-widget> 埋め込みスニペットをコピー';
 
   @override
-  String get setWsCopyEmbedTooltip => 'Copy HTML snippet';
+  String get setWsCopyEmbedTooltip => 'HTMLスニペットをコピー';
 
   @override
-  String get setWsCopiedEmbed => 'Copied <parabola-widget> HTML snippet.';
+  String get setWsCopiedEmbed => '<parabola-widget> HTMLスニペットをコピーしました。';
 
   @override
   String featLibResults(int count, String query) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results for \"$query\"',
-      one: '1 result for \"$query\"',
-      zero: 'No results for \"$query\"',
+      other: '$count件の結果が「$query」で見つかりました',
+      one: '「$query」の結果が1件あります',
+      zero: '「$query」の結果はありません',
     );
     return '$_temp0';
   }
 
   @override
   String featLibFirst200(Object query) {
-    return 'First 200 results for \"$query\"';
+    return '「$query」の最初の200件の結果';
   }
 
   @override
   String featLibDownloaded(Object title) {
-    return '$title downloaded';
+    return '$title をダウンロードしました';
   }
 
   @override
   String featLibDownloadFailed(Object error) {
-    return 'Download failed: $error';
+    return 'ダウンロードに失敗しました: $error';
   }
 
   @override
   String featLibDownloadOfFailed(Object title) {
-    return 'Download of $title failed';
+    return '$title のダウンロードに失敗しました';
   }
 
   @override
   String featLibRemoved(Object title) {
-    return '$title removed';
+    return '$titleを削除しました';
   }
 
   @override
-  String get featLibTitle => 'Resource Library';
+  String get featLibTitle => 'リソースライブラリ';
 
   @override
-  String get featLibSearchLabel => 'Search all downloaded texts';
+  String get featLibSearchLabel => 'ダウンロード済みテキストをすべて検索';
 
   @override
-  String get featSearch => 'Search';
+  String get featSearch => '検索';
 
   @override
   String get featLibIntro =>
-      'Classic texts in the public domain. Downloads come straight from Project Gutenberg or the Internet Archive into this device; nothing passes through PARABOLA.';
+      'パブリックドメインの古典テキスト。ダウンロードはProject GutenbergまたはInternet Archiveから直接このデバイスに取得され、PARABOLAを経由することはありません。';
 
   @override
   String featLibByline(Object author, Object translator) {
-    return '$author, trans. $translator';
+    return '$author、$translator訳';
   }
 
   @override
-  String get featLibLicencePg =>
-      'Public domain in the USA (Project Gutenberg).';
+  String get featLibLicencePg => '米国でパブリックドメイン（Project Gutenberg）。';
 
   @override
   String get featLibLicenceIa =>
-      'Published before 1929: public domain in the USA. OCR text from the scan; expect typos.';
+      '1929年以前に出版：米国でパブリックドメイン。スキャンからのOCRテキスト；誤字がある場合があります。';
 
   @override
-  String get featLibDownloadedState => 'Downloaded';
+  String get featLibDownloadedState => 'ダウンロード済み';
 
   @override
-  String get featLibRead => 'Read';
+  String get featLibRead => '読む';
 
   @override
-  String get featLibRemove => 'Remove';
+  String get featLibRemove => '削除';
 
   @override
-  String get featLibDownloading => 'Downloading…';
+  String get featLibDownloading => 'ダウンロード中…';
 
   @override
   String featLibDownload(Object size) {
-    return 'Download ($size)';
+    return 'ダウンロード（$size）';
   }
 
   @override
-  String get featLibFrontMatter => 'Front matter';
+  String get featLibFrontMatter => '前付け';
 
   @override
   String featLibPart(Object n) {
-    return 'Part $n';
+    return 'パート$n';
   }
 
   @override
-  String get featLibBookmarkAdded => 'Bookmark added';
+  String get featLibBookmarkAdded => 'ブックマークを追加しました';
 
   @override
-  String get featLibBookmarkRemoved => 'Bookmark removed';
+  String get featLibBookmarkRemoved => 'ブックマークを削除しました';
 
   @override
-  String get featLibCitationCopied => 'Citation copied';
+  String get featLibCitationCopied => '引用をコピーしました';
 
   @override
-  String get featLibBookmarks => 'Bookmarks';
+  String get featLibBookmarks => 'ブックマーク';
 
   @override
-  String get featLibContents => 'Contents';
+  String get featLibContents => '目次';
 
   @override
-  String get featLibBookmarked => 'Bookmarked';
+  String get featLibBookmarked => 'ブックマーク済み';
 
   @override
-  String get featLibCurrent => 'Current';
+  String get featLibCurrent => '現在';
 
   @override
-  String get featLibNotDownloaded => 'This text is not downloaded.';
+  String get featLibNotDownloaded => 'このテキストはダウンロードされていません。';
 
   @override
-  String get featLibContentsTooltip => 'Contents and bookmarks';
+  String get featLibContentsTooltip => '目次とブックマーク';
 
   @override
-  String get featLibRemoveBookmark => 'Remove bookmark';
+  String get featLibRemoveBookmark => 'ブックマークを削除';
 
   @override
-  String get featLibBookmarkSection => 'Bookmark this section';
+  String get featLibBookmarkSection => 'このセクションをブックマーク';
 
   @override
-  String get featLibSmallerText => 'Smaller text';
+  String get featLibSmallerText => '文字を小さく';
 
   @override
-  String get featLibLargerText => 'Larger text';
+  String get featLibLargerText => '文字を大きく';
 
   @override
-  String get featLibCopyCitation => 'Copy citation';
+  String get featLibCopyCitation => '引用をコピー';
 
   @override
   String featLibSectionOf(int n, int total) {
-    return 'Section $n of $total';
+    return 'セクション$n / $total';
   }
 
   @override
-  String get featLibShowFromStart => 'Show from the start of this section';
+  String get featLibShowFromStart => 'このセクションの最初から表示';
 
   @override
-  String get featLibPrevSection => 'Previous section';
+  String get featLibPrevSection => '前のセクション';
 
   @override
-  String get featLibNextSection => 'Next section';
+  String get featLibNextSection => '次のセクション';
 
   @override
-  String get chartActualSkyUnavailable =>
-      'The actual sky is not available for this chart.';
+  String get chartActualSkyUnavailable => 'このチャートでは実際の空は利用できません。';
 
   @override
   String chartDashaAlertsSubscribed(String system) {
-    return 'Subscribed to $system Dasha alerts for this chart.';
+    return 'このチャートの$systemダーシャアラートを購読しました。';
   }
 
   @override
-  String get chartDashaAlertsUnsubscribed =>
-      'Unsubscribed from Dasha alerts for this chart.';
+  String get chartDashaAlertsUnsubscribed => 'このチャートのダーシャアラートの購読を解除しました。';
 
   @override
   String chartDashaAlertsError(String error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return 'ダーシャアラートの購読を更新できませんでした：$error';
   }
 
   @override
   String chartOuterRingAdded(String utc) {
-    return 'Added $utc as outer transit ring on original chart';
+    return '元のチャートに外側のトランジットリングとして$utcを追加しました';
   }
 
   @override
-  String get chartSaved => 'Saved';
+  String get chartSaved => '保存しました';
 
   @override
   String chartOuterRingSaved(String label) {
-    return 'Saved outer transit ring \"$label\" to Case';
+    return '外側のトランジットリング「$label」をケースに保存しました';
   }
 
   @override
   String chartVargaSaved(String varga) {
-    return 'Saved $varga to chart';
+    return '$vargaをチャートに保存';
   }
 
   @override
-  String get chartOpenDesktopWindow => 'Open in New Desktop Window';
+  String get chartOpenDesktopWindow => '新しいデスクトップウィンドウで開く';
 
   @override
-  String get chartSpokenBriefingTooltip =>
-      'Spoken Chart Briefing & Clock-Face Wheel';
+  String get chartSpokenBriefingTooltip => '音声チャートブリーフィング＆クロックフェイスホイール';
 
   @override
-  String get chartCastTooltip => 'Cast / Wide TV Stage';
+  String get chartCastTooltip => 'キャスト / ワイドTVステージ';
 
   @override
-  String get chartTechniquesTooltip => 'Astrological Techniques';
+  String get chartTechniquesTooltip => '占星術テクニック';
 
   @override
-  String get chartTechZr => 'Zodiacal Releasing';
+  String get chartTechZr => 'ゾディアカルリリース';
 
   @override
-  String get chartTechDashas => 'Vedic Dashas (Vimshottari)';
+  String get chartTechDashas => 'ヴェーダ・ダーシャ（ヴィムショッタリ）';
 
   @override
-  String get chartTechAcg => 'Astrocartography';
+  String get chartTechAcg => 'アストロカートグラフィー';
 
   @override
-  String get chartTechLunations => 'Lunations & Eclipses';
+  String get chartTechLunations => 'ルネーション＆日食・月食';
 
   @override
-  String get chartTechPlanetarium => 'Live Planetarium';
+  String get chartTechPlanetarium => 'ライブプラネタリウム';
 
   @override
-  String get chartTechPatterns => 'Pattern & Aspect Search';
+  String get chartTechPatterns => 'パターン＆アスペクト検索';
 
   @override
-  String get chartTechTimeline => 'Full Timeline Scrubber';
+  String get chartTechTimeline => 'フルタイムラインスクラブ';
 
   @override
-  String get chartTechSidereal => 'Sidereal Observatory';
+  String get chartTechSidereal => '恒星観測所';
 
   @override
-  String get chartTechYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get chartTechYearEphemeris => '年表エフェメリス（最終手段）';
 
   @override
-  String get chartTechExport => 'Export / Send to Drive or LAN';
+  String get chartTechExport => 'エクスポート / ドライブまたはLANへ送信';
 
   @override
-  String get chartTechHumanDesign => 'Human Design';
+  String get chartTechHumanDesign => 'ヒューマンデザイン';
 
   @override
-  String get chartMoreMenuTooltip => 'Chart Style, Lenses & Options';
+  String get chartMoreMenuTooltip => 'チャートスタイル、レンズ＆オプション';
 
   @override
-  String get chartMenuWallpaper => 'Wallpaper & Frosted Glass';
+  String get chartMenuWallpaper => '壁紙＆フロストガラス';
 
   @override
-  String get chartMenuContributeKb => 'Contribute to KB';
+  String get chartMenuContributeKb => 'ナレッジベースに貢献';
 
   @override
-  String get chartMenuHideLots => 'Hide Lots (Fortune/Spirit)';
+  String get chartMenuHideLots => 'ロット（フォーチュン／スピリット）を非表示';
 
   @override
-  String get chartMenuShowLots => 'Show Lots (Fortune/Spirit)';
+  String get chartMenuShowLots => 'ロット（フォーチュン／スピリット）を表示';
 
   @override
-  String get chartMenuHideArabicParts => 'Hide Arabic Parts Catalog';
+  String get chartMenuHideArabicParts => 'アラビックパーツカタログを非表示';
 
   @override
-  String get chartMenuShowArabicParts => 'Arabic Parts Catalog (150+)';
+  String get chartMenuShowArabicParts => 'アラビックパーツカタログ（150以上）';
 
   @override
-  String get chartMenuHideFixedStars => 'Hide Fixed Stars on Wheel';
+  String get chartMenuHideFixedStars => '固定星をホイールに非表示';
 
   @override
-  String get chartMenuShowFixedStars => 'Show Fixed Stars on Wheel';
+  String get chartMenuShowFixedStars => '固定星をホイールに表示';
 
   @override
-  String get chartMenuHideMidpoints => 'Hide All Midpoints';
+  String get chartMenuHideMidpoints => 'すべての中点を非表示';
 
   @override
-  String get chartMenuShowMidpoints => 'Show All Midpoints';
+  String get chartMenuShowMidpoints => 'すべての中点を表示';
 
   @override
-  String get chartMenuHideAspectLines => 'Hide Aspect Lines';
+  String get chartMenuHideAspectLines => 'アスペクトラインを非表示';
 
   @override
-  String get chartMenuShowAspectLines => 'Show Aspect Lines';
+  String get chartMenuShowAspectLines => 'アスペクトラインを表示';
 
   @override
-  String get chartHideTransits => 'Hide Transits';
+  String get chartHideTransits => 'トランジットを非表示';
 
   @override
-  String get chartShowTransits => 'Show Transits';
+  String get chartShowTransits => 'トランジットを表示';
 
   @override
-  String get chartMenuAddWoundRing => 'Add Wound as Outer Transit Ring';
+  String get chartMenuAddWoundRing => '傷を外側トランジットリングとして追加';
 
   @override
-  String get chartMenuSaveWound => 'Save Wound Chart to Case / Tab';
+  String get chartMenuSaveWound => '傷チャートをケース／タブに保存';
 
   @override
-  String get chartMenuShareQr => 'Share via QR';
+  String get chartMenuShareQr => 'QRでシェア';
 
   @override
-  String get chartMenuHouseZodiac => 'House & Zodiac Settings';
+  String get chartMenuHouseZodiac => 'ハウス＆ゾディアック設定';
 
   @override
-  String get chartMenuOpenNewTab => 'Open in New Tab';
+  String get chartMenuOpenNewTab => '新しいタブで開く';
 
   @override
-  String get chartMenuDefaultSettings => 'Default Chart Settings (35+)';
+  String get chartMenuDefaultSettings => 'デフォルトチャート設定（35以上）';
 
   @override
-  String get chartMenuAlertsRole => 'Alerts, Client Role & Contact';
+  String get chartMenuAlertsRole => 'アラート、クライアントロール＆連絡先';
 
   @override
   String chartToggleShown(String what) {
-    return '$what shown';
+    return '$whatを表示';
   }
 
   @override
   String chartToggleHidden(String what) {
-    return '$what hidden';
+    return '$whatを非表示';
   }
 
   @override
-  String get chartAnnounceNow => 'Now';
+  String get chartAnnounceNow => '現在';
 
   @override
-  String get chartToggleLots => 'Lots';
+  String get chartToggleLots => 'アラビア点';
 
   @override
-  String get chartToggleAsteroids => 'Asteroids';
+  String get chartToggleAsteroids => '小惑星';
 
   @override
-  String get chartToggleFixedStars => 'Fixed stars';
+  String get chartToggleFixedStars => '固定星';
 
   @override
-  String get chartToggleMidpoints => 'Midpoints';
+  String get chartToggleMidpoints => 'ミッドポイント';
 
   @override
   String chartUncertaintyWindow(String hours) {
-    return 'TIME UNCERTAINTY WINDOW (±${hours}h)';
+    return '時間不確定ウィンドウ（±${hours}h）';
   }
 
   @override
   String chartHouselessWindow(String hours) {
-    return 'HOUSELESS CHART • ±${hours}h WINDOW';
+    return 'ハウスレスチャート • ±${hours}h ウィンドウ';
   }
 
   @override
   String chartBiwheelBanner(String inner, String outer) {
-    return 'BIWHEEL: $inner × $outer';
+    return '二重円：$inner × $outer';
   }
 
   @override
-  String get chartSwap => 'Swap';
+  String get chartSwap => '入れ替え';
 
   @override
   String chartOuterRingBanner(String inner, String utc) {
-    return 'OUTER TRANSIT RING: $inner × $utc';
+    return '外側トランジットリング：$inner × $utc';
   }
 
   @override
   String chartOuterRingsBanner(int count, String inner) {
-    return '$count OUTER RINGS • $inner';
+    return '$count 個の外側リング • $inner';
   }
 
   @override
-  String get chartClearAll => 'Clear All';
+  String get chartClearAll => 'すべてクリア';
 
   @override
-  String get chartRingOuter => 'Outer';
+  String get chartRingOuter => '外側';
 
   @override
   String chartRingN(int n) {
-    return 'Ring $n';
+    return 'リング $n';
   }
 
   @override
-  String get chartRingOpenTooltip => 'Open transit ring in standalone tab';
+  String get chartRingOpenTooltip => 'トランジットリングを独立タブで開く';
 
   @override
-  String get chartRingRemoveTooltip => 'Remove outer transit ring';
+  String get chartRingRemoveTooltip => '外側トランジットリングを削除';
 
   @override
   String chartLiveTransitsRing(String utc) {
-    return 'Live Transits Ring: $utc';
+    return 'ライブトランジットリング：$utc';
   }
 
   @override
-  String get chartHideLive => 'Hide Live';
+  String get chartHideLive => 'ライブを非表示';
 
   @override
   String chartRingLive(String moment) {
-    return 'Live $moment';
+    return 'ライブ $moment';
   }
 
   @override
-  String get toolObsSectionOverview => 'Overview';
+  String get toolObsSectionOverview => '概要';
 
   @override
-  String get toolObsSectionVargaExplorer => 'Varga Explorer (D1–D150)';
+  String get toolObsSectionVargaExplorer => 'ヴァルガエクスプローラー（D1–D150）';
 
   @override
-  String get toolObsSectionShadbala => 'Shadbala & Avasthas';
+  String get toolObsSectionShadbala => 'シャドバラ＆アヴァスタ';
 
   @override
-  String get toolObsSectionAshtakavarga => 'Ashtakavarga & Kakshyas';
+  String get toolObsSectionAshtakavarga => 'アシュタカヴァルガ＆カクシャ';
 
   @override
-  String get toolObsSectionYogas => 'Classical Yogas';
+  String get toolObsSectionYogas => '古典ヨーガ';
 
   @override
-  String get toolObsSectionSpecialLagnas => 'Special Lagnas & Upagrahas';
+  String get toolObsSectionSpecialLagnas => '特別ラグナ＆ウプラハ';
 
   @override
-  String get toolObsSectionDashaExplorer => 'Dasha Explorer';
+  String get toolObsSectionDashaExplorer => 'ダーシャエクスプローラー';
 
   @override
-  String get toolObsSectionJaimini => 'Jaimini Sutras';
+  String get toolObsSectionJaimini => 'ジャイミニ・スートラ';
 
   @override
-  String get toolObsSectionNakshatra => 'Nakshatra & Ashtakoota';
+  String get toolObsSectionNakshatra => 'ナクシャトラ＆アシュタクータ';
 
   @override
-  String get toolObsSectionPanchanga => 'Daily Panchanga';
+  String get toolObsSectionPanchanga => 'デイリーパーンチャンガ';
 
   @override
-  String get toolObsSectionMuhurta => 'Electional Muhurta';
+  String get toolObsSectionMuhurta => '選挙占星術（ムフルタ）';
 
   @override
-  String get toolObsSectionVarshaphala => 'Varshaphala & KP 249';
+  String get toolObsSectionVarshaphala => 'ヴァルシャファラ＆KP 249';
 
   @override
-  String get toolObsSectionDignities => 'Dignities & Bounds';
+  String get toolObsSectionDignities => '尊厳＆境界';
 
   @override
-  String get toolObsSectionMasterOfNativity => 'Master of the Nativity';
+  String get toolObsSectionMasterOfNativity => 'ネイティビティの支配星';
 
   @override
-  String get toolObsSectionAntiscia => 'Antiscia & Mirrors';
+  String get toolObsSectionAntiscia => 'アンティスキア＆ミラー';
 
   @override
-  String get toolObsSectionOverlays => 'Chart Overlays Control';
+  String get toolObsSectionOverlays => 'チャートオーバーレイ制御';
 
   @override
-  String get toolObsSectionZr => 'Zodiacal Releasing Bridge';
+  String get toolObsSectionZr => 'ゾディアクリリースブリッジ';
 
   @override
-  String get toolObsSectionProfections => 'Profections & Firdaria';
+  String get toolObsSectionProfections => 'プロフェクション＆フィルダリア';
 
   @override
-  String get toolObsSectionDirections => 'Distributions & Directions';
+  String get toolObsSectionDirections => 'ディストリビューション＆ディレクション';
 
   @override
-  String get toolObsSectionTropicalCharts => 'Returns, Harmonics & 90° Dial';
+  String get toolObsSectionTropicalCharts => 'リターン、ハーモニクス＆90°ダイヤル';
 
   @override
-  String get toolObsSectionProgressions => 'Progressions, Solar Arc & Returns';
+  String get toolObsSectionProgressions => 'プログレッション、ソーラーアーク＆リターン';
 
   @override
-  String get toolObsSectionElectional => 'Electional, Horary & Hours';
+  String get toolObsSectionElectional => '選挙占星術・ホラリー・時間';
 
   @override
-  String get toolObsSectionTemporalLab => 'Temporal Query Lab';
+  String get toolObsSectionTemporalLab => '時間クエリラボ';
 
   @override
-  String get toolObsLiveResearchEpoch => 'Live Research Epoch';
+  String get toolObsLiveResearchEpoch => 'ライブリサーチエポック';
 
   @override
-  String get toolObsChartFallback => 'Observatory Chart';
+  String get toolObsChartFallback => '天文台チャート';
 
   @override
-  String get toolObsBothTraditions => 'Both';
+  String get toolObsBothTraditions => '両方';
 
   @override
-  String get toolObsNativeActive => 'DE441 Native Active';
+  String get toolObsNativeActive => 'DE441 ネイティブ有効';
 
   @override
-  String get toolObsOfflinePreview => 'Offline / Test Preview';
+  String get toolObsOfflinePreview => 'オフライン / テストプレビュー';
 
   @override
-  String get toolObsComputationNotice => 'Computation Notice';
+  String get toolObsComputationNotice => '計算に関する注意';
 
   @override
-  String get toolObsQueryBuilderTitle => 'Smith-Rule Temporal Query Builder';
+  String get toolObsQueryBuilderTitle => 'スミスルール時間クエリビルダー';
 
   @override
   String get toolObsQueryBuilderSubtitle =>
-      'Combines Dasha, ZR, Firdaria, Profection & Hermite DE441 Transits';
+      'ダーシャ、ZR、フィルダリア、プロフェクション、ヘルミテ DE441 トランジットを統合';
 
   @override
-  String get toolObsProfectionCondition => 'Profection House Condition:';
+  String get toolObsProfectionCondition => 'プロフェクションハウスの状態:';
 
   @override
-  String get toolObsTraceTitle =>
-      'Query Execution Trace (Smith-Rule Cost Pushdown)';
+  String get toolObsTraceTitle => 'クエリ実行トレース（スミスルールコストプッシュダウン）';
 
   @override
-  String get toolObsColPredicate => 'Predicate';
+  String get toolObsColPredicate => '述語';
 
   @override
-  String get toolObsColSmithCost => 'Smith Cost';
+  String get toolObsColSmithCost => 'スミスコスト';
 
   @override
-  String get toolObsColInput => 'Input (d)';
+  String get toolObsColInput => '入力 (d)';
 
   @override
-  String get toolObsColOut => 'Out (d)';
+  String get toolObsColOut => '出力 (d)';
 
   @override
-  String get toolObsColIntervals => 'Intervals';
+  String get toolObsColIntervals => '間隔';
 
   @override
   String toolObsMatchingIntervals(Object count) {
-    return 'Matching Time Intervals ($count)';
+    return '一致する時間間隔 ($count)';
   }
 
   @override
   String toolObsTapRunQuery(Object button) {
-    return 'Tap \"$button\" to compute matching intervals.';
+    return '「$button」をタップして一致する間隔を計算します。';
   }
 
   @override
-  String get toolObsExportedCsv => 'Exported CSV (Copied to Clipboard)';
+  String get toolObsExportedCsv => 'エクスポート済み CSV（クリップボードにコピー）';
 
   @override
   String get caseCreateLocationDetectFailed =>
-      'Could not detect your location. Try setting it manually in Settings.';
+      '位置情報を検出できませんでした。設定で手動で設定してください。';
 
   @override
-  String get caseCreateDiscardMessage =>
-      'You have unsaved chart details that have not been saved yet.';
+  String get caseCreateDiscardMessage => '保存されていないチャートの詳細があります。';
 
   @override
-  String get caseCreateDiscardConfirm => 'Discard Changes';
+  String get caseCreateDiscardConfirm => '変更を破棄';
 
   @override
-  String get caseCreateAddChartHeading => 'ADD CHART TO CASE';
+  String get caseCreateAddChartHeading => 'ケースにチャートを追加';
 
   @override
-  String get caseCreateCaseTypeSection => 'CASE TYPE';
+  String get caseCreateCaseTypeSection => 'ケースタイプ';
 
   @override
-  String get caseCreateTypeNatal => 'NATAL CHART';
+  String get caseCreateTypeNatal => 'ネイタルチャート';
 
   @override
-  String get caseCreateTypeCelebrity => 'CELEBRITY';
+  String get caseCreateTypeCelebrity => '有名人';
 
   @override
-  String get caseCreateTypeEvent => 'EVENT CHART';
+  String get caseCreateTypeEvent => 'イベントチャート';
 
   @override
-  String get caseCreateTypeElection => 'ELECTION';
+  String get caseCreateTypeElection => '選挙';
 
   @override
-  String get caseCreateTypeRelationship => 'RELATIONSHIP';
+  String get caseCreateTypeRelationship => '関係性';
 
   @override
-  String get caseCreateTypeInvestigation => 'INVESTIGATION';
+  String get caseCreateTypeInvestigation => '調査';
 
   @override
-  String get caseCreateChartRoleSection => 'CHART ROLE IN CASE';
+  String get caseCreateChartRoleSection => 'ケース内のチャートの役割';
 
   @override
-  String get caseCreateRoleNatal => 'Natal';
+  String get caseCreateRoleNatal => 'ネイタル';
 
   @override
-  String get caseCreateRolePartner => 'Partner';
+  String get caseCreateRolePartner => 'パートナー';
 
   @override
-  String get caseCreateRoleEvent => 'Event';
+  String get caseCreateRoleEvent => 'イベント';
 
   @override
-  String get caseCreateRoleTransit => 'Transit';
+  String get caseCreateRoleTransit => 'トランジット';
 
   @override
-  String get caseCreateRoleYearProfile => 'Year Profile';
+  String get caseCreateRoleYearProfile => 'イヤープロファイル';
 
   @override
-  String get caseCreateElectionTitle => 'ELECTION TITLE';
+  String get caseCreateElectionTitle => '選挙タイトル';
 
   @override
-  String get caseCreateEventTitle => 'EVENT TITLE';
+  String get caseCreateEventTitle => 'イベントタイトル';
 
   @override
-  String get caseCreateNativeName => 'NATIVE NAME';
+  String get caseCreateNativeName => 'ネイティブネーム';
 
   @override
-  String get caseCreateChartLabelHint => 'e.g. Partner Natal or Solar Return';
+  String get caseCreateChartLabelHint => '例：パートナーのネイタルチャート、ソーラーリターン';
 
   @override
-  String get caseCreateElectionHint => 'e.g. Shop opening';
+  String get caseCreateElectionHint => '例：店舗オープン';
 
   @override
-  String get caseCreateEventHint => 'e.g. Solar Eclipse';
+  String get caseCreateEventHint => '例：日食';
 
   @override
-  String get caseCreateNameHint => 'e.g. Aileen';
+  String get caseCreateNameHint => '例：アイリーン';
 
   @override
-  String get caseCreatePronounsLabel => 'PRONOUNS (OPTIONAL)';
+  String get caseCreatePronounsLabel => '代名詞（任意）';
 
   @override
-  String get caseCreatePronounsHint => 'e.g. she/her, he/him, they/them';
+  String get caseCreatePronounsHint => '例：she/her, he/him, they/them';
 
   @override
-  String get caseCreateDesignationSection => 'SUBJECT DESIGNATION & ALERTS';
+  String get caseCreateDesignationSection => '対象者の指定とアラート';
 
   @override
-  String get caseCreateAlertsSelf => 'Auto-receive personal guidance alerts';
+  String get caseCreateAlertsSelf => '個人向けガイダンスアラートを自動受信';
 
   @override
-  String get caseCreateAlertsClient =>
-      'Opt-in to client check-in alerts (e.g. Saturn Return)';
+  String get caseCreateAlertsClient => 'クライアントチェックインアラートを受信（例：土星回帰）';
 
   @override
-  String get caseCreateAlertsOther =>
-      'Opt-in to transit & return alerts for this chart';
+  String get caseCreateAlertsOther => 'このチャートのトランジット＆リターンアラートを受信';
 
   @override
-  String get caseCreateContactSection => 'CONTACT INFO & ADDRESS (OPTIONAL)';
+  String get caseCreateContactSection => '連絡先＆住所（任意）';
 
   @override
-  String get caseCreateContactSubtitle =>
-      'Phone, email, mailing address & OS Contacts / .vcf import';
+  String get caseCreateContactSubtitle => '電話、メール、郵送先住所、OS連絡先／.vcfインポート';
 
   @override
-  String get caseCreateImportOsContacts => 'Import from OS Contacts';
+  String get caseCreateImportOsContacts => 'OS連絡先からインポート';
 
   @override
-  String get caseCreateImportVcf => 'Import .vcf Card';
+  String get caseCreateImportVcf => '.vcfカードをインポート';
 
   @override
-  String get caseCreateFullContactName => 'Full Contact Name';
+  String get caseCreateFullContactName => '連絡先のフルネーム';
 
   @override
-  String get caseCreateEmptyFolder =>
-      'Create empty case folder first (add charts later)';
+  String get caseCreateEmptyFolder => '空のケースフォルダを先に作成（後でチャートを追加）';
 
   @override
-  String get caseCreateDatePrecisionSection => 'DATE PRECISION';
+  String get caseCreateDatePrecisionSection => '日付の精度';
 
   @override
-  String get caseCreateDateFull => 'Full Date';
+  String get caseCreateDateFull => '完全な日付';
 
   @override
-  String get caseCreateDateYearMonth => 'Year + Month';
+  String get caseCreateDateYearMonth => '年＋月';
 
   @override
-  String get caseCreateDateYearOnly => 'Year Only';
+  String get caseCreateDateYearOnly => '年のみ';
 
   @override
-  String get caseCreateTimePrecisionSection => 'TIME PRECISION';
+  String get caseCreateTimePrecisionSection => '時刻の精度';
 
   @override
-  String get caseCreateTimeExact => 'Exact Time';
+  String get caseCreateTimeExact => '正確な時刻';
 
   @override
-  String get caseCreateTimeSunrise => 'Sunrise';
+  String get caseCreateTimeSunrise => '日の出';
 
   @override
-  String get caseCreateTimeNoon => 'Noon';
+  String get caseCreateTimeNoon => '正午';
 
   @override
-  String get caseCreateTimeUnknown => 'Unknown';
+  String get caseCreateTimeUnknown => '不明';
 
   @override
-  String get caseCreateYearSection => 'YEAR (YYYY)';
+  String get caseCreateYearSection => '年（YYYY）';
 
   @override
-  String get caseCreateYearMonthSection => 'YEAR & MONTH (YYYY-MM)';
+  String get caseCreateYearMonthSection => '年と月（YYYY-MM）';
 
   @override
-  String get caseCreateLocalDateTimeSection => 'LOCAL DATE & TIME';
+  String get caseCreateLocalDateTimeSection => '現地日時';
 
   @override
-  String get caseCreateYearHint => 'e.g. 1995';
+  String get caseCreateYearHint => '例：1995';
 
   @override
-  String get caseCreateMonthHint => 'e.g. July 1995';
+  String get caseCreateMonthHint => '例：1995年7月';
 
   @override
-  String get caseCreateDateTimeHint => 'e.g. Jul 14 1995 6:12 pm';
+  String get caseCreateDateTimeHint => '例：1995年7月14日 午後6時12分';
 
   @override
-  String get caseCreateDateHint => 'e.g. Jul 14 1995';
+  String get caseCreateDateHint => '例：1995年7月14日';
 
   @override
-  String get caseCreatePickDate => 'Pick Date';
+  String get caseCreatePickDate => '日付を選択';
 
   @override
-  String get caseCreatePickTime => 'Pick Time';
+  String get caseCreatePickTime => '時刻を選択';
 
   @override
-  String get caseCreateLocationSection =>
-      'LOCATION (OPTIONAL — BLANK FOR HOUSELESS)';
+  String get caseCreateLocationSection => '場所（任意 — 空欄でハウスレス）';
 
   @override
-  String get caseCreateLocationHint => 'City, State, Country (or leave blank)';
+  String get caseCreateLocationHint => '市、州、国（または空欄のまま）';
 
   @override
-  String get caseCreateDetectLocationTooltip => 'Use Current Detected Location';
+  String get caseCreateDetectLocationTooltip => '現在検出された場所を使用';
 
   @override
-  String get caseCreateClearLocationTooltip => 'Clear location';
+  String get caseCreateClearLocationTooltip => '場所をクリア';
 
   @override
   String caseCreateUseManualLocation(String name) {
-    return 'Use Manual Location ($name)';
+    return '手動で場所を指定（$name）';
   }
 
   @override
-  String get caseCreateManualLocationSet => 'set';
+  String get caseCreateManualLocationSet => '設定済み';
 
   @override
-  String get caseCreateUseCurrentLocation => 'Use My Current Location';
+  String get caseCreateUseCurrentLocation => '現在地を使用';
 
   @override
-  String get caseCreateYearOnlyNote =>
-      'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.';
+  String get caseCreateYearOnlyNote => '年単位の項目は、12ヶ月のエフェメリス分析と惑星の範囲を生成します。';
 
   @override
-  String get caseCreateMonthOnlyNote =>
-      'Month-only entries produce a houseless sparse chart with uncertainty arcs.';
+  String get caseCreateMonthOnlyNote => '月単位の項目は、ハウスのないスパースチャートと不確実性アークを生成します。';
 
   @override
   String get caseCreateBlankLocationNote =>
-      'Blank location computes a houseless chart with ±12h timezone uncertainty.';
+      '場所が空欄の場合、±12hのタイムゾーン不確実性を持つハウスのないチャートが計算されます。';
 
   @override
   String get caseCreateResolvedLocationNote =>
-      'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.';
+      '解決された座標は、Placidus/Whole Signハウスとローカルスカイを固定します。';
 
   @override
-  String get caseCreateHouseSystemSection => 'HOUSE SYSTEM';
+  String get caseCreateHouseSystemSection => 'ハウスシステム';
 
   @override
-  String get caseCreateSelectHouseSystem => 'Select house system';
+  String get caseCreateSelectHouseSystem => 'ハウスシステムを選択';
 
   @override
-  String get caseCreateZodiacSection => 'ZODIAC SYSTEM';
+  String get caseCreateZodiacSection => '黄道システム';
 
   @override
-  String get caseCreateWorkspaceButton => 'CREATE CASE WORKSPACE';
+  String get caseCreateWorkspaceButton => 'ケースワークスペースを作成';
 
   @override
-  String get caseCreateSaveChangesButton => 'SAVE CHANGES';
+  String get caseCreateSaveChangesButton => '変更を保存';
 
   @override
-  String get caseCreateCalculateButton => 'CALCULATE CHART';
+  String get caseCreateCalculateButton => 'チャートを計算';
 
   @override
   String caseCreateReadAs(String when) {
-    return 'Read as $when';
+    return '$whenとして読み取る';
   }
 
   @override
-  String get caseCreateFormatYear => 'a year, like 1995';
+  String get caseCreateFormatYear => '年、例：1995';
 
   @override
-  String get caseCreateFormatMonth => 'a month and year, like July 1995';
+  String get caseCreateFormatMonth => '月と年、例：1995年7月';
 
   @override
-  String get caseCreateFormatDateTime =>
-      'a date and time, like Jul 14, 1995 6:12 PM';
+  String get caseCreateFormatDateTime => '日付と時刻、例：1995年7月14日 午後6時12分';
 
   @override
-  String get caseCreateFormatDate => 'a date, like Jul 14, 1995';
+  String get caseCreateFormatDate => '日付、例：1995年7月14日';
 
   @override
   String caseCreateTryFormat(String format) {
-    return 'Try $format';
+    return '$formatを試す';
   }
 
   @override
   String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason. Try $format';
+    return '$reason。$formatを試す';
   }
 
   @override
   String caseCreateCreateFailed(String error) {
-    return 'Could not create case: $error';
+    return 'ケースの作成に失敗しました：$error';
   }
 
   @override
   String caseCreateEnterDateAs(String format) {
-    return 'Enter the date & time as $format';
+    return '日付と時刻を$formatで入力してください';
   }
 
   @override
   String caseCreateLocationNotFound(String place) {
-    return 'Could not find \"$place\" — select from city suggestions';
+    return '\"$place\"が見つかりません。都市の候補から選択してください';
   }
 
   @override
   String caseCreateLocationNotFoundOrBlank(String place) {
-    return 'Could not find \"$place\" — select from city suggestions or leave blank';
+    return '\"$place\"が見つかりません。都市の候補から選択するか、空欄のままにしてください';
   }
 
   @override
   String caseCreateSaveFailed(String error) {
-    return 'Could not save case: $error';
+    return 'ケースの保存に失敗しました：$error';
   }
 
   @override
   String setNotifUpdateFailed(String error) {
-    return 'Could not update alert settings: $error';
+    return 'アラート設定の更新に失敗しました：$error';
   }
 
   @override
-  String get setNotifCaseLoadFailed =>
-      'Case could not be loaded (check lock status).';
+  String get setNotifCaseLoadFailed => 'ケースを読み込めませんでした（ロック状態を確認してください）。';
 
   @override
-  String get setNotifTitle => 'Notification Bus & Client Alerts';
+  String get setNotifTitle => '通知バスとクライアントアラート';
 
   @override
-  String get setNotifEvaluateTooltip => 'Evaluate Transits & Alerts Now';
+  String get setNotifEvaluateTooltip => 'トランジットとアラートを今すぐ評価';
 
   @override
   String setNotifTabAlerts(int count) {
-    return 'Alerts ($count)';
+    return 'アラート（$count）';
   }
 
   @override
-  String get setNotifTabSettings => 'Subscriptions & Settings';
+  String get setNotifTabSettings => '購読と設定';
 
   @override
   String get setNotifBlocked =>
-      'System notifications are off for PARABOLA. Alerts are kept here until you allow them.';
+      'PARABOLAのシステム通知はオフになっています。許可するまでアラートはここに保持されます。';
 
   @override
-  String get setNotifAllow => 'Allow';
+  String get setNotifAllow => '許可';
 
   @override
-  String get setNotifLoadFailed => 'Failed loading notifications';
+  String get setNotifLoadFailed => '通知の読み込みに失敗しました';
 
   @override
-  String get setNotifEmptyTitle => 'No upcoming alerts in the current window.';
+  String get setNotifEmptyTitle => '現在のウィンドウに予定されているアラートはありません。';
 
   @override
   String get setNotifEmptyBody =>
-      'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.';
+      'オプトアウトしない限り、ご自身のインベスティゲーターチャートは自動的に監視されます。他の人間およびクライアントのチャートは、オプトインした場合にここに表示されます。';
 
   @override
-  String get setNotifToday => 'Today';
+  String get setNotifToday => '今日';
 
   @override
   String setNotifInDays(int days) {
-    return 'In ${days}d';
+    return '${days}d後';
   }
 
   @override
   String setNotifDaysAgo(int days) {
-    return '${days}d ago';
+    return '${days}d前';
   }
 
   @override
-  String get setNotifBadgeClient => 'CLIENT CHECK-IN';
+  String get setNotifBadgeClient => 'クライアントチェックイン';
 
   @override
-  String get setNotifBadgePersonal => 'PERSONAL';
+  String get setNotifBadgePersonal => 'パーソナル';
 
   @override
-  String get setNotifBadgeDasha => 'DASHA';
+  String get setNotifBadgeDasha => 'ダーシャ';
 
   @override
-  String get setNotifAlertActions => 'Alert actions';
+  String get setNotifAlertActions => 'アラート操作';
 
   @override
-  String get setNotifSnooze24h => 'Snooze 24 hours';
+  String get setNotifSnooze24h => '24時間スヌーズ';
 
   @override
-  String get setNotifSnooze3d => 'Snooze 3 days';
+  String get setNotifSnooze3d => '3日間スヌーズ';
 
   @override
-  String get setNotifSnooze7d => 'Snooze 7 days';
+  String get setNotifSnooze7d => '7日間スヌーズ';
 
   @override
-  String get setNotifDismissAlert => 'Dismiss alert';
+  String get setNotifDismissAlert => 'アラートを閉じる';
 
   @override
   String setNotifHouse(int n) {
-    return 'House $n';
+    return 'ハウス $n';
   }
 
   @override
-  String get setNotifDismiss => 'Dismiss';
+  String get setNotifDismiss => '閉じる';
 
   @override
-  String get setNotifBehavior => 'Notification Bus Behavior';
+  String get setNotifBehavior => '通知バスの動作';
 
   @override
-  String get setNotifEnable => 'Enable Proactive Notification Bus';
+  String get setNotifEnable => 'プロアクティブ通知バスを有効化';
 
   @override
   String get setNotifEnableSubtitle =>
-      'Evaluate upcoming lunations, transits, lifecycle returns, and ZR shifts in the background.';
+      'バックグラウンドで、近い新月・満月、トランジット、ライフサイクルリターン、ZRシフトを評価します。';
 
   @override
-  String get setNotifInvestigatorAuto => 'Auto-Alert on Investigator Chart';
+  String get setNotifInvestigatorAuto => 'インベスティゲーターチャートで自動アラート';
 
   @override
   String get setNotifInvestigatorAutoSubtitle =>
-      'Your own chart receives advance alerts automatically unless you opt out here (or override per chart below).';
+      'ご自身のチャートには、ここでオプトアウトしない限り（または下の各チャートでオーバーライドしない限り）、事前アラートが自動的に送信されます。';
 
   @override
-  String get setNotifAdvanceLead => 'Advance Lead';
+  String get setNotifAdvanceLead => '事前通知';
 
   @override
-  String get setNotifSameDay => 'Same day';
+  String get setNotifSameDay => '当日';
 
   @override
   String setNotifDaysBefore(int days) {
-    return '$days days before';
+    return '$days日前';
   }
 
   @override
-  String get setNotifScanHorizon => 'Scan Horizon';
+  String get setNotifScanHorizon => 'ホライゾンスキャン';
 
   @override
   String setNotifNextDays(int days) {
-    return 'Next $days days';
+    return '今後$days日間';
   }
 
   @override
-  String get setNotifCheckCadence => 'Check Cadence';
+  String get setNotifCheckCadence => 'チェック頻度';
 
   @override
   String setNotifEveryHours(int hours) {
-    return 'Every ${hours}h';
+    return '$hours時間ごと';
   }
 
   @override
   String setNotifEveryMinutes(int minutes) {
-    return 'Every ${minutes}m';
+    return '$minutes分ごと';
   }
 
   @override
   String setNotifQuietHours(String start, String end) {
-    return 'Quiet Hours ($start:00–$end:00)';
+    return '静かな時間帯（$start:00–$end:00）';
   }
 
   @override
-  String get setNotifExtraPoints => 'Extra Natal Points';
+  String get setNotifExtraPoints => '追加の出生点';
 
   @override
   String get setNotifExtraPointsBody =>
-      'Outer-planet transit alerts watch natal Sun, Moon, Venus, Mars and the angles. Add any other points you want watched: planets, asteroids, lots or midpoints.';
+      '外惑星トランジットアラートでは、出生の太陽、月、金星、火星、角点を監視します。監視したい他の点（惑星、小惑星、ロット、ミッドポイントなど）を追加できます。';
 
   @override
-  String get setNotifWatchMidpoint => 'Watch a midpoint';
+  String get setNotifWatchMidpoint => 'ミッドポイントを監視';
 
   @override
-  String get setNotifChoosePoints => 'Choose points';
+  String get setNotifChoosePoints => '点を選択';
 
   @override
-  String get setNotifExtraPointsSheet => 'Extra natal points to watch';
+  String get setNotifExtraPointsSheet => '監視する追加の出生点';
 
   @override
-  String get setNotifCategories => 'Alert Categories & Zodiacal Releasing Lots';
+  String get setNotifCategories => 'アラートカテゴリとゾディアカルリリースのロット';
 
   @override
-  String get setNotifCatLunations => 'New & Full Moons (with natal house)';
+  String get setNotifCatLunations => '新月・満月（出生ハウス付き）';
 
   @override
-  String get setNotifCatEclipses => 'Solar & Lunar Eclipses';
+  String get setNotifCatEclipses => '日食・月食';
 
   @override
-  String get setNotifCatReturns =>
-      'Lifecycle Returns (Saturn, Jupiter, Uranus Opposition, Chiron, Nodal)';
+  String get setNotifCatReturns => 'ライフサイクルリターン（土星、木星、天王星オポジション、キロン、ノード）';
 
   @override
-  String get setNotifCatTransits =>
-      'Major Outer-to-Inner Transits & Profection Time Lord Hits';
+  String get setNotifCatTransits => '主要外惑星→内惑星トランジットとプロフェクションタイムロードヒット';
 
   @override
-  String get setNotifCatZr => 'Major Zodiacal Releasing L1 / L2 Chapter Shifts';
+  String get setNotifCatZr => '主要ゾディアカルリリース L1 / L2 チャプターシフト';
 
   @override
-  String get setNotifCatStations => 'Planetary Retrograde & Direct Stations';
+  String get setNotifCatStations => '惑星の逆行・順行ステーション';
 
   @override
-  String get setNotifCatWatches => 'Custom Celestial Pattern Watches';
+  String get setNotifCatWatches => 'カスタム天体パターンウォッチ';
 
   @override
-  String get setNotifCatDashas => 'Vedic Dasha Transitions (MD / AD / PD)';
+  String get setNotifCatDashas => 'ヴェーダンダシャ遷移（MD / AD / PD）';
 
   @override
-  String get setNotifCatElections =>
-      'Custom Election Reminders (Electional Lab / CLI)';
+  String get setNotifCatElections => 'カスタム選挙リマインダー（エレクショナルラボ / CLI）';
 
   @override
-  String get setNotifZrLots => 'Monitored ZR Lots:';
+  String get setNotifZrLots => '監視するZRロット：';
 
   @override
-  String get setNotifLotFortune => 'Fortune';
+  String get setNotifLotFortune => 'フォーチュン';
 
   @override
-  String get setNotifLotSpirit => 'Spirit';
+  String get setNotifLotSpirit => 'スピリット';
 
   @override
-  String get setNotifLotEros => 'Eros';
+  String get setNotifLotEros => 'エロス';
 
   @override
-  String get setNotifLotNecessity => 'Necessity';
+  String get setNotifLotNecessity => '必然性';
 
   @override
-  String get setNotifLotCourage => 'Courage';
+  String get setNotifLotCourage => '勇気';
 
   @override
-  String get setNotifLotVictory => 'Victory';
+  String get setNotifLotVictory => '勝利';
 
   @override
-  String get setNotifLotNemesis => 'Nemesis';
+  String get setNotifLotNemesis => '宿敵';
 
   @override
-  String get setNotifDashaSystem => 'Dasha Alert System';
+  String get setNotifDashaSystem => 'ダーシャアラートシステム';
 
   @override
-  String get setNotifDashaYogini => 'Yogini (36y)';
+  String get setNotifDashaYogini => 'ヨギニ（36年）';
 
   @override
-  String get setNotifDashaBoth => 'Both (Vimshottari + Yogini)';
+  String get setNotifDashaBoth => '両方（ヴィムショッタリ＋ヨギニ）';
 
   @override
-  String get setNotifDashaVimshottari => 'Vimshottari (120y)';
+  String get setNotifDashaVimshottari => 'ヴィムショッタリ（120年）';
 
   @override
-  String get setNotifDashaDepth => 'Dasha Alert Depth';
+  String get setNotifDashaDepth => 'ダーシャアラートの深さ';
 
   @override
-  String get setNotifDashaL1 => 'Mahadasha Only (L1)';
+  String get setNotifDashaL1 => 'マハダーシャのみ（L1）';
 
   @override
-  String get setNotifDashaL2 => 'Mahadasha + Antardasha (L1–L2)';
+  String get setNotifDashaL2 => 'マハダーシャ＋アンタルダーシャ（L1–L2）';
 
   @override
-  String get setNotifDashaL3 => 'Down to Pratyantardasha (L1–L3)';
+  String get setNotifDashaL3 => 'プラティヤンタルダーシャまで（L1–L3）';
 
   @override
-  String get setNotifDashaYearBasis => 'Dasha Year Basis';
+  String get setNotifDashaYearBasis => 'ダーシャ年の基準';
 
   @override
-  String get setNotifYearJulian => '365.25d Julian';
+  String get setNotifYearJulian => '365.25日 ユリウス年';
 
   @override
-  String get setNotifYearSidereal => '365.2564d Sidereal';
+  String get setNotifYearSidereal => '365.2564日 恒星年';
 
   @override
-  String get setNotifYearSavana => '360d Savana';
+  String get setNotifYearSavana => '360日 サヴァナ年';
 
   @override
-  String get setNotifYearSolar => '365.2422d Solar (BPHS)';
+  String get setNotifYearSolar => '365.2422日 太陽年（BPHS）';
 
   @override
-  String get setNotifSubscriptions =>
-      'Chart Subscriptions (Client & Other Charts are Opt-In)';
+  String get setNotifSubscriptions => 'チャート購読（クライアントおよび他のチャートはオプトイン）';
 
   @override
-  String get setNotifNoCharts => 'No unlocked charts found in the Vault.';
+  String get setNotifNoCharts => '金庫にロック解除されたチャートは見つかりませんでした。';
 
   @override
   String setNotifPeopleIn(String caseTitle) {
-    return 'People in $caseTitle';
+    return '$caseTitle の人々';
   }
 
   @override
-  String get setNotifBadgeSelf => 'SELF';
+  String get setNotifBadgeSelf => '自分';
 
   @override
-  String get setNotifChartLocked =>
-      'Chart is locked — unlock to evaluate alerts.';
+  String get setNotifChartLocked => 'チャートはロックされています — アラートを評価するにはロックを解除してください。';
 
   @override
   String setNotifClientPrompt(String name) {
-    return 'Opt-in practitioner prompt (e.g. \"$name\'s Saturn Return is coming up; check in?\")';
+    return 'プラクティショナー向けオプトインプロンプト（例：「$name の土星回帰が近づいています；確認しますか？」）';
   }
 
   @override
-  String get setNotifAutoPersonal =>
-      'Automatic personal actionable alerts (unless opted out).';
+  String get setNotifAutoPersonal => '自動パーソナル実行可能アラート（オプトアウトしない限り）。';
 
   @override
-  String get setNotifOptInPersonal => 'Opt-in personal chart tracking.';
+  String get setNotifOptInPersonal => 'パーソナルチャート追跡のオプトイン。';
 
   @override
   String setNotifAlertTypesFor(String name) {
-    return 'Alert types for $name';
+    return '$name のアラートタイプ';
   }
 
   @override
-  String get setNotifWatchesTitle => 'Transit Watches — Any Upcoming Aspect';
+  String get setNotifWatchesTitle => 'トランジットウォッチ — 近日中のアスペクト';
 
   @override
   String get setNotifWatchesBody =>
-      'Watch any transit you want, with or without a saved chart. Sky-only watches compare two moving bodies, or a body crossing a fixed zodiac degree, so you can track Jupiter trine Saturn, Mars entering Aries, or anything else. Chart-linked watches are created from Pattern Search.';
+      '保存済みチャートの有無にかかわらず、任意のトランジットをウォッチできます。空のみのウォッチは、2つの動く天体、または天体と固定黄道度の交差を比較するため、木星と土星のトライン、火星の牡羊座入りなどを追跡できます。チャートリンクウォッチはパターン検索から作成されます。';
 
   @override
-  String get setNotifNoWatches => 'No transit watches yet.';
+  String get setNotifNoWatches => 'トランジットウォッチはまだありません。';
 
   @override
-  String get setNotifNewTransitAlert => 'New transit alert';
+  String get setNotifNewTransitAlert => '新しいトランジットアラート';
 
   @override
-  String get setNotifChartBadge => 'Chart';
+  String get setNotifChartBadge => 'チャート';
 
   @override
   String setNotifLookaheadDays(int days) {
-    return 'Lookahead $days days';
+    return '$days 日先まで確認';
   }
 
   @override
-  String get setNotifDeleteWatch => 'Delete watch';
+  String get setNotifDeleteWatch => 'ウォッチを削除';
 
   @override
-  String get setNotifNoClauses => 'No clauses';
+  String get setNotifNoClauses => '条件なし';
 
   @override
-  String get setNotifBody => 'Body';
+  String get setNotifBody => '天体';
 
   @override
-  String get setNotifFixedDegree => 'fixed degree';
+  String get setNotifFixedDegree => '固定度';
 
   @override
   String setNotifMoreClauses(int count) {
-    return ' +$count more';
+    return ' +$count 件';
   }
 
   @override
@@ -4428,452 +4382,442 @@ class AppLocalizationsJa extends AppLocalizations {
     String orb,
     String extra,
   ) {
-    return '$a $aspect $b (orb $orb°)$extra';
+    return '$a $aspect $b（オーブ $orb°）$extra';
   }
 
   @override
-  String get setNotifTransitSaved => 'Transit alert saved.';
+  String get setNotifTransitSaved => 'トランジットアラートを保存しました。';
 
   @override
   String setNotifTransitSaveFailed(String error) {
-    return 'Could not save transit alert: $error';
+    return 'トランジットアラートを保存できませんでした: $error';
   }
 
   @override
   String setNotifTransitUpdateFailed(String error) {
-    return 'Could not update transit alert: $error';
+    return 'トランジットアラートの更新に失敗しました: $error';
   }
 
   @override
   String setNotifTransitDeleteFailed(String error) {
-    return 'Could not delete transit alert: $error';
+    return 'トランジットアラートの削除に失敗しました: $error';
   }
 
   @override
-  String get setNotifErrAngle => 'Enter an aspect angle between 0° and 360°.';
+  String get setNotifErrAngle => '0°〜360°のアスペクト角度を入力してください';
 
   @override
-  String get setNotifErrOrb => 'Enter an orb between 0° and 30°.';
+  String get setNotifErrOrb => '0°〜30°のオーブを入力してください';
 
   @override
-  String get setNotifErrDegree => 'Enter a degree from 0 to 29.999°.';
+  String get setNotifErrDegree => '0〜29.999°の度数を入力してください';
 
   @override
-  String get setNotifDialogTitle => 'New Transit Alert';
+  String get setNotifDialogTitle => '新規トランジットアラート';
 
   @override
-  String get setNotifAlertName => 'Alert name (optional)';
+  String get setNotifAlertName => 'アラート名（任意）';
 
   @override
-  String get setNotifTransitingBody => 'Transiting body';
+  String get setNotifTransitingBody => 'トランジット天体';
 
   @override
-  String get setNotifAspectAngle => 'Aspect angle (°)';
+  String get setNotifAspectAngle => 'アスペクト角度（°）';
 
   @override
-  String get setNotifTarget => 'Target';
+  String get setNotifTarget => '対象';
 
   @override
-  String get setNotifTargetSky => 'Another sky body';
+  String get setNotifTargetSky => '別の天体';
 
   @override
-  String get setNotifTargetFixed => 'Fixed zodiac degree';
+  String get setNotifTargetFixed => '固定黄道度数';
 
   @override
-  String get setNotifTargetBody => 'Target body';
+  String get setNotifTargetBody => '対象天体';
 
   @override
-  String get setNotifSign => 'Sign';
+  String get setNotifSign => 'サイン';
 
   @override
-  String get setNotifDegreeField => 'Degree 0–29.999';
+  String get setNotifDegreeField => '度数 0–29.999';
 
   @override
-  String get setNotifOrb => 'Orb (°)';
+  String get setNotifOrb => 'オーブ（°）';
 
   @override
-  String get setNotifLookahead => 'Lookahead';
+  String get setNotifLookahead => '先読み期間';
 
   @override
   String setNotifDaysN(int days) {
-    return '$days days';
+    return '$days 日';
   }
 
   @override
-  String get setNotifOneYear => '1 year';
+  String get setNotifOneYear => '1 年';
 
   @override
-  String get setNotifTwoYears => '2 years';
+  String get setNotifTwoYears => '2 年';
 
   @override
-  String get setNotifEnabled => 'Enabled';
+  String get setNotifEnabled => '有効';
 
   @override
-  String get setNotifSaveAlert => 'Save alert';
+  String get setNotifSaveAlert => 'アラートを保存';
 
   @override
   String shellCastingTo(String device) {
-    return 'Casting to $device';
+    return '$device にキャスト中';
   }
 
   @override
-  String get shellWideDisplay => 'Wide Display';
+  String get shellWideDisplay => 'ワイドディスプレイ';
 
   @override
-  String get shellRemote => 'Remote';
+  String get shellRemote => 'リモート';
 
   @override
-  String get shellUnfreeze => 'Unfreeze';
+  String get shellUnfreeze => 'フリーズ解除';
 
   @override
-  String get shellFreeze => 'Freeze';
+  String get shellFreeze => 'フリーズ';
 
   @override
-  String get shellDisconnectCast => 'Disconnect cast';
+  String get shellDisconnectCast => 'キャストを切断';
 
   @override
   String get shellParabolaWideDisplay => 'PARABOLA Wide Display';
 
   @override
-  String get shellPeekPhoneUi => 'Peek Phone UI';
+  String get shellPeekPhoneUi => 'スマホUIを覗く';
 
   @override
-  String get shellUnfreezeTv => 'Unfreeze TV';
+  String get shellUnfreezeTv => 'TV フリーズ解除';
 
   @override
-  String get shellFreezeTv => 'Freeze TV';
+  String get shellFreezeTv => 'TV フリーズ';
 
   @override
-  String get shellHideCases => 'Hide Cases';
+  String get shellHideCases => 'ケースを非表示';
 
   @override
-  String get shellLoadCase => 'Load Case';
+  String get shellLoadCase => 'ケースを読み込む';
 
   @override
-  String get shellDisconnect => 'Disconnect';
+  String get shellDisconnect => '切断';
 
   @override
   String get shellVaultCasesOnStage => 'VAULT CASES ON STAGE';
 
   @override
-  String get shellCast3dGlobe => '3D Globe';
+  String get shellCast3dGlobe => '3D グローブ';
 
   @override
-  String get shellCastNightSky => 'Night Sky';
+  String get shellCastNightSky => 'ナイトスカイ';
 
   @override
-  String get shellCastOrrery => 'Orrery';
+  String get shellCastOrrery => 'オラリー';
 
   @override
   String get shellTvStageView => 'TV STAGE VIEW';
 
   @override
-  String get shellPrevious => 'Previous';
+  String get shellPrevious => '前へ';
 
   @override
-  String get shellNext => 'Next';
+  String get shellNext => '次へ';
 
   @override
-  String get shellStageTrackpad => 'STAGE TRACKPAD';
+  String get shellStageTrackpad => 'ステージトラックパッド';
 
   @override
-  String get shellTrackpadHint => 'Drag to rotate TV Globe or Sky camera';
+  String get shellTrackpadHint => 'ドラッグしてTVグローブまたはスカイカメラを回転';
 
   @override
-  String get shellZoomOut => 'Zoom Out';
+  String get shellZoomOut => 'ズームアウト';
 
   @override
-  String get shellZoomIn => 'Zoom In';
+  String get shellZoomIn => 'ズームイン';
 
   @override
-  String get shellTimeWinding => 'TIME WINDING';
+  String get shellTimeWinding => 'タイムワインディング';
 
   @override
-  String get shellPlanetSpotlight => 'PLANET SPOTLIGHT & OVERLAYS';
+  String get shellPlanetSpotlight => 'プラネットスポットライト＆オーバーレイ';
 
   @override
-  String get shellLots => 'Lots';
+  String get shellLots => 'ロッツ';
 
   @override
   String get shellSpotlightEmpty =>
-      'Step time or load a chart to spotlight planetary telemetry.';
+      '時間を進めるかチャートを読み込んで、惑星のテレメトリをスポットライト表示してください。';
 
   @override
-  String get shellCastPickerOpened =>
-      'System cast / wireless display picker opened.';
+  String get shellCastPickerOpened => 'システムキャスト／ワイヤレスディスプレイピッカーが開きました。';
 
   @override
   String get shellCastPickerMissing =>
-      'No native OS cast picker returned — use the LAN Smart-TV URL or Simulated TV Stage below.';
+      'ネイティブOSキャストピッカーが返されませんでした。LANスマートTV URLまたはシミュレートTVステージをご利用ください。';
 
   @override
-  String get shellCastStageTitle => 'WIDE DISPLAY & TV CAST STAGE';
+  String get shellCastStageTitle => 'ワイドディスプレイ＆TVキャストステージ';
 
   @override
   String get shellCastStageSubtitle =>
-      'Cast full desktop view to a TV/Monitor & use your phone as a remote';
+      'デスクトップ全体をTV/モニターにキャストし、スマートフォンをリモコンとして使用';
 
   @override
-  String get shellCastSystemDisplay => 'Chromecast / AirPlay / System Display';
+  String get shellCastSystemDisplay => 'Chromecast / AirPlay / システムディスプレイ';
 
   @override
-  String get shellCastReceiversHeading => 'WIFI CHROMECAST & AIRPLAY RECEIVERS';
+  String get shellCastReceiversHeading => 'WiFi Chromecast & AirPlay レシーバー';
 
   @override
-  String get shellCastScanTooltip => 'Scan LAN for Chromecast & AirPlay TVs';
+  String get shellCastScanTooltip => 'LAN内のChromecast & AirPlay TVをスキャン';
 
   @override
   String get shellCastScanning =>
-      'Scanning subnet (mDNS _googlecast._tcp & _airplay._tcp)...';
+      'サブネットをスキャン中（mDNS _googlecast._tcp & _airplay._tcp）...';
 
   @override
   String get shellCastNoDevices =>
-      'No mDNS TVs answered yet. Tap Refresh or ensure phone & TV share one Wi-Fi subnet, or open the LAN TV URL below.';
+      'mDNS TVからの応答はまだありません。更新をタップするか、スマートフォンとTVが同じWi-Fiサブネットに接続されていることを確認するか、下のLAN TV URLを開いてください。';
 
   @override
   String shellCastConnecting(String device) {
-    return 'Connecting to $device...';
+    return '$deviceに接続中...';
   }
 
   @override
-  String get shellCast => 'Cast';
+  String get shellCast => 'キャスト';
 
   @override
-  String get shellStopLanReceiver => 'Stop LAN Smart-TV Web Receiver';
+  String get shellStopLanReceiver => 'LANスマートTV Webレシーバーを停止';
 
   @override
-  String get shellStartLanReceiver => 'Start LAN Smart-TV Web Receiver (FOSS)';
+  String get shellStartLanReceiver => 'LANスマートTV Webレシーバーを開始（FOSS）';
 
   @override
   String get shellLanUrlHint =>
-      'Open or scan in any Smart TV, Chromecast Google-TV browser, or Desktop on Wi-Fi:';
+      'Wi-Fi上のスマートTV、Chromecast Google-TVブラウザ、またはデスクトップで開くかスキャンしてください：';
 
   @override
   String shellConnectedWebTvs(int count) {
-    return 'Connected Web TVs: $count';
+    return '接続済みWeb TV: $count';
   }
 
   @override
-  String get shellCopyUrl => 'Copy URL';
+  String get shellCopyUrl => 'URLをコピー';
 
   @override
   String shellCopiedUrl(String url) {
-    return 'Copied $url';
+    return '$urlをコピーしました';
   }
 
   @override
-  String get shellRemoteMode => 'Remote Mode';
+  String get shellRemoteMode => 'リモートモード';
 
   @override
-  String get shellSimulateTv => 'Simulate TV + Remote';
+  String get shellSimulateTv => 'TV＋リモートをシミュレート';
 
   @override
-  String get shellPreviewTvStage => 'Preview TV Stage';
+  String get shellPreviewTvStage => 'TVステージをプレビュー';
 
   @override
-  String get shellDisconnectStage => 'Disconnect Active Stage';
+  String get shellDisconnectStage => 'アクティブステージを切断';
 
   @override
-  String get shellPairWsUrlLabel => 'Pair Receiver WebSocket URL (optional)';
+  String get shellPairWsUrlLabel => 'レシーバーWebSocket URL（オプション）';
 
   @override
   String shellConnectedAsRemote(String url) {
-    return 'Connected as remote to $url';
+    return '$urlにリモートとして接続しました';
   }
 
   @override
   String shellCouldNotReach(String url) {
-    return 'Could not reach $url';
+    return '$urlに到達できませんでした';
   }
 
   @override
-  String get shellPair => 'Pair';
+  String get shellPair => 'ペアリング';
 
   @override
-  String get chartHubTitle => 'Computation Hub';
+  String get chartHubTitle => 'コンピュテーションハブ';
 
   @override
   String get chartHubSubtitle =>
-      'Releasing · Dashas · ACG · Lunations · Planetarium · Ephemeris';
+      'リリース中 · ダシャス · ACG · ルネーション · プラネタリウム · エフェメリス';
 
   @override
-  String get chartHubZrSubtitle =>
-      'L1–L8 periods, loosing of the bond and peak years';
+  String get chartHubZrSubtitle => 'L1–L8期間、ボンドの解放とピークイヤー';
 
   @override
-  String get chartHubDashas => 'Dashas';
+  String get chartHubDashas => 'ダシャス';
 
   @override
-  String get chartHubDashasSubtitle =>
-      'Vimshottari and other life-period timelines';
+  String get chartHubDashasSubtitle => 'ヴィムショッタリなどのライフピリョードタイムライン';
 
   @override
-  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC lines and spherical parans';
+  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSCラインと球状パランス';
 
   @override
-  String get chartHubLunations => 'Lunations';
+  String get chartHubLunations => 'ルネーション';
 
   @override
-  String get chartHubLunationsSubtitle =>
-      'New and full moons, eclipses, void-of-course windows';
+  String get chartHubLunationsSubtitle => '新月・満月、日食・月食、ボイドタイム';
 
   @override
-  String get chartHubPlanetarium => 'Planetarium';
+  String get chartHubPlanetarium => 'プラネタリウム';
 
   @override
-  String get chartHubPlanetariumSubtitle =>
-      'Local sky dome and 3D heliocentric orbit view';
+  String get chartHubPlanetariumSubtitle => 'ローカル空のドームと3D太陽中心軌道ビュー';
 
   @override
-  String get chartHubYearEphemeris => 'Year Ephemeris';
+  String get chartHubYearEphemeris => '年表エフェメリス';
 
   @override
-  String get chartHubYearEphemerisSubtitle =>
-      'Twelve months of positions for this location';
+  String get chartHubYearEphemerisSubtitle => 'この場所の12ヶ月の位置';
 
   @override
-  String get chartHubPatternSearch => 'Pattern Search';
+  String get chartHubPatternSearch => 'パターン検索';
 
   @override
-  String get chartHubPatternSearchSubtitle =>
-      'Multi-condition temporal research queries';
+  String get chartHubPatternSearchSubtitle => '多条件時間調査クエリ';
 
   @override
-  String get chartHubTimeline => 'Timeline Scrubber';
+  String get chartHubTimeline => 'タイムラインスクラブ';
 
   @override
-  String get chartHubTimelineSubtitle =>
-      'Scrub epochs and broadcast them across linked tabs';
+  String get chartHubTimelineSubtitle => 'エポックをスクラブしリンクされたタブにブロードキャスト';
 
   @override
-  String get chartStyleWheel => 'Wheel';
+  String get chartStyleWheel => 'ホイール';
 
   @override
-  String get chartStyleWheelSemantic => 'Wheel chart';
+  String get chartStyleWheelSemantic => 'ホイールチャート';
 
   @override
-  String get chartStyleNorthSq => 'North Sq';
+  String get chartStyleNorthSq => '北インド式';
 
   @override
-  String get chartStyleNorthSqSemantic => 'North Indian square chart';
+  String get chartStyleNorthSqSemantic => '北インド式四角チャート';
 
   @override
-  String get chartStyleSouthSq => 'South Sq';
+  String get chartStyleSouthSq => '南インド式';
 
   @override
-  String get chartStyleSouthSqSemantic => 'South Indian square chart';
+  String get chartStyleSouthSqSemantic => '南インド式四角チャート';
 
   @override
-  String get chartStyleSky => 'Sky';
+  String get chartStyleSky => '空';
 
   @override
-  String get chartStyleSkySemantic =>
-      'Actual sky, constellations along the ecliptic';
+  String get chartStyleSkySemantic => '実際の空、黄道に沿った星座';
 
   @override
-  String get chartNakshatras => 'Nakshatras';
+  String get chartNakshatras => 'ナクシャトラ';
 
   @override
-  String get chartVedicLabelAbbr => 'Planet abbreviations';
+  String get chartVedicLabelAbbr => '惑星略称';
 
   @override
-  String get chartVedicLabelGlyphs => 'Planet glyphs';
+  String get chartVedicLabelGlyphs => '惑星グリフ';
 
   @override
-  String get chartVedicLabelBoth => 'Glyphs and abbreviations';
+  String get chartVedicLabelBoth => 'グリフと略称';
 
   @override
-  String get chartVargaBackToD1 => 'Back to the birth chart, D1';
+  String get chartVargaBackToD1 => '出生チャートD1に戻る';
 
   @override
   String chartVargaCurrentSemantic(String code, String name) {
-    return 'Divisional chart $code, $name. Choose another';
+    return '分割チャート $code、$name。別のものを選択';
   }
 
   @override
-  String get chartVargaChooseSemantic =>
-      'Choose a divisional chart, D1 to D150';
+  String get chartVargaChooseSemantic => '分割チャートを選択、D1からD150';
 
   @override
   String chartDashaBalance(String balance) {
-    return 'Balance: $balance';
+    return 'バランス: $balance';
   }
 
   @override
-  String get chartLahiriSidereal => 'Lahiri Sidereal';
+  String get chartLahiriSidereal => 'ラヒリ恒星固定';
 
   @override
-  String get featAudioToneEarthDay => 'Earth day';
+  String get featAudioToneEarthDay => '地球の日';
 
   @override
-  String get featAudioToneEarthYear => 'Earth year (Sun)';
+  String get featAudioToneEarthYear => '地球の年（太陽）';
 
   @override
   String featAudioBasisSolarDay(Object value) {
-    return 'mean solar day, $value';
+    return '平均太陽日、$value';
   }
 
   @override
   String featAudioBasisTropicalYear(Object value) {
-    return 'tropical year, $value';
+    return '回帰年、$value';
   }
 
   @override
   String featAudioBasisSynodicMonth(Object value) {
-    return 'synodic month, $value';
+    return '朔望月、$value';
   }
 
   @override
   String featAudioBasisSiderealOrbit(Object value) {
-    return 'sidereal orbit, $value';
+    return '恒星周期軌道、$value';
   }
 
   @override
   String featAudioClipRange(Object start, Object end) {
-    return '$start to $end';
+    return '$start から $end';
   }
 
   @override
   String featAudioGain(Object value) {
-    return 'gain $value';
+    return 'ゲイン $value';
   }
 
   @override
   String featAudioFadeInSec(Object value) {
-    return 'fade in $value s';
+    return 'フェードイン $value秒';
   }
 
   @override
   String featAudioFadeOutSec(Object value) {
-    return 'fade out $value s';
+    return 'フェードアウト $value秒';
   }
 
   @override
   String featAudioOverlaidAt(Object time) {
-    return 'overlaid at $time';
+    return '$time にオーバーレイ';
   }
 
   @override
   String featAudioClipLabel(int n, int count, String label, String details) {
-    return 'Clip $n of $count: $label, $details';
+    return 'クリップ $n / $count: $label、$details';
   }
 
   @override
   String featAudioSineLabel(Object hz, Object length) {
-    return 'Sine tone at $hz Hz, $length long';
+    return '$hz Hz の正弦波、$length';
   }
 
   @override
   String featAudioWaveLoading(Object length) {
-    return 'Waveform loading, source $length long';
+    return '波形を読み込み中、ソース $length';
   }
 
   @override
-  String get featAudioSilent => 'silent';
+  String get featAudioSilent => '無音';
 
   @override
   String featAudioPeakDbfs(Object value) {
-    return 'peak $value dBFS';
+    return 'ピーク $value dBFS';
   }
 
   @override
@@ -4883,200 +4827,199 @@ class AppLocalizationsJa extends AppLocalizations {
     Object start,
     Object end,
   ) {
-    return 'Waveform: source $length long, $level, keeping $start to $end';
+    return '波形：ソース $length、$level、$start から $end まで保持';
   }
 
   @override
-  String get featAudioKeySpace => 'Space';
+  String get featAudioKeySpace => 'スペース';
 
   @override
-  String get featAudioKeyDelete => 'Delete / Backspace';
+  String get featAudioKeyDelete => '削除 / バックスペース';
 
   @override
-  String get featAudioKeyRedo => 'Ctrl+Shift+Z or Ctrl+Y';
+  String get featAudioKeyRedo => 'Ctrl+Shift+Z または Ctrl+Y';
 
   @override
-  String get featAudioKeyLeftRight => 'Left / Right';
+  String get featAudioKeyLeftRight => '左 / 右';
 
   @override
-  String get featAudioKeyDownUp => 'Down / Up';
+  String get featAudioKeyDownUp => '下 / 上';
 
   @override
-  String get featAudioKeyShiftArrows => 'Shift + arrows';
+  String get featAudioKeyShiftArrows => 'Shift + 矢印キー';
 
   @override
-  String get featAudioKeyAltUpDown => 'Alt+Up / Alt+Down';
+  String get featAudioKeyAltUpDown => 'Alt+上 / Alt+下';
 
   @override
-  String get featAudioKeyF1 => 'F1 or ?';
+  String get featAudioKeyF1 => 'F1 または ?';
 
   @override
-  String get featAudioDoPlay =>
-      'Play or stop (Enter activates the focused button)';
+  String get featAudioDoPlay => '再生または停止（Enter でフォーカスされたボタンを実行）';
 
   @override
-  String get featAudioDoSplit => 'Split the clip under the playhead';
+  String get featAudioDoSplit => '再生ヘッド下のクリップを分割';
 
   @override
-  String get featAudioDoDelete => 'Delete the selected clip';
+  String get featAudioDoDelete => '選択したクリップを削除';
 
   @override
-  String get featAudioDoUndo => 'Undo';
+  String get featAudioDoUndo => '元に戻す';
 
   @override
-  String get featAudioDoRedo => 'Redo';
+  String get featAudioDoRedo => 'やり直し';
 
   @override
-  String get featAudioDoIn => 'Move the in-point 0.1 s earlier / later';
+  String get featAudioDoIn => 'インポイントを 0.1 秒前 / 後に移動';
 
   @override
-  String get featAudioDoOut => 'Move the out-point 0.1 s earlier / later';
+  String get featAudioDoOut => 'アウトポイントを 0.1 秒前 / 後に移動';
 
   @override
-  String get featAudioDoNudge => 'Nudge by 1 s instead';
+  String get featAudioDoNudge => '1 秒で移動';
 
   @override
-  String get featAudioDoMove => 'Move the selected clip up / down';
+  String get featAudioDoMove => '選択したクリップを上 / 下に移動';
 
   @override
-  String get featAudioDoTab => 'Go to the next clip or control';
+  String get featAudioDoTab => '次のクリップまたはコントロールへ移動';
 
   @override
-  String get featAudioDoHelp => 'Show this list';
+  String get featAudioDoHelp => 'このリストを表示';
 
   @override
-  String get featAudioUntitled => 'Untitled';
+  String get featAudioUntitled => '無題';
 
   @override
-  String get featAudioNothingUndo => 'Nothing to undo';
+  String get featAudioNothingUndo => '元に戻す操作はありません';
 
   @override
-  String get featAudioUndone => 'Undone';
+  String get featAudioUndone => '元に戻しました';
 
   @override
-  String get featAudioNothingRedo => 'Nothing to redo';
+  String get featAudioNothingRedo => 'やり直す操作はありません';
 
   @override
-  String get featAudioRedone => 'Redone';
+  String get featAudioRedone => 'やり直しました';
 
   @override
   String featAudioAddedLong(Object label, Object length) {
-    return 'Added $label, $length long';
+    return '$label を追加、$length';
   }
 
   @override
   String featAudioCouldNotAdd(Object path, Object error) {
-    return 'Could not add $path: $error';
+    return '$path を追加できませんでした：$error';
   }
 
   @override
   String featAudioAdded(Object label) {
-    return 'Added $label';
+    return '$label を追加';
   }
 
   @override
   String featAudioNoClipAt(Object time) {
-    return 'No clip under the playhead at $time';
+    return '$time に再生ヘッド下のクリップはありません';
   }
 
   @override
   String featAudioSplitAt(Object label, Object time) {
-    return 'Split $label at $time';
+    return '$label を $time で分割';
   }
 
   @override
   String featAudioDeleted(Object label) {
-    return 'Deleted $label';
+    return '$label を削除';
   }
 
   @override
   String featAudioDuplicated(Object label) {
-    return 'Duplicated $label';
+    return '$label を複製';
   }
 
   @override
   String featAudioMovedTo(int n, int count) {
-    return 'Moved to position $n of $count';
+    return '位置 $n / $count に移動';
   }
 
   @override
   String featAudioIn(Object time) {
-    return 'In $time';
+    return 'イン $time';
   }
 
   @override
   String featAudioOut(Object time) {
-    return 'Out $time';
+    return 'アウト $time';
   }
 
   @override
-  String get featAudioSaveProject => 'Save project';
+  String get featAudioSaveProject => 'プロジェクトを保存';
 
   @override
-  String get featAudioProjectName => 'Project name';
+  String get featAudioProjectName => 'プロジェクト名';
 
   @override
   String featAudioSavedTo(Object name, Object path) {
-    return 'Saved \"$name\" to $path';
+    return '\"$name\" を $path に保存しました';
   }
 
   @override
   String featAudioCouldNotSave(Object error) {
-    return 'Could not save: $error';
+    return '保存できませんでした: $error';
   }
 
   @override
-  String get featAudioSavedProjects => 'Saved audio projects';
+  String get featAudioSavedProjects => '保存済みのオーディオプロジェクト';
 
   @override
-  String get featAudioNoSaved => 'No saved projects yet. Use Save to keep one.';
+  String get featAudioNoSaved => '保存済みのプロジェクトはありません。保存を使用して保持してください。';
 
   @override
   String featAudioSavedAt(Object when) {
-    return 'Saved $when';
+    return '$when に保存';
   }
 
   @override
   String featAudioOpened(String name, int count) {
-    return 'Opened \"$name\", $count clips';
+    return '\"$name\" を開きました、クリップ $count 個';
   }
 
   @override
   String featAudioCouldNotOpen(Object error) {
-    return 'Could not open: $error';
+    return '開けませんでした: $error';
   }
 
   @override
   String featAudioStoppedAt(Object time) {
-    return 'Stopped at $time';
+    return '$time で停止';
   }
 
   @override
   String featAudioPlayingFrom(Object time) {
-    return 'Playing from $time';
+    return '$time から再生中';
   }
 
   @override
   String featAudioCouldNotPlay(Object error) {
-    return 'Could not play: $error';
+    return '再生できませんでした: $error';
   }
 
   @override
   String featAudioExported(Object length, Object peak, Object path) {
-    return 'Exported $length, peak $peak dBFS, to $path';
+    return '$length をエクスポート、ピーク $peak dBFS、$path へ';
   }
 
   @override
   String featAudioExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'エクスポートに失敗しました: $error';
   }
 
   @override
-  String get featAudioShortcuts => 'Keyboard shortcuts';
+  String get featAudioShortcuts => 'キーボードショートカット';
 
   @override
   String get featAudioShortcutsNote =>
-      'Shortcuts work when a text field is not focused. Arrow keys act on the selected clip.';
+      'ショートカットはテキストフィールドがフォーカスされていないときに機能します。矢印キーは選択したクリップに作用します。';
 
   @override
   String featAudioTitle(Object name) {
@@ -5084,40 +5027,40 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get featAudioUndoTip => 'Undo (Ctrl+Z)';
+  String get featAudioUndoTip => '元に戻す (Ctrl+Z)';
 
   @override
-  String get featAudioRedoTip => 'Redo (Ctrl+Shift+Z)';
+  String get featAudioRedoTip => 'やり直し (Ctrl+Shift+Z)';
 
   @override
-  String get featAudioOpenSaved => 'Open saved project';
+  String get featAudioOpenSaved => '保存済みプロジェクトを開く';
 
   @override
-  String get featAudioShortcutsTip => 'Keyboard shortcuts (F1)';
+  String get featAudioShortcutsTip => 'キーボードショートカット (F1)';
 
   @override
   String get featAudioNoClips =>
-      'No clips yet. Add an audio file, a tone or a planetary tone.';
+      'クリップはまだありません。オーディオファイル、トーン、または惑星トーンを追加してください。';
 
   @override
-  String get featAudioAddAudio => 'Add audio';
+  String get featAudioAddAudio => 'オーディオを追加';
 
   @override
-  String get featAudioFilePath => 'Audio file path';
+  String get featAudioFilePath => 'オーディオファイルパス';
 
   @override
-  String get featAudioAdd => 'Add';
+  String get featAudioAdd => '追加';
 
   @override
-  String get featAudioBrowse => 'Browse…';
+  String get featAudioBrowse => '参照…';
 
   @override
   String featAudioToneLabel(Object hz) {
-    return 'Tone $hz Hz';
+    return 'トーン $hz Hz';
   }
 
   @override
-  String get featAudioAddTone => 'Add tone';
+  String get featAudioAddTone => 'トーンを追加';
 
   @override
   String featAudioToneMenu(
@@ -5126,164 +5069,161 @@ class AppLocalizationsJa extends AppLocalizations {
     Object octaves,
     Object basis,
   ) {
-    return '$name · $hz Hz · $octaves octaves above 1 / $basis';
+    return '$name · $hz Hz · $octaves オクターブ上 1 / $basis';
   }
 
   @override
-  String get featAudioAddPlanetary => 'Add planetary tone';
+  String get featAudioAddPlanetary => '惑星トーンを追加';
 
   @override
-  String get featAudioRecent => 'Recent renders';
+  String get featAudioRecent => '最近のレンダリング';
 
   @override
   String featAudioAddAsClip(Object path) {
-    return 'Add $path as a clip';
+    return '$path をクリップとして追加';
   }
 
   @override
-  String get featAudioPlayback => 'Playback';
+  String get featAudioPlayback => '再生';
 
   @override
-  String get featAudioStopTip => 'Stop (Space)';
+  String get featAudioStopTip => '停止 (Space)';
 
   @override
-  String get featAudioPlayTip => 'Play (Space)';
+  String get featAudioPlayTip => '再生 (Space)';
 
   @override
   String featAudioPlayhead(Object time, Object total) {
-    return 'Playhead $time of $total';
+    return '再生ヘッド $time / $total';
   }
 
   @override
-  String get featAudioSplitBtn => 'Split at playhead (S)';
+  String get featAudioSplitBtn => '再生ヘッドで分割 (S)';
 
   @override
-  String get featAudioWorking => 'Working';
+  String get featAudioWorking => '処理中';
 
   @override
-  String get featAudioNoPlayback =>
-      'Playback is not available here; export the file to play it.';
+  String get featAudioNoPlayback => 'ここでは再生は利用できません。ファイルをエクスポートして再生してください。';
 
   @override
   String featAudioAt(Object time) {
-    return 'at $time';
+    return '$time に';
   }
 
   @override
-  String get featAudioOverlay => ' (overlay)';
+  String get featAudioOverlay => ' (オーバーレイ)';
 
   @override
-  String get featAudioMoveUp => 'Move up';
+  String get featAudioMoveUp => '上へ';
 
   @override
-  String get featAudioMoveDown => 'Move down';
+  String get featAudioMoveDown => '下へ';
 
   @override
-  String get featAudioDuplicate => 'Duplicate';
+  String get featAudioDuplicate => '複製';
 
   @override
-  String get featAudioToneHz => 'Tone (Hz)';
+  String get featAudioToneHz => '音程 (Hz)';
 
   @override
-  String get featAudioStartS => 'Start (s)';
+  String get featAudioStartS => '開始 (s)';
 
   @override
-  String get featAudioInS => 'In (s)';
+  String get featAudioInS => 'フェードイン (s)';
 
   @override
-  String get featAudioEndS => 'End (s)';
+  String get featAudioEndS => '終了 (s)';
 
   @override
-  String get featAudioOutS => 'Out (s)';
+  String get featAudioOutS => 'フェードアウト (s)';
 
   @override
-  String get featAudioOverlayAtS => 'Overlay at (s)';
+  String get featAudioOverlayAtS => 'オーバーレイ (s)';
 
   @override
-  String get featAudioAppendHint => 'append';
+  String get featAudioAppendHint => '追加';
 
   @override
-  String get featAudioGainLabel => 'Gain';
+  String get featAudioGainLabel => 'ゲイン';
 
   @override
-  String get featAudioFadeIn => 'Fade in';
+  String get featAudioFadeIn => 'フェードイン';
 
   @override
-  String get featAudioFadeOut => 'Fade out';
+  String get featAudioFadeOut => 'フェードアウト';
 
   @override
-  String get featAudioProject => 'Project';
+  String get featAudioProject => 'プロジェクト';
 
   @override
-  String get featAudioNormalize => 'Normalize to −1 dBFS';
+  String get featAudioNormalize => '−1 dBFS に正規化';
 
   @override
-  String get featAudioMasterGain => 'Master gain';
+  String get featAudioMasterGain => 'マスターゲイン';
 
   @override
   String featAudioLength(Object length) {
-    return 'Length $length (limit 2 hours)';
+    return '長さ $length (制限 2 時間)';
   }
 
   @override
-  String get featAudioExport => 'Export';
+  String get featAudioExport => '書き出し';
 
   @override
   String featAudioNeedsFfmpeg(Object format) {
-    return '$format (needs ffmpeg)';
+    return '$format (ffmpeg が必要)';
   }
 
   @override
   String featAudioExportSavedTo(Object path) {
-    return 'Saved to $path';
+    return '$path に保存しました';
   }
 
   @override
   String get featAudioNoPlayer =>
-      'No audio player found. Install pulseaudio-utils (paplay), pipewire (pw-play) or alsa-utils (aplay), or export the file to play it.';
+      'オーディオプレーヤーが見つかりません。pulseaudio-utils (paplay)、pipewire (pw-play)、alsa-utils (aplay) をインストールするか、ファイルを書き出して再生してください。';
 
   @override
   String get chartWheelNotesOnTooltip =>
-      'Wheel notes appear when you point at or tap the wheel — tap to hide them';
+      'ホイールノートはホイールを指すかタップすると表示されます — タップで非表示に';
 
   @override
-  String get chartWheelNotesOffTooltip =>
-      'Wheel notes are hidden — tap to show them';
+  String get chartWheelNotesOffTooltip => 'ホイールノートは非表示です — タップで表示';
 
   @override
-  String get chartWheelNotes => 'Wheel notes';
+  String get chartWheelNotes => 'ホイールノート';
 
   @override
-  String get chartWheelNotesOff => 'Wheel notes off';
+  String get chartWheelNotesOff => 'ホイールノート非表示';
 
   @override
   String chartSettingsSourceReceivedTooltip(String source) {
-    return '$source active — tap to preview with My Defaults';
+    return '$source が有効 — タップしてデフォルト設定でプレビュー';
   }
 
   @override
   String chartSettingsSourceMineTooltip(String source) {
-    return 'Using My Defaults — tap to restore $source';
+    return 'デフォルト設定を使用中 — タップして $source に戻す';
   }
 
   @override
-  String get chartSettingsReceived => 'Received';
+  String get chartSettingsReceived => '受信済み';
 
   @override
-  String get chartSettingsMyDefaults => 'My Defaults';
+  String get chartSettingsMyDefaults => 'デフォルト設定';
 
   @override
-  String get chartSettingsReceivedDefaults => 'Received Defaults';
+  String get chartSettingsReceivedDefaults => '受信済みデフォルト設定';
 
   @override
-  String get chartTransitsHideTooltip =>
-      'Hide transits to view clean primary chart';
+  String get chartTransitsHideTooltip => 'トランジットを非表示にしてメインチャートをクリーンに表示';
 
   @override
-  String get chartTransitsShowTooltip => 'Show transits on natal chart';
+  String get chartTransitsShowTooltip => 'ネイタルチャートにトランジットを表示';
 
   @override
-  String get chartTransits => 'Transits';
+  String get chartTransits => 'トランジット';
 
   @override
   String chartQuickSettingsSemantic(String houses, String zodiac, int count) {
@@ -5293,7 +5233,7 @@ class AppLocalizationsJa extends AppLocalizations {
       other: '$count bodies',
       one: '1 body',
     );
-    return 'Chart settings: $houses houses, $zodiac, $_temp0';
+    return 'チャート設定: $houses ハウス、$zodiac、$_temp0';
   }
 
   @override
@@ -5309,256 +5249,252 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String toolObsStrongestWeakest(Object strongest, Object weakest) {
-    return 'Strongest: $strongest • Weakest: $weakest';
+    return '最強: $strongest • 最弱: $weakest';
   }
 
   @override
   String toolObsSavTotal(Object total) {
-    return 'SAV Total: $total';
+    return 'SAV 合計: $total';
   }
 
   @override
   String toolObsSarvaChancha(Object value) {
-    return 'Sarva Chancha (with Lagna): $value';
+    return 'サルヴァ・チャンチャ (ラグナ含む): $value';
   }
 
   @override
   String toolObsActiveYogas(Object count) {
-    return 'Active Yogas detected: $count';
+    return '検出されたアクティブなヨガ: $count';
   }
 
   @override
   String toolObsPada(Object pada) {
-    return 'Pada $pada';
+    return 'パーダ $pada';
   }
 
   @override
   String toolObsYearsShort(Object years) {
-    return '$years yrs';
+    return '$years年';
   }
 
   @override
   String toolObsActivePartnerMoon(Object active, Object partner) {
-    return 'Active Moon: $active° • Partner/Target Moon: $partner°';
+    return '活動月: $active° • パートナー/ターゲット月: $partner°';
   }
 
   @override
-  String get toolObsWaterSide => 'water side';
+  String get toolObsWaterSide => '水側';
 
   @override
-  String get toolObsFireSide => 'fire side';
+  String get toolObsFireSide => '火側';
 
   @override
   String toolObsOutsideJunctionOrb(Object name) {
-    return '$name (outside junction orb)';
+    return '$name（ジャンクションオーブ外）';
   }
 
   @override
   String toolObsPartnerMoonDeg(Object deg) {
-    return 'Partner Moon (°): $deg°';
+    return 'パートナー月（°）: $deg°';
   }
 
   @override
-  String get toolObsMuhurtaGeneral => 'general_auspicious';
+  String get toolObsMuhurtaGeneral => '一般吉';
 
   @override
-  String get toolObsMuhurtaTravel => 'travel';
+  String get toolObsMuhurtaTravel => '旅行';
 
   @override
-  String get toolObsMuhurtaMarriage => 'marriage';
+  String get toolObsMuhurtaMarriage => '結婚';
 
   @override
-  String get toolObsMuhurtaBusiness => 'business';
+  String get toolObsMuhurtaBusiness => 'ビジネス';
 
   @override
-  String get toolObsSixFoldShadbalaVirupas => 'Six-Fold Shadbala Virupas';
+  String get toolObsSixFoldShadbalaVirupas => '六重シャドバラ・ヴィルーパス';
 
   @override
   String get toolObsComputeWithTheNativeLaminarOneCoreForExact6F =>
-      'Compute with the native Laminar One core for exact 6-fold planetary Virupas.';
+      'ネイティブ Laminar One コアで正確な六重惑星ヴィルーパスを計算します。';
 
   @override
-  String get toolObsTotal => 'Total';
+  String get toolObsTotal => '合計';
 
   @override
   String get toolObsSarvashtakavargaSav12RashiBindus =>
-      'Sarvashtakavarga (SAV) — 12 Rashi Bindus';
+      'サルヴァシュタカヴァルガ（SAV）— 12ラシ・ビンドゥス';
 
   @override
   String get toolObsAshtakavargaMatrixEvaluates7PlanetsAcross12S =>
-      'Ashtakavarga matrix evaluates 7 planets across 12 signs (337 Bindus).';
+      'シュタカヴァルガ行列は12サインにわたる7つの惑星を評価します（337ビンドゥス）。';
 
   @override
-  String get toolObsBhinnashtakavargaShodhanaPinda =>
-      'Bhinnashtakavarga & Shodhana Pinda';
+  String get toolObsBhinnashtakavargaShodhanaPinda => 'ビンナシュタカヴァルガ & ショーダナ・ピンダ';
 
   @override
-  String get toolObsClassicalParashariNabhasaYogas =>
-      'Classical Parashari & Nabhasa Yogas';
+  String get toolObsClassicalParashariNabhasaYogas => 'クラシカル・パラシャリ & ナバハサ・ヨーガ';
 
   @override
   String get toolObsEvaluatesPanchaMahapurushaRajayogaDhanaKemad =>
-      'Evaluates Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa combinations natively.';
+      'パンチャ・マハプルシャ、ラジャヨーガ、ダーナ、ケマドラマ、ガジャケサリ & ナバハサの組み合わせをネイティブに評価します。';
 
   @override
   String get toolObsSpecialLagnasUpagrahasArudhaPadas =>
-      'Special Lagnas, Upagrahas & Arudha Padas';
+      '特別ラグナ、ウプラハ & アルーダ・パダス';
 
   @override
-  String get toolObsPoint => 'Point';
+  String get toolObsPoint => 'ポイント';
 
   @override
-  String get toolObsSign => 'Sign';
+  String get toolObsSign => 'サイン';
 
   @override
-  String get toolObsDeg => 'Deg';
+  String get toolObsDeg => '度';
 
   @override
   String get toolObsEvaluatesHoraGhatiBhavaVarnadaInduLagnaGulik =>
-      'Evaluates Hora, Ghati, Bhava, Varnada, Indu Lagna, Gulika/Mandi and A1..A12 natively.';
+      'ホーラ、ガティ、バヴァ、ヴァルナダ、インドゥ・ラグナ、グリーカ/マンディ & A1..A12をネイティブに評価します。';
 
   @override
   String get toolObsKalachakraVimshottariDashaExplorer =>
-      'Kalachakra & Vimshottari Dasha Explorer';
+      'カラチャクラ & ヴィンショッタリ・ダーシャ エクスプローラー';
 
   @override
   String get toolObsRashiBasedKalachakra5LevelVimshottariYogini =>
-      'Rashi-based Kalachakra & 5-level Vimshottari / Yogini';
+      'ラシベースのカラチャクラ & 5レベル ヴィンショッタリ / ヨギニ';
 
   @override
-  String get toolObsDehaSign => 'Deha Sign';
+  String get toolObsDehaSign => 'デハ・サイン';
 
   @override
-  String get toolObsJeevaSign => 'Jeeva Sign';
+  String get toolObsJeevaSign => 'ジーヴァ・サイン';
 
   @override
-  String get toolObsYears => 'Years';
+  String get toolObsYears => '年';
 
   @override
-  String get toolObsStart => 'Start';
+  String get toolObsStart => '開始';
 
   @override
-  String get toolObsEnd => 'End';
+  String get toolObsEnd => '終了';
 
   @override
   String get toolObsJaiminiCharaKarakasKarakamshaCharaDasha =>
-      'Jaimini Chara Karakas, Karakamsha & Chara Dasha';
+      'ジャイミニ・チャラ・カラカス、カラカムシャ & チャラ・ダーシャ';
 
   @override
   String get toolObsCharaKarakasArudhaPadasRashiDashas =>
-      'Chara Karakas, Arudha Padas & Rashi Dashas';
+      'チャラ・カラカス、アルーダ・パダス & ラシ・ダーシャス';
 
   @override
   String get toolObsComputes78CharaKarakasAkDkAlUlArudhasAndChar =>
-      'Computes 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, and Chara Dasha spans natively.';
+      '7/8チャラ・カラカス（AK..DK）、AL/UL アルーダス、およびチャラ・ダーシャスパンをネイティブに計算します。';
 
   @override
-  String get toolObsRole => 'Role';
+  String get toolObsRole => '役割';
 
   @override
-  String get toolObsDegInSign => 'Deg in Sign';
+  String get toolObsDegInSign => 'サイン内度';
 
   @override
-  String get toolObsSthiraFixedKarakas => 'Sthira (fixed) karakas';
+  String get toolObsSthiraFixedKarakas => 'スティーラ（固定）カラカス';
 
   @override
-  String get toolObsSignifies => 'Signifies';
+  String get toolObsSignifies => '意味するもの';
 
   @override
-  String get toolObsNaisargikaNaturalKarakas => 'Naisargika (natural) karakas';
+  String get toolObsNaisargikaNaturalKarakas => 'ナイサルギカ（自然）カラカス';
 
   @override
-  String get toolObsBhavaHouseKarakas => 'Bhava (house) karakas';
+  String get toolObsBhavaHouseKarakas => 'バヴァ（ハウス）カラカス';
 
   @override
-  String get toolObsHouse => 'House';
+  String get toolObsHouse => 'ハウス';
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'ナクシャトラ・マイクロメトリクス & 36点アシュタクータ';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => 'アクティブ・シデリアル・ムーン';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => 'アシュタクータスコア';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => 'ナディ・ドシャ（解消済み）';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => 'ナディ・ドシャあり';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => 'ナディ・ドシャなし';
 
   @override
-  String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+  String get toolObsCompareWithVaultChartMoon => 'ヴォルトチャートの月と比較';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => 'ポイント';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => '最大';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => 'ノート';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => 'デイリー・パンチャンガ & リムブス';
 
   @override
-  String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+  String get toolObsTraditional5LimbSiderealEphemeris => '伝統的5リムブ・シデリアル・エフェメリス';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => 'ヴァーラ / ルーラー';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+      'エレクショナル・ムフルタスキャナー（7日間ウィンドウ）';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'UTC 開始';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => 'スコア';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      'パンチャンガリムブス、アビジット/ラーフカラム & タラバラをクリーンに評価します。';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'KP 249 サブロード & タージカ・ヴァルシャファラ';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'KP プラシュナ シード（1–249）';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => 'キャスト';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => 'ソーラーリターン（タージカ）';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => 'カスプ';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => 'スターロード';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => 'サブロード';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => 'サブサブ';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => 'トータルバラ';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => '強度';
 
   @override
   String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
@@ -5576,24 +5512,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chartPanelAddTransits => '+ Transits';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => 'カードまたはリンクをタップ';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return 'オーブ内のタイトなクロスアスペクトはありません（$date）';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return '幾何学的な地平線（$date）';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      'タイムライン上のハイライトされたスパイクをスクラブするか、以下で惑星サイクルを探索してください。';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => '惑星サイクル';
 
   @override
   String chartTransitingToNatal(
@@ -5602,7 +5538,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return 'トランジット $bodyA $aspect ネイタル $bodyB • $date';
   }
 
   @override
@@ -5616,443 +5552,439 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get chartTimelineSaveMomentSemantic => 'Save this moment to the case';
+  String get chartTimelineSaveMomentSemantic => 'この瞬間をケースに保存';
 
   @override
-  String get chartTimelineOpenMomentSemantic => 'Open this moment in a new tab';
+  String get chartTimelineOpenMomentSemantic => 'この瞬間を新しいタブで開く';
 
   @override
   String chartTimelineMomentLabel(String moment) {
-    return 'Timeline $moment';
+    return 'タイムライン $moment';
   }
 
   @override
-  String get chartTimelineSaveMoment => '+ Save Moment';
+  String get chartTimelineSaveMoment => '+ モーメントを保存';
 
   @override
-  String get chartTimelineAddTab => '+ Tab';
+  String get chartTimelineAddTab => '+ タブ';
 
   @override
-  String get chartTimelineExpand => 'Expand Timeline Scrubber';
+  String get chartTimelineExpand => 'タイムラインスクラブを展開';
 
   @override
-  String get chartTimelineCollapse => 'Collapse Timeline Scrubber';
+  String get chartTimelineCollapse => 'タイムラインスクラブを折りたたむ';
 
   @override
   String chartTimelineHorizonChip(int years) {
-    return '±${years}Y Horizon';
+    return '±${years}Y ホライゾン';
   }
 
   @override
   String chartTimelineCycleMapChip(int years) {
-    return '${years}Y Cycle Map ▾';
+    return '${years}Y サイクルマップ ▾';
   }
 
   @override
-  String get chartTimelineFullEphemeris => 'Full Ephemeris';
+  String get chartTimelineFullEphemeris => '完全エフェメリス';
 
   @override
-  String get chartTimelineBiwheelTransits => 'Biwheel Transits';
+  String get chartTimelineBiwheelTransits => '二重円環トランジット';
 
   @override
-  String get chartTimelineDirectWheel => 'Direct Wheel';
+  String get chartTimelineDirectWheel => 'ダイレクトホイール';
 
   @override
-  String get chartHorizonDialogTitle => 'Transit Horizon Window';
+  String get chartHorizonDialogTitle => 'トランジットホライゾンウィンドウ';
 
   @override
-  String get chartHorizonDialogBody =>
-      'Center the symmetric orbital track around today with your chosen half-width.';
+  String get chartHorizonDialogBody => '選択した半幅で、今日の周りに対称軌道軌跡を中心に配置します。';
 
   @override
-  String get chartApply => 'Apply';
+  String get chartApply => '適用';
 
   @override
-  String get chartCycleMapTitle => 'Orbital Cycle Map';
+  String get chartCycleMapTitle => '軌道サイクルマップ';
 
   @override
-  String get chartCycleMapAdjustTitle => 'Adjust Orbital Cycle Map';
+  String get chartCycleMapAdjustTitle => '軌道サイクルマップを調整';
 
   @override
   String get chartCycleMapBody =>
-      'Plots slow planetary orbital returns (Saturn ~29.5y, Chiron ~50y, Uranus ~84y) across a selectable astronomical window from this chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      'このチャートから選択可能な天文ウィンドウにわたって、遅い惑星の軌道回帰（土星約29.5年、キロン約50年、天王星約84年）をプロットします。これは厳密に幾何学的なサイクルマップであり、寿命推定やカウントダウンではありません。いつでも中心の±5年ホライゾンに戻れます。';
 
   @override
-  String get chartCycleMapCustomYears => 'Custom Years (1 - 200)';
+  String get chartCycleMapCustomYears => 'カスタム年数（1 - 200）';
 
   @override
-  String get chartCycleMapOpen => 'Open Cycle Map';
+  String get chartCycleMapOpen => 'サイクルマップを開く';
 
   @override
   String get chartGlyphSemanticHint =>
-      'Double tap for its card. Swipe up or down to wind it one degree; more winding in the actions rotor.';
+      'ダブルタップでカードを開く。上下にスワイプして1度ずつ巻き戻す。アクションローターでさらに巻き戻せる。';
 
   @override
-  String get chartActionWindForward10 => 'Wind forward 10 degrees';
+  String get chartActionWindForward10 => '10度進める';
 
   @override
-  String get chartActionWindBack10 => 'Wind back 10 degrees';
+  String get chartActionWindBack10 => '10度戻す';
 
   @override
-  String get chartActionWindNextSign => 'Wind into the next sign';
+  String get chartActionWindNextSign => '次の星座へ巻く';
 
   @override
-  String get chartActionWindPrevSign => 'Wind into the previous sign';
+  String get chartActionWindPrevSign => '前の星座へ巻く';
 
   @override
-  String get chartActionBackToNow => 'Back to now';
+  String get chartActionBackToNow => '現在に戻る';
 
   @override
-  String get chartActionReadChart => 'Read the whole chart';
+  String get chartActionReadChart => 'チャート全体を読む';
 
   @override
   String chartHouseLower(String n) {
-    return 'house $n';
+    return 'ハウス $n';
   }
 
   @override
-  String get chartRoleDialogTitle => 'Chart Role, Alerts & Contact';
+  String get chartRoleDialogTitle => 'チャートロール、アラート、連絡先';
 
   @override
-  String get chartRoleSelf => 'Self (Investigator)';
+  String get chartRoleSelf => '自己（調査者）';
 
   @override
-  String get chartRolePersonal => 'Personal';
+  String get chartRolePersonal => '個人';
 
   @override
-  String get chartRoleClient => 'Client';
+  String get chartRoleClient => 'クライアント';
 
   @override
-  String get chartRoleEvent => 'Event';
+  String get chartRoleEvent => 'イベント';
 
   @override
-  String get chartRoleClientAlerts => 'Opt-in to Client Check-In Alerts';
+  String get chartRoleClientAlerts => 'クライアントチェックインアラートにオプトイン';
 
   @override
-  String get chartRoleEnableAlerts => 'Enable Alerts for this Chart';
+  String get chartRoleEnableAlerts => 'このチャートのアラートを有効にする';
 
   @override
-  String get chartRoleContactInfo => 'Contact Info';
+  String get chartRoleContactInfo => '連絡先情報';
 
   @override
   String chartRolePhone(String value) {
-    return 'Phone: $value';
+    return '電話: $value';
   }
 
   @override
   String chartRoleEmail(String value) {
-    return 'Email: $value';
+    return 'メール: $value';
   }
 
   @override
   String chartRoleAddress(String value) {
-    return 'Address: $value';
+    return '住所: $value';
   }
 
   @override
-  String get chartRoleExportVcf => 'Export .vcf';
+  String get chartRoleExportVcf => '.vcfを書き出す';
 
   @override
-  String get shellAllLenses => 'All Lenses';
+  String get shellAllLenses => 'すべてのレンズ';
 
   @override
-  String get shellCustomize => 'Customize';
+  String get shellCustomize => 'カスタマイズ';
 
   @override
-  String get shellLensAstronomyOnly => 'Astronomy Only';
+  String get shellLensAstronomyOnly => '天文学のみ';
 
   @override
-  String get shellLensHellenistic => 'Hellenistic + Astronomy';
+  String get shellLensHellenistic => 'ヘレニズム + 天文学';
 
   @override
-  String get shellLensVedic => 'Vedic + Astronomy';
+  String get shellLensVedic => 'ヴェーダ + 天文学';
 
   @override
-  String get shellLensModern => 'Modern + Uranian';
+  String get shellLensModern => 'モダン + ウラニアン';
 
   @override
-  String get shellAdjacentSystems => 'Adjacent Systems';
+  String get shellAdjacentSystems => '隣接システム';
 
   @override
   String shellLensCounts(String description, int articles, int notes) {
-    return '$description ($articles entries • $notes notes)';
+    return '$description ($articles 件 • $notes 件のノート)';
   }
 
   @override
   String get shellAdjacentSystemsNote =>
-      'Neighbouring systems such as Human Design and tarot are labelled separately from astrology and stay off until you switch them on from their article under Traditions in the Knowledgebase.';
+      'ヒューマンデザインやタロットなどの隣接システムは、占星術とは別にラベル付けされ、ナレッジベースの「伝統」内の記事からオンにするまでオフのままです。';
 
   @override
-  String get shellWallpaperSheetTitle => 'Chart Wallpaper & Frosted Glass';
+  String get shellWallpaperSheetTitle => 'チャート壁紙とフロストガラス';
 
   @override
-  String get shellReset => 'Reset';
+  String get shellReset => 'リセット';
 
   @override
   String get shellWallpaperIntro =>
-      'Set a NASA sky backdrop or personal photo behind charts with optional iOS frosted-glass blur inside the chart wheel.';
+      'チャートの背景にNASAの空の背景または個人の写真を設定し、チャートホイール内にオプションのiOSフロストガラスぼかしを適用できます。';
 
   @override
-  String get shellWallpaperPresets => 'COSMIC & STUDIO PRESETS';
+  String get shellWallpaperPresets => 'コズミック＆スタジオプリセット';
 
   @override
-  String get shellYourWallpapers => 'YOUR WALLPAPERS';
+  String get shellYourWallpapers => '自分の壁紙';
 
   @override
-  String get shellRemoveWallpaperTitle => 'Remove wallpaper';
+  String get shellRemoveWallpaperTitle => '壁紙を削除';
 
   @override
   String shellRemoveWallpaperMessage(String name) {
-    return 'Remove \"$name\" from your wallpaper library?';
+    return '「$name」を壁紙ライブラリから削除しますか？';
   }
 
   @override
-  String get shellRemove => 'Remove';
+  String get shellRemove => '削除';
 
   @override
-  String get shellAddWallpaper => 'Add wallpaper';
+  String get shellAddWallpaper => '壁紙を追加';
 
   @override
-  String get shellFrostedGlassHeader => 'Frosted Glass Wheel & Readability';
+  String get shellFrostedGlassHeader => 'フロストガラスホイールと可読性';
 
   @override
-  String get shellFrostedGlassBlur => 'Frosted Glass Wheel Blur';
+  String get shellFrostedGlassBlur => 'フロストガラスホイールぼかし';
 
   @override
-  String get shellFrostedGlassBlurSub =>
-      'Applies live Gaussian glass blur behind chart wheel geometry';
+  String get shellFrostedGlassBlurSub => 'チャートホイールのジオメトリの背後にライブガウスガラスぼかしを適用します';
 
   @override
-  String get shellGlassBlurRadius => 'Glass Blur Radius';
+  String get shellGlassBlurRadius => 'ガラスぼかし半径';
 
   @override
-  String get shellWheelSurfaceTint => 'Wheel Surface Tint';
+  String get shellWheelSurfaceTint => 'ホイール表面の色合い';
 
   @override
-  String get shellWallpaperDimming => 'Wallpaper Dimming';
+  String get shellWallpaperDimming => '壁紙の暗め';
 
   @override
-  String get shellGlyphSheetTitle => 'Planet Glyphs & Colors';
+  String get shellGlyphSheetTitle => '惑星グリフと色';
 
   @override
-  String get shellResetAll => 'Reset all';
+  String get shellResetAll => 'すべてリセット';
 
   @override
   String get shellGlyphIntro =>
-      'Keep the classic symbols, type any Unicode or emoji character, or import your own artwork (PNG, JPG, WebP, SVG). Colours, phases and sunrise/sunset stay live on the wheel; glyph hit targets never move.';
+      'クラシックなシンボルを維持するか、任意のUnicodeまたは絵文字を入力するか、独自のアートワーク（PNG、JPG、WebP、SVG）をインポートしてください。色、相、日の出/日の入りはホイール上でライブのままです。グリフのヒットターゲットは動きません。';
 
   @override
-  String get shellGlyphPackHeader => 'GLYPH PACK';
+  String get shellGlyphPackHeader => 'グリフパック';
 
   @override
-  String get shellGlyphClassic => 'Classic Symbols';
+  String get shellGlyphClassic => 'クラシックシンボル';
 
   @override
-  String get shellGlyphClassicSub => 'Unicode planets, aspects and nodes';
+  String get shellGlyphClassicSub => '惑星、アスペクト、ノードのUnicode';
 
   @override
-  String get shellGlyphEmojiPack => 'Emoji Pack';
+  String get shellGlyphEmojiPack => '絵文字パック';
 
   @override
-  String get shellGlyphEmojiPackSub =>
-      '🦜 Mercury · 🔪 Mars · 🐲 Rahu · 🐍 Ketu';
+  String get shellGlyphEmojiPackSub => '🦜 水星 · 🔪 火星 · 🐲 ラーフ · 🐍 ケートゥ';
 
   @override
-  String get shellGlyphEmojiPaired => 'Emoji + Glyphs';
+  String get shellGlyphEmojiPaired => '絵文字 + グリフ';
 
   @override
-  String get shellGlyphEmojiPairedSub =>
-      'Classic symbols in their emoji\'s colour, emoji beside them';
+  String get shellGlyphEmojiPairedSub => '絵文字の色のクラシックシンボル、横に絵文字';
 
   @override
-  String get shellDynamicSunMoonHeader => 'DYNAMIC SUN & MOON';
+  String get shellDynamicSunMoonHeader => 'ダイナミック太陽と月';
 
   @override
-  String get shellDynamicSunMoon => 'Phase-aware Moon · horizon-aware Sun';
+  String get shellDynamicSunMoon => '相対応の月 · 地平線対応の太陽';
 
   @override
   String get shellDynamicSunMoonSub =>
-      'Moon waxes and wanes from the true Sun–Moon angle. The Sun shows sunrise/sunset glyphs within ±6° of the horizon.';
+      '月は真の太陽-月角度から満ち欠けします。太陽は地平線±6°以内で日の出/日の入りグリフを表示します。';
 
   @override
-  String get shellBodyGlyphsHeader => 'CELESTIAL BODY GLYPHS';
+  String get shellBodyGlyphsHeader => '天体グリフ';
 
   @override
   String get shellIcons8Credit =>
-      'Sunrise and sunset glyphs © Icons8 (icons8.com), used under the Icons8 free licence with attribution in Open Source Licenses.';
+      '日の出と日の入りグリフ © Icons8 (icons8.com)、Icons8フリーライセンスに基づき、オープンソースライセンスにて帰属表示付きで使用。';
 
   @override
   String shellGlyphSymbolValue(String symbol) {
-    return 'Symbol $symbol';
+    return 'シンボル $symbol';
   }
 
   @override
-  String get shellGlyphCustomArtwork => 'Custom artwork';
+  String get shellGlyphCustomArtwork => 'カスタムアートワーク';
 
   @override
-  String get shellGlyphCustomColour => 'Custom colour';
+  String get shellGlyphCustomColour => 'カスタムカラー';
 
   @override
-  String get shellGlyphClassicOne => 'Classic glyph';
+  String get shellGlyphClassicOne => 'クラシックグリフ';
 
   @override
-  String get shellGlyphEmojiOne => 'Emoji pack';
+  String get shellGlyphEmojiOne => '絵文字パック';
 
   @override
-  String get shellGlyphPairedOne => 'Glyph + emoji';
+  String get shellGlyphPairedOne => 'グリフ＋絵文字';
 
   @override
-  String get shellGlyphTypeSymbol => 'Type a symbol or emoji';
+  String get shellGlyphTypeSymbol => 'シンボルまたは絵文字を入力';
 
   @override
-  String get shellGlyphImport => 'Import PNG or SVG';
+  String get shellGlyphImport => 'PNGまたはSVGをインポート';
 
   @override
-  String get shellGlyphResetBody => 'Reset this body';
+  String get shellGlyphResetBody => 'この天体をリセット';
 
   @override
-  String get shellGlyphColourTitle => 'Glyph Colour';
+  String get shellGlyphColourTitle => 'グリフの色';
 
   @override
-  String get shellUseThemeColour => 'Use theme colour';
+  String get shellUseThemeColour => 'テーマカラーを使用';
 
   @override
-  String get shellGlyphSymbolTitle => 'Glyph Symbol';
+  String get shellGlyphSymbolTitle => 'グリフのシンボル';
 
   @override
-  String get shellGlyphSymbolLabel => 'Unicode character, emoji or short text';
+  String get shellGlyphSymbolLabel => 'Unicode文字、絵文字、または短いテキスト';
 
   @override
-  String get shellGlyphArtworkPathTitle => 'Glyph Artwork Path';
+  String get shellGlyphArtworkPathTitle => 'グリフアートワークパス';
 
   @override
   String get shellGlyphArtworkPathLabel =>
-      'Path to .png / .jpg / .webp / .svg artwork';
+      '.png / .jpg / .webp / .svgアートワークへのパス';
 
   @override
-  String get shellUseArtwork => 'Use Artwork';
+  String get shellUseArtwork => 'アートワークを使用';
 
   @override
-  String get shellWallpaperPathTitle => 'Custom Wallpaper Image Path';
+  String get shellWallpaperPathTitle => 'カスタム壁紙画像パス';
 
   @override
-  String get shellWallpaperPathLabel => 'Path to .jpg / .png / .webp image';
+  String get shellWallpaperPathLabel => '.jpg / .png / .webp画像へのパス';
 
   @override
-  String get shellUsePhoto => 'Use Photo';
+  String get shellUsePhoto => '写真を使用';
 
   @override
-  String get shellMoveToRecoveryBin => 'Move to Recovery Bin';
+  String get shellMoveToRecoveryBin => '復元用ゴミ箱に移動';
 
   @override
-  String get chartFallbackChart => 'Chart';
+  String get chartFallbackChart => 'チャート';
 
   @override
-  String get chartFallbackNatal => 'Natal Chart';
+  String get chartFallbackNatal => 'ネイタルチャート';
 
   @override
-  String get chartFallbackInner => 'Inner';
+  String get chartFallbackInner => '内側';
 
   @override
-  String get featAstDownloading => 'Downloading';
+  String get featAstDownloading => 'ダウンロード中';
 
   @override
-  String get featAstVerifying => 'Verifying and installing';
+  String get featAstVerifying => '検証およびインストール中';
 
   @override
   String featAstCompiled(Object date) {
-    return ' · compiled $date';
+    return ' · コンパイル済み $date';
   }
 
   @override
-  String get featAstTitle => 'Every Known Asteroid';
+  String get featAstTitle => '既知のすべての小惑星';
 
   @override
   String featAstInstalled(Object count, Object built) {
-    return '$count minor planets from the Minor Planet Center$built. Search any of them in a chart\'s Asteroids tab and pin it to the wheel.';
+    return '$count個の小惑星（小惑星センターより）$built。チャートの小惑星タブで検索し、ホイールにピン留めできます。';
   }
 
   @override
   String featAstAbout(Object mb) {
-    return 'About 1.6 million minor planets from the Minor Planet Center: TNOs, centaurs, near-Earth objects, every named asteroid. Positions are integrated under the planets\' gravity, within about an arcsecond of JPL for 1950–2050. $mb MB download.';
+    return '小惑星センターより約160万個の小惑星：TNO、ケンタウルス、近地天体、すべての命名済み小惑星。位置は惑星の重力の影響下で統合され、1950–2050年のJPLと約1秒角以内で一致します。$mb MBのダウンロード。';
   }
 
   @override
   String featAstPhaseLabel(Object phase) {
-    return '$phase asteroid catalogue';
+    return '$phase 小惑星カタログ';
   }
 
   @override
   String featPercent(int n) {
-    return '$n percent';
+    return '$nパーセント';
   }
 
   @override
   String featAstDownload(Object mb) {
-    return 'Download ($mb MB)';
+    return 'ダウンロード（$mb MB）';
   }
 
   @override
-  String get featAstRemove => 'Remove download';
+  String get featAstRemove => 'ダウンロードを削除';
 
   @override
-  String get chartTechniquesShort => 'Techniques';
+  String get chartTechniquesShort => 'テクニック';
 
   @override
-  String get chartClientBadge => 'CLIENT';
+  String get chartClientBadge => 'クライアント';
 
   @override
-  String get chartDashaExplorer => 'Explorer';
+  String get chartDashaExplorer => 'エクスプローラー';
 
   @override
-  String get toolObsLotOfFortune => 'Lot of Fortune';
+  String get toolObsLotOfFortune => 'フォーチュンの部';
 
   @override
-  String get toolObsLotOfSpirit => 'Lot of Spirit';
+  String get toolObsLotOfSpirit => 'スピリットの部';
 
   @override
-  String get toolObsLotOfEros => 'Lot of Eros';
+  String get toolObsLotOfEros => 'エロスの部';
 
   @override
-  String get toolObsLotOfNecessity => 'Lot of Necessity';
+  String get toolObsLotOfNecessity => 'ネセシティの部';
 
   @override
-  String get toolObsLotOfCourage => 'Lot of Courage';
+  String get toolObsLotOfCourage => 'カレッジの部';
 
   @override
-  String get toolObsLotOfVictory => 'Lot of Victory';
+  String get toolObsLotOfVictory => '勝利のロット';
 
   @override
-  String get toolObsLotOfNemesis => 'Lot of Nemesis';
+  String get toolObsLotOfNemesis => 'ネメシスのロット';
 
   @override
   String toolObsDisqualifications(Object count) {
-    return 'Disqualifications & Transfers ($count)';
+    return '失格・移転 ($count)';
   }
 
   @override
   String toolObsSub(Object name) {
-    return 'Sub: $name';
+    return 'サブ: $name';
   }
 
   @override
   String toolObsHouses(Object hsys) {
-    return '$hsys houses';
+    return '$hsys ハウス';
   }
 
   @override
   String toolObsBestElection(Object category) {
-    return 'Best election ($category)';
+    return '最適選挙 ($category)';
   }
 
   @override
   String toolObsAlertNote(Object lead) {
-    return 'Auto-saved from Electional Lab with $lead lead time.';
+    return '選挙ラボから自動保存されました。先行時間: $lead';
   }
 
   @override
   String toolObsAlertSaved(Object lead) {
-    return 'Election alert saved ($lead lead).';
+    return '選挙アラートを保存しました (先行時間: $lead)';
   }
 
   @override
@@ -6060,17 +5992,17 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count candidate(s)',
+      other: '$count 件の候補',
     );
-    return '$charts charts scanned • $_temp0';
+    return '$charts チャートをスキャン • $_temp0';
   }
 
   @override
-  String get toolObsPolarRegime => 'Polar regime — hours undefined';
+  String get toolObsPolarRegime => '極域体系 — 時間未定義';
 
   @override
   String toolObsDayRulerSunrise(Object ruler) {
-    return 'Day ruler: $ruler • sunrise-anchored';
+    return '昼の支配星: $ruler • 日の出基準';
   }
 
   @override
@@ -6080,111 +6012,105 @@ class AppLocalizationsJa extends AppLocalizations {
     Object eighth,
     Object twelfth,
   ) {
-    return 'Severity: $severity • 6th lord $sixth • 8th lord $eighth • 12th lord $twelfth';
+    return '重篤度: $severity • 第6宮主星 $sixth • 第8宮主星 $eighth • 第12宮主星 $twelfth';
   }
 
   @override
   String toolObsAlertsSaved(Object count) {
-    return '$count saved • lead time configurable per alert';
+    return '$count 件保存済み • アラートごとに先行時間を設定可能';
   }
 
   @override
   String toolObsLeadMinutes(Object minutes) {
-    return 'lead ${minutes}m';
+    return '先行 $minutes分';
   }
 
   @override
-  String get toolObsDecennialsSubtitle =>
-      'Valens\' 129-month periods, the Persian annual orb lord, and diurnal-arc sectors';
+  String get toolObsDecennialsSubtitle => 'ウァレンスの129ヶ月周期、ペルシャ式年周期支配星、昼弧セクター';
 
   @override
   String toolObsBirthHour(Object hour) {
-    return 'Birth hour: $hour';
+    return '出生時刻: $hour';
   }
 
   @override
-  String get toolObsSubLordHyphen => 'Sub-lord';
+  String get toolObsSubLordHyphen => 'サブ主星';
 
   @override
-  String get toolObsUnifiedEpochBrief => 'Unified Epoch Brief';
+  String get toolObsUnifiedEpochBrief => '統一エポック概要';
 
   @override
   String get toolObsSiderealPanchangaCrossSystemAnchors =>
-      'Sidereal Panchanga + Cross-System Anchors';
+      '恒星暦パンチャンガ + 相互システムアンカー';
 
   @override
-  String get toolObsTithiPhase => 'Tithi / Phase';
+  String get toolObsTithiPhase => 'ティティ / 相';
 
   @override
-  String get toolObsJanmaActiveNakshatra => 'Janma / Active Nakshatra';
+  String get toolObsJanmaActiveNakshatra => 'ジャンマ / アクティブ・ナクシャトラ';
 
   @override
-  String get toolObsVaraHoraLord => 'Vara / Hora Lord';
+  String get toolObsVaraHoraLord => 'ヴァラ / ホーラ主星';
 
   @override
-  String get toolObsMainGraphicalChart => 'Main Graphical Chart';
+  String get toolObsMainGraphicalChart => 'メイン・グラフィカルチャート';
 
   @override
-  String get toolObsDashaTimeline => 'Dasha Timeline';
+  String get toolObsDashaTimeline => 'ダーシャ・タイムライン';
 
   @override
-  String get toolObsZodiacalReleasing => 'Zodiacal Releasing';
+  String get toolObsZodiacalReleasing => 'ゾディアカル・リリース';
 
   @override
   String get toolObsLiveChartWheelVedicSquareOverlays =>
-      'Live Chart Wheel & Vedic Square Overlays';
+      'ライブ・チャートホイール & ヴェーディック・スクエアオーバーレイ';
 
   @override
   String get toolObsPersistedCleanlyInsideDefaultChartSettings =>
-      'Persisted cleanly inside Default Chart Settings';
+      'デフォルトチャート設定に正しく保存されました';
 
   @override
-  String get toolObsAntisciaMirrorChords180 =>
-      'Antiscia Mirror Chords (180° − λ)';
+  String get toolObsAntisciaMirrorChords180 => 'アンティスキア・ミラーコード (180° − λ)';
 
   @override
   String get toolObsContraAntisciaReflections360 =>
-      'Contra-Antiscia Reflections (360° − λ)';
+      'コントラ・アンティスキア・リフレクション (360° − λ)';
 
   @override
-  String get toolObsEgyptianBoundsTermsTickRing =>
-      'Egyptian Bounds / Terms Tick Ring';
+  String get toolObsEgyptianBoundsTermsTickRing => 'エジプシャン・バウンズ / ターム・ティックリング';
 
   @override
-  String get toolObsSpecialLagnasUpagrahaMarkers =>
-      'Special Lagnas & Upagraha Markers';
+  String get toolObsSpecialLagnasUpagrahaMarkers => '特別ラグナ & アップラグラ・マーカー';
 
   @override
-  String get toolObsJaiminiArudhaPadasAlUl => 'Jaimini Arudha Padas (AL / UL)';
+  String get toolObsJaiminiArudhaPadasAlUl => 'ジャイミニ・アルーダ・パーダ (AL / UL)';
 
   @override
-  String get toolObsMasterAlmutenHighlightRing =>
-      'Master / Almuten Highlight Ring';
+  String get toolObsMasterAlmutenHighlightRing => 'マスター / アルミュテン・ハイライトリング';
 
   @override
-  String get toolObsEssentialDignitiesBoundsSect =>
-      'Essential Dignities, Bounds & Sect';
+  String get toolObsEssentialDignitiesBoundsSect => 'エッセンシャル・ディグニティ、バウンズ & セクト';
 
   @override
-  String get toolObsPlanet => 'Planet';
+  String get toolObsPlanet => '惑星';
 
   @override
-  String get toolObsPeregrine => 'Peregrine';
+  String get toolObsPeregrine => 'ペレグリン';
 
   @override
-  String get toolObsBoundsConvention => 'Bounds Convention';
+  String get toolObsBoundsConvention => 'バウンズ規約';
 
   @override
   String get toolObsMasterOfTheNativityOikodespotesAlmutenFiguri =>
-      'Master of the Nativity (Oikodespotes / Almuten Figuris / Kurios)';
+      'ネイティビティのマスター (オイコデスポテス / アルミュテン・フィグリス / クリオス)';
 
   @override
   String get toolObsModernOuterCoRulersOptedInUranusNeptunePluto =>
-      'Modern outer co-rulers opted in (Uranus/Neptune/Pluto) — Sun is never Master';
+      '現代外惑星共支配星を選択 (天王星/海王星/冥王星) — 太陽はマスターにならない';
 
   @override
   String get toolObsClassicalStewardSelectionSunIsNeverMasterOfT =>
-      'Classical steward selection — Sun is never Master of the Nativity';
+      '古典的管理星選択 — 太陽はネイティビティのマスターにならない';
 
   @override
   String get toolObsPorphyryAntiochus => 'Porphyry / Antiochus';
@@ -6317,855 +6243,835 @@ class AppLocalizationsJa extends AppLocalizations {
   String get toolObsBoundLord => 'Bound Lord';
 
   @override
-  String get toolObsAges => 'Ages';
+  String get toolObsAges => 'エイジズ';
 
   @override
   String get toolObsAddeyHarmonicsLocalSpaceAzimuths90Dial =>
-      'Addey Harmonics, Local Space Azimuths & 90° Dial';
+      'アディ・ハーモニクス、ローカルスペース方位角、90°ダイヤル';
 
   @override
-  String get toolObsHarmonic => 'Harmonic';
+  String get toolObsHarmonic => 'ハーモニック';
 
   @override
-  String get toolObsStrengthSN => 'Strength S(n)';
+  String get toolObsStrengthSN => '強度 S(n)';
 
   @override
-  String get toolObsAzimuth => 'Azimuth';
+  String get toolObsAzimuth => '方位角';
 
   @override
-  String get toolObsAltitude => 'Altitude';
+  String get toolObsAltitude => '高度';
 
   @override
-  String get toolObsCardinalBearing => 'Cardinal Bearing';
+  String get toolObsCardinalBearing => '方位';
 
   @override
-  String get toolObsEntry => 'Entry';
+  String get toolObsEntry => 'エントリー';
 
   @override
-  String get toolObs90Dial => '90° Dial';
+  String get toolObs90Dial => '90°ダイヤル';
 
   @override
-  String get toolObsModulusAxis => 'Modulus / Axis';
+  String get toolObsModulusAxis => 'モジュラス / 軸';
 
   @override
   String get toolObsComputesH1H12HarmonicResonanceTopocentricHor =>
-      'Computes H1–H12 harmonic resonance, topocentric horizon azimuths & Uranian 90° dial midpoints natively.';
+      'H1–H12ハーモニック共鳴、トポセントリック地平線方位角、ウラニアン90°ダイヤル中点をネイティブで計算します。';
 
   @override
-  String get toolObsUnavailableForThisChartMoment =>
-      'Unavailable for this chart moment.';
+  String get toolObsUnavailableForThisChartMoment => 'このチャートの瞬間では利用できません。';
 
   @override
-  String get toolObsEpochUtc => 'Epoch (UTC)';
+  String get toolObsEpochUtc => 'エポック（UTC）';
 
   @override
-  String get toolObsDignity => 'Dignity';
+  String get toolObsDignity => '尊厳';
 
   @override
   String get toolObsNoReturnFoundInTheSearchWindow =>
-      'No return found in the search window.';
+      '検索ウィンドウ内にリターンは見つかりませんでした。';
 
   @override
   String get toolObsExplicitReturnInstantNotApproximate =>
-      'Explicit return instant (not approximate)';
+      '明示的なリターン時刻（近似値ではありません）';
 
   @override
-  String get toolObsReturnUtc => 'Return UTC';
+  String get toolObsReturnUtc => 'リターン UTC';
 
   @override
-  String get toolObsNatalTarget => 'Natal Target';
+  String get toolObsNatalTarget => 'ネイタルターゲット';
 
   @override
-  String get toolObsSecondaryProgressionDayForAYear =>
-      'Secondary Progression (day-for-a-year)';
+  String get toolObsSecondaryProgressionDayForAYear => 'セカンダリプログレッション（日-for-年）';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneYearOfLife =>
-      'One ephemeris day after birth maps to one year of life';
+      '出生後のエフェメリス1日が人生の1年に対応します';
 
   @override
   String get toolObsTertiaryProgressionDayForAMonth =>
-      'Tertiary Progression (day-for-a-month)';
+      'ターティアリプログレッション（日-for-月）';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneSiderealMo =>
-      'One ephemeris day after birth maps to one sidereal month of life';
+      '出生後のエフェメリス1日が人生の1恒星月に対応します';
 
   @override
-  String get toolObsMinorProgressionMonthForAYear =>
-      'Minor Progression (month-for-a-year)';
+  String get toolObsMinorProgressionMonthForAYear => 'マイナープログレッション（月-for-年）';
 
   @override
   String get toolObsOneSiderealMonthAfterBirthMapsToOneYearOfLif =>
-      'One sidereal month after birth maps to one year of life';
+      '出生後の1恒星月が人生の1年に対応します';
 
   @override
-  String get toolObsSolarArcDirections => 'Solar Arc Directions';
+  String get toolObsSolarArcDirections => 'ソーラーアークディレクション';
 
   @override
   String get toolObsArcOfTheProgressedSunAppliedToEveryBody =>
-      'Arc of the progressed Sun applied to every body';
+      '進化した太陽のアークをすべての天体に適用';
 
   @override
-  String get toolObsSolarReturn => 'Solar Return';
+  String get toolObsSolarReturn => 'ソーラーリターン';
 
   @override
-  String get toolObsLunarReturn => 'Lunar Return';
+  String get toolObsLunarReturn => 'ルナーリターン';
 
   @override
   String get toolObsElectionalSearchFitnessRankedWindows =>
-      'Electional Search — Fitness-Ranked Windows';
+      'エレクショナルサーチ — フィットネスランクウィンドウ';
 
   @override
   String get toolObsNoWindowClearedThe55100ThresholdShowingBestA =>
-      'No window cleared the 55/100 threshold — showing best available instead';
+      '55/100の閾値をクリアしたウィンドウはありません — 最良の利用可能なものを表示しています';
 
   @override
   String get toolObsNoCandidateScoredAboveTheThresholdWidenTheDa =>
-      'No candidate scored above the threshold. Widen the date range, lower the score threshold, or relax the void-of-course veto in the CLI.';
+      '閾値を超えるスコアの候補はありません。日付範囲を広げる、スコア閾値を下げる、またはCLIでボイド・オブ・コースの拒否を緩和してください。';
 
   @override
-  String get toolObsGrade => 'Grade';
+  String get toolObsGrade => 'グレード';
 
   @override
-  String get toolObsDayRuler => 'Day Ruler';
+  String get toolObsDayRuler => '日支配星';
 
   @override
-  String get toolObsHourRuler => 'Hour Ruler';
+  String get toolObsHourRuler => '時支配星';
 
   @override
-  String get toolObsMoon => 'Moon';
+  String get toolObsMoon => '月';
 
   @override
-  String get toolObsPhase => 'Phase';
+  String get toolObsPhase => 'フェーズ';
 
   @override
-  String get toolObsAlert2hBeforeBest => 'Alert 2h before best';
+  String get toolObsAlert2hBeforeBest => '最適の2時間前にアラート';
 
   @override
-  String get toolObsAlert1hBefore => 'Alert 1h before';
+  String get toolObsAlert1hBefore => '1時間前にアラート';
 
   @override
-  String get toolObsAlert1DayBefore => 'Alert 1 day before';
+  String get toolObsAlert1DayBefore => '1日前にアラート';
 
   @override
-  String get toolObsUnequalPlanetaryHours => 'Unequal Planetary Hours';
+  String get toolObsUnequalPlanetaryHours => '不等惑星時';
 
   @override
   String get toolObsPlanetaryHoursAreUndefinedAtThisLatitudeDate =>
-      'Planetary hours are undefined at this latitude/date (Sun does not rise or set).';
+      'この緯度/日付では惑星時は定義されません（太陽が昇らず、または沈みません）。';
 
   @override
-  String get toolObsDayNight => 'Day/Night';
+  String get toolObsDayNight => '昼/夜';
 
   @override
-  String get toolObsRuler => 'Ruler';
+  String get toolObsRuler => '支配星';
 
   @override
-  String get toolObsStartUtc => 'Start UTC';
+  String get toolObsStartUtc => '開始 UTC';
 
   @override
-  String get toolObsEndUtc => 'End UTC';
+  String get toolObsEndUtc => '終了 UTC';
 
   @override
-  String get toolObsDay => 'Day';
+  String get toolObsDay => '昼';
 
   @override
-  String get toolObsNight => 'Night';
+  String get toolObsNight => '夜';
 
   @override
-  String get toolObsMundaneCycles => 'Mundane Cycles';
+  String get toolObsMundaneCycles => 'ムンデーン・サイクル';
 
   @override
-  String get toolObsYear => 'Year';
+  String get toolObsYear => '年';
 
   @override
-  String get toolObsIngressUtc => 'Ingress UTC';
+  String get toolObsIngressUtc => 'イングレス UTC';
 
   @override
-  String get toolObsIngressSign => 'Ingress Sign';
+  String get toolObsIngressSign => 'イングレス・サイン';
 
   @override
-  String get toolObsCycle => 'Cycle';
+  String get toolObsCycle => 'サイクル';
 
   @override
-  String get toolObsTrigonShift => 'Trigon Shift';
+  String get toolObsTrigonShift => 'トリゴン・シフト';
 
   @override
   String get toolObsNoAriesIngressOrJupiterSaturnConjunctionInsi =>
-      'No Aries ingress or Jupiter–Saturn conjunction inside the searched window.';
+      '検索範囲内に牡羊宮イングレスまたは木星–土星の合はありません。';
 
   @override
-  String get toolObsDecumbitureCrisisDays => 'Decumbiture — Crisis Days';
+  String get toolObsDecumbitureCrisisDays => 'デカンビチュア — クライシス・デイズ';
 
   @override
   String get toolObsNoDecumbitureReportForThisMoment =>
-      'No decumbiture report for this moment';
+      'この瞬間のデカンビチュア・レポートはありません';
 
   @override
   String get toolObsCastAChartToReadTheIllnessSignificatorsAndTh =>
-      'Cast a chart to read the illness significators and the septenary crisis days.';
+      'チャートを作成して、疾患のシグニフィケイターとセプテナリー・クライシス・デイズを読み取ってください。';
 
   @override
-  String get toolObsSavedElectionAlerts => 'Saved Election Alerts';
+  String get toolObsSavedElectionAlerts => '保存済みエレクション・アラート';
 
   @override
   String get toolObsSaveACandidateAboveOrUseParabolaElectionsAle =>
-      'Save a candidate above, or use `parabola elections alert-set` from the CLI.';
+      '上の候補を保存するか、CLIで `parabola elections alert-set` を使用してください。';
 
   @override
-  String get toolObsDeleteAlert => 'Delete alert';
+  String get toolObsDeleteAlert => 'アラートを削除';
 
   @override
   String get toolObsDecennialsLordOfTheOrbGauquelinSectors =>
-      'Decennials, Lord of the Orb & Gauquelin Sectors';
+      'デケニアルズ、オーブの支配星 & ゴークラン・セクター';
 
   @override
-  String get toolObsDecennialLordNow => 'Decennial lord now';
+  String get toolObsDecennialLordNow => '現在のデケニアル・ロード';
 
   @override
-  String get toolObsLordOfTheOrbThisYear => 'Lord of the orb this year';
+  String get toolObsLordOfTheOrbThisYear => '今年のオーブの支配星';
 
   @override
-  String get toolObsSector => 'Sector';
+  String get toolObsSector => 'セクター';
 
   @override
-  String get toolObsPlusZone => 'Plus zone';
+  String get toolObsPlusZone => 'プラスゾーン';
 
   @override
-  String get setCdFilterHouses => 'Filter 22 house systems...';
+  String get setCdFilterHouses => '22のハウスシステムをフィルタ...';
 
   @override
-  String get setCdFilterAyanamsas =>
-      'Filter ayanamsas (Lahiri, Fagan, Rohini...)';
+  String get setCdFilterAyanamsas => 'アヤナムシャをフィルタ（ラヒリ、ファーガン、ロヒニ...）';
 
   @override
-  String get setCdCustomBodySet => 'Custom Celestial Body Set';
+  String get setCdCustomBodySet => 'カスタム天体セット';
 
   @override
-  String get setCdApply => 'Apply';
+  String get setCdApply => '適用';
 
   @override
-  String get setCdTitle => 'DEFAULT CHART SETTINGS';
+  String get setCdTitle => 'デフォルトチャート設定';
 
   @override
-  String get setCdReset => 'Reset';
+  String get setCdReset => 'リセット';
 
   @override
-  String get setCdTagClockwise => 'Clockwise';
+  String get setCdTagClockwise => '時計回り';
 
   @override
-  String get setCdTagDeclinations => 'Declinations';
+  String get setCdTagDeclinations => '赤緯';
 
   @override
   String get setCdFilterOptions =>
-      'Filter 35+ chart options (e.g. harmonic, uranian, bounds, clockwise)...';
+      '35以上のチャートオプションをフィルタ（例：ハーモニック、ウラニアン、バウンズ、時計回り...）';
 
   @override
-  String get setCdClearSearch => 'Clear search';
+  String get setCdClearSearch => '検索をクリア';
 
   @override
-  String get setCdSecHouses => '1. HOUSES & ZODIAC SYSTEM';
+  String get setCdSecHouses => '1. ハウス & ゾディアクシステム';
 
   @override
-  String get setCdHouseSystem => 'House System (22 Systems)';
+  String get setCdHouseSystem => 'ハウスシステム（22システム）';
 
   @override
-  String get setCdZodiacMode => 'Zodiac Mode';
+  String get setCdZodiacMode => 'ゾディアクモード';
 
   @override
-  String get setCdTropical => 'Tropical';
+  String get setCdTropical => 'トロピカル';
 
   @override
-  String get setCdSidereal => 'Sidereal';
+  String get setCdSidereal => 'シデリアル';
 
   @override
-  String get setCdDraconic => 'Draconic (0°♈ = Node)';
+  String get setCdDraconic => 'ドラゴニック（0°♈＝ノード）';
 
   @override
-  String get setCdCustomOffset => 'Custom Offset °';
+  String get setCdCustomOffset => 'カスタムオフセット °';
 
   @override
-  String get setCdActualSky => 'Actual sky';
+  String get setCdActualSky => '実空';
 
   @override
-  String get setCdAyanamsa => 'Ayanamsa (47 Built-in Choices)';
+  String get setCdAyanamsa => 'アヤナムサ（47種類の組み込み選択肢）';
 
   @override
-  String get setCdPrecessionPreset => 'Precession & Reference Frame Preset';
+  String get setCdPrecessionPreset => '歳差・基準フレームプリセット';
 
   @override
-  String get setCdSecFrame => '2. ASTRONOMICAL FRAME & ODD MECHANICS';
+  String get setCdSecFrame => '2. 天文フレームと特殊機構';
 
   @override
-  String get setCdObserverCenter => 'Observer Coordinate Center';
+  String get setCdObserverCenter => '観測者座標中心';
 
   @override
-  String get setCdGeocentric => 'Geocentric';
+  String get setCdGeocentric => '地心';
 
   @override
-  String get setCdTopocentric => 'Topocentric (Surface)';
+  String get setCdTopocentric => 'トポセントリック（表面）';
 
   @override
-  String get setCdHeliocentric => 'Heliocentric (Sun Center)';
+  String get setCdHeliocentric => '日心（太陽中心）';
 
   @override
-  String get setCdBarycentric => 'Solar Barycentric';
+  String get setCdBarycentric => '太陽系重心';
 
   @override
-  String get setCdPositionCalc => 'Position Calculation & Plane';
+  String get setCdPositionCalc => '位置計算と平面';
 
   @override
-  String get setCdApparent => 'Apparent (Light-Time + Aberr)';
+  String get setCdApparent => '見かけ（光時差＋収差）';
 
   @override
-  String get setCdTrueGeometric => 'True Geometric (SEFLG_TRUEPOS)';
+  String get setCdTrueGeometric => '真幾何学（SEFLG_TRUEPOS）';
 
   @override
-  String get setCdAstrometric => 'Astrometric J2000-style';
+  String get setCdAstrometric => '天体測位 J2000形式';
 
   @override
-  String get setCdEclipticLon => 'Ecliptic Longitude';
+  String get setCdEclipticLon => '黄経';
 
   @override
-  String get setCdEquatorialRa => 'Equatorial Right Ascension';
+  String get setCdEquatorialRa => '赤経';
 
   @override
-  String get setCdDecreaseHarmonic => 'Decrease harmonic number';
+  String get setCdDecreaseHarmonic => '調和数を減らす';
 
   @override
-  String get setCdIncreaseHarmonic => 'Increase harmonic number';
+  String get setCdIncreaseHarmonic => '調和数を増やす';
 
   @override
-  String get setCdNutation => 'Include Nutation (True Equinox)';
+  String get setCdNutation => '章動を含む（真分点）';
 
   @override
-  String get setCdNutationSub => 'Disable for Mean Equinox (SEFLG_NONUT)';
+  String get setCdNutationSub => '平均分点用に無効化（SEFLG_NONUT）';
 
   @override
-  String get setCdLunarParallax => 'Topocentric Lunar Parallax';
+  String get setCdLunarParallax => 'トポセントリック月視差';
 
   @override
-  String get setCdLunarParallaxSub =>
-      'Adjust Moon longitude for surface parallax (Jyotish/Observatory)';
+  String get setCdLunarParallaxSub => '表面視差による月経度を調整（ジョーティシュ／天文台）';
 
   @override
-  String get setCdBodyCollection => 'Default Body Collection';
+  String get setCdBodyCollection => 'デフォルト天体コレクション';
 
   @override
-  String get setCdBodiesStandard => 'Standard (Sun–Pluto + Chiron)';
+  String get setCdBodiesStandard => '標準（太陽〜冥王星＋キロン）';
 
   @override
-  String get setCdBodiesClassical => 'Classical 7 Only';
+  String get setCdBodiesClassical => '古典7天体のみ';
 
   @override
-  String get setCdBodiesModern => 'Modern + 4 Asteroids';
+  String get setCdBodiesModern => '現代＋4小惑星';
 
   @override
-  String get setCdBodiesUranian => 'Uranian (8 Hamburg TNPs)';
+  String get setCdBodiesUranian => 'ウラニアン（8ハムバーグTNP）';
 
   @override
-  String get setCdBodiesMax => 'Maximalist (28 Points)';
+  String get setCdBodiesMax => 'マキシマリスト（28点）';
 
   @override
-  String get setCdBodiesCustom => 'Custom Checklist...';
+  String get setCdBodiesCustom => 'カスタムチェックリスト…';
 
   @override
-  String get setCdNodesLilith => 'Lunar Nodes & Black Moon Lilith Flavor';
+  String get setCdNodesLilith => '月のノードとブラックムーンリリスの種類';
 
   @override
-  String get setCdTrueNode => 'True Node';
+  String get setCdTrueNode => '真ノード';
 
   @override
-  String get setCdMeanNode => 'Mean Node';
+  String get setCdMeanNode => '平均ノード';
 
   @override
-  String get setCdNoLilith => 'No Lilith';
+  String get setCdNoLilith => 'リリスなし';
 
   @override
-  String get setCdMeanLilith => 'Mean Lilith';
+  String get setCdMeanLilith => '平均リリス';
 
   @override
-  String get setCdTrueLilith => 'True/Osc. Lilith';
+  String get setCdTrueLilith => '真／瞬動リリス';
 
   @override
-  String get setCdInterpLilith => 'Interp. Lilith';
+  String get setCdInterpLilith => '補間リリス';
 
   @override
-  String get setCdMidpoints => 'Midpoints';
+  String get setCdMidpoints => '中点';
 
   @override
-  String get setCdAdd => 'Add';
+  String get setCdAdd => '追加';
 
   @override
-  String get setCdSouthNode => 'Include South Node (Ketu ☋)';
+  String get setCdSouthNode => '南ノード（ケートゥ ☋）を含む';
 
   @override
-  String get setCdMajorAsteroids =>
-      'Include Major Asteroids (Ceres, Pallas, Juno, Vesta)';
+  String get setCdMajorAsteroids => '主要小惑星を含む（ケレス、パラス、ジュノー、ヴェスタ）';
 
   @override
-  String get setCdPholus => 'Include Centaur Pholus (Φ)';
+  String get setCdPholus => 'ケンタウルス族フォルスを含む（Φ）';
 
   @override
-  String get setCdSelena => 'Include White Moon Selena (☾)';
+  String get setCdSelena => 'ホワイトムーンセレナを含む（☾）';
 
   @override
-  String get setCdTnps =>
-      'Include All 8 Hamburg School TNPs (Cupido..Poseidon)';
+  String get setCdTnps => 'ハンブルク学派TNP全8種を含む（クピドー..ポセイドン）';
 
   @override
-  String get setCdAsteroidRim =>
-      'Show NASA 300-Asteroid Rim Overlay by Default';
+  String get setCdAsteroidRim => 'NASA 300小惑星リムオーバーレイをデフォルトで表示';
 
   @override
-  String get setCdAsteroidRimSub =>
-      'Computes minor planet positions from NAIF codes_300ast_20100725.';
+  String get setCdAsteroidRimSub => 'NAIFコード_300ast_20100725から小惑星位置を計算';
 
   @override
-  String get setCdAsteroidTier => 'NASA 300-Asteroid Tier';
+  String get setCdAsteroidTier => 'NASA 300小惑星ティア';
 
   @override
-  String get setCdTierGoddess => 'Goddess 4';
+  String get setCdTierGoddess => '女神4';
 
   @override
-  String get setCdTierClassic => 'Classic 16';
+  String get setCdTierClassic => 'クラシック16';
 
   @override
-  String get setCdTierExtended => 'Extended 50';
+  String get setCdTierExtended => '拡張50';
 
   @override
-  String get setCdTierAll => 'All 300';
+  String get setCdTierAll => '全300';
 
   @override
-  String get setCdAsteroidOrb => 'Asteroid Orb';
+  String get setCdAsteroidOrb => '小惑星オーブ';
 
   @override
-  String get setCdAsteroidConjOnly => 'Conjunctions Only for Rim Asteroids';
+  String get setCdAsteroidConjOnly => 'リム小惑星は合のみ';
 
   @override
-  String get setCdSecAspects => '4. ASPECTS, ORBS & DECLINATIONS';
+  String get setCdSecAspects => '4. アスペクト、オーブ、赤緯';
 
   @override
-  String get setCdAspectSet => 'Aspect Tradition Set';
+  String get setCdAspectSet => 'アスペクト伝統セット';
 
   @override
-  String get setCdAspPtolemaic => 'Ptolemaic (5 Major)';
+  String get setCdAspPtolemaic => 'プトレマイオス（5大アスペクト）';
 
   @override
-  String get setCdAspStandard => 'Standard (+ Quincunx)';
+  String get setCdAspStandard => 'スタンダード（＋インコンジャンクト）';
 
   @override
-  String get setCdAspModern => 'Modern (+ 30°/45°/135°)';
+  String get setCdAspModern => 'モダン（＋30°/45°/135°）';
 
   @override
-  String get setCdAspKepler => 'Kepler Harmonics (Q/S/N/D)';
+  String get setCdAspKepler => 'ケプラーハーモニクス（Q/S/N/D）';
 
   @override
-  String get setCdAspWholeSign => 'Whole-Sign Hellenistic';
+  String get setCdAspWholeSign => 'ホロサインヘレニズム';
 
   @override
-  String get setCdAspUranian => 'Uranian Hard (8th Harmonic)';
+  String get setCdAspUranian => 'ウラニアンハード（8倍音）';
 
   @override
-  String get setCdOrbProfile => 'Orb Tolerance Profile';
+  String get setCdOrbProfile => 'オーブ許容度プロファイル';
 
   @override
-  String get setCdOrbStandard => 'Standard';
+  String get setCdOrbStandard => 'スタンダード';
 
   @override
-  String get setCdOrbTight => 'Tight (0.6×)';
+  String get setCdOrbTight => 'タイト（0.6×）';
 
   @override
-  String get setCdOrbWide => 'Wide (1.35×)';
+  String get setCdOrbWide => 'ワイド（1.35×）';
 
   @override
-  String get setCdOrbLuminary => 'Luminary Boost (+2°)';
+  String get setCdOrbLuminary => 'ルミナリーブースト（＋2°）';
 
   @override
-  String get setCdOrbMoiety => 'Classical Moiety (Planetary Orbs)';
+  String get setCdOrbMoiety => 'クラシックモイティ（惑星オーブ）';
 
   @override
-  String get setCdOrbHellenistic => 'Hellenistic Flat 3°';
+  String get setCdOrbHellenistic => 'ヘレニズムフラット3°';
 
   @override
-  String get setCdOrbUranian => 'Uranian Flat 1.5°';
+  String get setCdOrbUranian => 'ウラニアンフラット1.5°';
 
   @override
-  String get setCdOrbCustom => 'Custom Scale';
+  String get setCdOrbCustom => 'カスタムスケール';
 
   @override
-  String get setCdApplyingOnly => 'Applying Aspects Only';
+  String get setCdApplyingOnly => 'アプライングアスペクトのみ';
 
   @override
-  String get setCdApplyingOnlySub =>
-      'Hide separating aspects in list & analysis';
+  String get setCdApplyingOnlySub => 'リストと分析からセパレーティングアスペクトを非表示';
 
   @override
-  String get setCdParallels =>
-      'Include Parallel & Contra-Parallel (Declination)';
+  String get setCdParallels => 'パラレルとコントラパラレル（赤緯）を含む';
 
   @override
-  String get setCdSecDoctrines => '5. TRADITIONAL DOCTRINES & TIME-LORDS';
+  String get setCdSecDoctrines => '5. 伝統的教義とタイムロード';
 
   @override
-  String get setCdLotsSect => 'Hermetic Lots Sect Rule';
+  String get setCdLotsSect => 'ヘルメティックロットセクトルール';
 
   @override
-  String get setCdLotsDayNight => 'Day / Night Reverse (Valens)';
+  String get setCdLotsDayNight => '昼夜反転（ヴァレンス）';
 
   @override
-  String get setCdLotsAlwaysDay => 'Always Day Formula (Ptolemy)';
+  String get setCdLotsAlwaysDay => '常に昼の計算式（プトレマイオス）';
 
   @override
-  String get setCdLotsAlwaysNight => 'Always Night Formula';
+  String get setCdLotsAlwaysNight => '常に夜の計算式';
 
   @override
-  String get setCdSectBoundary => 'Sect Day / Night Boundary';
+  String get setCdSectBoundary => 'セクト昼夜境界';
 
   @override
-  String get setCdSectHorizon => 'True Horizon (ASC/DSC)';
+  String get setCdSectHorizon => '真の地平線（ASC/DSC）';
 
   @override
-  String get setCdSectCivil => 'Civil Twilight (-6°)';
+  String get setCdSectCivil => '市民薄明（-6°）';
 
   @override
-  String get setCdSectWholeSign => 'Whole-Sign 7H–12H Above';
+  String get setCdSectWholeSign => '全サイン制 7H–12H 上空';
 
   @override
-  String get setCdDignitiesFirdaria =>
-      'Planetary Dignities & Night Firdaria Rule';
+  String get setCdDignitiesFirdaria => '惑星の尊厳と夜のフィルダリア規則';
 
   @override
-  String get setCdRulersTraditional => 'Traditional Rulers (7)';
+  String get setCdRulersTraditional => '伝統支配星（7）';
 
   @override
-  String get setCdRulersModern => 'Modern Outers First';
+  String get setCdRulersModern => '現代外惑星優先';
 
   @override
-  String get setCdRulersBoth => 'Co-Rulership (Both)';
+  String get setCdRulersBoth => '共同支配（両方）';
 
   @override
-  String get setCdFirdariaAbuMashar => 'Firdaria: Abu Ma\'shar Nodes';
+  String get setCdFirdariaAbuMashar => 'フィルダリア：アブー・マアシャールのノード';
 
   @override
-  String get setCdFirdariaBonatti => 'Firdaria: Bonatti Variant';
+  String get setCdFirdariaBonatti => 'フィルダリア：ボナッティ変種';
 
   @override
-  String get setCdDashaYear => 'Vedic Dasha System & Year Length Basis';
+  String get setCdDashaYear => 'ヴェーダ・ダシャシステムと年長基準';
 
   @override
-  String get setCdVimshottari => 'Vimshottari (120y)';
+  String get setCdVimshottari => 'ヴィンショッタリ（120年）';
 
   @override
-  String get setCdYogini => 'Yogini (36y)';
+  String get setCdYogini => 'ヨギニ（36年）';
 
   @override
-  String get setCdYearSolar => '365.2422d Solar';
+  String get setCdYearSolar => '365.2422日 太陽年';
 
   @override
-  String get setCdYearJulian => '365.25d Julian';
+  String get setCdYearJulian => '365.25日 ユリウス年';
 
   @override
-  String get setCdYearSidereal => '365.2564d Sidereal';
+  String get setCdYearSidereal => '365.2564日 恒星年';
 
   @override
-  String get setCdYearSavana => '360d Savana';
+  String get setCdYearSavana => '360日 サヴァナ年';
 
   @override
-  String get setCdModernMaster =>
-      'Allow modern outer planets as Master of the Nativity';
+  String get setCdModernMaster => '現代外惑星を生まれ時の支配星として許可';
 
   @override
   String get setCdModernMasterSub =>
-      'Off by default (traditional). Allows Uranus, Neptune, and Pluto as co-rulers in Almuten, Oikodespotes, and Kurios. The Sun can never be Master.';
+      'デフォルトはオフ（伝統）。アルミュテン、オイコデスポテテス、キュリオスの共同支配星として天王星、海王星、冥王星を許可。太陽は決して支配星になれない。';
 
   @override
-  String get setCdReadDashas =>
-      'Read Knowledgebase: Vimshottari & Yogini Dashas';
+  String get setCdReadDashas => 'ナレッジベースを読む：ヴィンショッタリ＆ヨギニ・ダシャ';
 
   @override
-  String get setCdSecWheel => '6. WHEEL GEOMETRY & VISUAL QUIRKS';
+  String get setCdSecWheel => '6. ホイール幾何学と視覚的特徴';
 
   @override
-  String get setCdLayoutStyle => 'Chart Layout Style';
+  String get setCdLayoutStyle => 'チャートレイアウトスタイル';
 
   @override
-  String get setCdLayoutWheel => 'Circular Wheel';
+  String get setCdLayoutWheel => '円形ホイール';
 
   @override
-  String get setCdLayoutNorth => 'North Indian Square';
+  String get setCdLayoutNorth => '北インド式四角';
 
   @override
-  String get setCdLayoutSouth => 'South Indian 4×4';
+  String get setCdLayoutSouth => '南インド式4×4';
 
   @override
-  String get setCdVedicSymbols => 'Vedic Planet Symbols';
+  String get setCdVedicSymbols => 'ヴェーダ惑星シンボル';
 
   @override
-  String get setCdVedicAbbr => 'Jyotish Codes (Su, Mo)';
+  String get setCdVedicAbbr => 'ジョーティシュコード（Su, Mo）';
 
   @override
-  String get setCdWesternGlyphs => 'Western Symbols (☉, ☽)';
+  String get setCdWesternGlyphs => '西洋シンボル（☉, ☽）';
 
   @override
-  String get setCdBothGlyphs => 'Both (☉Su, ☽Mo)';
+  String get setCdBothGlyphs => '両方（☉Su, ☽Mo）';
 
   @override
-  String get setCdVargaDefault => 'Default Vedic Varga Division (D1–D150)';
+  String get setCdVargaDefault => 'デフォルトのヴェーダ・ヴァルガ分割（D1–D150）';
 
   @override
-  String get setCdReadSquare =>
-      'Read Knowledgebase: North & South Indian Square Charts';
+  String get setCdReadSquare => 'ナレッジベースを読む：北インド式＆南インド式四角チャート';
 
   @override
-  String get setCdAnchor => 'Wheel Anchor Orientation';
+  String get setCdAnchor => 'ホイールアンカーの向き';
 
   @override
-  String get setCdAscLeft => 'ASC at Left (Standard)';
+  String get setCdAscLeft => 'ASCを左に（標準）';
 
   @override
-  String get setCdAriesLeft => '0° Aries at Left';
+  String get setCdAriesLeft => '0度牡羊座を左に';
 
   @override
-  String get setCdMcTop => 'MC at 12 O\'Clock';
+  String get setCdMcTop => 'MCを12時に';
 
   @override
-  String get setCdAscTop => 'ASC at Top';
+  String get setCdAscTop => 'ASCを上に';
 
   @override
-  String get setCdSouthUp => 'Astronomical South-Up';
+  String get setCdSouthUp => '天文学的南上';
 
   @override
-  String get setCdCustomRotation => 'Custom Rotation °';
+  String get setCdCustomRotation => 'カスタム回転 °';
 
   @override
-  String get setCdClockwise => 'Clockwise Zodiac Direction';
+  String get setCdClockwise => '時計回りの黄道方向';
 
   @override
-  String get setCdClockwiseSub =>
-      'Invert wheel progression so signs advance clockwise';
+  String get setCdClockwiseSub => 'ホイールの進行を反転し、サインを時計回りに進める';
 
   @override
-  String get setCdRingStyle => 'Zodiac Ring Subdivisions & Style';
+  String get setCdRingStyle => '黄道環の細分化とスタイル';
 
   @override
-  String get setCdRingStandard => 'Standard 5° Ticks';
+  String get setCdRingStandard => '標準5度目盛り';
 
   @override
-  String get setCdRingElement => 'Element Tints';
+  String get setCdRingElement => 'エレメントカラー';
 
   @override
-  String get setCdRingDecans => '36 Decans (10°)';
+  String get setCdRingDecans => '36デカン（10°）';
 
   @override
-  String get setCdRingBounds => 'Egyptian Terms / Bounds';
+  String get setCdRingBounds => 'エジプト式ターム/バウンズ';
 
   @override
-  String get setCdRingNakshatras => '27 Nakshatras (13°20\')';
+  String get setCdRingNakshatras => '27ナクシャトラ（13°20′）';
 
   @override
-  String get setCdWhatDecans => 'What are Decans?';
+  String get setCdWhatDecans => 'デカンとは？';
 
   @override
-  String get setCdDegreeFormat => 'On-Chart Degree Format';
+  String get setCdDegreeFormat => 'チャート上の度数表示形式';
 
   @override
-  String get setCdDegWhole => '15° Whole';
+  String get setCdDegWhole => '15° ホール';
 
   @override
-  String get setCdDegDecimal => '15.50° Decimal';
+  String get setCdDegDecimal => '15.50° 小数';
 
   @override
-  String get setCdShowAspectLines => 'Show Aspect Lines on New Charts';
+  String get setCdShowAspectLines => '新規チャートにアスペクトラインを表示';
 
   @override
-  String get setCdShowLots => 'Show Hermetic Lots on New Charts';
+  String get setCdShowLots => '新規チャートにヘルメティックロットを表示';
 
   @override
-  String get setCdShowTransits => 'Show Transits by Default on Natal Charts';
+  String get setCdShowTransits => 'ネイタルチャートにトランジットをデフォルトで表示';
 
   @override
   String get setCdShowTransitsSub =>
-      'Off by default so natal charts open clean; toggle Transits anytime on the chart.';
+      'デフォルトはオフ。ネイタルチャートをクリーンに開くため。チャート上でいつでもトランジットを切り替え可能。';
 
   @override
-  String get setCdShowDegreeRuler => 'Show On-Chart Degree Indicators & Ruler';
+  String get setCdShowDegreeRuler => 'チャート上の度数インジケーターと定規を表示';
 
   @override
-  String get setCdShowNakshatras => 'Show 27 Nakshatra Boundaries & Pictograms';
+  String get setCdShowNakshatras => '27ナクシャトラ境界とピクトグラムを表示';
 
   @override
   String get setCdShowNakshatrasSub =>
-      'Draws exact 13°20\' Nakshatra sectors and pictograms on Circular, North, and South charts.';
+      'サークル、ノース、サウスチャートに正確な13°20′のナクシャトラセクターとピクトグラムを描画。';
 
   @override
-  String get setCdShowRetro => 'Show Retrograde (℞) Badge on Wheel';
+  String get setCdShowRetro => 'ホイールに逆行（℞）バッジを表示';
 
   @override
-  String get setCdShowOob => 'Show Out-of-Bounds (⁺) Badge on Wheel';
+  String get setCdShowOob => 'ホイールにアウト・オブ・バウンズ（⁺）バッジを表示';
 
   @override
-  String get setCdShowKarakas =>
-      'Show Jaimini Karaka Badges (AK … DK) on Wheel';
+  String get setCdShowKarakas => 'ホイールにジャイミニカラカバッジ（AK … DK）を表示';
 
   @override
-  String get setCdShowKarakasSub =>
-      'Atmakaraka, Darakaraka and the rest, ranked on sidereal degrees. Tap a planet to read about its role.';
+  String get setCdShowKarakasSub => 'アトマカラカ、ダラカラカなど、恒星黄経度でランク付け。惑星をタップして役割を確認。';
 
   @override
-  String get setCdKarakaEight => 'Eight Karakas (Rank Rahu Too)';
+  String get setCdKarakaEight => '8カラカ（ラーフもランク付け）';
 
   @override
   String get setCdKarakaEightSub =>
-      'Off: seven karakas, Sun to Saturn. On: eight, with Rahu ranked on its degrees counted back from the end of its sign, adding the Pitrikaraka (father).';
+      'オフ：太陽から土星までの7カラカ。オン：8カラカ。ラーフはサインの終わりから逆算した度数でランク付けし、ピトリカラカ（父）を追加。';
 
   @override
-  String get chartKarakasChip => 'Karakas';
+  String get chartKarakasChip => 'カラカ';
 
   @override
-  String get setCdShowArabicParts => 'Show Arabic Parts Catalog by Default';
+  String get setCdShowArabicParts => 'アラビックパーツカタログをデフォルトで表示';
 
   @override
   String get setCdShowArabicPartsSub =>
-      'Off by default so charts stay clean; toggle per chart anytime in Lots.';
+      'デフォルトはオフ。チャートをクリーンに保つため。いつでもロットからチャートごとに切り替え可能。';
 
   @override
-  String get setCdShowStars => 'Show Fixed Stars on New Charts';
+  String get setCdShowStars => '新規チャートに固定星を表示';
 
   @override
-  String get setCdShowStarsSub =>
-      'Off by default; enable Fixed Stars anytime from the Stars tab or menu.';
+  String get setCdShowStarsSub => 'デフォルトはオフ。スターズタブまたはメニューからいつでも固定星を有効化。';
 
   @override
-  String get setCdStarCatalog => 'Default Fixed Star Catalog';
+  String get setCdStarCatalog => 'デフォルト固定星カタログ';
 
   @override
-  String get setCdStarsRoyal => 'Royal 4';
+  String get setCdStarsRoyal => 'ロイヤル4';
 
   @override
-  String get setCdStarsBehenian => 'Behenian 15';
+  String get setCdStarsBehenian => 'ベヘニアン15';
 
   @override
-  String get setCdStarsMajor => 'Major 30';
+  String get setCdStarsMajor => 'メジャー30';
 
   @override
-  String get setCdStarsAll => 'All Stars';
+  String get setCdStarsAll => '全恒星';
 
   @override
-  String get setCdStarsConjOnly => 'Fixed Stars: Conjunctions Only by Default';
+  String get setCdStarsConjOnly => '固定星：デフォルトで合のみ表示';
 
   @override
-  String get setCdStarsConjOnlySub =>
-      'Show only stars tightly conjunct a natal planet or angle within orb.';
+  String get setCdStarsConjOnlySub => 'オーブ内でネイタル惑星またはアングルとタイトに合する恒星のみ表示。';
 
   @override
-  String get setCdSecWorkflow => '7. WORKFLOW & INVESTIGATOR PROFILE';
+  String get setCdSecWorkflow => '7. ワークフロー＆インベスティゲータープロフィール';
 
   @override
-  String get setCdTimePrecision => 'Default Birth Time Precision';
+  String get setCdTimePrecision => 'デフォルト出生時刻精度';
 
   @override
-  String get setCdTimelineSpan => 'Default Embedded Timeline Span';
+  String get setCdTimelineSpan => 'デフォルト埋め込みタイムラインスパン';
 
   @override
-  String get setCdSpan5y => '±5Y Horizon';
+  String get setCdSpan5y => '±5年ホライゾン';
 
   @override
-  String get setCdSpan120y => '120Y Cycle Map';
+  String get setCdSpan120y => '120年サイクルマップ';
 
   @override
-  String get setCdSetupProfile => 'Set Up Investigator Profile';
+  String get setCdSetupProfile => 'インベスティゲータープロフィールを設定';
 
   @override
-  String get setCdLinkNatal => 'Link or create your personal natal chart case';
+  String get setCdLinkNatal => '個人のネイタルチャートケースをリンクまたは作成';
 
   @override
-  String get setCdResetAll => 'Reset All Chart Defaults to Standard';
+  String get setCdResetAll => 'チャートデフォルトを標準にリセット';
 
   @override
   String toolObsVargaFlips(Object count, Object vargas) {
-    return '$count cusp/planet flips across $vargas';
+    return '$count 個のカスプ/惑星が $vargas を反転';
   }
 
   @override
   String toolObsVargaMatrix(Object count) {
-    return '22-Varga Lagna & Domain Matrix ($count)';
+    return '22ヴァルガ ラグナ＆ドメインマトリックス ($count)';
   }
 
   @override
   String toolObsCliSquareGrid(Object varga) {
-    return '$varga CLI Square Reference Grid';
+    return '$varga CLI 平方参照グリッド';
   }
 
   @override
-  String get toolObsChartStyle => 'Chart Style:';
+  String get toolObsChartStyle => 'チャートスタイル:';
 
   @override
-  String get toolObsNorthSq => 'North Sq';
+  String get toolObsNorthSq => '北方形';
 
   @override
-  String get toolObsSouthSq => 'South Sq';
+  String get toolObsSouthSq => '南方形';
 
   @override
   String get toolObsDetectsSignBoundaryFlipsInFastVargasD60D150 =>
-      'Detects sign boundary flips in fast Vargas (D60–D150)';
+      '高速ヴァルガ（D60–D150）のサイン境界反転を検出';
 
   @override
   String get toolObsNoTSensitivityFlipsDetectedYetForTheActiveOf =>
-      'No ±Δt sensitivity flips detected yet for the active offsets.';
+      'アクティブオフセットの ±Δt 感度反転はまだ検出されていません';
 
   @override
-  String get toolObsTSec => 'Δt (sec)';
+  String get toolObsTSec => 'Δt (秒)';
 
   @override
-  String get toolObsShifted => 'Shifted';
+  String get toolObsShifted => 'シフト済み';
 
   @override
-  String get toolObsSanskritDomain => 'Sanskrit / Domain';
+  String get toolObsSanskritDomain => 'サンスクリット / ドメイン';
 
   @override
-  String get toolObsLagnaSign => 'Lagna Sign';
+  String get toolObsLagnaSign => 'ラグナサイン';
 
   @override
-  String get chartNoLocationGeneralSky => 'No location — general sky';
+  String get chartNoLocationGeneralSky => '場所なし — 一般の空';
 
   @override
   String chartBirthMoment(String moment) {
-    return 'Birth: $moment';
+    return '出生: $moment';
   }
 
   @override
-  String get chartOuterRingAction => 'Outer ring';
+  String get chartOuterRingAction => '外側リング';
 
   @override
-  String get chartSaveAsTab => 'Save as tab';
+  String get chartSaveAsTab => 'タブとして保存';
 
   @override
-  String get chartNewTab => 'New tab';
+  String get chartNewTab => '新規タブ';
 
   @override
-  String get chartNoHouses => 'No houses';
+  String get chartNoHouses => 'ハウスなし';
 
   @override
-  String get chartDaySect => 'Day sect';
+  String get chartDaySect => '昼区分';
 
   @override
-  String get chartNightSect => 'Night sect';
+  String get chartNightSect => '夜区分';
 
   @override
-  String get chartSavedChart => 'Saved chart';
+  String get chartSavedChart => '保存済みチャート';
 
   @override
   String chartTapToManage(String status) {
-    return '$status. Tap to manage.';
+    return '$status。タップして管理';
   }
 
   @override
-  String get chartManageSavedChart => 'Manage saved chart';
+  String get chartManageSavedChart => '保存済みチャートを管理';
 
   @override
-  String get chartSaveChart => 'Save chart';
+  String get chartSaveChart => 'チャートを保存';
 
   @override
   String chartWindingOverlay(String body, String direction, String delta) {
@@ -7173,389 +7079,380 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get chartWindingForward => 'FORWARD';
+  String get chartWindingForward => '順行';
 
   @override
-  String get chartWindingBackward => 'BACKWARD';
+  String get chartWindingBackward => '逆行';
 
   @override
-  String get chartWindingHint =>
-      'Smooth watch-hand winding · Houses normalize on release';
+  String get chartWindingHint => 'スムーズな針の巻き上げ · リリース時にハウスを正規化';
 
   @override
   String chartSpeed(String value) {
-    return 'Speed $value°/d';
+    return '速度 $value°/d';
   }
 
   @override
-  String get chartCloseInspector => 'Close inspector';
+  String get chartCloseInspector => 'インスペクターを閉じる';
 
   @override
   String chartUncertaintyChip(String deg) {
-    return 'UNCERTAINTY ±$deg°';
+    return '不確実性 ±$deg°';
   }
 
   @override
   String chartSignsChip(String signs) {
-    return 'SIGNS: $signs';
+    return 'サイン: $signs';
   }
 
   @override
   String get chartRetrogradeBadge => 'RETROGRADE ℞';
 
   @override
-  String get chartRetrogradeSummary =>
-      'Apparent backward motion from Earth-planet orbital parallax (dλ/dt < 0).';
+  String get chartRetrogradeSummary => '地球と惑星の軌道視差による見かけの逆行運動（dλ/dt < 0）。';
 
   @override
   String get chartOobBadge => 'OUT OF BOUNDS';
 
   @override
-  String get chartOobSummary =>
-      'Declination exceeds Earth’s ±23.44° solstice obliquity due to orbital inclination.';
+  String get chartOobSummary => '軌道傾斜により、地球の黄道傾斜 ±23.44° を超える赤緯。';
 
   @override
-  String get chartActiveMahadasha => 'ACTIVE MAHADASHA';
+  String get chartActiveMahadasha => 'アクティブ マハダシャ';
 
   @override
-  String get chartActiveAntardasha => 'ACTIVE ANTARDASHA';
+  String get chartActiveAntardasha => 'アクティブ アンタルダシャ';
 
   @override
-  String get chartActivePratyantardasha => 'ACTIVE PRATYANTARDASHA';
+  String get chartActivePratyantardasha => 'アクティブ プラティヤンタルダシャ';
 
   @override
-  String get chartPhaseSummary => 'Laminar One optical phase & illumination.';
+  String get chartPhaseSummary => 'Laminar One 光学相位と照度';
 
   @override
   String chartApparentMag(String value) {
-    return 'Apparent mag: $value';
+    return '見かけの等級: $value';
   }
 
   @override
   String chartGeocentricDist(String value) {
-    return 'Geocentric dist: $value AU';
+    return '地心距離: $value AU';
   }
 
   @override
   String get chartApsisSummary =>
-      'Live Keplerian orbital distance position between closest apsis (Periapsis/Perigee) and farthest apsis (Apoapsis/Apogee).';
+      '近点（ペリアプシス/近地点）と遠点（アポアプシス/遠地点）の間のケプラー軌道距離位置をリアルタイムで表示';
 
   @override
   String get chartSeasonSummary =>
-      'Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.';
+      'Laminar One J2000 赤道ベクトルおよび IAU/NASA 自転軸方向からリアルタイムで計算';
 
   @override
   String chartNasaScience(String body) {
-    return 'NASA $body Science';
+    return 'NASA $body サイエンス';
   }
 
   @override
   String chartNasaScienceSummary(String body) {
-    return 'View Full-HD NASA imagery, physical orbital stats, and reference links for $body.';
+    return '$body の NASA フルHD 画像、物理軌道データ、参考リンクを表示';
   }
 
   @override
   String get chartActualSkyNotDefined =>
-      'Sign, decan, nakshatra and dignity are not defined in Actual-Sky mode.';
+      '実際空モードでは、サイン、デカン、ナクシャトラ、ディグニティは定義されません';
 
   @override
   String chartDecanPill(String roman, String ruler) {
-    return 'Decan $roman ($ruler)';
+    return 'デカン $roman ($ruler)';
   }
 
   @override
-  String get chartJumpDignities => 'Dignities';
+  String get chartJumpDignities => 'ディグニティ';
 
   @override
-  String get chartJumpAntiscia => 'Antiscia';
+  String get chartJumpAntiscia => 'アンティスキア';
 
   @override
-  String get chartJumpMaster => 'Master of Nativity';
+  String get chartJumpMaster => 'ネイティビティのマスター';
 
   @override
-  String get chartAspectsToBody => 'ASPECTS TO BODY';
+  String get chartAspectsToBody => '天体へのアスペクト';
 
   @override
-  String get chartStepBackward => 'Step chart backward';
+  String get chartStepBackward => 'チャートを戻す';
 
   @override
   String chartWoundBackwardTo(String moment) {
-    return 'Wound backward to $moment';
+    return '$moment に巻き戻し';
   }
 
   @override
-  String get chartStepForward => 'Step chart forward';
+  String get chartStepForward => 'チャートを進める';
 
   @override
   String chartWoundForwardTo(String moment) {
-    return 'Wound forward to $moment';
+    return '$moment に巻き上げ';
   }
 
   @override
   String setCdTagBodies(int count) {
-    return '$count bodies';
+    return '$count 天体';
   }
 
   @override
   String setCdCustomShift(String deg) {
-    return 'Custom Zodiac Shift: $deg°';
+    return 'カスタム黄道シフト: $deg°';
   }
 
   @override
   String setCdElevation(String m) {
-    return 'Observer Elevation Above Sea Level: $m m';
+    return '観測者の海抜高度: $m m';
   }
 
   @override
   String setCdHarmonic(String h) {
-    return 'Harmonic Chart Multiplier: H$h';
+    return '調和チャート乗数: H$h';
   }
 
   @override
   String setCdSecBodies(int count) {
-    return '3. CELESTIAL BODIES & ODD POINTS ($count ACTIVE)';
+    return '3. 天体と特異点（$count アクティブ）';
   }
 
   @override
   String setCdOrbMultiplier(String x) {
-    return 'Custom Orb Multiplier: $x×';
+    return 'カスタムオーブ乗数: $x×';
   }
 
   @override
   String setCdParallelsSub(String deg) {
-    return 'Detects declination matches within ±$deg°';
+    return '±$deg° 以内の赤緯一致を検出';
   }
 
   @override
   String setCdWheelOffset(String deg) {
-    return 'Custom Wheel Offset: $deg°';
+    return 'カスタムホイールオフセット: $deg°';
   }
 
   @override
   String setCdSpread(String deg) {
-    return 'Planet Anti-Collision Spread: $deg°';
+    return '惑星衝突回避スプレッド: $deg°';
   }
 
   @override
   String setCdStarOrb(String deg) {
-    return 'Fixed Star Orb: $deg°';
+    return '固定星オーブ: $deg°';
   }
 
   @override
-  String get setCdPrecExact => 'EXACT';
+  String get setCdPrecExact => '正確';
 
   @override
-  String get setCdPrecNoon => 'NOON';
+  String get setCdPrecNoon => '正午';
 
   @override
-  String get setCdPrecSunrise => 'SUNRISE';
+  String get setCdPrecSunrise => '日の出';
 
   @override
-  String get setCdPrecUnknown => 'UNKNOWN';
+  String get setCdPrecUnknown => '不明';
 
   @override
   String setCdInvestigator(String name) {
-    return 'Investigator: $name';
+    return '調査者: $name';
   }
 
   @override
   String setCdTradition(String name) {
-    return 'Tradition: $name';
+    return '伝統: $name';
   }
 
   @override
   String featTsQuickTitle(Object code) {
-    return '$code Sky Timeline';
+    return '$code スカイタイムライン';
   }
 
   @override
-  String get featTsSelectCity => 'Select Observer City';
+  String get featTsSelectCity => '観測都市を選択';
 
   @override
-  String get featTsSearchCity => 'Search city';
+  String get featTsSearchCity => '都市を検索';
 
   @override
-  String get featTsNoCities => 'No matching cities found';
+  String get featTsNoCities => '一致する都市は見つかりませんでした';
 
   @override
-  String get featTsUnknown => 'Unknown';
+  String get featTsUnknown => '不明';
 
   @override
-  String get featTsCustomTitleDefault => 'Custom Sky Timeline';
+  String get featTsCustomTitleDefault => 'カスタムスカイタイムライン';
 
   @override
-  String get featTsCustomSpanTitle => 'Custom Timeline Span';
+  String get featTsCustomSpanTitle => 'カスタムタイムラインスパン';
 
   @override
   String get featTsCustomHelp =>
-      'Enter ISO dates (2026-01-01), BCE years (500 BCE or -0499-01-01), whole years (1969), JD (2451545), or \"now\".';
+      'ISO日付（2026-01-01）、紀元前（500 BCE または -0499-01-01）、西暦年（1969）、JD（2451545）、または「now」を入力してください。';
 
   @override
-  String get featTsTimelineTitle => 'Timeline Title';
+  String get featTsTimelineTitle => 'タイムラインタイトル';
 
   @override
-  String get featTsStartDate => 'Start Date / Epoch';
+  String get featTsStartDate => '開始日 / エポック';
 
   @override
-  String get featTsStartHint => 'e.g. 500 BCE or 2020-01-01';
+  String get featTsStartHint => '例：500 BCE または 2020-01-01';
 
   @override
-  String get featTsEndDate => 'End Date / Epoch';
+  String get featTsEndDate => '終了日 / エポック';
 
   @override
-  String get featTsEndHint => 'e.g. 2026-01-01 or now';
+  String get featTsEndHint => '例：2026-01-01 または now';
 
   @override
   String get featTsParseError =>
-      'Could not parse one or both dates. Try YYYY-MM-DD or \"500 BCE\".';
+      '1つまたは両方の日付を解析できませんでした。YYYY-MM-DD または「500 BCE」をお試しください。';
 
   @override
-  String get featTsDatesMustDiffer => 'Start and end dates must differ.';
+  String get featTsDatesMustDiffer => '開始日と終了日は異なる必要があります。';
 
   @override
-  String get featTsCustomSpan => 'Custom Span';
+  String get featTsCustomSpan => 'カスタムスパン';
 
   @override
-  String get featTsApplySpan => 'Apply Span';
+  String get featTsApplySpan => 'スパンを適用';
 
   @override
-  String get featTsPresetYearTitle => 'Current Year Overview';
+  String get featTsPresetYearTitle => '今年の概要';
 
   @override
-  String get featTsPresetYearSub =>
-      'All solar ingresses, stations, and Full/New Moons';
+  String get featTsPresetYearSub => 'すべての太陽宮入り、停滞、満月・新月';
 
   @override
-  String get featTsPresetLunationTitle => 'Lunation Window (32 Days)';
+  String get featTsPresetLunationTitle => '朔望周期（32日間）';
 
   @override
-  String get featTsPresetLunationSub =>
-      'Full synodic lunar cycle around scrubbed date';
+  String get featTsPresetLunationSub => '指定日付周辺の完全な朔望周期';
 
   @override
-  String get featTsPresetDecadeTitle => 'Decade Overview (10 Years)';
+  String get featTsPresetDecadeTitle => '10年概要（10年間）';
 
   @override
-  String get featTsPresetDecadeSub =>
-      'Outer planet ingresses and major conjunctions';
+  String get featTsPresetDecadeSub => '外惑星の宮入りと主要な合';
 
   @override
-  String get featTsPresetCenturyTitle => 'Century Sweeper (100 Years)';
+  String get featTsPresetCenturyTitle => '100年スイープ（100年間）';
 
   @override
-  String get featTsPresetCenturySub =>
-      'Long-wave secular Jupiter-Saturn-Pluto cycles';
+  String get featTsPresetCenturySub => '木星・土星・冥王星の長期世俗サイクル';
 
   @override
-  String get featTsPresetSaturnTitle => 'Saturn Return Window';
+  String get featTsPresetSaturnTitle => '土星回帰ウィンドウ';
 
   @override
   String featTsPresetSaturnSub(Object anchor) {
-    return 'Biwheel reference at $anchor across ~29.5y cycle';
+    return '$anchor を基準とした約29.5年サイクルの二重円盤';
   }
 
   @override
-  String get featTsPresetHorizonTitle => 'Transit Horizon (±5Y Centered)';
+  String get featTsPresetHorizonTitle => 'トランジット・ホライゾン（±5年 中心）';
 
   @override
-  String get featTsPresetHorizonSub =>
-      'Symmetric orbital window around current sky without countdown framing';
+  String get featTsPresetHorizonSub => '現在の空を中心とした対称軌道ウィンドウ（カウントダウン表現なし）';
 
   @override
-  String get featTsPresetFullTitle => 'Full DE441 Ephemeris (~30,000 Years)';
+  String get featTsPresetFullTitle => 'DE441星表全体（約30,000年）';
 
   @override
-  String get featTsPresetFullSub =>
-      'Explore the entire JPL DE441 deep-time horizon';
+  String get featTsPresetFullSub => 'JPL DE441の深時間地平線をすべて探索';
 
   @override
-  String get featTsAnchorCase => 'case chart';
+  String get featTsAnchorCase => 'ケースチャート';
 
   @override
-  String get featTsAnchorJd => 'scrubbed JD';
+  String get featTsAnchorJd => 'スクラブ済みJD';
 
   @override
-  String get featTsAutoTimelines => 'AUTO-GENERATED TIMELINES';
+  String get featTsAutoTimelines => '自動生成タイムライン';
 
   @override
-  String get featTsCaseMaps => 'CASE ORBITAL CYCLE MAPS';
+  String get featTsCaseMaps => 'ケース軌道サイクルマップ';
 
   @override
   String featTsCaseMapTitle(Object title) {
-    return '$title — 120Y Orbital Cycle Map';
+    return '$title — 120年軌道サイクルマップ';
   }
 
   @override
-  String get featTsCaseMapSub => 'Scrub with case chart pinned on outer wheel';
+  String get featTsCaseMapSub => '外側のホイールにケースチャートを固定してスクラブ';
 
   @override
-  String get featTsLocation => 'Location';
+  String get featTsLocation => '場所';
 
   @override
-  String get featTsGeneralSky => 'General Sky';
+  String get featTsGeneralSky => '全天';
 
   @override
-  String get featTsTitle => 'Time Scrubber';
+  String get featTsTitle => 'タイムスクラブ';
 
   @override
-  String get featTsApply => 'APPLY';
+  String get featTsApply => '適用';
 
   @override
-  String get featTsOpenChart => 'Open full chart at scrubbed time';
+  String get featTsOpenChart => 'スクラブ時刻の完全なチャートを開く';
 
   @override
   String featTsLocationChip(Object place) {
-    return 'Location: $place';
+    return '場所: $place';
   }
 
   @override
-  String get featTsCity => 'City';
+  String get featTsCity => '都市';
 
   @override
-  String get featTsHouseSystem => 'House System';
+  String get featTsHouseSystem => 'ハウスシステム';
 
   @override
-  String get featTsWholeSign => 'Whole Sign (W)';
+  String get featTsWholeSign => 'サインハウス（W）';
 
   @override
-  String get featTsEqual => 'Equal (E)';
+  String get featTsEqual => '等分ハウス（E）';
 
   @override
   String featTsHouses(Object hsys) {
-    return 'Houses: $hsys';
+    return 'ハウス: $hsys';
   }
 
   @override
-  String get featTsAuto => 'Auto';
+  String get featTsAuto => '自動';
 
   @override
   String featTsQuickSpan(Object code) {
-    return 'Quick span preset $code';
+    return 'クイックスパンプリセット $code';
   }
 
   @override
-  String get featTsLocatedDial => 'LOCATED DIAL';
+  String get featTsLocatedDial => '位置ダイヤル';
 
   @override
-  String get featTsHouselessSky => 'HOUSELESS SKY';
+  String get featTsHouselessSky => 'ハウスレススカイ';
 
   @override
-  String get featTsAspectsOn => 'ASPECTS ON';
+  String get featTsAspectsOn => 'アスペクト表示';
 
   @override
-  String get featTsAspectsOff => 'ASPECTS OFF';
+  String get featTsAspectsOff => 'アスペクト非表示';
 
   @override
-  String get featTsScrubHint => 'Scrub timeline to inspect planetary telemetry';
+  String get featTsScrubHint => 'タイムラインをスクラブして惑星のテレメトリを確認';
 
   @override
-  String get featTsTelemetry => 'TIMELINE TELEMETRY';
+  String get featTsTelemetry => 'タイムラインテレメトリ';
 
   @override
-  String get featTsRelevant => 'RELEVANT TRANSITS & ASPECTS';
+  String get featTsRelevant => '関連トランジット＆アスペクト';
 
   @override
-  String get featTsBodies => 'BODIES';
+  String get featTsBodies => '天体';
 
   @override
   String featTsHouseAbbr(Object n) {
@@ -7563,11 +7460,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get featTsCrossAspects => 'CROSS-ASPECTS TO REFERENCE';
+  String get featTsCrossAspects => '参照クロスアスペクト';
 
   @override
   String featTsActiveAspects(int count) {
-    return 'ACTIVE ASPECTS ($count)';
+    return 'アクティブアスペクト ($count)';
   }
 
   @override
@@ -7578,442 +7475,437 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'PARABOLA ran into $count problems last time.',
-      one: 'PARABOLA ran into a problem last time.',
+      other: 'PARABOLAは前回、$count件の問題が発生しました。',
+      one: 'PARABOLAは前回、問題が発生しました。',
     );
     return '$_temp0';
   }
 
   @override
-  String get shellReport => 'Report';
+  String get shellReport => 'レポート';
 
   @override
   String shellNoChartMatches(String query) {
-    return 'No saved chart matches \"$query\".';
+    return '保存済みチャートに \"$query\" は見つかりません。';
   }
 
   @override
-  String get shellAttachFileTitle => 'Attach Received File to Case';
+  String get shellAttachFileTitle => '受信ファイルをケースに添付';
 
   @override
-  String get shellAttachCreateNewCase => 'Create new Case for this file';
+  String get shellAttachCreateNewCase => 'このファイルで新規ケースを作成';
 
   @override
-  String get shellAttachNewCaseTitle => 'New Case Title';
+  String get shellAttachNewCaseTitle => '新規ケースタイトル';
 
   @override
-  String get shellAttachNewCaseHint => 'e.g. Incoming Evidence';
+  String get shellAttachNewCaseHint => '例: 受信証拠';
 
   @override
-  String get shellAttachTargetCase => 'Target Case';
+  String get shellAttachTargetCase => '対象ケース';
 
   @override
-  String get shellAttachCaption => 'Caption (optional)';
+  String get shellAttachCaption => 'キャプション（任意）';
 
   @override
-  String get shellAttach => 'Attach';
+  String get shellAttach => '添付';
 
   @override
   String shellAttachedToCase(String file) {
-    return 'Attached \"$file\" to case';
+    return 'ケースに「$file」を添付しました';
   }
 
   @override
-  String get shellThisCase => 'this case';
+  String get shellThisCase => 'このケース';
 
   @override
   String shellMoveCaseToBinTitle(String title) {
-    return 'Move \"$title\" to Recovery Bin?';
+    return '「$title」を復元ボックスに移動しますか？';
   }
 
   @override
   String get shellMoveCaseToBinMessage =>
-      'This case and its charts, notes, ZR pages, and media will be moved to the Recovery Bin so you can restore them anytime.';
+      'このケースとそのチャート、ノート、ZRページ、メディアは復元ボックスに移動され、いつでも復元できます。';
 
   @override
   String shellCouldNotDeleteCase(String error) {
-    return 'Could not delete case: $error';
+    return 'ケースを削除できませんでした: $error';
   }
 
   @override
   String shellMovedCaseToBin(String title) {
-    return 'Moved \"$title\" to Recovery Bin.';
+    return '「$title」を復元ボックスに移動しました。';
   }
 
   @override
-  String get shellUndo => 'UNDO';
+  String get shellUndo => '元に戻す';
 
   @override
-  String get shellAppearanceTooltip => 'Appearance, Accessibility & Advanced';
+  String get shellAppearanceTooltip => '外観、アクセシビリティ、詳細設定';
 
   @override
-  String get shellDiagnosticsTooltip => 'System Diagnostics & Intent Bus';
+  String get shellDiagnosticsTooltip => 'システム診断＆インテントバス';
 
   @override
-  String get shellMoreOptionsTooltip => 'More Options & Lenses';
+  String get shellMoreOptionsTooltip => 'その他のオプション＆レンズ';
 
   @override
-  String get shellMenuCreateShare => 'Create & Share: Stickers, Videos, Posts';
+  String get shellMenuCreateShare => '作成＆シェア: ステッカー、動画、投稿';
 
   @override
-  String get shellMenuReportProblem => 'Report a Problem';
+  String get shellMenuReportProblem => '問題を報告';
 
   @override
-  String get shellSupportParabola => 'Support PARABOLA';
+  String get shellSupportParabola => 'PARABOLAをサポート';
 
   @override
-  String get shellMenuQrImport => 'Scan or Import Chart QR';
+  String get shellMenuQrImport => 'チャートQRをスキャンまたはインポート';
 
   @override
-  String get shellMenuMassImport => 'Import Chart Files';
+  String get shellMenuMassImport => 'チャートファイルをインポート';
 
   @override
   String get shellMenuCast => 'Cast / Wide TV Stage';
 
   @override
-  String get shellMenuWallpaper => 'Chart Wallpaper & Glass';
+  String get shellMenuWallpaper => 'チャート壁紙＆ガラス';
 
   @override
-  String get shellMenuContribute => 'Contribute to KB';
+  String get shellMenuContribute => 'KBに貢献';
 
   @override
-  String get shellMenuBackup => 'Vault Backup & Sync';
+  String get shellMenuBackup => 'Vaultバックアップ＆同期';
 
   @override
-  String get shellRecoveryBin => 'Recovery Bin';
+  String get shellRecoveryBin => '復元ボックス';
 
   @override
-  String get shellMenuThemes => 'Themes & Accessibility';
+  String get shellMenuThemes => 'テーマ＆アクセシビリティ';
 
   @override
-  String get shellMenuDisableMultiTab => 'Disable Multi-Tab Browser';
+  String get shellMenuDisableMultiTab => 'マルチタブブラウザを無効化';
 
   @override
-  String get shellMenuEnableMultiTab => 'Enable Multi-Tab Browser';
+  String get shellMenuEnableMultiTab => 'マルチタブブラウザを有効化';
 
   @override
-  String get shellMenuNewDesktopWindow => 'New Desktop Window';
+  String get shellMenuNewDesktopWindow => '新規デスクトップウィンドウ';
 
   @override
   String get shellMenuIntentBus => 'Aphelion Intent Bus';
 
   @override
-  String get shellEmptyVaultTitle => 'Your PARABOLA Vault is Empty';
+  String get shellEmptyVaultTitle => 'PARABOLA Vaultは空です';
 
   @override
   String get shellEmptyVaultBody =>
-      'Create your first natal, event, relationship, or investigation chart — or restore from a .parabola-backup archive.';
+      '最初のネイタル、イベント、リレーションシップ、またはインベスティゲーションチャートを作成するか、.parabola-backupアーカイブから復元してください。';
 
   @override
-  String get shellCreateFirstChart => 'Create First Chart';
+  String get shellCreateFirstChart => '最初のチャートを作成';
 
   @override
-  String get shellRestoreBackup => 'Restore Backup';
+  String get shellRestoreBackup => 'バックアップを復元';
 
   @override
-  String get shellSetUpProfile => 'Set Up Investigator Profile';
+  String get shellSetUpProfile => 'インベスティゲータープロフィールを設定';
 
   @override
-  String get shellImportRivalCharts => 'Import Rival Charts';
+  String get shellImportRivalCharts => 'ライバルチャートをインポート';
 
   @override
   String shellNoCasesMatch(String query) {
-    return 'No cases match \"$query\".';
+    return '「$query」に一致するケースはありません。';
   }
 
   @override
-  String get shellNavNow => 'Now';
+  String get shellNavNow => '現在';
 
   @override
-  String get shellNewCaseTooltip => 'New case';
+  String get shellNewCaseTooltip => '新規ケース';
 
   @override
-  String get shellContributeEntry => 'Contribute Knowledge Entry';
+  String get shellContributeEntry => 'ナレッジエントリを投稿';
 
   @override
-  String get shellKbArticlesLenses => 'Articles & Lenses';
+  String get shellKbArticlesLenses => '記事＆レンズ';
 
   @override
   String get caseImportNativeMissing =>
-      'Native astrology core library is not loaded; build libparabola_cli to import files.';
+      'ネイティブ占星術コアライブラリが読み込まれていません。ファイルをインポートするには libparabola_cli をビルドしてください。';
 
   @override
   String caseImportSelectedFiles(int count) {
-    return '$count selected files';
+    return '$count 個のファイルが選択されています';
   }
 
   @override
-  String get caseImportNoChartsInFiles =>
-      'No valid birth/event charts found in selected file(s).';
+  String get caseImportNoChartsInFiles => '選択したファイルに有効な出生/イベントチャートが見つかりませんでした。';
 
   @override
   String caseImportPreviewFailed(String error) {
-    return 'Preview failed: $error';
+    return 'プレビューに失敗しました: $error';
   }
 
   @override
-  String get caseImportEnterPath => 'Enter a file path or pick a file.';
+  String get caseImportEnterPath => 'ファイルパスを入力するか、ファイルを選択してください。';
 
   @override
-  String get caseImportPasteFirst => 'Paste or extract chart text first.';
+  String get caseImportPasteFirst => 'まずチャートテキストを貼り付けるか抽出してください。';
 
   @override
-  String get caseImportNoDateRows =>
-      'Could not detect valid birth/event date rows in input.';
+  String get caseImportNoDateRows => '入力に有効な出生/イベント日付行が検出できませんでした。';
 
   @override
   String caseImportParseFailed(String error) {
-    return 'Parse failed: $error';
+    return '解析に失敗しました: $error';
   }
 
   @override
-  String get caseImportEnterUrl => 'Enter a webpage URL to fetch.';
+  String get caseImportEnterUrl => '取得するウェブページのURLを入力してください。';
 
   @override
   String caseImportUrlFailed(String error) {
-    return 'URL extraction failed: $error';
+    return 'URL抽出に失敗しました: $error';
   }
 
   @override
   String caseImportGeminiFailed(String error) {
-    return 'Gemini extraction failed: $error';
+    return 'Gemini抽出に失敗しました: $error';
   }
 
   @override
   String get caseImportPromptCopied =>
-      'Copied Assistant Extraction Prompt! Paste it into Gemini / Apple Intelligence / ChatGPT and paste or share the JSON back.';
+      'アシスタント抽出プロンプトをコピーしました！Gemini / Apple Intelligence / ChatGPTに貼り付け、JSONを貼り付けまたは共有して戻してください。';
 
   @override
-  String get caseImportDetailsCopied =>
-      'Import details copied. Describe the issue and send the report.';
+  String get caseImportDetailsCopied => 'インポート詳細をコピーしました。問題を説明してレポートを送信してください。';
 
   @override
   String caseImportImported(int count) {
-    return 'Imported $count chart(s)';
+    return '$count チャートをインポートしました';
   }
 
   @override
   String caseImportImportedInbox(int count) {
-    return 'Imported $count chart(s) into Inbox for sorting';
+    return '$count チャートを受信トレイにインポートし、整理待ちです';
   }
 
   @override
   String caseImportFailed(String error) {
-    return 'Import failed: $error';
+    return 'インポートに失敗しました: $error';
   }
 
   @override
   String get caseImportTitle => 'RIVAL IMPORT & AI EXTRACT';
 
   @override
-  String get caseImportTabFiles => 'Files';
+  String get caseImportTabFiles => 'ファイル';
 
   @override
-  String get caseImportTabPaste => 'Paste';
+  String get caseImportTabPaste => '貼り付け';
 
   @override
   String get caseImportTabAi => 'AI & Web';
 
   @override
-  String get caseImportFilesHeading => 'Mass-Import Rival Chart Files';
+  String get caseImportFilesHeading => '競合チャートファイルを一括インポート';
 
   @override
   String get caseImportFilesIntro =>
-      'Pick one or multiple exports from Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, or CSV/TSV/JSON.';
+      'Janus (.chd)、AstroDataBank (.xml/.json)、Quick*Chart (.qck)、AAF (.aaf)、Astrolog (.as)、ZET (.zbs)、Solar Fire / Astro Gold (.sfcht / テキスト)、Astro-Seek URL、または CSV/TSV/JSON のエクスポートを1つ以上選択してください。';
 
   @override
-  String get caseImportPickFiles => 'Pick Rival Files or Exports';
+  String get caseImportPickFiles => '競合ファイルまたはエクスポートを選択';
 
   @override
-  String get caseImportPathLabel => 'Or enter file path directly';
+  String get caseImportPathLabel => 'またはファイルパスを直接入力';
 
   @override
-  String get caseImportPreview => 'Preview';
+  String get caseImportPreview => 'プレビュー';
 
   @override
   String caseImportSelected(String files) {
-    return 'Selected: $files';
+    return '選択済み: $files';
   }
 
   @override
   String caseImportFormatsHeading(int count) {
-    return 'SUPPORTED RIVAL & STANDARD FORMATS ($count)';
+    return 'サポート対象の競合・標準フォーマット ($count)';
   }
 
   @override
-  String get caseImportFormatAuto => 'Auto-detect any format';
+  String get caseImportFormatAuto => 'すべてのフォーマットを自動検出';
 
   @override
-  String get caseImportFormatSmartText => 'Smart Webpage HTML / Natural Text';
+  String get caseImportFormatSmartText => 'スマート Web ページ HTML / 自然言語テキスト';
 
   @override
-  String get caseImportFormatHintLabel => 'Format Hint';
+  String get caseImportFormatHintLabel => 'フォーマットヒント';
 
   @override
   String get caseImportPasteLabel =>
-      'Paste XML, JSON, QCK, AAF, Astrolog script, Astro-Seek URL(s), or plain text bio';
+      'XML、JSON、QCK、AAF、Astrolog スクリプト、Astro-Seek URL、またはプレーンテキストのプロフィールを貼り付け';
 
   @override
-  String get caseImportParsePreview => 'Parse & Preview';
+  String get caseImportParsePreview => '解析 & プレビュー';
 
   @override
   String get caseImportUrlHeading =>
-      'Webpage & URL Extractor (Offline Heuristic + AI)';
+      'Web ページ & URL 抽出ツール (オフライン ヒューリスティック + AI)';
 
   @override
   String get caseImportUrlIntro =>
-      'Fetch an Astro-Seek, Astrotheme, Astrodienst, or Wikipedia bio page and extract birth date, time, and city directly into PARABOLA.';
+      'Astro-Seek、Astrotheme、Astrodienst、または Wikipedia のプロフィールページを取得し、生年月日、時刻、都市を直接 PARABOLA に抽出します。';
 
   @override
-  String get caseImportFetchUrl => 'Fetch URL & Extract Offline';
+  String get caseImportFetchUrl => 'URL を取得してオフライン抽出';
 
   @override
   String get caseImportAssistantHeading =>
-      'Assistant Task Handoff (Gemini / Apple Intelligence / Siri)';
+      'アシスタント タスク ハンドオフ (Gemini / Apple Intelligence / Siri)';
 
   @override
   String get caseImportAssistantIntro =>
-      'Ask Gemini, Apple Intelligence, or Siri Shortcuts to read what is on your screen using our structured `parabola-extract-v1` task prompt, or highlight text on Android and choose \"Cast in PARABOLA\".';
+      'Gemini、Apple Intelligence、または Siri ショートカットに、当社の構造化された `parabola-extract-v1` タスクプロンプトを使用して画面の内容を読み取らせるか、Android でテキストをハイライトして「Cast in PARABOLA」を選択してください。';
 
   @override
-  String get caseImportCopyPrompt => 'Copy Task Prompt for Assistant';
+  String get caseImportCopyPrompt => 'アシスタント用タスクプロンプトをコピー';
 
   @override
-  String get caseImportGeminiHeading =>
-      'Direct Gemini Vision / Text Extraction (BYOK)';
+  String get caseImportGeminiHeading => 'Gemini ビジョン / テキスト抽出 (BYOK)';
 
   @override
-  String get caseImportGeminiKey => 'Gemini API Key (stored locally only)';
+  String get caseImportGeminiKey => 'Gemini API キー (ローカルにのみ保存)';
 
   @override
-  String get caseImportRememberKey => 'Remember key locally';
+  String get caseImportRememberKey => 'キーをローカルに記憶';
 
   @override
-  String get caseImportGeminiModel => 'Gemini Model';
+  String get caseImportGeminiModel => 'Gemini モデル';
 
   @override
-  String get caseImportGeminiFast => 'gemini-2.5-flash (Fast Multimodal)';
+  String get caseImportGeminiFast => 'gemini-2.5-flash (高速マルチモーダル)';
 
   @override
-  String get caseImportGeminiPro => 'gemini-2.5-pro (High Precision)';
+  String get caseImportGeminiPro => 'gemini-2.5-pro (高精度)';
 
   @override
-  String get caseImportPickScreenshot => 'Pick Screenshot';
+  String get caseImportPickScreenshot => 'スクリーンショットを選択';
 
   @override
-  String get caseImportExtractGemini => 'Extract with Gemini';
+  String get caseImportExtractGemini => 'Gemini で抽出';
 
   @override
-  String get caseImportEditSource => 'Edit Source';
+  String get caseImportEditSource => 'ソースを編集';
 
   @override
   String caseImportPreviewCount(int count, String format) {
-    return '$count chart(s) • $format';
+    return '$count チャート • $format';
   }
 
   @override
-  String get caseImportDetected => 'detected';
+  String get caseImportDetected => '検出済み';
 
   @override
-  String get caseImportDestinationMode => 'Destination Mode';
+  String get caseImportDestinationMode => '宛先モード';
 
   @override
-  String get caseImportModeSmart =>
-      'Smart (1 opens unsaved • 2+ saves to Import Inbox)';
+  String get caseImportModeSmart => 'スマート (1 つは未保存で開く • 2 つ以上はインポート受信箱に保存)';
 
   @override
-  String get caseImportModeInbox => 'Always Import into Inbox Case for Sorting';
+  String get caseImportModeInbox => '常にインポート受信箱ケースにインポートして整理';
 
   @override
-  String get caseImportModeExisting => 'Add All to Existing Case';
+  String get caseImportModeExisting => 'すべてを既存のケースに追加';
 
   @override
-  String get caseImportModeSeparate => 'Create Separate Case per Chart';
+  String get caseImportModeSeparate => 'チャートごとに別々のケースを作成';
 
   @override
-  String get caseImportTargetCase => 'Target Case';
+  String get caseImportTargetCase => 'ターゲットケース';
 
   @override
-  String get caseImportCaseFallback => 'Case';
+  String get caseImportCaseFallback => 'ケース';
 
   @override
-  String get caseImportInboxTitle => 'Optional Import Inbox Case Title';
+  String get caseImportInboxTitle => 'オプションのインポート受信箱ケース タイトル';
 
   @override
-  String get caseImportOpenNow => 'Open Chart Now (Unsaved Tab)';
+  String get caseImportOpenNow => 'チャートを今すぐ開く (未保存タブ)';
 
   @override
   String caseImportCommit(int count) {
-    return 'Import $count Chart(s)';
+    return '$count チャートをインポート';
   }
 
   @override
-  String get caseImportReportIssue => 'Report an Import Issue';
+  String get caseImportReportIssue => 'インポートの問題を報告';
 
   @override
-  String get caseImportChartFallback => 'Chart';
+  String get caseImportChartFallback => 'チャート';
 
   @override
-  String get caseImportLocationUnknown => 'Location Unknown';
+  String get caseImportLocationUnknown => '場所不明';
 
   @override
   String caseImportMoreCharts(int count) {
-    return '+ $count more charts in batch…';
+    return '+ $count 件のチャートをバッチ処理中…';
   }
 
   @override
-  String get chartUnpinFromWheel => 'Unpin from wheel';
+  String get chartUnpinFromWheel => 'ホイールからピンを外す';
 
   @override
   String chartTabPlanets(int count) {
-    return 'Planets ($count)';
+    return '惑星 ($count)';
   }
 
   @override
-  String get chartTabHouses => 'Houses';
+  String get chartTabHouses => 'ハウス';
 
   @override
   String chartTabLots(int count) {
-    return 'Lots ($count)';
+    return 'アラビア点 ($count)';
   }
 
   @override
   String chartTabAspects(int count) {
-    return 'Aspects ($count)';
+    return 'アスペクト ($count)';
   }
 
   @override
   String chartTabMidpoints(int count) {
-    return 'Midpoints ($count)';
+    return 'ミッドポイント ($count)';
   }
 
   @override
   String chartTabStarsCount(int count) {
-    return 'Stars ($count)';
+    return '恒星 ($count)';
   }
 
   @override
-  String get chartTabStars => 'Stars';
+  String get chartTabStars => '恒星';
 
   @override
   String chartTabAsteroidsCount(int count) {
-    return 'Asteroids ($count)';
+    return '小惑星 ($count)';
   }
 
   @override
   String get chartLotsNotInActualSky =>
-      'Lots are not defined in Actual-Sky mode: they are read by 30° sign.';
+      'アラビア点は実際の空モードでは定義されていません：30°サインで読み取られます。';
 
   @override
   String get chartDashasNotInActualSky =>
-      'Dashas are not defined in Actual-Sky mode: they are counted from nakshatras.';
+      'ダーシャは実際の空モードでは定義されていません：ナクシャトラからカウントされます。';
 
   @override
   String get chartDashaTabEmpty =>
-      'Open the full Vimshottari & Yogini Dasha Explorer or wait for Sidereal ephemeris analysis.';
+      '完全なヴィムショッタリ＆ヨギニダーシャエクスプローラーを開くか、恒星暦分析を待機してください。';
 
   @override
-  String get chartOpenDashaExplorer => 'Open Dasha Explorer (L1–L5)';
+  String get chartOpenDashaExplorer => 'ダーシャエクスプローラーを開く (L1–L5)';
 
   @override
   String chartBakedDasha(String system) {
@@ -8021,13 +7913,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get chartDashaAlertsActive => 'Dasha Alerts Active';
+  String get chartDashaAlertsActive => 'ダーシャアラート有効';
 
   @override
-  String get chartDashaAlertsSubscribe => 'Subscribe Dasha Alerts';
+  String get chartDashaAlertsSubscribe => 'ダーシャアラートを購読';
 
   @override
-  String get chartDashaGuideTooltip => 'Vimshottari Dasha Guide';
+  String get chartDashaGuideTooltip => 'ヴィムショッタリダーシャガイド';
 
   @override
   String chartNakshatraPadaLord(String nakshatra, String pada, String lord) {
@@ -8050,7 +7942,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get chartOpenFullDashaExplorer => 'Open Full Dasha Explorer (L1–L5)';
+  String get chartOpenFullDashaExplorer => '完全なダーシャエクスプローラーを開く (L1–L5)';
 
   @override
   String get chartDashaBalanceSuffix => ' (bal)';
@@ -8059,11 +7951,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chartActiveBadge => 'ACTIVE';
 
   @override
-  String get chartNoPlanetaryData => 'No planetary data.';
+  String get chartNoPlanetaryData => '惑星データはありません。';
 
   @override
   String get chartActualSkyPlanetsNote =>
-      'Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart\'s place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.';
+      '実際の空：各天体は見かけのIAU星座にあり、チャートの場所から見た赤経と赤緯で配置されます。アスペクトと恒星コンタクトは空の実際の角度です。サイン、尊厳、支配権、境界、デカン、ナクシャトラは実際の空モードでは定義されていません。';
 
   @override
   String chartDegFrom(String deg, String name) {
@@ -8076,7 +7968,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get chartHousesOmitted => 'Omitted (Houseless)';
+  String get chartHousesOmitted => '省略（ハウスなし）';
 
   @override
   String get chartMetaZodiac => 'Zodiac';
@@ -8089,7 +7981,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chartHouselessNote =>
-      'House cusps and local horizon angles (Ascendant, Midheaven) are omitted because exact birth time or geographic coordinates are unknown. Planetary longitudes reflect the uncertain window.';
+      '正確な出生時刻または地理座標が不明なため、ハウスカスプと地平線角（アセンダント、ミッドヘヴン）は省略されています。惑星経度は不確実な期間を反映しています。';
 
   @override
   String get chartAngleAsc => 'Ascendant (ASC)';
@@ -8104,156 +7996,152 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chartAngleIc => 'Imum Coeli (IC)';
 
   @override
-  String get chartMetaSect => 'Sect';
+  String get chartMetaSect => 'セクト';
 
   @override
-  String get chartSectDay => 'Day';
+  String get chartSectDay => '昼';
 
   @override
-  String get chartSectNight => 'Night';
+  String get chartSectNight => '夜';
 
   @override
-  String get chartCardinalAngles => 'CARDINAL ANGLES';
+  String get chartCardinalAngles => 'カーディナル・アングル';
 
   @override
-  String get chartHouseCusps => 'HOUSE CUSPS';
+  String get chartHouseCusps => 'ハウスカスプ';
 
   @override
-  String get chartSiderealFingerprint => 'SIDEREAL REPRODUCIBILITY FINGERPRINT';
+  String get chartSiderealFingerprint => 'シデリアル・リプロデューサビリティ・フィンガープリント';
 
   @override
-  String get chartObservatoryButton => 'OBSERVATORY';
+  String get chartObservatoryButton => '天文台';
 
   @override
-  String get chartLotsUnavailable =>
-      'Hermetic Lots unavailable (requires Sun & classical planets).';
+  String get chartLotsUnavailable => 'ヘルメティック・ロットは利用できません（太陽と古典惑星が必要です）。';
 
   @override
   String chartLotOf(String name, String house) {
-    return 'Lot of $name (H$house)';
+    return '$nameのロット（H$house）';
   }
 
   @override
-  String get chartLotFortune => 'Fortune';
+  String get chartLotFortune => 'フォーチュン';
 
   @override
-  String get chartLotSpirit => 'Spirit';
+  String get chartLotSpirit => 'スピリット';
 
   @override
-  String get chartLotEros => 'Eros';
+  String get chartLotEros => 'エロス';
 
   @override
-  String get chartLotNecessity => 'Necessity';
+  String get chartLotNecessity => 'ネセシティ';
 
   @override
-  String get chartLotCourage => 'Courage';
+  String get chartLotCourage => 'カレッジ';
 
   @override
-  String get chartLotVictory => 'Victory';
+  String get chartLotVictory => 'ヴィクトリー';
 
   @override
-  String get chartLotNemesis => 'Nemesis';
+  String get chartLotNemesis => 'ネメシス';
 
   @override
-  String get toolPlanSearchCityLabel =>
-      'Search city (changes elevation & skyline)';
+  String get toolPlanSearchCityLabel => '都市を検索（標高とスカイラインが変更されます）';
 
   @override
-  String get toolPlanCase => 'Case';
+  String get toolPlanCase => 'ケース';
 
   @override
   String toolPlanSuperimposedAnnounce(Object label) {
-    return '$label superimposed on the sky.';
+    return '$labelが空に重ねられました。';
   }
 
   @override
   String toolPlanSkyOfAnnounce(Object label, Object moment) {
-    return 'Sky of $label, $moment.';
+    return '$label、$momentの空。';
   }
 
   @override
-  String get toolPlanTitle => 'PLANETARIUM';
+  String get toolPlanTitle => 'プラネタリウム';
 
   @override
-  String get toolPlanObserver => 'Observer';
+  String get toolPlanObserver => '観測者';
 
   @override
-  String get toolPlanGeocentric => 'Geocentric Ephemeris';
+  String get toolPlanGeocentric => '地心暦表';
 
   @override
   String toolPlanWindingTo(Object label) {
-    return 'Winding to $label';
+    return '$labelへ巻き戻し中';
   }
 
   @override
-  String get toolPlanTranslucentGround => 'Translucent Ground';
+  String get toolPlanTranslucentGround => '半透明グラウンド';
 
   @override
-  String get toolPlanRaDecDome => 'RA/Dec Dome • Equator Horizontal';
+  String get toolPlanRaDecDome => 'RA/Decドーム • 赤道水平';
 
   @override
   String toolPlanOrreryPitch(Object deg) {
-    return 'Orrery Pitch $deg°';
+    return 'オラリー・ピッチ $deg°';
   }
 
   @override
-  String get toolPlanLogAu => 'Log AU';
+  String get toolPlanLogAu => '対数AU';
 
   @override
-  String get toolPlanLinearAu => 'Linear AU';
+  String get toolPlanLinearAu => '線形AU';
 
   @override
   String toolPlanWindBackTo(Object label) {
-    return 'Wind back to $label';
+    return '$labelへ巻き戻す';
   }
 
   @override
   String toolPlanWindForwardTo(Object label) {
-    return 'Wind forward to $label';
+    return '$labelへ早送りする';
   }
 
   @override
-  String get toolPlanPause => 'Pause';
+  String get toolPlanPause => '一時停止';
 
   @override
-  String get toolPlanAnimate => 'Animate';
+  String get toolPlanAnimate => 'アニメーション';
 
   @override
-  String get toolPlanWind => 'Wind';
+  String get toolPlanWind => '巻き戻し';
 
   @override
   String toolPlanSuperimpose(Object label) {
-    return 'Superimpose $label';
+    return '$labelを重ねる';
   }
 
   @override
   String toolPlanFromCentre(Object offset) {
-    return '$offset from the centre moment';
+    return '中心の瞬間から$offset';
   }
 
   @override
-  String get toolPlanChartsHeading => 'CHARTS IN THIS CASE';
+  String get toolPlanChartsHeading => 'このケースのチャート';
 
   @override
-  String get toolPlanObserverHorizonLocation => 'Observer Horizon Location';
+  String get toolPlanObserverHorizonLocation => '観測者の地平線位置';
 
   @override
   String get toolPlanTypeACityNameEGDenverTokyoZermatt =>
-      'Type a city name (e.g. Denver, Tokyo, Zermatt)';
+      '都市名を入力（例：デンバー、東京、ツェルマット）';
 
   @override
-  String get toolPlanTapToSetObserverHorizonLocation =>
-      'Tap to set Observer Horizon Location';
+  String get toolPlanTapToSetObserverHorizonLocation => 'タップして観測者の地平線位置を設定';
 
   @override
-  String get toolPlanCastPlanetariumToWideDisplay =>
-      'Cast Planetarium to Wide Display';
+  String get toolPlanCastPlanetariumToWideDisplay => 'プラネタリウムをワイドディスプレイにキャスト';
 
   @override
-  String get toolPlanChartsInThisCase => 'Charts in this case';
+  String get toolPlanChartsInThisCase => 'このケースのチャート';
 
   @override
-  String get toolPlanResetCameraView => 'Reset Camera View';
+  String get toolPlanResetCameraView => 'カメラビューをリセット';
 
   @override
   String get toolPlanNightSky => 'NIGHT SKY';
@@ -8265,102 +8153,99 @@ class AppLocalizationsJa extends AppLocalizations {
   String get toolPlanArCamera => 'AR CAMERA';
 
   @override
-  String get toolPlanZenith => 'Zenith';
+  String get toolPlanZenith => '天頂';
 
   @override
-  String get toolPlanTop => 'Top';
+  String get toolPlanTop => '上部';
 
   @override
-  String get toolPlanOblique => 'Oblique';
+  String get toolPlanOblique => '斜め';
 
   @override
-  String get toolPlanEdge => 'Edge';
+  String get toolPlanEdge => '端';
 
   @override
-  String get toolPlanClickToInspect => 'Click to inspect';
+  String get toolPlanClickToInspect => 'クリックして詳細を表示';
 
   @override
-  String get toolPlanClearSelection => 'Clear selection';
+  String get toolPlanClearSelection => '選択を解除';
 
   @override
-  String get toolPlanNoEarlierChartInThisCase =>
-      'No earlier chart in this case';
+  String get toolPlanNoEarlierChartInThisCase => 'このケースに過去のチャートはありません';
 
   @override
-  String get toolPlanWindTheSkyBackward => 'Wind the sky backward';
+  String get toolPlanWindTheSkyBackward => '空を過去に巻き戻す';
 
   @override
-  String get toolPlanNow => 'Now';
+  String get toolPlanNow => '現在';
 
   @override
-  String get toolPlanChartTime => 'Chart Time';
+  String get toolPlanChartTime => 'チャート時刻';
 
   @override
-  String get toolPlanNoLaterChartInThisCase => 'No later chart in this case';
+  String get toolPlanNoLaterChartInThisCase => 'このケースに未来のチャートはありません';
 
   @override
   String get toolPlanTranslucentGroundEnabledBelowHorizonPlanetsA =>
-      'Translucent ground enabled. Below-horizon planets are visible underfoot.';
+      '半透明の地面を有効にしました。地平線下の惑星が足元に表示されます。';
 
   @override
-  String get toolPlanOpaqueDarkSkyHorizonRestored =>
-      'Opaque dark-sky horizon restored.';
+  String get toolPlanOpaqueDarkSkyHorizonRestored => '不透明な暗い空の地平線を復元しました。';
 
   @override
-  String get toolPlanConstellations => 'Constellations';
+  String get toolPlanConstellations => '星座';
 
   @override
-  String get toolPlanStarLabels => 'Star Labels';
+  String get toolPlanStarLabels => '星ラベル';
 
   @override
-  String get toolPlanEcliptic => 'Ecliptic';
+  String get toolPlanEcliptic => '黄道';
 
   @override
-  String get toolPlanEquator => 'Equator';
+  String get toolPlanEquator => '赤道';
 
   @override
-  String get toolPlanHorizon => 'Horizon';
+  String get toolPlanHorizon => '地平線';
 
   @override
-  String get toolPlanHouses => 'Houses';
+  String get toolPlanHouses => 'ハウス';
 
   @override
-  String get toolPlanDarkSky => 'Dark Sky';
+  String get toolPlanDarkSky => 'ダークスカイ';
 
   @override
-  String get toolPlanAnglesVertex => 'Angles & Vertex';
+  String get toolPlanAnglesVertex => 'アングル＆バーテックス';
 
   @override
-  String get toolPlanLots => 'Lots';
+  String get toolPlanLots => 'ロット';
 
   @override
-  String get toolPlanAtlasFigures => 'Atlas Figures';
+  String get toolPlanAtlasFigures => 'アトラス図';
 
   @override
-  String get toolPlanSignFigures => 'Sign Figures';
+  String get toolPlanSignFigures => 'サイン図';
 
   @override
-  String get toolPlanNakshatras => 'Nakshatras';
+  String get toolPlanNakshatras => 'ナクシャトラ';
 
   @override
-  String get toolPlanOrbits => 'Orbits';
+  String get toolPlanOrbits => '軌道';
 
   @override
-  String get toolPlanZodiacSightline => 'Zodiac Sightline';
+  String get toolPlanZodiacSightline => '黄道視線';
 
   @override
-  String get toolPlanScrubWindow => 'Scrub window';
+  String get toolPlanScrubWindow => 'スクラブウィンドウ';
 
   @override
-  String get toolPlanSuperimposeThisChartOnTheSky =>
-      'Superimpose this chart on the sky';
+  String get toolPlanSuperimposeThisChartOnTheSky => 'このチャートを空に重ねる';
 
   @override
-  String get shellAllTraditionsShown => 'All traditions shown';
+  String get shellAllTraditionsShown => 'すべての伝統を表示';
 
   @override
   String shellLensesActive(int count) {
-    return '$count tradition lenses active';
+    return '$count 個の伝統レンズが有効';
   }
 
   @override
@@ -8370,532 +8255,508 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shellToolHereNow => 'Here & Now Sky Chart';
 
   @override
-  String get shellToolHereNowSub =>
-      'Open real-time sky ephemeris with Timeline Scrubber';
+  String get shellToolHereNowSub => 'タイムラインスクラブを備えたリアルタイムの天体暦を開く';
 
   @override
-  String get shellToolPlanetariumSub =>
-      'Sky positions, altitude/azimuth & NASA body cards';
+  String get shellToolPlanetariumSub => '天体位置、高度方位角、NASA天体カード';
 
   @override
-  String get shellToolTimelineSub =>
-      'Scrub arbitrary time spans with transit activity spikes';
+  String get shellToolTimelineSub => '任意の時間軸をスクラブし、トランジット活動の急増を表示';
 
   @override
-  String get shellToolPatterns => 'Aspect & Pattern Search';
+  String get shellToolPatterns => 'アスペクト・パターン検索';
 
   @override
-  String get shellToolPatternsSub =>
-      'Find exact synods, retrogrades & harmonic aspects';
+  String get shellToolPatternsSub => '合、逆行、調和アスペクトを検索';
 
   @override
-  String get shellToolSidereal => 'Sidereal Observatory';
+  String get shellToolSidereal => '恒星観測所';
 
   @override
-  String get shellToolSiderealSub =>
-      'Precession, ayanamsha models & fixed star alignment';
+  String get shellToolSiderealSub => '歳差、アヤナムシャモデル、固定星アライメント';
 
   @override
-  String get shellToolObservatory =>
-      'Advanced Observatory Hub (Jyotish & Tropical)';
+  String get shellToolObservatory => '高度観測所ハブ（ジョーティシュ＆トロピカル）';
 
   @override
   String get shellToolObservatorySub =>
-      'Shodashavarga D1–D150, Shadbala, Ashtakavarga, Jaimini, KP, Almuten & Query Lab';
+      'シャーダヴァルガ D1–D150、シャドバラ、アシュタカヴァルガ、ジャイミニ、KP、アルミュテン、クエリラボ';
 
   @override
-  String get shellToolCreateShare => 'Create & Share';
+  String get shellToolCreateShare => '作成＆共有';
 
   @override
-  String get shellToolCreateShareSub =>
-      'Sticker Studio, scripted chart videos, carousels & share defaults';
+  String get shellToolCreateShareSub => 'ステッカースタジオ、スクリプトチャート動画、カルーセル、共有デフォルト';
 
   @override
-  String get shellToolWidgets => 'OS Widgets & Custom Studio';
+  String get shellToolWidgets => 'OSウィジェット＆カスタムスタジオ';
 
   @override
   String get shellToolWidgetsSub =>
-      'Vedic & Tropical widgets, custom slots, PowerGlove & PNG cards';
+      'ヴェーディック＆トロピカルウィジェット、カスタムスロット、パワーグローブ、PNGカード';
 
   @override
-  String get shellToolCircles => 'Circles';
+  String get shellToolCircles => 'サークル';
 
   @override
-  String get shellToolCirclesSub =>
-      'The people closest to you, and how your charts cross';
+  String get shellToolCirclesSub => '身近な人々と、チャートの相互関係';
 
   @override
-  String get shellToolMultiWheel => 'Multi-Wheel Workspace';
+  String get shellToolMultiWheel => 'マルチホイールワークスペース';
 
   @override
-  String get shellToolMultiWheelSub =>
-      'Up to six wheels on one shared timeline';
+  String get shellToolMultiWheelSub => '1つのタイムラインに最大6つのホイール';
 
   @override
-  String get shellToolYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get shellToolYearEphemeris => '年表（最終手段）';
 
   @override
-  String get shellToolYearEphemerisSub =>
-      'Fallback table when exact birth time is unavailable';
+  String get shellToolYearEphemerisSub => '正確な出生時間が不明な場合の代替表';
 
   @override
-  String get shellToolLanSync => 'LAN Sync & Unlimited Device Pairing';
+  String get shellToolLanSync => 'LAN同期＆無制限デバイスペアリング';
 
   @override
   String shellToolLanServing(int count) {
-    return 'Serving • $count paired';
+    return '接続中 • $count ペアリング済み';
   }
 
   @override
-  String get shellToolLanSyncSub =>
-      'Pair unlimited PARABOLA devices over local WebSocket';
+  String get shellToolLanSyncSub => 'ローカルWebSocket経由でPARABOLAデバイスを無制限にペアリング';
 
   @override
-  String get shellToolsKnowledgeHeader => 'KNOWLEDGE & PERSONALIZATION';
+  String get shellToolsKnowledgeHeader => 'ナレッジ＆パーソナライゼーション';
 
   @override
-  String get shellToolContributeSub =>
-      'Add custom articles & tradition-tagged notes to Vault';
+  String get shellToolContributeSub => 'カスタム記事と伝統タグ付きメモをVaultに追加';
 
   @override
   String shellFrostedWheelOn(String wallpaper) {
-    return '$wallpaper • Frosted Wheel ON';
+    return '$wallpaper • フロステッドホイール ON';
   }
 
   @override
-  String get shellToolIntentBus => 'Aphelion System Intent Bus';
+  String get shellToolIntentBus => 'アペリオンシステムインテントバス';
 
   @override
-  String get shellToolIntentBusSub =>
-      'Execute CLI / daemon intent commands directly';
+  String get shellToolIntentBusSub => 'CLI／デーモンインテントコマンドを直接実行';
 
   @override
-  String get shellToolPowerGlove => 'PARABOLA PowerGlove Studio';
+  String get shellToolPowerGlove => 'PARABOLAパワーグローブスタジオ';
 
   @override
-  String get shellToolPowerGloveSub =>
-      'Run multi-century queries & save `.pcalc.json` into Cases';
+  String get shellToolPowerGloveSub => '数世紀にわたるクエリを実行し、`.pcalc.json`をCasesに保存';
 
   @override
-  String get shellToolPowerGloveGuide => 'PARABOLA PowerGlove Guide';
+  String get shellToolPowerGloveGuide => 'PARABOLAパワーグローブガイド';
 
   @override
-  String get shellToolPowerGloveGuideSub =>
-      'Syntax reference, predicates & example recipes';
+  String get shellToolPowerGloveGuideSub => '構文リファレンス、述語、例レシピ';
 
   @override
-  String get shellEclectic => 'ECLECTIC';
+  String get shellEclectic => 'エクレクティック';
 
   @override
-  String get shellMyCase => 'My Case';
+  String get shellMyCase => 'マイケース';
 
   @override
-  String get shellEditProfile => 'Edit Profile';
+  String get shellEditProfile => 'プロフィール編集';
 
   @override
-  String get setApTitle => 'APPEARANCE & ACCESSIBILITY';
+  String get setApTitle => '外観＆アクセシビリティ';
 
   @override
-  String get setApTabThemes => 'Themes';
+  String get setApTabThemes => 'テーマ';
 
   @override
-  String get setApTabCustom => 'Custom Theme';
+  String get setApTabCustom => 'カスタムテーマ';
 
   @override
-  String get setApTabReader => 'Screen Reader';
+  String get setApTabReader => 'スクリーンリーダー';
 
   @override
-  String get setApWallpaperHeader => 'CHART WALLPAPER & FROSTED GLASS';
+  String get setApWallpaperHeader => 'チャート壁紙＆フロステッドガラス';
 
   @override
-  String get setApFrosted => 'Frosted Glass Chart Wheel';
+  String get setApFrosted => 'フロステッドガラスチャートホイール';
 
   @override
-  String get setApFrostedSub =>
-      'Translucent iOS BackdropFilter blur behind the chart wheel.';
+  String get setApFrostedSub => 'チャートホイール背後の半透明iOS BackdropFilterぼかし。';
 
   @override
-  String get setApWallpaperControls => 'Wallpaper, Photo & Blur Controls';
+  String get setApWallpaperControls => '壁紙・写真・ぼかしコントロール';
 
   @override
-  String get setApGlyphs => 'Planet Glyphs & Colors';
+  String get setApGlyphs => '惑星グリフと色';
 
   @override
-  String get setApGlyphsDefault => 'Theme symbols • Dynamic Sun & Moon on';
+  String get setApGlyphsDefault => 'テーマシンボル • 動的な太陽と月 オン';
 
   @override
-  String get setApLensesHeader => 'KNOWLEDGEBASE TRADITION LENSES';
+  String get setApLensesHeader => 'ナレッジベース 伝統レンズ';
 
   @override
-  String get setApLenses => 'Active Tradition Lenses';
+  String get setApLenses => 'アクティブな伝統レンズ';
 
   @override
-  String get setApLensesAll => 'Showing all traditions & terms';
+  String get setApLensesAll => 'すべての伝統と用語を表示';
 
   @override
-  String get setApTypeface => 'Typeface';
+  String get setApTypeface => '書体';
 
   @override
-  String get setApSystem => 'System';
+  String get setApSystem => 'システム';
 
   @override
-  String get setApColorblindSafe => 'Colorblind Safe';
+  String get setApColorblindSafe => 'カラーブラインドセーフ';
 
   @override
-  String get setApAspectDash => 'Aspect Dash Geometry';
+  String get setApAspectDash => 'アスペクトダッシュ幾何学';
 
   @override
-  String get setApDashPatterns => 'Geometric Aspect Line Patterns';
+  String get setApDashPatterns => '幾何学的アスペクトラインパターン';
 
   @override
   String get setApDashPatternsSub =>
-      'Draws solid, dashed, dotted & dot-dash geometry on aspect chords so color is never the sole indicator.';
+      'アスペクトコードに実線・破線・点線・点破線の幾何学を描画し、色だけを唯一の指標としません。';
 
   @override
-  String get setApDashOn => 'Geometric aspect dash patterns enabled';
+  String get setApDashOn => '幾何学的アスペクトダッシュパターンを有効化';
 
   @override
-  String get setApDashDefault =>
-      'Geometric aspect dash patterns set to theme default';
+  String get setApDashDefault => '幾何学的アスペクトダッシュパターンをテーマデフォルトに設定';
 
   @override
-  String get setApSelectTheme => 'SELECT THEME';
+  String get setApSelectTheme => 'テーマを選択';
 
   @override
-  String get setApBadgeDefault => 'DEFAULT';
+  String get setApBadgeDefault => 'デフォルト';
 
   @override
-  String get setApBadgeLiquid => 'LIQUID GLASS';
+  String get setApBadgeLiquid => 'リキッドガラス';
 
   @override
-  String get setApBadgeFrosted => 'FROSTED GLASS';
+  String get setApBadgeFrosted => 'フロステッドガラス';
 
   @override
-  String get setApBadgeTerminal => 'TERMINAL';
+  String get setApBadgeTerminal => 'ターミナル';
 
   @override
-  String get setApBadgeColorblind => 'COLORBLIND';
+  String get setApBadgeColorblind => 'カラーブラインド';
 
   @override
-  String get setApBadgeCustom => 'CUSTOM';
+  String get setApBadgeCustom => 'カスタム';
 
   @override
-  String get setApDeleteThemeTitle => 'Delete Custom Theme?';
+  String get setApDeleteThemeTitle => 'カスタムテーマを削除しますか？';
 
   @override
-  String get setApDeleteTheme => 'Delete Theme';
+  String get setApDeleteTheme => 'テーマを削除';
 
   @override
-  String get setApDuplicate => 'Duplicate Active Theme Into Custom Studio';
+  String get setApDuplicate => 'アクティブテーマをカスタムスタジオに複製';
 
   @override
-  String get setApBackup =>
-      'Backup & Cloud Sync (Manual File / iCloud / Drive)';
+  String get setApBackup => 'バックアップとクラウド同期（手動ファイル / iCloud / Drive）';
 
   @override
-  String get setApContrastAudit => 'LIVE WCAG 2.1 CONTRAST AUDIT';
+  String get setApContrastAudit => 'ライブ WCAG 2.1 コントラスト監査';
 
   @override
-  String get setApAaaPass => 'AAA PASS';
+  String get setApAaaPass => 'AAA パス';
 
   @override
-  String get setApAaPass => 'AA PASS';
+  String get setApAaPass => 'AA パス';
 
   @override
-  String get setApCheckContrast => 'CHECK CONTRAST';
+  String get setApCheckContrast => 'コントラストをチェック';
 
   @override
-  String get setApThemeName => 'Theme Display Name';
+  String get setApThemeName => 'テーマ表示名';
 
   @override
-  String get setApThemeSlug => 'Theme ID Slug';
+  String get setApThemeSlug => 'テーマ ID スラッグ';
 
   @override
-  String get setApThemeSlugHint => 'e.g. midnight_amber';
+  String get setApThemeSlugHint => '例: midnight_amber';
 
   @override
-  String get setApDarkMode => 'Dark Brightness Mode';
+  String get setApDarkMode => 'ダーク輝度モード';
 
   @override
-  String get setApColorblindDash => 'Colorblind Safe & Aspect Dash Geometry';
+  String get setApColorblindDash => 'カラーブラインドセーフとアスペクトダッシュ幾何学';
 
   @override
-  String get setApSurfaceStyle => 'Surface Material Style';
+  String get setApSurfaceStyle => 'サーフェスマテリアルスタイル';
 
   @override
-  String get setApSurfApple => 'Apple Frosted';
+  String get setApSurfApple => 'Apple フロステッド';
 
   @override
-  String get setApSurfLiquid => 'Liquid Glass (Specular)';
+  String get setApSurfLiquid => 'リキッドガラス（スペキュラー）';
 
   @override
-  String get setApSurfHeavy => 'Frosted Glass (Heavy)';
+  String get setApSurfHeavy => 'フロステッドガラス（ヘビー）';
 
   @override
-  String get setApSurfTerminal => 'Terminal / Matrix';
+  String get setApSurfTerminal => 'ターミナル / マトリックス';
 
   @override
-  String get setApSurfClassic => 'Classic Observatory';
+  String get setApSurfClassic => 'クラシック天文台';
 
   @override
-  String get setApSurfFlat => 'Flat High Contrast';
+  String get setApSurfFlat => 'フラット ハイコントラスト';
 
   @override
-  String get setApColBackground => 'Background';
+  String get setApColBackground => '背景';
 
   @override
-  String get setApColSurface => 'Card Surface';
+  String get setApColSurface => 'カード表面';
 
   @override
-  String get setApColHighlight => 'Highlight Surface';
+  String get setApColHighlight => 'ハイライト表面';
 
   @override
-  String get setApColPrimary => 'Primary Accent';
+  String get setApColPrimary => 'プライマリ アクセント';
 
   @override
-  String get setApColSecondary => 'Secondary Accent';
+  String get setApColSecondary => 'セカンダリ アクセント';
 
   @override
-  String get setApColText => 'Body Text';
+  String get setApColText => '本文テキスト';
 
   @override
-  String get setApColMuted => 'Muted Text';
+  String get setApColMuted => '弱調テキスト';
 
   @override
-  String get setApColFire => 'Fire Element';
+  String get setApColFire => '火のエレメント';
 
   @override
-  String get setApColWater => 'Water Element';
+  String get setApColWater => '水のエレメント';
 
   @override
-  String get setApSaveActivate => 'Save & Activate Custom Theme';
+  String get setApSaveActivate => '保存してカスタムテーマを有効化';
 
   @override
-  String get setApCopiedJson => 'Copied custom theme JSON';
+  String get setApCopiedJson => 'カスタムテーマ JSON をコピーしました';
 
   @override
-  String get setApExportJson => 'Export JSON';
+  String get setApExportJson => 'JSON を書き出す';
 
   @override
-  String get setApDisplayReading => 'DISPLAY & READING';
+  String get setApDisplayReading => '表示と読み上げ';
 
   @override
   String get setApDisplayReadingSub =>
-      'Saved on this device. These add to your phone\'s own text and display size settings.';
+      'このデバイスに保存されます。これらは電話のテキストと表示サイズ設定に追加されます。';
 
   @override
-  String get setApHighVis => 'High visibility';
+  String get setApHighVis => '高可視性';
 
   @override
   String get setApHighVisSub =>
-      'Solid surfaces instead of glass, stronger text and borders, bigger icons and tap targets, and line patterns on aspects.';
+      'ガラスの代わりに固い表面、より強いテキストと枠線、大きなアイコンとタップターゲット、アスペクトの線パターン。';
 
   @override
-  String get setApSystemContrastOn =>
-      'System (on: phone asks for more contrast)';
+  String get setApSystemContrastOn => 'システム（オン：電話がより高いコントラストを要求）';
 
   @override
-  String get setApSystemContrast => 'System (follows phone contrast)';
+  String get setApSystemContrast => 'システム（電話のコントラストに従う）';
 
   @override
-  String get setApOn => 'On';
+  String get setApOn => 'オン';
 
   @override
-  String get setApOff => 'Off';
+  String get setApOff => 'オフ';
 
   @override
-  String get setApIntelMono => 'Intel One Mono typeface';
+  String get setApIntelMono => 'Intel One Mono 書体';
 
   @override
-  String get setApIntelMonoSub =>
-      'Monospaced letters with very distinct shapes: Il1 O0 rn m';
+  String get setApIntelMonoSub => '非常に区別しやすい形状の等幅文字：Il1 O0 rn m';
 
   @override
-  String get setApDisplaySizeSub =>
-      'Enlarges everything: icons, buttons, spacing and text.';
+  String get setApDisplaySizeSub => 'すべてを拡大：アイコン、ボタン、間隔、テキスト。';
 
   @override
-  String get setApClock => 'Clock';
+  String get setApClock => '時計';
 
   @override
-  String get setApClockPhone => 'Phone setting';
+  String get setApClockPhone => '電話の設定';
 
   @override
-  String get setApClock12 => '12-hour (6:12 PM)';
+  String get setApClock12 => '12時間制（午後6時12分）';
 
   @override
-  String get setApClock24 => '24-hour (18:12)';
+  String get setApClock24 => '24時間制（18:12）';
 
   @override
-  String get setApResetDisplay => 'Reset display & reading';
+  String get setApResetDisplay => '表示と読み上げをリセット';
 
   @override
-  String get setApBlindHeader => 'BLIND & SCREEN-READER ASTROLOGY';
+  String get setApBlindHeader => '盲人・スクリーンリーダー占星術';
 
   @override
   String get setApBlindIntro =>
-      'Spoken narration converts zodiac/planet symbols (☉ ♄ △ ℞) and degrees into natural speech, maps chart wheels onto a 12-hour analog clock (9 o\'clock = Ascendant), and exposes live planetarium targets to VoiceOver, TalkBack, Orca & NVDA.';
+      '音声ナレーションは黄道・惑星シンボル（☉ ♄ △ ℞）と度数を自然な音声に変換し、チャートホイールを12時間アナログ時計にマッピング（9時＝アセンダント）、ライブプラネタリウムターゲットを VoiceOver、TalkBack、Orca、NVDA に公開します。';
 
   @override
-  String get setApReaderMode => 'Screen Reader Astrology Mode';
+  String get setApReaderMode => 'スクリーンリーダー占星術モード';
 
   @override
   String get setApReaderModeSub =>
-      'Enables full semantic trees on charts, wheels, globes & planetarium domes.';
+      'チャート、ホイール、グローブ、プラネタリウムドームに完全なセマンティックツリーを有効化します。';
 
   @override
-  String get setApReaderModeOn => 'Screen reader astrology mode enabled.';
+  String get setApReaderModeOn => 'スクリーンリーダー占星術モードを有効化しました。';
 
   @override
-  String get setApReaderModeOff => 'Screen reader astrology mode disabled.';
+  String get setApReaderModeOff => 'スクリーンリーダー占星術モードを無効化しました。';
 
   @override
-  String get setApClockFace => '12-Hour Clock-Face Wheel Orientation';
+  String get setApClockFace => '12時間時計盤ホイール向き';
 
   @override
-  String get setApClockFaceSub =>
-      'Speaks wheel position as clock hours (9 o\'clock rising, 12 o\'clock meridian).';
+  String get setApClockFaceSub => 'ホイール位置を時計の時間で読み上げ（9時＝上昇、12時＝天頂）。';
 
   @override
-  String get setApAnnounceWinding => 'Announce Time Winding & Planet Changes';
+  String get setApAnnounceWinding => '時間巻き戻しと惑星変更を通知';
 
   @override
-  String get setApHoverTooltips => 'Wheel Hover Tooltips';
+  String get setApHoverTooltips => 'ホイールホバーツールチップ';
 
   @override
   String get setApHoverTooltipsSub =>
-      'Show planet, sign and decan notes when you point at or tap the wheel. Turn off for a clean chart.';
+      'ホイールを指すかタップすると、惑星、サイン、デカンの注記を表示。クリーンなチャートにするにはオフに。';
 
   @override
-  String get setApReduceMotion => 'Reduce Motion Animations';
+  String get setApReduceMotion => 'モーションアニメーションを減らす';
 
   @override
-  String get setApVerbosity => 'Spoken Narration Verbosity';
+  String get setApVerbosity => '音声ナレーションの詳細度';
 
   @override
-  String get setApConcise => 'Concise';
+  String get setApConcise => '簡潔';
 
   @override
-  String get setApStandard => 'Standard';
+  String get setApStandard => '標準';
 
   @override
-  String get setApDetailed => 'Detailed';
+  String get setApDetailed => '詳細';
 
   @override
   String get setApTestAnnouncementText =>
-      'PARABOLA Screen Reader test: Sun at 10 degrees 28 minutes Capricorn, in the 10th House, at 12 o\'clock on the wheel.';
+      'PARABOLA スクリーンリーダーテスト：太陽が山羊座10度28分、第10ハウス、ホイール上の12時。';
 
   @override
-  String get setApTestSent => 'Sent test screen-reader announcement';
+  String get setApTestSent => 'テストスクリーンリーダー通知を送信しました';
 
   @override
-  String get setApTestAnnouncement => 'Test Screen Reader Announcement';
+  String get setApTestAnnouncement => 'スクリーンリーダーテスト通知';
 
   @override
-  String get setApDevOptions => 'Developer Options';
+  String get setApDevOptions => '開発者オプション';
 
   @override
   String get setApDevIntro =>
-      'Developer tools are hidden by default to keep everyday charts uncluttered. Enable Developer Options to inspect the Aphelion Daemon IPC console, intent bus logs, and sidereal benchmarks.';
+      '開発者ツールはデフォルトで非表示になっており、日常のチャートをすっきり保つためです。開発者オプションを有効にすると、Aphelion Daemon IPCコンソール、インテントバスログ、恒星ベンチマークを検査できます。';
 
   @override
   String get setApDevOptionsSub =>
-      'Show System Diagnostics, Aphelion Intent Console, and advanced debug tools.';
+      'システム診断、Aphelionインテントコンソール、高度なデバッグツールを表示します。';
 
   @override
-  String get setApDiagnostics => 'DIAGNOSTICS & BENCHMARKS';
+  String get setApDiagnostics => '診断とベンチマーク';
 
   @override
-  String get setApOpenDiagnostics => 'Open System Diagnostics & Intent Bus';
+  String get setApOpenDiagnostics => 'システム診断とインテントバスを開く';
 
   @override
-  String get setApOpenStudio => 'Open PARABOLA PowerGlove Studio';
+  String get setApOpenStudio => 'PARABOLA PowerGlove Studioを開く';
 
   @override
-  String get setApOpenGuide => 'Open PARABOLA PowerGlove Language Guide';
+  String get setApOpenGuide => 'PARABOLA PowerGlove言語ガイドを開く';
 
   @override
-  String get setApOpenSidereal => 'Open Sidereal Diagnostics & Benchmarks';
+  String get setApOpenSidereal => '恒星診断とベンチマークを開く';
 
   @override
-  String get setApTabsHeader => 'BROWSER TABS & DESKTOP WINDOWS';
+  String get setApTabsHeader => 'ブラウザタブとデスクトップウィンドウ';
 
   @override
-  String get setApMultiTab => 'Multi-Tab Browser Mode';
+  String get setApMultiTab => 'マルチタブブラウザモード';
 
   @override
-  String get setApMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs with Split View & epoch sync.';
+  String get setApMultiTabSub => 'チャート、ケース、ツールを分割ビューとエポック同期で並列タブで開きます。';
 
   @override
-  String get setApMultiWindow => 'Multiple Desktop Windows';
+  String get setApMultiWindow => '複数のデスクトップウィンドウ';
 
   @override
   String get setApMultiWindowSub =>
-      'Allow popping tabs, charts, and cases into independent desktop OS windows.';
+      'タブ、チャート、ケースを独立したデスクトップOSウィンドウにポップアウトできるようにします。';
 
   @override
-  String get setApLocationHeader => 'LOCATION & TIMEZONE';
+  String get setApLocationHeader => '場所とタイムゾーン';
 
   @override
-  String get setApCurrentLocation => 'Current Location';
+  String get setApCurrentLocation => '現在地';
 
   @override
-  String get setApLocationUnavailable => 'Location not available';
+  String get setApLocationUnavailable => '場所を利用できません';
 
   @override
-  String get setApDetectFailed =>
-      'Could not detect location. Try setting it manually below.';
+  String get setApDetectFailed => '場所を検出できませんでした。以下で手動で設定してみてください。';
 
   @override
-  String get setApResetLocationTitle => 'Reset Location to Auto-Detect?';
+  String get setApResetLocationTitle => '場所を自動検出にリセットしますか？';
 
   @override
-  String get setApResetAuto => 'Reset to Auto-Detect';
+  String get setApResetAuto => '自動検出にリセット';
 
   @override
-  String get setApEditManual => 'Edit Manual Location';
+  String get setApEditManual => '手動の場所を編集';
 
   @override
-  String get setApSetManual => 'Set Manual Location';
+  String get setApSetManual => '手動の場所を設定';
 
   @override
-  String get setApLocName => 'Location Name (e.g. Brooklyn, NY)';
+  String get setApLocName => '場所名（例：ブルックリン、NY）';
 
   @override
-  String get setApLatitude => 'Latitude';
+  String get setApLatitude => '緯度';
 
   @override
-  String get setApLongitude => 'Longitude';
+  String get setApLongitude => '経度';
 
   @override
-  String get setApTimezone => 'Timezone (e.g. America/New_York)';
+  String get setApTimezone => 'タイムゾーン（例：America/New_York）';
 
   @override
-  String get setApErrName => 'Please enter a location name.';
+  String get setApErrName => '場所名を入力してください。';
 
   @override
-  String get setApErrLat => 'Enter a valid latitude (-90 to 90).';
+  String get setApErrLat => '有効な緯度を入力してください（-90から90）。';
 
   @override
-  String get setApErrLon => 'Enter a valid longitude (-180 to 180).';
+  String get setApErrLon => '有効な経度を入力してください（-180から180）。';
 
   @override
-  String get setApErrTz => 'Please enter a timezone.';
+  String get setApErrTz => 'タイムゾーンを入力してください。';
 
   @override
-  String get setApManualSaved => 'Manual location saved.';
+  String get setApManualSaved => '手動の場所を保存しました。';
 
   @override
-  String get setApHex => 'Hex (#RRGGBB)';
+  String get setApHex => 'カラーコード（#RRGGBB）';
 
   @override
   String toolSidComparisonError(Object error) {
-    return 'Comparison error: $error';
+    return '比較エラー：$error';
   }
 
   @override
-  String get toolSidBody => 'Body';
+  String get toolSidBody => '天体';
 
   @override
   String toolSidOps(Object count) {
@@ -8903,289 +8764,274 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get toolSidSiderealObservatory => 'SIDEREAL OBSERVATORY';
+  String get toolSidSiderealObservatory => '恒星観測所';
 
   @override
-  String get toolSidReload => 'Reload';
+  String get toolSidReload => '再読み込み';
 
   @override
-  String get toolSidCompare => 'Compare';
+  String get toolSidCompare => '比較';
 
   @override
-  String get toolSidDrift => 'Drift';
+  String get toolSidDrift => 'ドリフト';
 
   @override
-  String get toolSidDiagnostics => 'Diagnostics';
+  String get toolSidDiagnostics => '診断';
 
   @override
-  String get toolSidBenchmarks => 'Benchmarks';
+  String get toolSidBenchmarks => 'ベンチマーク';
 
   @override
-  String get toolSidComparedConfigurations => 'COMPARED CONFIGURATIONS';
+  String get toolSidComparedConfigurations => '比較構成';
 
   @override
   String get toolSidNativeLibparabolaSoNotLoadedShowingPreviewSa =>
-      'Native libparabola.so not loaded — showing preview sample coordinates.';
+      'ネイティブ libparabola.so が読み込まれていません — プレビュー用サンプル座標を表示中';
 
   @override
-  String get toolSidEpochSweepHorizon => 'EPOCH SWEEP HORIZON';
+  String get toolSidEpochSweepHorizon => 'エポックスイープ ホライゾン';
 
   @override
-  String get toolSidModern18002200 => 'Modern (1800–2200)';
+  String get toolSidModern18002200 => '現代 (1800–2200)';
 
   @override
-  String get toolSidHistorical10002500 => 'Historical (-1000–2500)';
+  String get toolSidHistorical10002500 => '歴史 (-1000–2500)';
 
   @override
-  String get toolSidDeepTime50005000 => 'Deep Time (-5000–5000)';
+  String get toolSidDeepTime50005000 => 'ディープタイム (-5000–5000)';
 
   @override
-  String get toolSidNoDriftSeriesLoaded => 'No drift series loaded.';
+  String get toolSidNoDriftSeriesLoaded => 'ドリフト系列が読み込まれていません';
 
   @override
   String get toolSidAyanamshaProgressionPrecessionalDivergence =>
-      'AYANAMSHA PROGRESSION & PRECESSIONAL DIVERGENCE';
+      'アヤナムシャ進化と歳差分岐';
 
   @override
-  String get toolSidReproducibilityFingerprint => 'REPRODUCIBILITY FINGERPRINT';
+  String get toolSidReproducibilityFingerprint => '再現性フィンガープリント';
 
   @override
-  String get toolSidCopyFingerprint => 'Copy Fingerprint';
+  String get toolSidCopyFingerprint => 'フィンガープリントをコピー';
 
   @override
-  String get toolSidFingerprintCopied => 'Fingerprint copied';
+  String get toolSidFingerprintCopied => 'フィンガープリントをコピーしました';
 
   @override
-  String get toolSidEphemeris => 'Ephemeris';
+  String get toolSidEphemeris => '天文暦';
 
   @override
-  String get toolSidDeSpan => 'DE Span';
+  String get toolSidDeSpan => 'DE 範囲';
 
   @override
-  String get toolSidPrecession => 'Precession';
+  String get toolSidPrecession => '歳差';
 
   @override
-  String get toolSidCitation => 'Citation';
+  String get toolSidCitation => '引用';
 
   @override
-  String get toolSidNutation => 'Nutation';
+  String get toolSidNutation => '章動';
 
   @override
-  String get toolSidFrameBias => 'Frame Bias';
+  String get toolSidFrameBias => 'フレームバイアス';
 
   @override
-  String get toolSidRefFrame => 'Ref Frame';
+  String get toolSidRefFrame => '基準フレーム';
 
   @override
-  String get toolSidProjection => 'Projection';
+  String get toolSidProjection => '投影';
 
   @override
-  String get toolSidValidSpan => 'Valid Span';
+  String get toolSidValidSpan => '有効範囲';
 
   @override
-  String get toolSidOrthogonality => 'Orthogonality';
+  String get toolSidOrthogonality => '直交性';
 
   @override
-  String get toolSidFlags => 'Flags';
+  String get toolSidFlags => 'フラグ';
 
   @override
-  String get toolSidRunning7WorkloadSuite => 'RUNNING 7-WORKLOAD SUITE...';
+  String get toolSidRunning7WorkloadSuite => '7ワークロードスイート実行中...';
 
   @override
-  String get toolSidRun7WorkloadSiderealBenchmark =>
-      'RUN 7-WORKLOAD SIDEREAL BENCHMARK';
+  String get toolSidRun7WorkloadSiderealBenchmark => '7ワークロード恒星ベンチマークを実行';
 
   @override
   String get toolSidMeasuresTlsCachedSingleTransforms10BodyChart =>
-      'Measures TLS-cached single transforms, 10-body charts, 1k & 1M parallel Rayon 3D frame batches, multi-epoch DE441 sweeps, 6,000-day ayanamsha evaluations, and 5x5 matrix comparisons.';
+      'TLSキャッシュ済み単一変換、10天体チャート、1k & 1M 並列 Rayon 3D フレームバッチ、マルチエポック DE441 スイープ、6,000日アヤナムシャ評価、5x5 行列比較を測定';
 
   @override
-  String get shellCustomPhoto => 'Custom Photo';
+  String get shellCustomPhoto => 'カスタム写真';
 
   @override
-  String get shellSettingsHomeHeader => 'HOME';
+  String get shellSettingsHomeHeader => 'ホーム';
 
   @override
-  String get shellSetKeyboard => 'Keyboard Shortcuts';
+  String get shellSetKeyboard => 'キーボードショートカット';
 
   @override
   String get shellSetKeyboardSub =>
-      'Every action, rebindable; export and import your keys (press ? anywhere)';
+      'すべてのアクションを再割り当て可能；キー設定をエクスポート/インポート（どこでも ? を押す）';
 
   @override
   String get shellSetLink => 'PARABOLA Link';
 
   @override
-  String get shellSetLinkSub =>
-      'Let your scripts and apps use PARABOLA on this device: data in, astrology out';
+  String get shellSetLinkSub => 'スクリプトやアプリでこのデバイスの PARABOLA を利用：データ入力、占星術出力';
 
   @override
-  String get shellSetHomeNow => 'Open to Here & Now';
+  String get shellSetHomeNow => 'ここ・今を開く';
 
   @override
-  String get shellSetHomeNowSub =>
-      'Start on the live chart of this moment where you are; cases get their own tab';
+  String get shellSetHomeNowSub => '現在地・現在時刻のライブチャートで開始；ケースは個別タブ';
 
   @override
-  String get shellSettingsAppearanceHeader => 'APPEARANCE & CHART GLASS';
+  String get shellSettingsAppearanceHeader => '外観・チャートグラス';
 
   @override
-  String get shellSetThemes => 'Themes, Accessibility & Screen Reader';
+  String get shellSetThemes => 'テーマ、アクセシビリティ、画面読み上げ';
 
   @override
-  String get shellSetThemesSub =>
-      'Palettes, custom colors, high contrast & spoken wheel';
+  String get shellSetThemesSub => 'パレット、カスタムカラー、高コントラスト、音声ホイール';
 
   @override
   String shellWallpaperBlurSummary(String wallpaper, int blur) {
-    return '$wallpaper • Blur $blur';
+    return '$wallpaper • ぼかし $blur';
   }
 
   @override
-  String get shellSettingsKnowledgeHeader => 'KNOWLEDGE & ALERTS';
+  String get shellSettingsKnowledgeHeader => '知識・アラート';
 
   @override
-  String get shellAllLensesEnabled => 'All lenses enabled';
+  String get shellAllLensesEnabled => 'すべてのレンズを有効化';
 
   @override
-  String get shellSetOpenKb => 'Open Knowledgebase Screen';
+  String get shellSetOpenKb => 'ナレッジベース画面を開く';
 
   @override
-  String get shellSetOpenKbSub =>
-      'Browse NASA reference, traditions & custom articles';
+  String get shellSetOpenKbSub => 'NASA参考資料、伝統、カスタム記事を閲覧';
 
   @override
-  String get shellSetNotifications => 'Notification Bus & Client Alerts';
+  String get shellSetNotifications => '通知バス・クライアントアラート';
 
   @override
-  String get shellSetNotificationsSub =>
-      'Advance transits, lunations, ZR shifts & opt-in client check-ins';
+  String get shellSetNotificationsSub => 'トランジット、満新月、ZRシフト、オプトインクライアントチェックイン';
 
   @override
-  String get shellSetBackup => 'Vault Backup, Encryption & Sync';
+  String get shellSetBackup => 'ボルトバックアップ、暗号化、同期';
 
   @override
-  String get shellSetBackupSub =>
-      'Full-vault or selective encryption, encrypted backups & Recovery Bin';
+  String get shellSetBackupSub => 'フルボルトまたは選択的暗号化、暗号化バックアップ、リカバリビン';
 
   @override
-  String get shellSetRecoveryBinSub =>
-      'Restore deleted cases, notes, media & overwritten chart revisions';
+  String get shellSetRecoveryBinSub => '削除済みケース、ノート、メディア、上書きチャート改訂版を復元';
 
   @override
-  String get shellSettingsDevHeader => 'DEVELOPER & DIAGNOSTICS';
+  String get shellSettingsDevHeader => '開発者・診断';
 
   @override
-  String get shellSetDevOptions => 'Developer Options';
+  String get shellSetDevOptions => '開発者オプション';
 
   @override
-  String get shellSetDevOptionsSub =>
-      'Show daemon & ephemeris diagnostic controls';
+  String get shellSetDevOptionsSub => 'デーモン・エフェメリス診断コントロールを表示';
 
   @override
-  String get shellSetIntentConsole => 'Aphelion Intent Bus Console';
+  String get shellSetIntentConsole => 'アパヘリオンインテントバス コンソール';
 
   @override
-  String get shellSetIntentConsoleSub => 'Run raw daemon intent commands';
+  String get shellSetIntentConsoleSub => '生デーモンインテントコマンドを実行';
 
   @override
   String get shellSetPowerGlove => 'PARABOLA PowerGlove Studio & Guide';
 
   @override
-  String get shellSetPowerGloveSub =>
-      'Complex cross-time queries & `.pcalc.json` Case scripts';
+  String get shellSetPowerGloveSub => '複数時刻クエリ、`.pcalc.json` ケーススクリプト';
 
   @override
-  String get shellSettingsInvestigatorHeader => 'INVESTIGATOR & CHART DEFAULTS';
+  String get shellSettingsInvestigatorHeader => 'インベスティゲーター・チャートデフォルト';
 
   @override
-  String get shellProfile => 'Profile';
+  String get shellProfile => 'プロフィール';
 
   @override
-  String get shellSetProfileSub => 'Set up your personal profile & natal case';
+  String get shellSetProfileSub => '個人プロフィールとネイタルケースを設定';
 
   @override
-  String get shellSetLocation => 'Here & Now Location';
+  String get shellSetLocation => '現在地・現在時刻';
 
   @override
-  String get shellSettingsWorkspaceHeader => 'WORKSPACE, TABS & WINDOWS';
+  String get shellSettingsWorkspaceHeader => 'ワークスペース、タブ、ウィンドウ';
 
   @override
-  String get shellSetMultiTab => 'Multi-Tab Browser Mode';
+  String get shellSetMultiTab => 'マルチタブブラウザモード';
 
   @override
-  String get shellSetMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs & Split View';
+  String get shellSetMultiTabSub => 'チャート、ケース、ツールを並列タブと分割ビューで開く';
 
   @override
-  String get shellSetMultiWindow => 'Multiple Desktop Windows';
+  String get shellSetMultiWindow => '複数デスクトップウィンドウ';
 
   @override
-  String get shellSetMultiWindowSub =>
-      'Pop charts & cases into independent OS windows on desktop';
+  String get shellSetMultiWindowSub => 'チャートとケースをデスクトップの独立OSウィンドウに表示';
 
   @override
-  String get shellSetReopenTabs => 'Reopen Tabs on Startup';
+  String get shellSetReopenTabs => '起動時にタブを再開';
 
   @override
-  String get shellSetReopenTabsSub =>
-      'Restore saved workspace tabs between sessions';
+  String get shellSetReopenTabsSub => 'セッション間で保存済みワークスペースタブを復元';
 
   @override
-  String get shellSetTabBarPosition => 'Tab Bar Position';
+  String get shellSetTabBarPosition => 'タブバー位置';
 
   @override
-  String get shellTop => 'Top';
+  String get shellTop => '上部';
 
   @override
-  String get shellBottom => 'Bottom';
+  String get shellBottom => '下部';
 
   @override
-  String get shellSetNewWindowSub =>
-      'Launch an independent PARABOLA workspace window';
+  String get shellSetNewWindowSub => '独立したPARABOLAワークスペースウィンドウを起動';
 
   @override
-  String get shellSettingsAboutHeader => 'ABOUT & OPEN SOURCE';
+  String get shellSettingsAboutHeader => 'アバウト・オープンソース';
 
   @override
-  String get shellSetSupportSub => 'Voluntary sponsorships & community links';
+  String get shellSetSupportSub => '任意のスポンサーシップとコミュニティリンク';
 
   @override
-  String get shellSetReport => 'Report a Problem or Idea';
+  String get shellSetReport => '問題またはアイデアを報告';
 
   @override
-  String get shellSetReportSub =>
-      'Goes to the developer. Anonymous unless you add your email.';
+  String get shellSetReportSub => '開発者に送信。メールを追加しない限り匿名。';
 
   @override
-  String get shellVersion => 'Version';
+  String get shellVersion => 'バージョン';
 
   @override
-  String get shellSetLicenses => 'Open-Source Licenses & Attributions';
+  String get shellSetLicenses => 'オープンソースライセンスと帰属表示';
 
   @override
   String setApCustomImageDim(int percent) {
-    return 'Custom image • Dim $percent%';
+    return 'カスタム画像 • 明るさ $percent%';
   }
 
   @override
   String setApPresetBlur(String name, String blur) {
-    return '$name • Blur $blur';
+    return '$name • ぼかし $blur';
   }
 
   @override
   String setApGlyphsCustomOn(int count) {
-    return '$count customised • Dynamic Sun & Moon on';
+    return '$count 件カスタム • 動的な太陽と月 オン';
   }
 
   @override
   String setApGlyphsCustomOff(int count) {
-    return '$count customised • Dynamic Sun & Moon off';
+    return '$count 件カスタム • 動的な太陽と月 オフ';
   }
 
   @override
   String setApLensesActive(int count, String names) {
-    return '$count lenses active ($names)';
+    return '$count 個のレンズが有効 ($names)';
   }
 
   @override
@@ -9200,141 +9046,141 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String setApLowContrast(String ratio) {
-    return 'Low Contrast ($ratio:1)';
+    return '低コントラスト ($ratio:1)';
   }
 
   @override
   String setApThemeCardActive(String name, String subtitle) {
-    return '$name theme. $subtitle. Currently active.';
+    return '$name テーマ。$subtitle。現在有効です。';
   }
 
   @override
   String setApThemeCardInactive(String name, String subtitle) {
-    return '$name theme. $subtitle. Double tap to activate.';
+    return '$name テーマ。$subtitle。ダブルタップで有効化。';
   }
 
   @override
   String setApThemeActivated(String name) {
-    return 'Activated $name theme.';
+    return '$name テーマを有効化しました。';
   }
 
   @override
   String setApDeleteThemeTooltip(String name) {
-    return 'Delete custom theme $name';
+    return 'カスタムテーマ $name を削除';
   }
 
   @override
   String setApDeleteThemeBody(String name) {
-    return 'Delete custom theme \"$name\" from your Vault?';
+    return 'カスタムテーマ \"$name\" を Vault から削除しますか？';
   }
 
   @override
   String setApAuditTextBg(String ratio) {
-    return 'Text/Bg $ratio:1';
+    return 'テキスト/背景 $ratio:1';
   }
 
   @override
   String setApAuditTextCard(String ratio) {
-    return 'Text/Card $ratio:1';
+    return 'テキスト/カード $ratio:1';
   }
 
   @override
   String setApAuditMuted(String ratio) {
-    return 'Muted $ratio:1';
+    return 'ミュート $ratio:1';
   }
 
   @override
   String setApThemeSavedAnnounce(String name) {
-    return 'Saved and activated custom theme $name.';
+    return 'カスタムテーマ $name を保存し有効化しました。';
   }
 
   @override
   String setApThemeSavedSnack(String name) {
-    return 'Saved & activated \"$name\"';
+    return '保存し有効化しました \"$name\"';
   }
 
   @override
   String setApTextSize(int percent) {
-    return 'Text size: $percent%';
+    return 'テキストサイズ: $percent%';
   }
 
   @override
   String setApDisplaySize(int percent) {
-    return 'Display size: $percent%';
+    return '表示サイズ: $percent%';
   }
 
   @override
   String setApPercentSpoken(int percent) {
-    return '$percent percent';
+    return '$percent パーセント';
   }
 
   @override
   String setApDisplayCapped(String max, String applied) {
-    return 'This screen fits up to $max%, so $applied% is used here. Larger screens use the full size.';
+    return 'この画面は最大 $max% まで対応しているため、$applied% が適用されています。大きな画面ではフルサイズを使用します。';
   }
 
   @override
   String setApLocSource(String source) {
-    return 'Source: $source';
+    return 'ソース: $source';
   }
 
   @override
-  String get setApLocFallback => ' (fallback)';
+  String get setApLocFallback => ' (フォールバック)';
 
   @override
-  String get setApLocManualActive => ' • Manual override active';
+  String get setApLocManualActive => ' • 手動オーバーライド有効';
 
   @override
-  String get setApDetecting => 'Detecting…';
+  String get setApDetecting => '検出中…';
 
   @override
-  String get setApUseCurrent => 'Use Current Location';
+  String get setApUseCurrent => '現在地を使用';
 
   @override
   String get setApResetLocationBody =>
-      'This will clear your manual location override and let PARABOLA detect your location automatically again.';
+      '手動の場所オーバーライドをクリアし、PARABOLA が自動的に場所を検出するようになります。';
 
   @override
   String get setApManualNote =>
-      'The manual override is used for “Here & Now” skies and as the default location when creating new charts. Auto-detection is resumed when you clear the override.';
+      '手動オーバーライドは「Here & Now」の空と、新しいチャート作成時のデフォルト場所に使用されます。オーバーライドをクリアすると自動検出が再開されます。';
 
   @override
   String get setApManualDialogIntro =>
-      'Enter your location coordinates. PARABOLA will use this instead of auto-detected GPS for “Here & Now” charts.';
+      '場所の座標を入力してください。PARABOLA は「Here & Now」チャートで自動検出の GPS の代わりにこれを使用します。';
 
   @override
   String setApSetLocationFailed(String error) {
-    return 'Failed to set location: $error';
+    return '場所の設定に失敗しました: $error';
   }
 
   @override
   String setApPickColor(String name) {
-    return 'Pick $name Color';
+    return '$name の色を選択';
   }
 
   @override
-  String get featPsPhaseNewMoon => 'New Moon';
+  String get featPsPhaseNewMoon => '新月';
 
   @override
-  String get featPsPhaseWaxingCrescent => 'Waxing Crescent';
+  String get featPsPhaseWaxingCrescent => '三日月';
 
   @override
-  String get featPsPhaseFirstQuarter => 'First Quarter';
+  String get featPsPhaseFirstQuarter => '上弦の月';
 
   @override
-  String get featPsPhaseWaxingGibbous => 'Waxing Gibbous';
+  String get featPsPhaseWaxingGibbous => '十三夜月';
 
   @override
-  String get featPsPhaseFullMoon => 'Full Moon';
+  String get featPsPhaseFullMoon => '満月';
 
   @override
-  String get featPsPhaseWaningGibbous => 'Waning Gibbous';
+  String get featPsPhaseWaningGibbous => '十六夜月';
 
   @override
-  String get featPsPhaseLastQuarter => 'Last Quarter';
+  String get featPsPhaseLastQuarter => '下弦の月';
 
   @override
-  String get featPsPhaseWaningCrescent => 'Waning Crescent';
+  String get featPsPhaseWaningCrescent => '宵の明星';
 
   @override
   String get featPsEngineUnavailable =>
@@ -9346,489 +9192,479 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get featPsWatchDefault => 'Custom Celestial Pattern Watch';
+  String get featPsWatchDefault => 'カスタム天体パターンウォッチ';
 
   @override
-  String get featPsSaveWatchTitle => 'Save Pattern Alert Watch';
+  String get featPsSaveWatchTitle => 'パターンアラートウォッチを保存';
 
   @override
-  String get featPsWatchLabel => 'Watch Label';
+  String get featPsWatchLabel => 'ウォッチラベル';
 
   @override
-  String get featPsWatchFallback => 'Celestial Watch';
+  String get featPsWatchFallback => '天体ウォッチ';
 
   @override
-  String get featPsWatchSaved =>
-      'Saved Pattern Watch rule for push monitoring.';
+  String get featPsWatchSaved => 'パターンウォッチルールを保存し、プッシュ監視を開始しました。';
 
   @override
   String featPsWatchSaveFailed(Object error) {
-    return 'Could not save watch: $error';
+    return 'ウォッチの保存に失敗しました: $error';
   }
 
   @override
   String featPsDispatched(Object title, Object link) {
-    return 'Dispatched notification for $title ($link)';
+    return '$title ($link) の通知を送信しました';
   }
 
   @override
-  String get featPsQueued =>
-      'Alert queued in-app (OS notification permission/daemon unavailable)';
+  String get featPsQueued => 'アプリ内にアラートをキューに入れました（OS通知権限/デーモンが利用できません）';
 
   @override
   String featPsPushSent(Object title) {
-    return 'Push notification sent: $title';
+    return 'プッシュ通知を送信しました: $title';
   }
 
   @override
-  String get featPsPreview =>
-      'Notification preview prepared (tap KB link to read guide)';
+  String get featPsPreview => '通知プレビューを準備しました（KBリンクをタップしてガイドを読む）';
 
   @override
-  String get featPsTitle => 'PATTERN & RETURN SEARCH';
+  String get featPsTitle => 'パターン＆リターン検索';
 
   @override
-  String get featPsTabAspect => 'ASPECT & EPOCH SEARCH';
+  String get featPsTabAspect => 'アスペクト＆エポック検索';
 
   @override
-  String get featPsTabReturns => 'RETURNS & PUSH ALERTS';
+  String get featPsTabReturns => 'リターン＆プッシュアラート';
 
   @override
-  String get featPsTabKb => 'KNOWLEDGEBASE';
+  String get featPsTabKb => 'ナレッジベース';
 
   @override
-  String get featPsContext =>
-      'CHART / SUBJECT CONTEXT (OPTIONAL FOR RETURNS & TWIN SEARCH)';
+  String get featPsContext => 'チャート／被験者コンテキスト（リターン＆ツイン検索は任意）';
 
   @override
-  String get featPsSelectCase => 'Select Saved Case (for Saturn Return, etc.)';
+  String get featPsSelectCase => '保存済みケースを選択（土星リターンなど）';
 
   @override
-  String get featPsNoCase => 'None (Sky-Only Global Search)';
+  String get featPsNoCase => 'なし（空のみのグローバル検索）';
 
   @override
-  String get featPsMatchChart => 'Match Chart\'s Sky Pattern';
+  String get featPsMatchChart => 'チャートの天体パターンと一致';
 
   @override
-  String get featPsPresetGreatConj => 'Great Conjunction (♃☌♄)';
+  String get featPsPresetGreatConj => 'グレートコンジャンクション（♃☌♄）';
 
   @override
-  String get featPsPresetSaturnPluto => 'Saturn–Pluto (♄☌♇)';
+  String get featPsPresetSaturnPluto => '土星–冥王星（♄☌♇）';
 
   @override
-  String get featPsPresetUranusPluto => 'Uranus–Pluto □';
+  String get featPsPresetUranusPluto => '天王星–冥王星 □';
 
   @override
-  String get featPsPresetOuterTriple => 'Outer Triple (♅☌♆☌♇)';
+  String get featPsPresetOuterTriple => '外惑星トリプル（♅☌♆☌♇）';
 
   @override
-  String get featPsPresetFullMoonT => 'Full Moon ♂□♄';
+  String get featPsPresetFullMoonT => '満月 ♂□♄';
 
   @override
-  String get featPsPresetSaturnReturn => 'Saturn Return (5° Approaching)';
+  String get featPsPresetSaturnReturn => '土星リターン（5°接近中）';
 
   @override
-  String get featPsPresetJupiterReturn => 'Jupiter Return';
+  String get featPsPresetJupiterReturn => '木星リターン';
 
   @override
-  String get featPsPresetUranusOpp => 'Uranus Opposition';
+  String get featPsPresetUranusOpp => '天王星オポジション';
 
   @override
-  String get featPsPresetNodalReturn => 'Nodal Return';
+  String get featPsPresetNodalReturn => 'ノードリターン';
 
   @override
-  String get featPsCombination => 'ASPECT COMBINATION';
+  String get featPsCombination => 'アスペクトの組み合わせ';
 
   @override
-  String get featPsAll => 'ALL (AND)';
+  String get featPsAll => 'すべて（AND）';
 
   @override
-  String get featPsAny => 'ANY (OR)';
+  String get featPsAny => 'いずれか（OR）';
 
   @override
-  String get featPsAddClause => 'Add Clause';
+  String get featPsAddClause => '条件を追加';
 
   @override
-  String get featPsSeparatePhases => 'Separate Results by Moon Phases';
+  String get featPsSeparatePhases => '月相ごとに結果を分ける';
 
   @override
   String get featPsSeparatePhasesSub =>
-      'Splits multi-week/multi-month transits at exact 45° lunar octants and groups matches by Moon phase.';
+      '数週間〜数か月のトランジットを正確な45°の月のオクタントで分割し、月相ごとに一致をグループ化します。';
 
   @override
   String featPsPhaseFilter(Object phase) {
-    return '$phase Moon phase filter';
+    return '$phase 月相フィルター';
   }
 
   @override
-  String get featPsEclipseOnly => 'Eclipse Only';
+  String get featPsEclipseOnly => '食のみ';
 
   @override
-  String get featPsHorizon =>
-      'TIME HORIZON & SCAN ORDER (DE441 FULL 30,390-YEAR RANGE)';
+  String get featPsHorizon => '時間範囲＆スキャン順序（DE441 全30,390年範囲）';
 
   @override
-  String get featPsAllTime => 'All Time (13,200 BCE – 17,191 CE)';
+  String get featPsAllTime => '全期間（紀元前13,200年 – 紀元後17,191年）';
 
   @override
-  String get featPsPm500 => '±500 Years';
+  String get featPsPm500 => '±500年';
 
   @override
-  String get featPsCustomYears => 'Custom Years';
+  String get featPsCustomYears => 'カスタム年数';
 
   @override
-  String get featPsStartYear => 'Start Year (neg = BCE)';
+  String get featPsStartYear => '開始年（負値＝紀元前）';
 
   @override
-  String get featPsEndYear => 'End Year';
+  String get featPsEndYear => '終了年';
 
   @override
-  String get featPsNearest => 'Nearest';
+  String get featPsNearest => '最近順';
 
   @override
-  String get featPsChronological => 'Chronological';
+  String get featPsChronological => '年代順';
 
   @override
-  String get featPsReverse => 'Reverse';
+  String get featPsReverse => '逆順';
 
   @override
   String featPsMax(int n) {
-    return 'Max $n';
+    return '最大 $n 件';
   }
 
   @override
-  String get featPsScanning => 'SCANNING DE441...';
+  String get featPsScanning => 'DE441 スキャン中…';
 
   @override
-  String get featPsSearchTime => 'SEARCH ACROSS TIME';
+  String get featPsSearchTime => '時間を超えて検索';
 
   @override
-  String get featPsSaveWatch => 'Save Alert Watch';
+  String get featPsSaveWatch => 'アラートウォッチを保存';
 
   @override
   String featPsMatchesBanner(Object count, Object ms, Object evals) {
-    return '$count MATCHES  •  $ms ms  •  $evals evals';
+    return '$count 件の一致  •  $ms ms  •  $evals 評価';
   }
 
   @override
   String featPsGroupLabel(Object phase, Object count) {
-    return '$phase lunar phase, $count matches';
+    return '$phase の月相、$count 件の一致';
   }
 
   @override
   String featPsReadGuide(Object phase) {
-    return 'Read $phase Knowledgebase Guide';
+    return '$phase ナレッジベースガイドを読む';
   }
 
   @override
-  String get featPsNoPhaseMatches => 'No matches in this lunar phase.';
+  String get featPsNoPhaseMatches => 'この月相には一致する項目がありません。';
 
   @override
-  String get featPsMidpoint => 'Midpoint…';
+  String get featPsMidpoint => '中点…';
 
   @override
-  String get featPsNatalFixed => 'Natal/Fixed°';
+  String get featPsNatalFixed => 'ネイタル/固定°';
 
   @override
-  String get featPsSkyBody => 'Sky Body';
+  String get featPsSkyBody => '天体';
 
   @override
-  String get featPsLon => 'Lon °';
+  String get featPsLon => '黄経 °';
 
   @override
-  String get featPsOrb => 'Orb °';
+  String get featPsOrb => 'オーブ °';
 
   @override
-  String get featPsApplyingOnly => 'Applying Only';
+  String get featPsApplyingOnly => 'アプライングのみ';
 
   @override
-  String get featPsRemoveClause => 'Remove clause';
+  String get featPsRemoveClause => '条件を削除';
 
   @override
   String featPsEclipse(Object kind) {
-    return 'ECLIPSE: $kind';
+    return '日食・月食: $kind';
   }
 
   @override
   String featPsWindow(Object start, Object end, Object days, Object orb) {
-    return 'Window: $start  →  $end  (${days}d, peak orb $orb°)';
+    return '期間: $start → $end（$days日、ピークオーブ $orb°）';
   }
 
   @override
-  String get featPsApplying => 'applying';
+  String get featPsApplying => 'アプライング';
 
   @override
-  String get featPsSeparating => 'separating';
+  String get featPsSeparating => 'セパレーティング';
 
   @override
   String featPsPass(Object n, Object date) {
-    return 'Pass $n: $date';
+    return '通過 $n: $date';
   }
 
   @override
-  String get featPsOpenChart => 'Open Chart';
+  String get featPsOpenChart => 'チャートを開く';
 
   @override
-  String get featPsUpcoming =>
-      'UPCOMING LIFECYCLE RETURNS & PUSH NOTIFICATIONS';
+  String get featPsUpcoming => '近日中のライフサイクルリターンとプッシュ通知';
 
   @override
   String get featPsUpcomingSub =>
-      'Automatically scans saved Vault Cases for approaching Saturn Returns (5° applying orb), Saturn Oppositions/Squares, Jupiter Returns, Uranus Oppositions, Nodal/Chiron Returns, plus custom Watch Rules—each linked to Knowledgebase preparation guides.';
+      '保存済みのVaultケースを自動スキャンし、接近する土星リターン（5°アプライングオーブ）、土星オポジション/スクエア、木星リターン、天王星オポジション、ノード/キロンリターン、カスタムウォッチルールを検出。各項目はナレッジベースの準備ガイドにリンクされます。';
 
   @override
-  String get featPsNext30d => 'Next 30 days';
+  String get featPsNext30d => '今後30日間';
 
   @override
-  String get featPsNext6m => 'Next 6 months';
+  String get featPsNext6m => '今後6ヶ月';
 
   @override
-  String get featPsNext1y => 'Next 1 year';
+  String get featPsNext1y => '今後1年';
 
   @override
-  String get featPsNext2y => 'Next 2 years';
+  String get featPsNext2y => '今後2年';
 
   @override
-  String get featPsNext5y => 'Next 5 years';
+  String get featPsNext5y => '今後5年';
 
   @override
-  String get featPsScanAlerts => 'Scan Alerts';
+  String get featPsScanAlerts => 'アラートをスキャン';
 
   @override
   String get featPsNoAlerts =>
-      'No lifecycle returns or custom watches fall inside the selected lookahead window. Increase lookahead (e.g. 2–5 years) or save a custom Pattern Watch.';
+      '選択した先読み期間内にライフサイクルリターンやカスタムウォッチはありません。先読み期間を延長する（例：2〜5年）か、カスタムパターンウォッチを保存してください。';
 
   @override
-  String get featPsAboutToBegin => 'ABOUT TO BEGIN';
+  String get featPsAboutToBegin => '開始間近';
 
   @override
-  String get featPsExactImminent => 'EXACT IMMINENT';
+  String get featPsExactImminent => '正確に間近';
 
   @override
-  String get featPsActiveWindow => 'ACTIVE WINDOW';
+  String get featPsActiveWindow => 'アクティブウィンドウ';
 
   @override
   String featPsAlertDates(Object start, Object peak, Object end) {
-    return 'Enters orb: $start  •  Peak: $peak  •  Exits: $end';
+    return 'オーブ入り: $start  •  ピーク: $peak  •  オーブ抜け: $end';
   }
 
   @override
-  String get featPsSendPush => 'Send Push Notification';
+  String get featPsSendPush => 'プッシュ通知を送信';
 
   @override
-  String get featPsSavedRules => 'SAVED CUSTOM PATTERN WATCH RULES';
+  String get featPsSavedRules => '保存済みカスタムパターンウォッチルール';
 
   @override
-  String get featPsWatch => 'Watch';
+  String get featPsWatch => 'ウォッチ';
 
   @override
   String featPsLookahead(int days) {
-    return 'Lookahead: $days days';
+    return '先読み: $days 日';
   }
 
   @override
-  String get featPsDeleteWatch => 'Delete saved watch';
+  String get featPsDeleteWatch => '保存済みウォッチを削除';
 
   @override
-  String get shellRefreshSky => 'Refresh Current Sky';
+  String get shellRefreshSky => '現在の空を更新';
 
   @override
-  String get shellOpenLiveSkyWheel => 'Open Live Sky Chart Wheel';
+  String get shellOpenLiveSkyWheel => 'ライブ天体チャートホイールを開く';
 
   @override
   String shellLiveTransitMoment(String place) {
-    return '$place • Live Transit Moment';
+    return '$place • ライブ・トランジットモーメント';
   }
 
   @override
-  String get shellInspectTransitsHint =>
-      'Inspect transits, angles & exact positions now.';
+  String get shellInspectTransitsHint => 'トランジット、アングル、正確な位置を今すぐ確認';
 
   @override
-  String get shellPlanetariumCardHint => 'Sky dome, altitude & horizon view';
+  String get shellPlanetariumCardHint => '天球ドーム、高度・地平線ビュー';
 
   @override
-  String get shellPlanetariumButton => 'PLANETARIUM';
+  String get shellPlanetariumButton => 'プラネタリウム';
 
   @override
-  String get shellExploreKbSubBooks => 'NASA science & books';
+  String get shellExploreKbSubBooks => 'NASAサイエンス & 書籍';
 
   @override
-  String get shellExploreKbSub => 'NASA science & concepts';
+  String get shellExploreKbSub => 'NASAサイエンス & コンセプト';
 
   @override
-  String get shellExploreLibrary => 'Resource Library';
+  String get shellExploreLibrary => 'リソースライブラリ';
 
   @override
-  String get shellExploreLibrarySub => 'Classic texts, public domain';
+  String get shellExploreLibrarySub => '古典テキスト、パブリックドメイン';
 
   @override
-  String get shellExploreTimeScrubber => 'Time Scrubber';
+  String get shellExploreTimeScrubber => 'タイムスクラブバー';
 
   @override
-  String get shellExploreTimeScrubberSub => 'Deep-time dial';
+  String get shellExploreTimeScrubberSub => '深時間ダイヤル';
 
   @override
-  String get shellExploreAspectSearch => 'Aspect Search';
+  String get shellExploreAspectSearch => 'アスペクト検索';
 
   @override
-  String get shellExploreAspectSearchSub => 'All-time patterns';
+  String get shellExploreAspectSearchSub => '全期間パターン';
 
   @override
-  String get shellExploreBackupSub => 'Cloud & vault';
+  String get shellExploreBackupSub => 'クラウド & ボールト';
 
   @override
-  String get shellExploreAppearanceSub => 'Themes & accessibility';
+  String get shellExploreAppearanceSub => 'テーマ & アクセシビリティ';
 
   @override
-  String get shellExploreMassImportSub => 'From other apps';
+  String get shellExploreMassImportSub => '他アプリからインポート';
 
   @override
-  String get shellExploreHeader => 'EXPLORE & TOOLS';
+  String get shellExploreHeader => '探索 & ツール';
 
   @override
-  String get chartPinOntoWheel => 'Pin onto wheel';
+  String get chartPinOntoWheel => 'ホイールにピン留め';
 
   @override
-  String get chartPinStar => 'Pin star onto wheel';
+  String get chartPinStar => '恒星をホイールにピン留め';
 
   @override
   String chartPinNamed(String name) {
-    return 'Pin $name onto the wheel';
+    return '$nameをホイールにピン留め';
   }
 
   @override
-  String get chartPinAsteroid => 'Pin asteroid onto wheel';
+  String get chartPinAsteroid => '小惑星をホイールにピン留め';
 
   @override
-  String get chartArabicPartsTitle => 'Arabic Parts Catalog (150+ Parts)';
+  String get chartArabicPartsTitle => 'アラビックパーツカタログ（150以上のパーツ）';
 
   @override
   String get chartArabicPartsSubtitle =>
-      'Off by default to keep charts uncluttered; browse & pin parts to the wheel.';
+      'デフォルトは非表示。チャートをすっきり保つため。パーツを閲覧しホイールにピン留め。';
 
   @override
   String chartArabicPartsPlotPinned(int count) {
-    return 'Plot Pinned Parts on Wheel ($count)';
+    return 'ピン留めパーツをホイールにプロット（$count）';
   }
 
   @override
   String get chartArabicPartsPinHint =>
-      'Tap any pin icon below to toggle its ◇ diamond marker on the chart.';
+      '下のピンアイコンをタップして、チャート上の◇ダイヤモンドマーカーを切り替え。';
 
   @override
-  String get chartArabicPartsSearchHint =>
-      'Search Arabic parts, formulas, topics...';
+  String get chartArabicPartsSearchHint => 'アラビックパーツ、数式、トピックを検索...';
 
   @override
-  String get chartArabicPartsTraditional => 'Traditional';
+  String get chartArabicPartsTraditional => 'トラディショナル';
 
   @override
   String chartArabicPartsShowing(int count) {
-    return 'Showing $count parts';
+    return '$count パーツ表示中';
   }
 
   @override
   String chartArabicPartsShowingOf(int count, int total) {
-    return 'Showing $count of $total parts';
+    return '$total 件中 $count 件表示中';
   }
 
   @override
-  String get chartArabicPartsDayFormulas => ' • Day formulas';
+  String get chartArabicPartsDayFormulas => ' • 昼間の数式';
 
   @override
-  String get chartArabicPartsNightFormulas => ' • Night formulas';
+  String get chartArabicPartsNightFormulas => ' • 夜間の数式';
 
   @override
-  String get chartArabicPartsNoMatch => 'No Arabic parts match this filter.';
+  String get chartArabicPartsNoMatch => 'フィルターに一致するアラビックパーツはありません。';
 
   @override
-  String get chartArabicCatAll => 'All';
+  String get chartArabicCatAll => 'すべて';
 
   @override
-  String get chartArabicCatHermetic => 'Hermetic';
+  String get chartArabicCatHermetic => 'ヘルメティック';
 
   @override
-  String get chartArabicCatLove => 'Love & Family';
+  String get chartArabicCatLove => '恋愛＆家族';
 
   @override
-  String get chartArabicCatCareer => 'Career & Wealth';
+  String get chartArabicCatCareer => 'キャリア＆富';
 
   @override
-  String get chartArabicCatMind => 'Mind & Spirit';
+  String get chartArabicCatMind => '精神＆スピリチュアル';
 
   @override
-  String get chartArabicCatHealth => 'Health & Crisis';
+  String get chartArabicCatHealth => '健康＆危機';
 
   @override
-  String get chartArabicCatTravel => 'Travel & Destiny';
+  String get chartArabicCatTravel => '旅＆運命';
 
   @override
-  String get chartArabicCatGeneral => 'General';
+  String get chartArabicCatGeneral => '一般';
 
   @override
   String chartStarsCatalogSubtitle(int count) {
-    return 'Precessed J2000 catalog ($count stars); off by default.';
+    return '歳差補正済みJ2000星表（$count恒星）；デフォルトはオフ。';
   }
 
   @override
-  String get chartStarsPreset => 'Star Catalog Preset';
+  String get chartStarsPreset => '星表プリセット';
 
   @override
-  String get chartStarsAll => 'All Stars';
+  String get chartStarsAll => 'すべての恒星';
 
   @override
-  String get chartStarsConjunctionOrb => 'Conjunction Orb';
+  String get chartStarsConjunctionOrb => '合のオーブ';
 
   @override
   String chartConjunctionsOnly(String deg) {
-    return 'Conjunctions Only (≤ $deg°)';
+    return '合のみ（≤ $deg°）';
   }
 
   @override
-  String get chartStarsPinnedHint =>
-      'Pinned stars remain visible even without a tight contact.';
+  String get chartStarsPinnedHint => 'ピン留めした恒星は、タイトなコンタクトがなくても表示されます。';
 
   @override
-  String get chartStarsFilterHint =>
-      'Filter stars, Bayer designation, nature...';
+  String get chartStarsFilterHint => '恒星、バイエル符号、性質でフィルタ…';
 
   @override
   String chartStarsNoneWithinOrb(String deg) {
-    return 'No fixed stars within $deg° of planets or angles. Turn off Conjunctions Only or widen orb to browse all stars.';
+    return '惑星または角点から$deg°以内に固定恒星はありません。「合のみ」をオフにするか、オーブを広げてすべての恒星を閲覧してください。';
   }
 
   @override
-  String get chartStarsNoMatch => 'No fixed stars match the current search.';
+  String get chartStarsNoMatch => '現在の検索に一致する固定恒星はありません。';
 
   @override
-  String get chartRoyalStarPrefix => 'Royal Star • ';
+  String get chartRoyalStarPrefix => 'ロイヤルスター • ';
 
   @override
   String chartMag(String value) {
-    return 'Mag $value';
+    return '等級 $value';
   }
 
   @override
-  String get chartNoAspectsWithinOrb => 'No major aspects within orb.';
+  String get chartNoAspectsWithinOrb => 'オーブ内に主要アスペクトはありません。';
 
   @override
-  String get chartApplying => 'Applying';
+  String get chartApplying => 'アプライング';
 
   @override
-  String get chartSeparating => 'Separating';
+  String get chartSeparating => 'セパレーティング';
 
   @override
   String chartAspectInfoTooltip(String aspect) {
-    return '$aspect angle geometry & astronomy info';
+    return '$aspect 角度の幾何学・天文学情報';
   }
 
   @override
-  String get chartAspectCertain => 'CERTAIN';
+  String get chartAspectCertain => '確実';
 
   @override
   String chartAspectTimeDependent(int percent) {
-    return 'TIME-DEP $percent%';
+    return '時間依存 $percent%';
   }
 
   @override
@@ -9838,92 +9674,89 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chartSeparatingShort => 'SEP';
 
   @override
-  String get chartNoMidpoints => 'No midpoints available.';
+  String get chartNoMidpoints => '中点はありません。';
 
   @override
   String chartMidpointSemantic(String pair, int deg, int min, String sign) {
-    return '$pair midpoint at $deg degrees $min minutes $sign';
+    return '$pair 中点 $deg度$min分 $sign';
   }
 
   @override
-  String get chartAsteroidsShowOnWheel => 'Show Asteroids on Wheel';
+  String get chartAsteroidsShowOnWheel => 'ホイールに小惑星を表示';
 
   @override
   String chartAsteroidsFullCatalog(int count) {
-    return 'Every known minor planet: $count from the Minor Planet Center, with JPL fits for the largest 300.';
+    return '既知のすべての小惑星：小惑星センターから$count個、最大300個にはJPLフィット適用。';
   }
 
   @override
   String get chartAsteroids300Catalog =>
-      'NASA/JPL NAIF 300-Asteroid Ephemeris (300 bodies). Get the full catalogue in Chart Defaults.';
+      'NASA/JPL NAIF 300小惑星星表（300天体）。完全な星表はチャートデフォルトで入手できます。';
 
   @override
-  String get chartAsteroidsTier => 'Asteroid Catalog Tier';
+  String get chartAsteroidsTier => '小惑星星表の階層';
 
   @override
-  String get chartAsteroidsAll300 => 'All 300';
+  String get chartAsteroidsAll300 => 'すべて300個';
 
   @override
   String chartAsteroidsAspectOrb(String deg) {
-    return 'Aspect Orb ($deg°)';
+    return 'アスペクトオーブ（$deg°）';
   }
 
   @override
   String chartAsteroidsSearchAll(int count) {
-    return 'Search $count minor planets by name, number or designation…';
+    return '名前、番号、または符号で$count個の小惑星を検索…';
   }
 
   @override
-  String get chartAsteroidsFilterHint =>
-      'Filter by name, MPC number, or orbit class...';
+  String get chartAsteroidsFilterHint => '名前、MPC番号、または軌道クラスでフィルタ…';
 
   @override
-  String get chartAsteroidsAddFromCatalogue => 'Add from the catalogue';
+  String get chartAsteroidsAddFromCatalogue => '星表から追加';
 
   @override
   String chartAsteroidsNoneWithinOrb(String deg) {
-    return 'No asteroid conjunctions within $deg°. Turn off Conjunctions Only or widen orb to browse.';
+    return '$deg°以内に小惑星の合はありません。「合のみ」をオフにするか、オーブを広げて閲覧してください。';
   }
 
   @override
-  String get chartAsteroidsEnableHint =>
-      'Enable asteroids or widen catalog tier to inspect positions.';
+  String get chartAsteroidsEnableHint => '小惑星を有効にするか、星表の階層を広げて位置を確認してください。';
 
   @override
-  String get chartAsteroid => 'Asteroid';
+  String get chartAsteroid => '小惑星';
 
   @override
-  String get shellSearchCasesHint => 'Search cases by name, city, or date...';
+  String get shellSearchCasesHint => '名前、都市、または日付で検索...';
 
   @override
   String shellFilterAll(int count) {
-    return 'All ($count)';
+    return 'すべて ($count)';
   }
 
   @override
   String shellFilterNatal(int count) {
-    return 'Natal ($count)';
+    return 'ネイタル ($count)';
   }
 
   @override
   String shellFilterEvent(int count) {
-    return 'Event ($count)';
+    return 'イベント ($count)';
   }
 
   @override
-  String get shellClientBadge => 'CLIENT';
+  String get shellClientBadge => 'クライアント';
 
   @override
-  String get shellLockedCaseHint =>
-      'Encrypted & Locked Case • Tap to unlock inside workspace';
+  String get shellLockedCaseHint => '暗号化・ロック済みのケース • ワークスペース内でタップしてロック解除';
 
   @override
   String shellChartCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count charts',
-      one: '$count chart',
+      other: '$count チャート',
+      one: '$count チャート',
     );
     return '$_temp0';
   }
@@ -9933,8 +9766,8 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count notes',
-      one: '$count note',
+      other: '$count ノート',
+      one: '$count ノート',
     );
     return '$_temp0';
   }
@@ -9946,134 +9779,131 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String shellMediaCount(int count) {
-    return '$count media';
+    return '$count メディア';
   }
 
   @override
-  String get shellOpenPrimaryChart => 'Open Primary Chart Wheel';
+  String get shellOpenPrimaryChart => 'プライマリチャートホイールを開く';
 
   @override
-  String get shellOpenCaseWorkspace => 'Open Case Workspace';
+  String get shellOpenCaseWorkspace => 'ケースワークスペースを開く';
 
   @override
-  String get shellOpenInBrowserTab => 'Open in Browser Tab';
+  String get shellOpenInBrowserTab => 'ブラウザタブで開く';
 
   @override
-  String get shellOpenInNewWindow => 'Open in New Window';
+  String get shellOpenInNewWindow => '新しいウィンドウで開く';
 
   @override
-  String get shellAddChartToCase => 'Add Chart to Case';
+  String get shellAddChartToCase => 'ケースにチャートを追加';
 
   @override
-  String get shellShareViaQr => 'Share via QR Code';
+  String get shellShareViaQr => 'QRコードでシェア';
 
   @override
-  String get shellEditLegacyEntry => 'Edit Legacy Entry';
+  String get shellEditLegacyEntry => 'レガシーエントリを編集';
 
   @override
   String toolDashaFailed(Object error) {
-    return 'Failed to compute Dashas: $error';
+    return 'ダーシャの計算に失敗しました: $error';
   }
 
   @override
   String toolDashaSubscribed(Object system) {
-    return 'Subscribed to $system Dasha transition alerts for this chart.';
+    return 'このチャートの $system ダーシャ遷移アラートを購読しました。';
   }
 
   @override
   String toolDashaSubscribeFailed(Object error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return 'ダーシャアラート購読を更新できませんでした: $error';
   }
 
   @override
   String toolDashaNakLine(Object nakshatra, Object pada, Object lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (パーダ $pada) • 主星: $lord';
   }
 
   @override
   String toolDashaTraversed(Object pct) {
-    return '$pct% trav.';
+    return '$pct% 経過';
   }
 
   @override
   String toolDashaBirthBalance(Object balance) {
-    return 'Birth Balance: $balance';
+    return '出生時バランス: $balance';
   }
 
   @override
   String toolDashaActive(Object summary) {
-    return 'ACTIVE DASHA: $summary';
+    return 'アクティブダーシャ: $summary';
   }
 
   @override
   String toolDashaNextAd(Object lord) {
-    return 'Next AD -> $lord';
+    return '次AD -> $lord';
   }
 
   @override
   String toolDashaNextMd(Object lord) {
-    return 'Next MD -> $lord';
+    return '次MD -> $lord';
   }
 
   @override
   String toolDashaDrillHint(Object level) {
-    return 'TAP ANY PERIOD TO DRILL DOWN TO L$level (PRANADASHA)';
+    return '任意の期間をタップして L$level (プラナダーシャ) まで掘り下げる';
   }
 
   @override
-  String get toolDashaBalanceBadge => 'BALANCE';
+  String get toolDashaBalanceBadge => 'バランス';
 
   @override
-  String get toolDashaActiveBadge => 'ACTIVE';
+  String get toolDashaActiveBadge => 'アクティブ';
 
   @override
   String get toolDashaCouldNotComputeDashaPeriodsForThisChart =>
-      'Could not compute Dasha periods for this chart.';
+      'このチャートのダーシャ期間を計算できませんでした。';
 
   @override
   String get toolDashaParabolaCoreEngineUnavailableInThisEnvironme =>
-      'PARABOLA core engine unavailable in this environment.';
+      'この環境では PARABOLA コアエンジンを利用できません。';
 
   @override
   String get toolDashaUnsubscribedFromDashaAlertsForThisChart =>
-      'Unsubscribed from Dasha alerts for this chart.';
+      'このチャートのダーシャアラートを購読解除しました。';
 
   @override
-  String get toolDashaJumpToActiveDashaNow => 'Jump to Active Dasha (Now)';
+  String get toolDashaJumpToActiveDashaNow => '現在のアクティブダーシャにジャンプ';
 
   @override
-  String get toolDashaDashaTransitionAlertsEnabled =>
-      'Dasha Transition Alerts Enabled';
+  String get toolDashaDashaTransitionAlertsEnabled => 'ダーシャ遷移アラートを有効化しました';
 
   @override
-  String get toolDashaSubscribeToDashaTransitionAlerts =>
-      'Subscribe to Dasha Transition Alerts';
+  String get toolDashaSubscribeToDashaTransitionAlerts => 'ダーシャ遷移アラートを購読';
 
   @override
-  String get toolDashaExportDashaTimeline => 'Export Dasha Timeline';
+  String get toolDashaExportDashaTimeline => 'ダーシャタイムラインをエクスポート';
 
   @override
-  String get toolDashaVimshottari120y => 'Vimshottari (120y)';
+  String get toolDashaVimshottari120y => 'ヴィンショッタリー (120年)';
 
   @override
-  String get toolDashaYogini36y => 'Yogini (36y)';
+  String get toolDashaYogini36y => 'ヨギニ (36年)';
 
   @override
-  String get toolDashaMoon => 'Moon';
+  String get toolDashaMoon => '月';
 
   @override
-  String get toolDashaYearLengthBasis => 'Year Length Basis';
+  String get toolDashaYearLengthBasis => '年長基準';
 
   @override
-  String get toolDashaBphsGuide => 'BPHS Guide';
+  String get toolDashaBphsGuide => 'BPHSガイド';
 
   @override
-  String get toolDashaLahiriSiderealAutoApplied =>
-      'Lahiri Sidereal Auto-Applied';
+  String get toolDashaLahiriSiderealAutoApplied => 'ラヒリ恒星図自動適用';
 
   @override
   String get toolDashaVimshottariYoginiDashasAlwaysRequireSidereal =>
-      'Vimshottari/Yogini Dashas always require sidereal Nakshatras; Lahiri (SE_SIDM_LAHIRI=1) is automatically applied on tropical charts.';
+      'ヴィムショッタリ/ヨギニ・ダーシャは恒星ナクシャトラを常に必要とします。ラヒリ（SE_SIDM_LAHIRI=1）はトロピカルチャートに自動的に適用されます。';
 
   @override
   String get chartApplyingLetter => 'A';
@@ -10082,290 +9912,289 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chartSeparatingLetter => 'S';
 
   @override
-  String get chartZodiacSystemHeading => 'ZODIAC SYSTEM';
+  String get chartZodiacSystemHeading => '黄道体系';
 
   @override
   String chartFilterAyanamsas(int count) {
-    return 'Filter $count ayanamsas...';
+    return '$countのアヤナムシャをフィルタ...';
   }
 
   @override
-  String get chartTrackedBodies => 'TRACKED BODIES';
+  String get chartTrackedBodies => '追跡天体';
 
   @override
   String get chartTrackedBodiesHint =>
-      'Tap a category to show or hide it. Long-press it to show only that category, or long-press a body to sort it into your own.';
+      'カテゴリをタップして表示/非表示を切り替えます。長押しでそのカテゴリのみ表示、または天体を長押しして独自の順序に並べ替えます。';
 
   @override
-  String get chartFewerPoints => 'Fewer points';
+  String get chartFewerPoints => 'ポイントを減らす';
 
   @override
-  String get chartAdvancedPoints => 'Advanced points: angles, lots, asteroids…';
+  String get chartAdvancedPoints => '高度なポイント：角点、アラブ点、小惑星…';
 
   @override
   String get chartMidpointsHint =>
-      'Add only the midpoints you work with; each one then shows on the wheel, in aspects, ACG and everywhere this chart is used.';
+      '使用するミッドポイントのみ追加してください。それぞれがホイール、アスペクト、ACG、およびこのチャートが使用されるすべての場所に表示されます。';
 
   @override
-  String get chartAddMidpoint => 'Add midpoint';
+  String get chartAddMidpoint => 'ミッドポイントを追加';
 
   @override
   String chartConjunctionOrbValue(String deg) {
-    return 'Conjunction Orb: $deg°';
+    return '合のオーブ：$deg°';
   }
 
   @override
-  String get chartOverlayAntiscia => 'Antiscia (180° − λ)';
+  String get chartOverlayAntiscia => 'アンティスキア（180° − λ）';
 
   @override
-  String get chartOverlayContraAntiscia => 'Contra-Antiscia';
+  String get chartOverlayContraAntiscia => 'コントラ・アンティスキア';
 
   @override
-  String get chartOverlayBounds => 'Bounds Ring';
+  String get chartOverlayBounds => 'バウンズリング';
 
   @override
-  String get chartOverlaySpecialLagnas => 'Special Lagnas';
+  String get chartOverlaySpecialLagnas => '特別ラグナ';
 
   @override
-  String get chartOverlayArudha => 'Arudha Padas';
+  String get chartOverlayArudha => 'アルーダ・パダ';
 
   @override
-  String get chartOverlayAlmuten => 'Almuten Ring';
+  String get chartOverlayAlmuten => 'アルミュテンリング';
 
   @override
   String toolZrLotSpan(Object lot, Object years) {
-    return 'Lot of $lot (${years}y)';
+    return '$lotのロット（$years年）';
   }
 
   @override
   String toolZrSavedPage(Object title) {
-    return 'Saved ZR page \"$title\" to case.';
+    return 'ZRページ \"$title\" をケースに保存しました。';
   }
 
   @override
   String get toolZrComputeUnavailable =>
-      'Could not compute Zodiacal Releasing — houses/Ascendant or classical planets unavailable for this chart.';
+      'ゾディアカル・リリースを計算できませんでした。このチャートにはハウス/アセンダントまたは古典惑星が利用できません。';
 
   @override
   String toolZrComputeFailed(Object error) {
-    return 'Failed to compute Zodiacal Releasing: $error';
+    return 'ゾディアカル・リリースの計算に失敗しました：$error';
   }
 
   @override
   String toolZrSubperiodsFailed(Object error) {
-    return 'Failed to load subperiods: $error';
+    return 'サブピリオドの読み込みに失敗しました：$error';
   }
 
   @override
   String toolZrExpandFailed(Object error) {
-    return 'Could not expand active period: $error';
+    return 'アクティブな期間を展開できませんでした：$error';
   }
 
   @override
   String toolZrDrillHint(String lot, int level) {
-    return 'LOT OF $lot • TAP TO DRILL DOWN TO L$level';
+    return '$lotのロット • タップしてL$levelまで掘り下げる';
   }
 
   @override
   String toolZrRuledBy(Object ruler) {
-    return 'ruled by $ruler';
+    return '$ruler支配';
   }
 
   @override
   String get toolZrVaultStorageRequiresNativeCoreLibrary =>
-      'Vault storage requires native core library.';
+      'ボルトストレージにはネイティブコアライブラリが必要です。';
 
   @override
-  String get toolZrSaveZrInvestigationToCase => 'Save ZR Investigation to Case';
+  String get toolZrSaveZrInvestigationToCase => 'ZR調査をケースに保存';
 
   @override
-  String get toolZrTargetCaseChart => 'Target Case & Chart';
+  String get toolZrTargetCaseChart => 'ターゲットケース＆チャート';
 
   @override
-  String get toolZrCreateCaseFirst => 'Create Case First';
+  String get toolZrCreateCaseFirst => 'まずケースを作成';
 
   @override
-  String get toolZrBookmarkTitle => 'Bookmark Title';
+  String get toolZrBookmarkTitle => 'ブックマークタイトル';
 
   @override
-  String get toolZrResearchNotesOptional => 'Research Notes (Optional)';
+  String get toolZrResearchNotesOptional => 'リサーチノート（任意）';
 
   @override
-  String get toolZrSaveToCase => 'Save to Case';
+  String get toolZrSaveToCase => 'ケースに保存';
 
   @override
-  String get toolZrFailedToSaveZrPage => 'Failed to save ZR page.';
+  String get toolZrFailedToSaveZrPage => 'ZRページの保存に失敗しました。';
 
   @override
-  String get toolZrNoChartSelected => 'No chart selected.';
+  String get toolZrNoChartSelected => 'チャートが選択されていません。';
 
   @override
   String get toolZrCurrentDateIsOutsideThis100YearZrSpan =>
-      'Current date is outside this 100-year ZR span.';
+      '現在の日付はこの100年間のZR範囲外です。';
 
   @override
-  String get toolZrZodiacalReleasing => 'ZODIACAL RELEASING';
+  String get toolZrZodiacalReleasing => 'ゾディアカル・リリース';
 
   @override
-  String get toolZrExportZrReport => 'Export ZR Report';
+  String get toolZrExportZrReport => 'ZRレポートを書き出す';
 
   @override
-  String get toolZrNoPeriodsComputed => 'No periods computed.';
+  String get toolZrNoPeriodsComputed => '計算された期間はありません。';
 
   @override
-  String get toolZrActive => 'ACTIVE';
+  String get toolZrActive => 'アクティブ';
 
   @override
-  String get caseWsNativeUnavailable =>
-      'Parabola native library is unavailable.';
+  String get caseWsNativeUnavailable => 'Parabolaネイティブライブラリが利用できません。';
 
   @override
   String caseWsLoadFailed(String caseId) {
-    return 'Could not load case \"$caseId\".';
+    return 'ケース「$caseId」を読み込めませんでした。';
   }
 
   @override
-  String get caseWsMoveToBin => 'Move to Recovery Bin';
+  String get caseWsMoveToBin => '復元用ゴミ箱に移動';
 
   @override
   String caseWsMovedToBin(String label) {
-    return 'Moved \"$label\" to Recovery Bin.';
+    return '「$label」を復元用ゴミ箱に移動しました。';
   }
 
   @override
-  String get caseWsUndo => 'UNDO';
+  String get caseWsUndo => '元に戻す';
 
   @override
-  String get caseWsCaseTitleLabel => 'Case Title';
+  String get caseWsCaseTitleLabel => 'ケースタイトル';
 
   @override
-  String get caseWsCategoryLabel => 'Category';
+  String get caseWsCategoryLabel => 'カテゴリ';
 
   @override
-  String get caseWsTagsLabel => 'Tags (comma separated)';
+  String get caseWsTagsLabel => 'タグ（カンマ区切り）';
 
   @override
-  String get caseWsTagsHint => 'client, synastry, career';
+  String get caseWsTagsHint => 'クライアント, シナストリー, キャリア';
 
   @override
-  String get caseWsSummaryLabel => 'Summary / Research Question';
+  String get caseWsSummaryLabel => '概要 / リサーチクエスチョン';
 
   @override
-  String get caseWsAttachMediaTitle => 'Attach Case Media / Document';
+  String get caseWsAttachMediaTitle => 'ケースメディア / ドキュメントを添付';
 
   @override
-  String get caseWsChooseFiles => 'Choose Files from Device';
+  String get caseWsChooseFiles => 'デバイスからファイルを選択';
 
   @override
-  String get caseWsRemoveAttachment => 'Remove attachment';
+  String get caseWsRemoveAttachment => '添付ファイルを削除';
 
   @override
-  String get caseWsCaptionLabel => 'Caption / Description';
+  String get caseWsCaptionLabel => 'キャプション / 説明';
 
   @override
-  String get caseWsCaptionHint => 'e.g. Birth certificate scan';
+  String get caseWsCaptionHint => '例: 出生証明書のスキャン';
 
   @override
-  String get caseWsHideManualPath => 'Hide manual path';
+  String get caseWsHideManualPath => '手動パスを非表示';
 
   @override
-  String get caseWsShowManualPath => 'Or enter local file path manually';
+  String get caseWsShowManualPath => 'またはローカルファイルパスを手動で入力';
 
   @override
-  String get caseWsSourcePathLabel => 'Source File Path';
+  String get caseWsSourcePathLabel => 'ソースファイルパス';
 
   @override
-  String get caseWsSelectFileOrPath => 'Select a file or enter a path.';
+  String get caseWsSelectFileOrPath => 'ファイルを選択するかパスを入力してください。';
 
   @override
-  String get caseWsFileMissing => 'File does not exist on disk.';
+  String get caseWsFileMissing => 'ディスクにファイルが存在しません。';
 
   @override
-  String get caseWsAttach => 'Attach';
+  String get caseWsAttach => '添付';
 
   @override
-  String get caseWsOpenPlanetarium => 'Open in Planetarium';
+  String get caseWsOpenPlanetarium => 'プラネタリウムで開く';
 
   @override
-  String get caseWsOpenNewWindow => 'Open Case in New Window';
+  String get caseWsOpenNewWindow => '新しいウィンドウでケースを開く';
 
   @override
-  String get caseWsShareMenuTooltip => 'Share, Wallpaper & Lenses';
+  String get caseWsShareMenuTooltip => 'シェア、壁紙、レンズ';
 
   @override
-  String get caseWsMenuShareCase => 'Share Case (QR / Quick Share / AirDrop)';
+  String get caseWsMenuShareCase => 'ケースをシェア（QR / クイックシェア / AirDrop）';
 
   @override
-  String get caseWsMenuExportCase => 'Export Case / Send to Drive / LAN';
+  String get caseWsMenuExportCase => 'ケースを書き出し / ドライブに送信 / LAN';
 
   @override
-  String get caseWsMenuImportQr => 'Import QR or .parabola Bundle';
+  String get caseWsMenuImportQr => 'QRまたは.parabolaバンドルをインポート';
 
   @override
-  String get caseWsMenuMassImport => 'Mass Import Rival Charts';
+  String get caseWsMenuMassImport => '競合チャートを一括インポート';
 
   @override
-  String get caseWsMenuMakePost => 'Make a Post (Media Studio)';
+  String get caseWsMenuMakePost => '投稿を作成（メディアスタジオ）';
 
   @override
-  String get caseWsMenuAlerts => 'Alerts for People in This Case';
+  String get caseWsMenuAlerts => 'このケースの人物に対するアラート';
 
   @override
-  String get caseWsMenuCast => 'Cast to Wide Display';
+  String get caseWsMenuCast => 'ワイドディスプレイにキャスト';
 
   @override
-  String get caseWsMenuWallpaper => 'Wallpaper & Glass';
+  String get caseWsMenuWallpaper => '壁紙とガラス';
 
   @override
-  String get caseWsMenuLenses => 'Tradition Lenses';
+  String get caseWsMenuLenses => '伝統レンズ';
 
   @override
-  String get caseWsMenuImportContact => 'Import Contact / .vcf Card';
+  String get caseWsMenuImportContact => '連絡先 / .vcfカードをインポート';
 
   @override
-  String get caseWsMenuUnlockCase => 'Unlock Encrypted Case';
+  String get caseWsMenuUnlockCase => '暗号化されたケースをロック解除';
 
   @override
-  String get caseWsMenuManageEncryption => 'Manage Case Encryption / Lock';
+  String get caseWsMenuManageEncryption => 'ケース暗号化 / ロックを管理';
 
   @override
-  String get caseWsMenuEncryptCase => 'Encrypt Case Alone';
+  String get caseWsMenuEncryptCase => 'ケース単体を暗号化';
 
   @override
-  String get caseWsEditDetailsTooltip => 'Edit Case Details';
+  String get caseWsEditDetailsTooltip => 'ケース詳細を編集';
 
   @override
-  String get caseWsAddChartButton => 'ADD CHART';
+  String get caseWsAddChartButton => 'チャート追加';
 
   @override
-  String get caseWsTabCompare => 'Compare';
+  String get caseWsTabCompare => '比較';
 
   @override
   String caseWsTabNotes(int count) {
-    return 'Notes & Docs ($count)';
+    return 'ノート & ドキュメント ($count)';
   }
 
   @override
   String caseWsTabZr(int count) {
-    return 'ZR Pages ($count)';
+    return 'ZR ページ ($count)';
   }
 
   @override
   String caseWsTabMedia(int count) {
-    return 'Media ($count)';
+    return 'メディア ($count)';
   }
 
   @override
-  String get caseWsTabFamily => 'Family Tree';
+  String get caseWsTabFamily => 'ファミリーツリー';
 
   @override
   String caseWsTabSheets(int count) {
-    return 'Sheets ($count)';
+    return 'シート ($count)';
   }
 
   @override
   String caseWsTabCalculations(int count) {
-    return 'Calculations ($count)';
+    return '計算 ($count)';
   }
 
   @override
@@ -10374,26 +10203,26 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get caseWsThisCase => 'This Case';
+  String get caseWsThisCase => 'このケース';
 
   @override
   String caseWsLockedTitle(String title) {
-    return '$title is Encrypted & Locked';
+    return '$title は暗号化され、ロックされています';
   }
 
   @override
   String get caseWsLockedSubtitle =>
-      'Authenticate with your device lock or item passphrase to decrypt charts, notes, ZR sessions, and media.';
+      'デバイスロックまたはアイテムパスフレーズで認証し、チャート、ノート、ZR セッション、メディアを復号化してください。';
 
   @override
-  String get caseWsNoCharts => 'This case does not have any charts yet.';
+  String get caseWsNoCharts => 'このケースにはまだチャートがありません。';
 
   @override
   String get caseWsNoChartsHint =>
-      'Add a natal chart, partner chart, event, or year-only profile.';
+      'ネイタルチャート、パートナーチャート、イベント、または年齢のみのプロファイルを追加してください。';
 
   @override
-  String get caseWsAddFirstChart => 'Add First Chart';
+  String get caseWsAddFirstChart => '最初のチャートを追加';
 
   @override
   String caseWsChartCount(int count) {
@@ -10402,1424 +10231,1387 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String caseWsMoveSelected(int count) {
-    return 'Move ($count)';
+    return '移動 ($count)';
   }
 
   @override
-  String get caseWsBulkSort => 'Bulk Sort';
+  String get caseWsBulkSort => '一括ソート';
 
   @override
   String get caseWsEncryptedChartSubtitle =>
-      'Encrypted chart — unlock to view chart wheel or details.';
+      '暗号化されたチャート — チャートホイールまたは詳細を表示するにはロックを解除してください。';
 
   @override
-  String get caseWsPrimaryChart => 'Primary Chart';
+  String get caseWsPrimaryChart => 'プライマリチャート';
 
   @override
-  String get caseWsSetPrimaryChart => 'Set as Primary Chart';
+  String get caseWsSetPrimaryChart => 'プライマリチャートに設定';
 
   @override
   String get caseWsHouseless => 'HOUSELESS';
 
   @override
   String caseWsDateLine(String date, String precision) {
-    return 'Date: $date ($precision)';
+    return '日付: $date ($precision)';
   }
 
   @override
   String caseWsTimeLine(String time) {
-    return 'Time: $time';
+    return '時刻: $time';
   }
 
   @override
   String caseWsLocationLine(String place) {
-    return 'Location: $place';
+    return '場所: $place';
   }
 
   @override
-  String get caseWsCoordinates => 'Coordinates';
+  String get caseWsCoordinates => '座標';
 
   @override
-  String get caseWsLocationUnknown => 'Location: Unknown';
+  String get caseWsLocationUnknown => '場所: 不明';
 
   @override
-  String get caseWsActionChartWheel => 'Chart Wheel';
+  String get caseWsActionChartWheel => 'チャートホイール';
 
   @override
-  String get caseWsActionInTab => 'In Tab';
+  String get caseWsActionInTab => 'タブ内';
 
   @override
-  String get caseWsActionYearEphemeris => 'Year Ephemeris';
+  String get caseWsActionYearEphemeris => '年表';
 
   @override
-  String get caseWsActionSky => 'Sky';
+  String get caseWsActionSky => '空';
 
   @override
-  String get caseWsActionPatternSearch => 'Pattern Search & Returns';
+  String get caseWsActionPatternSearch => 'パターン検索 & リターン';
 
   @override
-  String get caseWsActionMove => 'Move / New Case';
+  String get caseWsActionMove => '移動 / 新規ケース';
 
   @override
-  String get caseWsClientAlertsOn => 'Client • Alerts ON';
+  String get caseWsClientAlertsOn => 'クライアント • アラート ON';
 
   @override
-  String get caseWsClient => 'Client';
+  String get caseWsClient => 'クライアント';
 
   @override
-  String get caseWsAlertsOn => 'Alerts ON';
+  String get caseWsAlertsOn => 'アラート ON';
 
   @override
-  String get caseWsDesignationAlerts => 'Designation & Alerts';
+  String get caseWsDesignationAlerts => '指定 & アラート';
 
   @override
-  String get caseWsContact => 'Contact';
+  String get caseWsContact => '連絡先';
 
   @override
-  String get caseWsAddContact => 'Add Contact';
+  String get caseWsAddContact => '連絡先を追加';
 
   @override
-  String get caseWsLockDecrypt => 'Lock / Decrypt';
+  String get caseWsLockDecrypt => 'ロック / 復号';
 
   @override
-  String get caseWsEncrypt => 'Encrypt';
+  String get caseWsEncrypt => '暗号化';
 
   @override
-  String get caseWsDeleteChartTooltip => 'Delete Chart';
+  String get caseWsDeleteChartTooltip => 'チャートを削除';
 
   @override
   String caseWsDeleteChartTitle(String label) {
-    return 'Move chart \"$label\" to Recovery Bin?';
+    return 'チャート「$label」を復元ボックスに移動しますか？';
   }
 
   @override
   String get caseWsDeleteChartMessage =>
-      'You can restore this chart or any of its earlier revisions from the Recovery Bin.';
+      'このチャート、またはその以前のバージョンは、復元ボックスから復元できます。';
 
   @override
-  String get caseWsCompareNeedsChart =>
-      'Add at least one chart to run Bi-Wheel comparison.';
+  String get caseWsCompareNeedsChart => 'バイホイール比較を実行するには、チャートを1つ以上追加してください。';
 
   @override
-  String get caseWsCurrentSkyLive => 'Current Sky (Live Transits)';
+  String get caseWsCurrentSkyLive => '現在の空（ライブ・トランジット）';
 
   @override
-  String get caseWsMultiWheelHeading =>
-      'MULTI-WHEEL RINGS (CONCENTRIC + LIVE TRANSIT SCRUB)';
+  String get caseWsMultiWheelHeading => 'マルチホイールリング（同心 + ライブ・トランジットスクラブ）';
 
   @override
-  String get caseWsInnerWheel => 'Inner Wheel (A)';
+  String get caseWsInnerWheel => '内側ホイール（A）';
 
   @override
-  String get caseWsOuterWheel => 'Outer Wheel (B)';
+  String get caseWsOuterWheel => '外側ホイール（B）';
 
   @override
-  String get caseWsComparing => 'Comparing...';
+  String get caseWsComparing => '比較中...';
 
   @override
   String caseWsInnerLegend(String label) {
-    return 'Inner: $label';
+    return '内側：$label';
   }
 
   @override
   String caseWsRingLegend(String label) {
-    return 'Ring: $label';
+    return 'リング：$label';
   }
 
   @override
   String caseWsOuterTransitLegend(String moment) {
-    return 'Outer Transit: $moment';
+    return '外側トランジット：$moment';
   }
 
   @override
-  String get caseWsSpanHorizon => '±5Y Horizon';
+  String get caseWsSpanHorizon => '±5年ホライゾン';
 
   @override
-  String get caseWsSpanCycleMap => 'Cycle Map 120Y';
+  String get caseWsSpanCycleMap => 'サイクルマップ 120年';
 
   @override
   String caseWsSpanCycleMapYears(int years) {
-    return 'Cycle Map ${years}Y';
+    return 'サイクルマップ $years年';
   }
 
   @override
-  String get caseWsSpanFull => 'Full Ephem';
+  String get caseWsSpanFull => '全天体暦';
 
   @override
   String caseWsCrossAspects(int count) {
-    return 'CROSS-ASPECTS ($count)';
+    return 'クロスアスペクト（$count）';
   }
 
   @override
-  String get caseWsNoCrossAspects => 'No exact cross-aspects within orb.';
+  String get caseWsNoCrossAspects => 'オーブ内に正確なクロスアスペクトはありません。';
 
   @override
-  String get caseWsCertain => 'CERTAIN';
+  String get caseWsCertain => '確定';
 
   @override
-  String get caseWsTimeDependent => 'TIME-DEP';
+  String get caseWsTimeDependent => '時間依存';
 
   @override
-  String get caseWsOuterInInner => 'OUTER (B) PLANETS IN INNER (A) HOUSES';
+  String get caseWsOuterInInner => '外側（B）惑星が内側（A）ハウスに位置';
 
   @override
-  String get caseWsInnerInOuter => 'INNER (A) PLANETS IN OUTER (B) HOUSES';
+  String get caseWsInnerInOuter => '内側（A）惑星が外側（B）ハウスに位置';
 
   @override
-  String get caseWsCycleMapTitle => 'Orbital Cycle Map';
+  String get caseWsCycleMapTitle => '軌道サイクルマップ';
 
   @override
   String get caseWsCycleMapBody =>
-      'Plots slow planetary orbital returns across a selectable window from the primary chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      'メインチャートから選択可能な期間にわたる、遷移の遅い惑星の軌道回帰をプロットします。これは純粋に幾何学的なサイクルマップであり、寿命推定やカウントダウンではありません。いつでも中心の±5年ホライゾンに戻ることができます。';
 
   @override
-  String get caseWsOpenCycleMap => 'Open Cycle Map';
+  String get caseWsOpenCycleMap => 'サイクルマップを開く';
 
   @override
-  String get caseWsNotesLockedTitle => 'Case Notes are Locked';
+  String get caseWsNotesLockedTitle => 'ケースノートはロックされています';
 
   @override
-  String get caseWsNotesLockedSubtitle =>
-      'Unlock this encrypted case to read or add notes.';
+  String get caseWsNotesLockedSubtitle => 'この暗号化されたケースをアンロックして、ノートを読み書きしてください。';
 
   @override
-  String get caseWsNotesHeading => 'INVESTIGATION NOTES & SYNTHESIS';
+  String get caseWsNotesHeading => '捜査ノートと統合';
 
   @override
-  String get caseWsNewDocument => 'New Document';
+  String get caseWsNewDocument => '新規ドキュメント';
 
   @override
-  String get caseWsJournalEntry => 'Journal Entry';
+  String get caseWsJournalEntry => 'ジャーナルエントリ';
 
   @override
-  String get caseWsNoNotes => 'No notes saved in this case yet.';
+  String get caseWsNoNotes => 'このケースにはまだ保存されたノートはありません。';
 
   @override
   String caseWsEncryptedNote(String title) {
-    return '$title (Encrypted Note)';
+    return '$title（暗号化ノート）';
   }
 
   @override
-  String get caseWsEncryptNote => 'Encrypt Note Alone';
+  String get caseWsEncryptNote => 'ノートのみ暗号化';
 
   @override
-  String get caseWsManageNoteEncryption => 'Manage Note Encryption / Lock';
+  String get caseWsManageNoteEncryption => 'ノート暗号化 / ロックの管理';
 
   @override
-  String get caseWsEditNote => 'Edit Note';
+  String get caseWsEditNote => 'ノートを編集';
 
   @override
-  String get caseWsDeleteNote => 'Delete Note';
+  String get caseWsDeleteNote => 'ノートを削除';
 
   @override
   String caseWsDeleteNoteTitle(String title) {
-    return 'Move note \"$title\" to Recovery Bin?';
+    return 'ノート「$title」を復元ボックスに移動しますか？';
   }
 
   @override
-  String get caseWsDeleteNoteMessage =>
-      'The note will be kept safely in the Recovery Bin until you restore or purge it.';
+  String get caseWsDeleteNoteMessage => 'ノートは、復元または完全削除するまで、復元ボックスに安全に保管されます。';
 
   @override
-  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
+  String get caseWsZrLockedTitle => '保存済みZRセッションはロックされています';
 
   @override
   String get caseWsZrLockedSubtitle =>
-      'Unlock this encrypted case to view Zodiacal Releasing studies.';
+      '暗号化されたケースを解除して、黄道放出（Zodiacal Releasing）の研究を閲覧してください。';
 
   @override
   String get caseWsNoZr =>
-      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
+      'ブックマークされた黄道放出ページはまだありません。\n任意のチャートのZRタイムラインを開き、「ケースに保存」をタップしてください。';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (Encrypted ZR Study)';
+    return '$title（暗号化ZR研究）';
   }
 
   @override
-  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
+  String get caseWsEncryptZr => 'ZR研究のみを暗号化';
 
   @override
-  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
+  String get caseWsManageZrEncryption => 'ZR暗号化／ロックの管理';
 
   @override
-  String get caseWsDeleteZr => 'Delete ZR Page';
+  String get caseWsDeleteZr => 'ZRページを削除';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return 'Move ZR page \"$title\" to Recovery Bin?';
+    return 'ZRページ「$title」を復元フォルダに移動しますか？';
   }
 
   @override
-  String get caseWsDeleteZrMessage =>
-      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
+  String get caseWsDeleteZrMessage => '保存済みの黄道放出研究は、いつでも復元フォルダから復元できます。';
 
   @override
   String caseWsNoViewer(String filename) {
-    return 'No viewer found for \"$filename\" — try Share to send to another app.';
+    return '「$filename」のビューアが見つかりません。シェア機能で別のアプリに送信してみてください。';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'Case Media is Locked';
+  String get caseWsMediaLockedTitle => 'ケースメディアはロックされています';
 
   @override
   String get caseWsMediaLockedSubtitle =>
-      'Unlock this encrypted case to view encrypted attachments.';
+      '暗号化されたケースを解除して、暗号化された添付ファイルを閲覧してください。';
 
   @override
-  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
+  String get caseWsMediaHeading => 'ケース証拠、ドキュメント、画像';
 
   @override
-  String get caseWsAttachFile => 'Attach File';
+  String get caseWsAttachFile => 'ファイルを添付';
 
   @override
-  String get caseWsNoMedia => 'No media files attached to this case yet.';
+  String get caseWsNoMedia => 'このケースにはまだメディアファイルが添付されていません。';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (Encrypted Media)';
+    return '$filename（暗号化メディア）';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • Encrypted';
+  String get caseWsEncryptedSuffix => ' • 暗号化済み';
 
   @override
-  String get caseWsShare => 'Share';
+  String get caseWsShare => 'シェア';
 
   @override
-  String get caseWsEncryptMedia => 'Encrypt Media Alone';
+  String get caseWsEncryptMedia => 'メディアのみを暗号化';
 
   @override
-  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
+  String get caseWsManageMediaEncryption => 'メディア暗号化／ロックの管理';
 
   @override
-  String get caseWsShareFile => 'Share File';
+  String get caseWsShareFile => 'ファイルをシェア';
 
   @override
-  String get caseWsRemoveMedia => 'Remove Media';
+  String get caseWsRemoveMedia => 'メディアを削除';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return 'Move media \"$filename\" to Recovery Bin?';
+    return 'メディア「$filename」を復元フォルダに移動しますか？';
   }
 
   @override
   String get caseWsDeleteMediaMessage =>
-      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
+      '添付ファイルとそのキャプションメタデータは、復元フォルダから復元可能なまま残ります。';
 
   @override
-  String get caseWsUnlock => 'Unlock';
+  String get caseWsUnlock => '解除';
 
   @override
-  String get caseWsUnlockItem => 'Unlock Item';
+  String get caseWsUnlockItem => 'アイテムを解除';
 
   @override
-  String get caseWsNoKeyringKey =>
-      'No legacy Linux Keyring key found for this item.';
+  String get caseWsNoKeyringKey => 'このアイテム用の従来のLinuxキーリングキーが見つかりません。';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return '解除に失敗しました: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return 'Unlock $label';
+    return '$labelを解除';
   }
 
   @override
-  String get caseWsItemPassphrase => 'Item Passphrase';
+  String get caseWsItemPassphrase => 'アイテムパスフレーズ';
 
   @override
   String caseWsUnlockReason(String label) {
-    return 'Unlock \"$label\"';
+    return '$labelを解除';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return 'Protect \"$label\" with your device lock';
+    return '$labelをデバイスロックで保護';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'Encryption failed: $error';
+    return '暗号化に失敗しました: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'Security: $label';
+    return 'セキュリティ: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'This $scope is encrypted and currently unlocked in memory.';
+    return 'この$scopeは暗号化され、現在メモリ上で解除されています。';
   }
 
   @override
-  String get caseWsLockNow => 'Lock Now';
+  String get caseWsLockNow => '今すぐロック';
 
   @override
-  String get caseWsRemoveEncryption => 'Remove Encryption';
+  String get caseWsRemoveEncryption => '暗号化を解除';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'Could not remove encryption: $error';
+    return '暗号化を解除できませんでした: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
+  String get caseWsClientAlertsOptIn => 'クライアントチェックインアラートにオプトイン';
 
   @override
-  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
+  String get caseWsChartAlertsOptIn => 'このチャートのプロアクティブアラートを有効化';
 
   @override
-  String get caseWsAlertsDescription =>
-      'Sends upcoming lunations, transits & lifecycle returns.';
+  String get caseWsAlertsDescription => '近い合朔・満月、トランジット、ライフサイクルリターンを通知';
 
   @override
-  String get caseWsImportOsContact => 'Import OS Contact';
+  String get caseWsImportOsContact => 'OS連絡先をインポート';
 
   @override
-  String get caseWsContactExported => 'Exported contact to device Contacts.';
+  String get caseWsContactExported => '連絡先をデバイスの連絡先にエクスポートしました';
 
   @override
-  String get caseWsContactExportFailed => 'Could not export contact to device.';
+  String get caseWsContactExportFailed => 'デバイスへの連絡先のエクスポートに失敗しました';
 
   @override
-  String get caseWsExportToContacts => 'Export to Contacts';
+  String get caseWsExportToContacts => '連絡先にエクスポート';
 
   @override
-  String get caseWsExportVcf => 'Export .vcf';
+  String get caseWsExportVcf => '.vcfをエクスポート';
 
   @override
-  String get caseWsSaveContact => 'Save Contact';
+  String get caseWsSaveContact => '連絡先を保存';
 
   @override
-  String get caseWsCalcLockedTitle => 'Case Calculations are Locked';
+  String get caseWsCalcLockedTitle => 'ケース計算はロックされています';
 
   @override
   String get caseWsCalcLockedSubtitle =>
-      'Unlock this encrypted Case to inspect `.pcalc.json` calculation artifacts.';
+      'この暗号化されたケースをアンロックして、`.pcalc.json`計算アーティファクトを確認';
 
   @override
   String caseWsCalcHeading(int count) {
-    return 'SAVED `.pcalc.json` SCRIPT CALCULATIONS ($count)';
+    return '保存済み `.pcalc.json` スクリプト計算 ($count)';
   }
 
   @override
-  String get caseWsNewCalculation => 'New Calculation';
+  String get caseWsNewCalculation => '新規計算';
 
   @override
   String get caseWsNoCalcsPowerGlove =>
-      'No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.';
+      'このケースに `.pcalc.json` 計算はまだありません。PowerGlove Studioでクエリを実行して結果を添付';
 
   @override
-  String get caseWsNoCalcs => 'No saved calculations in this Case.';
+  String get caseWsNoCalcs => 'このケースに保存された計算はありません';
 
   @override
-  String get caseWsCalcLocked => 'Encrypted `.pcalc.json` item is locked.';
+  String get caseWsCalcLocked => '暗号化された `.pcalc.json` アイテムはロックされています';
 
   @override
-  String get caseWsEncryptCalc => 'Encrypt Calculation';
+  String get caseWsEncryptCalc => '計算を暗号化';
 
   @override
-  String get caseWsManageEncryption => 'Manage Encryption';
+  String get caseWsManageEncryption => '暗号化を管理';
 
   @override
-  String get caseWsExportCalc => 'Export / Send Calculation';
+  String get caseWsExportCalc => '計算をエクスポート / 送信';
 
   @override
-  String get caseWsMoveCalcToBin => 'Move Calculation to Recovery Bin';
+  String get caseWsMoveCalcToBin => '計算を復元ゴミ箱に移動';
 
   @override
-  String get caseWsRerunPowerGlove => 'Re-run in PowerGlove Studio';
+  String get caseWsRerunPowerGlove => 'PowerGlove Studioで再実行';
 
   @override
-  String get setBkPackaging => 'Packaging & computing BLAKE3 digest...';
+  String get setBkPackaging => 'パッケージ化 & BLAKE3ダイジェストを計算中...';
 
   @override
-  String get setBkExportFailed => 'Manual backup export failed';
+  String get setBkExportFailed => '手動バックアップエクスポートに失敗';
 
   @override
-  String get setBkSaveArchive => 'Save Backup Archive';
+  String get setBkSaveArchive => 'バックアップアーカイブを保存';
 
   @override
-  String get setBkDestPath => 'Destination .parabola-backup File Path';
+  String get setBkDestPath => '保存先 .parabola-backup ファイルパス';
 
   @override
-  String get setBkSaveBackup => 'Save Backup';
+  String get setBkSaveBackup => 'バックアップを保存';
 
   @override
-  String get setBkPreparingShare => 'Preparing shareable archive...';
+  String get setBkPreparingShare => '共有可能なアーカイブを準備中...';
 
   @override
-  String get setBkShareFailed => 'Share failed';
+  String get setBkShareFailed => '共有に失敗';
 
   @override
-  String get setBkSharedBackup => 'Shared Backup';
+  String get setBkSharedBackup => '共有バックアップ';
 
   @override
-  String get setBkShareTitle => 'Share PARABOLA Vault Backup';
+  String get setBkShareTitle => 'PARABOLA Vaultバックアップを共有';
 
   @override
-  String get setBkShareOpened => 'Opened OS share sheet for backup archive.';
+  String get setBkShareOpened => 'バックアップアーカイブのOS共有シートを開きました';
 
   @override
-  String get setBkOpenFile => 'Open Backup File';
+  String get setBkOpenFile => 'バックアップファイルを開く';
 
   @override
-  String get setBkArchivePath => 'Path to .parabola-backup archive';
+  String get setBkArchivePath => '.parabola-backupアーカイブへのパス';
 
   @override
-  String get setBkInspect => 'Inspect Backup';
+  String get setBkInspect => 'バックアップを検査';
 
   @override
-  String get setBkVerifying =>
-      'Verifying BLAKE3 checksum & archive structure...';
+  String get setBkVerifying => 'BLAKE3チェックサム & アーカイブ構造を検証中...';
 
   @override
-  String get setBkDecrypting => 'Decrypting and verifying encrypted backup...';
+  String get setBkDecrypting => '暗号化バックアップを復号 & 検証中...';
 
   @override
-  String get setBkVerified => 'Verified Vault Backup';
+  String get setBkVerified => 'Vaultバックアップを検証済み';
 
   @override
-  String get setBkStrategy => 'Restore Strategy';
+  String get setBkStrategy => '復元戦略';
 
   @override
-  String get setBkMerge => 'Merge (Safe)';
+  String get setBkMerge => 'マージ (安全)';
 
   @override
-  String get setBkReplace => 'Replace All (Snapshots First)';
+  String get setBkReplace => 'すべて置換 (スナップショット優先)';
 
   @override
-  String get setBkMergeSub =>
-      'Keeps your existing Cases & custom themes and merges non-colliding entries from the backup.';
+  String get setBkMergeSub => '既存のケースとカスタムテーマを保持し、バックアップから競合しないエントリをマージ';
 
   @override
   String get setBkReplaceSub =>
-      'Saves a local pre-restore safety snapshot first, then replaces your Vault with the backup contents.';
+      'まずローカルのプリ復元安全スナップショットを保存し、その後Vaultをバックアップ内容で置換';
 
   @override
-  String get setBkRestoreVault => 'Restore Vault';
+  String get setBkRestoreVault => 'Vaultを復元';
 
   @override
-  String get setBkCreatingSnapshot => 'Creating local Vault snapshot...';
+  String get setBkCreatingSnapshot => 'ローカルVaultスナップショットを作成中...';
 
   @override
-  String get setBkSnapshotFailed => 'Snapshot failed';
+  String get setBkSnapshotFailed => 'スナップショットに失敗しました';
 
   @override
-  String get setBkUploadingIcloud => 'Uploading Vault backup to iCloud...';
+  String get setBkUploadingIcloud => 'VaultバックアップをiCloudにアップロード中...';
 
   @override
-  String get setBkIcloudUnavailable => 'iCloud backup unavailable';
+  String get setBkIcloudUnavailable => 'iCloudバックアップを利用できません';
 
   @override
-  String get setBkBackedUpIcloud => 'Backed up Vault to Apple iCloud.';
+  String get setBkBackedUpIcloud => 'VaultをApple iCloudにバックアップしました。';
 
   @override
-  String get setBkSetDriveFolder => 'Set Google Drive Sync Folder';
+  String get setBkSetDriveFolder => 'Google Drive同期フォルダを設定';
 
   @override
-  String get setBkDriveFolderPath => 'Local Google Drive / Sync Directory Path';
+  String get setBkDriveFolderPath => 'ローカルGoogle Drive / 同期ディレクトリパス';
 
   @override
-  String get setBkLinkFolder => 'Link Folder';
+  String get setBkLinkFolder => 'フォルダをリンク';
 
   @override
-  String get setBkWritingFolder => 'Writing backup to Drive sync folder...';
+  String get setBkWritingFolder => 'Drive同期フォルダにバックアップを書き込み中...';
 
   @override
-  String get setBkFolderSyncFailed => 'Folder sync failed';
+  String get setBkFolderSyncFailed => 'フォルダ同期に失敗しました';
 
   @override
   String get setBkSavedSaf =>
-      'Saved backup to Android Storage Access Framework folder.';
+      'Android Storage Access Frameworkフォルダにバックアップを保存しました。';
 
   @override
   String get setBkEnterClientId =>
-      'Enter your Google OAuth 2.0 Client ID or use \"Paste OAuth Token\" / Sync Folder.';
+      'Google OAuth 2.0 Client IDを入力するか、「Paste OAuth Token」/ Sync Folderを使用してください。';
 
   @override
-  String get setBkWaitingGoogle =>
-      'Waiting for Google Drive browser authorization...';
+  String get setBkWaitingGoogle => 'Google Driveブラウザ認証を待っています...';
 
   @override
-  String get setBkGoogleSignInFailed => 'Google Drive sign-in failed';
+  String get setBkGoogleSignInFailed => 'Google Driveへのサインインに失敗しました';
 
   @override
-  String get setBkGoogleConnected =>
-      'Connected Google Drive via OAuth 2.0 PKCE.';
+  String get setBkGoogleConnected => 'OAuth 2.0 PKCEでGoogle Driveに接続しました。';
 
   @override
-  String get setBkPasteTokenTitle => 'Paste Google Drive OAuth Access Token';
+  String get setBkPasteTokenTitle => 'Google Drive OAuthアクセストークンを貼り付け';
 
   @override
-  String get setBkBearerToken => 'Bearer Access Token (ya29...)';
+  String get setBkBearerToken => 'Bearerアクセストークン (ya29...)';
 
   @override
-  String get setBkConnect => 'Connect';
+  String get setBkConnect => '接続';
 
   @override
-  String get setBkTokenConnected => 'Connected Google Drive session token.';
+  String get setBkTokenConnected => 'Google Driveセッショントークンに接続しました。';
 
   @override
-  String get setBkUploadingDrive => 'Uploading Vault backup to Google Drive...';
+  String get setBkUploadingDrive => 'VaultバックアップをGoogle Driveにアップロード中...';
 
   @override
-  String get setBkDriveUploadFailed => 'Google Drive upload failed';
+  String get setBkDriveUploadFailed => 'Google Driveへのアップロードに失敗しました';
 
   @override
   String get setBkInventory => 'PARABOLA VAULT INVENTORY';
 
   @override
-  String get setBkIncludes =>
-      'Includes cases, charts, themes, tradition lenses, wallpapers & custom Knowledgebase entries.';
+  String get setBkIncludes => 'ケース、チャート、テーマ、伝統レンズ、壁紙、カスタムナレッジベースエントリを含みます。';
 
   @override
-  String get setBkIncludeMedia => 'Include Case Media Attachments';
+  String get setBkIncludeMedia => 'ケースメディア添付ファイルを含める';
 
   @override
-  String get setBkIncludeMediaSub =>
-      'Turn off for fast chart/theme-only archives.';
+  String get setBkIncludeMediaSub => 'オフにするとチャート/テーマのみの高速アーカイブになります。';
 
   @override
-  String get setBkOfflineHeader => 'OFFLINE MANUAL FILE BACKUP';
+  String get setBkOfflineHeader => 'オフライン手動ファイルバックアップ';
 
   @override
   String get setBkOfflineIntro =>
-      'Export your entire Vault—Cases, charts, notes, ZR logs, custom themes, pattern watches, and optional media—to a single BLAKE3-verified .parabola-backup file with zero cloud account required.';
+      'ケース、チャート、ノート、ZRログ、カスタムテーマ、パターンウォッチ、オプションメディアを含むVault全体を、クラウドアカウント不要で、単一のBLAKE3検証済み.parabola-backupファイルにエクスポートします。';
 
   @override
-  String get setBkExportFile => 'Export Backup to File';
+  String get setBkExportFile => 'バックアップをファイルにエクスポート';
 
   @override
-  String get setBkRestoreFile => 'Restore from File';
+  String get setBkRestoreFile => 'ファイルから復元';
 
   @override
-  String get setBkQuickSnapshot => 'Quick Local Snapshot';
+  String get setBkQuickSnapshot => 'クイックローカルスナップショット';
 
   @override
-  String get setBkLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setBkLanTitle => 'LAN同期と無制限デバイスペアリング';
 
   @override
   String get setBkNoSnapshots =>
-      'No local snapshots yet. Tap \"Export Backup to File\" or \"Quick Local Snapshot\".';
+      'ローカルスナップショットはまだありません。「バックアップをファイルにエクスポート」または「クイックローカルスナップショット」をタップしてください。';
 
   @override
-  String get setBkRestore => 'Restore';
+  String get setBkRestore => '復元';
 
   @override
-  String get setBkShare => 'Share';
+  String get setBkShare => 'シェア';
 
   @override
-  String get setBkDeleteSnapshotTitle => 'Delete Local Snapshot?';
+  String get setBkDeleteSnapshotTitle => 'ローカルスナップショットを削除しますか？';
 
   @override
-  String get setBkDeletePermanently => 'Delete Permanently';
+  String get setBkDeletePermanently => '完全に削除';
 
   @override
-  String get setBkDelete => 'Delete';
+  String get setBkDelete => '削除';
 
   @override
   String get setBkIcloudHeader => 'APPLE ICLOUD DRIVE';
 
   @override
-  String get setBkAvailable => 'Available';
+  String get setBkAvailable => '利用可能';
 
   @override
-  String get setBkPickerFallback => 'Picker Fallback';
+  String get setBkPickerFallback => 'ピッカーのフォールバック';
 
   @override
-  String get setBkAppleOrFolder => 'Apple Devices / Sync Folder';
+  String get setBkAppleOrFolder => 'Appleデバイス / 同期フォルダ';
 
   @override
   String get setBkIcloudNoEntitlement =>
-      'On iOS/macOS without a provisioned iCloud entitlement, backing up opens the native Files / iCloud Drive Save sheet directly.';
+      'iOS/macOSでiCloudの権限がプロビジョニングされていない場合、バックアップはネイティブのファイル / iCloud Drive保存シートを直接開きます。';
 
   @override
   String get setBkIcloudNonApple =>
-      'On non-Apple OSes you can mirror backups to an exported .parabola-backup file or configure PARABOLA_ICLOUD_DIR, then restore seamlessly on iOS/macOS.';
+      '非Apple OSでは、エクスポートした.parabola-backupファイルにバックアップをミラーするか、PARABOLA_ICLOUD_DIRを設定し、iOS/macOSでシームレスに復元できます。';
 
   @override
-  String get setBkPreferIcloud => 'Prefer iCloud as Auto-Backup Destination';
+  String get setBkPreferIcloud => '自動バックアップの保存先をiCloudに優先';
 
   @override
-  String get setBkBackupIcloudNow => 'Back Up Vault to iCloud Now';
+  String get setBkBackupIcloudNow => 'ボルトをiCloudに今すぐバックアップ';
 
   @override
-  String get setBkNoIcloud => 'No iCloud backups listed yet.';
+  String get setBkNoIcloud => 'iCloudバックアップはまだ表示されていません。';
 
   @override
-  String get setBkDownloadRestore => 'Download & Restore';
+  String get setBkDownloadRestore => 'ダウンロードと復元';
 
   @override
-  String get setBkDeleteIcloud => 'Delete iCloud Archive';
+  String get setBkDeleteIcloud => 'iCloudアーカイブを削除';
 
   @override
-  String get setBkDeleteIcloudTitle => 'Delete iCloud Archive?';
+  String get setBkDeleteIcloudTitle => 'iCloudアーカイブを削除しますか？';
 
   @override
-  String get setBkSyncFolderHeader =>
-      'SYNC FOLDER (SAF / NEXTCLOUD / DRIVE — FOSS)';
+  String get setBkSyncFolderHeader => '同期フォルダ (SAF / Nextcloud / Drive — FOSS)';
 
   @override
   String get setBkSafSub =>
-      'Uses standard Android Storage Access Framework (F-Droid compliant). Select \"My Drive\" in Google Drive or any cloud provider folder.';
+      '標準のAndroidストレージアクセスフレームワークを使用 (F-Droid準拠)。Googleドライブで「マイドライブ」または任意のクラウドプロバイダフォルダを選択してください。';
 
   @override
   String get setBkDesktopFolderSub =>
-      'Works automatically with Google Drive for Desktop, Nextcloud, Syncthing, or any synced directory.';
+      'Googleドライブ for デスクトップ、Nextcloud、Syncthing、または任意の同期ディレクトリで自動的に動作します。';
 
   @override
-  String get setBkChooseFolder => 'Choose Drive / Sync Folder';
+  String get setBkChooseFolder => 'ドライブ / 同期フォルダを選択';
 
   @override
-  String get setBkSyncNow => 'Sync to Folder Now';
+  String get setBkSyncNow => 'フォルダに今すぐ同期';
 
   @override
-  String get setBkGdriveHeader => 'DIRECT GOOGLE DRIVE API (OAUTH 2.0 PKCE)';
+  String get setBkGdriveHeader => 'GoogleドライブAPI直接接続 (OAuth 2.0 PKCE)';
 
   @override
-  String get setBkConnected => 'Connected';
+  String get setBkConnected => '接続済み';
 
   @override
-  String get setBkDisconnected => 'Disconnected';
+  String get setBkDisconnected => '切断済み';
 
   @override
-  String get setBkClientId => 'Google OAuth 2.0 Client ID (Desktop / Loopback)';
+  String get setBkClientId => 'Google OAuth 2.0クライアントID (デスクトップ / ループバック)';
 
   @override
-  String get setBkAppData => 'Use Hidden App Data Folder (drive.appdata)';
+  String get setBkAppData => '隠しアプリデータフォルダを使用 (drive.appdata)';
 
   @override
   String get setBkAppDataSub =>
-      'Off = stores inside visible \"PARABOLA Backups\" Drive folder (drive.file).';
+      'オフ = 表示される「PARABOLAバックアップ」ドライブフォルダに保存 (drive.file)。';
 
   @override
-  String get setBkConnectDrive => 'Connect Google Drive';
+  String get setBkConnectDrive => 'Googleドライブに接続';
 
   @override
-  String get setBkPasteToken => 'Paste OAuth Token';
+  String get setBkPasteToken => 'OAuthトークンを貼り付け';
 
   @override
-  String get setBkUploadDrive => 'Upload Vault to Google Drive';
+  String get setBkUploadDrive => 'ボルトをGoogleドライブにアップロード';
 
   @override
-  String get setBkRefreshList => 'Refresh List';
+  String get setBkRefreshList => 'リストを更新';
 
   @override
-  String get setBkDisconnect => 'Disconnect';
+  String get setBkDisconnect => '切断';
 
   @override
-  String get setBkNoRemote => 'No remote backups found yet.';
+  String get setBkNoRemote => 'リモートバックアップはまだ見つかりません。';
 
   @override
-  String get setBkDeleteRemote => 'Delete Remote Backup';
+  String get setBkDeleteRemote => 'リモートバックアップを削除';
 
   @override
-  String get setBkDeleteRemoteTitle => 'Delete Remote Backup?';
+  String get setBkDeleteRemoteTitle => 'リモートバックアップを削除しますか？';
 
   @override
-  String get setBkKindCase => 'CASE';
+  String get setBkKindCase => 'ケース';
 
   @override
-  String get setBkKindChart => 'CHART';
+  String get setBkKindChart => 'チャート';
 
   @override
-  String get setBkKindRevision => 'REVISION';
+  String get setBkKindRevision => 'リビジョン';
 
   @override
-  String get setBkKindNote => 'NOTE';
+  String get setBkKindNote => 'ノート';
 
   @override
   String get setBkKindZr => 'ZR';
 
   @override
-  String get setBkKindMedia => 'MEDIA';
+  String get setBkKindMedia => 'メディア';
 
   @override
-  String get setBkPurgeFailed => 'Purge failed';
+  String get setBkPurgeFailed => 'パージに失敗しました';
 
   @override
-  String get setBkEmptyBinTitle => 'Empty Recovery Bin permanently?';
+  String get setBkEmptyBinTitle => '復元ボックスを完全に空にしますか？';
 
   @override
-  String get setBkEmptyPermanently => 'Empty Permanently';
+  String get setBkEmptyPermanently => '完全に削除';
 
   @override
-  String get setBkEmptyBinFailed => 'Empty Bin failed';
+  String get setBkEmptyBinFailed => 'ボックスの空に失敗しました';
 
   @override
-  String get setBkBinTitle => 'Vault Recovery Bin';
+  String get setBkBinTitle => 'ボルト復元ボックス';
 
   @override
-  String get setBkEmptyBin => 'Empty Bin';
+  String get setBkEmptyBin => 'ゴミ箱を空にする';
 
   @override
   String get setBkBinIntro =>
-      'Deleted cases, charts, notes, ZR pages, and media are moved here instead of being erased. Overwritten charts also keep up to 50 automatic prior revisions.';
+      '削除されたケース、チャート、ノート、ZRページ、メディアはここで保管され、完全に削除されません。上書きされたチャートは、最大50件の自動保存済み以前バージョンを保持します。';
 
   @override
-  String get setBkBinEmpty => 'Recovery Bin is Empty';
+  String get setBkBinEmpty => '復元ボックスは空です';
 
   @override
-  String get setBkBinEmptySub =>
-      'Deleted charts, notes, and pre-overwrite chart revisions will appear here automatically.';
+  String get setBkBinEmptySub => '削除されたチャート、ノート、上書き前のチャートバージョンがここに自動的に表示されます。';
 
   @override
-  String get setBkPriorRevision => 'Prior revision snapshot';
+  String get setBkPriorRevision => '以前のバージョンスナップショット';
 
   @override
-  String get setBkSoftDeleted => 'Soft-deleted';
+  String get setBkSoftDeleted => '論理削除済み';
 
   @override
-  String get setBkPurge => 'Purge';
+  String get setBkPurge => '完全削除';
 
   @override
-  String get setBkTitle => 'BACKUP & CLOUD SYNC';
+  String get setBkTitle => 'バックアップ＆クラウド同期';
 
   @override
-  String get setBkTabManual => 'Manual File';
+  String get setBkTabManual => '手動ファイル';
 
   @override
-  String get setBkTabSyncFolder => 'Sync Folder';
+  String get setBkTabSyncFolder => '同期フォルダ';
 
   @override
-  String get setBkRecoveryBin => 'Recovery Bin';
+  String get setBkRecoveryBin => '復元ボックス';
 
   @override
-  String get setBkPlatformLock => 'Platform Lock';
+  String get setBkPlatformLock => 'プラットフォームロック';
 
   @override
-  String get setBkUnencrypted => 'Unencrypted (Plaintext Vault)';
+  String get setBkUnencrypted => '未暗号化（平文ボルト）';
 
   @override
-  String get setBkCustomPassphrase =>
-      'Custom Passphrase (Argon2id + XChaCha20)';
+  String get setBkCustomPassphrase => 'カスタムパスフレーズ（Argon2id + XChaCha20）';
 
   @override
-  String get setBkSecurityHeader => 'VAULT ENCRYPTION & SECURITY';
+  String get setBkSecurityHeader => 'ボルト暗号化＆セキュリティ';
 
   @override
-  String get setBkUnlocked => 'UNLOCKED';
+  String get setBkUnlocked => 'ロック解除済み';
 
   @override
-  String get setBkLocked => 'LOCKED';
+  String get setBkLocked => 'ロック済み';
 
   @override
-  String get setBkOff => 'OFF';
+  String get setBkOff => 'オフ';
 
   @override
   String get setBkEncryptPassphraseOnly =>
-      'Encrypt the full Vault using a custom passphrase (Argon2id + XChaCha20-Poly1305), or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+      'カスタムパスフレーズ（Argon2id + XChaCha20-Poly1305）でボルト全体を暗号化するか、任意のワークスペース内の個別のケース、チャート、ノート、計算、ZRページ、メディアを暗号化します。';
 
   @override
-  String get setBkEnableEncryption => 'Enable Vault Encryption';
+  String get setBkEnableEncryption => 'ボルト暗号化を有効にする';
 
   @override
-  String get setBkLockNow => 'Lock Vault Now';
+  String get setBkLockNow => 'ボルトを今すぐロック';
 
   @override
-  String get setBkChangePassphrase => 'Change Passphrase / Mode';
+  String get setBkChangePassphrase => 'パスフレーズ／モードを変更';
 
   @override
-  String get setBkDisableEncryption => 'Disable Encryption';
+  String get setBkDisableEncryption => '暗号化を無効にする';
 
   @override
-  String get setBkLock => 'Lock';
+  String get setBkLock => 'ロック';
 
   @override
-  String get setBkUnlock => 'Unlock';
+  String get setBkUnlock => 'ロック解除';
 
   @override
-  String get setBkArchiveHeader =>
-      'ARCHIVE ENCRYPTION & SELECTIVE BACKUP SCOPE';
+  String get setBkArchiveHeader => 'アーカイブ暗号化＆選択的バックアップ範囲';
 
   @override
-  String get setBkEncryptBackups =>
-      'Encrypt Created Backups (.parabola-backup)';
+  String get setBkEncryptBackups => '作成したバックアップを暗号化する（.parabola-backup）';
 
   @override
   String get setBkEncryptBackupsSub =>
-      'Seals archive contents with XChaCha20-Poly1305 and strips plaintext case titles.';
+      'XChaCha20-Poly1305でアーカイブ内容を封印し、平文のケースタイトルを削除します。';
 
   @override
-  String get setBkUseVaultKey => 'Use Vault Key';
+  String get setBkUseVaultKey => 'ボルトキーを使用';
 
   @override
-  String get setBkBackupPassphrase => 'Backup Passphrase';
+  String get setBkBackupPassphrase => 'バックアップパスフレーズ';
 
   @override
-  String get setBkChange => 'Change';
+  String get setBkChange => '変更';
 
   @override
-  String get setBkSelective =>
-      'Selective Backup (Specific Cases, Charts, Notes or ZR)';
+  String get setBkSelective => '選択的バックアップ（特定のケース、チャート、ノート、ZR）';
 
   @override
-  String get setBkFullVault => 'Currently backing up the complete Vault.';
+  String get setBkFullVault => '現在、ボルト全体をバックアップ中です。';
 
   @override
-  String get setBkIncludeThemes =>
-      'Include UI themes, knowledge & pattern watches';
+  String get setBkIncludeThemes => 'UIテーマ、知識とパターンウォッチを含める';
 
   @override
-  String get setBkNoUnlockedCases =>
-      'No unlocked cases available for selection.';
+  String get setBkNoUnlockedCases => '選択可能なロック解除済みのケースはありません。';
 
   @override
-  String get setBkUnlockToSelect =>
-      'Unlock case to select individual charts/notes/ZR pages.';
+  String get setBkUnlockToSelect => '個別のチャート／ノート／ZRページを選択するには、ケースをロック解除してください。';
 
   @override
   String get setBkSelectAtLeastOne =>
-      'Select at least one case, chart, note, or ZR page for selective backup (or turn off Selective Backup).';
+      '選択的バックアップのために、ケース、チャート、ノート、ZRページを少なくとも1つ選択してください（または選択的バックアップをオフにしてください）。';
 
   @override
-  String get setBkAuthEncrypt =>
-      'Authenticate to encrypt this PARABOLA backup archive';
+  String get setBkAuthEncrypt => 'このPARABOLAバックアップアーカイブを暗号化するには認証してください';
 
   @override
-  String get setBkDeviceLockCancelled =>
-      'Device lock authentication was cancelled.';
+  String get setBkDeviceLockCancelled => 'デバイスロック認証がキャンセルされました。';
 
   @override
-  String get setBkPassphrase => 'Passphrase';
+  String get setBkPassphrase => 'パスフレーズ';
 
   @override
-  String get setBkUsePassphrase => 'Use Passphrase';
+  String get setBkUsePassphrase => 'パスフレーズを使用';
 
   @override
-  String get setBkUnlockEncrypted => 'Unlock Encrypted Backup';
+  String get setBkUnlockEncrypted => '暗号化バックアップを解除';
 
   @override
-  String get setBkDecryptArchive => 'Decrypt Archive';
+  String get setBkDecryptArchive => 'アーカイブを復号';
 
   @override
-  String get setBkDecryptReason => 'Decrypt PARABOLA backup archive';
+  String get setBkDecryptReason => 'PARABOLAバックアップアーカイブを復号';
 
   @override
-  String get setBkDeviceAuthWasCancelled =>
-      'Device authentication was cancelled.';
+  String get setBkDeviceAuthWasCancelled => 'デバイス認証がキャンセルされました。';
 
   @override
-  String get setBkBindReason =>
-      'Bind PARABOLA Vault encryption key to your device lock';
+  String get setBkBindReason => 'PARABOLA Vault暗号鍵をデバイスロックに紐付け';
 
   @override
-  String get setBkDeviceAuthCancelled => 'Device authentication cancelled.';
+  String get setBkDeviceAuthCancelled => 'デバイス認証をキャンセルしました。';
 
   @override
-  String get setBkEncrypting => 'Encrypting PARABOLA Vault at rest...';
+  String get setBkEncrypting => 'PARABOLA Vaultを暗号化中...';
 
   @override
-  String get setBkEncryptionEnabled => 'Full-Vault encryption enabled.';
+  String get setBkEncryptionEnabled => 'Vault全体の暗号化を有効にしました。';
 
   @override
-  String get setBkUpdatingPolicy => 'Updating Vault passphrase & policy...';
+  String get setBkUpdatingPolicy => 'Vaultパスフレーズとポリシーを更新中...';
 
   @override
-  String get setBkUpdatedSecurity => 'Updated Vault security settings.';
+  String get setBkUpdatedSecurity => 'Vaultセキュリティ設定を更新しました。';
 
   @override
-  String get setBkPassphraseRequired =>
-      'Vault passphrase is required to decrypt.';
+  String get setBkPassphraseRequired => '復号にはVaultパスフレーズが必要です。';
 
   @override
-  String get setBkVerifyDisable =>
-      'Verify device lock to disable Vault encryption';
+  String get setBkVerifyDisable => 'Vault暗号化を無効にするにはデバイスロックを確認';
 
   @override
-  String get setBkStillEncrypted =>
-      'Device authentication cancelled; Vault remains encrypted.';
+  String get setBkStillEncrypted => 'デバイス認証がキャンセルされました。Vaultは暗号化されたままです。';
 
   @override
-  String get setBkNoKeyring =>
-      'No Linux Keyring key found and Vault session is locked.';
+  String get setBkNoKeyring => 'Linux Keyringキーが見つからず、Vaultセッションはロックされています。';
 
   @override
-  String get setBkDecryptingFiles =>
-      'Verifying & decrypting Vault files to plaintext...';
+  String get setBkDecryptingFiles => 'Vaultファイルを検証し平文に復号中...';
 
   @override
-  String get setBkEncryptionDisabled => 'Disabled Vault encryption.';
+  String get setBkEncryptionDisabled => 'Vault暗号化を無効にしました。';
 
   @override
-  String get setBkItemPassphrase => 'Item Passphrase';
+  String get setBkItemPassphrase => 'アイテムパスフレーズ';
 
   @override
   String chartPhotoOf(String title) {
-    return 'Photo: $title';
+    return '写真: $title';
   }
 
   @override
-  String get chartGoDeeper => 'Go deeper';
+  String get chartGoDeeper => 'さらに詳しく';
 
   @override
-  String get chartFullArticle => 'Full article';
+  String get chartFullArticle => '全文を表示';
 
   @override
   String chartHouseOrdinal(String ordinal) {
-    return '$ordinal house';
+    return '$ordinalハウス';
   }
 
   @override
-  String get chartRetrogradeWord => 'retrograde';
+  String get chartRetrogradeWord => '逆行';
 
   @override
-  String get chartWhatItMeans => 'What it means';
+  String get chartWhatItMeans => '意味すること';
 
   @override
-  String get chartInThisChart => 'In this chart';
+  String get chartInThisChart => 'このホロスコープでは';
 
   @override
   String chartInSign(String sign) {
-    return 'In $sign';
+    return '$signに位置';
   }
 
   @override
   String chartInHouseOrdinal(String ordinal) {
-    return 'In the $ordinal house';
+    return '$ordinalハウスに位置';
   }
 
   @override
-  String get chartJaiminiKaraka => 'Jaimini karaka';
+  String get chartJaiminiKaraka => 'ジャイミニ・カラカ';
 
   @override
   String chartBodyAspectsIntro(String body) {
-    return 'How $body works with other bodies here, tightest first.';
+    return '$bodyと他の天体の関係、タイトな順に表示。';
   }
 
   @override
   String chartDignityDomicile(String body) {
-    return '$body is at home here (domicile): its nature flows freely.';
+    return '$bodyは自宅（ domicile ）にあり、その性質は自由に流れます。';
   }
 
   @override
   String chartDignityExaltation(String body) {
-    return '$body is exalted here: honoured and at its best.';
+    return '$bodyは高揚しており、称賛され最良の状態です。';
   }
 
   @override
   String chartDignityDetriment(String body) {
-    return '$body is in detriment here: working against the sign\'s grain.';
+    return '$bodyは弱体しており、サインの性質に逆らって働きます。';
   }
 
   @override
   String chartDignityFall(String body) {
-    return '$body is in fall here: its expression is muted.';
+    return '$bodyは衰退しており、その表現は抑制されています。';
   }
 
   @override
   String chartDignityPeregrine(String body, String sign, String ruler) {
-    return '$body acts through $sign\'s style, guided by its ruler $ruler.';
+    return '$bodyは$signのスタイルを通じて働き、支配星$rulerに導かれます。';
   }
 
   @override
-  String get chartElementFire => 'Fire';
+  String get chartElementFire => '火';
 
   @override
-  String get chartElementEarth => 'Earth';
+  String get chartElementEarth => '土';
 
   @override
-  String get chartElementAir => 'Air';
+  String get chartElementAir => '風';
 
   @override
-  String get chartElementWater => 'Water';
+  String get chartElementWater => '水';
 
   @override
-  String get chartModalityCardinal => 'Cardinal';
+  String get chartModalityCardinal => '活動宮';
 
   @override
-  String get chartModalityFixed => 'Fixed';
+  String get chartModalityFixed => '固定宮';
 
   @override
-  String get chartModalityMutable => 'Mutable';
+  String get chartModalityMutable => '可変宮';
 
   @override
   String chartRuledBy(String ruler) {
-    return 'ruled by $ruler';
+    return '$ruler支配';
   }
 
   @override
   String chartRuledByModern(String ruler, String modern) {
-    return 'ruled by $ruler (modern: $modern)';
+    return '$ruler支配（現代：$modern）';
   }
 
   @override
-  String get chartArticleUnavailable => 'This article is not available.';
+  String get chartArticleUnavailable => 'この記事は利用できません。';
 
   @override
-  String get chartKeyIdeas => 'Key ideas';
+  String get chartKeyIdeas => 'キーポイント';
 
   @override
-  String get chartTagEmpty => 'Nothing else is filed under this tag yet.';
+  String get chartTagEmpty => 'このタグに登録された項目はまだありません。';
 
   @override
-  String get chartTagArticles => 'Articles that mention it:';
+  String get chartTagArticles => '言及している記事：';
 
   @override
   String get caseWsActionZr => 'ZR';
 
   @override
-  String get chartCustomizeLenses => 'Customize Lenses';
+  String get chartCustomizeLenses => 'レンズをカスタマイズ';
 
   @override
   String get chartNoLensNotes =>
-      'No notes match active tradition lenses. Tap \"Customize Lenses\" to enable more.';
+      'アクティブな伝統レンズに一致するノートはありません。「レンズをカスタマイズ」をタップして追加してください。';
 
   @override
-  String get chartOpenArticle => 'Open Article';
+  String get chartOpenArticle => '記事を開く';
 
   @override
   String chartOrbValue(String deg) {
-    return 'Orb $deg°';
+    return 'オーブ $deg°';
   }
 
   @override
-  String get chartKbLinks => 'KNOWLEDGEBASE LINKS';
+  String get chartKbLinks => 'ナレッジベースリンク';
 
   @override
-  String get chartTransitContextFallback =>
-      'Astronomical transit geometry & ephemeris context';
+  String get chartTransitContextFallback => '天文トランジット幾何学と天文暦データの文脈';
 
   @override
   String toolAcgKbLink(Object slug) {
-    return 'Knowledgebase Link: $slug';
+    return 'ナレッジベースリンク：$slug';
   }
 
   @override
-  String get toolAcgAstrocartography => 'Astrocartography';
+  String get toolAcgAstrocartography => 'アストロカートグラフィー';
 
   @override
   String toolAcgOrb(Object deg) {
-    return 'Orb $deg°';
+    return 'オーブ $deg°';
   }
 
   @override
   String toolAcgCitiesTab(Object count) {
-    return 'Cities ($count)';
+    return '都市（$count）';
   }
 
   @override
   String toolAcgParansTab(Object count) {
-    return 'Parans ($count)';
+    return 'パランズ（$count）';
   }
 
   @override
   String toolAcgLinesTab(Object count) {
-    return 'Lines ($count)';
+    return 'ライン（$count）';
   }
 
   @override
   String toolAcgNear(Object place) {
-    return 'near $place';
+    return '$place付近';
   }
 
   @override
   String toolAcgBand(Object band) {
-    return 'Band: $band';
+    return 'バンド：$band';
   }
 
   @override
-  String get toolAcgZenith => 'Zenith';
+  String get toolAcgZenith => '天頂';
 
   @override
   String toolAcgAngleExplainer(Object angle) {
-    return '$angle Explainer';
+    return '$angle 解説';
   }
 
   @override
   String get toolAcgFailedToComputeAstrocartographyLines =>
-      'Failed to compute astrocartography lines.';
+      'アストロカートグラフィーラインの計算に失敗しました。';
 
   @override
-  String get toolAcgAstronomicalMechanics => 'Astronomical Mechanics';
+  String get toolAcgAstronomicalMechanics => '天文力学';
 
   @override
-  String get toolAcgAstrologicalInterpretation => 'Astrological Interpretation';
+  String get toolAcgAstrologicalInterpretation => '占星術的解釈';
 
   @override
   String get toolAcgFullLongFormEssaysAndRelocatedChartCaseStudi =>
-      'Full long-form essays and relocated chart case studies will link directly to this URI once the compiled PARABOLA Knowledgebase is bundled.';
+      'コンパイルされたPARABOLAナレッジベースがバンドルされると、長文エッセイや移転チャートの事例研究がこのURIに直接リンクされます。';
 
   @override
-  String get toolAcgChooseBodies => 'Choose Bodies';
+  String get toolAcgChooseBodies => '天体を選択';
 
   @override
-  String get toolAcgBodiesOnTheMap => 'Bodies on the map';
+  String get toolAcgBodiesOnTheMap => '地図上の天体';
 
   @override
-  String get toolAcgCast3dGlobeToWideDisplay => 'Cast 3D Globe to Wide Display';
+  String get toolAcgCast3dGlobeToWideDisplay => '3D地球儀をワイドディスプレイにキャスト';
 
   @override
-  String get toolAcgExportAcgReport => 'Export ACG Report';
+  String get toolAcgExportAcgReport => 'ACGレポートをエクスポート';
 
   @override
-  String get toolAcgRecomputeLinesParans => 'Recompute Lines & Parans';
+  String get toolAcgRecomputeLinesParans => 'ラインとパランズを再計算';
 
   @override
   String get toolAcgInteractive3dSphericalGlobeHoverClickLinesOr =>
-      'Interactive 3D Spherical Globe • Hover & Click Lines or Parans';
+      'インタラクティブ3D球形地球儀 • ラインまたはパランズにホバー＆クリック';
 
   @override
   String get toolAcg2dEquirectangularMapGlobalLatitudeBands =>
-      '2D Equirectangular Map • Global Latitude Bands';
+      '2D等角円柱図法 • グローバル緯度帯';
 
   @override
-  String get toolAcgMore => 'More';
+  String get toolAcgMore => 'もっと見る';
 
   @override
   String get toolAcgOpenOrComputeANatalChartFirstToProjectPlanet =>
-      'Open or compute a natal chart first to project planetary lines, Parans, and zeniths onto the 3D globe.';
+      '惑星ライン、パランズ、天頂を3D地球儀に投影するには、まずネイタルチャートを開くか計算してください。';
 
   @override
-  String get toolAcg3dGlobe => '3D GLOBE';
+  String get toolAcg3dGlobe => '3D地球儀';
 
   @override
-  String get toolAcg2dMap => '2D MAP';
+  String get toolAcg2dMap => '2D地図';
 
   @override
-  String get toolAcgAllPlanets => 'All Planets';
+  String get toolAcgAllPlanets => 'すべての惑星';
 
   @override
-  String get toolAcgZoomInOrMouseWheelPinch =>
-      'Zoom In (or mouse wheel / pinch)';
+  String get toolAcgZoomInOrMouseWheelPinch => '拡大（マウスホイール／ピンチ）';
 
   @override
-  String get toolAcgZoomOut => 'Zoom Out';
+  String get toolAcgZoomOut => '縮小';
 
   @override
-  String get toolAcgCenterGlobeOnBirthLocation =>
-      'Center Globe on Birth Location';
+  String get toolAcgCenterGlobeOnBirthLocation => '出生地を地球儀の中心に';
 
   @override
-  String get toolAcgPauseAutoSpin => 'Pause Auto-Spin';
+  String get toolAcgPauseAutoSpin => '自動回転を一時停止';
 
   @override
-  String get toolAcgAutoSpinEarthGlobe => 'Auto-Spin Earth Globe';
+  String get toolAcgAutoSpinEarthGlobe => '地球儀を自動回転';
 
   @override
-  String get toolAcgClickToPin => 'Click to pin';
+  String get toolAcgClickToPin => 'クリックでピン留め';
 
   @override
-  String get toolAcgCenterGlobe => 'Center Globe';
+  String get toolAcgCenterGlobe => '地球儀を中央に';
 
   @override
-  String get toolAcgFilterCitiesLinesOrLatitudeBands =>
-      'Filter cities, lines, or latitude bands...';
+  String get toolAcgFilterCitiesLinesOrLatitudeBands => '都市、ライン、緯度帯をフィルタ...';
 
   @override
-  String get toolAcgNoCityMarkersWithinOrbFilter =>
-      'No city markers within orb/filter.';
+  String get toolAcgNoCityMarkersWithinOrbFilter => 'オーブ/フィルタ範囲内に都市マーカーはありません。';
 
   @override
-  String get toolAcgNoSphericalParansMatchFilter =>
-      'No spherical parans match filter.';
+  String get toolAcgNoSphericalParansMatchFilter => 'フィルタに一致する球状パランはありません。';
 
   @override
   String setBkExported(String hash, String dest) {
-    return 'Exported backup (BLAKE3 $hash) to $dest';
+    return 'バックアップをエクスポートしました（BLAKE3 $hash）を $dest';
   }
 
   @override
   String setBkSnapshotSavedCancelled(String hash) {
-    return 'Local snapshot saved (BLAKE3 $hash); external Save-As cancelled.';
+    return 'ローカルスナップショットを保存しました（BLAKE3 $hash）；外部の名前を付けて保存はキャンセルされました。';
   }
 
   @override
   String setBkSavedSnapshotAt(String path) {
-    return 'Saved snapshot at $path';
+    return '$path にスナップショットを保存しました';
   }
 
   @override
   String setBkCasesIncluded(String cases) {
-    return 'Cases included: $cases';
+    return '含まれるケース：$cases';
   }
 
   @override
   String setBkRestoring(String mode) {
-    return 'Restoring Vault data ($mode mode)...';
+    return 'Vaultデータを復元中です（$mode モード）...';
   }
 
   @override
   String setBkRestored(String cases, String charts, String kb, String mode) {
-    return 'Restored $cases cases, $charts charts & $kb custom KB entries ($mode mode).';
+    return '$cases 件のケース、$charts 件のチャート、$kb 件のカスタムKBエントリを復元しました（$mode モード）。';
   }
 
   @override
   String setBkFetchingIcloud(String name) {
-    return 'Fetching \"$name\" from iCloud...';
+    return 'iCloudから「$name」を取得中です...';
   }
 
   @override
   String setBkLinkedFolder(String path) {
-    return 'Linked sync folder: $path';
+    return 'リンクされた同期フォルダ：$path';
   }
 
   @override
   String setBkUploadedDrive(String name, String hash) {
-    return 'Uploaded $name to Google Drive ($hash).';
+    return '$name をGoogle Driveにアップロードしました（$hash）。';
   }
 
   @override
-  String get setBkVerifiedWord => 'verified';
+  String get setBkVerifiedWord => '確認済み';
 
   @override
   String setBkDownloadingDrive(String name) {
-    return 'Downloading \"$name\" from Google Drive...';
+    return 'Google Driveから「$name」をダウンロード中です...';
   }
 
   @override
   String setBkPillCases(int count) {
-    return '$count Cases';
+    return '$count 件のケース';
   }
 
   @override
   String setBkPillCharts(int count) {
-    return '$count Charts';
+    return '$count 件のチャート';
   }
 
   @override
   String setBkPillNotes(int count) {
-    return '$count Notes';
+    return '$count 件のノート';
   }
 
   @override
   String setBkPillMedia(int count) {
-    return '$count Media Files';
+    return '$count 個のメディアファイル';
   }
 
   @override
   String setBkPillThemes(String themes, String watches) {
-    return '$themes Themes • $watches Watches';
+    return '$themes 個のテーマ • $watches 個のウォッチ';
   }
 
   @override
   String setBkPillKb(String kb, String notes) {
-    return '$kb Custom KB • $notes KB Notes';
+    return '$kb 個のカスタムKB • $notes 件のKBノート';
   }
 
   @override
   String setBkLastBackup(String time, String provider) {
-    return 'Last backup: $time ($provider)';
+    return '最終バックアップ：$time（$provider）';
   }
 
   @override
   String setBkLocalSnapshots(int count) {
-    return 'LOCAL SNAPSHOTS ($count)';
+    return 'ローカルスナップショット（$count）';
   }
 
   @override
   String setBkDeleteSnapshotBody(String name) {
-    return 'Permanently delete backup archive \"$name\"?';
+    return 'バックアップアーカイブ「$name」を完全に削除しますか？';
   }
 
   @override
   String setBkIcloudActive(String path) {
-    return 'Private iCloud container active ($path). Backups sync automatically across your signed-in iPhone, iPad, and Mac.';
+    return 'プライベートiCloudコンテナが有効です（$path）。バックアップはサインイン済みのiPhone、iPad、Mac間で自動的に同期されます。';
   }
 
   @override
   String setBkIcloudArchives(int count) {
-    return 'ICLOUD ARCHIVES ($count)';
+    return 'iCloudアーカイブ（$count）';
   }
 
   @override
   String setBkDeleteIcloudBody(String name) {
-    return 'Permanently delete \"$name\" from iCloud Drive?';
+    return '「$name」をiCloud Driveから完全に削除しますか？';
   }
 
   @override
   String setBkLinkedFolderLabel(String path) {
-    return 'Linked Folder: $path';
+    return 'リンクフォルダ：$path';
   }
 
   @override
   String setBkRemoteBackups(int count) {
-    return 'REMOTE GOOGLE DRIVE BACKUPS ($count)';
+    return 'リモートGoogle Driveバックアップ（$count）';
   }
 
   @override
   String setBkDeleteRemoteBody(String name) {
-    return 'Permanently delete \"$name\" from Google Drive?';
+    return '「$name」をGoogle Driveから完全に削除しますか？';
   }
 
   @override
   String setBkRestoredItem(String name) {
-    return 'Restored \"$name\" back into the Vault.';
+    return '「$name」をVaultに戻しました。';
   }
 
   @override
   String setBkPurgeTitle(String name) {
-    return 'Delete \"$name\" Permanently?';
+    return '「$name」を完全に削除しますか？';
   }
 
   @override
   String setBkPurgeBody(String name) {
-    return 'This removes \"$name\" from the Recovery Bin permanently and cannot be undone.';
+    return '「$name」を復元ゴミ箱から完全に削除します。この操作は元に戻せません。';
   }
 
   @override
   String setBkEmptyBinBody(int count) {
-    return 'Permanently erase all $count item(s) currently stored in the Recovery Bin? This cannot be undone.';
+    return '復元ゴミ箱に現在保存されているすべての $count アイテムを完全に消去しますか？この操作は元に戻せません。';
   }
 
   @override
   String setBkBinEmptied(int count) {
-    return 'Emptied Recovery Bin ($count item(s)).';
+    return '復元ボックスを空にしました（$count 件）';
   }
 
   @override
   String setBkCaseLabel(String title) {
-    return 'Case: $title';
+    return 'ケース: $title';
   }
 
   @override
   String setBkRecoveryBinCount(int count) {
-    return 'Recovery Bin ($count)';
+    return '復元ボックス（$count）';
   }
 
   @override
   String setBkPlatformPlusPassphrase(String platform) {
-    return '$platform + Custom Passphrase';
+    return '$platform + カスタムパスフレーズ';
   }
 
   @override
   String setBkModeAutoLockOff(String mode) {
-    return 'Mode: $mode • Auto-lock: Off';
+    return 'モード: $mode • 自動ロック: オフ';
   }
 
   @override
   String setBkModeAutoLock(String mode, int minutes) {
-    return 'Mode: $mode • Auto-lock: ${minutes}m';
+    return 'モード: $mode • 自動ロック: ${minutes}m';
   }
 
   @override
   String setBkEncryptWithPlatform(String platform) {
-    return 'Encrypt the full Vault using $platform and/or a custom passphrase, or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+    return '$platform および/またはカスタムパスフレーズで金庫全体を暗号化するか、任意のワークスペース内の個別のケース、チャート、メモ、計算、ZR ページ、メディアを暗号化します。';
   }
 
   @override
   String setBkEncryptedItems(int count) {
-    return 'Selectively Encrypted Items ($count)';
+    return '選択的に暗号化されたアイテム（$count）';
   }
 
   @override
-  String get setBkUnlockedInSession => 'Unlocked in session';
+  String get setBkUnlockedInSession => 'セッション中にロック解除済み';
 
   @override
-  String get setBkLockedWord => 'Locked';
+  String get setBkLockedWord => 'ロック済み';
 
   @override
   String setBkPassphraseSetHint(String hint) {
-    return 'Passphrase set (hint: $hint)';
+    return 'パスフレーズ設定済み（ヒント: $hint）';
   }
 
   @override
-  String get setBkPassphraseSetNoHint => 'Passphrase set (no hint)';
+  String get setBkPassphraseSetNoHint => 'パスフレーズ設定済み（ヒントなし）';
 
   @override
   String setBkSelectedSummary(
@@ -11828,96 +11620,96 @@ class AppLocalizationsJa extends AppLocalizations {
     String notes,
     String zr,
   ) {
-    return '$cases cases, $charts charts, $notes notes, $zr ZR selected';
+    return '$cases 件のケース、$charts 件のチャート、$notes 件のメモ、$zr 件の ZR が選択されました';
   }
 
   @override
   String setBkDisableFailed(String error) {
-    return 'Could not disable encryption: $error';
+    return '暗号化を無効化できませんでした: $error';
   }
 
   @override
   String setBkUnlockItem(String name) {
-    return 'Unlock $name';
+    return '$name のロックを解除';
   }
 
   @override
   String setBkAuthUnavailable(String name) {
-    return 'Authentication unavailable or cancelled for $name.';
+    return '$name の認証を利用できないか、キャンセルされました。';
   }
 
   @override
   String setBkDecryptingItem(String name) {
-    return 'Decrypting $name...';
+    return '$name を復号中...';
   }
 
   @override
   String setBkUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'ロック解除に失敗しました: $error';
   }
 
   @override
   String setBkVerifyFailed(String error) {
-    return 'Backup verification failed: $error';
+    return 'バックアップの検証に失敗しました: $error';
   }
 
   @override
   String setBkRestoreFailed(String error) {
-    return 'Restore failed: $error';
+    return '復元に失敗しました: $error';
   }
 
   @override
   String setBkIcloudDownloadFailed(String error) {
-    return 'Could not download iCloud backup: $error';
+    return 'iCloud バックアップをダウンロードできませんでした: $error';
   }
 
   @override
   String setBkDriveDownloadFailed(String error) {
-    return 'Google Drive download failed: $error';
+    return 'Google Drive のダウンロードに失敗しました: $error';
   }
 
   @override
   String setBkEnableFailed(String error) {
-    return 'Failed enabling Vault encryption: $error';
+    return '金庫暗号化の有効化に失敗しました: $error';
   }
 
   @override
   String setBkUpdateFailed(String error) {
-    return 'Update failed: $error';
+    return '更新に失敗しました: $error';
   }
 
   @override
   String chartWheelAscAt9(String pos) {
-    return 'Ascendant at 9 o\'clock ($pos)';
+    return 'アセンダントが 9 時方向 ($pos)';
   }
 
   @override
-  String get chartWheelHouselessDial => 'Houseless dial';
+  String get chartWheelHouselessDial => 'ハウスレスダイヤル';
 
   @override
   String chartWheelMcNear12(String pos) {
-    return ', Midheaven near 12 o\'clock ($pos)';
+    return ', 天頂が 12 時方向付近 ($pos)';
   }
 
   @override
   String chartWheelSemantic(int count, String angles) {
-    return 'Astrological chart wheel with $count celestial bodies. $angles.';
+    return '$count 個の天体を持つ占星術チャートホイール。$angles。';
   }
 
   @override
-  String get chartWheelAxisAsc => 'Ascendant (9 o\'clock left horizon)';
+  String get chartWheelAxisAsc => 'アセンダント（9 時方向 左の地平線）';
 
   @override
-  String get chartWheelAxisMc => 'Midheaven (top meridian)';
+  String get chartWheelAxisMc => '天頂（上部の子午線）';
 
   @override
-  String get chartWheelAxisDsc => 'Descendant (3 o\'clock right horizon)';
+  String get chartWheelAxisDsc => 'デセンダント（3 時方向 右の地平線）';
 
   @override
-  String get chartWheelAxisIc => 'Imum Coeli (bottom meridian)';
+  String get chartWheelAxisIc => '天底（下部の子午線）';
 
   @override
-  String get toolHdNoChart => 'The core returned no Human Design chart.';
+  String get toolHdNoChart => 'コアは Human Design チャートを返しませんでした。';
 
   @override
   String toolHdTitle(Object name) {
@@ -11925,22 +11717,22 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get toolHdType => 'Type';
+  String get toolHdType => 'タイプ';
 
   @override
-  String get toolHdAuthority => 'Authority';
+  String get toolHdAuthority => 'オーソリティ';
 
   @override
-  String get toolHdProfile => 'Profile';
+  String get toolHdProfile => 'プロファイル';
 
   @override
-  String get toolHdDefinition => 'Definition';
+  String get toolHdDefinition => '定義';
 
   @override
-  String get toolHdIncarnationCross => 'Incarnation cross';
+  String get toolHdIncarnationCross => 'インカーネーションクロス';
 
   @override
-  String get toolHdGates => 'gates';
+  String get toolHdGates => 'ゲート';
 
   @override
   String toolHdGateLineSemantics(Object gate, Object line) {
@@ -11948,158 +11740,155 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get toolHdPersonalityBirth => 'Personality (birth)';
+  String get toolHdPersonalityBirth => 'パーソナリティ（出生）';
 
   @override
-  String get toolHdDesignSun88Earlier => 'Design (Sun 88° earlier)';
+  String get toolHdDesignSun88Earlier => 'デザイン（太陽88°前）';
 
   @override
   String get toolHdHumanDesignIsAModernSynthesisNotATraditional =>
-      'Human Design is a modern synthesis, not a traditional astrological technique.';
+      'Human Designは現代的な統合であり、伝統的な占星術技法ではありません。';
 
   @override
-  String get toolHdAboutHumanDesign => 'About Human Design';
+  String get toolHdAboutHumanDesign => 'Human Designについて';
 
   @override
-  String get toolStudioMake => 'MAKE';
+  String get toolStudioMake => '作成';
 
   @override
-  String get toolStudioShareDefaults => 'SHARE DEFAULTS';
+  String get toolStudioShareDefaults => '共有デフォルト';
 
   @override
-  String get toolStudioCreateShare => 'Create & Share';
+  String get toolStudioCreateShare => '作成＆共有';
 
   @override
-  String get toolStudioStickerStudio => 'Sticker Studio';
+  String get toolStudioStickerStudio => 'ステッカースタジオ';
 
   @override
   String get toolStudioRetrogradeAspectAndVibeStickersWithYourOwnWo =>
-      'Retrograde, aspect and vibe stickers with your own words, icon and colour';
+      '逆行、アスペクト、ヴィブのステッカーを自分の言葉、アイコン、色で';
 
   @override
-  String get toolStudioMotionStudio => 'Motion Studio';
+  String get toolStudioMotionStudio => 'モーションスタジオ';
 
   @override
   String get toolStudioScriptOrRecordChartVideosTooltipsPopUpOnTheP =>
-      'Script or record chart videos: tooltips pop up on the planets you pick';
+      'チャート動画のスクリプト作成または録画：選んだ惑星にツールチップが表示されます';
 
   @override
-  String get toolStudioCarouselStudio => 'Carousel Studio';
+  String get toolStudioCarouselStudio => 'カルーセルスタジオ';
 
   @override
   String get toolStudioTurnAChartIntoA916SlideCarouselToPost =>
-      'Turn a chart into a 9:16 slide carousel to post';
+      'チャートを9:16スライドカルーセルに変換して投稿';
 
   @override
-  String get toolStudioAudioStudio => 'Audio Studio';
+  String get toolStudioAudioStudio => 'オーディオスタジオ';
 
   @override
   String get toolStudioCutFadeAndMixNarrationMusicBedsAndPlanetaryT =>
-      'Cut, fade and mix narration, music beds and planetary tones';
+      'ナレーション、ミュージックベッド、惑星の音色をカット、フェード、ミックス';
 
   @override
-  String get toolStudioWidgetsCards => 'Widgets & Cards';
+  String get toolStudioWidgetsCards => 'ウィジェット＆カード';
 
   @override
-  String get toolStudioHomeScreenWidgetsAndPngCards =>
-      'Home-screen widgets and PNG cards';
+  String get toolStudioHomeScreenWidgetsAndPngCards => 'ホーム画面ウィジェットとPNGカード';
 
   @override
   String get toolStudioEveryShareSheetStartsWithTheseYouCanStillCha =>
-      'Every share sheet starts with these. You can still change them each time.';
+      'すべての共有シートはこれらから始まります。毎回変更も可能です。';
 
   @override
-  String get toolStudioShowTheChartCodeFirst => 'Show the chart code first';
+  String get toolStudioShowTheChartCodeFirst => 'チャートコードを最初に表示';
 
   @override
-  String get toolStudioAShortCodePeopleCanTypeBeforeTheQr =>
-      'A short code people can type, before the QR';
+  String get toolStudioAShortCodePeopleCanTypeBeforeTheQr => 'QRの前に入力できる短いコード';
 
   @override
-  String get toolStudioIncludeNotes => 'Include notes';
+  String get toolStudioIncludeNotes => 'メモを含める';
 
   @override
-  String get toolStudioIncludeZodiacalReleasingPages =>
-      'Include Zodiacal Releasing pages';
+  String get toolStudioIncludeZodiacalReleasingPages => 'ゾディアカル・リリースページを含める';
 
   @override
-  String get toolStudioDieCutStickers => 'Die-cut stickers';
+  String get toolStudioDieCutStickers => 'ダイカットステッカー';
 
   @override
   String get toolStudioTransparentBackgroundWithAWhitePeelOffEdge =>
-      'Transparent background with a white peel-off edge';
+      '透明背景、白い剥離エッジ付き';
 
   @override
-  String get toolStudioQrStyle => 'QR style';
+  String get toolStudioQrStyle => 'QRスタイル';
 
   @override
-  String get featLunSolarEclipse => 'Solar Eclipse';
+  String get featLunSolarEclipse => '日食';
 
   @override
-  String get featLunLunarEclipse => 'Lunar Eclipse';
+  String get featLunLunarEclipse => '月食';
 
   @override
-  String get featLunPrenatal => 'Prenatal Syzygy';
+  String get featLunPrenatal => '胎内シジジー';
 
   @override
-  String get featLunCycleNew => 'Cycle New Moon';
+  String get featLunCycleNew => 'サイクル新月';
 
   @override
-  String get featLunCycleFull => 'Cycle Full Moon';
+  String get featLunCycleFull => 'サイクル満月';
 
   @override
-  String get featLunPrevEclipse => 'Previous Eclipse';
+  String get featLunPrevEclipse => '前回の日食・月食';
 
   @override
-  String get featLunPrevSameSign => 'Previous Same-Sign';
+  String get featLunPrevSameSign => '前回の同サイン';
 
   @override
-  String get featLunNoChart => 'No chart selected.';
+  String get featLunNoChart => 'チャートが選択されていません。';
 
   @override
-  String get featLunScanFailed => 'Could not scan lunations.';
+  String get featLunScanFailed => '月の満ち欠けをスキャンできませんでした。';
 
   @override
   String featLunScanError(Object error) {
-    return 'Failed to scan lunations: $error';
+    return '月の満ち欠けのスキャンに失敗しました：$error';
   }
 
   @override
-  String get featLunTitle => 'LUNATIONS & FORENSICS';
+  String get featLunTitle => 'ルネーション＆フォレンジクス';
 
   @override
-  String get featLunWindow => 'WINDOW:';
+  String get featLunWindow => 'ウィンドウ：';
 
   @override
   String featLunDaysShort(Object n) {
-    return '${n}d';
+    return '$n日';
   }
 
   @override
   String featLunTimeline(int days, int count) {
-    return 'TIMELINE (±$days DAYS • $count EVENTS · TAP TO OPEN CHART)';
+    return 'タイムライン（±$days日 • $countイベント · タップしてチャートを開く）';
   }
 
   @override
-  String get featLunNone => 'No lunations found in range.';
+  String get featLunNone => '範囲内に月の満ち欠けは見つかりませんでした';
 
   @override
-  String get featLunVoc => 'MOON VOID OF COURSE';
+  String get featLunVoc => '月ボイド・オブ・コース';
 
   @override
-  String get featLunInCourse => 'MOON IN COURSE';
+  String get featLunInCourse => '月イン・コース';
 
   @override
-  String get featLunLinks => 'LUNATION CONTEXT LINKS';
+  String get featLunLinks => 'ルネーション コンテキスト リンク';
 
   @override
   String featLunOrbDays(Object n) {
-    return '${n}d orb';
+    return '${n}d オーブ';
   }
 
   @override
   String featLunNode(Object orb) {
-    return 'Node $orb°';
+    return 'ノード $orb°';
   }
 
   @override
@@ -12151,254 +11940,248 @@ class AppLocalizationsJa extends AppLocalizations {
   String get setPalEmberNoirName => 'Ember Noir';
 
   @override
-  String get setPalCupertinoDarkSub =>
-      'Default Apple HIG dark surfaces, system blue & translucent chrome';
+  String get setPalCupertinoDarkSub => 'Apple HIG ダーク サーフェス、システム ブルー、半透明のクローム';
 
   @override
   String get setPalCupertinoLightSub =>
-      'Apple HIG light grouped cards, crisp graphite typography & vibrancy';
+      'Apple HIG ライト グループ カード、シャープなグラファイト タイポグラフィ、ビブランシー';
 
   @override
   String get setPalColorblindOkabeItoSub =>
-      'Deuteranopia, protanopia & tritanopia safe palette + distinct aspect dash geometry';
+      'デューテラノピア、プロタノピア、トリタノピア対応パレット、区別可能なアスペクト ダッシュ ジオメトリ';
 
   @override
   String get setPalHighContrastAaaSub =>
-      'Maximum 21:1 text contrast, crisp borders & aspect geometry for low vision';
+      '21:1 の最大テキスト コントラスト、シャープなボーダー、低視力者向けアスペクト ジオメトリ';
 
   @override
   String get setPalObsidianClassicSub =>
-      'Original PARABOLA deep obsidian observatory aesthetic';
+      'オリジナル PARABOLA ディープ オブシディアン オブザベトリー アイテム';
 
   @override
   String get setPalLiquidGlassSub =>
-      'Refractive specular glass panels, floating luminous chrome & deep prism backdrop';
+      '屈折するスペキュラー ガラス パネル、浮遊する発光クローム、ディープ プリズム バックドロップ';
 
   @override
   String get setPalFrostedGlassSub =>
-      'Heavy satin frosted acrylic panes, soft diffused blur & airy glacial surfaces';
+      'ヘビー サテン フロステッド アクリル ペイン、ソフト ディフューズド ブラー、エアリー グレイシャル サーフェス';
 
   @override
   String get setPalNeonHackerSub =>
-      'Ultra-dark cyber console, glowing phosphor neon green & sharp terminal geometry';
+      'ウルトラダーク サイバー コンソール、発光するホスファー ネオン グリーン、シャープなターミナル ジオメトリ';
 
   @override
   String get setPalKawaiiBlossomSub =>
-      'Gentle Material 3 pink, rounded sakura cards, soft plum type & candy accents';
+      'ジェントル マテリアル 3 ピンク、ラウンド サクラ カード、ソフト プラム タイポグラフィ、キャンディ アクセント';
 
   @override
   String get setPalGentleVioletSub =>
-      'Soft lavender dusk, low-glare violet surfaces & warm moonlit accents';
+      'ソフト ラベンダー ダスク、低グレア バイオレット サーフェス、ウォーム ムーンライト アクセント';
 
   @override
-  String get setPalLilacHazeSub =>
-      'Soft lilac paper, deep plum ink & lavender light';
+  String get setPalLilacHazeSub => 'ソフト ライラック ペーパー、ディープ プラム インク、ラベンダー ライト';
 
   @override
-  String get setPalLilacNightSub => 'Aubergine dusk with pink-lilac starlight';
+  String get setPalLilacNightSub => 'オーブリジン ダスク、ピンク ライラック スターライト';
 
   @override
-  String get setPalSageGardenSub =>
-      'Warm cream, muted sage & pressed-leaf greens';
+  String get setPalSageGardenSub => 'ウォーム クリーム、ミューテッド セージ、プレス リーフ グリーン';
 
   @override
-  String get setPalOceanDepthsSub =>
-      'Midnight navy, bioluminescent teal & sea glass';
+  String get setPalOceanDepthsSub => 'ミッドナイト ネイビー、バイオルミネッセント ティール、シー グラス';
 
   @override
-  String get setPalDesertDawnSub => 'Sunlit sand, terracotta & apricot sky';
+  String get setPalDesertDawnSub => 'サンライト サンド、テラコッタ、アプリコット スカイ';
 
   @override
-  String get setPalEmberNoirSub => 'Charcoal hearth, glowing embers & smoke';
+  String get setPalEmberNoirSub => 'チャコール ハース、グローイング エンバーズ、スモーク';
 
   @override
-  String get setWpNone => 'Clean Canvas';
+  String get setWpNone => 'クリーン キャンバス';
 
   @override
-  String get setWpDeepSky => 'Deep Sky';
+  String get setWpDeepSky => 'ディープ スカイ';
 
   @override
-  String get setWpGalacticCenter => 'Galactic Core';
+  String get setWpGalacticCenter => '銀河中心';
 
   @override
-  String get setWpLunarEclipse => 'Blood Moon';
+  String get setWpLunarEclipse => 'ブラッドムーン';
 
   @override
-  String get setWpSolarEclipse => 'Solar Corona';
+  String get setWpSolarEclipse => 'ソーラーコロナ';
 
   @override
-  String get setWpSaturn => 'Saturn Rings';
+  String get setWpSaturn => '土星のリング';
 
   @override
-  String get setWpEarthOrbit => 'Earth Orbit';
+  String get setWpEarthOrbit => '地球軌道';
 
   @override
-  String get setWpDesertJoshuaTree => 'Desert Milky Way';
+  String get setWpDesertJoshuaTree => '砂漠の天の川';
 
   @override
-  String get setWpCanyonGrandCanyon => 'Canyon Rim';
+  String get setWpCanyonGrandCanyon => 'キャニオンリム';
 
   @override
-  String get setWpStarTrailsArches => 'Star Trails';
+  String get setWpStarTrailsArches => 'スタートレイル';
 
   @override
-  String get setWpLakeMcdonald => 'Lake Night';
+  String get setWpLakeMcdonald => '湖の夜';
 
   @override
-  String get setWpPrairieGlacier => 'Prairie Galaxy';
+  String get setWpPrairieGlacier => 'プレーリーギャラクシー';
 
   @override
-  String get setWpMoonsetYellowstone => 'Moonset';
+  String get setWpMoonsetYellowstone => '月没';
 
   @override
-  String get setWpAuroraMoonGlacierBay => 'Aurora & Moon';
+  String get setWpAuroraMoonGlacierBay => 'オーロラ＆ムーン';
 
   @override
-  String get setWpAuroraBorealForest => 'Boreal Aurora';
+  String get setWpAuroraBorealForest => '北方オーロラ';
 
   @override
-  String get setWpMidnightAurora => 'Cupertino Twilight';
+  String get setWpMidnightAurora => 'クパーティノトワイライト';
 
   @override
-  String get setWpNoneSub => 'Theme background';
+  String get setWpNoneSub => 'テーマ背景';
 
   @override
-  String get setWpSolarEclipseSub => 'Totality corona';
+  String get setWpSolarEclipseSub => '皆既コロナ';
 
   @override
-  String get setWpMidnightAuroraSub => 'Ambient gradient';
+  String get setWpMidnightAuroraSub => 'アンビエントグラデーション';
 
   @override
-  String get toolGuideTitle => 'PARABOLA PowerGlove Guide';
+  String get toolGuideTitle => 'PARABOLA PowerGloveガイド';
 
   @override
   String get toolGuideNeedsDevOptions =>
-      'Enable Developer Options to access the PowerGlove Guide.';
+      'PowerGloveガイドにアクセスするには、デベロッパーオプションを有効にしてください。';
 
   @override
-  String get toolGuideSearchHint => 'Search syntax, predicates, or recipes...';
+  String get toolGuideSearchHint => '構文、述語、またはレシピを検索...';
 
   @override
   String toolGuideOverview(Object count) {
-    return 'Language Overview ($count)';
+    return '言語概要 ($count)';
   }
 
   @override
   String toolGuideFunctions(Object count) {
-    return 'Built-In Predicates & Functions ($count)';
+    return '組み込み述語＆関数 ($count)';
   }
 
   @override
   String toolGuideRecipes(Object count) {
-    return 'Ready-To-Run Recipes ($count)';
+    return 'すぐに使えるレシピ ($count)';
   }
 
   @override
-  String get toolGuideLoadInPowergloveStudio => 'Load in PowerGlove Studio';
+  String get toolGuideLoadInPowergloveStudio => 'PowerGlove Studioで読み込む';
 
   @override
   String featYeActivityTitle(Object year) {
-    return '$year Activity Timeline';
+    return '$year アクティビティタイムライン';
   }
 
   @override
-  String get featYeObserverLocation => 'Observer Location';
+  String get featYeObserverLocation => '観測者の位置';
 
   @override
-  String get featYeLibUnavailable =>
-      'LaminarOne ephemeris library is unavailable in this environment.';
+  String get featYeLibUnavailable => 'LaminarOne エフェメリスライブラリはこの環境では利用できません。';
 
   @override
   String featYeComputeFailed(Object year) {
-    return 'Failed to compute ephemeris breakdown for $year.';
+    return '$year のエフェメリス分解の計算に失敗しました。';
   }
 
   @override
   String featYeLoadError(Object year, Object error) {
-    return 'Error loading $year ephemeris: $error';
+    return '$year エフェメリスの読み込みエラー: $error';
   }
 
   @override
-  String get featYeSelectYear => 'Select Ephemeris Year';
+  String get featYeSelectYear => 'エフェメリス年を選択';
 
   @override
-  String get featYeYearLabel => 'Year (YYYY)';
+  String get featYeYearLabel => '年 (YYYY)';
 
   @override
-  String get featYeYearHint => 'e.g. 1998 or 2026';
+  String get featYeYearHint => '例: 1998 または 2026';
 
   @override
-  String get featYeLoadYear => 'Load Year';
+  String get featYeLoadYear => '年を読み込む';
 
   @override
   String featYeMonthProfile(Object month, Object year) {
-    return '$month $year Profile';
+    return '$month $year プロファイル';
   }
 
   @override
   String featYeAddedMonth(Object month, Object year, Object caseTitle) {
-    return 'Added $month $year profile to $caseTitle.';
+    return '$month $year プロファイルを $caseTitle に追加しました。';
   }
 
   @override
-  String get featYeAddMonthFailed => 'Could not add month profile to case.';
+  String get featYeAddMonthFailed => 'ケースに月プロファイルを追加できませんでした。';
 
   @override
-  String get featYeObserverHorizon => 'Observer Horizon';
+  String get featYeObserverHorizon => '観測者の地平線';
 
   @override
-  String get featYeTropical => 'Tropical';
+  String get featYeTropical => 'トロピカル';
 
   @override
-  String get featYeSidereal => 'Sidereal';
+  String get featYeSidereal => 'シデリアル';
 
   @override
   String featYeTitle(Object year) {
-    return '$year EPHEMERIS';
+    return '$year エフェメリス';
   }
 
   @override
-  String get featYePrevYear => 'Previous Year';
+  String get featYePrevYear => '前年';
 
   @override
-  String get featYeNextYear => 'Next Year';
+  String get featYeNextYear => '次年';
 
   @override
-  String get featYeExport => 'Export Year Ephemeris';
+  String get featYeExport => '年表エフェメリスを書き出す';
 
   @override
   String featYeExportTitle(Object year) {
-    return 'Year Ephemeris $year';
+    return '年表エフェメリス $year';
   }
 
   @override
-  String get featYeToSidereal => 'Switch to Sidereal (Lahiri)';
+  String get featYeToSidereal => '恒星固定（ラヒリ）に切り替え';
 
   @override
-  String get featYeToTropical => 'Switch to Tropical';
+  String get featYeToTropical => '黄道固定に切り替え';
 
   @override
-  String get featYeNoData => 'No ephemeris data available.';
+  String get featYeNoData => 'エフェメリスデータはありません。';
 
   @override
-  String get featYeResidencies => 'ANNUAL PLANETARY RESIDENCIES & RETROGRADES';
+  String get featYeResidencies => '年間惑星滞在・逆行';
 
   @override
   String featYeMonthByMonth(Object year) {
-    return 'MONTH-BY-MONTH EPHEMERIS ($year)';
+    return '月別エフェメリス（$year）';
   }
 
   @override
-  String get featYeNoMonthly =>
-      'No monthly breakdown records generated for this year.';
+  String get featYeNoMonthly => '今年の月別記録は生成されていません。';
 
   @override
   String featYeActivityHeader(Object year) {
-    return 'YEAR ACTIVITY & SCRUBBABLE TIMELINE ($year)';
+    return '年間アクティビティ・スクラブ可能タイムライン（$year）';
   }
 
   @override
-  String get featYeFallbackBadge => 'MINIMAL-DATA FALLBACK • YEAR ONLY';
+  String get featYeFallbackBadge => '最小データフォールバック • 年のみ';
 
   @override
   String featYeCounts(
@@ -12407,266 +12190,261 @@ class AppLocalizationsJa extends AppLocalizations {
     Object lunations,
     Object aspects,
   ) {
-    return '$ingresses ingresses • $stations stations • $lunations lunations • $aspects aspects';
+    return '$ingresses 宮入り • $stations 停点 • $lunations 合朔 • $aspects アスペクト';
   }
 
   @override
   String get featYeLastResort =>
-      'Last-resort annual ephemeris for charts with only a year (no month, day, or birth time). Scrub the activity curve below or inspect sign residencies and retrograde intervals across all 12 months.';
+      '年だけのチャートのための最終手段の年表エフェメリス（月、日、出生時刻なし）。下のアクティビティカーブをスクラブするか、12ヶ月すべての宮滞在と逆行期間を確認してください。';
 
   @override
-  String get featYeGlobalProfile =>
-      'Global Geocentric Profile (No Specific Horizon)';
+  String get featYeGlobalProfile => 'グローバル地心プロファイル（特定の地平線なし）';
 
   @override
-  String get featYeYearWheel => 'YEAR CHART WHEEL';
+  String get featYeYearWheel => '年チャートホイール';
 
   @override
   String featYeSparseProfile(Object year) {
-    return '$year Sparse Profile';
+    return '$year スパースプロファイル';
   }
 
   @override
-  String get featYeOpenScrubbed => 'OPEN SCRUBBED MOMENT';
+  String get featYeOpenScrubbed => 'スクラブされた瞬間を開く';
 
   @override
   String featYeMomentChart(Object date) {
-    return '$date Chart';
+    return '$date チャート';
   }
 
   @override
-  String get featYePlanetarium => 'PLANETARIUM';
+  String get featYePlanetarium => 'プラネタリウム';
 
   @override
   String featYeSky(Object year) {
-    return '$year Sky';
+    return '$year 空';
   }
 
   @override
   String featYeSpan(Object min, Object max) {
-    return 'Span $min°–$max°';
+    return '範囲 $min°–$max°';
   }
 
   @override
-  String get featYeAllEvents => 'All Events';
+  String get featYeAllEvents => 'すべてのイベント';
 
   @override
-  String get featYeLunationsEclipses => 'Lunations & Eclipses';
+  String get featYeLunationsEclipses => '合朔と日食・月食';
 
   @override
-  String get featYeOuterAspects => 'Outer Aspects';
+  String get featYeOuterAspects => '外惑星アスペクト';
 
   @override
-  String get featYeAddMonthChart => 'Add Month Chart';
+  String get featYeAddMonthChart => '月チャートを追加';
 
   @override
-  String get featYeHouseless => 'Houseless';
+  String get featYeHouseless => 'ハウスなし';
 
   @override
-  String get featYeSparseWheel => 'Sparse Wheel';
+  String get featYeSparseWheel => 'スパースホイール';
 
   @override
-  String get featYeNoMonthEvents => 'No major filtered events in this month.';
+  String get featYeNoMonthEvents => '今月の主要フィルタリングイベントはありません。';
 
   @override
-  String get featYeSky2 => 'Sky →';
+  String get featYeSky2 => '空 →';
 
   @override
-  String get toolStickerColourCyan => 'Cyan';
+  String get toolStickerColourCyan => 'シアン';
 
   @override
-  String get toolStickerColourViolet => 'Violet';
+  String get toolStickerColourViolet => 'バイオレット';
 
   @override
-  String get toolStickerColourPink => 'Pink';
+  String get toolStickerColourPink => 'ピンク';
 
   @override
-  String get toolStickerColourRose => 'Rose';
+  String get toolStickerColourRose => 'ローズ';
 
   @override
-  String get toolStickerColourEmber => 'Ember';
+  String get toolStickerColourEmber => 'エンバー';
 
   @override
-  String get toolStickerColourGold => 'Gold';
+  String get toolStickerColourGold => 'ゴールド';
 
   @override
-  String get toolStickerColourMint => 'Mint';
+  String get toolStickerColourMint => 'ミント';
 
   @override
-  String get toolStickerColourPeriwinkle => 'Periwinkle';
+  String get toolStickerColourPeriwinkle => 'ペリウィンクル';
 
   @override
-  String get toolStickerShareOpened => 'Opened the share sheet.';
+  String get toolStickerShareOpened => 'シェアシートを開きました。';
 
   @override
-  String get toolStickerShareFailed => 'Couldn\'t open a share target.';
+  String get toolStickerShareFailed => 'シェア先を開けませんでした。';
 
   @override
   String toolStickerPackFull(Object max) {
-    return 'Your pack is full ($max). Remove one first.';
+    return 'パックは上限（$max）に達しています。先に1つ削除してください。';
   }
 
   @override
-  String get toolStickerAdded => 'Added to your sticker pack.';
+  String get toolStickerAdded => 'ステッカーパックに追加しました。';
 
   @override
-  String get toolStickerSavedPhoneSync =>
-      'Saved. The keyboard pack syncs on a phone.';
+  String get toolStickerSavedPhoneSync => '保存しました。キーボードパックはスマートフォンで同期されます。';
 
   @override
-  String get toolStickerRemoved => 'Removed from your sticker pack.';
+  String get toolStickerRemoved => 'ステッカーパックから削除しました。';
 
   @override
-  String get toolStickerBigText => 'Big text';
+  String get toolStickerBigText => '大きな文字';
 
   @override
-  String get toolStickerLeaveEmpty => 'Leave empty for the original';
+  String get toolStickerLeaveEmpty => '空欄にするとオリジナルになります';
 
   @override
-  String get toolStickerAllowedChars =>
-      'Letters, numbers and basic punctuation';
+  String get toolStickerAllowedChars => '文字、数字、基本的な句読点';
 
   @override
-  String get toolStickerSmallText => 'Small text';
+  String get toolStickerSmallText => '小さな文字';
 
   @override
-  String get toolStickerOriginal => 'Original';
+  String get toolStickerOriginal => 'オリジナル';
 
   @override
   String toolStickerMyPack(Object count) {
-    return 'MY PACK ($count)';
+    return 'マイパック（$count）';
   }
 
   @override
   String toolStickerColourSemantics(Object name) {
-    return '$name colour';
+    return '$nameの色';
   }
 
   @override
-  String get toolStickerStartFrom => 'START FROM';
+  String get toolStickerStartFrom => '開始';
 
   @override
-  String get toolStickerWords => 'WORDS';
+  String get toolStickerWords => '単語';
 
   @override
-  String get toolStickerIcon => 'ICON';
+  String get toolStickerIcon => 'アイコン';
 
   @override
-  String get toolStickerColour => 'COLOUR';
+  String get toolStickerColour => '色';
 
   @override
-  String get toolStickerStickerStudio => 'Sticker Studio';
+  String get toolStickerStickerStudio => 'ステッカースタジオ';
 
   @override
   String get toolStickerStickersNeedTheParabolaCore =>
-      'Stickers need the PARABOLA core.';
+      'ステッカーにはPARABOLAのコアが必要です。';
 
   @override
-  String get toolStickerShare => 'Share';
+  String get toolStickerShare => 'シェア';
 
   @override
-  String get toolStickerAddToMyStickerPack => 'Add to my sticker pack';
+  String get toolStickerAddToMyStickerPack => 'マイステッカーパックに追加';
 
   @override
   String get toolStickerStickersYouAddShowUpInYourKeyboardAndMessage =>
-      'Stickers you add show up in your keyboard and Messages sticker pack.';
+      '追加したステッカーはキーボードとメッセージのステッカーパックに表示されます。';
 
   @override
-  String get toolStickerRemoveFromPack => 'Remove from pack';
+  String get toolStickerRemoveFromPack => 'パックから削除';
 
   @override
   String toolMediaComputeFailed(Object name) {
-    return 'Couldn\'t compute $name\'s chart.';
+    return '$nameのチャートを計算できませんでした。';
   }
 
   @override
   String toolMediaSlidesReady(Object count) {
-    return '$count slides ready. Post caption copied.';
+    return '$count枚のスライドの準備ができました。投稿用キャプションをコピーしました。';
   }
 
   @override
   String toolMediaSlidesSaved(Object path) {
-    return 'Slides saved to $path. Post caption copied.';
+    return 'スライドを$pathに保存しました。投稿用キャプションをコピーしました。';
   }
 
   @override
   String toolMediaExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'エクスポートに失敗しました：$error';
   }
 
   @override
-  String get toolMediaWhoAbout => 'Who is it about?';
+  String get toolMediaWhoAbout => '誰についてですか？';
 
   @override
   String toolMediaPickTwo(Object count) {
-    return 'Pick two people ($count/2)';
+    return '2人を選択してください（$count/2）';
   }
 
   @override
   String get toolMediaSaveChartFirst =>
-      'Save a birth chart first (yours, a friend\'s or a celebrity\'s), then come back.';
+      'まず出生チャートを保存してください（自分、友人、または有名人）。その後、戻ってきてください。';
 
   @override
-  String get toolMediaMakeSlides => 'Make slides';
+  String get toolMediaMakeSlides => 'スライドを作成';
 
   @override
-  String get toolMediaChooseTemplate => 'Choose a template and who it\'s about';
+  String get toolMediaChooseTemplate => 'テンプレートと対象を選択してください';
 
   @override
-  String get toolMediaYouBadge => 'YOU';
+  String get toolMediaYouBadge => '自分';
 
   @override
-  String get toolMediaCelebrityBadge => 'CELEBRITY';
+  String get toolMediaCelebrityBadge => '有名人';
 
   @override
   String toolMediaSlideSemantics(Object index, Object total, Object alt) {
-    return 'Slide $index of $total: $alt';
+    return 'スライド $index / $total: $alt';
   }
 
   @override
   String toolMediaShareSlides(Object count) {
-    return 'Share $count slides';
+    return '$count枚のスライドをシェア';
   }
 
   @override
-  String get toolMediaEditText => 'Edit text';
+  String get toolMediaEditText => 'テキストを編集';
 
   @override
-  String get toolMediaShareYourSlides => 'Share your slides';
+  String get toolMediaShareYourSlides => 'スライドをシェア';
 
   @override
-  String get toolMediaMediaStudio => 'Media Studio';
+  String get toolMediaMediaStudio => 'メディアスタジオ';
 
   @override
-  String get toolMediaWhatAreYouMaking => 'What are you making?';
+  String get toolMediaWhatAreYouMaking => '何を作成しますか？';
 
   @override
-  String get toolMediaShowBirthDateTimePlace => 'Show birth date, time & place';
+  String get toolMediaShowBirthDateTimePlace => '生年月日、時間、場所を表示';
 
   @override
-  String get toolMediaOffByDefaultToProtectPrivacy =>
-      'Off by default to protect privacy';
+  String get toolMediaOffByDefaultToProtectPrivacy => 'プライバシー保護のためデフォルトはオフです';
 
   @override
-  String get toolMediaPublicForCelebrities => 'Public for celebrities';
+  String get toolMediaPublicForCelebrities => '有名人向け公開';
 
   @override
-  String get toolMediaAddASmallParabolaTag => 'Add a small PARABOLA tag';
+  String get toolMediaAddASmallParabolaTag => '小さなPARABOLAタグを追加';
 
   @override
-  String get toolMediaMakingImages => 'Making images…';
+  String get toolMediaMakingImages => '画像を作成中…';
 
   @override
-  String get toolMotionNoCore =>
-      'The PARABOLA core isn\'t available here, so scripts can\'t be compiled.';
+  String get toolMotionNoCore => 'PARABOLAコアが利用できないため、スクリプトをコンパイルできません。';
 
   @override
   String get toolMotionNoCompiler =>
-      'This build of the PARABOLA core has no motion script compiler yet.';
+      'このPARABOLAコアのビルドにはモーションスクリプトコンパイラがまだありません。';
 
   @override
   String toolMotionScriptError(Object message) {
-    return 'Script error. $message';
+    return 'スクリプトエラー。$message';
   }
 
   @override
@@ -12674,187 +12452,182 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       warnings,
       locale: localeName,
-      other: ', $warnings warnings.',
+      other: ', $warnings件の警告。',
       zero: '.',
     );
-    return 'Compiled. $duration long, $overlays overlays$_temp0';
+    return 'コンパイル完了。$duration、オーバーレイ$overlays$_temp0';
   }
 
   @override
   String toolMotionAddedTooltip(Object body, Object time) {
-    return 'Added $body tooltip at $time';
+    return '$timeに$bodyのツールチップを追加';
   }
 
   @override
   String toolMotionAddedCaption(Object time) {
-    return 'Added caption at $time';
+    return '$timeにキャプションを追加';
   }
 
   @override
-  String get toolMotionRecordingAnnounce =>
-      'Recording. Tap planets on the preview to add tooltips.';
+  String get toolMotionRecordingAnnounce => '録画中。プレビューで惑星をタップしてツールチップを追加。';
 
   @override
-  String get toolMotionRecordingStopped => 'Recording stopped.';
+  String get toolMotionRecordingStopped => '録画を停止しました。';
 
   @override
-  String get toolMotionExportingAnnounce =>
-      'Exporting video. This can take a minute.';
+  String get toolMotionExportingAnnounce => '動画を書き出し中。1分ほどかかる場合があります。';
 
   @override
   String toolMotionSavedTo(Object path) {
-    return 'Saved to $path';
+    return '$pathに保存しました';
   }
 
   @override
   String toolMotionExportFailed(Object error) {
-    return 'Export failed: $error';
+    return '書き出しに失敗しました: $error';
   }
 
   @override
   String toolMotionReady(Object duration) {
-    return 'Ready · $duration';
+    return '準備完了 · $duration';
   }
 
   @override
   String toolMotionLine(Object line) {
-    return 'Line $line';
+    return '行 $line';
   }
 
   @override
   String toolMotionGoToLine(Object line) {
-    return 'Go to line $line in the script';
+    return 'スクリプトの$line行目へ移動';
   }
 
   @override
   String toolMotionPositionOf(Object position, Object duration) {
-    return '$position of $duration';
+    return '$position / $duration';
   }
 
   @override
-  String get toolMotionFieldSign => 'Sign';
+  String get toolMotionFieldSign => 'サイン';
 
   @override
-  String get toolMotionFieldDegree => 'Degree';
+  String get toolMotionFieldDegree => '度数';
 
   @override
-  String get toolMotionFieldHouse => 'House';
+  String get toolMotionFieldHouse => 'ハウス';
 
   @override
-  String get toolMotionFieldRetrograde => 'Retrograde';
+  String get toolMotionFieldRetrograde => '逆行';
 
   @override
-  String get toolMotionFieldSpeed => 'Speed';
+  String get toolMotionFieldSpeed => '速度';
 
   @override
-  String get toolMotionFieldAspect => 'Aspect';
+  String get toolMotionFieldAspect => 'アスペクト';
 
   @override
-  String get toolMotionFieldOrb => 'Orb';
+  String get toolMotionFieldOrb => 'オーブ';
 
   @override
   String get toolMotionScreenRecorderHint =>
-      'To save a video, start your phone\'s screen recorder, then tap Play clean.';
+      '動画を保存するには、スマートフォンの画面録画を開始し、次に「クリーンで再生」をタップしてください。';
 
   @override
-  String get toolMotionBackToStart => 'Back to start';
+  String get toolMotionBackToStart => '最初に戻る';
 
   @override
-  String get toolMotionTheCompilerReturnedNothing =>
-      'The compiler returned nothing.';
+  String get toolMotionTheCompilerReturnedNothing => 'コンパイラが何も返しませんでした。';
 
   @override
-  String get toolMotionTheCompilerReturnedNoVideoSpec =>
-      'The compiler returned no video spec.';
+  String get toolMotionTheCompilerReturnedNoVideoSpec => 'コンパイラが動画仕様を返しませんでした。';
 
   @override
-  String get toolMotionYourCaption => 'Your caption';
+  String get toolMotionYourCaption => 'あなたのキャプション';
 
   @override
-  String get toolMotionMotionStudio => 'Motion Studio';
+  String get toolMotionMotionStudio => 'モーションスタジオ';
 
   @override
-  String get toolMotionMotionScript => 'Motion script';
+  String get toolMotionMotionScript => 'モーションスクリプト';
 
   @override
-  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enter compiles';
+  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enterでコンパイル';
 
   @override
-  String get toolMotionCompile => 'Compile';
+  String get toolMotionCompile => 'コンパイル';
 
   @override
-  String get toolMotionScriptCheatSheet => 'Script cheat-sheet';
+  String get toolMotionScriptCheatSheet => 'スクリプトチートシート';
 
   @override
   String get toolMotionCompileTheScriptToPreviewIt =>
-      'Compile the script to preview it.';
+      'スクリプトをコンパイルしてプレビューしてください。';
 
   @override
   String get toolMotionPreviewRecordingPlanetsAreButtonsThatAddTool =>
-      'Preview, recording. Planets are buttons that add tooltips.';
+      'プレビュー、録画。惑星はツールチップを追加するボタンです。';
 
   @override
-  String get toolMotionVideoPreview => 'Video preview';
+  String get toolMotionVideoPreview => '動画プレビュー';
 
   @override
-  String get toolMotionPause => 'Pause';
+  String get toolMotionPause => '一時停止';
 
   @override
-  String get toolMotionPlay => 'Play';
+  String get toolMotionPlay => '再生';
 
   @override
-  String get toolMotionLoopOn => 'Loop on';
+  String get toolMotionLoopOn => 'ループオン';
 
   @override
-  String get toolMotionLoopOff => 'Loop off';
+  String get toolMotionLoopOff => 'ループオフ';
 
   @override
-  String get toolMotionStopRecording => 'Stop recording';
+  String get toolMotionStopRecording => '録画停止';
 
   @override
-  String get toolMotionRecord => 'Record';
+  String get toolMotionRecord => '録画';
 
   @override
-  String get toolMotionCaptionAtNow => 'Caption at now';
+  String get toolMotionCaptionAtNow => '現在にキャプション';
 
   @override
   String get toolMotionTapPlanetsOnThePreviewToAddTooltipsAtTheCurr =>
-      'Tap planets on the preview to add tooltips at the current time.';
+      'プレビューの惑星をタップして現在の時間にツールチップを追加';
 
   @override
   String get toolMotionRecordPlaysFromTheStartEachPlanetYouTapAddsA =>
-      'Record plays from the start; each planet you tap adds a 3-second tooltip.';
+      '録画は最初から再生。タップした惑星ごとに3秒のツールチップを追加';
 
   @override
-  String get toolMotionFactsRecordedTooltipsShow =>
-      'Facts recorded tooltips show';
+  String get toolMotionFactsRecordedTooltipsShow => '記録された事実 ツールチップ表示';
 
   @override
-  String get toolMotionCustomTextOptional => 'Custom text (optional)';
+  String get toolMotionCustomTextOptional => 'カスタムテキスト（任意）';
 
   @override
   String get toolMotionUsedInsteadOfTheFactsAboveAndForCaptions =>
-      'Used instead of the facts above, and for captions';
+      '上記の事実の代わり、およびキャプションに使用';
 
   @override
-  String get toolMotionPlayClean => 'Play clean';
+  String get toolMotionPlayClean => 'クリーン再生';
 
   @override
-  String get toolMotionExporting => 'Exporting…';
+  String get toolMotionExporting => '書き出し中…';
 
   @override
-  String get toolMotionExportVideo => 'Export video';
+  String get toolMotionExportVideo => '動画を書き出し';
 
   @override
   String get toolMotionCleanPlaybackStartsIn3TapAnywhereToExit =>
-      'Clean playback starts in 3. Tap anywhere to exit.';
+      'クリーン再生は3秒後に開始。どこでもタップして終了';
 
   @override
-  String get toolMotionCleanPlaybackTapToExit => 'Clean playback. Tap to exit.';
+  String get toolMotionCleanPlaybackTapToExit => 'クリーン再生。タップして終了';
 
   @override
   String toolConsoleSyntaxValid(Object steps) {
-    return 'Syntax valid • Est. steps: $steps';
+    return '構文有効 • 推定ステップ数: $steps';
   }
 
   @override
@@ -12862,84 +12635,80 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count diagnostic(s)',
+      other: '$count 件の診断',
     );
-    return '$_temp0 • Est. steps: $steps';
+    return '$_temp0 • 推定ステップ数: $steps';
   }
 
   @override
   String toolConsoleFlightRecorder(Object count) {
-    return 'Flight Recorder ($count)';
+    return 'フライトレコーダー ($count)';
   }
 
   @override
-  String get toolConsoleDeveloperConsole => 'Developer Console';
+  String get toolConsoleDeveloperConsole => '開発者コンソール';
 
   @override
-  String get toolConsoleDeveloperOptionsRequired =>
-      'Developer Options Required';
+  String get toolConsoleDeveloperOptionsRequired => '開発者オプションが必要';
 
   @override
   String get toolConsoleEnableDeveloperOptionsInThemesAccessibilityA =>
-      'Enable Developer Options in Themes & Accessibility -> Advanced to unlock Aphelion Intent Bus Debugging and PARABOLA PowerGlove Studio.';
+      'テーマとアクセシビリティ > 詳細設定で開発者オプションを有効にし、Aphelion Intent Bus デバッグと PARABOLA PowerGlove Studio をアンロック';
 
   @override
-  String get toolConsoleAphelionDeveloperConsole =>
-      'Aphelion Developer Console';
+  String get toolConsoleAphelionDeveloperConsole => 'Aphelion 開発者コンソール';
 
   @override
-  String get toolConsoleLanguageGuide => 'Language Guide';
+  String get toolConsoleLanguageGuide => '言語ガイド';
 
   @override
-  String get toolConsoleIntentBusDebug => 'Intent Bus & Debug';
+  String get toolConsoleIntentBusDebug => 'インテントバスとデバッグ';
 
   @override
-  String get toolConsoleConnectedApheliond => 'Connected: apheliond';
+  String get toolConsoleConnectedApheliond => '接続済み: apheliond';
 
   @override
-  String get toolConsoleInProcessFfi => 'In-Process FFI';
+  String get toolConsoleInProcessFfi => 'インプロセス FFI';
 
   @override
-  String get toolConsoleRefreshDiagnostics => 'Refresh Diagnostics';
+  String get toolConsoleRefreshDiagnostics => '診断を更新';
 
   @override
   String get toolConsoleAphelionIntentExpressionOrJsonCommand =>
-      'Aphelion Intent Expression or JSON Command';
+      'Aphelion インテント式または JSON コマンド';
 
   @override
-  String get toolConsoleExecuteIntent => 'Execute Intent';
+  String get toolConsoleExecuteIntent => 'インテントを実行';
 
   @override
-  String get toolConsoleRuntimeMetrics => 'Runtime Metrics';
+  String get toolConsoleRuntimeMetrics => '実行時メトリクス';
 
   @override
-  String get toolConsoleClearRecorder => 'Clear Recorder';
+  String get toolConsoleClearRecorder => 'レコーダーをクリア';
 
   @override
-  String get toolConsoleLoadRecipeExample => 'Load Recipe Example';
+  String get toolConsoleLoadRecipeExample => 'レシピ例を読み込み';
 
   @override
-  String get toolConsoleQuickSyntaxTokensMobileFriendly =>
-      'Quick Syntax Tokens (Mobile-Friendly)';
+  String get toolConsoleQuickSyntaxTokensMobileFriendly => 'クイック構文トークン（モバイル対応）';
 
   @override
-  String get toolConsoleTargetCasePcalcJson => 'Target Case (.pcalc.json)';
+  String get toolConsoleTargetCasePcalcJson => 'ターゲットケース (.pcalc.json)';
 
   @override
-  String get toolConsoleCreateNewCaseAutomatically =>
-      'Create New Case Automatically';
+  String get toolConsoleCreateNewCaseAutomatically => '新規ケースを自動作成';
 
   @override
-  String get toolConsoleTitleOpt => 'Title (opt)';
+  String get toolConsoleTitleOpt => 'タイトル（オプション）';
 
   @override
-  String get toolConsoleDryRunPreview => 'Dry Run Preview';
+  String get toolConsoleDryRunPreview => 'ドライランプレビュー';
 
   @override
-  String get toolConsoleCalculating => 'Calculating...';
+  String get toolConsoleCalculating => '計算中...';
 
   @override
-  String get toolConsoleRunOpenInCase => 'Run & Open in Case';
+  String get toolConsoleRunOpenInCase => '実行してケースで開く';
 
   @override
   String chartKarakaSentence(
@@ -12948,16 +12717,16 @@ class AppLocalizationsJa extends AppLocalizations {
     String code,
     String meaning,
   ) {
-    return '$body is the $karaka ($code): $meaning';
+    return '$body は $karaka ($code): $meaning';
   }
 
   @override
   String get setBkLanBlurb =>
-      'Pair any number of devices with PARABOLA installed — phones, tablets, desktops and servers — over local WebSocket for remote chart open and two-way Vault sync. Coming next: live collaboration and integrated content creation across paired devices.';
+      'PARABOLAをインストールした任意の台数のデバイス（スマートフォン、タブレット、デスクトップ、サーバー）をローカルWebSocketでペアリングし、リモートでのチャート開閉と双方向Vault同期を行えます。次回アップデート：ペアリングデバイス間でのライブコラボレーションと統合コンテンツ作成。';
 
   @override
   String setApCustomDerived(String name) {
-    return 'Custom theme derived from $name';
+    return '$nameから派生したカスタムテーマ';
   }
 
   @override
@@ -12967,208 +12736,204 @@ class AppLocalizationsJa extends AppLocalizations {
     String degree,
     String sign,
   ) {
-    return '$body stations $direction at $degree° $sign';
+    return '$bodyが$degree° $signで$direction';
   }
 
   @override
   String astroEventIngress(String body, String sign) {
-    return '$body enters $sign';
+    return '$bodyが$signに入宮';
   }
 
   @override
   String astroEventIngressRx(String body, String sign) {
-    return '$body enters $sign (retrograde)';
+    return '$bodyが$signに入宮（逆行中）';
   }
 
   @override
   String astroEventNewMoon(String sign) {
-    return 'New Moon in $sign';
+    return '$signの新月';
   }
 
   @override
   String astroEventFullMoon(String sign) {
-    return 'Full Moon in $sign';
+    return '$signの満月';
   }
 
   @override
   String astroEventStationDirection(String direction) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': '逆行',
+      'other': '順行',
     });
     return '$_temp0';
   }
 
   @override
-  String get adsHidePlacement => 'Hide this placement';
+  String get adsHidePlacement => 'この掲載を非表示';
 
   @override
-  String get adsHideForNow => 'Hide for now';
+  String get adsHideForNow => '今は非表示';
 
   @override
-  String get adsTurnOffPlacements => 'Turn off sponsor placements';
+  String get adsTurnOffPlacements => 'スポンサー掲載をオフにする';
 
   @override
   String get adsPlacementsTurnedOff =>
-      'Sponsor placements are off. You can turn them back on in Support PARABOLA.';
+      'スポンサー掲載はオフになりました。Support PARABOLAから再度オンにできます。';
 
   @override
-  String get adsShowPlacementsTitle => 'Show sponsor placements';
+  String get adsShowPlacementsTitle => 'スポンサー掲載を表示';
 
   @override
-  String get adsShowPlacementsSubtitle =>
-      'Off unless you turn it on. When off, no ad network is contacted.';
+  String get adsShowPlacementsSubtitle => 'オンにするまでオフ。オフの場合、広告ネットワークに接続されません。';
 
   @override
-  String get photoAdd => 'Add photo';
+  String get photoAdd => '写真を追加';
 
   @override
-  String get photoChange => 'Change photo';
+  String get photoChange => '写真を変更';
 
   @override
-  String get photoEditDescription => 'Edit description';
+  String get photoEditDescription => '説明を編集';
 
   @override
-  String get photoRemove => 'Remove photo';
+  String get photoRemove => '写真を削除';
 
   @override
   String photoOf(String label) {
-    return 'Photo of $label';
+    return '$labelの写真';
   }
 
   @override
-  String get photoLocked => 'Photo locked';
+  String get photoLocked => '写真はロック済み';
 
   @override
   String photoOptionsFor(String label) {
-    return 'Photo options for $label';
+    return '$labelの写真オプション';
   }
 
   @override
-  String get photoDescribeTitle => 'Describe this photo';
+  String get photoDescribeTitle => 'この写真を説明';
 
   @override
-  String get photoDescribeLabel => 'Description for screen readers';
+  String get photoDescribeLabel => 'スクリーンリーダー用の説明';
 
   @override
-  String get photoDescribeHint =>
-      'What would someone see? For example: Ada smiling on a beach at sunset.';
+  String get photoDescribeHint => '誰がどのように見えるか？ 例：アダが夕日のビーチで微笑んでいる。';
 
   @override
   String photoAddedFor(String label) {
-    return 'Photo added for $label';
+    return '$labelに写真を追加しました';
   }
 
   @override
-  String get photoDescriptionUpdated => 'Photo description updated';
+  String get photoDescriptionUpdated => '写真の説明を更新しました';
 
   @override
-  String get photoRemoved => 'Photo removed';
+  String get photoRemoved => '写真を削除しました';
 
   @override
   String photoFailed(String error) {
-    return 'Couldn\'t update the photo: $error';
+    return '写真を更新できませんでした：$error';
   }
 
   @override
   String get numerologyUnlockBlurb =>
-      'An optional lens adds Pythagorean and Indian number meanings: a Life Path, a birthday number and, if you type a name, a name number, on a small card in the chart view, plus articles on each number. Numerology is a symbolic practice, not a predictive one, and you will be asked to read a short note before it turns on.';
+      'オプションのレンズでピタゴラス数秘術とインド数秘術の意味を追加：ライフパスナンバー、誕生日ナンバー、名前を入力すればネームナンバーをチャートビューの小カードに表示し、各数字の記事も閲覧可能。数秘術は象徴的な実践であり予測的なものではなく、有効化前に短い注意事項をお読みいただきます。';
 
   @override
-  String get numerologyUnlockTurnOn => 'Turn on the Numerology lens';
+  String get numerologyUnlockTurnOn => '数秘術レンズをオンにする';
 
   @override
-  String get numerologyUnlockTurnOff => 'Turn off the Numerology lens';
+  String get numerologyUnlockTurnOff => '数秘術レンズをオフにする';
 
   @override
-  String get numerologyUnlockOnMessage => 'The Numerology lens is on.';
+  String get numerologyUnlockOnMessage => '数秘術レンズはオンです。';
 
   @override
-  String get numerologyUnlockOffMessage => 'The Numerology lens is off.';
+  String get numerologyUnlockOffMessage => '数秘術レンズはオフです。';
 
   @override
-  String get numerologyDisclaimerTitle => 'Before you turn on numerology';
+  String get numerologyDisclaimerTitle => '数秘術をオンにする前に';
 
   @override
   String get numerologyDisclaimerBody =>
-      'Numbers are everywhere: dates, times, prices, number plates. If you look for patterns among them you will always find some. That is how attention works, not a sign that the numbers mean something.\n\nNumerology is a symbolic, cultural practice with a long history. It is not a science and it cannot predict anything.\n\nPlease don\'t make decisions about your health, money, relationships or safety from numbers alone.\n\nIf numbers start to feel like they are sending you messages, or you notice you keep checking them and find it hard to stop, step away from them for a while and talk to someone you trust or to a professional.';
+      '数字はどこにでもある：日付、時刻、価格、ナンバープレート。それらの中にパターンを探せば、必ず何か見つかる。それは注意の働きであり、数字に意味がある証拠ではない。\n\n数秘術は長い歴史を持つ象徴的・文化的な実践であり、科学ではなく、何も予測できない。\n\n健康、お金、人間関係、安全に関する決定を数字だけで行わないでください。\n\n数字がメッセージを送っているように感じたり、頻繁にチェックしてやめられなくなったりしたら、しばらく数字から離れ、信頼できる人や専門家に相談してください。';
 
   @override
-  String get numerologyDisclaimerAccept => 'I understand';
+  String get numerologyDisclaimerAccept => '理解しました';
 
   @override
-  String get numerologyDisclaimerCancel => 'Cancel';
+  String get numerologyDisclaimerCancel => 'キャンセル';
 
   @override
-  String get numerologyDisclaimerClose => 'Close';
+  String get numerologyDisclaimerClose => '閉じる';
 
   @override
-  String get numerologyReminder =>
-      'Symbolic, not predictive. Don\'t decide anything from numbers alone.';
+  String get numerologyReminder => '象徴的であり予測的ではない。数字だけで何も決定しないでください。';
 
   @override
-  String get numerologyReminderOpen => 'Read the full note';
+  String get numerologyReminderOpen => '全文を読む';
 
   @override
-  String get numerologyCardTitle => 'Numerology';
+  String get numerologyCardTitle => '数秘術';
 
   @override
-  String get numerologyCardBadge => 'ADJACENT SYSTEM';
+  String get numerologyCardBadge => '隣接システム';
 
   @override
-  String get numerologyTraditionWestern => 'Western';
+  String get numerologyTraditionWestern => '西洋';
 
   @override
-  String get numerologyTraditionHindu => 'Hindu';
+  String get numerologyTraditionHindu => 'ヒンドゥー';
 
   @override
-  String get numerologyTraditionSemantic => 'Numerology tradition';
+  String get numerologyTraditionSemantic => '数秘術の伝統';
 
   @override
-  String get numerologyNameLabel => 'Name (optional)';
+  String get numerologyNameLabel => '名前（任意）';
 
   @override
-  String get numerologyNameHint => 'Type a name to add a name number';
+  String get numerologyNameHint => '名前を入力して名前番号を追加';
 
   @override
-  String get numerologyCompute => 'Compute';
+  String get numerologyCompute => '計算';
 
   @override
-  String get numerologyRecompute => 'Recompute';
+  String get numerologyRecompute => '再計算';
 
   @override
-  String get numerologySave => 'Save to chart';
+  String get numerologySave => 'チャートに保存';
 
   @override
-  String get numerologyRemove => 'Remove from chart';
+  String get numerologyRemove => 'チャートから削除';
 
   @override
-  String get numerologySavedMessage => 'Numerology saved with this chart.';
+  String get numerologySavedMessage => 'このチャートに数秘術を保存しました。';
 
   @override
-  String get numerologyRemovedMessage => 'Numerology removed from this chart.';
+  String get numerologyRemovedMessage => 'このチャートから数秘術を削除しました。';
 
   @override
-  String get numerologyStoredNote => 'Saved with this chart.';
+  String get numerologyStoredNote => 'このチャートに保存済み。';
 
   @override
-  String get numerologyAdHocNote =>
-      'This chart is not in a case, so the numbers can\'t be saved with it.';
+  String get numerologyAdHocNote => 'このチャートはケースに属していないため、数字を保存できません。';
 
   @override
-  String get numerologyLifePath => 'Life Path';
+  String get numerologyLifePath => 'ライフパス';
 
   @override
-  String get numerologyBirthday => 'Birthday number';
+  String get numerologyBirthday => 'バースデー番号';
 
   @override
-  String get numerologyNameNumber => 'Name number';
+  String get numerologyNameNumber => 'ネームナンバー';
 
   @override
-  String get numerologyMulank => 'Mulank (birth-day number)';
+  String get numerologyMulank => 'ムーランク（誕生日番号）';
 
   @override
-  String get numerologyBhagyank => 'Bhagyank (destiny number)';
+  String get numerologyBhagyank => 'バギャンク（運命番号）';
 
   @override
   String numerologyRowSemantic(String label, int number, String meaning) {
@@ -13177,123 +12942,122 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String numerologyComputedAnnouncement(String label, int number) {
-    return '$label $number.';
+    return '$label $number。';
   }
 
   @override
   String get numerologyNeedsExactDate =>
-      'Numerology needs a full birth date. This chart records only part of it, so no numbers are shown rather than a guess.';
+      '数秘術には完全な生年月日が必要です。このチャートには一部しか記録されていないため、推測ではなく数字は表示されません。';
 
   @override
   String get numerologyNameNoLetters =>
-      'That name has no letters from A to Z to count, so there is no name number for it.';
+      'その名前にはAからZまでの文字が含まれていないため、ネームナンバーはありません。';
 
   @override
   String numerologyFailed(String reason) {
-    return 'Couldn\'t compute: $reason';
+    return '計算できませんでした: $reason';
   }
 
   @override
-  String get photoShareIncludeInFile => 'Include photos in the file';
+  String get photoShareIncludeInFile => 'ファイルに写真を含める';
 
   @override
   String get photoShareIncludeHint =>
-      'Photos travel in the shared file, AirDrop and Quick Share, not in the QR code.';
+      '写真は共有ファイル、AirDrop、Quick Shareに含まれ、QRコードには含まれません。';
 
   @override
-  String get adsOptInTitle => 'Show sponsor placements?';
+  String get adsOptInTitle => 'スポンサー掲載を表示しますか？';
 
   @override
   String get adsOptInBody =>
-      'This copy of PARABOLA can show small sponsor placements. They stay off unless you turn them on, and you can change this at any time in Support PARABOLA. Every feature works the same either way.';
+      'このPARABOLAのコピーでは、小さなスポンサー掲載を表示できます。オフのままにしておき、Support PARABOLAでいつでも変更できます。どちらの場合もすべての機能は同じです。';
 
   @override
   String get adsOptInMobileData =>
-      'If you say yes, ads come from Google AdMob. Google\'s consent form asks for your choice first where the law requires it, and AdMob may collect device identifiers and ad interactions. Nothing from your charts or vault is ever shared.';
+      'はいの場合、広告はGoogle AdMobから配信されます。法律で必要な場合、Googleの同意フォームがまず選択を求め、AdMobはデバイス識別子と広告の操作を収集する場合があります。チャートや金庫の情報が共有されることは決してありません。';
 
   @override
   String get adsOptInDesktopData =>
-      'If you say yes, ads come from Flutter Ads (Voyant Networks), which receives a random ID made only for this app, your platform, your device type and the app\'s name. No cross-app tracking, and nothing from your charts or vault is ever shared.';
+      'はいの場合、広告はFlutter Ads（Voyant Networks）から配信され、このアプリ専用のランダムID、プラットフォーム、デバイスの種類、アプリ名を受け取ります。アプリ間の追跡はなく、チャートや金庫の情報が共有されることは決してありません。';
 
   @override
   String get adsOptInHouseData =>
-      'On this platform the only placement is a card from the Department, which loads nothing from the internet.';
+      'このプラットフォームでは、唯一の掲載場所はDepartmentからのカードであり、インターネットから何も読み込みません。';
 
   @override
-  String get adsOptInNoData =>
-      'If you say no, no ad code runs and nothing is sent to any ad network.';
+  String get adsOptInNoData => 'いいえの場合、広告コードは実行されず、何も広告ネットワークに送信されません。';
 
   @override
-  String get adsOptInDecline => 'Keep off';
+  String get adsOptInDecline => 'オフのまま';
 
   @override
-  String get adsOptInAccept => 'Turn on';
+  String get adsOptInAccept => 'オンにする';
 
   @override
   String get adsOptInAccepted =>
-      'Sponsor placements are on. You can turn them off at any time in Support PARABOLA.';
+      'スポンサー掲載はオンになりました。Support PARABOLAでいつでもオフにできます。';
 
   @override
-  String get adsWhyAdsTitle => 'Why ads?';
+  String get adsWhyAdsTitle => 'なぜ広告なのか？';
 
   @override
-  String get adsWhyAdsSubtitle => 'Opens deptoftheunseen.science';
+  String get adsWhyAdsSubtitle => 'deptoftheunseen.scienceを開く';
 
   @override
-  String get calAddToCalendar => 'Add to calendar';
+  String get calAddToCalendar => 'カレンダーに追加';
 
   @override
-  String get calTransitsMenu => 'Transits to calendar';
+  String get calTransitsMenu => 'トランジットをカレンダーに追加';
 
   @override
   String calTransitsTitle(String name) {
-    return 'Transits to $name';
+    return '$nameへのトランジット';
   }
 
   @override
   String get calTransitsSubtitle =>
-      'Every exact transit from the Sun to Pluto to this chart over twelve months. Choose one to add it to your calendar.';
+      '太陽から冥王星まで、このチャートへの正確なトランジットを12ヶ月分表示します。追加したいものをカレンダーに選択してください。';
 
   @override
   String calFrom(String date) {
-    return 'From $date';
+    return '$dateから';
   }
 
   @override
-  String get calNoTransits => 'No exact transits in these twelve months.';
+  String get calNoTransits => 'この12ヶ月間に正確なトランジットはありません。';
 
   @override
   String calLoadFailed(String reason) {
-    return 'Couldn\'t find transits: $reason';
+    return 'トランジットを取得できませんでした: $reason';
   }
 
   @override
   String calTransitLine(String mover, String aspect, String natal) {
-    return '$mover $aspect natal $natal';
+    return '$mover $aspect ナタル $natal';
   }
 
   @override
   String calTransitDescription(String transit, String name) {
-    return '$transit for $name, exact at this time.';
+    return '$nameの$transit、この時点で正確です。';
   }
 
   @override
-  String get calOpened => 'Opened in your calendar. Save it there to keep it.';
+  String get calOpened => 'カレンダーで開きました。保存しておいてください。';
 
   @override
-  String get calNotOpened => 'Couldn\'t open a calendar app.';
+  String get calNotOpened => 'カレンダーアプリを開けませんでした。';
 
   @override
-  String get calElectionPick => 'Choose a window to add';
+  String get calElectionPick => '追加する期間を選択';
 
   @override
   String calElectionScore(String score, String grade) {
-    return 'Score $score · grade $grade';
+    return 'スコア $score · グレード $grade';
   }
 
   @override
   String calElectionEventTitle(String category) {
-    return 'Election: $category';
+    return 'エレクション: $category';
   }
 
   @override
@@ -13303,20 +13067,20 @@ class AppLocalizationsJa extends AppLocalizations {
     String moon,
     String phase,
   ) {
-    return 'Day ruler $day · hour ruler $hour · Moon in $moon, $phase';
+    return '日支配星 $day · 時支配星 $hour · 月が $moon、$phase';
   }
 
   @override
-  String get sourcesReadButton => 'Read traditional sources';
+  String get sourcesReadButton => '伝統的な資料を読む';
 
   @override
   String sourcesButtonSemantics(String topic, int passages, int books) {
-    return 'Read traditional sources about $topic: $passages passages in $books bundled books';
+    return '$topicに関する伝統的な資料を読む: $books冊の同梱書籍から$passages箇所';
   }
 
   @override
   String sourcesPickerTitle(String topic) {
-    return 'Read about $topic in';
+    return '$topicについて読む';
   }
 
   @override
@@ -13324,8 +13088,8 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count passages',
-      one: '1 passage',
+      other: '$count箇所',
+      one: '1箇所',
     );
     return '$_temp0';
   }
@@ -13337,12 +13101,12 @@ class AppLocalizationsJa extends AppLocalizations {
     int count,
     String topic,
   ) {
-    return '$title, $author: $count passages about $topic';
+    return '$title、$author著: $topicについて$count箇所';
   }
 
   @override
   String sourcesPassageOf(int index, int total, String topic) {
-    return 'Passage $index of $total about $topic';
+    return '$topicについて、$index / $total箇所目';
   }
 
   @override
@@ -13353,281 +13117,274 @@ class AppLocalizationsJa extends AppLocalizations {
     String book,
     String location,
   ) {
-    return 'Passage $index of $total about $topic, $book, $location';
+    return '$topicについて、$bookの$location、$index / $total箇所目';
   }
 
   @override
-  String get sourcesPrevPassage => 'Previous passage';
+  String get sourcesPrevPassage => '前の箇所';
 
   @override
-  String get sourcesNextPassage => 'Next passage';
+  String get sourcesNextPassage => '次の箇所';
 
   @override
   String sourcesMoreInBook(String topic) {
-    return 'More about $topic in this book';
+    return 'この本の$topicについてさらに見る';
   }
 
   @override
   String get sourcesRankedNote =>
-      'Ranked by how much each passage says about the topic; chapter headings that name it count most.';
+      '各箇所がトピックについてどれだけ述べているかに基づきランク付け。トピック名を含む章見出しが最も重視されます。';
 
   @override
   String sourcesOpenFailed(String title) {
-    return 'Couldn\'t open $title';
+    return '$titleを開けませんでした';
   }
 
   @override
-  String get shellSetConnectionsHeader => 'CONNECTIONS & SHARING';
+  String get shellSetConnectionsHeader => '接続と共有';
 
   @override
-  String get connSheetTitle => 'Connections & Sharing';
+  String get connSheetTitle => '接続と共有';
 
   @override
-  String get connToolsSub => 'Share, cast and pair devices in one place';
+  String get connToolsSub => '共有、キャスト、デバイスのペアリングを一箇所で';
 
   @override
-  String get connShareTitle => 'Share';
+  String get connShareTitle => '共有';
 
   @override
-  String get connShareSub =>
-      'Share your profile from Home, or the chart or case you have open';
+  String get connShareSub => 'ホームからプロフィールを開くか、開いているチャートまたはケースを共有';
 
   @override
-  String get connCastSub => 'Send the chart to a TV or wide display';
+  String get connCastSub => 'チャートをテレビや広いディスプレイに送信';
 
   @override
-  String get shellSetAutoReconnect => 'Reconnect Paired Devices Automatically';
+  String get shellSetAutoReconnect => 'ペアリング済みデバイスを自動で再接続';
 
   @override
   String get shellSetAutoReconnectSub =>
-      'Retry a silent authenticated connection when a paired device comes back online; no new pairing code';
+      'ペアリング済みデバイスがオンラインに戻った際、認証済みの静かな接続を再試行。新しいペアリングコードは不要';
 
   @override
-  String get connManagePeers => 'Manage Paired Devices';
+  String get connManagePeers => 'ペアリング済みデバイスを管理';
 
   @override
-  String get connManagePeersSub =>
-      'See paired devices, permissions and sync addresses';
+  String get connManagePeersSub => 'ペアリング済みデバイス、権限、同期アドレスを表示';
 
   @override
-  String get connOpenSettings => 'Connection Settings';
+  String get connOpenSettings => '接続設定';
 
   @override
-  String get connOpenSettingsSub =>
-      'Choose which share, cast and pairing controls appear';
+  String get connOpenSettingsSub => '表示する共有、キャスト、ペアリングのコントロールを選択';
 
   @override
-  String get connAllHidden =>
-      'Share, cast and LAN sync are all hidden. Turn one back on in Settings.';
+  String get connAllHidden => '共有、キャスト、LAN同期はすべて非表示です。設定でいずれかを再度オンにしてください。';
 
   @override
   String connPeersPaired(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count paired devices',
-      one: '1 paired device',
-      zero: 'No paired devices',
+      other: '$count台のペアリング済みデバイス',
+      one: '1台のペアリング済みデバイス',
+      zero: 'ペアリング済みデバイスなし',
     );
     return '$_temp0';
   }
 
   @override
-  String get printAction => 'Print';
+  String get printAction => '印刷';
 
   @override
-  String get printTitle => 'Print preview';
+  String get printTitle => '印刷プレビュー';
 
   @override
-  String get printNothingHere =>
-      'There is nothing to print on this screen yet.';
+  String get printNothingHere => 'この画面には印刷するものがありません。';
 
   @override
-  String get printPreparing => 'Preparing pages…';
+  String get printPreparing => 'ページを準備中…';
 
   @override
   String printFailed(String error) {
-    return 'Could not prepare the document: $error';
+    return 'ドキュメントを準備できませんでした: $error';
   }
 
   @override
   String printFooter(String date, int page, int pages) {
-    return 'PARABOLA · $date · Page $page of $pages';
+    return 'PARABOLA · $date · ページ $page / $pages';
   }
 
   @override
   String printPageOf(int page, int pages) {
-    return 'Page $page of $pages';
+    return 'ページ $page / $pages';
   }
 
   @override
   String printPreparingPages(int done, int total) {
-    return 'Preparing page $done of $total';
+    return 'ページ $done / $total を準備中';
   }
 
   @override
-  String get printOpenedInViewer =>
-      'Opened in your PDF viewer. Print from there.';
+  String get printOpenedInViewer => 'PDFビューアで開きました。そこから印刷してください。';
 
   @override
-  String get printUnavailable =>
-      'This device has no way to print. Save the PDF instead.';
+  String get printUnavailable => 'このデバイスでは印刷できません。PDFを保存してください。';
 
   @override
   String printSaved(String path) {
-    return 'Saved to $path';
+    return '$path に保存しました';
   }
 
   @override
-  String get printSavePdf => 'Save as PDF';
+  String get printSavePdf => 'PDFとして保存';
 
   @override
-  String get printPaper => 'Paper';
+  String get printPaper => '用紙';
 
   @override
-  String get printPortrait => 'Portrait';
+  String get printPortrait => '縦';
 
   @override
-  String get printLandscape => 'Landscape';
+  String get printLandscape => '横';
 
   @override
-  String get printBlackAndWhite => 'Black and white';
+  String get printBlackAndWhite => 'モノクロ';
 
   @override
-  String get printInclude => 'Include';
+  String get printInclude => '含める';
 
   @override
-  String get printNothingIncluded => 'Choose at least one part to print.';
+  String get printNothingIncluded => '印刷する項目を1つ以上選択してください。';
 
   @override
-  String get printScreenPicture => 'Picture of the screen';
+  String get printScreenPicture => '画面の写真';
 
   @override
-  String get printSecChart => 'Chart';
+  String get printSecChart => 'チャート';
 
   @override
-  String get printSecBirth => 'Birth data';
+  String get printSecBirth => '出生データ';
 
   @override
-  String get printSecPositions => 'Positions';
+  String get printSecPositions => '位置';
 
   @override
-  String get printSecMap => 'Map';
+  String get printSecMap => 'マップ';
 
   @override
-  String get printSecFamily => 'Family tree';
+  String get printSecFamily => 'ファミリーツリー';
 
   @override
-  String get printSecPeople => 'People';
+  String get printSecPeople => '人物';
 
   @override
-  String get printMajorPeriods => 'Major periods';
+  String get printMajorPeriods => '主要期間';
 
   @override
-  String get printSubPeriods => 'Sub-periods';
+  String get printSubPeriods => 'サブ期間';
 
   @override
-  String get printResults => 'Results';
+  String get printResults => '結果';
 
   @override
-  String get printScript => 'Script';
+  String get printScript => 'スクリプト';
 
   @override
-  String get printCalculation => 'Calculation';
+  String get printCalculation => '計算';
 
   @override
-  String get printRun => 'Calculated';
+  String get printRun => '計算済み';
 
   @override
-  String get printHits => 'Hits';
+  String get printHits => 'ヒット数';
 
   @override
-  String get printDate => 'Date';
+  String get printDate => '日付';
 
   @override
-  String get printTime => 'Time';
+  String get printTime => '時刻';
 
   @override
-  String get printPlace => 'Place';
+  String get printPlace => '場所';
 
   @override
-  String get printCoordinates => 'Coordinates';
+  String get printCoordinates => '座標';
 
   @override
-  String get printUniversalTime => 'Universal time';
+  String get printUniversalTime => '世界時';
 
   @override
-  String get printHouseSystem => 'House system';
+  String get printHouseSystem => 'ハウスシステム';
 
   @override
-  String get printSystem => 'System';
+  String get printSystem => 'システム';
 
   @override
-  String get printZodiac => 'Zodiac';
+  String get printZodiac => '黄道帯';
 
   @override
-  String get printAyanamsa => 'Ayanamsa';
+  String get printAyanamsa => 'アヤナムシャ';
 
   @override
-  String get printNakshatra => 'Nakshatra';
+  String get printNakshatra => 'ナクシャトラ';
 
   @override
-  String get printNakshatraLord => 'Nakshatra lord';
+  String get printNakshatraLord => 'ナクシャトラ・ロード';
 
   @override
-  String get printBirthBalance => 'Balance at birth';
+  String get printBirthBalance => '生時のバランス';
 
   @override
-  String get printNow => 'now';
+  String get printNow => '現在';
 
   @override
-  String get printColPosition => 'Position';
+  String get printColPosition => '位置';
 
   @override
-  String get printColMotion => 'Motion';
+  String get printColMotion => '運動';
 
   @override
-  String get printColDeclination => 'Declination';
+  String get printColDeclination => '赤緯';
 
   @override
-  String get printColCusp => 'Cusp';
+  String get printColCusp => 'カスプ';
 
   @override
-  String get printColFormula => 'Formula';
+  String get printColFormula => '計算式';
 
   @override
-  String get printColLevel => 'Level';
+  String get printColLevel => 'レベル';
 
   @override
-  String get printColNotes => 'Notes';
+  String get printColNotes => 'メモ';
 
   @override
-  String get printColPeriod => 'Period';
+  String get printColPeriod => '期間';
 
   @override
-  String get printColYears => 'Years';
+  String get printColYears => '年数';
 
   @override
-  String get printColAngle => 'Angle';
+  String get printColAngle => '角度';
 
   @override
-  String get printColCountry => 'Country';
+  String get printColCountry => '国';
 
   @override
-  String get printColDistance => 'Distance';
+  String get printColDistance => '距離';
 
   @override
-  String get printColLatitude => 'Latitude';
+  String get printColLatitude => '緯度';
 
   @override
-  String get printColNear => 'Near';
+  String get printColNear => '近接';
 
   @override
-  String get printColDetails => 'Details';
+  String get printColDetails => '詳細';
 
   @override
   String printDegPerDay(String speed) {
-    return '$speed°/day';
+    return '$speed°/日';
   }
 
   @override
@@ -13636,381 +13393,369 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get printOutOfBounds => 'out of bounds';
+  String get printOutOfBounds => '境界外';
 
   @override
-  String get printZrPeak => 'peak';
+  String get printZrPeak => 'ピーク';
 
   @override
-  String get printZrPrePeak => 'before the peak';
+  String get printZrPrePeak => 'ピーク前';
 
   @override
-  String get printZrPostPeak => 'after the peak';
+  String get printZrPostPeak => 'ピーク後';
 
   @override
-  String get printZrForeshadowing => 'foreshadowing';
+  String get printZrForeshadowing => '前兆';
 
   @override
-  String get printZrLoosing => 'loosing of the bond';
+  String get printZrLoosing => '絆の解放';
 
   @override
-  String get printWheelLabel => 'Chart wheel';
+  String get printWheelLabel => 'チャートホイール';
 
   @override
   String printBiwheelCaption(String outer) {
-    return 'Inner wheel: natal. Outer wheel: $outer.';
+    return '内側のホイール：ネイタル。外側のホイール：$outer。';
   }
 
   @override
   String printPhotoOf(String name) {
-    return 'Photo of $name';
+    return '$name の写真';
   }
 
   @override
-  String get printLocked => 'Locked. Unlock the vault to print this.';
+  String get printLocked => 'ロックされています。この項目を印刷するには金庫を解除してください。';
 
   @override
-  String get printAcgMapLabel => 'World map with planetary lines';
+  String get printAcgMapLabel => '惑星線入り世界地図';
 
   @override
   String get printAcgLegend =>
-      'Solid lines: Midheaven and Ascendant. Dashed lines: Imum Coeli and Descendant. Small circles mark where each planet was overhead. The double ring marks the birthplace.';
+      '実線：天頂点とアセンダント。破線：天底点とディセンダント。小さな円は各惑星が天頂にあった位置を示します。二重円は出生地を示します。';
 
   @override
-  String get printAcgPerPlanet => 'One map per planet';
+  String get printAcgPerPlanet => '惑星ごとに地図を表示';
 
   @override
-  String get printAcgCities => 'Cities near the lines';
+  String get printAcgCities => '線の近くの都市';
 
   @override
-  String get printAcgParans => 'Parans';
+  String get printAcgParans => 'パラン';
 
   @override
   String printFamilyTitle(String name) {
-    return '$name — family tree';
+    return '$name — ファミリーツリー';
   }
 
   @override
   String printFamilyLabel(int count) {
-    return 'Family tree of $count people';
+    return '$count人のファミリーツリー';
   }
 
   @override
-  String get printFamilyLegend =>
-      'Lines down: parent to child. Double lines: partners. Dashed lines: siblings.';
+  String get printFamilyLegend => '縦線：親から子へ。二重線：パートナー。破線：兄弟姉妹。';
 
   @override
-  String get printParents => 'Parents';
+  String get printParents => '両親';
 
   @override
-  String get printPartners => 'Partners';
+  String get printPartners => 'パートナー';
 
   @override
-  String get printChildren => 'Children';
+  String get printChildren => '子供';
 
   @override
-  String get progTitle => 'Progressions & solar arc';
+  String get progTitle => 'プログレッション＆ソーラーアーク';
 
   @override
-  String get progSubtitle =>
-      'Where the chart has moved to, next to where it began';
+  String get progSubtitle => 'ホロスコープが移動した位置と、始まりの位置';
 
   @override
-  String get progSecondary => 'Secondary';
+  String get progSecondary => 'セカンダリー';
 
   @override
-  String get progSolarArc => 'Solar arc';
+  String get progSolarArc => 'ソーラーアーク';
 
   @override
-  String get progTertiary => 'Tertiary';
+  String get progTertiary => 'ターティアリー';
 
   @override
-  String get progMinor => 'Minor';
+  String get progMinor => 'マイナー';
 
   @override
-  String get progSecondaryFull => 'Secondary progressions';
+  String get progSecondaryFull => 'セカンダリープログレッション';
 
   @override
-  String get progSolarArcFull => 'Solar arc directions';
+  String get progSolarArcFull => 'ソーラーアークディレクション';
 
   @override
-  String get progTertiaryFull => 'Tertiary progressions';
+  String get progTertiaryFull => 'ターティアリープログレッション';
 
   @override
-  String get progMinorFull => 'Minor progressions';
+  String get progMinorFull => 'マイナープログレッション';
 
   @override
-  String get progSecondaryHelp =>
-      'One day after birth stands for one year of life.';
+  String get progSecondaryHelp => '誕生後1日が人生の1年に相当します。';
 
   @override
-  String get progSolarArcHelp =>
-      'Every point moves by the distance the progressed Sun has travelled, about one degree a year.';
+  String get progSolarArcHelp => 'すべてのポイントは、進化した太陽が移動した距離（約1年で1度）だけ移動します。';
 
   @override
-  String get progTertiaryHelp =>
-      'One day after birth stands for one lunar month of life.';
+  String get progTertiaryHelp => '誕生後1日が人生の1ヶ月に相当します。';
 
   @override
-  String get progMinorHelp =>
-      'One lunar month after birth stands for one year of life.';
+  String get progMinorHelp => '誕生後1ヶ月が人生の1年に相当します。';
 
   @override
-  String get progDate => 'Date';
+  String get progDate => '日付';
 
   @override
   String progAgeValue(String age) {
-    return 'Age $age';
+    return '年齢 $age';
   }
 
   @override
-  String get progArc => 'Arc';
+  String get progArc => 'アーク';
 
   @override
-  String get progProgressedDay => 'Progressed moment';
+  String get progProgressedDay => '進化した瞬間';
 
   @override
-  String get progAYearBack => 'One year back';
+  String get progAYearBack => '1年前';
 
   @override
-  String get progAYearOn => 'One year on';
+  String get progAYearOn => '1年後';
 
   @override
-  String get progAMonthBack => 'One month back';
+  String get progAMonthBack => '1ヶ月前';
 
   @override
-  String get progAMonthOn => 'One month on';
+  String get progAMonthOn => '1ヶ月後';
 
   @override
-  String get progToday => 'Today';
+  String get progToday => '今日';
 
   @override
-  String get progPickDate => 'Choose a date';
+  String get progPickDate => '日付を選択';
 
   @override
-  String get progContacts => 'Contacts to the natal chart';
+  String get progContacts => 'ネイタルチャートへのコンタクト';
 
   @override
-  String get progNoContacts =>
-      'No exact contacts within one degree on this date.';
+  String get progNoContacts => 'この日付では、1度以内の正確なコンタクトはありません。';
 
   @override
-  String get progNatalHouse => 'Natal house';
+  String get progNatalHouse => 'ネイタルハウス';
 
   @override
-  String get progLunations => 'Progressed new and full moons';
+  String get progLunations => '進化した新月と満月';
 
   @override
-  String get progNewMoon => 'Progressed new moon';
+  String get progNewMoon => '進化した新月';
 
   @override
-  String get progFullMoon => 'Progressed full moon';
+  String get progFullMoon => '進化した満月';
 
   @override
-  String get progOpenInChart => 'Open in the full chart view';
+  String get progOpenInChart => 'フルチャートビューで開く';
 
   @override
-  String get progRelated => 'More timing techniques';
+  String get progRelated => 'その他のタイミング手法';
 
   @override
-  String get progTransits => 'Transits timeline';
+  String get progTransits => 'トランジットタイムライン';
 
   @override
-  String get progProfections => 'Profections';
+  String get progProfections => 'プロフェクション';
 
   @override
-  String get progPrimary => 'Primary directions';
+  String get progPrimary => 'プライマリーディレクション';
 
   @override
-  String get progReturns => 'Solar and lunar returns';
+  String get progReturns => 'ソーラーリターン＆ルナーリターン';
 
   @override
-  String get progZr => 'Zodiacal releasing';
+  String get progZr => 'ゾディアカルリリース';
 
   @override
-  String get progNeedsChart =>
-      'Choose a chart to see its progressions and solar arc.';
+  String get progNeedsChart => 'チャートを選択して、そのプログレッションとソーラーアークを表示してください。';
 
   @override
-  String get progNoHouses =>
-      'This chart has no exact time or place, so houses and angles are left out.';
+  String get progNoHouses => '正確な時刻と場所がないため、ハウスとアングルは表示されません';
 
   @override
   String progFailed(String error) {
-    return 'Could not calculate this date: $error';
+    return 'この日付を計算できませんでした: $error';
   }
 
   @override
-  String get progCardHint =>
-      'Secondary, solar arc, tertiary and minor, for any date';
+  String get progCardHint => 'セカンダリ、ソーラーアーク、ターティアリ、マイナー。任意の日付に対応';
 
   @override
-  String get printArabicParts => 'Arabic parts';
+  String get printArabicParts => 'アラビックパーツ';
 
   @override
-  String get printFixedStars => 'Fixed stars';
+  String get printFixedStars => '固定星';
 
   @override
-  String get printAsteroids => 'Asteroids';
+  String get printAsteroids => '小惑星';
 
   @override
-  String get printOrPdf => 'Print or save as PDF';
+  String get printOrPdf => '印刷またはPDFとして保存';
 
   @override
   String progExactAround(String date) {
-    return 'exact around $date';
+    return '$date頃に正確';
   }
 
   @override
-  String get printYearSigns => 'Signs through the year';
+  String get printYearSigns => '1年を通るサイン';
 
   @override
-  String get printPeak => 'Exact (UTC)';
+  String get printPeak => '正確（UTC）';
 
   @override
-  String get printDateUtc => 'Date (UTC)';
+  String get printDateUtc => '日付（UTC）';
 
   @override
-  String get printStartUtc => 'Start (UTC)';
+  String get printStartUtc => '開始（UTC）';
 
   @override
-  String get printEndUtc => 'End (UTC)';
+  String get printEndUtc => '終了（UTC）';
 
   @override
   String chartShowBodyAspectLines(String body) {
-    return 'Show $body\'s aspect lines';
+    return '$bodyのアスペクトラインを表示';
   }
 
   @override
-  String get caseCreateTypeFamily => 'Family';
+  String get caseCreateTypeFamily => 'ファミリー';
 
   @override
-  String get chartLinkAddExisting => 'Add existing chart…';
+  String get chartLinkAddExisting => '既存のチャートを追加…';
 
   @override
-  String get chartLinkAddExistingTitle => 'Add a chart from your vault';
+  String get chartLinkAddExistingTitle => 'ボルトからチャートを追加';
 
   @override
   String get chartLinkAddExistingIntro =>
-      'The chart stays in its own case and shows here too. Edits made in either case change the same chart.';
+      'チャートは元のケースに残り、こちらにも表示されます。どちらかのケースで編集すると、同じチャートに変更が反映されます';
 
   @override
-  String get chartLinkSearchLabel => 'Search charts by name, case or date';
+  String get chartLinkSearchLabel => '名前、ケース、日付でチャートを検索';
 
   @override
-  String get chartLinkNoCharts => 'No other charts to add yet.';
+  String get chartLinkNoCharts => '追加できる他のチャートはまだありません';
 
   @override
   String chartLinkNoMatch(String query) {
-    return 'Nothing matches “$query”.';
+    return '「$query」に一致するものはありません';
   }
 
   @override
   String chartLinkPickSubtitle(String caseTitle, String date) {
-    return 'In $caseTitle · $date';
+    return '$caseTitle · $date';
   }
 
   @override
   String chartLinkAdded(String chart, String caseTitle) {
-    return '$chart added to $caseTitle';
+    return '$chartを$caseTitleに追加しました';
   }
 
   @override
   String chartLinkFailed(String error) {
-    return 'Could not add the chart: $error';
+    return 'チャートを追加できませんでした: $error';
   }
 
   @override
-  String get chartLinkAlsoAdd => 'Also add to…';
+  String get chartLinkAlsoAdd => '他にも追加…';
 
   @override
   String chartLinkAlsoAddTitle(String chart) {
-    return 'Also show $chart in another case';
+    return '$chartを別のケースにも表示';
   }
 
   @override
-  String get chartLinkCaseSearchLabel => 'Search cases';
+  String get chartLinkCaseSearchLabel => 'ケースを検索';
 
   @override
-  String get chartLinkNoCases => 'There is no other case to add it to.';
+  String get chartLinkNoCases => '追加先の他のケースはありません';
 
   @override
-  String get chartLinkBadge => 'Linked';
+  String get chartLinkBadge => 'リンク済み';
 
   @override
   String chartLinkedFrom(String caseTitle) {
-    return 'Linked from case $caseTitle';
+    return 'ケース$caseTitleからリンクされています';
   }
 
   @override
   String chartLinkRemove(String chart, String caseTitle) {
-    return 'Remove $chart from this case (it stays in $caseTitle)';
+    return '$chartをこのケースから削除（$caseTitleには残ります）';
   }
 
   @override
   String chartLinkRemoved(String chart) {
-    return '$chart removed from this case';
+    return '$chartをこのケースから削除しました';
   }
 
   @override
-  String get familyAddMember => 'Add family member';
+  String get familyAddMember => '家族を追加';
 
   @override
-  String get familyNewPerson => 'New person';
+  String get familyNewPerson => '新しい人物';
 
   @override
   String get familyMemberHint =>
-      'Add people from any case in your vault, or create a new chart, then connect them with relationships.';
+      'ボルト内のどのケースからでも人物を追加するか、新しいチャートを作成し、関係でつなげてください';
 
   @override
-  String get globePickerTitle => 'Pick a place on the globe';
+  String get globePickerTitle => '地球上の場所を選択';
 
   @override
-  String get globePickerAction => 'Pick on globe';
+  String get globePickerAction => '地球上で選択';
 
   @override
-  String get globePickerButtonTooltip => 'Find the place on a globe';
+  String get globePickerButtonTooltip => '地球上で場所を検索';
 
   @override
   String get globePickerIntro =>
-      'Drag to turn the globe, pinch or scroll to zoom, tap to drop a pin. You can also search for a city or type coordinates.';
+      'ドラッグで地球を回転、ピンチまたはスクロールでズーム、タップでピンを設置。都市を検索するか、座標を入力することもできます';
 
   @override
-  String get globePickerSearchLabel => 'Search for a city';
+  String get globePickerSearchLabel => '都市を検索';
 
   @override
   String globePickerNoMatch(String query) {
-    return 'No city matches “$query”. Tap the globe or type coordinates instead.';
+    return '「$query」に一致する都市はありません。地球儀をタップするか、座標を入力してください。';
   }
 
   @override
-  String get globePickerGlobeLabel =>
-      'Globe. Arrow keys move the pin, plus and minus zoom, Enter confirms.';
+  String get globePickerGlobeLabel => '地球儀。矢印キーでピンを移動、プラスとマイナスでズーム、Enterで確定。';
 
   @override
-  String get globePickerNoPin => 'No pin yet';
+  String get globePickerNoPin => 'ピンはまだ設定されていません';
 
   @override
-  String get globePickerNoPinHint =>
-      'Tap the globe, search for a city, or type coordinates.';
+  String get globePickerNoPinHint => '地球儀をタップするか、都市を検索するか、座標を入力してください。';
 
   @override
-  String get globePickerLatLabel => 'Latitude (degrees)';
+  String get globePickerLatLabel => '緯度（度）';
 
   @override
-  String get globePickerLonLabel => 'Longitude (degrees)';
+  String get globePickerLonLabel => '経度（度）';
 
   @override
-  String get globePickerNorth => 'north';
+  String get globePickerNorth => '北';
 
   @override
-  String get globePickerSouth => 'south';
+  String get globePickerSouth => '南';
 
   @override
-  String get globePickerEast => 'east';
+  String get globePickerEast => '東';
 
   @override
-  String get globePickerWest => 'west';
+  String get globePickerWest => '西';
 
   @override
   String get globePickerHemiN => 'N';
@@ -14025,578 +13770,561 @@ class AppLocalizationsJa extends AppLocalizations {
   String get globePickerHemiW => 'W';
 
   @override
-  String get globePickerApplyCoords => 'Go to coordinates';
+  String get globePickerApplyCoords => '座標へ移動';
 
   @override
-  String get globePickerBadCoords =>
-      'Latitude must be 0–90 and longitude 0–180.';
+  String get globePickerBadCoords => '緯度は0〜90、経度は0〜180で入力してください。';
 
   @override
-  String get globePickerNudgeNorth => 'Move pin north';
+  String get globePickerNudgeNorth => 'ピンを北へ移動';
 
   @override
-  String get globePickerNudgeSouth => 'Move pin south';
+  String get globePickerNudgeSouth => 'ピンを南へ移動';
 
   @override
-  String get globePickerNudgeEast => 'Move pin east';
+  String get globePickerNudgeEast => 'ピンを東へ移動';
 
   @override
-  String get globePickerNudgeWest => 'Move pin west';
+  String get globePickerNudgeWest => 'ピンを西へ移動';
 
   @override
-  String get globePickerZoomIn => 'Zoom in';
+  String get globePickerZoomIn => 'ズームイン';
 
   @override
-  String get globePickerZoomOut => 'Zoom out';
+  String get globePickerZoomOut => 'ズームアウト';
 
   @override
   String globePickerNear(String city, String km) {
-    return 'Near $city, $km km';
+    return '$city付近、$km km';
   }
 
   @override
   String globePickerTimezone(String tz) {
-    return 'Time zone: $tz';
+    return 'タイムゾーン：$tz';
   }
 
   @override
   String globePickerSpoken(String lat, String ns, String lon, String ew) {
-    return '$lat° $ns, $lon° $ew';
+    return '$lat° $ns、$lon° $ew';
   }
 
   @override
-  String get globePickerUse => 'Use this place';
+  String get globePickerUse => 'この場所を使用';
 
   @override
-  String get globePickerCancel => 'Cancel';
+  String get globePickerCancel => 'キャンセル';
 
   @override
-  String get lwTitle => 'Desktop chart widgets';
+  String get lwTitle => 'デスクトップチャートウィジェット';
 
   @override
-  String get lwStudioEntry => 'Desktop chart widget';
+  String get lwStudioEntry => 'デスクトップチャートウィジェット';
 
   @override
-  String get lwIntro =>
-      'A live chart wheel that sits on your desktop. Each widget runs in its own small window.';
+  String get lwIntro => 'デスクトップに常駐するライブチャートホイール。各ウィジェットは別々の小さなウィンドウで動作します。';
 
   @override
-  String get lwAdd => 'Add widget';
+  String get lwAdd => 'ウィジェットを追加';
 
   @override
-  String get lwEdit => 'Edit widget';
+  String get lwEdit => 'ウィジェットを編集';
 
   @override
-  String get lwEmpty => 'No desktop widgets yet.';
+  String get lwEmpty => 'デスクトップウィジェットはまだありません。';
 
   @override
-  String get lwSkyNow => 'Sky now';
+  String get lwSkyNow => '現在の空';
 
   @override
-  String get lwChart => 'Chart';
+  String get lwChart => 'チャート';
 
   @override
-  String get lwWidgetName => 'Name';
+  String get lwWidgetName => '名前';
 
   @override
-  String get lwTransits => 'Show transits on an outer ring';
+  String get lwTransits => '外側のリングにトランジットを表示';
 
   @override
-  String get lwAspects => 'Show aspect lines';
+  String get lwAspects => 'アスペクトラインを表示';
 
   @override
   String lwSize(int px) {
-    return 'Size: $px px';
+    return 'サイズ：$px px';
   }
 
   @override
   String lwOpacity(int percent) {
-    return 'Opacity: $percent%';
+    return '不透明度：$percent%';
   }
 
   @override
-  String get lwRefresh => 'Refresh';
+  String get lwRefresh => '更新';
 
   @override
-  String get lwRefreshLive => 'Live (whenever something visibly moves)';
+  String get lwRefreshLive => 'ライブ（目に見える動きがあるたびに）';
 
   @override
-  String get lwEvery10s => 'Every 10 seconds';
+  String get lwEvery10s => '10秒ごと';
 
   @override
-  String get lwEvery30s => 'Every 30 seconds';
+  String get lwEvery30s => '30秒ごと';
 
   @override
-  String get lwEvery1m => 'Every minute';
+  String get lwEvery1m => '1分ごと';
 
   @override
-  String get lwEvery5m => 'Every 5 minutes';
+  String get lwEvery5m => '5分ごと';
 
   @override
-  String get lwEvery15m => 'Every 15 minutes';
+  String get lwEvery15m => '15分ごと';
 
   @override
-  String get lwEvery1h => 'Every hour';
+  String get lwEvery1h => '1時間ごと';
 
   @override
-  String get lwPosition => 'Position';
+  String get lwPosition => '位置';
 
   @override
-  String get lwAnchorTopLeft => 'Top left';
+  String get lwAnchorTopLeft => '左上';
 
   @override
-  String get lwAnchorTopRight => 'Top right';
+  String get lwAnchorTopRight => '右上';
 
   @override
-  String get lwAnchorBottomLeft => 'Bottom left';
+  String get lwAnchorBottomLeft => '左下';
 
   @override
-  String get lwAnchorBottomRight => 'Bottom right';
+  String get lwAnchorBottomRight => '右下';
 
   @override
-  String get lwAnchorCenter => 'Center';
+  String get lwAnchorCenter => '中央';
 
   @override
   String lwMarginX(int px) {
-    return 'Distance from the side: $px px';
+    return '横方向の距離: $px px';
   }
 
   @override
   String lwMarginY(int px) {
-    return 'Distance from the top or bottom: $px px';
+    return '上下方向の距離: $px px';
   }
 
   @override
-  String get lwMonitor => 'Screen';
+  String get lwMonitor => '画面';
 
   @override
-  String get lwMonitorPrimary => 'Main screen';
+  String get lwMonitorPrimary => 'メイン画面';
 
   @override
   String lwMonitorN(int n) {
-    return 'Screen $n';
+    return '画面 $n';
   }
 
   @override
-  String get lwSave => 'Save';
+  String get lwSave => '保存';
 
   @override
-  String get lwCancel => 'Cancel';
+  String get lwCancel => 'キャンセル';
 
   @override
-  String get lwStart => 'Show on desktop';
+  String get lwStart => 'デスクトップに表示';
 
   @override
-  String get lwStop => 'Close widget';
+  String get lwStop => 'ウィジェットを閉じる';
 
   @override
-  String get lwDelete => 'Delete';
+  String get lwDelete => '削除';
 
   @override
-  String get lwNotRunning => 'Not running';
+  String get lwNotRunning => '停止中';
 
   @override
   String lwRunningMode(String mode) {
-    return 'Running: $mode';
+    return '実行中: $mode';
   }
 
   @override
-  String get lwModeLayerShell => 'on the desktop layer';
+  String get lwModeLayerShell => 'デスクトップレイヤー上';
 
   @override
-  String get lwModeKeepBelow => 'borderless window kept below others';
+  String get lwModeKeepBelow => '他のウィンドウの下に固定する枠なしウィンドウ';
 
   @override
-  String get lwModeUnpositioned =>
-      'borderless window kept below others (this desktop chooses where it goes)';
+  String get lwModeUnpositioned => '他のウィンドウの下に固定する枠なしウィンドウ（このデスクトップが位置を決定）';
 
   @override
-  String get lwModeDesktopLevel => 'on the desktop level';
+  String get lwModeDesktopLevel => 'デスクトップレベル上';
 
   @override
-  String get lwModeToolWindow =>
-      'borderless window at the bottom, no taskbar button';
+  String get lwModeToolWindow => '下部の枠なしウィンドウ、タスクバーにボタンなし';
 
   @override
-  String get lwModeUnknown => 'window';
+  String get lwModeUnknown => 'ウィンドウ';
 
   @override
-  String get lwAutostart => 'Start with my session';
+  String get lwAutostart => 'セッション開始時に起動';
 
   @override
   String lwAutostartWritten(String path) {
-    return 'Added to session startup: $path';
+    return 'セッションスタートアップに追加しました: $path';
   }
 
   @override
-  String get lwAutostartRemoved => 'Removed from session startup.';
+  String get lwAutostartRemoved => 'セッションスタートアップから削除しました。';
 
   @override
   String get lwSupportLayerShell =>
-      'Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.';
+      'お使いのデスクトップはデスクトップレイヤーウィジェット（wlr-layer-shell、KDE Plasma、Sway、Hyprland、niri、COSMICなど）をサポートしています：ウィジェットはウィンドウの下に留まります。';
 
   @override
   String get lwSupportGnome =>
-      'GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.';
+      'GNOMEではアプリがデスクトップレイヤーにウィンドウを配置できないため、ウィジェットは他のウィンドウの下に固定する枠なしウィンドウとして開きます。';
 
   @override
-  String get lwSupportX11 =>
-      'On X11 the widget opens as a borderless window kept below others.';
+  String get lwSupportX11 => 'X11ではウィジェットは他のウィンドウの下に固定する枠なしウィンドウとして開きます。';
 
   @override
   String get lwSupportWindows =>
-      'On Windows the widget is a borderless window with no taskbar button, kept below other windows.';
+      'Windowsではウィジェットはタスクバーボタンなしの枠なしウィンドウで、他のウィンドウの下に留まります。';
 
   @override
   String get lwSupportMac =>
-      'On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.';
+      'macOSではウィジェットはすべてのSpaceでデスクトップレベルに配置され、Dockやアプリ切り替えに表示されません。';
 
   @override
-  String get lwDesktopOnly =>
-      'Desktop widgets are available on Linux, Windows and macOS.';
+  String get lwDesktopOnly => 'デスクトップウィジェットはLinux、Windows、macOSで利用できます';
 
   @override
-  String get lwMenuRefresh => 'Refresh now';
+  String get lwMenuRefresh => '今すぐ更新';
 
   @override
-  String get lwMenuTransitsOn => 'Show transits';
+  String get lwMenuTransitsOn => 'トランジットを表示';
 
   @override
-  String get lwMenuTransitsOff => 'Hide transits';
+  String get lwMenuTransitsOff => 'トランジットを非表示';
 
   @override
-  String get lwMenuOpen => 'Open in PARABOLA';
+  String get lwMenuOpen => 'PARABOLAで開く';
 
   @override
-  String get lwMenuSettings => 'Widget settings';
+  String get lwMenuSettings => 'ウィジェット設定';
 
   @override
-  String get lwMenuClose => 'Close widget';
+  String get lwMenuClose => 'ウィジェットを閉じる';
 
   @override
-  String get lwWheelHint =>
-      'Press Enter for the widget menu, R to refresh, T to show or hide transits.';
+  String get lwWheelHint => 'Enterでウィジェットメニュー、Rで更新、Tでトランジットの表示/非表示を切り替え';
 
   @override
-  String get lwLoading => 'Loading chart…';
+  String get lwLoading => 'チャートを読み込み中…';
 
   @override
   String lwError(String reason) {
-    return 'Couldn\'t draw the chart: $reason';
+    return 'チャートを描画できませんでした: $reason';
   }
 
   @override
   String lwStartFailed(String reason) {
-    return 'Couldn\'t start the widget: $reason';
+    return 'ウィジェットを起動できませんでした: $reason';
   }
 
   @override
-  String get wwTitle => 'Home screen chart wheel';
+  String get wwTitle => 'ホーム画面チャートホイール';
 
   @override
   String get wwIntro =>
-      'A big chart wheel for your home screen. Add it from your home screen\'s widget list, then choose here what it shows.';
+      'ホーム画面用の大きなチャートホイールです。ホーム画面のウィジェット一覧から追加し、ここで表示内容を選択してください';
 
   @override
   String get wwLiveAndroid =>
-      'The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.';
+      '画面がオンの間、ホイール上で目に見えて動くものがあるたびに再描画されます。PARABOLAを閉じていても動作します';
 
   @override
   String get wwLiveIos =>
-      'PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.';
+      'PARABOLAを開くたびに、次の12時間分のホイールを準備します。最新の状態を保つには、1日に2回以上アプリを開いてください';
 
   @override
-  String get wwPrivacy =>
-      'When the vault is locked, the widget shows the sky now, without names.';
+  String get wwPrivacy => '金庫がロックされている間、ウィジェットは名前なしで現在の空を表示します';
 
   @override
-  String get wwPreview => 'Preview';
+  String get wwPreview => 'プレビュー';
 
   @override
-  String get wwSave => 'Save and update widget';
+  String get wwSave => '保存してウィジェットを更新';
 
   @override
-  String get wwSaved => 'Chart wheel widget updated.';
+  String get wwSaved => 'チャートホイールウィジェットを更新しました';
 
   @override
-  String get wwSaveFailed => 'The widget could not be updated. Try again.';
+  String get wwSaveFailed => 'ウィジェットを更新できませんでした。もう一度お試しください';
 
   @override
-  String get toolPlanStandInside => 'Stand inside this sky';
+  String get toolPlanStandInside => 'この空の中に立つ';
 
   @override
-  String get toolPlanSkyAppMissing =>
-      'PARABOLA Sky is not installed on this device.';
+  String get toolPlanSkyAppMissing => 'このデバイスにPARABOLA Skyはインストールされていません';
 
   @override
   String setLanRevokeConfirm(Object name) {
-    return '$name stops syncing until you pair it again.';
+    return '$nameは再度ペアリングするまで同期を停止します';
   }
 
   @override
-  String get setLinkRevoke => 'Revoke';
+  String get setLinkRevoke => '取り消す';
 
   @override
   String get setLinkRevokeConfirm =>
-      'Apps that use this token lose access at once. It can\'t be restored; you would make a new one.';
+      'このトークンを使用するアプリはすぐにアクセスを失います。復元はできません。新しいトークンを作成してください';
 
   @override
-  String get setLinkSeriesConfirm =>
-      'All its data points are deleted. This can\'t be undone.';
+  String get setLinkSeriesConfirm => 'すべてのデータポイントが削除されます。この操作は元に戻せません';
 
   @override
-  String get shellRemoved => 'Removed';
+  String get shellRemoved => '削除されました';
 
   @override
   String shellRemovedNamed(Object name) {
-    return '$name removed';
+    return '$nameを削除しました';
   }
 
   @override
-  String get shellResetDone => 'Back to the defaults';
+  String get shellResetDone => 'デフォルトに戻しました';
 
   @override
   String dashUnpinNamed(Object name) {
-    return 'Unpin $name';
+    return '$nameのピンを外す';
   }
 
   @override
-  String get shellUndoFailed => 'Couldn\'t bring that back';
+  String get shellUndoFailed => '元に戻せませんでした';
 
   @override
   String toolZrAge(int from, int to) {
-    return 'Age $from–$to';
+    return '年齢 $from–$to';
   }
 
   @override
-  String get sessTitle => 'Live session';
+  String get sessTitle => 'ライブセッション';
 
   @override
-  String get sessEntrySub => 'Look at charts together, or record a video';
+  String get sessEntrySub => 'チャートを一緒に見る、または動画を録画する';
 
   @override
   String get sessIntro =>
-      'Look at a chart together: you share the chart and the moment, everyone points and talks over it, and you can record it with your face in the corner. For now guests join on this device; joining from other devices comes next.';
+      'チャートを一緒に見ましょう。チャートとその瞬間を共有し、みんなで指さしながら話し合い、顔の映った動画を録画できます。現在、ゲストはこのデバイスから参加できます。他のデバイスからの参加は今後対応予定です';
 
   @override
   String sessHostingSub(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people are here.',
-      one: '1 person is here.',
-      zero: 'Nobody has joined yet.',
+      other: '$count人がここにいます。',
+      one: '1人がここにいます。',
+      zero: 'まだ誰も参加していません。',
     );
-    return 'You\'re hosting. $_temp0';
+    return 'ホスト中です。$_temp0';
   }
 
   @override
-  String get sessGuestSub =>
-      'You\'re following the host\'s chart. Your pointer and notes are shared with everyone here.';
+  String get sessGuestSub => 'ホストのチャートをフォロー中です。あなたのポインタとメモはここにいる全員と共有されます';
 
   @override
-  String get sessEnded => 'This session has ended.';
+  String get sessEnded => 'このセッションは終了しました';
 
   @override
-  String get sessHostHeader => 'Host a session';
+  String get sessHostHeader => 'セッションをホストする';
 
   @override
-  String get sessTitleLabel => 'Session name';
+  String get sessTitleLabel => 'セッション名';
 
   @override
-  String get sessTitleHint => 'Tuesday class, Saturn return chat…';
+  String get sessTitleHint => '火曜クラス、土星回帰チャット…';
 
   @override
-  String get sessStart => 'Start session';
+  String get sessStart => 'セッションを開始';
 
   @override
-  String get sessJoinHeader => 'Join a session';
+  String get sessJoinHeader => 'セッションに参加';
 
   @override
-  String get sessInviteLabel => 'Invite link';
+  String get sessInviteLabel => '招待リンク';
 
   @override
-  String get sessYourName => 'Your name';
+  String get sessYourName => 'あなたの名前';
 
   @override
-  String get sessConsentTitle => 'I agree to be recorded';
+  String get sessConsentTitle => '録画に同意する';
 
   @override
-  String get sessConsentSub =>
-      'The host can record only when everyone here has agreed. You can change your mind at any time.';
+  String get sessConsentSub => 'ホストは、ここにいる全員が同意した場合のみ録画できます。いつでも考えを変更できます。';
 
   @override
-  String get sessConsentWithdrawSub =>
-      'Turning this off stops any recording at once.';
+  String get sessConsentWithdrawSub => 'これをオフにすると、すぐに録画が停止します。';
 
   @override
-  String get sessJoin => 'Join';
+  String get sessJoin => '参加';
 
   @override
-  String get sessGuest => 'Guest';
+  String get sessGuest => 'ゲスト';
 
   @override
-  String get sessInviteHeader => 'Invite someone';
+  String get sessInviteHeader => '誰かを招待';
 
   @override
-  String get sessGuestNameLabel => 'Their name';
+  String get sessGuestNameLabel => '相手の名前';
 
   @override
-  String get sessMakeInvite => 'Make invite';
+  String get sessMakeInvite => '招待を作成';
 
   @override
-  String get sessInviteCopied =>
-      'Invite link copied. It works for this one person until the session ends.';
+  String get sessInviteCopied => '招待リンクをコピーしました。セッションが終了するまで、この1人のみ有効です。';
 
   @override
-  String get sessCopyInvite => 'Copy invite link';
+  String get sessCopyInvite => '招待リンクをコピー';
 
   @override
   String get sessInviteNote =>
-      'Each invite is for one person and stops working when the session ends. For now, guests join on this device.';
+      '各招待は1人分のみで、セッション終了とともに無効になります。現在は、ゲストはこのデバイスから参加します。';
 
   @override
-  String get sessPeopleHeader => 'People';
+  String get sessPeopleHeader => '参加者';
 
   @override
-  String get sessNobodyYet => 'Nobody invited yet.';
+  String get sessNobodyYet => 'まだ招待されていません。';
 
   @override
-  String get sessHere => 'Here';
+  String get sessHere => '参加中';
 
   @override
-  String get sessInvited => 'Invited';
+  String get sessInvited => '招待済み';
 
   @override
-  String get sessAgreedToRecording => 'Agreed to recording';
+  String get sessAgreedToRecording => '録画に同意済み';
 
   @override
   String sessRemoveNamed(String name) {
-    return 'Remove $name';
+    return '$nameを削除';
   }
 
   @override
   String sessWaitingConsent(String names) {
-    return 'Recording waits for a yes from $names.';
+    return '録画は $names の承認を待っています。';
   }
 
   @override
-  String get sessRecordHeader => 'Record';
+  String get sessRecordHeader => '録画';
 
   @override
   String get sessRecordSub =>
-      'Records PARABOLA\'s window only, never other apps or notifications. Videos are saved in your vault\'s recordings folder.';
+      'PARABOLAのウィンドウのみを録画し、他のアプリや通知は録画しません。動画はボルトの録画フォルダに保存されます。';
 
   @override
   String get sessRecordUnsupported =>
-      'Recording from inside PARABOLA works on computers for now. On a phone, use its own screen recorder.';
+      'PARABOLA内からの録画は、現在コンピュータでのみ動作します。スマートフォンでは、端末の画面録画機能を使用してください。';
 
   @override
-  String get sessFacecam => 'Facecam';
+  String get sessFacecam => 'フェイスカメラ';
 
   @override
-  String get sessFacecamSub =>
-      'Your camera in a bubble over the chart. Drag it where you like; it appears in the recording.';
+  String get sessFacecamSub => 'チャートの上にバブル状でカメラを表示。好きな場所にドラッグでき、録画にも映り込みます。';
 
   @override
-  String get sessFacecamLabel => 'Your camera';
+  String get sessFacecamLabel => 'あなたのカメラ';
 
   @override
-  String get sessFacecamHint => 'Drag to move';
+  String get sessFacecamHint => 'ドラッグで移動';
 
   @override
-  String get sessFacecamSize => 'Facecam size';
+  String get sessFacecamSize => 'フェイスカメラのサイズ';
 
   @override
   String sessFacecamSizeValue(int px) {
-    return '$px pixels';
+    return '$px ピクセル';
   }
 
   @override
-  String get sessShapeRound => 'Circle';
+  String get sessShapeRound => '円形';
 
   @override
-  String get sessShapeFrame => 'Frame';
+  String get sessShapeFrame => 'フレーム';
 
   @override
-  String get sessMicrophone => 'Microphone';
+  String get sessMicrophone => 'マイク';
 
   @override
-  String get sessRecordSession => 'Record session';
+  String get sessRecordSession => 'セッションを録画';
 
   @override
-  String get sessRecord => 'Record';
+  String get sessRecord => '録画';
 
   @override
-  String get sessStopRecording => 'Stop recording';
+  String get sessStopRecording => '録画を停止';
 
   @override
   String sessSaved(String path) {
-    return 'Saved to $path';
+    return '$path に保存しました';
   }
 
   @override
   String get sessErrNothingRecorded =>
-      'Nothing was recorded. Check that ffmpeg is installed.';
+      '録画された内容はありません。ffmpegがインストールされているか確認してください。';
 
   @override
   String get sessErrInvalidInvite =>
-      'That isn\'t a PARABOLA invite for this device. Ask the host for a new link.';
+      'このデバイス向けのPARABOLA招待ではありません。ホストに新しいリンクを依頼してください。';
 
   @override
   String get sessErrNoFfmpeg =>
-      'Recording needs ffmpeg. Install it, for example from your package manager, then try again.';
+      '録画にはffmpegが必要です。パッケージマネージャなどからインストールしてからもう一度お試しください。';
 
   @override
   String get sessErrNoCamera =>
-      'No camera found. Plug one in, or check that PARABOLA may use it.';
+      'カメラが見つかりません。接続するか、PARABOLAがカメラを使用できるか確認してください。';
 
   @override
-  String get sessErrCameraStopped =>
-      'The camera stopped. Turn the facecam off and on again.';
+  String get sessErrCameraStopped => 'カメラが停止しました。フェイスカメラをオフにして再度オンにしてください。';
 
   @override
-  String get sessErrNotReady =>
-      'PARABOLA isn\'t ready to record yet. Try again in a moment.';
+  String get sessErrNotReady => 'PARABOLAはまだ録画の準備ができていません。しばらくしてからもう一度お試しください。';
 
   @override
-  String get sessNotesHeader => 'Notes';
+  String get sessNotesHeader => 'ノート';
 
   @override
-  String get sessNoNotes => 'Questions and notes from everyone appear here.';
+  String get sessNoNotes => 'みんなからの質問やノートがここに表示されます。';
 
   @override
-  String get sessNoteLabel => 'Write a note';
+  String get sessNoteLabel => 'ノートを書く';
 
   @override
-  String get sessSend => 'Send';
+  String get sessSend => '送信';
 
   @override
-  String get sessRaiseHand => '✋ Raise hand';
+  String get sessRaiseHand => '✋ 手を挙げる';
 
   @override
-  String get sessRaisedHand => '✋ raised a hand';
+  String get sessRaisedHand => '✋ が手を挙げました';
 
   @override
-  String get sessEnd => 'End session';
+  String get sessEnd => 'セッションを終了';
 
   @override
-  String get sessLeave => 'Leave session';
+  String get sessLeave => 'セッションを退出';
 
   @override
-  String get sessClose => 'Close';
+  String get sessClose => '閉じる';
 
   @override
-  String get sessHost => 'Host';
+  String get sessHost => 'ホスト';
 
   @override
-  String get sessRecordingBadge => 'Recording';
+  String get sessRecordingBadge => '録画中';
 
   @override
-  String get sessRecordingStarted => 'Recording started.';
+  String get sessRecordingStarted => '録画を開始しました。';
 
   @override
-  String get sessRecordingStopped => 'Recording stopped.';
+  String get sessRecordingStopped => '録画を停止しました。';
 
   @override
   String get sessInviteHint => 'parabola-session://…';
@@ -14611,34 +14339,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shellAboutAstrologyNote =>
-      'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
+      'PARABOLAは空を正確に計算します。占星術のリーディングは内省や楽しみのためのものであり、医療、法律、財務の判断には用いないでください。';
 
   @override
-  String get kbSectionStarContacts => 'With the planets and angles';
+  String get kbSectionStarContacts => '惑星とアングルとの関係';
 
   @override
-  String get kbSectionStarMagic => 'Magic and talismans';
+  String get kbSectionStarMagic => '魔術とタリスマン';
 
   @override
-  String get kbSectionStarMansions => 'Nakshatra and lunar mansion';
+  String get kbSectionStarMansions => 'ナクシャトラと月の館';
 
   @override
-  String get kbStarMagicStone => 'Stone';
+  String get kbStarMagicStone => 'ストーン';
 
   @override
-  String get kbStarMagicPlant => 'Plant';
+  String get kbStarMagicPlant => 'プラント';
 
   @override
-  String get kbStarMagicSigil => 'Sigil';
+  String get kbStarMagicSigil => 'シジル';
 
   @override
-  String get kbStarMagicUse => 'Use';
+  String get kbStarMagicUse => '使用法';
 
   @override
-  String get kbStarNakshatra => 'Nakshatra';
+  String get kbStarNakshatra => 'ナクシャトラ';
 
   @override
-  String get kbStarLunarMansion => 'Lunar mansion';
+  String get kbStarLunarMansion => '月の館';
 
   @override
   String chartStarContactSemantics(
@@ -14647,14 +14375,14 @@ class AppLocalizationsJa extends AppLocalizations {
     String orb,
     String reading,
   ) {
-    return '$target conjunct $star, orb $orb degrees. $reading Opens the article on $star.';
+    return '$targetが$starとコンジャンクション、オーブ$orb度。$reading $starの記事を開きます。';
   }
 
   @override
-  String get chartStarsRoyalBehenian => 'Royal + Behenian';
+  String get chartStarsRoyalBehenian => 'ロイヤル＋ベヘニアン';
 
   @override
-  String get setCdStarsRoyalBehenian => 'Royal + Behenian';
+  String get setCdStarsRoyalBehenian => 'ロイヤル＋ベヘニアン';
 
   @override
   String chartStarContactHeading(String target, String orb) {
@@ -14662,398 +14390,392 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get caseHowCasesWork => 'How cases work';
+  String get caseHowCasesWork => 'ケースの仕組み';
 
   @override
-  String get caseOpenWithoutSaving => 'Open without saving';
+  String get caseOpenWithoutSaving => '保存せずに開く';
 
   @override
-  String get chartMenuSaveAsCase => 'Save as case';
+  String get chartMenuSaveAsCase => 'ケースとして保存';
 
   @override
   String suggestionDirect(String title) {
-    return 'What about $title?';
+    return '$titleはどうですか？';
   }
 
   @override
   String suggestionWildcard(String topic, String title) {
-    return '$topic: $title?';
+    return '$topic: $title？';
   }
 
   @override
-  String get suggestionHint => 'Opens the article';
+  String get suggestionHint => '記事を開く';
 
   @override
   String chartSkyVisibleMargin(String mag) {
-    return 'Visible from here, $mag mag above the sky\'s limit';
+    return 'ここから見える、空の限界より $mag 等以上';
   }
 
   @override
-  String get chartSkyNotVisible => 'Not visible from here at this moment';
+  String get chartSkyNotVisible => 'ここからは今見えません';
 
   @override
   String chartPhasisLine(String event, String date) {
-    return 'Phasis: $event, $date';
+    return 'フェーシス: $event、$date';
   }
 
   @override
   String chartPhasisEvent(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'heliacal_rising': 'heliacal rising',
-      'heliacal_setting': 'heliacal setting',
-      'evening_first': 'first evening appearance',
-      'morning_last': 'last morning appearance',
-      'station_retrograde': 'station, turning retrograde',
-      'station_direct': 'station, turning direct',
-      'other': 'appearance',
+      'heliacal_rising': '夜明け前の初出現',
+      'heliacal_setting': '宵の明け後の最終出現',
+      'evening_first': '宵の初出現',
+      'morning_last': '夜明け前の最終出現',
+      'station_retrograde': '停滞、逆行へ',
+      'station_direct': '停滞、順行へ',
+      'other': '出現',
     });
     return '$_temp0';
   }
 
   @override
   String chartHouseInMundo(String n) {
-    return 'in mundo: house $n';
+    return 'in mundo: ハウス $n';
   }
 
   @override
   String chartOrbitElements(String a, String e, String i, String p) {
-    return 'a $a AU • e $e • i $i° • period $p yr';
+    return 'a $a AU • e $e • i $i° • 周期 $p 年';
   }
 
   @override
   String chartOrbitDistance(String min, String max) {
-    return 'Sun distance $min–$max AU';
+    return '太陽距離 $min–$max AU';
   }
 
   @override
-  String get featSkyKindEclipses => 'Eclipses';
+  String get featSkyKindEclipses => '日食・月食';
 
   @override
-  String get featSkyKindHeliacal => 'Heliacal risings & settings';
+  String get featSkyKindHeliacal => 'ヘリカル昇没';
 
   @override
-  String get featSkyKindOccultations => 'Occultations';
+  String get featSkyKindOccultations => '掩蔽';
 
   @override
-  String get featSkyEclipseTotal => 'total';
+  String get featSkyEclipseTotal => '皆既';
 
   @override
-  String get featSkyEclipseAnnular => 'annular';
+  String get featSkyEclipseAnnular => '金環';
 
   @override
-  String get featSkyEclipseHybrid => 'hybrid';
+  String get featSkyEclipseHybrid => 'ハイブリッド';
 
   @override
-  String get featSkyEclipsePartial => 'partial';
+  String get featSkyEclipsePartial => '部分';
 
   @override
-  String get featSkyEclipsePenumbral => 'penumbral';
+  String get featSkyEclipsePenumbral => '半影';
 
   @override
   String featSkyEclipseSolar(Object type, Object magnitude) {
-    return 'Solar eclipse ($type), magnitude $magnitude';
+    return '日食 ($type)、食分 $magnitude';
   }
 
   @override
   String featSkyEclipseLunar(Object type, Object magnitude) {
-    return 'Lunar eclipse ($type), magnitude $magnitude';
+    return '月食 ($type)、食分 $magnitude';
   }
 
   @override
   String featSkyEclipseSaros(Object series, Object member) {
-    return 'Saros series $series, member $member';
+    return 'サロス系列 $series、第 $member 回';
   }
 
   @override
   String featSkyEclipseSeen(Object time, Object magnitude) {
-    return 'Visible from your place: greatest at $time, magnitude $magnitude';
+    return 'お住まいの場所から見えます: 最大食 $time、食分 $magnitude';
   }
 
   @override
-  String get featSkyEclipseUnseen => 'Not visible from your place';
+  String get featSkyEclipseUnseen => 'お住まいの場所からは見えません';
 
   @override
   String featSkyHeliacalRising(Object body) {
-    return '$body rises heliacally: first seen again before dawn';
+    return '$body がヘリカル昇: 夜明け前に再び見える';
   }
 
   @override
   String featSkyHeliacalSetting(Object body) {
-    return '$body sets heliacally: last seen after dusk';
+    return '$body がヘリカル没: 日没後に最後に見える';
   }
 
   @override
   String featSkyHeliacalEveningFirst(Object body) {
-    return '$body first appears in the evening sky';
+    return '$body が宵の空に初めて現れる';
   }
 
   @override
   String featSkyHeliacalMorningLast(Object body) {
-    return '$body is last seen in the morning sky';
+    return '$body が明けの空に最後に見える';
   }
 
   @override
   String featSkyOccults(Object target) {
-    return 'Moon occults $target, visible from your place';
+    return '月が $target を掩蔽、お住まいの場所から見える';
   }
 
   @override
   String featSkyPlaceNote(Object place) {
-    return 'Visibility is computed for $place';
+    return '可視性は $place で計算されます';
   }
 
   @override
-  String get lotCardAbout => 'About this lot';
+  String get lotCardAbout => 'このロットについて';
 
   @override
-  String get lotCardHowZr => 'How Zodiacal Releasing works';
+  String get lotCardHowZr => 'ゾディアカル・リリースの仕組み';
 
   @override
-  String get lotCardRelease => 'Release from this lot';
+  String get lotCardRelease => 'このロットからリリース';
 
   @override
   String lotCardDay(String formula) {
-    return 'By day: $formula';
+    return '昼: $formula';
   }
 
   @override
   String lotCardNight(String formula) {
-    return 'By night: $formula';
+    return '夜: $formula';
   }
 
   @override
-  String get lotCardTapHint => 'Opens an explanation of this lot';
+  String get lotCardTapHint => 'このロットの解説を開く';
 
   @override
   String kbReleaseFromLot(String name) {
-    return 'Release from the Lot of $name';
+    return '$name のロットからリリース';
   }
 
   @override
-  String get shellMyChart => 'My chart';
+  String get shellMyChart => '自分のチャート';
 
   @override
-  String get shellMyChartSetUp => 'My chart: add your birth details';
+  String get shellMyChartSetUp => '自分のチャート: 出生データを追加';
 
   @override
-  String get kbFactsGeneralHeading => 'KEY FACTS';
+  String get kbFactsGeneralHeading => '主な事実';
 
   @override
-  String get chartMansions => 'Mansions';
+  String get chartMansions => '月宿';
 
   @override
-  String get chartMansionsSemantic => 'Lunar mansions, the Moon\'s 28 stations';
+  String get chartMansionsSemantic => '月宿、月の28の宿';
 
   @override
-  String get chartMansionsEqual => 'Equal';
+  String get chartMansionsEqual => '等分';
 
   @override
-  String get chartMansionsEqualSemantic =>
-      '28 equal mansions counted from 0° Aries';
+  String get chartMansionsEqualSemantic => '0°牡羊座から数える28等分宿';
 
   @override
-  String get chartMansionsStars => 'By the stars';
+  String get chartMansionsStars => '恒星による';
 
   @override
-  String get chartMansionsStarsSemantic =>
-      'Mansions measured from their marker stars';
+  String get chartMansionsStarsSemantic => '標識星から測る宿';
 
   @override
-  String get chartMansionsAll => 'All 28';
+  String get chartMansionsAll => '全28宿';
 
   @override
   String chartMansionTitle(String name, String number) {
-    return '$name · mansion $number';
+    return '$name · $number宿目';
   }
 
   @override
   String chartMoonMansion(String name, String number) {
-    return 'Moon in $name, lunar mansion $number';
+    return '月は$name、$number宿';
   }
 
   @override
   String chartMansionSpan(String from, String to) {
-    return 'From $from to $to';
+    return '$fromから$toまで';
   }
 
   @override
   String chartMansionStar(String star) {
-    return 'Marker star: $star';
+    return '標識星：$star';
   }
 
   @override
-  String get setCdMansions => 'Lunar Mansions on New Charts';
+  String get setCdMansions => '新規チャートの月宿';
 
   @override
-  String get setCdMansionsOff => 'Off';
+  String get setCdMansionsOff => 'オフ';
 
   @override
-  String get setCdMansionsEqual => '28 equal parts';
+  String get setCdMansionsEqual => '28等分';
 
   @override
-  String get setCdMansionsStars => 'By their stars';
+  String get setCdMansionsStars => '恒星による';
 
   @override
-  String get setCdWhatMansions => 'What are lunar mansions?';
+  String get setCdWhatMansions => '月宿とは？';
 
   @override
-  String get kbSectionMansionNatal => 'Born with the Moon here';
+  String get kbSectionMansionNatal => 'ここで月を持つ生まれ';
 
   @override
-  String get kbSectionMansionTiming => 'Choosing times';
+  String get kbSectionMansionTiming => '時期選び';
 
   @override
-  String get kbMansionFavours => 'Good for';
+  String get kbMansionFavours => '向いていること';
 
   @override
-  String get kbMansionAvoid => 'Best avoided';
+  String get kbMansionAvoid => '避けるべきこと';
 
   @override
-  String get kbMansionPurpose => 'Purpose';
+  String get kbMansionPurpose => '目的';
 
   @override
-  String get kbMansionImage => 'Image';
+  String get kbMansionImage => 'イメージ';
 
   @override
-  String get kbMansionMaterial => 'Material';
+  String get kbMansionMaterial => '素材';
 
   @override
-  String get kbMansionIncense => 'Incense';
+  String get kbMansionIncense => '香';
 
   @override
-  String get kbMansionSpirit => 'Lord of the mansion';
+  String get kbMansionSpirit => '宿の主';
 
   @override
-  String get skyZodiacHint =>
-      'Real constellations, true positions seen from the place, and the fixed stars.';
+  String get skyZodiacHint => '実際の星座、場所から見た真の位置、そして固定星。';
 
   @override
   String skyBodyIn(String body, String constellation) {
-    return '$body in $constellation';
+    return '$bodyは$constellationに';
   }
 
   @override
   String skyNearBoundary(String constellation, String deg) {
-    return 'Near the boundary with $constellation ($deg°)';
+    return '$constellationの境界付近（$deg°）';
   }
 
   @override
   String skyFromBoundary(String deg, String constellation) {
-    return '$deg° from the $constellation boundary';
+    return '$constellationの境界から$deg°';
   }
 
   @override
   String skySpokenBoundary(String base, String deg, String constellation) {
-    return '$base, $deg degrees from the $constellation boundary';
+    return '$base、$constellationの境界から$deg度';
   }
 
   @override
   String skyRaDec(String ra, String dec) {
-    return 'RA $ra, Dec $dec';
+    return '赤経$ra、赤緯$dec';
   }
 
   @override
   String skyEclipticLatitude(String deg) {
-    return '$deg° from the ecliptic';
+    return '黄道から$deg°';
   }
 
   @override
   String skyStarMag(String mag) {
-    return 'Fixed star, magnitude $mag';
+    return '固定星、等級$mag';
   }
 
   @override
   String skyStarSpoken(String star, String constellation, String mag) {
-    return '$star, fixed star in $constellation, magnitude $mag';
+    return '$star、$constellationの固定星、等級$mag';
   }
 
   @override
   String skyOpenStar(String star) {
-    return 'Read about $star';
+    return '$starについて読む';
   }
 
   @override
   String skyBandSummary(String from, String to, String held) {
-    return 'Actual sky, from $from to $to degrees along the ecliptic. $held.';
+    return '実際の空、黄道に沿って$from度から$to度まで。$held。';
   }
 
   @override
-  String get skyBandHint =>
-      'Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.';
+  String get skyBandHint => '上下にスワイプして空を移動。ドラッグでパン、ピンチでズーム。Nキーで次の名前付き恒星へ。';
 
   @override
   String skyOffLeft(String label) {
-    return '$label, off to the left';
+    return '$label、左の外側';
   }
 
   @override
   String skyOffRight(String label) {
-    return '$label, off to the right';
+    return '$label、右の外側';
   }
 
   @override
   String skyConstellation(String constellation) {
-    return '$constellation, constellation';
+    return '$constellation、星座';
   }
 
   @override
   String skyConstellationHolds(String constellation, String bodies) {
-    return '$constellation, constellation, holds $bodies';
+    return '$constellation、星座、$bodiesを含む';
   }
 
   @override
-  String get skyAnd => ' and ';
+  String get skyAnd => ' と ';
 
   @override
-  String get skyLookNorth => 'Look further north';
+  String get skyLookNorth => 'さらに北を向く';
 
   @override
-  String get skyLookSouth => 'Look further south';
+  String get skyLookSouth => 'さらに南へ';
 
   @override
-  String get almTitle => 'Almanac';
+  String get almTitle => 'アルマナック';
 
   @override
-  String get almSubtitle => 'Planting by the signs';
+  String get almSubtitle => '星座による植え付け';
 
   @override
-  String get almFeatureSub =>
-      'Moon signs, the Man of Signs and best days for garden and farm work';
+  String get almFeatureSub => '月の星座、サインの人間、庭や農作業に最適な日';
 
   @override
   String get almHeritageNote =>
-      'This is the old almanac way of working by the Moon, kept here as heritage from Appalachian and American farm families. It is folklore, not growing advice: your soil, your weather and your seed packet still have the last word.';
+      'これは月の暦に従った古いアルマナックの方法であり、アパラチアやアメリカの農家からの遺産としてここに残されています。迷信であり栽培の助言ではありません。土壌、天候、種袋が最終的な判断を下します。';
 
   @override
-  String get almReadTradition => 'Planting by the signs';
+  String get almReadTradition => '星座による植え付け';
 
   @override
-  String get almReadManOfSigns => 'The Man of Signs';
+  String get almReadManOfSigns => 'サインの人間';
 
   @override
-  String get almReadLore => 'Almanac lore';
+  String get almReadLore => 'アルマナックの伝承';
 
   @override
   String almPlaceNote(String zone, String place) {
-    return 'Days run midnight to midnight in $zone, for $place.';
+    return '日付は$zoneで$placeの真夜中から真夜中までです。';
   }
 
   @override
-  String get almZodiacMenu => 'Which signs';
+  String get almZodiacMenu => 'どの星座';
 
   @override
-  String get almZodiacTropical => 'Tropical signs, as most almanacs';
+  String get almZodiacTropical => 'トロピカル星座（多くのアルマナックと同様）';
 
   @override
-  String get almZodiacSidereal =>
-      'Sidereal signs, closer to the stars the Moon is among';
+  String get almZodiacSidereal => 'シデリアル星座（月のある星々に近い）';
 
   @override
   String almFertility(String rating) {
     String _temp0 = intl.Intl.selectLogic(rating, {
-      'fruitful': 'Fruitful',
-      'semi_fruitful': 'Fair',
-      'other': 'Barren',
+      'fruitful': '多産',
+      'semi_fruitful': '普通',
+      'other': '不毛',
     });
     return '$_temp0';
   }
@@ -15061,10 +14783,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String almElement(String element) {
     String _temp0 = intl.Intl.selectLogic(element, {
-      'fire': 'Fire sign',
-      'earth': 'Earth sign',
-      'air': 'Air sign',
-      'other': 'Water sign',
+      'fire': '火の星座',
+      'earth': '土の星座',
+      'air': '風の星座',
+      'other': '水の星座',
     });
     return '$_temp0';
   }
@@ -15072,45 +14794,45 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String almBodyPart(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
-      'head': 'the head',
-      'neck': 'the neck',
-      'arms': 'the arms',
-      'breast': 'the breast',
-      'heart': 'the heart',
-      'bowels': 'the bowels',
-      'loins': 'the loins',
-      'secrets': 'the secrets',
-      'thighs': 'the thighs',
-      'knees': 'the knees',
-      'legs': 'the legs',
-      'other': 'the feet',
+      'head': '頭',
+      'neck': '首',
+      'arms': '腕',
+      'breast': '胸',
+      'heart': '心臓',
+      'bowels': '腸',
+      'loins': '腰',
+      'secrets': '秘部',
+      'thighs': '腿',
+      'knees': '膝',
+      'legs': '脚',
+      'other': '足',
     });
     return '$_temp0';
   }
 
   @override
   String almMoonIn(String sign) {
-    return 'Moon in $sign';
+    return '月が$signに';
   }
 
   @override
   String almSignsIn(String part) {
-    return 'The signs are in $part';
+    return '星座は$partに';
   }
 
   @override
-  String get almLight => 'Light of the Moon (waxing)';
+  String get almLight => '月の光（満ちていく）';
 
   @override
-  String get almDark => 'Dark of the Moon (waning)';
+  String get almDark => '月の闇（欠けていく）';
 
   @override
   String almQuarter(String quarter) {
     String _temp0 = intl.Intl.selectLogic(quarter, {
-      '1': 'First quarter',
-      '2': 'Second quarter',
-      '3': 'Third quarter',
-      'other': 'Fourth quarter',
+      '1': '上弦',
+      '2': '下弦前半',
+      '3': '下弦後半',
+      'other': '四分位',
     });
     return '$_temp0';
   }
@@ -15118,35 +14840,35 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String almPhaseEvent(String kind, String time) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'first_quarter': 'First quarter',
-      'full_moon': 'Full Moon',
-      'other': 'Last quarter',
+      'new_moon': '新月',
+      'first_quarter': '上弦',
+      'full_moon': '満月',
+      'other': '下弦',
     });
-    return '$_temp0 at $time';
+    return '$_temp0 $time';
   }
 
   @override
   String almSignChange(String sign, String time) {
-    return 'The Moon enters $sign at $time';
+    return '月が$signに入る $time';
   }
 
   @override
-  String get almGoodFor => 'Good for';
+  String get almGoodFor => '適していること';
 
   @override
-  String get almAvoid => 'Better to wait';
+  String get almAvoid => '控えたほうがよい';
 
   @override
-  String get almNothingToday => 'The almanac says nothing either way today.';
+  String get almNothingToday => 'アルマナックでは今日、特に良し悪しはありません。';
 
   @override
   String almVerdict(String verdict) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Best',
-      'good': 'Good',
-      'neutral': 'Neither',
-      'other': 'Avoid',
+      'best': '最良',
+      'good': '良好',
+      'neutral': 'どちらとも言えない',
+      'other': '避ける',
     });
     return '$_temp0';
   }
@@ -15154,23 +14876,23 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String almJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'Plant above-ground crops',
-      'plant_root': 'Plant root crops',
-      'transplant': 'Transplant',
-      'graft': 'Graft',
-      'flowers': 'Plant flowers',
-      'weed': 'Weed, clear and kill pests',
-      'harvest': 'Harvest and store',
-      'can': 'Can and pickle',
-      'kraut': 'Make kraut',
-      'cut_timber': 'Cut timber, posts and shingles',
-      'set_posts': 'Set posts and lay roofs',
-      'hair': 'Cut hair to grow',
-      'wean': 'Wean',
-      'castrate': 'Castrate and dehorn',
-      'butcher': 'Butcher',
-      'set_eggs': 'Set eggs',
-      'other': 'Other work',
+      'plant_above': '地上作物を植える',
+      'plant_root': '根菜を植える',
+      'transplant': '移植する',
+      'graft': '接ぎ木する',
+      'flowers': '花を植える',
+      'weed': '雑草を取り、害虫を駆除する',
+      'harvest': '収穫し貯蔵する',
+      'can': '缶詰・漬物にする',
+      'kraut': 'ザワークラウトを作る',
+      'cut_timber': '材木、柱、板を切る',
+      'set_posts': '柱を立て、屋根を葺く',
+      'hair': '髪を切り、伸ばす',
+      'wean': '離乳させる',
+      'castrate': '去勢し、角を落とす',
+      'butcher': '屠殺する',
+      'set_eggs': '卵を抱かせる',
+      'other': 'その他の作業',
     });
     return '$_temp0';
   }
@@ -15178,9 +14900,9 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String almStance(String stance) {
     String _temp0 = intl.Intl.selectLogic(stance, {
-      'favour': 'In favour',
-      'avoid': 'Against',
-      'other': 'Sources disagree',
+      'favour': '賛成',
+      'avoid': '反対',
+      'other': '情報が分かれている',
     });
     return '$_temp0';
   }
@@ -15259,16 +14981,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get almBestDaysTitle => 'Best days for…';
+  String get almBestDaysTitle => '最適な日…';
 
   @override
   String almBestDaysHint(String days) {
-    return 'The next $days days, best first.';
+    return '次の$days日間、良い順に。';
   }
 
   @override
   String almBestDaysNone(String days) {
-    return 'No good days for this in the next $days days. The signs come round again; look at a later month.';
+    return '次の$days日間にこの作業に適した日はありません。星座は巡ってきます。後月のカレンダーをご覧ください。';
   }
 
   @override
@@ -15278,196 +15000,190 @@ class AppLocalizationsJa extends AppLocalizations {
     String sign,
     String quarter,
   ) {
-    return '$date: $verdict. Moon in $sign, $quarter.';
+    return '$date：$verdict。月は$sign、$quarter。';
   }
 
   @override
   String almCellJob(String verdict, String job) {
-    return '$verdict for $job';
+    return '$jobに$verdict';
   }
 
   @override
-  String get almAlertMe => 'Remind me the evening before the next good day';
+  String get almAlertMe => '次の適切な日の前夜に通知する';
 
   @override
   String almAlertOn(String job) {
-    return 'Reminder on: $job. It comes the evening before.';
+    return '通知オン：$job。前夜に通知されます。';
   }
 
   @override
   String almAlertOff(String job) {
-    return 'Reminder off: $job.';
+    return '通知オフ：$job。';
   }
 
   @override
-  String get almLoading => 'Turning the almanac page…';
+  String get almLoading => 'アルマナックのページを開いています…';
 
   @override
   String almLoadFailed(String reason) {
-    return 'The almanac page would not open: $reason';
+    return 'アルマナックのページを開けませんでした：$reason';
   }
 
   @override
   String get almLightDarkNote =>
-      'Light and dark follow the almanacs: waxing is the light of the Moon, waning the dark. Some old-timers kept the dark nights for the last three nights before the new Moon.';
+      '光と闇はアルマナックに従います：満ちていくのは月の光、欠けていくのは月の闇。一部の古老は、新月の前の3夜を暗い夜としていました。';
 
   @override
-  String get almNotifCategory => 'Almanac: planting by the signs';
+  String get almNotifCategory => 'アルマナック：星座による植え付け';
 
   @override
-  String get almNotifJobsHint =>
-      'Remind me the evening before the next good day to:';
+  String get almNotifJobsHint => '次の良い日の前日に通知する：';
 
   @override
-  String get cyclesSectionTitle => 'Cyclic Index';
+  String get cyclesSectionTitle => 'サイクル・インデックス';
 
   @override
   String get cyclesIntro =>
-      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+      '木星、土星、天王星、海王星、冥王星の間の10の角度を合計する。低い合計は、遅い惑星が空の一部に集まっており、それらのサイクルのいくつかが同時に再び始まることを意味する。高い合計は、それらが広がっていることを意味する。バルボーは低いものを集団的な緊張の時とし、高いものをより穏やかな期間と読んだ。1080°が上限であり、5つの惑星が可能な限り広く広がっているときである。';
 
   @override
   String cyclesValueOn(String date) {
-    return 'On $date';
+    return '$dateの値';
   }
 
   @override
   String cyclesRising(String from, String to) {
-    return 'Rising, from the $from low toward the $to high';
+    return '上昇中、$fromの低点から$toの高点へ';
   }
 
   @override
   String cyclesFalling(String from, String to) {
-    return 'Falling, from the $from high toward the $to low';
+    return '下降中、$fromの高点から$toの低点へ';
   }
 
   @override
   String cyclesNextLow(String date, String value) {
-    return 'Next low: $date, $value°';
+    return '次の低点：$date、$value°';
   }
 
   @override
   String cyclesNextHigh(String date, String value) {
-    return 'Next high: $date, $value°';
+    return '次の高点：$date、$value°';
   }
 
   @override
   String cyclesChartLabel(String from, String to) {
-    return 'Cyclic index chart, $from to $to';
+    return 'サイクル・インデックス・チャート、$fromから$toまで';
   }
 
   @override
   String cyclesValueSpoken(String date, String value) {
-    return 'On $date the index is $value degrees';
+    return '$dateのインデックスは$value度です';
   }
 
   @override
-  String get cyclesScrub => 'Date on the chart';
+  String get cyclesScrub => 'チャート上の日付';
 
   @override
   String cyclesZoomYears(int years) {
-    return '$years years';
+    return '$years年';
   }
 
   @override
-  String get cyclesToday => 'Today';
+  String get cyclesToday => '今日';
 
   @override
   String cyclesPairsHeader(String date) {
-    return 'The ten pairs on $date';
+    return '$dateの10のペア';
   }
 
   @override
   String cyclesSpan(String deg) {
-    return 'All five lie within $deg° of the zodiac';
+    return '5つすべてが黄道帯内の$deg°に位置する';
   }
 
   @override
-  String get cyclesWaxing => 'waxing';
+  String get cyclesWaxing => '満ち';
 
   @override
-  String get cyclesWaning => 'waning';
+  String get cyclesWaning => '欠け';
 
   @override
   String cyclesPairSpoken(String a, String b, String deg, String phase) {
-    return '$a and $b, $deg degrees apart, $phase';
+    return '$aと$b、$deg度離れて、$phase';
   }
 
   @override
-  String get cyclesLoading =>
-      'Adding up three centuries of slow-planet angles…';
+  String get cyclesLoading => '3世紀分の遅い惑星の角度を合計中…';
 
   @override
-  String get cyclesUnavailable =>
-      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
+  String get cyclesUnavailable => 'サイクル・インデックスには惑星暦表が必要ですが、現在利用できません。';
 
   @override
-  String get stargazeTitle => 'Stargazing';
+  String get stargazeTitle => '星空観察';
 
   @override
-  String get stargazeToolSub =>
-      'Dark nights, planets, the Milky Way and alerts';
+  String get stargazeToolSub => '暗い夜、惑星、天の川、アラート';
 
   @override
-  String get stargazeLensHint =>
-      'Tonight\'s dark hours, planets and the Milky Way';
+  String get stargazeLensHint => '今夜の暗い時間帯、惑星、天の川';
 
   @override
-  String get stargazeTonightButton => 'Tonight';
+  String get stargazeTonightButton => '今夜';
 
   @override
   String stargazeTonightFrom(String place) {
-    return 'Tonight from $place';
+    return '$place からの今夜';
   }
 
   @override
-  String get stargazeChangePlace => 'Change place';
+  String get stargazeChangePlace => '場所を変更';
 
   @override
-  String get stargazeNeedPlaceTitle => 'Where do you look up from?';
+  String get stargazeNeedPlaceTitle => 'どこから星を見ますか？';
 
   @override
   String get stargazeNeedPlaceBody =>
-      'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.';
+      '場所を選ぶと、PARABOLA があなた専用の暗い時間帯、惑星、流星群をこのデバイス上で算出します。';
 
   @override
-  String get stargazeChoosePlace => 'Choose a place';
+  String get stargazeChoosePlace => '場所を選択';
 
   @override
-  String get stargazeLoading => 'Reading tonight\'s sky…';
+  String get stargazeLoading => '今夜の空を読み込み中…';
 
   @override
   String stargazeError(String reason) {
-    return 'The sky couldn\'t be worked out: $reason';
+    return '空を算出できませんでした: $reason';
   }
 
   @override
-  String get stargazeRetry => 'Try again';
+  String get stargazeRetry => 'もう一度試す';
 
   @override
-  String get stargazeSunset => 'Sunset';
+  String get stargazeSunset => '日没';
 
   @override
-  String get stargazeSunrise => 'Sunrise';
+  String get stargazeSunrise => '日の出';
 
   @override
-  String get stargazeDarkFrom => 'Dark from';
+  String get stargazeDarkFrom => '暗くなるのは';
 
   @override
-  String get stargazeDarkUntil => 'Dark until';
+  String get stargazeDarkUntil => '暗くなるのはまで';
 
   @override
   String stargazeDuration(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours 時間 $minutes 分';
   }
 
   @override
   String stargazeDarkHours(String duration) {
-    return '$duration of true darkness';
+    return '$duration の真の暗闇';
   }
 
   @override
-  String get stargazeNoDarkness =>
-      'No truly dark sky tonight: twilight or moonlight lasts all night.';
+  String get stargazeNoDarkness => '今夜は真に暗い空はありません: 夕暮れまたは月明かりが一晩中続きます。';
 
   @override
   String stargazeTimelineSemantics(
@@ -15476,59 +15192,59 @@ class AppLocalizationsJa extends AppLocalizations {
     String moon,
     String sunrise,
   ) {
-    return 'Tonight\'s sky from noon to noon. $sunset. $dark. $moon. $sunrise.';
+    return '今夜の空、正午から正午まで。$sunset。$dark。$moon。$sunrise。';
   }
 
   @override
   String stargazeSunsetAt(String time) {
-    return 'Sunset at $time';
+    return '$time に日没';
   }
 
   @override
   String stargazeSunriseAt(String time) {
-    return 'Sunrise at $time';
+    return '$time に日の出';
   }
 
   @override
-  String get stargazeNoSunset => 'The Sun does not set';
+  String get stargazeNoSunset => '太陽は沈みません';
 
   @override
-  String get stargazeNoSunrise => 'The Sun does not rise';
+  String get stargazeNoSunrise => '太陽は昇りません';
 
   @override
   String stargazeDarkSpan(String from, String until) {
-    return 'Truly dark from $from to $until';
+    return '$from から $until まで真に暗い';
   }
 
   @override
   String stargazeMoonLine(String phase, String percent) {
-    return '$phase, $percent% lit';
+    return '$phase、照度 $percent%';
   }
 
   @override
   String stargazeMoonrise(String time) {
-    return 'Moonrise $time';
+    return '月出 $time';
   }
 
   @override
   String stargazeMoonset(String time) {
-    return 'Moonset $time';
+    return '月没 $time';
   }
 
   @override
-  String get stargazeMoonNoRiseSet => 'No moonrise or moonset tonight';
+  String get stargazeMoonNoRiseSet => '今夜は月出・月没なし';
 
   @override
-  String get stargazeLegendDark => 'True darkness';
+  String get stargazeLegendDark => '真の暗闇';
 
   @override
-  String get stargazeLegendMoon => 'Moon up';
+  String get stargazeLegendMoon => '月が出ている';
 
   @override
-  String get stargazeLegendCore => 'Milky Way core';
+  String get stargazeLegendCore => '天の川の中心部';
 
   @override
-  String get stargazeMilkyWayTitle => 'Milky Way core';
+  String get stargazeMilkyWayTitle => '天の川の中心部';
 
   @override
   String stargazeCoreWindow(
@@ -15542,8 +15258,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get stargazeCoreNotTonight =>
-      'Not up in a dark sky tonight. The best nights are listed below.';
+  String get stargazeCoreNotTonight => '今夜は暗い空に昇りません。最適な夜は以下の通りです。';
 
   @override
   String stargazeCoreLow(String alt) {
@@ -15551,13 +15266,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get stargazeCoreNever => 'The core never rises at this latitude.';
+  String get stargazeCoreNever => 'この緯度では核は昇りません。';
 
   @override
-  String get stargazePlanetsTitle => 'Planets tonight';
+  String get stargazePlanetsTitle => '今夜の惑星';
 
   @override
-  String get stargazeNoPlanets => 'No planets in a dark enough sky tonight.';
+  String get stargazeNoPlanets => '今夜、十分に暗い空に惑星はありません。';
 
   @override
   String stargazePlanetLine(
@@ -15571,83 +15286,83 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get stargazeEvening => 'Evening';
+  String get stargazeEvening => '夕方';
 
   @override
-  String get stargazeMorning => 'Before dawn';
+  String get stargazeMorning => '夜明け前';
 
   @override
-  String get stargazeAllNight => 'All night';
+  String get stargazeAllNight => '一晩中';
 
   @override
-  String get stargazeBinoculars => 'Binoculars';
+  String get stargazeBinoculars => '双眼鏡';
 
   @override
-  String get stargazeTelescope => 'Telescope';
+  String get stargazeTelescope => '望遠鏡';
 
   @override
-  String get stargazeDirN => 'north';
+  String get stargazeDirN => '北';
 
   @override
-  String get stargazeDirNE => 'northeast';
+  String get stargazeDirNE => '北東';
 
   @override
-  String get stargazeDirE => 'east';
+  String get stargazeDirE => '東';
 
   @override
-  String get stargazeDirSE => 'southeast';
+  String get stargazeDirSE => '南東';
 
   @override
-  String get stargazeDirS => 'south';
+  String get stargazeDirS => '南';
 
   @override
-  String get stargazeDirSW => 'southwest';
+  String get stargazeDirSW => '南西';
 
   @override
-  String get stargazeDirW => 'west';
+  String get stargazeDirW => '西';
 
   @override
-  String get stargazeDirNW => 'northwest';
+  String get stargazeDirNW => '北西';
 
   @override
-  String get stargazeUpcomingTitle => 'Coming up';
+  String get stargazeUpcomingTitle => '今後のイベント';
 
   @override
-  String get stargazeUpcomingLoading => 'Scanning the coming year…';
+  String get stargazeUpcomingLoading => '今後1年をスキャン中…';
 
   @override
   String get stargazeUpcomingEmpty =>
-      'Nothing major from here in the coming year. New moons still bring dark nights.';
+      '今後1年にこの場所からの主要なイベントはありません。新月は暗い夜をもたらします。';
 
   @override
-  String get stargazeAlertMe => 'Alert me';
+  String get stargazeAlertMe => '通知する';
 
   @override
-  String get stargazeAlertSet => 'Alert set';
+  String get stargazeAlertSet => '通知を設定';
 
   @override
   String stargazeAlertMeFor(String event) {
-    return 'Alert me: $event';
+    return '通知：$event';
   }
 
   @override
   String stargazeAlertSetFor(String event) {
-    return 'Alert set: $event';
+    return '通知設定：$event';
   }
 
   @override
-  String get stargazeAlertSaved => 'You\'ll get a reminder a few hours before.';
+  String get stargazeAlertSaved => '数時間前にリマインドをお知らせします。';
 
   @override
-  String get stargazeAlertRemoved => 'Alert removed.';
+  String get stargazeAlertRemoved => '通知を削除しました。';
 
   @override
   String stargazeAlertFailed(String reason) {
-    return 'The alert couldn\'t be saved: $reason';
+    return '通知を保存できませんでした：$reason';
   }
 
   @override
-  String get stargazeAlertSettings => 'Automatic stargazing alerts';
+  String get stargazeAlertSettings => '自動星空観測通知';
 
   @override
   String stargazeEvParadeEvening(int count) {
@@ -15661,7 +15376,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stargazeEvShower(String name) {
-    return '$name peak';
+    return '$name極大';
   }
 
   @override
@@ -15670,24 +15385,24 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get stargazeMoonNone => 'No Moon in the way.';
+  String get stargazeMoonNone => '月の影響なし。';
 
   @override
-  String get stargazeMoonSome => 'Some moonlight.';
+  String get stargazeMoonSome => '月明かりあり。';
 
   @override
-  String get stargazeMoonStrong => 'A bright Moon hides the faint ones.';
+  String get stargazeMoonStrong => '明るい月がかすかな天体を隠します。';
 
   @override
-  String get stargazeEvMilkyWay => 'Milky Way core night';
+  String get stargazeEvMilkyWay => '天の川核夜';
 
   @override
   String stargazeEvMilkyWaySub(String duration) {
-    return '$duration with the core up in a dark sky';
+    return '暗い空に核が昇る時間：$duration';
   }
 
   @override
-  String get stargazeEvDarkWeekend => 'New-moon weekend';
+  String get stargazeEvDarkWeekend => '新月ウィークエンド';
 
   @override
   String stargazeEvDarkWeekendSub(String duration) {
@@ -15695,10 +15410,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get stargazeEvSolarEclipse => 'Solar eclipse visible here';
+  String get stargazeEvSolarEclipse => 'ここで見える日食';
 
   @override
-  String get stargazeEvLunarEclipse => 'Lunar eclipse visible here';
+  String get stargazeEvLunarEclipse => 'ここで見える月食';
 
   @override
   String stargazeEvEclipseSub(String type, String mag) {
@@ -15706,19 +15421,19 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get stargazeEclTotal => 'Total';
+  String get stargazeEclTotal => '皆既';
 
   @override
-  String get stargazeEclAnnular => 'Annular';
+  String get stargazeEclAnnular => '金環';
 
   @override
-  String get stargazeEclHybrid => 'Hybrid';
+  String get stargazeEclHybrid => 'ハイブリッド';
 
   @override
-  String get stargazeEclPartial => 'Partial';
+  String get stargazeEclPartial => '部分';
 
   @override
-  String get stargazeEclPenumbral => 'Penumbral';
+  String get stargazeEclPenumbral => '半影';
 
   @override
   String stargazeEvOccultation(String body) {
@@ -15726,57 +15441,56 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get stargazeShowerQUA => 'Quadrantids';
+  String get stargazeShowerQUA => 'うしかい座η流星群';
 
   @override
-  String get stargazeShowerLYR => 'Lyrids';
+  String get stargazeShowerLYR => 'りゅう座流星群';
 
   @override
-  String get stargazeShowerETA => 'Eta Aquariids';
+  String get stargazeShowerETA => 'みずがめ座η流星群';
 
   @override
-  String get stargazeShowerSDA => 'Southern Delta Aquariids';
+  String get stargazeShowerSDA => '南みずがめ座δ流星群';
 
   @override
-  String get stargazeShowerPER => 'Perseids';
+  String get stargazeShowerPER => 'ペルセウス座流星群';
 
   @override
-  String get stargazeShowerSTA => 'Southern Taurids';
+  String get stargazeShowerSTA => '南おうし座流星群';
 
   @override
-  String get stargazeShowerORI => 'Orionids';
+  String get stargazeShowerORI => 'オリオン座流星群';
 
   @override
-  String get stargazeShowerNTA => 'Northern Taurids';
+  String get stargazeShowerNTA => '北おうし座流星群';
 
   @override
-  String get stargazeShowerLEO => 'Leonids';
+  String get stargazeShowerLEO => 'しし座流星群';
 
   @override
-  String get stargazeShowerGEM => 'Geminids';
+  String get stargazeShowerGEM => 'ふたご座流星群';
 
   @override
-  String get stargazeShowerURS => 'Ursids';
+  String get stargazeShowerURS => 'こぐま座流星群';
 
   @override
-  String get stargazeCatHeader => 'Stargazing at your saved place';
+  String get stargazeCatHeader => '保存した場所での星空観察';
 
   @override
-  String get stargazeCatHint =>
-      'Off until you switch them on. Events you tap \"Alert me\" on always arrive.';
+  String get stargazeCatHint => 'オフに設定するまで通知されません。「通知する」をタップしたイベントは常に届きます。';
 
   @override
-  String get stargazeCatParades => 'Planet parades';
+  String get stargazeCatParades => '惑星パレード';
 
   @override
-  String get stargazeCatMeteors => 'Meteor shower peaks';
+  String get stargazeCatMeteors => '流星群の極大';
 
   @override
-  String get stargazeCatMilkyWay => 'Milky Way dark nights';
+  String get stargazeCatMilkyWay => '天の川が見える暗い夜';
 
   @override
-  String get stargazeCatDarkWeekends => 'New-moon dark weekends';
+  String get stargazeCatDarkWeekends => '新月の暗い週末';
 
   @override
-  String get stargazeCatEclipses => 'Eclipses visible from your place';
+  String get stargazeCatEclipses => 'あなたの場所から見える食';
 }

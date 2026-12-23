@@ -212,11 +212,11 @@ class AppLocalizationsEl extends AppLocalizations {
       'Όλα εκτελούνται στη συσκευή σου. Χωρίς λογαριασμό, χωρίς παρακολούθηση, χωρίς εξάρτηση από το cloud. Οι χάρτες, οι σημειώσεις και η έρευνά σου μένουν στο θησαυροφυλάκιό σου — και ο κώδικας είναι ελεύθερος και ανοιχτού κώδικα.';
 
   @override
-  String get welcomeImportInviteTitle => 'Bring your charts with you?';
+  String get welcomeImportInviteTitle => 'Φέρετε τα χάρτες σας μαζί σας;';
 
   @override
   String get welcomeImportInviteBody =>
-      'Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files.';
+      'Εισαγωγή γενεθλίων χαρτών από Astro Gold, Solar Fire, TimePassages, ή άλλες εφαρμογές (.sfcht, .chd, .qck, .aaf, .zbs, και άλλα). Μπορείτε να το κάνετε οποιαδήποτε στιγμή από το μενού › Εισαγωγή Αρχείων Χαρτών.';
 
   @override
   String get profileManageSubtitle =>
@@ -481,7 +481,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'ΑΠΟΣΑΦΗΝΙΣΗ ΤΩΝ ΟΡΩΝ';
 
   @override
-  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+  String get kbSectionDisagreements => 'ΟΠΟΥ ΟΙ ΠΡΑΚΤΙΚΟΥΧΟΙ ΔΙΑΦΟΡΟΛΟΓΟΥΝΤΑΙ';
 
   @override
   String get kbSectionInDepth => 'ΣΕ ΒΑΘΟΣ';
@@ -679,266 +679,266 @@ class AppLocalizationsEl extends AppLocalizations {
   String get navBackToDashboard => 'Πίνακας Ελέγχου';
 
   @override
-  String get astroBodySun => 'Sun';
+  String get astroBodySun => 'Ήλιος';
 
   @override
-  String get astroBodyMoon => 'Moon';
+  String get astroBodyMoon => 'Σελήνη';
 
   @override
-  String get astroBodyMercury => 'Mercury';
+  String get astroBodyMercury => 'Ερμής';
 
   @override
-  String get astroBodyVenus => 'Venus';
+  String get astroBodyVenus => 'Αφροδίτη';
 
   @override
-  String get astroBodyMars => 'Mars';
+  String get astroBodyMars => 'Άρης';
 
   @override
-  String get astroBodyJupiter => 'Jupiter';
+  String get astroBodyJupiter => 'Δίας';
 
   @override
-  String get astroBodySaturn => 'Saturn';
+  String get astroBodySaturn => 'Κρόνος';
 
   @override
-  String get astroBodyUranus => 'Uranus';
+  String get astroBodyUranus => 'Ουρανός';
 
   @override
-  String get astroBodyNeptune => 'Neptune';
+  String get astroBodyNeptune => 'Ποσειδώνας';
 
   @override
-  String get astroBodyPluto => 'Pluto';
+  String get astroBodyPluto => 'Πλούτωνας';
 
   @override
-  String get astroBodyEarth => 'Earth';
+  String get astroBodyEarth => 'Γη';
 
   @override
-  String get astroBodyChiron => 'Chiron';
+  String get astroBodyChiron => 'Χείρωνας';
 
   @override
-  String get astroBodyCeres => 'Ceres';
+  String get astroBodyCeres => 'Δήμητρα';
 
   @override
-  String get astroBodyPallas => 'Pallas';
+  String get astroBodyPallas => 'Παλλάς';
 
   @override
-  String get astroBodyJuno => 'Juno';
+  String get astroBodyJuno => 'Ήρα';
 
   @override
-  String get astroBodyVesta => 'Vesta';
+  String get astroBodyVesta => 'Εστία';
 
   @override
-  String get astroBodyNorthNode => 'North Node';
+  String get astroBodyNorthNode => 'Βορείος Κόμβος';
 
   @override
-  String get astroBodySouthNode => 'South Node';
+  String get astroBodySouthNode => 'Νότιος Κόμβος';
 
   @override
-  String get astroBodyTrueNode => 'True Node';
+  String get astroBodyTrueNode => 'Αληθινός Κόμβος';
 
   @override
-  String get astroBodyMeanNode => 'Mean Node';
+  String get astroBodyMeanNode => 'Μέσος Κόμβος';
 
   @override
-  String get astroBodyLilith => 'Lilith';
+  String get astroBodyLilith => 'Λιλίθ';
 
   @override
-  String get astroBodyAscendant => 'Ascendant';
+  String get astroBodyAscendant => 'Ανατολή';
 
   @override
-  String get astroBodyMidheaven => 'Midheaven';
+  String get astroBodyMidheaven => 'Μεσουράνημα';
 
   @override
-  String get astroBodyDescendant => 'Descendant';
+  String get astroBodyDescendant => 'Δύση';
 
   @override
-  String get astroBodyImumCoeli => 'Imum Coeli';
+  String get astroBodyImumCoeli => 'Ίμου Κόελι';
 
   @override
-  String get astroBodyVertex => 'Vertex';
+  String get astroBodyVertex => 'Βέρτεξ';
 
   @override
-  String get astroBodyFortune => 'Part of Fortune';
+  String get astroBodyFortune => 'Μέρος Τύχης';
 
   @override
-  String get astroSignAries => 'Aries';
+  String get astroSignAries => 'Κριός';
 
   @override
-  String get astroSignTaurus => 'Taurus';
+  String get astroSignTaurus => 'Ταύρος';
 
   @override
-  String get astroSignGemini => 'Gemini';
+  String get astroSignGemini => 'Δίδυμοι';
 
   @override
-  String get astroSignCancer => 'Cancer';
+  String get astroSignCancer => 'Καρκίνος';
 
   @override
-  String get astroSignLeo => 'Leo';
+  String get astroSignLeo => 'Λέων';
 
   @override
-  String get astroSignVirgo => 'Virgo';
+  String get astroSignVirgo => 'Παρθένος';
 
   @override
-  String get astroSignLibra => 'Libra';
+  String get astroSignLibra => 'Ζυγός';
 
   @override
-  String get astroSignScorpio => 'Scorpio';
+  String get astroSignScorpio => 'Σκορπιός';
 
   @override
-  String get astroSignSagittarius => 'Sagittarius';
+  String get astroSignSagittarius => 'Τοξότης';
 
   @override
-  String get astroSignCapricorn => 'Capricorn';
+  String get astroSignCapricorn => 'Αιγόκερως';
 
   @override
-  String get astroSignAquarius => 'Aquarius';
+  String get astroSignAquarius => 'Υδροχόος';
 
   @override
-  String get astroSignPisces => 'Pisces';
+  String get astroSignPisces => 'Ιχθύες';
 
   @override
-  String get astroAspectConjunction => 'Conjunction';
+  String get astroAspectConjunction => 'Σύγκλιση';
 
   @override
-  String get astroAspectOpposition => 'Opposition';
+  String get astroAspectOpposition => 'Αντίθεση';
 
   @override
-  String get astroAspectTrine => 'Trine';
+  String get astroAspectTrine => 'Τρίγωνο';
 
   @override
-  String get astroAspectSquare => 'Square';
+  String get astroAspectSquare => 'Τετράγωνο';
 
   @override
-  String get astroAspectSextile => 'Sextile';
+  String get astroAspectSextile => 'Εξάγωνο';
 
   @override
-  String get astroAspectQuincunx => 'Quincunx';
+  String get astroAspectQuincunx => 'Κουιντιγκούνξ';
 
   @override
-  String get astroAspectSemisextile => 'Semisextile';
+  String get astroAspectSemisextile => 'Ημιεξάγωνο';
 
   @override
-  String get astroAspectSemisquare => 'Semisquare';
+  String get astroAspectSemisquare => 'Ημιετετράγωνο';
 
   @override
-  String get astroAspectSesquiquadrate => 'Sesquiquadrate';
+  String get astroAspectSesquiquadrate => 'Σεσκικουαδράτε';
 
   @override
-  String get astroAspectQuintile => 'Quintile';
+  String get astroAspectQuintile => 'Κουιντίλε';
 
   @override
-  String get astroAspectBiquintile => 'Biquintile';
+  String get astroAspectBiquintile => 'Βικουιντίλε';
 
   @override
-  String get caseCoursePresent => 'Present course';
+  String get caseCoursePresent => 'Τρέχουσα διαδρομή';
 
   @override
   String caseCourseProgress(int done, int total) {
-    return 'Lessons · $done of $total complete';
+    return 'Μαθήματα · $done από $total ολοκληρώθηκαν';
   }
 
   @override
   String caseCourseMissingDoc(String id) {
-    return 'Missing document ($id)';
+    return 'Λείπει έγγραφο ($id)';
   }
 
   @override
   String caseCourseLessonComplete(int number) {
-    return 'Lesson $number complete';
+    return 'Μάθημα $number ολοκληρώθηκε';
   }
 
   @override
-  String get caseFamilyKindParent => 'is a parent of';
+  String get caseFamilyKindParent => 'είναι γονέας του';
 
   @override
-  String get caseFamilyKindChild => 'is a child of';
+  String get caseFamilyKindChild => 'είναι παιδί του';
 
   @override
-  String get caseFamilyKindPartner => 'is the partner of';
+  String get caseFamilyKindPartner => 'είναι συντρόφι του';
 
   @override
-  String get caseFamilyKindSibling => 'is a sibling of';
+  String get caseFamilyKindSibling => 'είναι αδελφός του';
 
   @override
-  String get caseFamilyAddRelationship => 'Add relationship';
+  String get caseFamilyAddRelationship => 'Προσθήκη σχέσης';
 
   @override
-  String get caseFamilyAdd => 'Add';
+  String get caseFamilyAdd => 'Προσθήκη';
 
   @override
-  String get caseFamilyOpenChart => 'Open chart';
+  String get caseFamilyOpenChart => 'Άνοιγμα χάρτη';
 
   @override
   String caseFamilyRemoveLink(String relation) {
-    return 'Remove: $relation';
+    return 'Αφαίρεση: $relation';
   }
 
   @override
   String caseFamilyNamesJoin(String first, String second) {
-    return '$first and $second';
+    return '$first και $second';
   }
 
   @override
   String caseFamilyGeneration(int number) {
-    return 'generation $number';
+    return 'γενεά $number';
   }
 
   @override
   String caseFamilyChildOf(String names) {
-    return 'child of $names';
+    return 'παιδί των $names';
   }
 
   @override
   String caseFamilyPartnerOf(String names) {
-    return 'partner of $names';
+    return 'συντρόφι των $names';
   }
 
   @override
   String caseFamilyParentOf(String names) {
-    return 'parent of $names';
+    return 'γονέας των $names';
   }
 
   @override
   String get caseFamilyEmptyHint =>
-      'Link this case\'s charts as parents, partners and siblings to see the family tree and what repeats down the generations.';
+      'Συνδέστε τα χάρτη αυτής της υπόθεσης ως γονείς, συντρόφια και αδελφούς για να δείτε το δέντρο οικογένειας και τι επαναλαμβάνεται στα γενεαλογικά.';
 
   @override
   String get caseFamilyTapHint =>
-      'Tap a person to open their chart or change their links.';
+      'Κάντε κλικ σε ένα άτομο για άνοιγμα του χάρτη του ή αλλαγή των συνδέσμων του.';
 
   @override
-  String get caseFamilyPatternsHeading => 'Patterns down the generations';
+  String get caseFamilyPatternsHeading => 'Μοτίβα στα γενεαλογικά';
 
   @override
   String caseFamilyPatternFallback(String body, String sign) {
-    return '$body in $sign';
+    return '$body στο $sign';
   }
 
   @override
-  String get chartTwilightTitle => 'TWILIGHT CHART';
+  String get chartTwilightTitle => 'ΧΑΡΤΗΣ ΤΟΥ ΣΚΙΑΘΡΟΥ';
 
   @override
   String chartTwilightSunAbove(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° above the horizon, $when ($phase).';
+    return 'Χάρτης του σκιαθρού: ο Ήλιος είναι $deg° πάνω από τον ορίζοντα, $when ($phase).';
   }
 
   @override
   String chartTwilightSunBelow(String deg, String when, String phase) {
-    return 'Twilight chart: the Sun is $deg° below the horizon, $when ($phase).';
+    return 'Χάρτης του σκιαθρού: ο Ήλιος είναι $deg° κάτω από τον ορίζοντα, $when ($phase).';
   }
 
   @override
-  String get chartTwilightAtSunrise => 'at sunrise';
+  String get chartTwilightAtSunrise => 'στην ανατολή του ήλιου';
 
   @override
-  String get chartTwilightAtSunset => 'at sunset';
+  String get chartTwilightAtSunset => 'στην δύση του ήλιου';
 
   @override
   String chartTwilightBeforeSunrise(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunrise',
-      one: '1 minute before sunrise',
+      other: '$count λεπτά πριν την ανατολή του ήλιου',
+      one: '1 λεπτό πριν την ανατολή του ήλιου',
     );
     return '$_temp0';
   }
@@ -948,8 +948,8 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunrise',
-      one: '1 minute after sunrise',
+      other: '$count λεπτά μετά το ηλιόλουκο',
+      one: '1 λεπτό μετά το ηλιόλουκο',
     );
     return '$_temp0';
   }
@@ -959,8 +959,8 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes before sunset',
-      one: '1 minute before sunset',
+      other: '$count λεπτά πριν το ηλιόκαυτο',
+      one: '1 λεπτό πριν το ηλιόκαυτο',
     );
     return '$_temp0';
   }
@@ -970,95 +970,95 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes after sunset',
-      one: '1 minute after sunset',
+      other: '$count λεπτά μετά το ηλιόκαυτο',
+      one: '1 λεπτό μετά το ηλιόκαυτο',
     );
     return '$_temp0';
   }
 
   @override
-  String get chartTwilightPhaseCivil => 'civil twilight';
+  String get chartTwilightPhaseCivil => 'αστρική σκιαιά';
 
   @override
-  String get chartTwilightPhaseNautical => 'nautical twilight';
+  String get chartTwilightPhaseNautical => 'ναυτική σκιαιά';
 
   @override
-  String get chartTwilightPhaseAstronomical => 'astronomical twilight';
+  String get chartTwilightPhaseAstronomical => 'αστρονομική σκιαιά';
 
   @override
-  String get chartTwilightByAltitudeDay => 'By altitude this is a day chart';
+  String get chartTwilightByAltitudeDay => 'Κατά ύψος, αυτό είναι χарт ημέρας';
 
   @override
   String get chartTwilightByAltitudeNight =>
-      'By altitude this is a night chart';
+      'Κατά ύψος, αυτό είναι χарт νύχτας';
 
   @override
   String get chartTwilightAmbiguousTail =>
-      ', but authors disagree this close to the horizon: compare the lots both ways.';
+      ', αλλά οι συγγραφείς διαφωνούν τόσο κοντά στον ορίζοντα: συγκρίνετε τα λώτα και τους δύο τρόπους.';
 
   @override
   String chartTwilightSunriseSunset(String sunrise, String sunset) {
-    return 'Sunrise $sunrise · Sunset $sunset';
+    return 'Ηλιόλουκο $sunrise · Ηλιόκαυτο $sunset';
   }
 
   @override
-  String get chartTwilightDawn => 'Dawn';
+  String get chartTwilightDawn => 'Αυγή';
 
   @override
-  String get chartTwilightDusk => 'Dusk';
+  String get chartTwilightDusk => 'Δύση';
 
   @override
-  String get chartTwilightLot => 'Lot';
+  String get chartTwilightLot => 'Λώτο';
 
   @override
-  String get chartTwilightAsDayChart => 'As a day chart';
+  String get chartTwilightAsDayChart => 'Ως χарт ημέρας';
 
   @override
-  String get chartTwilightAsNightChart => 'As a night chart';
+  String get chartTwilightAsNightChart => 'Ως χарт νύχτας';
 
   @override
-  String get featSkyKindStations => 'Stations';
+  String get featSkyKindStations => 'Στασίες';
 
   @override
-  String get featSkyKindIngresses => 'Ingresses';
+  String get featSkyKindIngresses => 'Είσοδοι';
 
   @override
-  String get featSkyKindLunations => 'New & full Moons';
+  String get featSkyKindLunations => 'Νεά & Πλησμήνη Σελήνη';
 
   @override
-  String get featSkyKindMoonIngress => 'Moon sign changes';
+  String get featSkyKindMoonIngress => 'Αλλαγές ζωνiacής Σελήνης';
 
   @override
-  String get featSkyPhaseNew => 'New Moon phase';
+  String get featSkyPhaseNew => 'Φάση Νεάς Σελήνης';
 
   @override
-  String get featSkyPhaseWaxingCrescent => 'waxing crescent Moon';
+  String get featSkyPhaseWaxingCrescent => 'αυξόμενος μηνίσκος Σελήνης';
 
   @override
-  String get featSkyPhaseFirstQuarter => 'first quarter Moon';
+  String get featSkyPhaseFirstQuarter => 'πρώτη τέταρτη Σελήνης';
 
   @override
-  String get featSkyPhaseWaxingGibbous => 'waxing gibbous Moon';
+  String get featSkyPhaseWaxingGibbous => 'αυξόμενος γιββούσιος Σελήνης';
 
   @override
-  String get featSkyPhaseFull => 'Full Moon phase';
+  String get featSkyPhaseFull => 'Φάση Πλησμήνης Σελήνης';
 
   @override
-  String get featSkyPhaseWaningGibbous => 'waning gibbous Moon';
+  String get featSkyPhaseWaningGibbous => 'φθίνων γιββούσιος Σελήνης';
 
   @override
-  String get featSkyPhaseLastQuarter => 'last quarter Moon';
+  String get featSkyPhaseLastQuarter => 'τελευταία τέταρτη Σελήνης';
 
   @override
-  String get featSkyPhaseWaningCrescent => 'waning crescent Moon';
+  String get featSkyPhaseWaningCrescent => 'φθίνων μηνίσκος Σελήνης';
 
   @override
   String featSkyJournalEntry(Object entry) {
-    return 'journal entry $entry';
+    return 'εγγραφή ημερολογίου $entry';
   }
 
   @override
-  String get featSkyNoEventsShort => 'no events';
+  String get featSkyNoEventsShort => 'χωρίς γεγονότα';
 
   @override
   String featSkyDayLabel(Object date, Object events, Object phase) {
@@ -1067,963 +1067,985 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String featSkyExportedSnack(int count, String month) {
-    return 'Copied $count events for $month as an .ics calendar';
+    return 'Αντιγράφηκαν $count γεγονότα για $month ως ημερολόγιο .ics';
   }
 
   @override
   String featSkyExportedSavedSuffix(Object path) {
-    return ' and saved to $path — open it to add them to your calendar app';
+    return ' και αποθηκεύτηκε στο $path — άνοιξέ το για να τα προσθέσετε στην εφαρμογή ημερολογίου σας';
   }
 
   @override
-  String get featSkyTitle => 'Sky Calendar';
+  String get featSkyTitle => 'Ημερολόγιο Ουρανού';
 
   @override
-  String get featSkyShowGrid => 'Show month grid';
+  String get featSkyShowGrid => 'Εμφάνιση πλέγματος μήνα';
 
   @override
-  String get featSkyShowAgenda => 'Show agenda list';
+  String get featSkyShowAgenda => 'Εμφάνιση λίστας ημερολογίου';
 
   @override
-  String get featSkyExportTooltip => 'Export .ics (copies to clipboard)';
+  String get featSkyExportTooltip => 'Εξαγωγή .ics (αντιγραφή στο πρόχειρο)';
 
   @override
-  String get featSkyLoading => 'Loading sky events';
+  String get featSkyLoading => 'Φόρτωση γεγονότων ουρανού';
 
   @override
-  String get featPreviousMonth => 'Previous month';
+  String get featPreviousMonth => 'Προηγούμενος μήνας';
 
   @override
-  String get featNextMonth => 'Next month';
+  String get featNextMonth => 'Επόμενος μήνας';
 
   @override
-  String get featToday => 'Today';
+  String get featToday => 'Σήμερα';
 
   @override
-  String get featSkyNoEventsDay => 'No events this day.';
+  String get featSkyNoEventsDay => 'Δεν υπάρχουν γεγονότα σήμερα.';
 
   @override
-  String get featSkyNoEventsMonth => 'No events this month.';
+  String get featSkyNoEventsMonth => 'Δεν υπάρχουν γεγονότα αυτόν τον μήνα.';
 
   @override
-  String get featSkyCaseFallback => 'Case';
+  String get featSkyCaseFallback => 'Περίπτωση';
 
   @override
   String get featSkyDayPattern => 'EEEE d MMMM y';
 
   @override
-  String get setKeysTitle => 'Keyboard Shortcuts';
+  String get setKeysTitle => 'Συντομεύσεις πληκτρολογίου';
 
   @override
-  String get setKeysExportTooltip => 'Export shortcuts';
+  String get setKeysExportTooltip => 'Εξαγωγή συντομεύσεων';
 
   @override
-  String get setKeysImportTooltip => 'Import shortcuts';
+  String get setKeysImportTooltip => 'Εισαγωγή συντομεύσεων';
 
   @override
-  String get setMoreTooltip => 'More';
+  String get setMoreTooltip => 'Περισσότερα';
 
   @override
-  String get setKeysResetAllDone => 'All shortcuts reset to their defaults.';
+  String get setKeysResetAllDone =>
+      'Όλες οι συντομεύσεις επαναφέρθηκαν στις προεπιλογές τους.';
 
   @override
-  String get setKeysResetAll => 'Reset all to defaults';
+  String get setKeysResetAll => 'Επαναφορά όλων στις προεπιλογές';
 
   @override
-  String get setKeysChartGroupPrefix => 'Chart · ';
+  String get setKeysChartGroupPrefix => 'Χάρτης · ';
 
   @override
   String get setKeysIntro =>
-      '\"Mod\" is ⌘ on a Mac and Ctrl elsewhere. Chart shortcuts work while a chart is open; plain keys pause while you type in a text field.';
+      'Το \"Mod\" είναι ⌘ σε Mac και Ctrl σε άλλες συσκευές. Οι συντομεύσεις χάρτη λειτουργούν όταν είναι ανοιχτός ένας χάρτης; απλά πλήκτρα παύουν κατά τη πληκτρολόγηση σε πεδίο κειμένου.';
 
   @override
   String get setKeysExportedShared =>
-      'Shortcuts exported, and copied to the clipboard.';
+      'Οι συντομεύσεις εξάγονται και αντιγράφονται στο πρόχειρο.';
 
   @override
   String get setKeysExportedClipboard =>
-      'Shortcuts copied to the clipboard as JSON.';
+      'Οι συντομεύσεις αντιγράφηκαν στο πρόχειρο ως JSON.';
 
   @override
-  String get setKeysFromFile => 'From a file';
+  String get setKeysFromFile => 'Από αρχείο';
 
   @override
-  String get setKeysFromClipboard => 'From the clipboard';
+  String get setKeysFromClipboard => 'Από το πρόχειρο';
 
   @override
-  String get setKeysImported => 'Shortcuts imported.';
+  String get setKeysImported => 'Οι συντομεύσεις εισήχθησαν.';
 
   @override
-  String get setKeysNoShortcut => 'no shortcut';
+  String get setKeysNoShortcut => 'χωρίς συντομέωση';
 
   @override
-  String get setKeysOrSeparator => ', or ';
+  String get setKeysOrSeparator => ', ή ';
 
   @override
   String setKeysRemoveTooltip(String key) {
-    return 'Remove $key';
+    return 'Αφαίρεση $key';
   }
 
   @override
   String setKeysAddTooltip(String action) {
-    return 'Add a shortcut for $action';
+    return 'Προσθήκη συντομέωσης για $action';
   }
 
   @override
   String setKeysResetActionTooltip(String action) {
-    return 'Reset $action to default';
+    return 'Επαναφορά $action στην προεπιλογή';
   }
 
   @override
-  String get setKeysInUseTitle => 'Already in use';
+  String get setKeysInUseTitle => 'Ηδη σε χρήση';
 
   @override
   String setKeysInUseBody(String key, String actions) {
-    return '$key is used by $actions. Use it here too?';
+    return '$key χρησιμοποιείται από $actions. Χρήση εδώ επίσης;';
   }
 
   @override
-  String get setKeysUseIt => 'Use it';
+  String get setKeysUseIt => 'Χρήση του';
 
   @override
   String setKeysAdded(String action, String key) {
-    return '$action: $key added.';
+    return '$action: $key προστέθηκε.';
   }
 
   @override
   String setKeysRecordTitle(String action) {
-    return 'New shortcut for $action';
+    return 'Νέα συντομέωση για $action';
   }
 
   @override
-  String get setKeysPressNow => 'Press the keys now.';
+  String get setKeysPressNow => 'Πατήστε τα πλήκτρα τώρα.';
 
   @override
-  String get shellMomentSavingAs => 'Saving this moment as';
+  String get shellMomentSavingAs => 'Αποθήκευση αυτής της στιγμής ως';
 
   @override
-  String get shellMomentSaveAsQuestion => 'Save this moment as?';
+  String get shellMomentSaveAsQuestion => 'Αποθήκευση αυτής της στιγμής ως;';
 
   @override
-  String get shellTabNewTab => 'New Tab';
+  String get shellTabNewTab => 'Νέα καρτέλα';
 
   @override
-  String get shellTabChart => 'Chart';
+  String get shellTabChart => 'Χάρτης';
 
   @override
-  String get shellTabCase => 'Case';
+  String get shellTabCase => 'Περίπτωση';
 
   @override
-  String get shellTabPlanetarium => 'Planetarium';
+  String get shellTabPlanetarium => 'Πλανητάριο';
 
   @override
-  String get shellTabTimeline => 'Timeline';
+  String get shellTabTimeline => 'Χρονοδιάγραμμα';
 
   @override
-  String get shellTabPatternSearch => 'Pattern Search';
+  String get shellTabPatternSearch => 'Αναζήτηση Μοτίβων';
 
   @override
-  String get shellTabSiderealLab => 'Sidereal Lab';
+  String get shellTabSiderealLab => 'Σιδηρικό Εργαστήριο';
 
   @override
-  String get shellTabMassImport => 'Mass Import';
+  String get shellTabMassImport => 'Μαζική Εισαγωγή';
 
   @override
-  String get shellTabYearEphemeris => 'Year Ephemeris';
+  String get shellTabYearEphemeris => 'Εφημερίδα Έτους';
 
   @override
-  String get shellTabZodiacalReleasing => 'Zodiacal Releasing';
+  String get shellTabZodiacalReleasing => 'Ζωδιακή Απελευθέρωση';
 
   @override
-  String get shellTabAstrocartography => 'Astrocartography';
+  String get shellTabAstrocartography => 'Αστροκαρτογραφία';
 
   @override
-  String get shellTabLunations => 'Lunations';
+  String get shellTabLunations => 'Σελήνιες';
 
   @override
-  String get shellTabSkyCalendar => 'Sky Calendar';
+  String get shellTabSkyCalendar => 'Ημερολόγιο Ουρανού';
 
   @override
-  String get shellTabAppearance => 'Appearance';
+  String get shellTabAppearance => 'Εμφάνιση';
 
   @override
-  String get shellTabChartDefaults => 'Chart Defaults';
+  String get shellTabChartDefaults => 'Προεπιλογές Χαρτών';
 
   @override
-  String get shellTabBackupSync => 'Backup & Sync';
+  String get shellTabBackupSync => 'Αντίγραφο Ασφαλείας & Συγχρονισμός';
 
   @override
   String casePresenterSlideLabel(int number, int total, String heading) {
-    return 'Slide $number of $total: $heading';
+    return 'Διαφάνεια $number από $total: $heading';
   }
 
   @override
-  String get casePresenterScreenBlanked => 'Screen blanked';
+  String get casePresenterScreenBlanked => 'Οθόνη σβήνη';
 
   @override
-  String get casePresenterBlankedLabel => 'Screen blanked. Press F to return.';
+  String get casePresenterBlankedLabel =>
+      'Οθόνη σβήνη. Πατήστε F για επιστροφή.';
 
   @override
-  String get casePresenterEmpty => 'This document is empty';
+  String get casePresenterEmpty => 'Αυτό το έγγραφο είναι άδειο';
 
   @override
   String casePresenterElapsed(String clock) {
-    return 'Elapsed $clock';
+    return 'Χρόνος $clock';
   }
 
   @override
-  String get casePresenterSpeakerNotes => 'Speaker notes';
+  String get casePresenterSpeakerNotes => 'Σημειώσεις ομιλητή';
 
   @override
-  String get casePresenterNoNotes => 'None';
+  String get casePresenterNoNotes => 'Καμιά';
 
   @override
-  String get casePresenterLastSlide => 'Last slide';
+  String get casePresenterLastSlide => 'Τελευταία διαφάνεια';
 
   @override
   String casePresenterNextSlide(String heading) {
-    return 'Next: $heading';
+    return 'Επόμενη: $heading';
   }
 
   @override
-  String get casePresenterExitTooltip => 'Exit presenter (Esc)';
+  String get casePresenterExitTooltip => 'Έξοδος από παρουσίαση (Esc)';
 
   @override
-  String get casePresenterPrevTooltip => 'Previous slide (Left arrow)';
+  String get casePresenterPrevTooltip =>
+      'Προηγούμενη διαφάνεια (Αριστερό βέλος)';
 
   @override
-  String get casePresenterNextTooltip => 'Next slide (Right arrow)';
+  String get casePresenterNextTooltip => 'Επόμενη διαφάνεια (Δεξί βέλος)';
 
   @override
-  String get casePresenterShowTooltip => 'Show slide (F)';
+  String get casePresenterShowTooltip => 'Εμφάνιση διαφάνειας (F)';
 
   @override
-  String get casePresenterBlankTooltip => 'Blank screen (F)';
+  String get casePresenterBlankTooltip => 'Σβήσιμο οθόνης (F)';
 
   @override
-  String get chartContextPickerTitle => 'Select Saved Vault Chart';
+  String get chartContextPickerTitle => 'Επιλογή Αποθηκευμένου Χάρτη Τρικλίνου';
 
   @override
   String get chartContextPickerEmpty =>
-      'No saved charts in Vault yet. Try Live Sky Now or create a New Case.';
+      'Δεν υπάρχουν αποθηκευμένοι χάρτες στο Τρικλίνιο ακόμα. Δοκιμάστε Live Sky Now ή δημιουργήστε Νέο Υπόβαθρο.';
 
   @override
-  String get chartContextCustomTitle => 'Custom Date, Time & City';
+  String get chartContextCustomTitle => 'Προσαρμοσμένη Ημερομηνία, Ώρα & Πόλη';
 
   @override
-  String get chartContextMomentLabel => 'Chart / Moment Label';
+  String get chartContextMomentLabel => 'Ετικέτα Χάρτη / Στιγμής';
 
   @override
-  String get chartContextCitySearchLabel => 'Search Offline City (GeoNames)';
+  String get chartContextCitySearchLabel =>
+      'Αναζήτηση Offline Πόλης (GeoNames)';
 
   @override
-  String get chartContextCitySearchHint => 'e.g. Varanasi, Athens, New York';
+  String get chartContextCitySearchHint => 'π.χ. Βαρανάσι, Αθήνα, Νέα Υόρκη';
 
   @override
-  String get chartContextSearchCitiesTooltip => 'Search cities';
+  String get chartContextSearchCitiesTooltip => 'Αναζήτηση πόλεων';
 
   @override
-  String get chartContextLatLabel => 'Lat (°)';
+  String get chartContextLatLabel => 'Γεωγραφικό Πλάτος (°)';
 
   @override
-  String get chartContextLonLabel => 'Lon (°)';
+  String get chartContextLonLabel => 'Γεωγραφικό Μήκος (°)';
 
   @override
-  String get chartContextApply => 'Apply Context';
+  String get chartContextApply => 'Εφαρμογή Σχεσίου';
 
   @override
-  String get chartContextBadgeVault => 'VAULT';
+  String get chartContextBadgeVault => 'ΤΡΙΚΛΙΝΙΟ';
 
   @override
-  String get chartContextBadgeTab => 'TAB';
+  String get chartContextBadgeTab => 'ΚΑΡΤΕΛΑ';
 
   @override
   String get chartContextBadgeLiveSky => 'LIVE SKY';
 
   @override
-  String get chartContextBadgeCustom => 'CUSTOM';
+  String get chartContextBadgeCustom => 'ΠΡΟΣΑΡΜΟΣΜΕΝΟ';
 
   @override
-  String get chartContextBadgeChart => 'CHART';
+  String get chartContextBadgeChart => 'ΧΑΡΤΗΣ';
 
   @override
-  String get setLinkNewTokenTitle => 'New access token';
+  String get setLinkNewTokenTitle => 'Νέο διακριτικό πρόσβασης';
 
   @override
-  String get setLinkTokenNameLabel => 'Name';
+  String get setLinkTokenNameLabel => 'Όνομα';
 
   @override
-  String get setLinkTokenNameHint => 'e.g. Bitcoin script';
+  String get setLinkTokenNameHint => 'π.χ. σενάριο Bitcoin';
 
   @override
-  String get setLinkCreate => 'Create';
+  String get setLinkCreate => 'Δημιουργία';
 
   @override
   String get setLinkTokenCreatedAnnounce =>
-      'Token created and copied. It will not be shown again.';
+      'Το διακριτικό δημιουργήθηκε και αντιγράφηκε. Δεν θα εμφανιστεί ξανά.';
 
   @override
-  String get setLinkCopyTokenTitle => 'Copy your token now';
+  String get setLinkCopyTokenTitle => 'Αντιγράψτε το token τώρα';
 
   @override
   String get setLinkCopyTokenBody =>
-      'It is on your clipboard. PARABOLA keeps only a fingerprint of it, so it cannot show it again.';
+      'Είναι στο πρόχειρο σας. Το PARABOLA κρατά μόνο ένα αποτύπωμα του, οπότε δεν μπορεί να το εμφανίσει ξανά.';
 
   @override
   String get setLinkHeaderLocalApi => 'LOCAL API';
 
   @override
   String get setLinkEnabledTitle =>
-      'Let scripts and apps on this device connect';
+      'Ανέψτε σεναρίια και εφαρμογές σε αυτήν τη συσκευή να συνδέονται';
 
   @override
   String setLinkEnabledOn(String port) {
-    return 'On at http://127.0.0.1:$port. Nothing outside this device can reach it.';
+    return 'Ενεργο στο http://127.0.0.1:$port. Και τίποτα έξω από αυτήν τη συσκευή δεν μπορεί να το φτάσει.';
   }
 
   @override
   String get setLinkEnabledOff =>
-      'Off. PARABOLA never connects out; scripts you run send data in.';
+      'Απενεργο. Το PARABOLΑ δεν συνδέεται ποτέ έξω; τα σεναρίια που τρέχετε στέλνουν δεδομένα εσωτερικά.';
 
   @override
   String get setLinkHeaderTokens => 'ACCESS TOKENS';
 
   @override
   String setLinkTokenScopes(String scopes) {
-    return 'Can: $scopes';
+    return 'Μπορεί: $scopes';
   }
 
   @override
   String setLinkRevokeTooltip(String name) {
-    return 'Revoke $name';
+    return 'Ακύρωση $name';
   }
 
   @override
   String setLinkRevokedAnnounce(String name) {
-    return 'Revoked $name.';
+    return 'Ακυρώθηκε $name.';
   }
 
   @override
-  String get setLinkNewToken => 'New token';
+  String get setLinkNewToken => 'Νέο token';
 
   @override
   String get setLinkNewTokenSubtitle =>
-      'One per script or app, with only what it needs';
+      'Ένα ανά σενάριο ή εφαρμογή, μόνο με ό,τι χρειάζεται';
 
   @override
   String get setLinkHeaderRules => 'RULES';
 
   @override
   String setLinkDeleteRuleTooltip(String name) {
-    return 'Delete rule $name';
+    return 'Διαγραφή κανόνα $name';
   }
 
   @override
-  String get setLinkHeaderSeries => 'DATA FROM SCRIPTS';
+  String get setLinkHeaderSeries => 'ΔΕΔΟΜΕΝΑ ΑΠΟ ΣΕΝΑΡΙΙΑ';
 
   @override
   String setLinkSeriesPoints(int count) {
-    return '$count points';
+    return '$count σημεία';
   }
 
   @override
   String setDeleteNamedTooltip(String name) {
-    return 'Delete $name';
+    return 'Διαγραφή $name';
   }
 
   @override
-  String get setLinkHeaderAlerts => 'RECENT ALERTS';
+  String get setLinkHeaderAlerts => 'ΤΕΛΕΥΤΑΙΕΣ ΕΙΔΟΠΟΙΗΣΕΙΣ';
 
   @override
-  String get setLinkTryIt => 'Try it';
+  String get setLinkTryIt => 'Δοκιμάστε';
 
   @override
-  String get setLinkCopyExample => 'Copy example';
+  String get setLinkCopyExample => 'Αντιγραφή παραδείγματος';
 
   @override
-  String get setLinkExampleCopied => 'Example copied.';
+  String get setLinkExampleCopied => 'Το παράδειγμα αντιγράφηκε.';
 
   @override
   String get setLinkReference =>
-      'Full reference: docs/LINK_API.md. A Bitcoin example that relates prices to transits to its genesis chart is in examples/link/.';
+      'Πλήρης αναφορά: docs/LINK_API.md. Ένα παράδειγμα Bitcoin που συνδέει τιμές με μεταβάσεις στο γενεθλιακό του χάρτη είναι στο examples/link/.';
 
   @override
-  String get caseDocUntitled => 'Untitled Document';
+  String get caseDocUntitled => 'Χωρίς τίτλο Έγγραφο';
 
   @override
-  String get caseDocHtmlCopied => 'HTML copied to the clipboard';
+  String get caseDocHtmlCopied => 'Το HTML αντιγράφηκε στο πρόχειρο';
 
   @override
   String caseDocHtmlCopiedSaved(String path) {
-    return 'HTML copied and saved to $path';
+    return 'Το HTML αντιγράφηκε και αποθηκεύτηκε στο $path';
   }
 
   @override
-  String get caseDocInsertChart => 'Insert chart';
+  String get caseDocInsertChart => 'Εισαγωγή γραφήματος';
 
   @override
-  String get caseDocInsertSheet => 'Insert sheet';
+  String get caseDocInsertSheet => 'Εισαγωγή φύλλου';
 
   @override
-  String get caseDocInsertDoc => 'Insert doc';
+  String get caseDocInsertDoc => 'Εισαγωγή εγγράφου';
 
   @override
-  String get caseDocSaveFailed => 'Could not save the document';
+  String get caseDocSaveFailed => 'Αδυναμία αποθήκευσης του εγγράφου';
 
   @override
-  String get caseDocSaved => 'Document saved';
+  String get caseDocSaved => 'Το έγγραφο αποθηκεύτηκε';
 
   @override
   String get caseDocBodyHint =>
-      '# Heading\n\nWrite here. **bold**, *italic*, - lists, > quotes.\nInsert a chart or sheet from the toolbar to embed it.';
+      '# Τίτλος\n\nΓράψτε εδώ. **τοπικό**, *πλάγιο*, - λίστες, > αναφορές.\nΕισάγετε ένα γράφημα ή φύλλο από τη γραμμή εργαλείων για να το ενσωματώσετε.';
 
   @override
-  String get caseDocDiscardTitle => 'Discard unsaved changes?';
+  String get caseDocDiscardTitle => 'Απόρριψη μη αποθηκευμένων αλλαγών;';
 
   @override
-  String get caseDocKeepEditing => 'Keep editing';
+  String get caseDocKeepEditing => 'Συνέχεια επεξεργασίας';
 
   @override
-  String get caseDocDiscard => 'Discard';
+  String get caseDocDiscard => 'Απόρριψη';
 
   @override
-  String get caseDocTitleHint => 'Document title';
+  String get caseDocTitleHint => 'Τίτλος εγγράφου';
 
   @override
-  String get caseDocUnpinTooltip => 'Unpin from top';
+  String get caseDocUnpinTooltip => 'Αποσύνδεση από την κορυφή';
 
   @override
-  String get caseDocPinTooltip => 'Pin to top';
+  String get caseDocPinTooltip => 'Σύμπινξη στην κορυφή';
 
   @override
-  String get caseDocPreviewTooltip => 'Preview';
+  String get caseDocPreviewTooltip => 'Προεπισκόπηση';
 
   @override
-  String get caseDocCopyMarkdownTooltip => 'Copy as Markdown';
+  String get caseDocCopyMarkdownTooltip => 'Αντιγραφή ως Markdown';
 
   @override
-  String get caseDocCopiedMarkdown => 'Copied as Markdown';
+  String get caseDocCopiedMarkdown => 'Αντιγράφηκε ως Markdown';
 
   @override
-  String get caseDocPresentTooltip => 'Present';
+  String get caseDocPresentTooltip => 'Παρουσία';
 
   @override
-  String get caseDocCourseTooltip => 'Course view';
+  String get caseDocCourseTooltip => 'Προβολή μαθήματος';
 
   @override
-  String get caseDocExportHtmlTooltip => 'Export HTML';
+  String get caseDocExportHtmlTooltip => 'Εξαγωγή HTML';
 
   @override
-  String get caseDocToolHeading => 'Heading';
+  String get caseDocToolHeading => 'Τίτλος';
 
   @override
-  String get caseDocToolBold => 'Bold';
+  String get caseDocToolBold => 'Έντονη';
 
   @override
-  String get caseDocToolItalic => 'Italic';
+  String get caseDocToolItalic => 'Πλάγια';
 
   @override
-  String get caseDocToolBulleted => 'Bulleted list';
+  String get caseDocToolBulleted => 'Λίστα με κουκκίδια';
 
   @override
-  String get caseDocToolNumbered => 'Numbered list';
+  String get caseDocToolNumbered => 'Αριθμημένη λίστα';
 
   @override
-  String get caseDocToolQuote => 'Quote';
+  String get caseDocToolQuote => 'Παράθεση';
 
   @override
-  String get caseDocToolDivider => 'Divider';
+  String get caseDocToolDivider => 'Διαχωριστικό';
 
   @override
-  String get caseDocChartButton => 'Chart';
+  String get caseDocChartButton => 'Χάρτης';
 
   @override
-  String get caseDocSheetButton => 'Sheet';
+  String get caseDocSheetButton => 'Φύλλο';
 
   @override
-  String get caseDocInsertLesson => 'Insert lesson';
+  String get caseDocInsertLesson => 'Εισαγωγή μαθήματος';
 
   @override
-  String get caseDocUntitledShort => 'Untitled';
+  String get caseDocUntitledShort => 'Χωρίς τίτλο';
 
   @override
   String caseDocWordCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count words',
+      other: '$count λέξεις',
     );
     return '$_temp0';
   }
 
   @override
   String caseDocWordCountUnsaved(String words) {
-    return '$words · unsaved';
+    return '$words · μη αποθηκευμένο';
   }
 
   @override
   String caseDocMissingChart(String id) {
-    return 'Missing chart ($id)';
+    return 'Λείπει χάρτης ($id)';
   }
 
   @override
   String caseDocChartSemantics(String label, String when, String facts) {
-    return 'Chart: $label. $when. $facts';
+    return 'Χάρτης: $label. $when. $facts';
   }
 
   @override
-  String get caseDocLesson => 'Lesson';
+  String get caseDocLesson => 'Μάθημα';
 
   @override
   String caseDocMissingSheet(String id) {
-    return 'Missing sheet ($id)';
+    return 'Λείπει φύλλο ($id)';
   }
 
   @override
   String caseDocMoreRows(int count) {
-    return '… $count more rows in the sheet';
+    return '… $count περισσότερες γραμμές στο φύλλο';
   }
 
   @override
-  String get toolKbRemoveFactoidTooltip => 'Remove Contributed Factoid';
+  String get toolKbRemoveFactoidTooltip =>
+      'Αφαίρεση Συνεισφερόμενου Στοιχείου Γνώσης';
 
   @override
   String toolKbPublicDomainPlateCredit(Object credit) {
-    return 'Public Domain Plate • $credit';
+    return 'Δημόσιο Τομέα • $credit';
   }
 
   @override
-  String get toolKbCloseFullscreenTooltip => 'Close Fullscreen';
+  String get toolKbCloseFullscreenTooltip => 'Κλείσιμο Οθόνης Πλήρους Μεγέθους';
 
   @override
-  String get toolKbNasaImagery => 'NASA Imagery';
+  String get toolKbNasaImagery => 'Εικόνες NASA';
 
   @override
-  String get toolKbPublicDomainPlate => 'Public Domain Plate';
+  String get toolKbPublicDomainPlate => 'Πίνακα Δημόσιου Τομέα';
 
   @override
   String toolKbNasaPhotoSemantics(Object title, Object id) {
-    return 'NASA Public Domain photography: $title ($id)';
+    return 'Φωτογραφία Δημόσιου Τομέα NASA: $title ($id)';
   }
 
   @override
   String toolKbIllustrationSemantics(Object title, Object id) {
-    return 'Public Domain illustration: $title ($id)';
+    return 'Ιλλουστραčníο Δημόσιου Τομέα: $title ($id)';
   }
 
   @override
-  String get toolKbArchive => 'Archive';
+  String get toolKbArchive => 'Αρχείο';
 
   @override
-  String get toolKbNasaPublicDomain => 'NASA Public Domain';
+  String get toolKbNasaPublicDomain => 'Δημόσιο Τομέα NASA';
 
   @override
-  String get toolKbEditEntryTooltip => 'Edit Entry';
+  String get toolKbEditEntryTooltip => 'Επεξεργασία Εγγραφής';
 
   @override
-  String get toolKbDeleteEntryTooltip => 'Delete Entry';
+  String get toolKbDeleteEntryTooltip => 'Διαγραφή Εγγραφής';
 
   @override
-  String get toolKbDeleteEntryTitle => 'Delete Knowledgebase Entry?';
+  String get toolKbDeleteEntryTitle => 'Διαγραφή Εγγραφής Γνωστικής Βάσης;';
 
   @override
   String toolKbDeleteEntryMessage(Object title) {
-    return 'Delete \"$title\" from your personal Knowledgebase?';
+    return 'Διαγραφή του \"$title\" από την προσωπική σας Γνωστική Βάση;';
   }
 
   @override
   String toolKbDeletedEntry(Object title) {
-    return 'Deleted \"$title\"';
+    return 'Διαγράφηκε το \"$title\"';
   }
 
   @override
-  String get toolKbNasaPortal => 'NASA Portal';
+  String get toolKbNasaPortal => 'Πύλη NASA';
 
   @override
-  String get toolKbSourcePlate => 'Source Plate';
+  String get toolKbSourcePlate => 'Πίνακα Πηγής';
 
   @override
-  String get toolKbMyContribution => 'MY CONTRIBUTION';
+  String get toolKbMyContribution => 'ΜΗ ΣΥΝΕΙΣΦΟΡΑ';
 
   @override
   String toolKbAgeLabel(Object age) {
-    return 'Age $age';
+    return 'Ηλικία $age';
   }
 
   @override
-  String get toolKbBirthZero => 'Birth (0)';
+  String get toolKbBirthZero => 'Γέννηση (0)';
 
   @override
-  String get toolKbEntryNotesHeading => 'ENTRY NOTES & CONTENT';
+  String get toolKbEntryNotesHeading => 'ΣΗΜΕΙΩΣΕΙΣ ΕΙΣΟΔΟΥ & ΠΕΡΙΕΧΟΜΕΝΟ';
 
   @override
-  String get toolKbPracticalNotesHeading => 'PRACTICAL / STUDY NOTES';
+  String get toolKbPracticalNotesHeading =>
+      'ΠΡΑΓΜΑΤΙΚΕΣ / ΣΠΟΥΔΑΣΤΙΚΕΣ ΣΗΜΕΙΩΣΕΙΣ';
 
   @override
-  String get toolKbChartApplicationHeading => 'CHART APPLICATION & STUDY NOTES';
+  String get toolKbChartApplicationHeading =>
+      'ΕΦΑΡΜΟΓΗ ΧΑΡΤΟΥ & ΣΠΟΥΔΑΣΤΙΚΕΣ ΣΗΜΕΙΩΣΕΙΣ';
 
   @override
-  String get toolKbAllLenses => 'All Lenses';
+  String get toolKbAllLenses => 'Όλες οι Προσεγγίσεις';
 
   @override
   String get toolKbNoFactoids =>
-      'No tradition factoids yet. Tap \"Add Factoid\" to contribute one under any tradition lens.';
+      'Δεν υπάρχουν ακόμα γεγονότα παράδοσης. Πατήστε \"Προσθήκη Γνωστού\" για να συνεισφέρετε ένα υπό οποιαδήποτε προσεγγίδα παράδοσης.';
 
   @override
   String toolKbFactoidsHidden(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count factoid(s) hidden by active tradition lenses.',
+      other:
+          '$count γεγονός(α) κρυμμένα από ενεργοποιημένες προσεγγίσεις παράδοσης.',
     );
     return '$_temp0';
   }
 
   @override
-  String get toolKbRunPatternButton => 'RUN THIS PATTERN ACROSS ALL OF TIME';
+  String get toolKbRunPatternButton =>
+      'ΕΚΤΕΛΕΣΤΕ ΑΥΤΟ ΤΟ ΜΟΝΤΕΛΟ ΣΕ ΟΛΟ ΤΟΝ ΧΡΟΝΟ';
 
   @override
-  String get toolKbRelatedHeading => 'RELATED KNOWLEDGEBASE ENTRIES';
+  String get toolKbRelatedHeading => 'ΣΧΕΤΙΚΕΣ ΕΓΓΡΑΦΕΣ ΓΝΩΣΗΣ';
 
   @override
-  String get toolKbSourcesHeading => 'SOURCES & ATTRIBUTION';
+  String get toolKbSourcesHeading => 'ΠΗΓΕΣ & ΑΠΟΔΟΣΗ';
 
   @override
   String toolKbEnterRange(Object min, Object max) {
-    return 'Enter $min–$max';
+    return 'Εισάγετε $min–$max';
   }
 
   @override
   String toolKbJumpToAgeHint(Object max) {
-    return 'Jump to Age (0–$max)';
+    return 'Πήγαινε σε Ηλικία (0–$max)';
   }
 
   @override
-  String get toolKbAllSigns360 => 'All Signs (360)';
+  String get toolKbAllSigns360 => 'Όλα τα Ζώδια (360)';
 
   @override
   String toolKbSabianDegreeHint(Object sign) {
-    return 'Degree 1–30 in $sign';
+    return 'Βαθμός 1–30 στο $sign';
   }
 
   @override
-  String get toolKbAboutSabian => 'About Sabian Symbols';
+  String get toolKbAboutSabian => 'Περί των Σάβιαν Συμβόλων';
 
   @override
   String get toolKbNoEntriesMatch =>
-      'No entries match the current tradition lenses or filters.';
+      'Καμία εγγραφή δεν ταιριάζει με τις τρέχουσες προσεγγίσεις παράδοσης ή φίλτρα.';
 
   @override
-  String get toolKbActivateAllLenses => 'Activate All Lenses';
+  String get toolKbActivateAllLenses => 'Ενεργοποίηση Όλων των Προσεγγίσεων';
 
   @override
-  String get toolKbAddCustomEntry => 'Add Custom Entry';
+  String get toolKbAddCustomEntry => 'Προσθήκη Προσαρμοσμένης Εγγραφής';
 
   @override
-  String get toolKbMyNote => 'MY NOTE';
+  String get toolKbMyNote => 'ΜΗ ΣΗΜΕΙΩΣΗ';
 
   @override
-  String get toolExperimentalBadge => 'EXPERIMENTAL';
+  String get toolExperimentalBadge => 'ΠΕΙΡΑΜΑΤΙΚΟ';
 
   @override
   String get toolExpHumanDesignBlurb =>
-      'An experimental lens adds Human Design readings next to the astrology. It is a separate system and is labelled as such.';
+      'Μια πειραματική προσεγγίδα προσθέτει αναγνώσεις Human Design δίπλα στην αστρολογία. Είναι ένα ξεχωριστό σύστημα και σημειώνεται ως τέτοιο.';
 
   @override
-  String get toolExpHumanDesignTurnOn => 'Turn on the Human Design lens';
+  String get toolExpHumanDesignTurnOn =>
+      'Ενεργοποίηση της προσεγγίδας Human Design';
 
   @override
-  String get toolExpHumanDesignTurnOff => 'Turn off the Human Design lens';
+  String get toolExpHumanDesignTurnOff =>
+      'Απενεργοποίηση της προσεγγίδας Human Design';
 
   @override
-  String get toolExpHumanDesignOnMessage => 'The Human Design lens is on.';
+  String get toolExpHumanDesignOnMessage =>
+      'Η προσεγγίδα Human Design είναι ενεργοποιημένη.';
 
   @override
-  String get toolExpHumanDesignOffMessage => 'The Human Design lens is off.';
+  String get toolExpHumanDesignOffMessage =>
+      'Η προσεγγίδα Human Design είναι απενεργοποιημένη.';
 
   @override
   String get toolExpTarotBlurb =>
-      'An optional lens adds the Golden Dawn tarot correspondences: tables of the trumps, the 36 decan cards and the court cards, and the matching card on decan, sign and planet articles. Tarot is a separate system and is labelled as such.';
+      'Μια προαιρετική προσεγγίδα προσθέτει τις αντιστοιχίσεις του ταρώ Golden Dawn: πίνακες των τριάντων, των 36 καρτών δεκάνων και των καρτών δικαστικών, και την αντίστοιχη κάρτα σε δεκάνο, ζώδιο και πλανήτα άρθρων. Το ταρώ είναι ένα ξεχωριστό σύστημα και σημειώνεται ως τέτοιο.';
 
   @override
-  String get toolExpTarotTurnOn => 'Turn on the Tarot lens';
+  String get toolExpTarotTurnOn => 'Ενεργοποίηση της προσεγγίδας Ταρώ';
 
   @override
-  String get toolExpTarotTurnOff => 'Turn off the Tarot lens';
+  String get toolExpTarotTurnOff => 'Απενεργοποίηση της προσεγγίδας Ταρώ';
 
   @override
-  String get toolExpTarotOnMessage => 'The Tarot lens is on.';
+  String get toolExpTarotOnMessage => 'Η προσεγγίδα Ταρώ είναι ενεργοποιημένη.';
 
   @override
-  String get toolExpTarotOffMessage => 'The Tarot lens is off.';
+  String get toolExpTarotOffMessage =>
+      'Η προσεγγίδα Ταρώ είναι απενεργοποιημένη.';
 
   @override
-  String get chartTabsOpenNewTitle => 'Open New Chart Tab';
+  String get chartTabsOpenNewTitle => 'Άνοιγμα Νέας Καρτέλας Χάρτη';
 
   @override
-  String get chartTabsCurrentSkyNow => 'Current Sky (Now)';
+  String get chartTabsCurrentSkyNow => 'Τρέχων Ουρανός (Τώρα)';
 
   @override
   String get chartTabsCurrentSkyCaseHint =>
-      'Opens unsaved transit/moment tab or save into case';
+      'Ανοίγει μη αποθηκευμένη καρτέλα μετάβασης/συμπτώματος ή αποθήκευση σε περίπτωση';
 
   @override
   String get chartTabsCurrentSkyScratchHint =>
-      'Opens in a new unsaved scratch tab';
+      'Ανοίγει σε νέα μη αποθηκευμένη καρτέλα σκίτσου';
 
   @override
-  String get chartTabsMassImport => 'Mass Import / Paste / AI Extract';
+  String get chartTabsMassImport =>
+      'Μαζική Εισαγωγή / Επικόλληση / Εξαγωγή με Τεχνητή Νοημοσύνη';
 
   @override
   String get chartTabsMassImportHint =>
-      'Import from rival apps, URLs, or text into tabs';
+      'Εισαγωγή από αντίπαλες εφαρμογές, URLs ή κείμενο σε καρτέλες';
 
   @override
-  String get chartTabsChartsInCase => 'CHARTS IN THIS CASE';
+  String get chartTabsChartsInCase => 'ΧΑΡΤΙΣΤΑ ΣΕ ΑΥΤΗ ΤΗΝ ΠΕΡΙΠΤΩΣΗ';
 
   @override
   String chartTabsOpenTabsTitle(int count) {
-    return 'Open Chart Tabs ($count)';
+    return 'Άνοιγμα Καρτελών Χαρτών ($count)';
   }
 
   @override
   String chartTabsSavedIn(String caseTitle) {
-    return 'Saved in $caseTitle';
+    return 'Αποθηκεύτηκε στο $caseTitle';
   }
 
   @override
-  String get chartTabsCaseFallback => 'Case';
+  String get chartTabsCaseFallback => 'Περίπτωση';
 
   @override
-  String get chartTabsUnsavedTab => 'Unsaved chart tab';
+  String get chartTabsUnsavedTab => 'Μη αποθηκευμένη καρτέλα χάρτη';
 
   @override
-  String get chartTabsCloseTab => 'Close tab';
+  String get chartTabsCloseTab => 'Κλείσιμο καρτέλας';
 
   @override
   String chartTabsCaseSubtitle(String caseTitle) {
-    return 'Case: $caseTitle';
+    return 'Υπόθεση: $caseTitle';
   }
 
   @override
-  String get chartTabsScratchWorkspace => 'Unsaved Scratch Workspace';
+  String get chartTabsScratchWorkspace =>
+      'Αποθηκευμένο Προσωρινό Χώρο Εργασίας';
 
   @override
-  String get chartTabsTitle => 'Chart Tabs';
+  String get chartTabsTitle => 'Καρτέλες Χαρτών';
 
   @override
-  String get chartTabsMoveAttach => 'Move / Attach / Unattach';
+  String get chartTabsMoveAttach => 'Μετακίνηση / Σύνδεση / Αποσύνδεση';
 
   @override
-  String get chartTabsSaveToCase => 'Save Chart to Case';
+  String get chartTabsSaveToCase => 'Αποθήκευση Χάρτη στην Υπόθεση';
 
   @override
   String chartTabsSwitchTooltip(int count) {
-    return 'Switch open chart tabs ($count)';
+    return 'Αλλαγή ανοιχτών καρτελών χαρτών ($count)';
   }
 
   @override
-  String get chartTabsOpenNewTooltip => 'Open new chart tab';
+  String get chartTabsOpenNewTooltip => 'Άνοιγμα νέας καρτέλας χάρτη';
 
   @override
-  String get chartTabsNoneOpen => 'No chart tabs open.';
+  String get chartTabsNoneOpen => 'Δεν υπάρχουν ανοιχτές καρτέλες χαρτών.';
 
   @override
-  String get chartTabsOpenTab => 'Open Chart Tab';
+  String get chartTabsOpenTab => 'Άνοιγμα Καρτέλας Χάρτη';
 
   @override
-  String get shellAssignTabGroupTitle => 'Assign Tab Group';
+  String get shellAssignTabGroupTitle => 'Ανάθεση Ομάδας Καρτελών';
 
   @override
-  String get shellGroupNameLabel => 'Group Name (leave blank to clear)';
+  String get shellGroupNameLabel => 'Όνομα Ομάδας (αφήστε κενό για καθαρισμό)';
 
   @override
-  String get shellGroupNameHint => 'e.g. Case Study, Transits, Synod';
+  String get shellGroupNameHint => 'π.χ. Μελέτη Υπόθεσης, Διακρίσεις, Σύνοδος';
 
   @override
-  String get shellClearGroup => 'Clear Group';
+  String get shellClearGroup => 'Καθαρισμός Ομάδας';
 
   @override
-  String get shellApply => 'Apply';
+  String get shellApply => 'Εφαρμογή';
 
   @override
   String get shellBiwheelNeedsAnotherTab =>
-      'Open another chart tab first to compare in a Biwheel.';
+      'Άνοιγμα άλλης καρτέλας χάρτη πρώτα για σύγκριση σε Δι-γύρο.';
 
   @override
   String shellCompareWith(String title) {
-    return 'Compare \"$title\" with...';
+    return 'Σύγκριση \"$title\" με...';
   }
 
   @override
-  String get shellDuplicateTab => 'Duplicate Tab';
+  String get shellDuplicateTab => 'Αντιγραφή Καρτέλας';
 
   @override
-  String get shellUnpinTab => 'Unpin Tab';
+  String get shellUnpinTab => 'Αποκόλληση Καρτέλας';
 
   @override
-  String get shellPinTab => 'Pin Tab';
+  String get shellPinTab => 'Κόλληση Καρτέλας';
 
   @override
-  String get shellEditTabGroup => 'Assign / Edit Tab Group';
+  String get shellEditTabGroup => 'Ανάθεση / Επεξεργασία Ομάδας Καρτελών';
 
   @override
-  String get shellUnlinkEpochSync => 'Unlink Epoch Time Sync';
+  String get shellUnlinkEpochSync => 'Αποσύνδεση Συγχρονισμού Εποχής';
 
   @override
-  String get shellLinkEpochSync => 'Link Epoch Time Across Panes';
+  String get shellLinkEpochSync => 'Σύνδεση Συγχρονισμού Εποχής σε Πάνελ';
 
   @override
   String get shellLinkEpochSyncHint =>
-      'Scrubbing/winding one linked chart updates sibling linked charts';
+      'Η κίνηση/αναβολή ενός συνδεδεμένου χάρτη ενημερώνει τα αδελφικά συνδεδεμένα χάρτη';
 
   @override
-  String get shellOpenInSplitView => 'Open Alongside in Split View';
+  String get shellOpenInSplitView => 'Άνοιγμα Παράλληλα σε Προβολή Διαίρεσης';
 
   @override
-  String get shellCompareInBiwheel => 'Compare in Biwheel...';
+  String get shellCompareInBiwheel => 'Σύγκριση σε Δι-γύρο...';
 
   @override
-  String get shellPopOutWindow => 'Pop Out to New Desktop Window';
+  String get shellPopOutWindow =>
+      'Ανέβασμα σε Νέο Παράθυρο Επιφάνειας Εργασίας';
 
   @override
-  String get shellMoveTabLeft => 'Move Tab Left';
+  String get shellMoveTabLeft => 'Μετακίνηση Καρτέλας Αριστερά';
 
   @override
-  String get shellMoveTabRight => 'Move Tab Right';
+  String get shellMoveTabRight => 'Μετακίνηση Καρτέλας Δεξιά';
 
   @override
-  String get shellCloseTab => 'Close Tab';
+  String get shellCloseTab => 'Κλείσιμο Καρτέλας';
 
   @override
-  String get shellCloseOtherTabs => 'Close Other Unpinned Tabs';
+  String get shellCloseOtherTabs => 'Κλείσιμο Άλλων Ανωκόλλητων Καρτελών';
 
   @override
   String shellWorkspaceTabsCount(int count) {
-    return 'Workspace Tabs ($count)';
+    return 'Καρτέλες Χώρου Εργασίας ($count)';
   }
 
   @override
-  String get shellTabOptions => 'Tab options';
+  String get shellTabOptions => 'Επιλογές Καρτέλας';
 
   @override
-  String get shellCloseTabTooltip => 'Close tab';
+  String get shellCloseTabTooltip => 'Κλείσιμο καρτέλας';
 
   @override
-  String get shellRecentlyClosedHeading => 'RECENTLY CLOSED';
+  String get shellRecentlyClosedHeading => 'ΤΕΛΕΥΤΑΙΑ ΚΛΕΙΣΘΗΚΑΝ';
 
   @override
-  String get shellReopen => 'Reopen';
+  String get shellReopen => 'Επανάνοιγμα';
 
   @override
-  String get shellToggleSplitView => 'Toggle Split View';
+  String get shellToggleSplitView => 'Εναλλαγή Προβολής Διαίρεσης';
 
   @override
   String shellAllTabsTooltip(int count) {
-    return 'All Tabs & Recently Closed ($count)';
+    return 'Όλες οι Καρτέλες & Τελευταία Κλεισμένα ($count)';
   }
 
   @override
-  String get shellOpenNewWindow => 'Open New Desktop Window';
+  String get shellOpenNewWindow => 'Άνοιγμα Νέου Παραθύρου Επιφάνειας Εργασίας';
 
   @override
-  String get shellNewWindow => 'New Window';
+  String get shellNewWindow => 'Νέο Παράθυρο';
 
   @override
   String shellSplitBanner(String left, String right) {
-    return 'Split: $left  |  $right';
+    return 'Διαίρεση: $left  |  $right';
   }
 
   @override
-  String get shellBiwheel => 'Biwheel';
+  String get shellBiwheel => 'Διπλό Κύκλωμα';
 
   @override
-  String get shellSyncPanesTooltip => 'Sync epoch winding across both panes';
+  String get shellSyncPanesTooltip =>
+      'Συγχρονισμός επανάληψης εποχής σε και δύο πάνελ';
 
   @override
-  String get shellSwapPanes => 'Swap Left & Right Panes';
+  String get shellSwapPanes => 'Ανταλλαγή Αριστερού & Δεξίου Πάνελ';
 
   @override
-  String get shellExitSplitView => 'Exit Split View';
+  String get shellExitSplitView => 'Έξοδος από Διαχωρισμένη Προβολή';
 
   @override
-  String get shellNewTabLiveSky => 'Live Sky Chart';
+  String get shellNewTabLiveSky => 'Χάρτης Ζωνού Live';
 
   @override
-  String get shellNewTabLiveSkySub => 'Current UTC sky wheel & transits';
+  String get shellNewTabLiveSkySub => 'Τρέχων τροχός ουρανού UTC & μεταβολές';
 
   @override
-  String get shellNewTabCastChart => 'Cast New Chart';
+  String get shellNewTabCastChart => 'Δημιουργία Νέου Χάρτη';
 
   @override
-  String get shellNewTabCastChartSub => 'Natal, event, horary or sparse date';
+  String get shellNewTabCastChartSub =>
+      'Γενεθλιακό, γεγονότος, ωραϊκό ή σπάνιο ημερομηνία';
 
   @override
-  String get shellNewTabCasesVault => 'Cases Vault';
+  String get shellNewTabCasesVault => 'Αποθήκη Περισσευμάτων';
 
   @override
-  String get shellNewTabCasesVaultSub => 'Browse all saved subjects & files';
+  String get shellNewTabCasesVaultSub =>
+      'Περιήγηση σε όλους τους αποθηκευμένους αντικείμενα & αρχεία';
 
   @override
-  String get shellNewTabPlanetarium => 'Live Planetarium';
+  String get shellNewTabPlanetarium => 'Live Πλανητάριο';
 
   @override
-  String get shellNewTabPlanetariumSub => 'Local horizon, alt/az & bodies';
+  String get shellNewTabPlanetariumSub =>
+      'Τοπικός ορίζοντας, ύψος/αζιμού & σώματα';
 
   @override
-  String get shellNewTabTimeline => 'Timeline Scrubber';
+  String get shellNewTabTimeline => 'Χρονολόγιο Σκραμπερ';
 
   @override
-  String get shellNewTabTimelineSub => 'Peak ZR, transits & progressions';
+  String get shellNewTabTimelineSub => 'Ακμή ZR, μεταβολές & προοδώσεις';
 
   @override
   String get shellNewTabSkyCalendarSub =>
-      'Stations, ingresses & Moons by month; export .ics';
+      'Στασεις, είσοδοι & Σελήνες ανά μήνα; εξαγωγή .ics';
 
   @override
-  String get shellNewTabPatternsSub => 'Exact synods, stations & signatures';
+  String get shellNewTabPatternsSub => 'Ακριβείς συνόδοι, στασεις & υπογραφές';
 
   @override
   String get shellNewTabMassImportSub =>
-      'Import AAF, Astro.com, Solar Fire, URLs';
+      'Εισαγωγή AAF, Astro.com, Solar Fire, URLs';
 
   @override
-  String get shellNewTabKbSub => 'Houses, dignities, profections & firdaria';
+  String get shellNewTabKbSub => 'Σπίτια, αξιοματισμές, προεκδόσεις & φιρδαρία';
 
   @override
-  String get shellNewTabSiderealSub => 'Precession, ayanamsha & benchmarks';
+  String get shellNewTabSiderealSub => 'Προεξοχισμός, αιανάμασα & κριτήρια';
 
   @override
-  String get shellNewTabHeading => 'PARABOLA WORKSPACE • NEW TAB';
+  String get shellNewTabHeading => 'PARABOLA WORKSPACE • ΝΕΑ ΚΑΡΤΕΛΑ';
 
   @override
-  String get shellRecentlyClosedTabsHeading => 'RECENTLY CLOSED TABS';
+  String get shellRecentlyClosedTabsHeading => 'ΤΕΛΕΥΤΑΙΑ ΚΛΕΙΣΤΗΚΑΝ ΚΑΡΤΕΛΕΣ';
 
   @override
-  String get shellRecentCasesHeading => 'RECENT CASES';
+  String get shellRecentCasesHeading => 'ΤΕΛΕΥΤΑΙΑ ΠΕΡΙΣΣΕΥΜΑΤΑ';
 
   @override
   String shellRecentCaseSubtitle(String category, int count) {
-    return '$category • $count chart(s)';
+    return '$category • $count χάρτη(α)';
   }
 
   @override
-  String get shellOpenCaseInNewWindow => 'Open Case in New Window';
+  String get shellOpenCaseInNewWindow =>
+      'Άνοιγμα Περισσεύματος σε Νέο Παράθυρο';
 
   @override
-  String get featCirclesRingInner => 'Inner circle';
+  String get featCirclesRingInner => 'Εσωτερικός κύκλος';
 
   @override
-  String get featCirclesRingClose => 'Close';
+  String get featCirclesRingClose => 'Κλείσιμο';
 
   @override
-  String get featCirclesRingWider => 'Wider';
+  String get featCirclesRingWider => 'Πιο ευρύ';
 
   @override
-  String get featCirclesUnnamed => 'Unnamed';
+  String get featCirclesUnnamed => 'Άνομα';
 
   @override
-  String get featCirclesNobodyYetShort => 'nobody yet';
+  String get featCirclesNobodyYetShort => 'κανένας ακόμα';
 
   @override
   String featCirclesRingSummary(Object ring, Object names) {
@@ -2037,82 +2059,83 @@ class AppLocalizationsEl extends AppLocalizations {
     Object name,
     Object bodyB,
   ) {
-    return 'your $bodyA $aspect $name\'s $bodyB';
+    return 'το $bodyA σας $aspect το $bodyB του $name';
   }
 
   @override
   String featCirclesSaveFailed(Object name) {
-    return 'Could not save the change to $name.';
+    return 'Αδυναμία αποθήκευσης της αλλαγής στο $name.';
   }
 
   @override
   String featCirclesRemoved(Object name) {
-    return '$name removed from your circles.';
+    return '$name αφαιρέθηκε από τους κύκλους σας.';
   }
 
   @override
   String featCirclesMoved(Object name, Object ring) {
-    return '$name moved to $ring.';
+    return '$name μετακινήθηκε στο $ring.';
   }
 
   @override
   String get featCirclesEveryoneAdded =>
-      'Everyone saved is already in your circles. Add a person first.';
+      'Όλοι οι αποθηκευμένοι είναι ήδη στους κύκλους σας. Προσθέστε πρώτα ένα άτομο.';
 
   @override
-  String get featCirclesAddTitle => 'Add to your circles';
+  String get featCirclesAddTitle => 'Προσθήκη στους κύκλους σας';
 
   @override
   String featCirclesWhichCircle(Object name) {
-    return 'Which circle for $name?';
+    return 'Ποιος κύκλος για το $name?';
   }
 
   @override
   String featCirclesMoveOrRemove(Object name) {
-    return 'Move or remove $name';
+    return 'Μετακίνηση ή αφαίρεση του $name';
   }
 
   @override
   String featCirclesMoveTo(Object ring) {
-    return 'Move to $ring';
+    return 'Μετακίνηση στο $ring';
   }
 
   @override
-  String get featCirclesRemove => 'Remove from circles';
+  String get featCirclesRemove => 'Αφαίρεση από κύκλους';
 
   @override
   String featCirclesYouAnd(Object name) {
-    return 'You and $name';
+    return 'Εσύ και $name';
   }
 
   @override
   String featCirclesCompatibility(Object score, Object verdict) {
-    return 'Compatibility $score/100 — $verdict';
+    return 'Συμβατότητα $score/100 — $verdict';
   }
 
   @override
-  String get featCirclesWhereCross => 'Where your charts cross';
+  String get featCirclesWhereCross => 'Που σταυρώνονται τα χάρτισά σας';
 
   @override
-  String get featCirclesNoCross => 'No close cross-aspects.';
+  String get featCirclesNoCross => 'Χωρίς στενές σταυρούμενες γωνίες.';
 
   @override
   String featCirclesAspectOrb(Object aspect, Object orb) {
-    return '$aspect, orb $orb°';
+    return '$aspect, ορίζων $orb°';
   }
 
   @override
-  String get featCirclesDependsOnBirthTime => ' (depends on birth time)';
+  String get featCirclesDependsOnBirthTime =>
+      ' (εξαρτάται από την ώρα γενναίου)';
 
   @override
-  String get featCirclesActiveNow => 'Active now for you both';
+  String get featCirclesActiveNow => 'Ενεργό τώρα για και τους δύο';
 
   @override
   String get featCirclesNoSharedTransit =>
-      'No transit is touching both charts right now.';
+      'Καμία διάβαση δεν αγγίζει και τα δύο χάρτια αυτήν τη στιγμή.';
 
   @override
-  String get featCirclesOpenSynastry => 'Open synastry biwheel';
+  String get featCirclesOpenSynastry => 'Άνοιγμα συναστρίας δίχορφου';
 
   @override
   String featCirclesSharedTransit(
@@ -2121,383 +2144,388 @@ class AppLocalizationsEl extends AppLocalizations {
     Object theirs,
     Object name,
   ) {
-    return 'Transiting $body: $mine for you, $theirs for $name';
+    return 'Διάβαση $body: $mine για εσένα, $theirs για $name';
   }
 
   @override
-  String get featCirclesTitle => 'Circles';
+  String get featCirclesTitle => 'Κύκλοι';
 
   @override
-  String get featCirclesAddPerson => 'Add a person';
+  String get featCirclesAddPerson => 'Προσθήκη προσώπου';
 
   @override
-  String get featCirclesList => 'List';
+  String get featCirclesList => 'Λίστα';
 
   @override
-  String get featCirclesDiagram => 'Diagram';
+  String get featCirclesDiagram => 'Διάγραμμα';
 
   @override
   String get featCirclesEmpty =>
-      'Save a chart for yourself and the people you love to start.';
+      'Αποθηκεύστε ένα χάρτη για εσάς και τους ανθρώπους που αγαπάτε για να ξεκινήσετε.';
 
   @override
-  String get featCirclesMeLabel => 'Me (your chart)';
+  String get featCirclesMeLabel => 'Εγώ (το χάρτισάς σου)';
 
   @override
-  String get featCirclesNobodyYet => 'Nobody yet.';
+  String get featCirclesNobodyYet => 'Κανένας ακόμα.';
 
   @override
-  String get featCirclesMe => 'Me';
+  String get featCirclesMe => 'Εγώ';
 
   @override
-  String get featCirclesOpensHint => 'Opens how your charts cross';
+  String get featCirclesOpensHint => 'Ανοίγει πώς σταυρώνονται τα χάρτισά σας';
 
   @override
   String setLanListening(String port, String url) {
-    return 'LAN WebSocket listening on port $port ($url)';
+    return 'LAN WebSocket ακρόαση στη θύρα $port ($url)';
   }
 
   @override
-  String get setLanServerStopped => 'LAN WebSocket server stopped.';
+  String get setLanServerStopped => 'Ο διακομιστής LAN WebSocket σταμάτησε.';
 
   @override
   String setLanServerError(String error) {
-    return 'Server error: $error';
+    return 'Σφάλμα διακομιστή: $error';
   }
 
   @override
   String setLanPairingOpen(String code) {
-    return 'Pairing window open for 120s — verification code $code';
+    return 'Παράθυρο συζυγισμού ανοιχτό για 120s — κωδικός επαλήθευσης $code';
   }
 
   @override
   String setLanPairingOpenFailed(String error) {
-    return 'Could not open pairing window: $error';
+    return 'Αδυναμία άνοιγμα παραθύρου συζυγισμού: $error';
   }
 
   @override
   String get setLanPastePairUri =>
-      'Paste a parabola-pair://v1 URI or scan the host QR.';
+      'Επικολλήστε ένα URI parabola-pair://v1 ή σαρώστε τον κωδικό QR του host.';
 
   @override
   String setLanPairedWith(String name, String fingerprint) {
-    return 'Paired with $name ($fingerprint)';
+    return 'Συζυγισμένο με $name ($fingerprint)';
   }
 
   @override
   String setLanPairingFailed(String error) {
-    return 'Pairing failed: $error';
+    return 'Ο συζυγισμός απέτυχε: $error';
   }
 
   @override
   String setLanSyncComplete(String name, String local, String remote) {
-    return '2-Way Sync with $name complete (local +$local cases, remote +$remote cases)';
+    return '2-Τροπική συγχρονισμός με $name ολοκληρώθηκε (τοπικά +$local περιπτώσεις, απομακρυσμένα +$remote περιπτώσεις)';
   }
 
   @override
   String setLanSyncFailed(String error) {
-    return 'Vault sync failed: $error';
+    return 'Η συγχρονισμός αποθεματίου απέτυχε: $error';
   }
 
   @override
-  String get setLanTitle => 'LAN Sync & Unlimited Device Pairing';
+  String get setLanTitle =>
+      'Συγχρονισμός LAN & Απεριόριστη συζυγισμός συσκευών';
 
   @override
-  String get setLanRefreshTooltip => 'Refresh LAN Status';
+  String get setLanRefreshTooltip => 'Ανανέωση κατάστασης LAN';
 
   @override
-  String get setLanServerTitle => 'Local-Network WebSocket Server';
+  String get setLanServerTitle => 'Τοπικός διακομιστής WebSocket δικτύου';
 
   @override
   String setLanListeningOn(String url) {
-    return 'Listening on $url';
+    return 'Ακρόαση σε $url';
   }
 
   @override
   String get setLanServerStoppedHint =>
-      'Server stopped. Paired devices require this server running to push charts or sync Vaults.';
+      'Ο διακομιστής σταμάτησε. Τα συζυγισμένα συσκευές απαιτούν αυτόν τον διακομιστή να τρέχει για να στείλουν χάρτη ή να συγχρονίσουν αποθεματία.';
 
   @override
-  String get setLanDeviceName => 'This Device Name';
+  String get setLanDeviceName => 'Όνομα αυτής της συσκευής';
 
   @override
-  String get setLanWsPort => 'WS Port';
+  String get setLanWsPort => 'Θύρα WS';
 
   @override
-  String get setLanSettingsSaved => 'Saved LAN device settings.';
+  String get setLanSettingsSaved => 'Αποθηκεύθηκαν ρυθμίσεις συσκευής LAN.';
 
   @override
-  String get setLanAutoStart => 'Auto-start WebSocket server on desktop launch';
+  String get setLanAutoStart =>
+      'Αυτόματη εκκίνηση διακομιστή WebSocket στην εκκίνηση επιφάνειας εργασίας';
 
   @override
-  String get setLanPairingTitle => 'Intentional Zero-Trust Device Pairing';
+  String get setLanPairingTitle =>
+      'Συνεχισμένος μη-αμπελωτός συζυγισμός συσκευών';
 
   @override
   String get setLanPairingClosedHint =>
-      'Pairing is strictly CLOSED unless you explicitly open a temporary single-use window below — preventing unauthorized LAN vault access.';
+      'Η συζυγία είναι ΚΛΕΙΣΤΗ εκτός αν ανοίξετε προσωρινό παράθυρο ενός χρήσης παρακάτω — αποτρέποντας μη εξουσιοδοτημένη πρόσβαση LAN vault.';
 
   @override
-  String get setLanPairNewDevice => 'Pair New Device (Open Temporary Window)';
+  String get setLanPairNewDevice =>
+      'Σύζευξη Νέας Συσκευής (Άνοιγμα Προσωρινού Παραθύρου)';
 
   @override
   String setLanCodeLeft(String code, int seconds) {
-    return 'Code: $code • ${seconds}s left';
+    return 'Κωδικός: $code • ${seconds}s απομένουν';
   }
 
   @override
   String setLanCodeOpen(String code) {
-    return 'Code: $code • Open';
+    return 'Κωδικός: $code • Άνοιγμα';
   }
 
   @override
-  String get setLanCopiedUri => 'Copied pairing URI';
+  String get setLanCopiedUri => 'Αντιγράφηκε το URI συζυγίας';
 
   @override
-  String get setLanCopyUri => 'Copy URI';
+  String get setLanCopyUri => 'Αντιγραφή URI';
 
   @override
-  String get setLanCloseWindow => 'Close Window';
+  String get setLanCloseWindow => 'Κλείσιμο Παραθύρου';
 
   @override
-  String get setLanPairAsClient => 'Pair This Instance as Client';
+  String get setLanPairAsClient => 'Σύζευξη αυτής της Εξέλιξης ως Πελάτη';
 
   @override
-  String get setLanScanQrTooltip => 'Scan Host QR';
+  String get setLanScanQrTooltip => 'Σάρωση QR Υποδοχής';
 
   @override
-  String get setLanPair => 'Pair';
+  String get setLanPair => 'Σύζευξη';
 
   @override
   String setLanPairedInstances(int count) {
-    return 'Paired PARABOLA Instances ($count)';
+    return 'Συζευγμένες Εξελίξεις PARABOLA ($count)';
   }
 
   @override
   String get setLanUnlimitedHint =>
-      'Unlimited paired instances supported — each peer holds its own independent 256-bit XChaCha20-Poly1305 shared key and permissions.';
+      'Υποστηρίζονται απεριόριστοι συζευγμένοι κόμβοι — κάθε κόμβος κρατά το δικό του ανεξάρτητο κλειδί κοινής χρήσης 256-bit XChaCha20-Poly1305 και δικαιώματα.';
 
   @override
-  String get setLanNoPeers => 'No paired instances yet.';
+  String get setLanNoPeers => 'Δεν υπάρχουν ακόμη συζευγμένες εξελίξεις.';
 
   @override
   String setLanKeyFingerprint(String fingerprint, String url) {
-    return 'Key Fingerprint: $fingerprint • $url';
+    return 'Αποτύπωμα Κλειδιού: $fingerprint • $url';
   }
 
   @override
-  String get setLanIncomingClient => 'incoming client';
+  String get setLanIncomingClient => 'ερχόμενος πελάτης';
 
   @override
-  String get setLanRevokeDevice => 'Revoke Device';
+  String get setLanRevokeDevice => 'Αναίρεση Συσκευής';
 
   @override
-  String get setLanAllowRemoteOpen => 'Allow remote open on this screen';
+  String get setLanAllowRemoteOpen =>
+      'Αποδοχή απομακρυσμένου ανοίγματος σε αυτήν την οθόνη';
 
   @override
-  String get setLanAllowVaultSync => 'Allow Vault synchronization';
+  String get setLanAllowVaultSync => 'Αποδοχή συγχρονισμού Vault';
 
   @override
-  String get setLanTwoWaySync => '2-Way Vault Sync';
+  String get setLanTwoWaySync => 'Διπλής Κατεύθυνσης Συγχρονισμός Vault';
 
   @override
-  String get setLanRoadmapTitle => 'On the roadmap: live collaboration';
+  String get setLanRoadmapTitle => 'Στο χάρτη δρόμου: ζωντανή συνεργασία';
 
   @override
   String get setLanRoadmapBody =>
-      'Paired devices already exchange sealed chart handoffs and Vault snapshots over this session channel. Next it grows into shared live charts, co-edited notes and research boards, and integrated content creation — your observatory, occupied.';
+      'Τα συζευγμένα συστήματα ανταλλάζουν ήδη κλεισμένες παραδόσεις χαρτών και στιγμιότυπα Vault μέσω αυτού του καναλίου συνεδρίας. Επόμενο βήμα: κοινόχρηστα ζωντανά χάρτη, κοινό-edit σημειώσεις και έρευνας πίνακες, και ενσωématωση δημιουργίας περιεχομένου — το παρατηρητήριό σας, κατειλημμένο.';
 
   @override
-  String get caseSheetUntitled => 'Untitled sheet';
+  String get caseSheetUntitled => 'Χωρίς τίτλο φύλλο';
 
   @override
   String caseSheetChartsTitle(String fields) {
-    return 'Charts: $fields';
+    return 'Χάρτες: $fields';
   }
 
   @override
-  String get caseSheetColumnsFromCharts => 'Columns from charts';
+  String get caseSheetColumnsFromCharts => 'Στήλες από χάρτες';
 
   @override
-  String get caseSheetBuild => 'Build';
+  String get caseSheetBuild => 'Κατασκευή';
 
   @override
-  String get caseSheetImportCsv => 'Import CSV';
+  String get caseSheetImportCsv => 'Εισαγωγή CSV';
 
   @override
   String get caseSheetCsvHint =>
-      'Paste CSV here. The first row names the columns.\nPrice history from a broker or Yahoo Finance works as is.';
+      'Επικολλήστε CSV εδώ. Η πρώτη γραμμή ονομάζει τις στήλες.\nΤο ιστορικό τιμών από μεσολαβητή ή Yahoo Finance λειτουργεί όπως είναι.';
 
   @override
-  String get caseSheetImport => 'Import';
+  String get caseSheetImport => 'Εισαγωγή';
 
   @override
-  String get caseSheetImported => 'Imported sheet';
+  String get caseSheetImported => 'Εισαγόμενο φύλλο';
 
   @override
-  String get caseSheetNewFromCharts => 'New sheet from charts';
+  String get caseSheetNewFromCharts => 'Νέο φύλλο από χάρτες';
 
   @override
-  String get caseSheetBlank => 'Blank sheet';
+  String get caseSheetBlank => 'Κενό φύλλο';
 
   @override
-  String get caseSheetConnectSource => 'Connect a source';
+  String get caseSheetConnectSource => 'Σύνδεση πηγής';
 
   @override
-  String get caseSheetTemplateTooltip => 'Start from a template';
+  String get caseSheetTemplateTooltip => 'Αρχή από πρότυπο';
 
   @override
-  String get caseSheetTemplates => 'Templates';
+  String get caseSheetTemplates => 'Πρότυπα';
 
   @override
-  String get caseSheetTemplatePriceHistory => 'Price history';
+  String get caseSheetTemplatePriceHistory => 'Ιστορικό τιμών';
 
   @override
-  String get caseSheetTemplateTradeLedger => 'Trade ledger';
+  String get caseSheetTemplateTradeLedger => 'Βιβλίο εμπορευμάτων';
 
   @override
-  String get caseSheetTemplateEventLog => 'Event log';
+  String get caseSheetTemplateEventLog => 'Καταγραφή συμβάντων';
 
   @override
   String get caseSheetEmptyHint =>
-      'Spreadsheets live inside the case: tabulate your charts, track events, graph a column.';
+      'Τα υπολογιστικά φύλλα ζουν μέσα στην υπόθεση: πίνακας χαρτών, παρακολούθηση συμβάντων, γράφημα στήλης.';
 
   @override
-  String get caseSheetConnectedSemantics => 'Connected sheet';
+  String get caseSheetConnectedSemantics => 'Συνδεδεμένο φύλλο';
 
   @override
-  String get caseSheetSemantics => 'Sheet';
+  String get caseSheetSemantics => 'Φύλλο';
 
   @override
   String caseSheetRowsColumns(int rows, int columns) {
-    return '$rows rows · $columns columns';
+    return '$rows γραμμές · $columns στήλες';
   }
 
   @override
-  String get caseSheetYourLocation => 'Your location';
+  String get caseSheetYourLocation => 'Τοποθεσία σας';
 
   @override
   String get caseSheetOk => 'OK';
 
   @override
-  String get caseSheetSaved => 'Sheet saved';
+  String get caseSheetSaved => 'Το φύλλο αποθηκεύτηκε';
 
   @override
   String caseSheetRefreshed(int count) {
-    return 'Refreshed: $count rows';
+    return 'Ανανεώθηκε: $count γραμμές';
   }
 
   @override
   String caseSheetRefreshFailed(String error) {
-    return 'Could not refresh: $error';
+    return 'Αδυναμία ανανέωσης: $error';
   }
 
   @override
   String caseSheetFilled(int count) {
-    return '$count filled';
+    return '$count γεμάτα';
   }
 
   @override
   String caseSheetStats(String sum, String avg, String min, String max) {
-    return 'Σ $sum · avg $avg · min $min · max $max';
+    return 'Σ $sum · μέσος όρος $avg · ελάχ $min · μέγισ $max';
   }
 
   @override
-  String get caseSheetRefreshTooltip => 'Refresh from source';
+  String get caseSheetRefreshTooltip => 'Ανανέωση από την πηγή';
 
   @override
-  String get caseSheetCopyCsvTooltip => 'Copy as CSV';
+  String get caseSheetCopyCsvTooltip => 'Αντιγραφή ως CSV';
 
   @override
-  String get caseSheetCopiedCsv => 'Copied as CSV';
+  String get caseSheetCopiedCsv => 'Αντιγράφηκε ως CSV';
 
   @override
-  String get caseSheetDeleteTooltip => 'Delete sheet';
+  String get caseSheetDeleteTooltip => 'Διαγραφή φύλλου';
 
   @override
   String caseSheetConnectedTo(String host, String format) {
-    return 'Connected to $host ($format)';
+    return 'Σύνδεση με $host ($format)';
   }
 
   @override
   String caseSheetFetchedAt(String time) {
-    return ' · fetched $time UTC';
+    return ' · λήψη $time UTC';
   }
 
   @override
   String caseSheetCastPlaceTooltip(String place) {
-    return 'Where charts are cast: $place';
+    return 'Τοποθεσία δημιουργίας χαρτών: $place';
   }
 
   @override
-  String get caseSheetChartColumn => 'Chart';
+  String get caseSheetChartColumn => 'Χάρτης';
 
   @override
   String caseSheetCellPrompt(String column, int number) {
-    return '$column · row $number';
+    return '$column · γραμμή $number';
   }
 
   @override
   String caseSheetCastTooltip(String date) {
-    return 'Cast $date as a chart';
+    return 'Δημιουργία χαρτη για $date';
   }
 
   @override
-  String get caseSheetAddRow => 'Row';
+  String get caseSheetAddRow => 'Γραμμή';
 
   @override
-  String get caseSheetAddColumn => 'Column';
+  String get caseSheetAddColumn => 'Στήλη';
 
   @override
-  String get caseSheetRemoveLastRow => 'Last row';
+  String get caseSheetRemoveLastRow => 'Τελευταία γραμμή';
 
   @override
-  String get caseSheetColumnsHeading => 'Columns';
+  String get caseSheetColumnsHeading => 'Στήλες';
 
   @override
-  String get caseSheetRenameColumn => 'Rename column';
+  String get caseSheetRenameColumn => 'Μετονομασία στήλης';
 
   @override
-  String get caseSheetGraph => 'Graph';
+  String get caseSheetGraph => 'Γράφημα';
 
   @override
-  String get caseSheetModeBars => 'Bars';
+  String get caseSheetModeBars => 'Στήλες';
 
   @override
-  String get caseSheetModeLine => 'Line';
+  String get caseSheetModeLine => 'Γραμμή';
 
   @override
-  String get caseSheetModeCandles => 'Candles';
+  String get caseSheetModeCandles => 'Μομπίρια';
 
   @override
-  String get caseSheetSkyEvents => 'Sky events';
+  String get caseSheetSkyEvents => 'Γραδिवा ουρανού';
 
   @override
-  String get caseSheetSkyStations => 'Stations';
+  String get caseSheetSkyStations => 'Στασίες';
 
   @override
-  String get caseSheetSkyIngresses => 'Ingresses';
+  String get caseSheetSkyIngresses => 'Είσοδοι';
 
   @override
-  String get caseSheetSkyLunations => 'New & full Moons';
+  String get caseSheetSkyLunations => 'Νεα & Πλησιά Selήνη';
 
   @override
   String caseSheetSkyEventsInRange(int count) {
-    return 'Sky events in this range ($count)';
+    return 'Γραδिवa ουρανού σε αυτό το εύρος ($count)';
   }
 
   @override
   String caseSheetGraphCandles(String column) {
-    return 'Candlestick graph of $column';
+    return 'Γράφημα μομπιριών του $column';
   }
 
   @override
   String caseSheetGraphLine(String column) {
-    return 'Line graph of $column';
+    return 'Γράφημα γραμμής του $column';
   }
 
   @override
   String caseSheetGraphBars(String column) {
-    return 'Bar graph of $column';
+    return 'Γράφημα στηλών του $column';
   }
 
   @override
@@ -2509,312 +2537,319 @@ class AppLocalizationsEl extends AppLocalizations {
     String last,
     String lastValue,
   ) {
-    return '$count periods, $rising closed higher than they opened. From $first at $firstValue to $last at $lastValue.';
+    return '$count περιόδους, $rising κλείσανεψηλότερα από ότι άνοιξαν. Από $first στο $firstValue έως $last στο $lastValue.';
   }
 
   @override
   String caseSheetGraphSkyMarked(int count) {
-    return '$count sky events marked, listed below.';
+    return '$count συμβάντα ουρανού σημειώθηκαν, παρατίθενται παρακάτω.';
   }
 
   @override
   String get caseFeedErrorUnreachable =>
-      'could not reach the address (offline, or the address is wrong)';
+      'αδυναμία επικοινωνίας με τη διεύθυνση (αποσύνδεση, ή η διεύθυνση είναι λάθος)';
 
   @override
-  String get caseFeedErrorTimeout => 'the source took too long to answer';
+  String get caseFeedErrorTimeout => 'η πηγή πήρε πολύ χρόνο για απάντηση';
 
   @override
-  String get caseFeedErrorScheme => 'Enter an address starting with https://';
+  String get caseFeedErrorScheme =>
+      'Εισάγετε μια διεύθυνση που αρχίζει με https://';
 
   @override
   String caseFeedErrorStatus(String status) {
-    return 'The source answered $status';
+    return 'Η πηγή απάντησε με $status';
   }
 
   @override
-  String get caseFeedErrorTooLarge => 'The source is larger than 20 MB';
+  String get caseFeedErrorTooLarge => 'Η πηγή είναι μεγαλύτερη από 20 ΜΒ';
 
   @override
-  String get caseFeedErrorEmpty => 'The source is empty';
+  String get caseFeedErrorEmpty => 'Η πηγή είναι κενή';
 
   @override
   String get caseFeedErrorNoItems =>
-      'No items found: is this an RSS or Atom feed?';
+      'Δεν βρέθηκαν στοιχεία: είναι αυτή ροή RSS ή Atom;';
 
   @override
-  String get caseFeedErrorNoRecords => 'No list of records found in the JSON';
+  String get caseFeedErrorNoRecords => 'Δεν βρέθηκε λίστα εγγραφών στο JSON';
 
   @override
-  String get caseFeedFormatCsv => 'CSV table';
+  String get caseFeedFormatCsv => 'Πίνακας CSV';
 
   @override
-  String get caseFeedFormatRss => 'RSS / Atom feed';
+  String get caseFeedFormatRss => 'Ροή RSS / Atom';
 
   @override
-  String get caseFeedExampleAlphaName => 'Daily prices (Alpha Vantage, CSV)';
+  String get caseFeedExampleAlphaName => 'Ημερήσιες τιμές (Alpha Vantage, CSV)';
 
   @override
   String get caseFeedExampleAlphaHelp =>
-      'The demo key only serves IBM. Get a free key at alphavantage.co, then change symbol= and apikey=. Columns arrive as timestamp, open, high, low, close, volume, so candles and sky events work at once.';
+      'Το demo κλειδί εξυπηρετεί μόνο την IBM. Λάβτε δωρεάν κλειδί στο alphavantage.co, στη συνέχεια αλλάξτε το symbol= και το apikey=. Οι στήλες φτάνουν ως timestamp, open, high, low, close, volume, οπότε τα κεριά και τα ουράνια γεγονότα λειτουργούν αμέσως.';
 
   @override
-  String get caseFeedExampleRssName => 'A news or blog feed (RSS)';
+  String get caseFeedExampleRssName => 'Ροή ειδήσεων ή ιστολογίου (RSS)';
 
   @override
   String get caseFeedExampleRssHelp =>
-      'Any RSS or Atom address (blogs, podcasts, news, YouTube channels). Each item becomes a dated row.';
+      'Οποιαδήποτε διεύθυνση RSS ή Atom ( ιστολόγια, podcasts, ειδήσεις, κανάλια YouTube). Κάθε στοιχείο γίνεται μια ημερομηγιακή γραμμή.';
 
   @override
-  String get caseFeedExampleJsonName => 'A JSON API';
+  String get caseFeedExampleJsonName => 'Ένα JSON API';
 
   @override
   String get caseFeedExampleJsonHelp =>
-      'A list of records, or [[timestamp, value], …] pairs; timestamps become dates.';
+      'Μια λίστα εγγραφών, ή ζεύγη [[timestamp, value], …]; οι timestamp γίνονται ημερομηνίες.';
 
   @override
   String get caseSourceIntro =>
-      'A connected sheet loads its rows from an address on the internet and refreshes when you tap Refresh. PARABOLA contacts only the address you enter, and only when you connect or refresh. Anything with dates can be graphed and overlaid with stations, ingresses and lunations.';
+      'Ένα συνδεδεμένο φύλλο φορτώνει τις γραμμές του από μια διεύθυνση στο διαδίκτυο και ανανεώνεται όταν πατάτε Ανανέωση. Το PARABOLΑ επικοινωνεί μόνο με τη διεύθυνση που εισάγετε, και μόνο όταν συνδέεστε ή ανανεώνετε. Οτιδήποτε με ημερομηνίες μπορεί να γραφιστεί και να επικάλυψη με στασίες, είσοδους και λουνασίες.';
 
   @override
-  String get caseSourceAddress => 'Address (https://…)';
+  String get caseSourceAddress => 'Διεύθυνση (https://…)';
 
   @override
-  String get caseSourceSheetName => 'Sheet name (optional)';
+  String get caseSourceSheetName => 'Όνομα φύλλου (προαιρετικό)';
 
   @override
-  String get caseSourceDetectFormat => 'Detect format';
+  String get caseSourceDetectFormat => 'Ανίχνευση μορφής';
 
   @override
   String caseSourceConnectFailed(String error) {
-    return 'Could not connect: $error';
+    return 'Αδυναμία σύνδεσης: $error';
   }
 
   @override
-  String get caseSourceExamples => 'Examples';
+  String get caseSourceExamples => 'Παραδείγματα';
 
   @override
-  String get caseSourceUse => 'Use';
+  String get caseSourceUse => 'Χρήση';
 
   @override
   String get caseSourceOwnData =>
-      'Your own data: any address that returns CSV works — a published Google Sheet (File → Share → Publish to web → CSV), a broker or exchange export link, a file on your own server. Addresses that need a login or an API key in a header aren\'t supported; keys passed in the address are.';
+      'Τα δικά σας δεδομένα: οποιαδήποτε διεύθυνση που επιστρέφει CSV λειτουργεί — ένα δημοσιευμένο Φύλλο Google (Αρχείο → Κοινή χρήση → Δημοσίευση στο web → CSV), ένας σύνδεσμος εξαγωγής μεσολαβητή ή ανταλλακτηρίου, ένα αρχείο στον δικό σας διακομιστή. Οι διευθύνσεις που απαιτούν σύνδεση ή κλειδί API σε κεφαλίδα δεν υποστηρίζονται; τα κλειδιά που περνάνε στη διεύθυνση υποστηρίζονται.';
 
   @override
-  String get caseSourceConnect => 'Connect';
+  String get caseSourceConnect => 'Σύνδεση';
 
   @override
   String get toolKbFactoidTextHint =>
-      'Historical definition, geometric formula, or study note...';
+      'Ιστορική ορισμός, γεωμετρικός τύπος, ή σημείωμα μελέτης...';
 
   @override
   String get toolKbArticleBodyHint =>
-      'Document definitions, formulas, primary historical citations, or observation notes...';
+      'Τεκμηρίωση ορισμών, τύπων, πρωτογενών ιστορικών παραπομπών, ή σημειώσεων παρατήρησης...';
 
   @override
   String toolLibNoArchiveUrl(Object title) {
-    return 'No external archival URL registered for $title.';
+    return 'Δεν είναι εγγεγραμμένη εξωτερική αρχειοθετημένη διεύθυνση για $title.';
   }
 
   @override
   String toolLibOpenedArchiveRef(Object title) {
-    return 'Opened archival reference for \"$title\" in browser.';
+    return 'Ανοίχθηκε αρχειοθετημένη αναφορά για \"$title\" στο πρόγραμμα περιήγησης.';
   }
 
   @override
   String toolLibBrowserFailed(Object url) {
-    return 'Could not launch external browser for $url.';
+    return 'Αδυναμία εκκίνησης εξωτερικού προγράμματος περιήγησης για $url.';
   }
 
   @override
-  String get toolLibViewerEpub => 'EPUB Reader';
+  String get toolLibViewerEpub => 'Επιλογέας EPUB';
 
   @override
-  String get toolLibViewerPdf => 'PDF / Drive Viewer';
+  String get toolLibViewerPdf => 'Προβολέας PDF / Drive';
 
   @override
-  String get toolLibViewerBrowser => 'System Browser';
+  String get toolLibViewerBrowser => 'Συστηματικό Πρόγραμμα Περιήγησης';
 
   @override
   String toolLibOpenedIn(Object title, Object author, Object viewer) {
-    return 'Opened \"$title\" ($author) in $viewer.';
+    return 'Ανοίχθηκε \"$title\" ($author) στο $viewer.';
   }
 
   @override
   String toolLibOpenedIaRecord(Object title) {
-    return 'Opened Internet Archive record for \"$title\" in browser.';
+    return 'Ανοίχθηκε εγγραφή Internet Archive για \"$title\" στο πρόγραμμα περιήγησης.';
   }
 
   @override
   String toolLibNoViewer(Object title, Object path) {
-    return 'No configured ebook, PDF, or browser viewer handled \"$title\" (staged at $path).';
+    return 'Καθολικός προβολέας ηλεκτρονικού βιβλίου, PDF ή προγράμματος περιήγησης δεν διαχειρίστηκε το \"$title\" (σταθμισμένο στο $path).';
   }
 
   @override
   String toolLibIntro(Object count) {
-    return 'Opens directly in your configured ebook reader, Google Drive / PDF viewer, or desktop browser ($count offline EPUBs bundled).';
+    return 'Ανοίκει απευθείας στον ρυθμισμένο προβολέα ηλεκτρονικών βιβλίων, το Google Drive / προβολέα PDF, ή το πρόγραμμα περιήγησης επιφάνειας εργασίας ($count συνημμένα EPUB εκτός σύνδεσης).';
   }
 
   @override
   String toolLibEditionLicense(Object edition, Object license) {
-    return 'Edition & License: $edition ($license)';
+    return 'Έκδοση & Άδεια: $edition ($license)';
   }
 
   @override
-  String get toolLibOpenInViewer => 'Open in Viewer';
+  String get toolLibOpenInViewer => 'Άνοιγμα στο Προβολέα';
 
   @override
-  String get toolLibOpenArchive => 'Open Archive';
+  String get toolLibOpenArchive => 'Άνοιγμα Αρχείου';
 
   @override
-  String get toolLibOfflineEpub => 'OFFLINE EPUB';
+  String get toolLibOfflineEpub => 'ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ EPUB';
 
   @override
-  String get toolLibCatalogRef => 'CATALOG REF';
+  String get toolLibCatalogRef => 'ΑΝΑΦΟΡΑ ΚΑΤΑΛΟΓΟΥ';
 
   @override
-  String get toolLibClassical => 'Classical';
+  String get toolLibClassical => 'Κλασικό';
 
   @override
   String get toolLibJyotishSidereal => 'Jyotish & Sidereal';
 
   @override
-  String get toolLibHellenistic => 'Hellenistic';
+  String get toolLibHellenistic => 'Ελληνιστική';
 
   @override
-  String get toolLibMedievalRen => 'Medieval & Ren.';
+  String get toolLibMedievalRen => 'Μεσαιωνική & Αναγέννηση';
 
   @override
-  String get toolLibAstronomy => 'Astronomy';
+  String get toolLibAstronomy => 'Αστρονομία';
 
   @override
-  String get toolLibEarlyModern => 'Early Modern';
+  String get toolLibEarlyModern => 'Αρχικά Σύγχρονα';
 
   @override
-  String get toolLibFormatAuto => 'Auto';
+  String get toolLibFormatAuto => 'Αυτόματα';
 
   @override
   String get toolLibFormatBrowserHtml => 'Browser HTML';
 
   @override
-  String get toolKbAddFactoidTitle => 'Add Factoid or Note';
+  String get toolKbAddFactoidTitle => 'Προσθήκη Σημείωσης ή Σημείωσης Γνώσης';
 
   @override
   String get toolKbAddFactoidIntro =>
-      'Tag this note under a tradition lens so users can filter by it.';
+      'Ετικέτασε αυτή τη σημείωση με ένα φακό παράδοσης ώστε οι χρήστες να μπορούν να φιλτράρουν κατά αυτό.';
 
   @override
-  String get toolKbCustomTradLabel => 'Or Custom Tradition Tag (optional)';
+  String get toolKbCustomTradLabel =>
+      'Ή Ετικέτα Προσαρμοσμένης Παράδοσης (προαιρετικό)';
 
   @override
-  String get toolKbCustomTradHint => 'e.g. horary, electional';
+  String get toolKbCustomTradHint => 'π.χ. ωραία, εκλογική';
 
   @override
-  String get toolKbTermLabel => 'Term / Header (optional)';
+  String get toolKbTermLabel => 'Όρος / Τίτλος (προαιρετικό)';
 
   @override
-  String get toolKbTermHint => 'e.g. Almuten, Nakshatra Lord, 90° Axis';
+  String get toolKbTermHint => 'π.χ. Almuten, Κύριος Ναξάτρας, Άξονας 90°';
 
   @override
-  String get toolKbFactoidTextLabel => 'Factoid / Knowledge Note *';
+  String get toolKbFactoidTextLabel => 'Σημείωση Γνώσης / Σημείωση Γνώσης *';
 
   @override
-  String get toolKbTagsLabel => 'Tags (comma separated)';
+  String get toolKbTagsLabel => 'Ετικέτες (χωρισμένες με κόμμα)';
 
   @override
-  String get toolKbTagsHint => 'research, historical';
+  String get toolKbTagsHint => 'ερευνητικό, ιστορικό';
 
   @override
-  String get toolKbSaveFactoid => 'Save Factoid';
+  String get toolKbSaveFactoid => 'Αποθήκευση Σημείωσης Γνώσης';
 
   @override
-  String get toolKbEditEntryTitle => 'Edit Knowledgebase Entry';
+  String get toolKbEditEntryTitle => 'Επεξεργασία Εγγραφής Γνωστικής Βάσης';
 
   @override
-  String get toolKbContributeTitle => 'Contribute to Knowledgebase';
+  String get toolKbContributeTitle => 'Συνεισφορά στη Γνωστική Βάση';
 
   @override
   String get toolKbStoredInVault =>
-      'Stored in your Vault (knowledge_user.json) and included automatically in all PARABOLA backups.';
+      'Αποθηκεύεται στο Τρίβι σας (knowledge_user.json) και συμπεριλαμβάνεται αυτόματα σε όλα τα backup του PARABOLA.';
 
   @override
-  String get toolKbSymbolLabel => 'Sym';
+  String get toolKbSymbolLabel => 'Σύμβολο';
 
   @override
-  String get toolKbCustomTitleLabel => 'Custom Title *';
+  String get toolKbCustomTitleLabel => 'Προσαρμοσμένος Τίτλος *';
 
   @override
-  String get toolKbCustomTitleHint => 'e.g. Egyptian Bounds / Profection Notes';
+  String get toolKbCustomTitleHint =>
+      'π.χ. Αιγυπτιακά Όρια / Σημειώσεις Προфекτίων';
 
   @override
-  String get toolKbSubtitleLabel => 'Subtitle (optional)';
+  String get toolKbSubtitleLabel => 'Υπότιτλος (προαιρετικό)';
 
   @override
-  String get toolKbSubtitleHint => 'Short summary line';
+  String get toolKbSubtitleHint => 'Σύντομη γραμμή περιλήψεως';
 
   @override
-  String get toolKbCategoryHeading => 'CATEGORY';
+  String get toolKbCategoryHeading => 'ΚΑΤΗΓΟΡΙΑ';
 
   @override
-  String get toolKbLensesHeading => 'TRADITION LENSES (SELECT ALL THAT APPLY)';
+  String get toolKbLensesHeading =>
+      'ΦΑΚΟΙ ΠΑΡΑΔΟΣΗΣ (ΕΠΙΛΕΞΤΕ ΟΛΑ ΤΑ ΕΦΑΡΜΟΣΜΕΝΑ)';
 
   @override
   String get toolKbCustomTradsLabel =>
-      'Custom Tradition Tag(s) (optional, comma-separated)';
+      'Προσαρμοσμένες Ετικέτες Παράδοσης (προαιρετικά, με κόμμα)';
 
   @override
-  String get toolKbCustomTradsHint => 'e.g. horary, electional, cosmobiology';
+  String get toolKbCustomTradsHint => 'π.χ. ωραία, εκλογική, κοσμοβιολογία';
 
   @override
-  String get toolKbKeywordsLabel => 'Keywords / Custom Tags (comma-separated)';
+  String get toolKbKeywordsLabel =>
+      'Λέξεις Κλειδιά / Προσαρμοσμένες Ετικέτες (με κόμμα)';
 
   @override
-  String get toolKbKeywordsHint => 'e.g. dignity, reception, midterm';
+  String get toolKbKeywordsHint => 'π.χ. αξιοπρέπεια, αποδοχή, μεσοπρόθεσμο';
 
   @override
-  String get toolKbArticleBodyLabel => 'Article Content / Notes *';
+  String get toolKbArticleBodyLabel => 'Περιεχόμενο Άρθρου / Σημειώσεις *';
 
   @override
-  String get toolKbStudyNotesLabel => 'Study / Reference Notes (optional)';
+  String get toolKbStudyNotesLabel =>
+      'Σημειώσεις Μελέτης / Αναφοράς (προαιρετικά)';
 
   @override
   String get toolKbTitleBodyRequired =>
-      'Title and article content are required.';
+      'Ο τίτλος και το περιεχόμενο του άρθρου είναι απαραίτητα.';
 
   @override
-  String get toolKbUpdateEntry => 'Update Entry';
+  String get toolKbUpdateEntry => 'Ενημέρωση Εγγραφής';
 
   @override
-  String get toolKbSaveContribution => 'Save Contribution';
+  String get toolKbSaveContribution => 'Αποθήκευση Συνεισφοράς';
 
   @override
   String get toolLibTitle =>
-      'Public-Domain Classical, Jyotish & Sidereal Library';
+      'Βιβλιοθήκη Κλασικής, Jyotish & Sidereal Δημοσίου Τομέα';
 
   @override
-  String get toolLibViewerHeading => 'VIEWER:';
+  String get toolLibViewerHeading => 'ΠΡΟΒΟΛΗ:';
 
   @override
-  String get toolLibMenuTooltip => 'Viewer Format & Share Options';
+  String get toolLibMenuTooltip => 'Μορφή Προβολής & Επιλογές Κοινής Χρήσης';
 
   @override
-  String get toolLibOpenAsEpub => 'Open as EPUB (Ebook App)';
+  String get toolLibOpenAsEpub => 'Άνοιγμα ως EPUB (Εφαρμογή Βιβλίου)';
 
   @override
-  String get toolLibOpenAsPdf => 'Open as PDF (Google Drive / Preview)';
+  String get toolLibOpenAsPdf =>
+      'Άνοιγμα ως PDF (Google Drive / Προεπισκόπηση)';
 
   @override
-  String get toolLibOpenInBrowser => 'Open in Browser (HTML)';
+  String get toolLibOpenInBrowser => 'Άνοιγμα σε Πρόγραμμα Περιήγησης (HTML)';
 
   @override
-  String get toolLibShareEpub => 'Share / Send EPUB File';
+  String get toolLibShareEpub => 'Κοινή χρήση / Αποστολή αρχείου EPUB';
 
   @override
-  String get toolLibOpenArchiveOrg => 'Open Archive.org Source Page';
+  String get toolLibOpenArchiveOrg => 'Άνοιγμα πηγής Archive.org';
 
   @override
   String chartHouseN(String n) {
-    return 'House $n';
+    return 'Σπίτι $n';
   }
 
   @override
@@ -2848,11 +2883,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get chartStageWideDisplay => 'WIDE DISPLAY';
 
   @override
-  String get chartStageClosePreview => 'Close Preview';
+  String get chartStageClosePreview => 'Κλείσιμο προεπισκόπησης';
 
   @override
   String get chartStageZrEmpty =>
-      'Select a chart with location & birth time to display L1 Zodiacal Releasing chapters.';
+      'Επιλέξτε ένα χάρτη με τοποθεσία και ώρα γενναίου για να εμφανιστούν τα κεφάλαια L1 Zodiacal Releasing.';
 
   @override
   String chartStageSpotlight(String name) {
@@ -2864,14 +2899,14 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String chartStageGeometryReady(String where) {
-    return 'Chart geometry ready ($where) • Adjust via phone remote.';
+    return 'Η γεωμετρία του χάρτη είναι έτοιμη ($where) • Ρυθμίστε μέσω απομακρυσμένου τηλεφώνου.';
   }
 
   @override
-  String get chartStageHouseless => 'Houseless';
+  String get chartStageHouseless => 'Χωρίς Σπίτια';
 
   @override
-  String get chartStageBody => 'Body';
+  String get chartStageBody => 'Σώμα';
 
   @override
   String get chartStageKeyAspects => 'KEY ASPECTS';
@@ -2880,16 +2915,17 @@ class AppLocalizationsEl extends AppLocalizations {
   String get chartStageHermeticLots => 'HERMETIC LOTS';
 
   @override
-  String get chartStageNoBirthplace => 'No birthplace (sky only)';
+  String get chartStageNoBirthplace => 'Χωρίς τόκο γέννησης (μόνο ουρανός)';
 
   @override
-  String get chartStageSkyRightNow => 'The sky right now';
+  String get chartStageSkyRightNow => 'Ο ουρανός τώρα';
 
   @override
   String get chartStagePaused => 'PAUSED';
 
   @override
-  String get chartStageSwitchViewsHint => '← → on your phone to switch views';
+  String get chartStageSwitchViewsHint =>
+      '← → στο τηλέφωνό σας για αλλαγή προβολών';
 
   @override
   String get chartStageBigSun => 'SUN';
@@ -2923,131 +2959,133 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String shellExportSavedLocally(String path) {
-    return 'Saved locally -> $path';
+    return 'Αποθηκεύτηκε τοπικά -> $path';
   }
 
   @override
   String shellExportLocalSaveFailed(String error) {
-    return 'Local save failed: $error';
+    return 'Η τοπική αποθήκευση απέτυχε: $error';
   }
 
   @override
-  String get shellConnectGoogleDrive => 'Connect Google Drive';
+  String get shellConnectGoogleDrive => 'Σύνδεση με το Google Drive';
 
   @override
   String get shellConnectGoogleDriveBody =>
-      'Sign in to Google Drive in Vault Backup & Sync to upload exported files directly into your \"PARABOLA Exports\" folder.';
+      'Συνδεθείτε στο Google Drive στο Vault Backup & Sync για να ανεβάσετε τα εξαγόμενα αρχεία απευθείας στον φάκελο σας \"PARABOLA Exports\".';
 
   @override
-  String get shellOpenCloudSync => 'Open Cloud Sync';
+  String get shellOpenCloudSync => 'Άνοιγμα Cloud Sync';
 
   @override
   String shellUploadedToDrive(String file) {
-    return 'Uploaded to Google Drive -> $file';
+    return 'Ανέβηκε στο Google Drive -> $file';
   }
 
   @override
   String shellDriveUploadFailed(String error) {
-    return 'Google Drive upload failed: $error';
+    return 'Η αποστολή στο Google Drive απέτυχε: $error';
   }
 
   @override
   String shellShareOpened(String file) {
-    return 'Opened share sheet for $file';
+    return 'Ανοίχθηκε το μενού κοινοποίησης για $file';
   }
 
   @override
-  String get shellShareUnavailable => 'Share unavailable on this platform.';
+  String get shellShareUnavailable =>
+      'Η κοινοποίηση δεν είναι διαθέσιμη σε αυτήν την πλατφόρμα.';
 
   @override
   String shellShareFailed(String error) {
-    return 'Share failed: $error';
+    return 'Η κοινοποίηση απέτυχε: $error';
   }
 
   @override
   String shellSentToPeer(String message) {
-    return 'Sent to peer -> $message';
+    return 'Αποστάλη σε peer -> $message';
   }
 
   @override
-  String get shellDelivered => 'Delivered';
+  String get shellDelivered => 'Αποδόθηκε';
 
   @override
   String shellLanDeliveryFailed(String error) {
-    return 'LAN delivery failed: $error';
+    return 'Η παράδοση μέσω LAN απέτυχε: $error';
   }
 
   @override
-  String get shellExportSendTitle => 'Export & Send Document';
+  String get shellExportSendTitle => 'Εξαγωγή & Αποστολή Εγγράφου';
 
   @override
-  String get shellExportFormatHeading => 'Format (CLI Parity)';
+  String get shellExportFormatHeading => 'Μορφή (CLI Parity)';
 
   @override
-  String get shellFormatText => 'Text';
+  String get shellFormatText => 'Κείμενο';
 
   @override
-  String get shellSaveLocally => 'Save Locally';
+  String get shellSaveLocally => 'Αποθήκευση Τοπικά';
 
   @override
-  String get shellExportToDrive => 'Export to Google Drive';
+  String get shellExportToDrive => 'Εξαγωγή στο Google Drive';
 
   @override
-  String get shellConnectExportToDrive => 'Connect & Export to Drive';
+  String get shellConnectExportToDrive => 'Σύνδεση & Εξαγωγή στο Drive';
 
   @override
-  String get shellShare => 'Share';
+  String get shellShare => 'Κοινή χρήση';
 
   @override
-  String get shellSendToPairedHeading => 'Send to Paired Desktop / LAN Device';
+  String get shellSendToPairedHeading =>
+      'Αποστολή σε Συζευγμένο Desktop / Συσκευή LAN';
 
   @override
-  String get shellPairManage => 'Pair / Manage';
+  String get shellPairManage => 'Ζευγάρι / Διαχείριση';
 
   @override
   String get shellNoPairedPeers =>
-      'No paired PARABOLA instances yet. Tap \"Pair / Manage\" to intentionally pair with desktop over LAN WebSocket.';
+      'Δεν υπάρχουν ακόμη συζευγμένες instâncias του PARABOLA. Πατήστε \"Ζευγάρι / Διαχείριση\" για να ζευγάρισετε με το desktop μέσω LAN WebSocket.';
 
   @override
-  String get shellDestinationDevice => 'Destination Paired Device';
+  String get shellDestinationDevice => 'Προορισμός Συζευγμένης Συσκευής';
 
   @override
-  String get shellOpenImmediately => 'Open immediately on destination screen';
+  String get shellOpenImmediately => 'Άνοιγμα αμέσως στην οθόνη προορισμού';
 
   @override
-  String get shellOpenOnPairedNow => 'Open on Paired Device Now';
+  String get shellOpenOnPairedNow => 'Άνοιγμα στη Συζευγμένη Συσκευή Τώρα';
 
   @override
-  String get shellSendToPaired => 'Send to Paired Device';
+  String get shellSendToPaired => 'Αποστολή σε Συζευγμένη Συσκευή';
 
   @override
-  String get featMwModeNatal => 'Natal';
+  String get featMwModeNatal => 'Γενεθλιακό';
 
   @override
-  String get featMwModeTransits => 'Transits';
+  String get featMwModeTransits => 'Διαδρομές';
 
   @override
-  String get featMwModeProgressed => 'Progressed';
+  String get featMwModeProgressed => 'Προελθόν';
 
   @override
-  String get featMwModeSolarReturn => 'Solar Return';
+  String get featMwModeSolarReturn => 'Ηλιακή Επιστροφή';
 
   @override
-  String get featMwHereNow => 'Here & Now';
+  String get featMwHereNow => 'Εδώ & Τώρα';
 
   @override
   String featMwNotCast(Object chart, Object mode, Object date) {
-    return '$chart, $mode wheel, $date. Not cast yet.';
+    return '$chart, $mode τροχός, $date. Δεν έχει γίνει ακόμη.';
   }
 
   @override
   String featMwSummary(Object chart, Object mode, Object date, Object parts) {
-    return '$chart, $mode wheel for $date. $parts. Double tap to open in the full chart view.';
+    return '$chart, $mode τροχός για $date. $parts. Διπλό πατήμα για άνοιγμα στην πλήρη προβολή χαρτών.';
   }
 
   @override
   String featMwSolarReturnTitle(Object chart) {
-    return '$chart — Solar Return';
+    return '$chart — Ηλιακή Επιστροφή';
   }
 
   @override
@@ -3058,330 +3096,335 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count wheels',
-      one: '1 wheel',
+      other: '$count τροχοί',
+      one: '1 τροχός',
     );
     return '$_temp0';
   }
 
   @override
   String featMwBackOne(Object unit) {
-    return 'Back one $unit';
+    return 'Πίσω ένα $unit';
   }
 
   @override
   String featMwForwardOne(Object unit) {
-    return 'Forward one $unit';
+    return 'Μπροστά ένα $unit';
   }
 
   @override
-  String get featMwUnitHour => 'hour';
+  String get featMwUnitHour => 'ώρα';
 
   @override
-  String get featMwUnitDay => 'day';
+  String get featMwUnitDay => 'μέρα';
 
   @override
-  String get featMwUnitMonth => 'month';
+  String get featMwUnitMonth => 'μήνας';
 
   @override
-  String get featMwUnitYear => 'year';
+  String get featMwUnitYear => 'έτος';
 
   @override
-  String get featMwHour => 'Hour';
+  String get featMwHour => 'Ώρα';
 
   @override
-  String get featMwDay => 'Day';
+  String get featMwDay => 'Ημέρα';
 
   @override
-  String get featMwMonth => 'Month';
+  String get featMwMonth => 'Μήνας';
 
   @override
-  String get featMwYear => 'Year';
+  String get featMwYear => 'Έτος';
 
   @override
   String featMwSharedMoment(Object date) {
-    return 'Shared moment $date';
+    return 'Κοινόμενο στιγμιότυπο $date';
   }
 
   @override
-  String get featNow => 'Now';
+  String get featNow => 'Τώρα';
 
   @override
-  String get featCasting => 'Casting…';
+  String get featCasting => 'Υπολογισμός…';
 
   @override
-  String get featEngineUnavailable => 'Engine unavailable';
+  String get featEngineUnavailable => 'Το μηχανικό δεν είναι διαθέσιμο';
 
   @override
   String setWsSavedSynced(String title) {
-    return 'Saved widget \"$title\" & synced OS timeline.';
+    return 'Αποθηκεύτηκε widget \"$title\" & συγχρονίστηκε η χρονική γραμμή του ΟΣ.';
   }
 
   @override
   String setWsPinOpened(String size) {
-    return 'Launcher pin dialog opened for $size widget.';
+    return 'Άνοιγμα παραθύρου προσθήκης στην αρχική για widget $size.';
   }
 
   @override
   String get setWsPinUnsupported =>
-      'Launcher pinning not supported here — long-press home screen to add PARABOLA widget.';
+      'Η προσθήκη στην αρχική δεν υποστηρίζεται εδώ — μακρόπεςή πατήση στην αρχική οθόνη για προσθήκη widget PARABOLA.';
 
   @override
-  String get setWsBodiesSheetTitle => 'Bodies on this widget';
+  String get setWsBodiesSheetTitle => 'Αστέρια σε αυτό το widget';
 
   @override
-  String get setWsTabPresets => 'Presets';
+  String get setWsTabPresets => 'Προκαθορισμένα';
 
   @override
-  String get setWsTabMine => 'My Widgets';
+  String get setWsTabMine => 'Τα Widgets μου';
 
   @override
-  String get setWsTabCustom => 'Custom Builder';
+  String get setWsTabCustom => 'Προσαρμοσμένος Δημιουργός';
 
   @override
-  String get setWsTabShare => 'Share & Install';
+  String get setWsTabShare => 'Κοινή Χρήση & Εγκατάσταση';
 
   @override
-  String get setWsTitle => 'OS Widgets & Custom Studio';
+  String get setWsTitle => 'Widgets ΟΣ & Προσαρμοσμένο Studio';
 
   @override
-  String get setWsSyncAllTooltip => 'Sync all timelines to OS';
+  String get setWsSyncAllTooltip =>
+      'Συγχρονισμός όλων των χρονικών γραμμών στο ΟΣ';
 
   @override
   String setWsSyncedTo(String platform) {
-    return 'Widget timelines synced to $platform.';
+    return 'Οι χρονικές γραμμές των widgets συγχρονίστηκαν με $platform.';
   }
 
   @override
   String setWsEvaluatedLocally(String platform) {
-    return 'Evaluated timelines locally ($platform).';
+    return 'Αξιολόγηση χρονικών γραμμών τοπικά ($platform).';
   }
 
   @override
-  String get setWsSizeLockInline => 'Lock Inline';
+  String get setWsSizeLockInline => 'Κλείδωμα Inline';
 
   @override
-  String get setWsSizeLockRing => 'Lock Ring';
+  String get setWsSizeLockRing => 'Κλείδωμα Ring';
 
   @override
-  String get setWsSizeLockRect => 'Lock Rect';
+  String get setWsSizeLockRect => 'Κλείδωμα Rect';
 
   @override
-  String get setWsSizeSmall => 'Small 2x2';
+  String get setWsSizeSmall => 'Μικρό 2x2';
 
   @override
-  String get setWsSizeMedium => 'Medium 4x2';
+  String get setWsSizeMedium => 'Μεσαίο 4x2';
 
   @override
-  String get setWsSizeLarge => 'Large 4x4';
+  String get setWsSizeLarge => 'Μεγάλο 4x4';
 
   @override
   String setWsFilterAll(int count) {
-    return 'All ($count)';
+    return 'Όλα ($count)';
   }
 
   @override
-  String get setWsTradVedic => 'VEDIC';
+  String get setWsTradVedic => 'ΒΕΔΙΚΟ';
 
   @override
-  String get setWsTradTropical => 'TROPICAL';
+  String get setWsTradTropical => 'ΤΡΟΠΙΚΟ';
 
   @override
-  String get setWsTradHybrid => 'HYBRID';
+  String get setWsTradHybrid => 'ΥΒΡΙΔΙΚΟ';
 
   @override
-  String get setWsTradCustom => 'CUSTOM';
+  String get setWsTradCustom => 'ΠΡΟΣΑΡΜΟΣΜΕΝΟ';
 
   @override
-  String get setWsSaveSync => 'Save & Sync';
+  String get setWsSaveSync => 'Αποθήκευση & Συγχρονισμός';
 
   @override
-  String get setWsCard => 'Card';
+  String get setWsCard => 'Κάρτα';
 
   @override
-  String get setWsNoSavedTitle => 'No Saved Widgets Yet';
+  String get setWsNoSavedTitle => 'Δεν Υπάρχουν Αποθηκευμένα Widgets';
 
   @override
   String get setWsNoSavedBody =>
-      'Save any preset or craft your own mix of 26 Vedic/Tropical slots or PowerGlove formulas.';
+      'Αποθηκεύστε οποιοδήποτε προκαθορισμένο ή δημιουργήστε το δικό σας μείγμα από 26 βεδικά/τροπικά κενά ή τύπους PowerGlove.';
 
   @override
-  String get setWsDeleteWidget => 'Delete widget';
+  String get setWsDeleteWidget => 'Διαγραφή widget';
 
   @override
-  String get setWsDeleteSavedWidget => 'Delete saved widget';
+  String get setWsDeleteSavedWidget => 'Διαγραφή αποθηκευμένου widget';
 
   @override
   String setWsWallpaperLabel(String name) {
-    return 'Widget wallpaper: $name';
+    return 'Τοίχος widget: $name';
   }
 
   @override
-  String get setWsWallpaperHeader => 'WALLPAPER';
+  String get setWsWallpaperHeader => 'ΤΟΊΧΟΣ';
 
   @override
-  String get setWsTheme => 'Theme';
+  String get setWsTheme => 'Θέμα';
 
   @override
-  String get setWsModeSlots => 'No-Code Modular Slots';
+  String get setWsModeSlots => 'Μη Κωδικοποιημένα Μοντουλάρια Χαρακτήρες';
 
   @override
-  String get setWsModeFormula => 'Custom PowerGlove Formula';
+  String get setWsModeFormula => 'Προσαρμοσμένο Τύπο PowerGlove';
 
   @override
-  String get setWsWidgetTitle => 'Widget Title';
+  String get setWsWidgetTitle => 'Τίτλος Βικιντίου';
 
   @override
-  String get setWsPrivacyRedact => 'Redact Personal if Locked';
+  String get setWsPrivacyRedact => 'Απόκρυψη Προσωπικών Αν Κλειδωμένο';
 
   @override
-  String get setWsPrivacyNatal => 'Show Linked Natal Always';
+  String get setWsPrivacyNatal => 'Πάντα Εμφάνιση Συνδεδεμένου Γενεθλιακού';
 
   @override
-  String get setWsPrivacySky => 'Sky Only';
+  String get setWsPrivacySky => 'Μόνο Ουρανός';
 
   @override
-  String get setWsLinkedCase => 'Optional Linked Case (Dasha / Transits / ZR)';
+  String get setWsLinkedCase =>
+      'Προαιρετικό Συνδεδεμένο Κείμενο (Dasha / Transits / ZR)';
 
   @override
-  String get setWsNoneSkyOnly => 'None (Sky Only)';
+  String get setWsNoneSkyOnly => 'Καθόλου (Μόνο Ουρανός)';
 
   @override
   String setWsPickSlots(int count) {
-    return 'Pick up to 6 calculation metrics ($count/6 selected):';
+    return 'Επιλέξτε έως 6 μετρικά υπολογισμού ($count/6 επιλεγμένα):';
   }
 
   @override
-  String get setWsBodies => 'Bodies';
+  String get setWsBodies => 'Αστέρια';
 
   @override
-  String get setWsMidpoint => 'Midpoint';
+  String get setWsMidpoint => 'Μέση Σημείο';
 
   @override
   String get setWsFormulaHeader =>
-      'Sandboxed PowerGlove Formula (max 512 evaluation steps, offline & deterministic):';
+      'Ασφαλής Τύπος PowerGlove (μέγιστο 512 βήματα αξιολόγησης, εκτός σύνδεσης & καθορισμένο):';
 
   @override
-  String get setWsEvaluateFormula => 'Evaluate Formula';
+  String get setWsEvaluateFormula => 'Αξιολόγηση Τύπου';
 
   @override
   String get setWsLivePreview => 'LIVE PREVIEW';
 
   @override
-  String get setWsSaveCustom => 'Save Custom Widget & Sync OS';
+  String get setWsSaveCustom =>
+      'Αποθήκευση Προσαρμοσμένου Βικιντίου & Συγχρονισμός ΟΣ';
 
   @override
   String setWsCustomItem(String title) {
-    return 'Custom: $title';
+    return 'Προσαρμοσμένο: $title';
   }
 
   @override
-  String get setWsExportTarget => 'Widget to Export / Pin';
+  String get setWsExportTarget => 'Βικίνδιο για Εξαγωγή / Προσθήκη';
 
   @override
   String get setWsShareCardHeader =>
-      'Social / Stories PNG Share Card (Offline Rasterizer)';
+      'Καρτά Κοινωνικής Δομής / Ιστοριών PNG (Απομακρυσμένος Ραστεροποιητής)';
 
   @override
-  String get setWsAspectStory => '9:16 Story';
+  String get setWsAspectStory => '9:16 Ιστορία';
 
   @override
-  String get setWsAspectSquare => '1:1 Square';
+  String get setWsAspectSquare => '1:1 Τετράγωνο';
 
   @override
-  String get setWsAspectWide => '16:9 Wide';
+  String get setWsAspectWide => '16:9 Πλατύ';
 
   @override
-  String get setWsRenderCard => 'Render Card PNG';
+  String get setWsRenderCard => 'Αποδοχή Καρτας PNG';
 
   @override
-  String get setWsShareCard => 'Share / Save PNG';
+  String get setWsShareCard => 'Κοινή Χρήση / Αποθήκευση PNG';
 
   @override
   String setWsPlatformInstall(String platform) {
-    return 'Platform Installation ($platform)';
+    return 'Εγκατάσταση Πλατφόρμας ($platform)';
   }
 
   @override
   String get setWsSupportsSummary =>
-      'Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.';
+      'Υποστηρίζει Android AppWidgets (Μικρό/Μεσαίο/Μεγάλο), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, και Web <parabola-widget>.';
 
   @override
-  String get setWsPinAndroidSmall => 'Pin Android Small';
+  String get setWsPinAndroidSmall => 'Προσθήκη Android Μικρό';
 
   @override
-  String get setWsPinMedium => 'Medium';
+  String get setWsPinMedium => 'Μεσαίο';
 
   @override
-  String get setWsPinLarge => 'Large';
+  String get setWsPinLarge => 'Μεγάλο';
 
   @override
-  String get setWsCopyAdaptive => 'Copy Windows 11 Adaptive Card v1.5 JSON';
+  String get setWsCopyAdaptive =>
+      'Αντιγραφή Windows 11 Adaptive Card v1.5 JSON';
 
   @override
-  String get setWsCopyAdaptiveTooltip => 'Copy Adaptive Card JSON';
+  String get setWsCopyAdaptiveTooltip => 'Αντιγραφή JSON Adaptive Card';
 
   @override
-  String get setWsCopiedAdaptive => 'Copied Adaptive Card v1.5 JSON.';
+  String get setWsCopiedAdaptive => 'Αντιγράφηκε Adaptive Card v1.5 JSON.';
 
   @override
-  String get setWsCopyEmbed => 'Copy Web <parabola-widget> Embed Snippet';
+  String get setWsCopyEmbed =>
+      'Αντιγραφή Κώδικα Ενσωμάτωσης Web <parabola-widget>';
 
   @override
-  String get setWsCopyEmbedTooltip => 'Copy HTML snippet';
+  String get setWsCopyEmbedTooltip => 'Αντιγραφή snippet HTML';
 
   @override
-  String get setWsCopiedEmbed => 'Copied <parabola-widget> HTML snippet.';
+  String get setWsCopiedEmbed => 'Αντιγράφηκε snippet HTML <parabola-widget>.';
 
   @override
   String featLibResults(int count, String query) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results for \"$query\"',
-      one: '1 result for \"$query\"',
-      zero: 'No results for \"$query\"',
+      other: '$count αποτελέσματα για \"$query\"',
+      one: '1 αποτέλεσμα για \"$query\"',
+      zero: 'Καμία αποτελέσματα για \"$query\"',
     );
     return '$_temp0';
   }
 
   @override
   String featLibFirst200(Object query) {
-    return 'First 200 results for \"$query\"';
+    return 'Πρώτα 200 αποτελέσματα για \"$query\"';
   }
 
   @override
   String featLibDownloaded(Object title) {
-    return '$title downloaded';
+    return '$title κατεβάστηκε';
   }
 
   @override
   String featLibDownloadFailed(Object error) {
-    return 'Download failed: $error';
+    return 'Αποτυχία λήψης: $error';
   }
 
   @override
   String featLibDownloadOfFailed(Object title) {
-    return 'Download of $title failed';
+    return 'Η λήψη του $title απέτυχε';
   }
 
   @override
   String featLibRemoved(Object title) {
-    return '$title removed';
+    return '$title αφαιρέθηκε';
   }
 
   @override
-  String get featLibTitle => 'Resource Library';
+  String get featLibTitle => 'Βιβλιοθήκη Πόρων';
 
   @override
-  String get featLibSearchLabel => 'Search all downloaded texts';
+  String get featLibSearchLabel => 'Αναζήτηση σε όλα τα κατεβασμένα κείμενα';
 
   @override
-  String get featSearch => 'Search';
+  String get featSearch => 'Αναζήτηση';
 
   @override
   String get featLibIntro =>
-      'Classic texts in the public domain. Downloads come straight from Project Gutenberg or the Internet Archive into this device; nothing passes through PARABOLA.';
+      'Κλασικά κείμενα στο κοινό δomain. Τα downloads έρχονται απευθείας από το Project Gutenberg ή το Internet Archive σε αυτή τη συσκευή; τίποτα δεν περνά από το PARABOLA.';
 
   @override
   String featLibByline(Object author, Object translator) {
@@ -3389,330 +3432,334 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get featLibLicencePg =>
-      'Public domain in the USA (Project Gutenberg).';
+  String get featLibLicencePg => 'Δημόσιο δomain στις ΗΠΑ (Project Gutenberg).';
 
   @override
   String get featLibLicenceIa =>
-      'Published before 1929: public domain in the USA. OCR text from the scan; expect typos.';
+      'Δημοσιεύθηκε πριν από το 1929: δημόσιο δomain στις ΗΠΑ. ΟCR κείμενο από το σάρωμα; περιμένετε λάθη τυπογραφίας.';
 
   @override
-  String get featLibDownloadedState => 'Downloaded';
+  String get featLibDownloadedState => 'Κατεβάθηκε';
 
   @override
-  String get featLibRead => 'Read';
+  String get featLibRead => 'Διαβάστε';
 
   @override
-  String get featLibRemove => 'Remove';
+  String get featLibRemove => 'Αφαίρεση';
 
   @override
-  String get featLibDownloading => 'Downloading…';
+  String get featLibDownloading => 'Κατεβάστε…';
 
   @override
   String featLibDownload(Object size) {
-    return 'Download ($size)';
+    return 'Κατεβάστε ($size)';
   }
 
   @override
-  String get featLibFrontMatter => 'Front matter';
+  String get featLibFrontMatter => 'Προλογικά';
 
   @override
   String featLibPart(Object n) {
-    return 'Part $n';
+    return 'Μέρος $n';
   }
 
   @override
-  String get featLibBookmarkAdded => 'Bookmark added';
+  String get featLibBookmarkAdded => 'Το σελιδοδείκτη προστέθηκε';
 
   @override
-  String get featLibBookmarkRemoved => 'Bookmark removed';
+  String get featLibBookmarkRemoved => 'Το σελιδοδείκτη αφαιρέθηκε';
 
   @override
-  String get featLibCitationCopied => 'Citation copied';
+  String get featLibCitationCopied => 'Η αναφορά αντιγράφηκε';
 
   @override
-  String get featLibBookmarks => 'Bookmarks';
+  String get featLibBookmarks => 'Σελιδοδείκτες';
 
   @override
-  String get featLibContents => 'Contents';
+  String get featLibContents => 'Περιεχόμενα';
 
   @override
-  String get featLibBookmarked => 'Bookmarked';
+  String get featLibBookmarked => 'Σελιδοδεικτήκαμε';
 
   @override
-  String get featLibCurrent => 'Current';
+  String get featLibCurrent => 'Τρέχον';
 
   @override
-  String get featLibNotDownloaded => 'This text is not downloaded.';
+  String get featLibNotDownloaded => 'Αυτό το κείμενο δεν έχει κατεβεί.';
 
   @override
-  String get featLibContentsTooltip => 'Contents and bookmarks';
+  String get featLibContentsTooltip => 'Περιεχόμενα και σελιδοδείκτες';
 
   @override
-  String get featLibRemoveBookmark => 'Remove bookmark';
+  String get featLibRemoveBookmark => 'Αφαίρεση σελιδοδείκτη';
 
   @override
-  String get featLibBookmarkSection => 'Bookmark this section';
+  String get featLibBookmarkSection => 'Σελιδοδεικτήστε αυτήν την ενότητα';
 
   @override
-  String get featLibSmallerText => 'Smaller text';
+  String get featLibSmallerText => 'Μικρότερο κείμενο';
 
   @override
-  String get featLibLargerText => 'Larger text';
+  String get featLibLargerText => 'Μεγαλύτερο κείμενο';
 
   @override
-  String get featLibCopyCitation => 'Copy citation';
+  String get featLibCopyCitation => 'Αντιγραφή αναφοράς';
 
   @override
   String featLibSectionOf(int n, int total) {
-    return 'Section $n of $total';
+    return 'Ενότητα $n από $total';
   }
 
   @override
-  String get featLibShowFromStart => 'Show from the start of this section';
+  String get featLibShowFromStart => 'Εμφάνιση από την αρχή αυτής της ενότητας';
 
   @override
-  String get featLibPrevSection => 'Previous section';
+  String get featLibPrevSection => 'Προηγούμενη ενότητα';
 
   @override
-  String get featLibNextSection => 'Next section';
+  String get featLibNextSection => 'Επόμενη ενότητα';
 
   @override
   String get chartActualSkyUnavailable =>
-      'The actual sky is not available for this chart.';
+      'Ο πραγματικός ουρανός δεν είναι διαθέσιμος για αυτό το χάρτη.';
 
   @override
   String chartDashaAlertsSubscribed(String system) {
-    return 'Subscribed to $system Dasha alerts for this chart.';
+    return 'Εγγραφή σε ειδοποιήσεις Dasha $system για αυτό το χάρτη.';
   }
 
   @override
   String get chartDashaAlertsUnsubscribed =>
-      'Unsubscribed from Dasha alerts for this chart.';
+      'Απογραφή από ειδοποιήσεις Dasha για αυτό το χάρτη.';
 
   @override
   String chartDashaAlertsError(String error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return 'Αδυναμία ενημέρωσης συνδρομής ειδοποιήσεων Dasha: $error';
   }
 
   @override
   String chartOuterRingAdded(String utc) {
-    return 'Added $utc as outer transit ring on original chart';
+    return 'Προστέθηκε $utc ως εξωτερικός δακτύλιος μετάβασης στο αρχικό χάρτη';
   }
 
   @override
-  String get chartSaved => 'Saved';
+  String get chartSaved => 'Αποθηκεύτηκε';
 
   @override
   String chartOuterRingSaved(String label) {
-    return 'Saved outer transit ring \"$label\" to Case';
+    return 'Αποθηκεύθηκε εξωτερικός δακτύλιος μετάβασης \"$label\" στο Case';
   }
 
   @override
   String chartVargaSaved(String varga) {
-    return 'Saved $varga to chart';
+    return 'Αποθηκεύτηκε το $varga στο χάρτη';
   }
 
   @override
-  String get chartOpenDesktopWindow => 'Open in New Desktop Window';
+  String get chartOpenDesktopWindow =>
+      'Άνοιγμα σε νέο παράθυρο επιφάνειας εργασίας';
 
   @override
   String get chartSpokenBriefingTooltip =>
-      'Spoken Chart Briefing & Clock-Face Wheel';
+      'Ομιλημένη σύντομη παρουσίαση χάρτη & τροχός ρολογιού';
 
   @override
-  String get chartCastTooltip => 'Cast / Wide TV Stage';
+  String get chartCastTooltip => 'Παράσταση / Wide TV Stage';
 
   @override
-  String get chartTechniquesTooltip => 'Astrological Techniques';
+  String get chartTechniquesTooltip => 'Αστρολογικές τεχνικές';
 
   @override
-  String get chartTechZr => 'Zodiacal Releasing';
+  String get chartTechZr => 'Ζωδιακός Απελευθέρωσης';
 
   @override
-  String get chartTechDashas => 'Vedic Dashas (Vimshottari)';
+  String get chartTechDashas => 'Βεδικές Δάσας (Vimshottari)';
 
   @override
-  String get chartTechAcg => 'Astrocartography';
+  String get chartTechAcg => 'Αστροκαρτογραφία';
 
   @override
-  String get chartTechLunations => 'Lunations & Eclipses';
+  String get chartTechLunations => 'Λουνασίες & Εκλείψεις';
 
   @override
-  String get chartTechPlanetarium => 'Live Planetarium';
+  String get chartTechPlanetarium => 'Ζωντανό Πλανητάριο';
 
   @override
-  String get chartTechPatterns => 'Pattern & Aspect Search';
+  String get chartTechPatterns => 'Αναζήτηση Μορφών & Ασπριθμών';
 
   @override
-  String get chartTechTimeline => 'Full Timeline Scrubber';
+  String get chartTechTimeline => 'Πλήρης Χρονολόγιο Σκραμπερ';
 
   @override
-  String get chartTechSidereal => 'Sidereal Observatory';
+  String get chartTechSidereal => 'Σιδηρικό Παρατηρητήριο';
 
   @override
-  String get chartTechYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get chartTechYearEphemeris => 'Εφημερίδα Έτους (Τελευταία Λύση)';
 
   @override
-  String get chartTechExport => 'Export / Send to Drive or LAN';
+  String get chartTechExport => 'Εξαγωγή / Αποστολή στο Drive ή LAN';
 
   @override
   String get chartTechHumanDesign => 'Human Design';
 
   @override
-  String get chartMoreMenuTooltip => 'Chart Style, Lenses & Options';
+  String get chartMoreMenuTooltip => 'Στυλ Χάρτη, Φακοί & Επιλογές';
 
   @override
-  String get chartMenuWallpaper => 'Wallpaper & Frosted Glass';
+  String get chartMenuWallpaper => 'Ταπετσαρία & Ψαλιδόγυαλo';
 
   @override
-  String get chartMenuContributeKb => 'Contribute to KB';
+  String get chartMenuContributeKb => 'Συνεισφορά στη Βάση Γνώσεων';
 
   @override
-  String get chartMenuHideLots => 'Hide Lots (Fortune/Spirit)';
+  String get chartMenuHideLots => 'Απόκρυψη Λωτών (Τύχης/Πνεύματος)';
 
   @override
-  String get chartMenuShowLots => 'Show Lots (Fortune/Spirit)';
+  String get chartMenuShowLots => 'Εμφάνιση Λωτών (Τύχης/Πνεύματος)';
 
   @override
-  String get chartMenuHideArabicParts => 'Hide Arabic Parts Catalog';
+  String get chartMenuHideArabicParts => 'Απόκρυψη Καταλόγου Αραβικών Μερών';
 
   @override
-  String get chartMenuShowArabicParts => 'Arabic Parts Catalog (150+)';
+  String get chartMenuShowArabicParts => 'Κατάλογος Αραβικών Μερών (150+)';
 
   @override
-  String get chartMenuHideFixedStars => 'Hide Fixed Stars on Wheel';
+  String get chartMenuHideFixedStars => 'Απόκρυψη Σταθερών Αστέρων στον Τρόχο';
 
   @override
-  String get chartMenuShowFixedStars => 'Show Fixed Stars on Wheel';
+  String get chartMenuShowFixedStars => 'Εμφάνιση Σταθερών Αστέρων στον Τρόχο';
 
   @override
-  String get chartMenuHideMidpoints => 'Hide All Midpoints';
+  String get chartMenuHideMidpoints => 'Απόκρυψη Όλων των Μεσών Σημείων';
 
   @override
-  String get chartMenuShowMidpoints => 'Show All Midpoints';
+  String get chartMenuShowMidpoints => 'Εμφάνιση Όλων των Μεσών Σημείων';
 
   @override
-  String get chartMenuHideAspectLines => 'Hide Aspect Lines';
+  String get chartMenuHideAspectLines => 'Απόκρυψη Γραμμών Ασπριθμών';
 
   @override
-  String get chartMenuShowAspectLines => 'Show Aspect Lines';
+  String get chartMenuShowAspectLines => 'Εμφάνιση Γραμμών Ασπριθμών';
 
   @override
-  String get chartHideTransits => 'Hide Transits';
+  String get chartHideTransits => 'Απόκρυψη Μεταδρομών';
 
   @override
-  String get chartShowTransits => 'Show Transits';
+  String get chartShowTransits => 'Εμφάνιση Μεταδρομών';
 
   @override
-  String get chartMenuAddWoundRing => 'Add Wound as Outer Transit Ring';
+  String get chartMenuAddWoundRing =>
+      'Προσθήκη Τραύματος ως Εξωτερικού Κωλίου Μεταδρομών';
 
   @override
-  String get chartMenuSaveWound => 'Save Wound Chart to Case / Tab';
+  String get chartMenuSaveWound =>
+      'Αποθήκευση Χάρτη Τραύματος σε Παράσταση / Καρτέλα';
 
   @override
-  String get chartMenuShareQr => 'Share via QR';
+  String get chartMenuShareQr => 'Κοινή Χρήση μέσω QR';
 
   @override
-  String get chartMenuHouseZodiac => 'House & Zodiac Settings';
+  String get chartMenuHouseZodiac => 'Ρυθμίσεις Σπιτιών & Ζωδιακού';
 
   @override
-  String get chartMenuOpenNewTab => 'Open in New Tab';
+  String get chartMenuOpenNewTab => 'Άνοιγμα σε Νέα Καρτέλα';
 
   @override
-  String get chartMenuDefaultSettings => 'Default Chart Settings (35+)';
+  String get chartMenuDefaultSettings =>
+      'Προκαθορισμένες Ρυθμίσεις Χάρτη (35+)';
 
   @override
-  String get chartMenuAlertsRole => 'Alerts, Client Role & Contact';
+  String get chartMenuAlertsRole => 'Ειδοποιήσεις, Ρόλος Πελάτη & Επικοινωνία';
 
   @override
   String chartToggleShown(String what) {
-    return '$what shown';
+    return '$what εμφανίζεται';
   }
 
   @override
   String chartToggleHidden(String what) {
-    return '$what hidden';
+    return '$what κρυφό';
   }
 
   @override
-  String get chartAnnounceNow => 'Now';
+  String get chartAnnounceNow => 'Τώρα';
 
   @override
-  String get chartToggleLots => 'Lots';
+  String get chartToggleLots => 'Λώτοι';
 
   @override
-  String get chartToggleAsteroids => 'Asteroids';
+  String get chartToggleAsteroids => 'Αστεροειδή';
 
   @override
-  String get chartToggleFixedStars => 'Fixed stars';
+  String get chartToggleFixedStars => 'Στερεά Αστέρια';
 
   @override
-  String get chartToggleMidpoints => 'Midpoints';
+  String get chartToggleMidpoints => 'Μέσα Σημεία';
 
   @override
   String chartUncertaintyWindow(String hours) {
-    return 'TIME UNCERTAINTY WINDOW (±${hours}h)';
+    return 'ΠΡΟΒΛΕΠΤΙΚΟ ΠΑΡΑΘΥΡΟ ΧΡΟΝΟΥ (±${hours}h)';
   }
 
   @override
   String chartHouselessWindow(String hours) {
-    return 'HOUSELESS CHART • ±${hours}h WINDOW';
+    return 'ΧΩΡΙΣ ΣΠΙΤΙΑ ΧΑΡΤΗ • ΠΑΡΑΘΥΡΟ ±${hours}h';
   }
 
   @override
   String chartBiwheelBanner(String inner, String outer) {
-    return 'BIWHEEL: $inner × $outer';
+    return 'ΔΙΚΥΚΛΟ: $inner × $outer';
   }
 
   @override
-  String get chartSwap => 'Swap';
+  String get chartSwap => 'Ανταλλαγή';
 
   @override
   String chartOuterRingBanner(String inner, String utc) {
-    return 'OUTER TRANSIT RING: $inner × $utc';
+    return 'ΕΞΩΤΕΡΙΚΟΣ ΚΥΚΛΟΣ ΠΑΡΑΒΙΟΥ: $inner × $utc';
   }
 
   @override
   String chartOuterRingsBanner(int count, String inner) {
-    return '$count OUTER RINGS • $inner';
+    return '$count ΕΞΩΤΕΡΙΚΟΙ ΚΥΚΛΟΙ • $inner';
   }
 
   @override
-  String get chartClearAll => 'Clear All';
+  String get chartClearAll => 'Καθαρισμός Όλων';
 
   @override
-  String get chartRingOuter => 'Outer';
+  String get chartRingOuter => 'Εξωτερικός';
 
   @override
   String chartRingN(int n) {
-    return 'Ring $n';
+    return 'Κύκλος $n';
   }
 
   @override
-  String get chartRingOpenTooltip => 'Open transit ring in standalone tab';
+  String get chartRingOpenTooltip =>
+      'Άνοιγμα κυκλίου παραβίου σε ξεχωριστή καρτέλα';
 
   @override
-  String get chartRingRemoveTooltip => 'Remove outer transit ring';
+  String get chartRingRemoveTooltip => 'Αφαίρεση εξωτερικού κυκλίου παραβίου';
 
   @override
   String chartLiveTransitsRing(String utc) {
-    return 'Live Transits Ring: $utc';
+    return 'Κύκλος Ζωντανών Παραβίων: $utc';
   }
 
   @override
-  String get chartHideLive => 'Hide Live';
+  String get chartHideLive => 'Απόκρυψη Ζωντανών';
 
   @override
   String chartRingLive(String moment) {
-    return 'Live $moment';
+    return 'Ζωντανό $moment';
   }
 
   @override
-  String get toolObsSectionOverview => 'Overview';
+  String get toolObsSectionOverview => 'Επισκόπηση';
 
   @override
-  String get toolObsSectionVargaExplorer => 'Varga Explorer (D1–D150)';
+  String get toolObsSectionVargaExplorer => 'Εξερευνητής Βαργκάς (D1–D150)';
 
   @override
   String get toolObsSectionShadbala => 'Shadbala & Avasthas';
@@ -3721,13 +3768,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get toolObsSectionAshtakavarga => 'Ashtakavarga & Kakshyas';
 
   @override
-  String get toolObsSectionYogas => 'Classical Yogas';
+  String get toolObsSectionYogas => 'Κλασικά Yogas';
 
   @override
-  String get toolObsSectionSpecialLagnas => 'Special Lagnas & Upagrahas';
+  String get toolObsSectionSpecialLagnas => 'Ειδικά Lagnas & Upagrahas';
 
   @override
-  String get toolObsSectionDashaExplorer => 'Dasha Explorer';
+  String get toolObsSectionDashaExplorer => 'Εξερευνητής Δάσας';
 
   @override
   String get toolObsSectionJaimini => 'Jaimini Sutras';
@@ -3736,709 +3783,730 @@ class AppLocalizationsEl extends AppLocalizations {
   String get toolObsSectionNakshatra => 'Nakshatra & Ashtakoota';
 
   @override
-  String get toolObsSectionPanchanga => 'Daily Panchanga';
+  String get toolObsSectionPanchanga => 'Ημερήσιο Panchanga';
 
   @override
-  String get toolObsSectionMuhurta => 'Electional Muhurta';
+  String get toolObsSectionMuhurta => 'Εκλογικό Muhurta';
 
   @override
   String get toolObsSectionVarshaphala => 'Varshaphala & KP 249';
 
   @override
-  String get toolObsSectionDignities => 'Dignities & Bounds';
+  String get toolObsSectionDignities => 'Αξιώματα & Όρια';
 
   @override
-  String get toolObsSectionMasterOfNativity => 'Master of the Nativity';
+  String get toolObsSectionMasterOfNativity => 'Κύριος της Γέννησης';
 
   @override
   String get toolObsSectionAntiscia => 'Antiscia & Mirrors';
 
   @override
-  String get toolObsSectionOverlays => 'Chart Overlays Control';
+  String get toolObsSectionOverlays => 'Έλεγχος Επικάλυψης Χαρτών';
 
   @override
-  String get toolObsSectionZr => 'Zodiacal Releasing Bridge';
+  String get toolObsSectionZr => 'Γειτονικό Χαμηλό';
 
   @override
-  String get toolObsSectionProfections => 'Profections & Firdaria';
+  String get toolObsSectionProfections => 'Προφεκσίες & Firdaria';
 
   @override
-  String get toolObsSectionDirections => 'Distributions & Directions';
+  String get toolObsSectionDirections => 'Κατανομές & Κατευθύνσεις';
 
   @override
-  String get toolObsSectionTropicalCharts => 'Returns, Harmonics & 90° Dial';
+  String get toolObsSectionTropicalCharts =>
+      'Επιστροφές, Αρμονίες & Διάδρομος 90°';
 
   @override
-  String get toolObsSectionProgressions => 'Progressions, Solar Arc & Returns';
+  String get toolObsSectionProgressions =>
+      'Προεξελίξεις, Ηλιακή Κύμη & Επιστροφές';
 
   @override
-  String get toolObsSectionElectional => 'Electional, Horary & Hours';
+  String get toolObsSectionElectional => 'Εκλογική, Χωρική & Ώρες';
 
   @override
-  String get toolObsSectionTemporalLab => 'Temporal Query Lab';
+  String get toolObsSectionTemporalLab => 'Χρονομετρική Εργαστήριο Ερωτημάτων';
 
   @override
-  String get toolObsLiveResearchEpoch => 'Live Research Epoch';
+  String get toolObsLiveResearchEpoch => 'Ζωντανή Εποχή Έρευνας';
 
   @override
-  String get toolObsChartFallback => 'Observatory Chart';
+  String get toolObsChartFallback => 'Χάρτη Παρατηρητηρίου';
 
   @override
-  String get toolObsBothTraditions => 'Both';
+  String get toolObsBothTraditions => 'Και τα δύο';
 
   @override
-  String get toolObsNativeActive => 'DE441 Native Active';
+  String get toolObsNativeActive => 'DE441 Εγγενές Ενεργό';
 
   @override
-  String get toolObsOfflinePreview => 'Offline / Test Preview';
+  String get toolObsOfflinePreview => 'Αποσυνδεδεμένη / Προεπισκόπηση Δοκιμής';
 
   @override
-  String get toolObsComputationNotice => 'Computation Notice';
+  String get toolObsComputationNotice => 'Σημείωση Υπολογισμού';
 
   @override
-  String get toolObsQueryBuilderTitle => 'Smith-Rule Temporal Query Builder';
+  String get toolObsQueryBuilderTitle =>
+      'Δημιουργός Χρονομετρικών Ερωτημάτων Smith-Rule';
 
   @override
   String get toolObsQueryBuilderSubtitle =>
-      'Combines Dasha, ZR, Firdaria, Profection & Hermite DE441 Transits';
+      'Συνδυάζει Dasha, ZR, Firdaria, Προфекτιών & Hermite DE441 Μεταβατικές';
 
   @override
-  String get toolObsProfectionCondition => 'Profection House Condition:';
+  String get toolObsProfectionCondition => 'Κατάσταση Οίκου Προфекτιών:';
 
   @override
   String get toolObsTraceTitle =>
-      'Query Execution Trace (Smith-Rule Cost Pushdown)';
+      'Ανίχνευση Εκτέλεσης Ερωτήματος (Smith-Rule Cost Pushdown)';
 
   @override
-  String get toolObsColPredicate => 'Predicate';
+  String get toolObsColPredicate => 'Προκατάθεση';
 
   @override
-  String get toolObsColSmithCost => 'Smith Cost';
+  String get toolObsColSmithCost => 'Κόστος Smith';
 
   @override
-  String get toolObsColInput => 'Input (d)';
+  String get toolObsColInput => 'Είσοδος (η)';
 
   @override
-  String get toolObsColOut => 'Out (d)';
+  String get toolObsColOut => 'Έξοδος (η)';
 
   @override
-  String get toolObsColIntervals => 'Intervals';
+  String get toolObsColIntervals => 'Διαστήματα';
 
   @override
   String toolObsMatchingIntervals(Object count) {
-    return 'Matching Time Intervals ($count)';
+    return 'Ταιριαχόμενα Χρονοδιαστήματα ($count)';
   }
 
   @override
   String toolObsTapRunQuery(Object button) {
-    return 'Tap \"$button\" to compute matching intervals.';
+    return 'Πατήστε \"$button\" για να υπολογίσετε τα ταϊριαχόμενα διαστήματα.';
   }
 
   @override
-  String get toolObsExportedCsv => 'Exported CSV (Copied to Clipboard)';
+  String get toolObsExportedCsv => 'Εξαγωγή CSV (Αντιγράφηκε στο Πρόχειρο)';
 
   @override
   String get caseCreateLocationDetectFailed =>
-      'Could not detect your location. Try setting it manually in Settings.';
+      'Δεν ήταν δυνατή η εντοπισμός της τοποθεσίας σας. Δοκιμάστε να την ορίσετε χειροκίνητα στις Ρυθμίσεις.';
 
   @override
   String get caseCreateDiscardMessage =>
-      'You have unsaved chart details that have not been saved yet.';
+      'Έχετε μη αποθηκευμένες λεπτομέρειες χάρτη που δεν έχουν αποθηκευτεί ακόμα.';
 
   @override
-  String get caseCreateDiscardConfirm => 'Discard Changes';
+  String get caseCreateDiscardConfirm => 'Απόρριψη Αλλαγών';
 
   @override
-  String get caseCreateAddChartHeading => 'ADD CHART TO CASE';
+  String get caseCreateAddChartHeading => 'ΠΡΟΣΘΕΤΕ ΧΑΡΤΗ ΣΤΗΝ ΥΠΟΘΕΣΗ';
 
   @override
-  String get caseCreateCaseTypeSection => 'CASE TYPE';
+  String get caseCreateCaseTypeSection => 'ΤΥΠΟ ΥΠΟΘΕΣΗΣ';
 
   @override
-  String get caseCreateTypeNatal => 'NATAL CHART';
+  String get caseCreateTypeNatal => 'ΓΕΝΕΘΛΙΑΚΟΣ ΧΑΡΤΗΣ';
 
   @override
-  String get caseCreateTypeCelebrity => 'CELEBRITY';
+  String get caseCreateTypeCelebrity => 'ΔΗΜΟΦΙΛΗΣ';
 
   @override
-  String get caseCreateTypeEvent => 'EVENT CHART';
+  String get caseCreateTypeEvent => 'ΧΑΡΤΗΣ ΕΚΔΗΛΩΣΗΣ';
 
   @override
-  String get caseCreateTypeElection => 'ELECTION';
+  String get caseCreateTypeElection => 'ΕΚΛΟΓΗ';
 
   @override
-  String get caseCreateTypeRelationship => 'RELATIONSHIP';
+  String get caseCreateTypeRelationship => 'ΣΧΕΣΗ';
 
   @override
-  String get caseCreateTypeInvestigation => 'INVESTIGATION';
+  String get caseCreateTypeInvestigation => 'ΕΡΕΥΝΑ';
 
   @override
-  String get caseCreateChartRoleSection => 'CHART ROLE IN CASE';
+  String get caseCreateChartRoleSection => 'ΡΟΛΟΙ ΧΑΡΤΗ ΣΤΗΝ ΥΠΟΘΕΣΗ';
 
   @override
-  String get caseCreateRoleNatal => 'Natal';
+  String get caseCreateRoleNatal => 'Γενεθλιακό';
 
   @override
-  String get caseCreateRolePartner => 'Partner';
+  String get caseCreateRolePartner => 'Σύζυγος';
 
   @override
-  String get caseCreateRoleEvent => 'Event';
+  String get caseCreateRoleEvent => 'Εκδήλωση';
 
   @override
-  String get caseCreateRoleTransit => 'Transit';
+  String get caseCreateRoleTransit => 'Μεταβατική';
 
   @override
-  String get caseCreateRoleYearProfile => 'Year Profile';
+  String get caseCreateRoleYearProfile => 'Ετήσιο Προφίλ';
 
   @override
-  String get caseCreateElectionTitle => 'ELECTION TITLE';
+  String get caseCreateElectionTitle => 'ΤΙΤΛΟΣ ΕΚΛΟΓΗΣ';
 
   @override
-  String get caseCreateEventTitle => 'EVENT TITLE';
+  String get caseCreateEventTitle => 'ΤΙΤΛΟΣ ΕΚΔΗΛΩΣΗΣ';
 
   @override
-  String get caseCreateNativeName => 'NATIVE NAME';
+  String get caseCreateNativeName => 'ΟΝΟΜΑ ΓΕΝΕΘΛΙΑΚΟΥ';
 
   @override
-  String get caseCreateChartLabelHint => 'e.g. Partner Natal or Solar Return';
+  String get caseCreateChartLabelHint =>
+      'π.χ. Συμβατικός Γενεθλιακός ή Ηλιακή Επιστροφή';
 
   @override
-  String get caseCreateElectionHint => 'e.g. Shop opening';
+  String get caseCreateElectionHint => 'π.χ. Άνοιγμα καταστήματος';
 
   @override
-  String get caseCreateEventHint => 'e.g. Solar Eclipse';
+  String get caseCreateEventHint => 'π.χ. Ηλιακός Έκλειψις';
 
   @override
-  String get caseCreateNameHint => 'e.g. Aileen';
+  String get caseCreateNameHint => 'π.χ. Αιλέν';
 
   @override
-  String get caseCreatePronounsLabel => 'PRONOUNS (OPTIONAL)';
+  String get caseCreatePronounsLabel => 'ΑΝΤΩΝΥΜΙΑ (ΠΡΟΙΚΙΣΜΟ)';
 
   @override
-  String get caseCreatePronounsHint => 'e.g. she/her, he/him, they/them';
+  String get caseCreatePronounsHint => 'π.χ. she/her, he/him, they/them';
 
   @override
-  String get caseCreateDesignationSection => 'SUBJECT DESIGNATION & ALERTS';
+  String get caseCreateDesignationSection => 'ΟΡΙΣΜΟΣ ΘΕΜΑΤΟΣ & ΕΙΔΗΣΕΙΣ';
 
   @override
-  String get caseCreateAlertsSelf => 'Auto-receive personal guidance alerts';
+  String get caseCreateAlertsSelf =>
+      'Αυτόματη λήψη προσωπικών ειδοποιήσεων καθοδήγησης';
 
   @override
   String get caseCreateAlertsClient =>
-      'Opt-in to client check-in alerts (e.g. Saturn Return)';
+      'Εγγραφή σε ειδοποιήσεις επαλήθευσης πελάτη (π.χ. Επιστροφή Κρόνου)';
 
   @override
   String get caseCreateAlertsOther =>
-      'Opt-in to transit & return alerts for this chart';
+      'Εγγραφή σε ειδοποιήσεις διέλευσης & επιστροφών για αυτό το χάρτη';
 
   @override
-  String get caseCreateContactSection => 'CONTACT INFO & ADDRESS (OPTIONAL)';
+  String get caseCreateContactSection =>
+      'ΣΤΟΙΧΕΙΑ ΕΠΙΚΟΙΝΩΝΙΑΣ & ΔΙΕΥΘΥΝΣΗ (ΠΡΟΙΚΙΣΜΟ)';
 
   @override
   String get caseCreateContactSubtitle =>
-      'Phone, email, mailing address & OS Contacts / .vcf import';
+      'Τηλέφωνο, email, ταχυδρομική διεύθυνση & εισαγωγή επαφών ΟΣ / .vcf';
 
   @override
-  String get caseCreateImportOsContacts => 'Import from OS Contacts';
+  String get caseCreateImportOsContacts => 'Εισαγωγή από επαφές ΟΣ';
 
   @override
-  String get caseCreateImportVcf => 'Import .vcf Card';
+  String get caseCreateImportVcf => 'Εισαγωγή κάρτας .vcf';
 
   @override
-  String get caseCreateFullContactName => 'Full Contact Name';
+  String get caseCreateFullContactName => 'Πλήρες Όνομα Επαφής';
 
   @override
   String get caseCreateEmptyFolder =>
-      'Create empty case folder first (add charts later)';
+      'Δημιουργία κενού φακέλου υπόθεσης πρώτα (προσθήκη χαρτών αργότερα)';
 
   @override
-  String get caseCreateDatePrecisionSection => 'DATE PRECISION';
+  String get caseCreateDatePrecisionSection => 'ΑΚΡΙΒΕΙΑ ΗΜΕΡΟΜΗΝΙΑΣ';
 
   @override
-  String get caseCreateDateFull => 'Full Date';
+  String get caseCreateDateFull => 'Πλήρης Ημερομηνία';
 
   @override
-  String get caseCreateDateYearMonth => 'Year + Month';
+  String get caseCreateDateYearMonth => 'Έτος + Μήνας';
 
   @override
-  String get caseCreateDateYearOnly => 'Year Only';
+  String get caseCreateDateYearOnly => 'Μόνο Έτος';
 
   @override
-  String get caseCreateTimePrecisionSection => 'TIME PRECISION';
+  String get caseCreateTimePrecisionSection => 'ΑΚΡΙΒΕΙΑ ΩΡΑΣ';
 
   @override
-  String get caseCreateTimeExact => 'Exact Time';
+  String get caseCreateTimeExact => 'Ακριβής Ώρα';
 
   @override
-  String get caseCreateTimeSunrise => 'Sunrise';
+  String get caseCreateTimeSunrise => 'Ανατολή Ηλίου';
 
   @override
-  String get caseCreateTimeNoon => 'Noon';
+  String get caseCreateTimeNoon => 'Μεσημέρι';
 
   @override
-  String get caseCreateTimeUnknown => 'Unknown';
+  String get caseCreateTimeUnknown => 'Άγνωστο';
 
   @override
-  String get caseCreateYearSection => 'YEAR (YYYY)';
+  String get caseCreateYearSection => 'ΈΤΟΣ (YYYY)';
 
   @override
-  String get caseCreateYearMonthSection => 'YEAR & MONTH (YYYY-MM)';
+  String get caseCreateYearMonthSection => 'ΈΤΟΣ & ΜΗΝΑΣ (YYYY-MM)';
 
   @override
-  String get caseCreateLocalDateTimeSection => 'LOCAL DATE & TIME';
+  String get caseCreateLocalDateTimeSection => 'ΤΟΠΙΚΗ ΗΜΕΡΟΜΗΝΙΑ & ΩΡΑ';
 
   @override
-  String get caseCreateYearHint => 'e.g. 1995';
+  String get caseCreateYearHint => 'π.χ. 1995';
 
   @override
-  String get caseCreateMonthHint => 'e.g. July 1995';
+  String get caseCreateMonthHint => 'π.χ. Ιούλιος 1995';
 
   @override
-  String get caseCreateDateTimeHint => 'e.g. Jul 14 1995 6:12 pm';
+  String get caseCreateDateTimeHint => 'π.χ. Ιούλ 14 1995 6:12 μ.μ.';
 
   @override
-  String get caseCreateDateHint => 'e.g. Jul 14 1995';
+  String get caseCreateDateHint => 'π.χ. Ιούλ 14 1995';
 
   @override
-  String get caseCreatePickDate => 'Pick Date';
+  String get caseCreatePickDate => 'Επιλογή Ημερομηνίας';
 
   @override
-  String get caseCreatePickTime => 'Pick Time';
+  String get caseCreatePickTime => 'Επιλογή Ώρας';
 
   @override
   String get caseCreateLocationSection =>
-      'LOCATION (OPTIONAL — BLANK FOR HOUSELESS)';
+      'ΤΟΠΟΘΕΣΙΑ (ΠΡΟΙΚΙΣΜΟ — ΚΕΝΟ ΓΙΑ ΧΩΡΙΣ ΣΠΙΤΙΑ)';
 
   @override
-  String get caseCreateLocationHint => 'City, State, Country (or leave blank)';
+  String get caseCreateLocationHint =>
+      'Πόλη, Πολιτεία, Χώρα (αφήστε κενό αν δεν επιθυμείτε)';
 
   @override
-  String get caseCreateDetectLocationTooltip => 'Use Current Detected Location';
+  String get caseCreateDetectLocationTooltip =>
+      'Χρήση Τρέχουσας Ανιχνευμένης Τοποθεσίας';
 
   @override
-  String get caseCreateClearLocationTooltip => 'Clear location';
+  String get caseCreateClearLocationTooltip => 'Καθαρισμός τοποθεσίας';
 
   @override
   String caseCreateUseManualLocation(String name) {
-    return 'Use Manual Location ($name)';
+    return 'Χρήση Χειροκίνητης Τοποθεσίας ($name)';
   }
 
   @override
-  String get caseCreateManualLocationSet => 'set';
+  String get caseCreateManualLocationSet => 'ορίστηκε';
 
   @override
-  String get caseCreateUseCurrentLocation => 'Use My Current Location';
+  String get caseCreateUseCurrentLocation =>
+      'Χρήση της τρέχουσας τοποθεσίας μου';
 
   @override
   String get caseCreateYearOnlyNote =>
-      'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.';
+      'Τα Eintries μόνο με έτος δημιουργούν 12μηνία Ephemeris Breakdown + σπαράγματα πλανητών.';
 
   @override
   String get caseCreateMonthOnlyNote =>
-      'Month-only entries produce a houseless sparse chart with uncertainty arcs.';
+      'Τα Eintries μόνο με μήνα παράγουν ένα άσπρο χαρτί χωρίς σπίτια με ανिश्चितτη arcs.';
 
   @override
   String get caseCreateBlankLocationNote =>
-      'Blank location computes a houseless chart with ±12h timezone uncertainty.';
+      'Κενή τοποθεσία υπολογίζει ένα άσπρο χαρτί χωρίς σπίτια με ±12h ανिश्चितτη ζώνης ώρας.';
 
   @override
   String get caseCreateResolvedLocationNote =>
-      'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.';
+      'Τα επιλυμένα συντεταγμένα στερεώνουν τα σπίτια Placidus/Whole Sign και τον τοπικό ουρανό.';
 
   @override
-  String get caseCreateHouseSystemSection => 'HOUSE SYSTEM';
+  String get caseCreateHouseSystemSection => 'ΣΥΣΤΗΜΑ ΣΠΙΤΙΩΝ';
 
   @override
-  String get caseCreateSelectHouseSystem => 'Select house system';
+  String get caseCreateSelectHouseSystem => 'Επιλογή συστήματος σπιτιών';
 
   @override
-  String get caseCreateZodiacSection => 'ZODIAC SYSTEM';
+  String get caseCreateZodiacSection => 'ΣΥΣΤΗΜΑ ΖΩΔΙΑΚΟΥ';
 
   @override
-  String get caseCreateWorkspaceButton => 'CREATE CASE WORKSPACE';
+  String get caseCreateWorkspaceButton => 'ΔΗΜΙΟΥΡΓΙΑ ΧΩΡΟΥ ΕΠΙΚΑΙΡΟΤΗΤΑΣ';
 
   @override
-  String get caseCreateSaveChangesButton => 'SAVE CHANGES';
+  String get caseCreateSaveChangesButton => 'ΑΠΟΘΗΚΕΥΣΗ ΑΛΛΑΓΩΝ';
 
   @override
-  String get caseCreateCalculateButton => 'CALCULATE CHART';
+  String get caseCreateCalculateButton => 'ΥΠΟΛΟΓΙΣΜΟΣ ΧΑΡΤΗ';
 
   @override
   String caseCreateReadAs(String when) {
-    return 'Read as $when';
+    return 'Ανάγνωση ως $when';
   }
 
   @override
-  String get caseCreateFormatYear => 'a year, like 1995';
+  String get caseCreateFormatYear => 'ένα έτος, όπως το 1995';
 
   @override
-  String get caseCreateFormatMonth => 'a month and year, like July 1995';
+  String get caseCreateFormatMonth => 'ένα μήνα και έτος, όπως Ιούλιος 1995';
 
   @override
   String get caseCreateFormatDateTime =>
-      'a date and time, like Jul 14, 1995 6:12 PM';
+      'μία ημερομηνία και ώρα, όπως Jul 14, 1995 6:12 PM';
 
   @override
-  String get caseCreateFormatDate => 'a date, like Jul 14, 1995';
+  String get caseCreateFormatDate => 'μία ημερομηνία, όπως Jul 14, 1995';
 
   @override
   String caseCreateTryFormat(String format) {
-    return 'Try $format';
+    return 'Δοκιμάστε $format';
   }
 
   @override
   String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason. Try $format';
+    return '$reason. Δοκιμάστε $format';
   }
 
   @override
   String caseCreateCreateFailed(String error) {
-    return 'Could not create case: $error';
+    return 'Αδυναμία δημιουργίας επικοινωνίας: $error';
   }
 
   @override
   String caseCreateEnterDateAs(String format) {
-    return 'Enter the date & time as $format';
+    return 'Εισαγωγή ημερομηνίας & ώρας ως $format';
   }
 
   @override
   String caseCreateLocationNotFound(String place) {
-    return 'Could not find \"$place\" — select from city suggestions';
+    return 'Δεν βρέθηκε \"$place\" — επιλογή από προτάσεις πόλεων';
   }
 
   @override
   String caseCreateLocationNotFoundOrBlank(String place) {
-    return 'Could not find \"$place\" — select from city suggestions or leave blank';
+    return 'Δεν βρέθηκε \"$place\" — επιλογή από προτάσεις πόλεων ή αφήστε κενό';
   }
 
   @override
   String caseCreateSaveFailed(String error) {
-    return 'Could not save case: $error';
+    return 'Αδυναμία αποθήκευσης επικοινωνίας: $error';
   }
 
   @override
   String setNotifUpdateFailed(String error) {
-    return 'Could not update alert settings: $error';
+    return 'Αδυναμία ενημέρωσης ρυθμίσεων ειδοποιήσεων: $error';
   }
 
   @override
   String get setNotifCaseLoadFailed =>
-      'Case could not be loaded (check lock status).';
+      'Το επάγγελμα δεν μπορεί να φορτωθεί (ελέγξτε την κατάσταση κλειδώματος).';
 
   @override
-  String get setNotifTitle => 'Notification Bus & Client Alerts';
+  String get setNotifTitle => 'Βασίλειο Ειδοποιήσεων & Ειδοποιήσεις Πελάτη';
 
   @override
-  String get setNotifEvaluateTooltip => 'Evaluate Transits & Alerts Now';
+  String get setNotifEvaluateTooltip =>
+      'Αξιολόγηση Μεταβατικών & Ειδοποιήσεων Τώρα';
 
   @override
   String setNotifTabAlerts(int count) {
-    return 'Alerts ($count)';
+    return 'Ειδοποιήσεις ($count)';
   }
 
   @override
-  String get setNotifTabSettings => 'Subscriptions & Settings';
+  String get setNotifTabSettings => 'Συνδρομές & Ρυθμίσεις';
 
   @override
   String get setNotifBlocked =>
-      'System notifications are off for PARABOLA. Alerts are kept here until you allow them.';
+      'Οι συστημικές ειδοποιήσεις είναι απενεργοποιημένες για PARABOLA. Οι ειδοποιήσεις αποθηκεύονται εδώ μέχρι να τα επιτρέψετε.';
 
   @override
-  String get setNotifAllow => 'Allow';
+  String get setNotifAllow => 'Επιτρέψτε';
 
   @override
-  String get setNotifLoadFailed => 'Failed loading notifications';
+  String get setNotifLoadFailed => 'Αποτυχία φόρτωσης ειδοποιήσεων';
 
   @override
-  String get setNotifEmptyTitle => 'No upcoming alerts in the current window.';
+  String get setNotifEmptyTitle =>
+      'Καμιά επερχόμενη ειδοποίηση στο τρέχον παράθυρο.';
 
   @override
   String get setNotifEmptyBody =>
-      'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.';
+      'Το δικό σας ερευνητικό χαρτί παρακολουθεί αυτόματα εκτός αν απορρίψετε. Άλλα ανθρώπινα & πελατικά χαρτά εμφανίζονται εδώ όταν επιλεγούν.';
 
   @override
-  String get setNotifToday => 'Today';
+  String get setNotifToday => 'Σήμερα';
 
   @override
   String setNotifInDays(int days) {
-    return 'In ${days}d';
+    return 'Σε $days ημέρες';
   }
 
   @override
   String setNotifDaysAgo(int days) {
-    return '${days}d ago';
+    return '$days ημέρες πριν';
   }
 
   @override
-  String get setNotifBadgeClient => 'CLIENT CHECK-IN';
+  String get setNotifBadgeClient => 'ΕΛΕΓΧΟΣ ΠΕΛΑΤΗ';
 
   @override
-  String get setNotifBadgePersonal => 'PERSONAL';
+  String get setNotifBadgePersonal => 'ΠΡΟΣΩΠΙΚΟ';
 
   @override
   String get setNotifBadgeDasha => 'DASHA';
 
   @override
-  String get setNotifAlertActions => 'Alert actions';
+  String get setNotifAlertActions => 'Ενέργειες ειδοποίησης';
 
   @override
-  String get setNotifSnooze24h => 'Snooze 24 hours';
+  String get setNotifSnooze24h => 'Αναβολή 24 ώρες';
 
   @override
-  String get setNotifSnooze3d => 'Snooze 3 days';
+  String get setNotifSnooze3d => 'Αναβολή 3 ημέρες';
 
   @override
-  String get setNotifSnooze7d => 'Snooze 7 days';
+  String get setNotifSnooze7d => 'Αναβολή 7 ημέρες';
 
   @override
-  String get setNotifDismissAlert => 'Dismiss alert';
+  String get setNotifDismissAlert => 'Απόρριψη ειδοποίησης';
 
   @override
   String setNotifHouse(int n) {
-    return 'House $n';
+    return 'Σπίτι $n';
   }
 
   @override
-  String get setNotifDismiss => 'Dismiss';
+  String get setNotifDismiss => 'Απόρριψη';
 
   @override
-  String get setNotifBehavior => 'Notification Bus Behavior';
+  String get setNotifBehavior => 'Συμπερφορά Μηχανήματος Ειδοποιήσεων';
 
   @override
-  String get setNotifEnable => 'Enable Proactive Notification Bus';
+  String get setNotifEnable =>
+      'Ενεργοποίηση Προοπτικής Μηχανήματος Ειδοποιήσεων';
 
   @override
   String get setNotifEnableSubtitle =>
-      'Evaluate upcoming lunations, transits, lifecycle returns, and ZR shifts in the background.';
+      'Αξιολόγηση επερχόμενων λυνάσεων, διόδων, επιστροφών ζωής και μεταβολών ZR στο παρασκήνιο.';
 
   @override
-  String get setNotifInvestigatorAuto => 'Auto-Alert on Investigator Chart';
+  String get setNotifInvestigatorAuto =>
+      'Αυτόματη Ειδοποίηση στο Χάρτη Ερευνητή';
 
   @override
   String get setNotifInvestigatorAutoSubtitle =>
-      'Your own chart receives advance alerts automatically unless you opt out here (or override per chart below).';
+      'Το δικό σας χάρτη λαμβάνει αυτόματα προειδοποιήσεις εκτός αν απορρίψετε εδώ (ή παρακάμπτετε ανά χάρτο παρακάτω).';
 
   @override
-  String get setNotifAdvanceLead => 'Advance Lead';
+  String get setNotifAdvanceLead => 'Προκαταβολή';
 
   @override
-  String get setNotifSameDay => 'Same day';
+  String get setNotifSameDay => 'Αυτή τη μέρα';
 
   @override
   String setNotifDaysBefore(int days) {
-    return '$days days before';
+    return '$days ημέρες πριν';
   }
 
   @override
-  String get setNotifScanHorizon => 'Scan Horizon';
+  String get setNotifScanHorizon => 'Σάρωση Ορίζοντα';
 
   @override
   String setNotifNextDays(int days) {
-    return 'Next $days days';
+    return 'Επόμενες $days ημέρες';
   }
 
   @override
-  String get setNotifCheckCadence => 'Check Cadence';
+  String get setNotifCheckCadence => 'Συχνότητα Ελέγχου';
 
   @override
   String setNotifEveryHours(int hours) {
-    return 'Every ${hours}h';
+    return 'Κάθε $hours ώρες';
   }
 
   @override
   String setNotifEveryMinutes(int minutes) {
-    return 'Every ${minutes}m';
+    return 'Κάθε $minutes λεπτά';
   }
 
   @override
   String setNotifQuietHours(String start, String end) {
-    return 'Quiet Hours ($start:00–$end:00)';
+    return 'Ώρες Ησυχίας ($start:00–$end:00)';
   }
 
   @override
-  String get setNotifExtraPoints => 'Extra Natal Points';
+  String get setNotifExtraPoints => 'Επιπλέον Γενεθλιακοί Σημεῖοι';
 
   @override
   String get setNotifExtraPointsBody =>
-      'Outer-planet transit alerts watch natal Sun, Moon, Venus, Mars and the angles. Add any other points you want watched: planets, asteroids, lots or midpoints.';
+      'Οι ειδοποιήσεις διόδων εξωπλανητών παρακολουθούν γενεθλιακό Ηλιο, Σελήνη, Αφροδίτη, Άρη και τις γωνίες. Προσθέστε οποιαδήποτε άλλα σημεία που θέλετε να παρακολουθείτε: πλανήτες, αστεροειδή, κλήρους ή μέσα σημάτων.';
 
   @override
-  String get setNotifWatchMidpoint => 'Watch a midpoint';
+  String get setNotifWatchMidpoint => 'Παρακολούθηση μέσα σημείου';
 
   @override
-  String get setNotifChoosePoints => 'Choose points';
+  String get setNotifChoosePoints => 'Επιλογή σημείων';
 
   @override
-  String get setNotifExtraPointsSheet => 'Extra natal points to watch';
+  String get setNotifExtraPointsSheet =>
+      'Επιπλέον γενεθλιακά σημεία για παρακολούθηση';
 
   @override
-  String get setNotifCategories => 'Alert Categories & Zodiacal Releasing Lots';
+  String get setNotifCategories =>
+      'Κατηγορίες Ειδοποιήσεων & Κλήρους Ζωδιακής Αποδέσμευσης';
 
   @override
-  String get setNotifCatLunations => 'New & Full Moons (with natal house)';
+  String get setNotifCatLunations =>
+      'Νεές & Πλήρως Σελήνες (με γενεθλιακό σπίτι)';
 
   @override
-  String get setNotifCatEclipses => 'Solar & Lunar Eclipses';
+  String get setNotifCatEclipses => 'Ηλιακές & Σεληνιακές Εκλείψεις';
 
   @override
   String get setNotifCatReturns =>
-      'Lifecycle Returns (Saturn, Jupiter, Uranus Opposition, Chiron, Nodal)';
+      'Επιστροφές Ζωής (Κρόνος, Δίας, Ουρανός Αντίθεση, Χείρων, Κόμβοι)';
 
   @override
   String get setNotifCatTransits =>
-      'Major Outer-to-Inner Transits & Profection Time Lord Hits';
+      'Κύριοι Εξω-Εσω Διόδοι & Χτύπημα Χρονόδωτου Προεκπομπής';
 
   @override
-  String get setNotifCatZr => 'Major Zodiacal Releasing L1 / L2 Chapter Shifts';
+  String get setNotifCatZr =>
+      'Κύριες Μεταβολές Κεφαλαιού L1 / L2 Ζωδιακής Αποδέσμευσης';
 
   @override
-  String get setNotifCatStations => 'Planetary Retrograde & Direct Stations';
+  String get setNotifCatStations => 'Στασίες Αναδρομής & Εύθειας Πλανητών';
 
   @override
-  String get setNotifCatWatches => 'Custom Celestial Pattern Watches';
+  String get setNotifCatWatches =>
+      'Προσαρμοσμένες Παρατηρήσεις Ουρανίων Μοτίβων';
 
   @override
-  String get setNotifCatDashas => 'Vedic Dasha Transitions (MD / AD / PD)';
+  String get setNotifCatDashas => 'Μεταβολές Βαιδικής Δάσας (MD / AD / PD)';
 
   @override
   String get setNotifCatElections =>
-      'Custom Election Reminders (Electional Lab / CLI)';
+      'Προσαρμοσμένες Υπομνήσεις Εκλογών (Εργαστήριο Εκλογών / CLI)';
 
   @override
-  String get setNotifZrLots => 'Monitored ZR Lots:';
+  String get setNotifZrLots => 'Παρακολουτούμενοι Κλήροι ZR:';
 
   @override
-  String get setNotifLotFortune => 'Fortune';
+  String get setNotifLotFortune => 'Τύχη';
 
   @override
-  String get setNotifLotSpirit => 'Spirit';
+  String get setNotifLotSpirit => 'Πνεύμα';
 
   @override
-  String get setNotifLotEros => 'Eros';
+  String get setNotifLotEros => 'Έρως';
 
   @override
-  String get setNotifLotNecessity => 'Necessity';
+  String get setNotifLotNecessity => 'Ανάγκη';
 
   @override
-  String get setNotifLotCourage => 'Courage';
+  String get setNotifLotCourage => 'Θάρσος';
 
   @override
-  String get setNotifLotVictory => 'Victory';
+  String get setNotifLotVictory => 'Νίκη';
 
   @override
-  String get setNotifLotNemesis => 'Nemesis';
+  String get setNotifLotNemesis => 'Νέμεσις';
 
   @override
-  String get setNotifDashaSystem => 'Dasha Alert System';
+  String get setNotifDashaSystem => 'Σύστημα Ειδοποιήσεων Δάσα';
 
   @override
-  String get setNotifDashaYogini => 'Yogini (36y)';
+  String get setNotifDashaYogini => 'Yogini (36ε)';
 
   @override
-  String get setNotifDashaBoth => 'Both (Vimshottari + Yogini)';
+  String get setNotifDashaBoth => 'Και τα δύο (Vimshottari + Yogini)';
 
   @override
-  String get setNotifDashaVimshottari => 'Vimshottari (120y)';
+  String get setNotifDashaVimshottari => 'Vimshottari (120ε)';
 
   @override
-  String get setNotifDashaDepth => 'Dasha Alert Depth';
+  String get setNotifDashaDepth => 'Βάθος Ειδοποιήσεων Δάσα';
 
   @override
-  String get setNotifDashaL1 => 'Mahadasha Only (L1)';
+  String get setNotifDashaL1 => 'Μόνο Mahadasha (L1)';
 
   @override
   String get setNotifDashaL2 => 'Mahadasha + Antardasha (L1–L2)';
 
   @override
-  String get setNotifDashaL3 => 'Down to Pratyantardasha (L1–L3)';
+  String get setNotifDashaL3 => 'Μέχρι Pratyantardasha (L1–L3)';
 
   @override
-  String get setNotifDashaYearBasis => 'Dasha Year Basis';
+  String get setNotifDashaYearBasis => 'Βάσης Χρονικού Δάσα';
 
   @override
-  String get setNotifYearJulian => '365.25d Julian';
+  String get setNotifYearJulian => '365,25η Ιουλιανό';
 
   @override
-  String get setNotifYearSidereal => '365.2564d Sidereal';
+  String get setNotifYearSidereal => '365,2564η Σειρηδιακό';
 
   @override
-  String get setNotifYearSavana => '360d Savana';
+  String get setNotifYearSavana => '360η Savana';
 
   @override
-  String get setNotifYearSolar => '365.2422d Solar (BPHS)';
+  String get setNotifYearSolar => '365,2422η Ηλιακό (BPHS)';
 
   @override
   String get setNotifSubscriptions =>
-      'Chart Subscriptions (Client & Other Charts are Opt-In)';
+      'Εγγραφές Χαρτών (Πελάτες & Άλλοι Χάρτες είναι Προαιρετικές)';
 
   @override
-  String get setNotifNoCharts => 'No unlocked charts found in the Vault.';
+  String get setNotifNoCharts => 'Δεν βρέθηκαν ξεκλειδωμένοι χάρτες στην Τάμη.';
 
   @override
   String setNotifPeopleIn(String caseTitle) {
-    return 'People in $caseTitle';
+    return 'Άτομα στο $caseTitle';
   }
 
   @override
-  String get setNotifBadgeSelf => 'SELF';
+  String get setNotifBadgeSelf => 'ΕΑΥΤΟΥ';
 
   @override
   String get setNotifChartLocked =>
-      'Chart is locked — unlock to evaluate alerts.';
+      'Ο χάρτης είναι κλειδωμένος — ξεκλειδώστε για να αξιολογήσετε ειδοποιήσεις.';
 
   @override
   String setNotifClientPrompt(String name) {
-    return 'Opt-in practitioner prompt (e.g. \"$name\'s Saturn Return is coming up; check in?\")';
+    return 'Προαιρετικό μήνυμα πρακτικού (π.χ. \"Το Saturn Return του $name έρχεται εγγύς; να ελέγξετε;\")';
   }
 
   @override
   String get setNotifAutoPersonal =>
-      'Automatic personal actionable alerts (unless opted out).';
+      'Αυτόματες ενεργή προσωπικές ειδοποιήσεις (εκτός αν έχει απορριφθεί).';
 
   @override
-  String get setNotifOptInPersonal => 'Opt-in personal chart tracking.';
+  String get setNotifOptInPersonal =>
+      'Προαιρετική προσωπική παρακολούθηση χαρτών.';
 
   @override
   String setNotifAlertTypesFor(String name) {
-    return 'Alert types for $name';
+    return 'Τύποι ειδοποιήσεων για $name';
   }
 
   @override
-  String get setNotifWatchesTitle => 'Transit Watches — Any Upcoming Aspect';
+  String get setNotifWatchesTitle =>
+      'Παρατηρήσεις Μετακίνησης — Οποιαδήποτε Επόμενη Γωνία';
 
   @override
   String get setNotifWatchesBody =>
-      'Watch any transit you want, with or without a saved chart. Sky-only watches compare two moving bodies, or a body crossing a fixed zodiac degree, so you can track Jupiter trine Saturn, Mars entering Aries, or anything else. Chart-linked watches are created from Pattern Search.';
+      'Παρακολουθήστε οποιαδήποτε μετακίνηση θέλετε, με ή χωρίς αποθηκευμένο χάρτη. Οι παρατηρήσεις μόνο στον ουρανό συγκρίνουν δύο κινούμενα σώματα, ή ένα σώμα που περνά από μια σταθερή μοίρα ζωδιακού, ώστε να μπορείτε να παρακολουθήσετε το Δία trigon Σάтурνο, τον Άρη εισερχόμενο στο Κριο, ή οτιδήποτε άλλο. Οι παρατηρήσεις συνδεδεμένες με χάρτη δημιουργούνται από Pattern Search.';
 
   @override
-  String get setNotifNoWatches => 'No transit watches yet.';
+  String get setNotifNoWatches =>
+      'Δεν υπάρχουν ακόμη παρατηρήσεις μετακίνησης.';
 
   @override
-  String get setNotifNewTransitAlert => 'New transit alert';
+  String get setNotifNewTransitAlert => 'Νέα ειδοποίηση μετακίνησης';
 
   @override
-  String get setNotifChartBadge => 'Chart';
+  String get setNotifChartBadge => 'Χάρτης';
 
   @override
   String setNotifLookaheadDays(int days) {
-    return 'Lookahead $days days';
+    return 'Πρόβλεψη $days ημερών';
   }
 
   @override
-  String get setNotifDeleteWatch => 'Delete watch';
+  String get setNotifDeleteWatch => 'Διαγραφή παρατήρησης';
 
   @override
-  String get setNotifNoClauses => 'No clauses';
+  String get setNotifNoClauses => 'Καμμιές συνθήκες';
 
   @override
-  String get setNotifBody => 'Body';
+  String get setNotifBody => 'Σώμα';
 
   @override
-  String get setNotifFixedDegree => 'fixed degree';
+  String get setNotifFixedDegree => 'σταθερή μοίρα';
 
   @override
   String setNotifMoreClauses(int count) {
-    return ' +$count more';
+    return ' +$count περισσότερα';
   }
 
   @override
@@ -4453,152 +4521,153 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get setNotifTransitSaved => 'Transit alert saved.';
+  String get setNotifTransitSaved => 'Η ειδοποίηση μετακίνησης αποθηκεύτηκε.';
 
   @override
   String setNotifTransitSaveFailed(String error) {
-    return 'Could not save transit alert: $error';
+    return 'Αδυναμία αποθήκευσης ειδοποίησης μετακίνησης: $error';
   }
 
   @override
   String setNotifTransitUpdateFailed(String error) {
-    return 'Could not update transit alert: $error';
+    return 'Αδυναμία ενημέρωσης ειδοποίησης διάβασης: $error';
   }
 
   @override
   String setNotifTransitDeleteFailed(String error) {
-    return 'Could not delete transit alert: $error';
+    return 'Αδυναμία διαγραφής ειδοποίησης διάβασης: $error';
   }
 
   @override
-  String get setNotifErrAngle => 'Enter an aspect angle between 0° and 360°.';
+  String get setNotifErrAngle =>
+      'Εισάγετε γωνία σχετικής θέσης μεταξύ 0° και 360°.';
 
   @override
-  String get setNotifErrOrb => 'Enter an orb between 0° and 30°.';
+  String get setNotifErrOrb => 'Εισάγετε ορβ μεταξύ 0° και 30°.';
 
   @override
-  String get setNotifErrDegree => 'Enter a degree from 0 to 29.999°.';
+  String get setNotifErrDegree => 'Εισάγετε μοίρα από 0 έως 29.999°.';
 
   @override
-  String get setNotifDialogTitle => 'New Transit Alert';
+  String get setNotifDialogTitle => 'Νέα ειδοποίηση διάβασης';
 
   @override
-  String get setNotifAlertName => 'Alert name (optional)';
+  String get setNotifAlertName => 'Όνομα ειδοποίησης (προαιρετικό)';
 
   @override
-  String get setNotifTransitingBody => 'Transiting body';
+  String get setNotifTransitingBody => 'Διαβαστικό σώμα';
 
   @override
-  String get setNotifAspectAngle => 'Aspect angle (°)';
+  String get setNotifAspectAngle => 'Γωνία σχετικής θέσης (°)';
 
   @override
-  String get setNotifTarget => 'Target';
+  String get setNotifTarget => 'Στόχος';
 
   @override
-  String get setNotifTargetSky => 'Another sky body';
+  String get setNotifTargetSky => 'Άλλο ουράνιο σώμα';
 
   @override
-  String get setNotifTargetFixed => 'Fixed zodiac degree';
+  String get setNotifTargetFixed => 'Σταθερός ζωδιακός βαθμός';
 
   @override
-  String get setNotifTargetBody => 'Target body';
+  String get setNotifTargetBody => 'Σωματικό στόχο';
 
   @override
-  String get setNotifSign => 'Sign';
+  String get setNotifSign => 'Ζωδιακό';
 
   @override
-  String get setNotifDegreeField => 'Degree 0–29.999';
+  String get setNotifDegreeField => 'Μοίρα 0–29.999';
 
   @override
-  String get setNotifOrb => 'Orb (°)';
+  String get setNotifOrb => 'Ορβ (°)';
 
   @override
-  String get setNotifLookahead => 'Lookahead';
+  String get setNotifLookahead => 'Προεπισκόπηση';
 
   @override
   String setNotifDaysN(int days) {
-    return '$days days';
+    return '$days ημέρες';
   }
 
   @override
-  String get setNotifOneYear => '1 year';
+  String get setNotifOneYear => '1 έτος';
 
   @override
-  String get setNotifTwoYears => '2 years';
+  String get setNotifTwoYears => '2 έτη';
 
   @override
-  String get setNotifEnabled => 'Enabled';
+  String get setNotifEnabled => 'Ενεργοποιημένο';
 
   @override
-  String get setNotifSaveAlert => 'Save alert';
+  String get setNotifSaveAlert => 'Αποθήκευση ειδοποίησης';
 
   @override
   String shellCastingTo(String device) {
-    return 'Casting to $device';
+    return 'Αποστολή σε $device';
   }
 
   @override
-  String get shellWideDisplay => 'Wide Display';
+  String get shellWideDisplay => 'Ευρύ Θέμα';
 
   @override
-  String get shellRemote => 'Remote';
+  String get shellRemote => 'Απομακρυσμένη';
 
   @override
-  String get shellUnfreeze => 'Unfreeze';
+  String get shellUnfreeze => 'Ανεπάγωση';
 
   @override
-  String get shellFreeze => 'Freeze';
+  String get shellFreeze => 'Επάγωση';
 
   @override
-  String get shellDisconnectCast => 'Disconnect cast';
+  String get shellDisconnectCast => 'Αποσύνδεση αποστολής';
 
   @override
   String get shellParabolaWideDisplay => 'PARABOLA Wide Display';
 
   @override
-  String get shellPeekPhoneUi => 'Peek Phone UI';
+  String get shellPeekPhoneUi => 'Προεπισκόπηση UI Τηλεφώνου';
 
   @override
-  String get shellUnfreezeTv => 'Unfreeze TV';
+  String get shellUnfreezeTv => 'Ανεπάγωση Τηλεόρασης';
 
   @override
-  String get shellFreezeTv => 'Freeze TV';
+  String get shellFreezeTv => 'Επάγωση Τηλεόρασης';
 
   @override
-  String get shellHideCases => 'Hide Cases';
+  String get shellHideCases => 'Απόκρυψη Περισσευμάτων';
 
   @override
-  String get shellLoadCase => 'Load Case';
+  String get shellLoadCase => 'Φόρτωση Περισσεύματος';
 
   @override
-  String get shellDisconnect => 'Disconnect';
+  String get shellDisconnect => 'Αποσύνδεση';
 
   @override
   String get shellVaultCasesOnStage => 'VAULT CASES ON STAGE';
 
   @override
-  String get shellCast3dGlobe => '3D Globe';
+  String get shellCast3dGlobe => '3D Γήινος Γлобος';
 
   @override
-  String get shellCastNightSky => 'Night Sky';
+  String get shellCastNightSky => 'Νυχτερινό Ουρανό';
 
   @override
-  String get shellCastOrrery => 'Orrery';
+  String get shellCastOrrery => 'Ορρέρι';
 
   @override
   String get shellTvStageView => 'TV STAGE VIEW';
 
   @override
-  String get shellPrevious => 'Previous';
+  String get shellPrevious => 'Προηγούμενο';
 
   @override
-  String get shellNext => 'Next';
+  String get shellNext => 'Επόμενο';
 
   @override
   String get shellStageTrackpad => 'STAGE TRACKPAD';
 
   @override
-  String get shellTrackpadHint => 'Drag to rotate TV Globe or Sky camera';
+  String get shellTrackpadHint => 'Σύρετε για περιστροφή TV Globe ή Sky camera';
 
   @override
   String get shellZoomOut => 'Zoom Out';
@@ -4617,7 +4686,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get shellSpotlightEmpty =>
-      'Step time or load a chart to spotlight planetary telemetry.';
+      'Βήμα χρόνου ή φορτώστε ένα χάρτη για spotlight planetarium telemetry.';
 
   @override
   String get shellCastPickerOpened =>
@@ -4729,129 +4798,129 @@ class AppLocalizationsEl extends AppLocalizations {
       'Vimshottari and other life-period timelines';
 
   @override
-  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC lines and spherical parans';
+  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC γραμμές και σφαιρικά parans';
 
   @override
-  String get chartHubLunations => 'Lunations';
+  String get chartHubLunations => 'Λευκάνσεις';
 
   @override
   String get chartHubLunationsSubtitle =>
-      'New and full moons, eclipses, void-of-course windows';
+      'Νεomenia και plenilunia, εκλείψεις, παράθυρα void-of-course';
 
   @override
-  String get chartHubPlanetarium => 'Planetarium';
+  String get chartHubPlanetarium => 'Πλανητάριο';
 
   @override
   String get chartHubPlanetariumSubtitle =>
-      'Local sky dome and 3D heliocentric orbit view';
+      'Τοπικό ουρανό και 3D θελικτή θέα τροχιάς';
 
   @override
-  String get chartHubYearEphemeris => 'Year Ephemeris';
+  String get chartHubYearEphemeris => 'Εφημερίδα έτους';
 
   @override
   String get chartHubYearEphemerisSubtitle =>
-      'Twelve months of positions for this location';
+      'Δώδεκα μήνες θέσεων για αυτήν την τοποθεσία';
 
   @override
-  String get chartHubPatternSearch => 'Pattern Search';
+  String get chartHubPatternSearch => 'Αναζήτηση Μοτίβων';
 
   @override
   String get chartHubPatternSearchSubtitle =>
-      'Multi-condition temporal research queries';
+      'Πολλαπλή συνθήκη χρονικών ερωτημάτων έρευνας';
 
   @override
-  String get chartHubTimeline => 'Timeline Scrubber';
+  String get chartHubTimeline => 'Χρονολόγιο Scrubber';
 
   @override
   String get chartHubTimelineSubtitle =>
-      'Scrub epochs and broadcast them across linked tabs';
+      'Σκραμπάρισμα εποχών και εκπομπή τους σε συνδεδεμένες καρτέλες';
 
   @override
-  String get chartStyleWheel => 'Wheel';
+  String get chartStyleWheel => 'Κύκλος';
 
   @override
-  String get chartStyleWheelSemantic => 'Wheel chart';
+  String get chartStyleWheelSemantic => 'Κυκλικός χάρτης';
 
   @override
-  String get chartStyleNorthSq => 'North Sq';
+  String get chartStyleNorthSq => 'Βορ. Τετράγωνο';
 
   @override
-  String get chartStyleNorthSqSemantic => 'North Indian square chart';
+  String get chartStyleNorthSqSemantic => 'Βορειοϊνδικός τετραγωνικός χάρτης';
 
   @override
-  String get chartStyleSouthSq => 'South Sq';
+  String get chartStyleSouthSq => 'Νοτ. Τετράγωνο';
 
   @override
-  String get chartStyleSouthSqSemantic => 'South Indian square chart';
+  String get chartStyleSouthSqSemantic => 'Νοτιοϊνδικός τετραγωνικός χάρτης';
 
   @override
-  String get chartStyleSky => 'Sky';
+  String get chartStyleSky => 'Ουρανός';
 
   @override
   String get chartStyleSkySemantic =>
-      'Actual sky, constellations along the ecliptic';
+      'Πραγματικός ουρανός, созвездия κατά την εκλιπτική';
 
   @override
-  String get chartNakshatras => 'Nakshatras';
+  String get chartNakshatras => 'Νακシャτρές';
 
   @override
-  String get chartVedicLabelAbbr => 'Planet abbreviations';
+  String get chartVedicLabelAbbr => 'Συντόμευση πλανητών';
 
   @override
-  String get chartVedicLabelGlyphs => 'Planet glyphs';
+  String get chartVedicLabelGlyphs => 'Γλύφες πλανητών';
 
   @override
-  String get chartVedicLabelBoth => 'Glyphs and abbreviations';
+  String get chartVedicLabelBoth => 'Γλύφες και συντόμευση';
 
   @override
-  String get chartVargaBackToD1 => 'Back to the birth chart, D1';
+  String get chartVargaBackToD1 => 'Επιστροφή στο γενεθλιακό χάρτη, D1';
 
   @override
   String chartVargaCurrentSemantic(String code, String name) {
-    return 'Divisional chart $code, $name. Choose another';
+    return 'Μερισμένος χάρτης $code, $name. Επιλέξτε άλλο';
   }
 
   @override
   String get chartVargaChooseSemantic =>
-      'Choose a divisional chart, D1 to D150';
+      'Επιλέξτε μερισμένο χάρτη, D1 έως D150';
 
   @override
   String chartDashaBalance(String balance) {
-    return 'Balance: $balance';
+    return 'Υπόλοιπο: $balance';
   }
 
   @override
-  String get chartLahiriSidereal => 'Lahiri Sidereal';
+  String get chartLahiriSidereal => 'Λαχίρι Σιδηρικό';
 
   @override
-  String get featAudioToneEarthDay => 'Earth day';
+  String get featAudioToneEarthDay => 'Ημέρα Γης';
 
   @override
-  String get featAudioToneEarthYear => 'Earth year (Sun)';
+  String get featAudioToneEarthYear => 'Έτος Γης (Ήλιος)';
 
   @override
   String featAudioBasisSolarDay(Object value) {
-    return 'mean solar day, $value';
+    return 'μεσός ημερολόγιος ημέρας, $value';
   }
 
   @override
   String featAudioBasisTropicalYear(Object value) {
-    return 'tropical year, $value';
+    return 'τροπικό έτος, $value';
   }
 
   @override
   String featAudioBasisSynodicMonth(Object value) {
-    return 'synodic month, $value';
+    return 'συνοδικός μήνας, $value';
   }
 
   @override
   String featAudioBasisSiderealOrbit(Object value) {
-    return 'sidereal orbit, $value';
+    return 'σιδηρική τροχιά, $value';
   }
 
   @override
   String featAudioClipRange(Object start, Object end) {
-    return '$start to $end';
+    return '$start έως $end';
   }
 
   @override
@@ -4861,40 +4930,40 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String featAudioFadeInSec(Object value) {
-    return 'fade in $value s';
+    return 'fade in $value δευτερόλεπτα';
   }
 
   @override
   String featAudioFadeOutSec(Object value) {
-    return 'fade out $value s';
+    return 'fade out $value δευτερόλεπτα';
   }
 
   @override
   String featAudioOverlaidAt(Object time) {
-    return 'overlaid at $time';
+    return 'επικαλυπτόμενο στο $time';
   }
 
   @override
   String featAudioClipLabel(int n, int count, String label, String details) {
-    return 'Clip $n of $count: $label, $details';
+    return 'Κλιπ $n από $count: $label, $details';
   }
 
   @override
   String featAudioSineLabel(Object hz, Object length) {
-    return 'Sine tone at $hz Hz, $length long';
+    return 'Ημιτονική τόνος $hz Hz, $length μήκος';
   }
 
   @override
   String featAudioWaveLoading(Object length) {
-    return 'Waveform loading, source $length long';
+    return 'Φόρτωση Wellenform, πηγή $length μήκος';
   }
 
   @override
-  String get featAudioSilent => 'silent';
+  String get featAudioSilent => 'ήσυχο';
 
   @override
   String featAudioPeakDbfs(Object value) {
-    return 'peak $value dBFS';
+    return 'κορυφή $value dBFS';
   }
 
   @override
@@ -4904,200 +4973,204 @@ class AppLocalizationsEl extends AppLocalizations {
     Object start,
     Object end,
   ) {
-    return 'Waveform: source $length long, $level, keeping $start to $end';
+    return 'Wellenform: πηγή $length μήκος, $level, κρατά $start έως $end';
   }
 
   @override
-  String get featAudioKeySpace => 'Space';
+  String get featAudioKeySpace => 'Διάστημα';
 
   @override
-  String get featAudioKeyDelete => 'Delete / Backspace';
+  String get featAudioKeyDelete => 'Διαγραφή / Backspace';
 
   @override
-  String get featAudioKeyRedo => 'Ctrl+Shift+Z or Ctrl+Y';
+  String get featAudioKeyRedo => 'Ctrl+Shift+Z ή Ctrl+Y';
 
   @override
-  String get featAudioKeyLeftRight => 'Left / Right';
+  String get featAudioKeyLeftRight => 'Αριστερά / Δεξιά';
 
   @override
-  String get featAudioKeyDownUp => 'Down / Up';
+  String get featAudioKeyDownUp => 'Κάτω / Πάνω';
 
   @override
-  String get featAudioKeyShiftArrows => 'Shift + arrows';
+  String get featAudioKeyShiftArrows => 'Shift + βελάκια';
 
   @override
-  String get featAudioKeyAltUpDown => 'Alt+Up / Alt+Down';
+  String get featAudioKeyAltUpDown => 'Alt+Πάνω / Alt+Κάτω';
 
   @override
-  String get featAudioKeyF1 => 'F1 or ?';
+  String get featAudioKeyF1 => 'F1 ή ?';
 
   @override
   String get featAudioDoPlay =>
-      'Play or stop (Enter activates the focused button)';
+      'Αναπαραγωγή ή σταμάτημα (Enter ενεργοποιεί το εστιασμένο κουμπί)';
 
   @override
-  String get featAudioDoSplit => 'Split the clip under the playhead';
+  String get featAudioDoSplit =>
+      'Διαίρεση του κλιπ υπό την κεφαλή αναπαραγωγής';
 
   @override
-  String get featAudioDoDelete => 'Delete the selected clip';
+  String get featAudioDoDelete => 'Διαγραφή του επιλεγμένου κλιπ';
 
   @override
-  String get featAudioDoUndo => 'Undo';
+  String get featAudioDoUndo => 'Αναίρεση';
 
   @override
-  String get featAudioDoRedo => 'Redo';
+  String get featAudioDoRedo => 'Επανάληψη';
 
   @override
-  String get featAudioDoIn => 'Move the in-point 0.1 s earlier / later';
+  String get featAudioDoIn =>
+      'Μετακίνηση της αρχής 0.1 δευτερόλεπτο νωρίτερα / αργότερα';
 
   @override
-  String get featAudioDoOut => 'Move the out-point 0.1 s earlier / later';
+  String get featAudioDoOut =>
+      'Μετακίνηση του τέλους 0.1 δευτερόλεπτο νωρίτερα / αργότερα';
 
   @override
-  String get featAudioDoNudge => 'Nudge by 1 s instead';
+  String get featAudioDoNudge => 'Μικρή μετακίνηση κατά 1 δευτερόλεπτο';
 
   @override
-  String get featAudioDoMove => 'Move the selected clip up / down';
+  String get featAudioDoMove => 'Μετακίνηση του επιλεγμένου κλιπ πάνω / κάτω';
 
   @override
-  String get featAudioDoTab => 'Go to the next clip or control';
+  String get featAudioDoTab => 'Μετάβαση στο επόμενο κλιπ ή έλεγχο';
 
   @override
-  String get featAudioDoHelp => 'Show this list';
+  String get featAudioDoHelp => 'Εμφάνιση αυτής της λίστας';
 
   @override
-  String get featAudioUntitled => 'Untitled';
+  String get featAudioUntitled => 'Χωρίς τίτλο';
 
   @override
-  String get featAudioNothingUndo => 'Nothing to undo';
+  String get featAudioNothingUndo => 'Δεν υπάρχει κάτι για αναίρεση';
 
   @override
-  String get featAudioUndone => 'Undone';
+  String get featAudioUndone => 'Ανακλήθηκε';
 
   @override
-  String get featAudioNothingRedo => 'Nothing to redo';
+  String get featAudioNothingRedo => 'Δεν υπάρχει κάτι για επανάληψη';
 
   @override
-  String get featAudioRedone => 'Redone';
+  String get featAudioRedone => 'Επαναλαμβάνεται';
 
   @override
   String featAudioAddedLong(Object label, Object length) {
-    return 'Added $label, $length long';
+    return 'Προστέθηκε $label, $length μήκος';
   }
 
   @override
   String featAudioCouldNotAdd(Object path, Object error) {
-    return 'Could not add $path: $error';
+    return 'Δεν ήταν δυνατή η προσθήκη $path: $error';
   }
 
   @override
   String featAudioAdded(Object label) {
-    return 'Added $label';
+    return 'Προστέθηκε $label';
   }
 
   @override
   String featAudioNoClipAt(Object time) {
-    return 'No clip under the playhead at $time';
+    return 'Δεν υπάρχει κλιπ υπό την κεφαλή αναπαραγωγής στο $time';
   }
 
   @override
   String featAudioSplitAt(Object label, Object time) {
-    return 'Split $label at $time';
+    return 'Διαίρεση $label στο $time';
   }
 
   @override
   String featAudioDeleted(Object label) {
-    return 'Deleted $label';
+    return 'Διαγράφηκε $label';
   }
 
   @override
   String featAudioDuplicated(Object label) {
-    return 'Duplicated $label';
+    return 'Διπλώθηκε $label';
   }
 
   @override
   String featAudioMovedTo(int n, int count) {
-    return 'Moved to position $n of $count';
+    return 'Μετακινήθηκε στη θέση $n από $count';
   }
 
   @override
   String featAudioIn(Object time) {
-    return 'In $time';
+    return 'Αρχή $time';
   }
 
   @override
   String featAudioOut(Object time) {
-    return 'Out $time';
+    return 'Τέλος $time';
   }
 
   @override
-  String get featAudioSaveProject => 'Save project';
+  String get featAudioSaveProject => 'Αποθήκευση έργου';
 
   @override
-  String get featAudioProjectName => 'Project name';
+  String get featAudioProjectName => 'Όνομα έργου';
 
   @override
   String featAudioSavedTo(Object name, Object path) {
-    return 'Saved \"$name\" to $path';
+    return 'Αποθηκεύτηκε \"$name\" στο $path';
   }
 
   @override
   String featAudioCouldNotSave(Object error) {
-    return 'Could not save: $error';
+    return 'Αδυναμία αποθήκευσης: $error';
   }
 
   @override
-  String get featAudioSavedProjects => 'Saved audio projects';
+  String get featAudioSavedProjects => 'Αποθηκευμένα έργα ήχου';
 
   @override
-  String get featAudioNoSaved => 'No saved projects yet. Use Save to keep one.';
+  String get featAudioNoSaved =>
+      'Δεν υπάρχουν αποθηκευμένα έργα ακόμα. Χρησιμοποιήστε Αποθήκευση για να κρατήσετε ένα.';
 
   @override
   String featAudioSavedAt(Object when) {
-    return 'Saved $when';
+    return 'Αποθηκεύτηκε $when';
   }
 
   @override
   String featAudioOpened(String name, int count) {
-    return 'Opened \"$name\", $count clips';
+    return 'Ανοίχθηκε \"$name\", $count κομμάτια';
   }
 
   @override
   String featAudioCouldNotOpen(Object error) {
-    return 'Could not open: $error';
+    return 'Αδυναμία ανοίγματος: $error';
   }
 
   @override
   String featAudioStoppedAt(Object time) {
-    return 'Stopped at $time';
+    return 'Σταμάτησε στο $time';
   }
 
   @override
   String featAudioPlayingFrom(Object time) {
-    return 'Playing from $time';
+    return 'Αναπαραγωγή από $time';
   }
 
   @override
   String featAudioCouldNotPlay(Object error) {
-    return 'Could not play: $error';
+    return 'Αδυναμία αναπαραγωγής: $error';
   }
 
   @override
   String featAudioExported(Object length, Object peak, Object path) {
-    return 'Exported $length, peak $peak dBFS, to $path';
+    return 'Εξαγωγή $length, κορυφή $peak dBFS, στο $path';
   }
 
   @override
   String featAudioExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'Η εξαγωγή απέτυχε: $error';
   }
 
   @override
-  String get featAudioShortcuts => 'Keyboard shortcuts';
+  String get featAudioShortcuts => 'Συντομεύσεις πληκτρολογίου';
 
   @override
   String get featAudioShortcutsNote =>
-      'Shortcuts work when a text field is not focused. Arrow keys act on the selected clip.';
+      'Οι συντομεύσεις λειτουργούν όταν ένα πεδίο κειμένου δεν είναι ενεργό. Τα βελάκια επηρεάζουν το επιλεγμένο κομμάτι.';
 
   @override
   String featAudioTitle(Object name) {
@@ -5105,40 +5178,40 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get featAudioUndoTip => 'Undo (Ctrl+Z)';
+  String get featAudioUndoTip => 'Αναίρεση (Ctrl+Z)';
 
   @override
-  String get featAudioRedoTip => 'Redo (Ctrl+Shift+Z)';
+  String get featAudioRedoTip => 'Επανάληψη (Ctrl+Shift+Z)';
 
   @override
-  String get featAudioOpenSaved => 'Open saved project';
+  String get featAudioOpenSaved => 'Άνοιγμα αποθηκευμένου έργου';
 
   @override
-  String get featAudioShortcutsTip => 'Keyboard shortcuts (F1)';
+  String get featAudioShortcutsTip => 'Συντομεύσεις πληκτρολογίου (F1)';
 
   @override
   String get featAudioNoClips =>
-      'No clips yet. Add an audio file, a tone or a planetary tone.';
+      'Δεν υπάρχουν κομμάτια ακόμα. Προσθέστε ένα αρχείο ήχου, έναν τόνο ή einen πλανητικό τόνο.';
 
   @override
-  String get featAudioAddAudio => 'Add audio';
+  String get featAudioAddAudio => 'Προσθήκη ήχου';
 
   @override
-  String get featAudioFilePath => 'Audio file path';
+  String get featAudioFilePath => 'Διαδρομή αρχείου ήχου';
 
   @override
-  String get featAudioAdd => 'Add';
+  String get featAudioAdd => 'Προσθήκη';
 
   @override
-  String get featAudioBrowse => 'Browse…';
+  String get featAudioBrowse => 'Αναζήτηση…';
 
   @override
   String featAudioToneLabel(Object hz) {
-    return 'Tone $hz Hz';
+    return 'Τόνος $hz Hz';
   }
 
   @override
-  String get featAudioAddTone => 'Add tone';
+  String get featAudioAddTone => 'Προσθήκη τόνου';
 
   @override
   String featAudioToneMenu(
@@ -5147,174 +5220,175 @@ class AppLocalizationsEl extends AppLocalizations {
     Object octaves,
     Object basis,
   ) {
-    return '$name · $hz Hz · $octaves octaves above 1 / $basis';
+    return '$name · $hz Hz · $octaves οκτάβες πάνω από 1 / $basis';
   }
 
   @override
-  String get featAudioAddPlanetary => 'Add planetary tone';
+  String get featAudioAddPlanetary => 'Προσθήκη πλανητικού τόνου';
 
   @override
-  String get featAudioRecent => 'Recent renders';
+  String get featAudioRecent => 'Πρόσφατες αποδόσεις';
 
   @override
   String featAudioAddAsClip(Object path) {
-    return 'Add $path as a clip';
+    return 'Προσθήκη $path ως κομμάτι';
   }
 
   @override
-  String get featAudioPlayback => 'Playback';
+  String get featAudioPlayback => 'Αναπαραγωγή';
 
   @override
-  String get featAudioStopTip => 'Stop (Space)';
+  String get featAudioStopTip => 'Σταμάτημα (Space)';
 
   @override
-  String get featAudioPlayTip => 'Play (Space)';
+  String get featAudioPlayTip => 'Αναπαραγωγή (Space)';
 
   @override
   String featAudioPlayhead(Object time, Object total) {
-    return 'Playhead $time of $total';
+    return 'Κεφαλή αναπαραγωγής $time από $total';
   }
 
   @override
-  String get featAudioSplitBtn => 'Split at playhead (S)';
+  String get featAudioSplitBtn => 'Διαίρεση στην κεφαλή αναπαραγωγής (S)';
 
   @override
-  String get featAudioWorking => 'Working';
+  String get featAudioWorking => 'Εργασία';
 
   @override
   String get featAudioNoPlayback =>
-      'Playback is not available here; export the file to play it.';
+      'Η αναπαραγωγή δεν είναι διαθέσιμη εδώ; εξαγάγετε το αρχείο για να το αναπαραστήσετε.';
 
   @override
   String featAudioAt(Object time) {
-    return 'at $time';
+    return 'σε $time';
   }
 
   @override
-  String get featAudioOverlay => ' (overlay)';
+  String get featAudioOverlay => ' (επικάλυψη)';
 
   @override
-  String get featAudioMoveUp => 'Move up';
+  String get featAudioMoveUp => 'Πάνω';
 
   @override
-  String get featAudioMoveDown => 'Move down';
+  String get featAudioMoveDown => 'Κάτω';
 
   @override
-  String get featAudioDuplicate => 'Duplicate';
+  String get featAudioDuplicate => 'Αντίγραφο';
 
   @override
-  String get featAudioToneHz => 'Tone (Hz)';
+  String get featAudioToneHz => 'Τόνος (Hz)';
 
   @override
-  String get featAudioStartS => 'Start (s)';
+  String get featAudioStartS => 'Έναρξη (s)';
 
   @override
-  String get featAudioInS => 'In (s)';
+  String get featAudioInS => 'Είσοδος (s)';
 
   @override
-  String get featAudioEndS => 'End (s)';
+  String get featAudioEndS => 'Τέλος (s)';
 
   @override
-  String get featAudioOutS => 'Out (s)';
+  String get featAudioOutS => 'Έξοδος (s)';
 
   @override
-  String get featAudioOverlayAtS => 'Overlay at (s)';
+  String get featAudioOverlayAtS => 'Επικάλυψη σε (s)';
 
   @override
-  String get featAudioAppendHint => 'append';
+  String get featAudioAppendHint => 'συνένωση';
 
   @override
-  String get featAudioGainLabel => 'Gain';
+  String get featAudioGainLabel => 'Ένταση';
 
   @override
-  String get featAudioFadeIn => 'Fade in';
+  String get featAudioFadeIn => 'Εισοδική εξαείνωση';
 
   @override
-  String get featAudioFadeOut => 'Fade out';
+  String get featAudioFadeOut => 'Εξοδική εξαείνωση';
 
   @override
-  String get featAudioProject => 'Project';
+  String get featAudioProject => 'Έργο';
 
   @override
-  String get featAudioNormalize => 'Normalize to −1 dBFS';
+  String get featAudioNormalize => 'Κανονικοποίηση σε −1 dBFS';
 
   @override
-  String get featAudioMasterGain => 'Master gain';
+  String get featAudioMasterGain => 'Κυρία ένταση';
 
   @override
   String featAudioLength(Object length) {
-    return 'Length $length (limit 2 hours)';
+    return 'Μήκος $length (όριο 2 ώρες)';
   }
 
   @override
-  String get featAudioExport => 'Export';
+  String get featAudioExport => 'Εξαγωγή';
 
   @override
   String featAudioNeedsFfmpeg(Object format) {
-    return '$format (needs ffmpeg)';
+    return '$format (χρειάζεται ffmpeg)';
   }
 
   @override
   String featAudioExportSavedTo(Object path) {
-    return 'Saved to $path';
+    return 'Αποθηκεύτηκε σε $path';
   }
 
   @override
   String get featAudioNoPlayer =>
-      'No audio player found. Install pulseaudio-utils (paplay), pipewire (pw-play) or alsa-utils (aplay), or export the file to play it.';
+      'Δεν βρέθηκε αναπαραγαστής ήχου. Εγκαταστήστε pulseaudio-utils (paplay), pipewire (pw-play) ή alsa-utils (aplay), ή εξαγάγετε το αρχείο για αναπαραγωγή.';
 
   @override
   String get chartWheelNotesOnTooltip =>
-      'Wheel notes appear when you point at or tap the wheel — tap to hide them';
+      'Οι σημειώσεις του τροχού εμφανίζονται όταν δείχνετε ή πατάτε τον τροχό — πατήστε για να κρυφτούν';
 
   @override
   String get chartWheelNotesOffTooltip =>
-      'Wheel notes are hidden — tap to show them';
+      'Οι σημειώσεις του τροχού είναι κρυφές — πατήστε για να εμφανιστούν';
 
   @override
-  String get chartWheelNotes => 'Wheel notes';
+  String get chartWheelNotes => 'Σημειώσεις τροχού';
 
   @override
-  String get chartWheelNotesOff => 'Wheel notes off';
+  String get chartWheelNotesOff => 'Σημειώσεις τροχού απενεργοποιήθηκαν';
 
   @override
   String chartSettingsSourceReceivedTooltip(String source) {
-    return '$source active — tap to preview with My Defaults';
+    return '$source ενεργό — πατήστε για προεπισκόπηση με τα Προεπιλεγμένα Μου';
   }
 
   @override
   String chartSettingsSourceMineTooltip(String source) {
-    return 'Using My Defaults — tap to restore $source';
+    return 'Χρήση Προεπιλεγμένων Μου — πατήστε για επαναφορά $source';
   }
 
   @override
-  String get chartSettingsReceived => 'Received';
+  String get chartSettingsReceived => 'Λήφθηκε';
 
   @override
-  String get chartSettingsMyDefaults => 'My Defaults';
+  String get chartSettingsMyDefaults => 'Προεπιλεγμένα Μου';
 
   @override
-  String get chartSettingsReceivedDefaults => 'Received Defaults';
+  String get chartSettingsReceivedDefaults => 'Ληφθέντα Προεπιλεγμένα';
 
   @override
   String get chartTransitsHideTooltip =>
-      'Hide transits to view clean primary chart';
+      'Απόκρυψη διέξодων για καθαρή αρχική χάρτα';
 
   @override
-  String get chartTransitsShowTooltip => 'Show transits on natal chart';
+  String get chartTransitsShowTooltip =>
+      'Εμφάνιση διέξοδων στο γενεθλιακό χάρτη';
 
   @override
-  String get chartTransits => 'Transits';
+  String get chartTransits => 'Διέξοδοι';
 
   @override
   String chartQuickSettingsSemantic(String houses, String zodiac, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bodies',
-      one: '1 body',
+      other: '$count σώματα',
+      one: '1 σώμα',
     );
-    return 'Chart settings: $houses houses, $zodiac, $_temp0';
+    return 'Ρυθμίσεις χάρτη: $houses σπίτια, $zodiac, $_temp0';
   }
 
   @override
@@ -5322,30 +5396,30 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bodies',
-      one: '1 body',
+      other: '$count σώματα',
+      one: '1 σώμα',
     );
     return '$_temp0';
   }
 
   @override
   String toolObsStrongestWeakest(Object strongest, Object weakest) {
-    return 'Strongest: $strongest • Weakest: $weakest';
+    return 'Ισχυρότερο: $strongest • Ασθενέστερο: $weakest';
   }
 
   @override
   String toolObsSavTotal(Object total) {
-    return 'SAV Total: $total';
+    return 'Σύνολο SAV: $total';
   }
 
   @override
   String toolObsSarvaChancha(Object value) {
-    return 'Sarva Chancha (with Lagna): $value';
+    return 'Sarva Chancha (με Lagna): $value';
   }
 
   @override
   String toolObsActiveYogas(Object count) {
-    return 'Active Yogas detected: $count';
+    return 'Ανιχνεύθηκαν ενεργές Yogas: $count';
   }
 
   @override
@@ -5355,51 +5429,51 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String toolObsYearsShort(Object years) {
-    return '$years yrs';
+    return '$years ετη';
   }
 
   @override
   String toolObsActivePartnerMoon(Object active, Object partner) {
-    return 'Active Moon: $active° • Partner/Target Moon: $partner°';
+    return 'Ενεργή Σελήνη: $active° • Σελήνη Συντρόφου/Σκοπού: $partner°';
   }
 
   @override
-  String get toolObsWaterSide => 'water side';
+  String get toolObsWaterSide => 'υδερinė πλευρά';
 
   @override
-  String get toolObsFireSide => 'fire side';
+  String get toolObsFireSide => 'πυρινή πλευρά';
 
   @override
   String toolObsOutsideJunctionOrb(Object name) {
-    return '$name (outside junction orb)';
+    return '$name (εξω από το orb συνδύασμών)';
   }
 
   @override
   String toolObsPartnerMoonDeg(Object deg) {
-    return 'Partner Moon (°): $deg°';
+    return 'Σελήνη Συντρόφου (°): $deg°';
   }
 
   @override
-  String get toolObsMuhurtaGeneral => 'general_auspicious';
+  String get toolObsMuhurtaGeneral => 'γενικό ευπρόσδεκτο';
 
   @override
-  String get toolObsMuhurtaTravel => 'travel';
+  String get toolObsMuhurtaTravel => 'ταξίδι';
 
   @override
-  String get toolObsMuhurtaMarriage => 'marriage';
+  String get toolObsMuhurtaMarriage => 'γάμος';
 
   @override
-  String get toolObsMuhurtaBusiness => 'business';
+  String get toolObsMuhurtaBusiness => 'επιχείρηση';
 
   @override
   String get toolObsSixFoldShadbalaVirupas => 'Six-Fold Shadbala Virupas';
 
   @override
   String get toolObsComputeWithTheNativeLaminarOneCoreForExact6F =>
-      'Compute with the native Laminar One core for exact 6-fold planetary Virupas.';
+      'Υπολογισμός με τον εγγενή πυρήνα Laminar One για ακριβείς 6-πλάσιες πλανητικές Virupas.';
 
   @override
-  String get toolObsTotal => 'Total';
+  String get toolObsTotal => 'Σύνολο';
 
   @override
   String get toolObsSarvashtakavargaSav12RashiBindus =>
@@ -5407,7 +5481,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get toolObsAshtakavargaMatrixEvaluates7PlanetsAcross12S =>
-      'Ashtakavarga matrix evaluates 7 planets across 12 signs (337 Bindus).';
+      'Ο πίνακας Ashtakavarga αξιολογεί 7 πλανήτες σε 12 ζώδια (337 Bindus).';
 
   @override
   String get toolObsBhinnashtakavargaShodhanaPinda =>
@@ -5415,28 +5489,28 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get toolObsClassicalParashariNabhasaYogas =>
-      'Classical Parashari & Nabhasa Yogas';
+      'Κλασικά Parashari & Nabhasa Yogas';
 
   @override
   String get toolObsEvaluatesPanchaMahapurushaRajayogaDhanaKemad =>
-      'Evaluates Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa combinations natively.';
+      'Αξιολογεί συνδυασμούς Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa εγγενώς.';
 
   @override
   String get toolObsSpecialLagnasUpagrahasArudhaPadas =>
-      'Special Lagnas, Upagrahas & Arudha Padas';
+      'Ειδικά Lagnas, Upagrahas & Arudha Padas';
 
   @override
-  String get toolObsPoint => 'Point';
+  String get toolObsPoint => 'Σημείο';
 
   @override
-  String get toolObsSign => 'Sign';
+  String get toolObsSign => 'Ζώδιο';
 
   @override
-  String get toolObsDeg => 'Deg';
+  String get toolObsDeg => 'Μοίρες';
 
   @override
   String get toolObsEvaluatesHoraGhatiBhavaVarnadaInduLagnaGulik =>
-      'Evaluates Hora, Ghati, Bhava, Varnada, Indu Lagna, Gulika/Mandi and A1..A12 natively.';
+      'Αξιολογεί Hora, Ghati, Bhava, Varnada, Indu Lagna, Gulika/Mandi και A1..A12 εγγενώς.';
 
   @override
   String get toolObsKalachakraVimshottariDashaExplorer =>
@@ -5444,22 +5518,22 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get toolObsRashiBasedKalachakra5LevelVimshottariYogini =>
-      'Rashi-based Kalachakra & 5-level Vimshottari / Yogini';
+      'Kalachakra βάσει Rashi & 5-επίπεδο Vimshottari / Yogini';
 
   @override
-  String get toolObsDehaSign => 'Deha Sign';
+  String get toolObsDehaSign => 'Ζώδιο Deha';
 
   @override
-  String get toolObsJeevaSign => 'Jeeva Sign';
+  String get toolObsJeevaSign => 'Ζώδιο Jeeva';
 
   @override
-  String get toolObsYears => 'Years';
+  String get toolObsYears => 'Έτη';
 
   @override
-  String get toolObsStart => 'Start';
+  String get toolObsStart => 'Αρχή';
 
   @override
-  String get toolObsEnd => 'End';
+  String get toolObsEnd => 'Τέλος';
 
   @override
   String get toolObsJaiminiCharaKarakasKarakamshaCharaDasha =>
@@ -5471,150 +5545,151 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get toolObsComputes78CharaKarakasAkDkAlUlArudhasAndChar =>
-      'Computes 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, and Chara Dasha spans natively.';
+      'Υπολογίζει 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, και διαστήματα Chara Dasha εγγενώς.';
 
   @override
-  String get toolObsRole => 'Role';
+  String get toolObsRole => 'Ρόλος';
 
   @override
-  String get toolObsDegInSign => 'Deg in Sign';
+  String get toolObsDegInSign => 'Μοίρες στο Ζώδιο';
 
   @override
-  String get toolObsSthiraFixedKarakas => 'Sthira (fixed) karakas';
+  String get toolObsSthiraFixedKarakas => 'Sthira (σταθερά) karakas';
 
   @override
-  String get toolObsSignifies => 'Signifies';
+  String get toolObsSignifies => 'Σημαίνει';
 
   @override
-  String get toolObsNaisargikaNaturalKarakas => 'Naisargika (natural) karakas';
+  String get toolObsNaisargikaNaturalKarakas => 'Naisargika (φυσικά) karakas';
 
   @override
-  String get toolObsBhavaHouseKarakas => 'Bhava (house) karakas';
+  String get toolObsBhavaHouseKarakas => 'Bhava (σπίτι) karakas';
 
   @override
-  String get toolObsHouse => 'House';
+  String get toolObsHouse => 'Σπίτι';
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'Μικρομετρικά Ναξάτραντα & 36-Μονάδες Αστακούτα';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => 'Ενεργός Σειρηνιακή Σελήνη';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => 'Βαθμολογία Αστακούτα';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => 'Νάντι Δόσα (Ακυρωμένη)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => 'Νάντι Δόσα Παρουσία';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => 'Χωρίς Νάντι Δόσα';
 
   @override
   String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+      'Σύγκριση με Σελήνη Χάρτη Vault';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => 'Μονάδες';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => 'Μέγιστο';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => 'Σημείωση';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => 'Ημερήσιο Παντχάγκα & Μέλη';
 
   @override
   String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+      'Παραδοσιακό 5-Μέλος Σιδερικό Εφημερίδα';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => 'Βάρα / Κυρίαρχος';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+      'Σαρωτής Εκλογικού Μουχούρτα (7-Ημεροχρόνο Παράθυρο)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'Αρχή UTC';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => 'Βαθμολογία';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      'Αξιολογεί μέλη Παντχάγκα, Αμπίτζιτ/Ραχου Καλάμ & Ταράμπαλα καθαρά.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'Υποκυρίαρχοι KP 249 & Τατζίικα Βαρσφάλα';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'Σπόρος ΚΠ Πράσνα (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => 'Δημιουργία Χάρτη';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => 'Ηλιακή Επιστροφή (Τατζίικα)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => 'Κούσπ';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => 'Κυρίαρχος Αστέρα';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => 'Υποκυρίαρχος';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => 'Υπο-Υποκυρίαρχος';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => 'Συνολικό Μπάλα';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => 'Ισχύς';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => 'ΔΙΑΔΙΑΣΤΑΣΗ ΔΙΑΣΤΑΣΕΩΝ';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects =>
+      'ΔΙΑΣΤΑΣΕΩΝ ΕΞΩΤΕΡΙΚΟΥ ΚΥΚΛΟΥ ΜΕΤΑΒΑΣΕΩΝ';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => 'ΣΧΕΤΙΚΕΣ ΜΕΤΑΒΑΣΕΙΣ & ΚΥΚΛΟΙ';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects => 'ΕΝΕΡΓΕΣ ΔΙΑΣΤΑΣΕΣ & ΒΑΘΜΟΛΟΓΙΑ';
 
   @override
-  String get chartPanelAddTransits => '+ Transits';
+  String get chartPanelAddTransits => '+ Μεταβάσεις';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => 'Κάντε κλικ στην κάρτα ή σύνδεσμο';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return 'Καμιά στενή διασταςή εντός ορβ ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return 'Καθαρός γεωμετρικός ορίζοντας ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      'Σκραμπάρετε στα επισημασμένα σπείκα της χρονικής άξονας ή εξερευνήστε πλανητικούς κύκλους παρακάτω.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => 'Πλανητικοί Κύκλοι';
 
   @override
   String chartTransitingToNatal(
@@ -5623,141 +5698,144 @@ class AppLocalizationsEl extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return 'Μεταβαίνων $bodyA $aspect γενεθλιακό $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return 'ΧΡΟΝΙΚΗ ΑΚΤΙΝΙΑ ΔΙΑΔΙΑΣΤΑΣΗ • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return 'ΧΡΟΝΙΚΗ ΑΚΤΙΝΙΑ ΕΦΗΜΕΡΙΔΑ • $title';
   }
 
   @override
-  String get chartTimelineSaveMomentSemantic => 'Save this moment to the case';
+  String get chartTimelineSaveMomentSemantic =>
+      'Αποθήκευση αυτής της στιγμής στην περίπτωση';
 
   @override
-  String get chartTimelineOpenMomentSemantic => 'Open this moment in a new tab';
+  String get chartTimelineOpenMomentSemantic =>
+      'Άνοιγμα αυτής της στιγμής σε νέα καρτέλα';
 
   @override
   String chartTimelineMomentLabel(String moment) {
-    return 'Timeline $moment';
+    return 'Χρονοδιάγραμμα $moment';
   }
 
   @override
-  String get chartTimelineSaveMoment => '+ Save Moment';
+  String get chartTimelineSaveMoment => '+ Αποθήκευση Στιγμής';
 
   @override
-  String get chartTimelineAddTab => '+ Tab';
+  String get chartTimelineAddTab => '+ Καρτέλα';
 
   @override
-  String get chartTimelineExpand => 'Expand Timeline Scrubber';
+  String get chartTimelineExpand => 'Επέκταση Καρβού Χρονοδιαγράμματος';
 
   @override
-  String get chartTimelineCollapse => 'Collapse Timeline Scrubber';
+  String get chartTimelineCollapse => 'Σύμπτυξη Καρβού Χρονοδιαγράμματος';
 
   @override
   String chartTimelineHorizonChip(int years) {
-    return '±${years}Y Horizon';
+    return '±$yearsΧ Ορίζοντας';
   }
 
   @override
   String chartTimelineCycleMapChip(int years) {
-    return '${years}Y Cycle Map ▾';
+    return '$yearsΧ Χάρτης Κύκλου ▾';
   }
 
   @override
-  String get chartTimelineFullEphemeris => 'Full Ephemeris';
+  String get chartTimelineFullEphemeris => 'Πλήρης Εφημερίδα';
 
   @override
-  String get chartTimelineBiwheelTransits => 'Biwheel Transits';
+  String get chartTimelineBiwheelTransits => 'Διπλόχρονος Διακινητήριος';
 
   @override
-  String get chartTimelineDirectWheel => 'Direct Wheel';
+  String get chartTimelineDirectWheel => 'Απευθείας Τροχός';
 
   @override
-  String get chartHorizonDialogTitle => 'Transit Horizon Window';
+  String get chartHorizonDialogTitle => 'Παράθυρο Ορίζοντος Διακινητήριων';
 
   @override
   String get chartHorizonDialogBody =>
-      'Center the symmetric orbital track around today with your chosen half-width.';
+      'Κέντρο του συμμετρικού τροχιακού μονοπατιού γύρω από σήμερα με το επιλεγμένο μισό πλάτος.';
 
   @override
-  String get chartApply => 'Apply';
+  String get chartApply => 'Εφαρμογή';
 
   @override
-  String get chartCycleMapTitle => 'Orbital Cycle Map';
+  String get chartCycleMapTitle => 'Τροχιακός Χάρτης Κύκλου';
 
   @override
-  String get chartCycleMapAdjustTitle => 'Adjust Orbital Cycle Map';
+  String get chartCycleMapAdjustTitle => 'Ρύθμιση Τροχιακού Χάρτη Κύκλου';
 
   @override
   String get chartCycleMapBody =>
-      'Plots slow planetary orbital returns (Saturn ~29.5y, Chiron ~50y, Uranus ~84y) across a selectable astronomical window from this chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      'Σχεδιάζει αργές πλανητικές τροχιακές επιστροφές (Κρόνος ~29,5χ, Χείρων ~50χ, Ουρανός ~84χ) σε έναν επιλέξιμο αστρονομικό παράγονα από αυτό το χάρτη. Αυτό είναι αυστηρά γεωμετρικός χάρτης κύκλου — όχι εκτίμηση ζωής ή αντίστροφη μέτρηση. Μπορείτε να επιστρέψετε στο κεντρικό ±5Χ Ορίζοντα οποιαδήποτε στιγμή.';
 
   @override
-  String get chartCycleMapCustomYears => 'Custom Years (1 - 200)';
+  String get chartCycleMapCustomYears => 'Προσαρμοσμένα Χρόνια (1 - 200)';
 
   @override
-  String get chartCycleMapOpen => 'Open Cycle Map';
+  String get chartCycleMapOpen => 'Άνοιγμα Χάρτη Κύκλου';
 
   @override
   String get chartGlyphSemanticHint =>
-      'Double tap for its card. Swipe up or down to wind it one degree; more winding in the actions rotor.';
+      'Διπλό πατήμα για την κάρτα του. Σύρτε προς τα πάνω ή κάτω για να το περιστρέψετε ένα μοίρο; περισσότερη περιστροφή στον ροτήρα ενεργειών.';
 
   @override
-  String get chartActionWindForward10 => 'Wind forward 10 degrees';
+  String get chartActionWindForward10 => 'Περιστροφή προς τα εμπρός 10 μοίρες';
 
   @override
-  String get chartActionWindBack10 => 'Wind back 10 degrees';
+  String get chartActionWindBack10 => 'Περιστροφή προς τα πίσω 10 μοίρες';
 
   @override
-  String get chartActionWindNextSign => 'Wind into the next sign';
+  String get chartActionWindNextSign => 'Περιστροφή στο επόμενο ζώδιο';
 
   @override
-  String get chartActionWindPrevSign => 'Wind into the previous sign';
+  String get chartActionWindPrevSign => 'Περιστροφή στο προηγούμενο ζώδιο';
 
   @override
-  String get chartActionBackToNow => 'Back to now';
+  String get chartActionBackToNow => 'Επιστροφή τώρα';
 
   @override
-  String get chartActionReadChart => 'Read the whole chart';
+  String get chartActionReadChart => 'Διαβάστε ολόκληρο τον χάρτη';
 
   @override
   String chartHouseLower(String n) {
-    return 'house $n';
+    return 'σπίτι $n';
   }
 
   @override
-  String get chartRoleDialogTitle => 'Chart Role, Alerts & Contact';
+  String get chartRoleDialogTitle => 'Ρόλος Χάρτη, Ειδοποιήσεις & Επικοινωνία';
 
   @override
-  String get chartRoleSelf => 'Self (Investigator)';
+  String get chartRoleSelf => 'Εαυτός (Ερευνητής)';
 
   @override
-  String get chartRolePersonal => 'Personal';
+  String get chartRolePersonal => 'Ατομικό';
 
   @override
-  String get chartRoleClient => 'Client';
+  String get chartRoleClient => 'Πελάτης';
 
   @override
-  String get chartRoleEvent => 'Event';
+  String get chartRoleEvent => 'Εκδήλωση';
 
   @override
-  String get chartRoleClientAlerts => 'Opt-in to Client Check-In Alerts';
+  String get chartRoleClientAlerts => 'Εγγραφή σε Ειδοποιήσεις Ελέγχου Πελάτη';
 
   @override
-  String get chartRoleEnableAlerts => 'Enable Alerts for this Chart';
+  String get chartRoleEnableAlerts =>
+      'Ενεργοποίηση Ειδοποιήσεων για αυτό τον Χάρτη';
 
   @override
-  String get chartRoleContactInfo => 'Contact Info';
+  String get chartRoleContactInfo => 'Στοιχεία Επικοινωνίας';
 
   @override
   String chartRolePhone(String value) {
-    return 'Phone: $value';
+    return 'Τηλέφωνο: $value';
   }
 
   @override
@@ -5767,218 +5845,221 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String chartRoleAddress(String value) {
-    return 'Address: $value';
+    return 'Διεύθυνση: $value';
   }
 
   @override
-  String get chartRoleExportVcf => 'Export .vcf';
+  String get chartRoleExportVcf => 'Εξαγωγή .vcf';
 
   @override
-  String get shellAllLenses => 'All Lenses';
+  String get shellAllLenses => 'Όλες οι Λέντες';
 
   @override
-  String get shellCustomize => 'Customize';
+  String get shellCustomize => 'Προσαρμογή';
 
   @override
-  String get shellLensAstronomyOnly => 'Astronomy Only';
+  String get shellLensAstronomyOnly => 'Μόνο Αστρονομία';
 
   @override
-  String get shellLensHellenistic => 'Hellenistic + Astronomy';
+  String get shellLensHellenistic => 'Ελληνιστική + Αστρονομία';
 
   @override
-  String get shellLensVedic => 'Vedic + Astronomy';
+  String get shellLensVedic => 'Βεντική + Αστρονομία';
 
   @override
-  String get shellLensModern => 'Modern + Uranian';
+  String get shellLensModern => 'Σύγχρονη + Ουρανιανή';
 
   @override
-  String get shellAdjacentSystems => 'Adjacent Systems';
+  String get shellAdjacentSystems => 'Εγγενή Συστήματα';
 
   @override
   String shellLensCounts(String description, int articles, int notes) {
-    return '$description ($articles entries • $notes notes)';
+    return '$description ($articles καταχωρήσεις • $notes σημειώσεις)';
   }
 
   @override
   String get shellAdjacentSystemsNote =>
-      'Neighbouring systems such as Human Design and tarot are labelled separately from astrology and stay off until you switch them on from their article under Traditions in the Knowledgebase.';
+      'Τα γειτονικά συστήματα όπως το Human Design και το tarot είναι επισημαμένα ξεχωριστά από την αστρολογία και παραμένουν απενεργοποιημένα μέχρι να τα ενεργοποιήσετε από το άρθρό τους στην ενότητα Traditions της Γνωστικής Βάσης.';
 
   @override
-  String get shellWallpaperSheetTitle => 'Chart Wallpaper & Frosted Glass';
+  String get shellWallpaperSheetTitle => 'Ταιπωμάτισμα Χάρτη & Ψυχρό Γυαλί';
 
   @override
-  String get shellReset => 'Reset';
+  String get shellReset => 'Επαναφορά';
 
   @override
   String get shellWallpaperIntro =>
-      'Set a NASA sky backdrop or personal photo behind charts with optional iOS frosted-glass blur inside the chart wheel.';
+      'Ορίστε παρασκήνιο ουρανού NASA ή προσωπική φωτογραφία πίσω από τους χάρτες με προαιρετικό εφέ ψυχρού γυαλιού iOS μέσα στον τροχό του χάρτη.';
 
   @override
   String get shellWallpaperPresets => 'COSMIC & STUDIO PRESETS';
 
   @override
-  String get shellYourWallpapers => 'YOUR WALLPAPERS';
+  String get shellYourWallpapers => 'TA WALLPAPERS';
 
   @override
-  String get shellRemoveWallpaperTitle => 'Remove wallpaper';
+  String get shellRemoveWallpaperTitle => 'Αφαίρεση ταπετσαρίας';
 
   @override
   String shellRemoveWallpaperMessage(String name) {
-    return 'Remove \"$name\" from your wallpaper library?';
+    return 'Αφαίρεση του \"$name\" από τη βιβλιοθήκη ταπετσαρίας σας;';
   }
 
   @override
-  String get shellRemove => 'Remove';
+  String get shellRemove => 'Αφαίρεση';
 
   @override
-  String get shellAddWallpaper => 'Add wallpaper';
+  String get shellAddWallpaper => 'Προσθήκη ταπετσαρίας';
 
   @override
-  String get shellFrostedGlassHeader => 'Frosted Glass Wheel & Readability';
+  String get shellFrostedGlassHeader => 'Ψυχρό Γυαλί Τρόχου & Ανάγνωσις';
 
   @override
-  String get shellFrostedGlassBlur => 'Frosted Glass Wheel Blur';
+  String get shellFrostedGlassBlur => 'Ψυχρό Γυαλί Τρόχου Blur';
 
   @override
   String get shellFrostedGlassBlurSub =>
-      'Applies live Gaussian glass blur behind chart wheel geometry';
+      'Εφαρμόζει ζωντανό εφέ ψυχρού γυαλιού Gaussian πίσω από τη γεωμετρία του τροχού του χάρτη';
 
   @override
-  String get shellGlassBlurRadius => 'Glass Blur Radius';
+  String get shellGlassBlurRadius => 'Ακτίνα Blur Ψυχρού Γυαλιού';
 
   @override
-  String get shellWheelSurfaceTint => 'Wheel Surface Tint';
+  String get shellWheelSurfaceTint => 'Χρωματική Επιφάνειας Τρόχου';
 
   @override
-  String get shellWallpaperDimming => 'Wallpaper Dimming';
+  String get shellWallpaperDimming => 'Σκοтиниσμός Ταπετσαρίας';
 
   @override
-  String get shellGlyphSheetTitle => 'Planet Glyphs & Colors';
+  String get shellGlyphSheetTitle => 'Γλύφες Πλανητών & Χρώματα';
 
   @override
-  String get shellResetAll => 'Reset all';
+  String get shellResetAll => 'Επαναφορά όλων';
 
   @override
   String get shellGlyphIntro =>
-      'Keep the classic symbols, type any Unicode or emoji character, or import your own artwork (PNG, JPG, WebP, SVG). Colours, phases and sunrise/sunset stay live on the wheel; glyph hit targets never move.';
+      'Κρατήστε τα κλασικά σύμβολα, πληκτρολογήστε οποιονδήποτε χαρακτήρα Unicode ή emoji, ή εισαγάγετε δικό σας έργο (PNG, JPG, WebP, SVG). Τα χρώματα, οι φάσεις και ο ηλιοςδύση/ηλιοςάνατομή παραμένουν ζωντανά στον τροχο; τα στόχους πατήματος των γλυφών δεν κινούνται ποτέ.';
 
   @override
-  String get shellGlyphPackHeader => 'GLYPH PACK';
+  String get shellGlyphPackHeader => 'PACK ΓΛΥΦΩΝ';
 
   @override
-  String get shellGlyphClassic => 'Classic Symbols';
+  String get shellGlyphClassic => 'Κλασικά Σύμβολα';
 
   @override
-  String get shellGlyphClassicSub => 'Unicode planets, aspects and nodes';
+  String get shellGlyphClassicSub =>
+      'Πλανήτες, σχετικές σχέσεις και κόμβοι Unicode';
 
   @override
   String get shellGlyphEmojiPack => 'Emoji Pack';
 
   @override
   String get shellGlyphEmojiPackSub =>
-      '🦜 Mercury · 🔪 Mars · 🐲 Rahu · 🐍 Ketu';
+      '🦜 Ερμής · 🔪 Άρης · 🐲 Ραχού · 🐍 Κέτου';
 
   @override
-  String get shellGlyphEmojiPaired => 'Emoji + Glyphs';
+  String get shellGlyphEmojiPaired => 'Emoji + Γλύφες';
 
   @override
   String get shellGlyphEmojiPairedSub =>
-      'Classic symbols in their emoji\'s colour, emoji beside them';
+      'Κλασικά σύμβολα στο χρώμα του emoji τους, emoji δίπλα τους';
 
   @override
-  String get shellDynamicSunMoonHeader => 'DYNAMIC SUN & MOON';
+  String get shellDynamicSunMoonHeader => 'ΔΥΝΑΜΙΚΟΣ ΗΛΙΟΣ & ΣΕΛΗΝΗ';
 
   @override
-  String get shellDynamicSunMoon => 'Phase-aware Moon · horizon-aware Sun';
+  String get shellDynamicSunMoon =>
+      'Σελήνη συνειδητή φάσης · Ήλιος συνειδητής ορίζοντα';
 
   @override
   String get shellDynamicSunMoonSub =>
-      'Moon waxes and wanes from the true Sun–Moon angle. The Sun shows sunrise/sunset glyphs within ±6° of the horizon.';
+      'Η Σελήνη αυξάνεται και μειώνεται από την αληθινή γωνία Ήλιος–Σελήνη. Ο Ήλιος εμφανίζει γλύφες ηλιοςάντολμης/ηλιοςδύσης εντός ±6° από τον ορίζοντα.';
 
   @override
-  String get shellBodyGlyphsHeader => 'CELESTIAL BODY GLYPHS';
+  String get shellBodyGlyphsHeader => 'ΓΛΥΦΕΣ ΟΥΡΑΝΙΩΝ ΣΩΜΑΤΙΔΙΩΝ';
 
   @override
   String get shellIcons8Credit =>
-      'Sunrise and sunset glyphs © Icons8 (icons8.com), used under the Icons8 free licence with attribution in Open Source Licenses.';
+      'Γλύφες ηλιοςάντολμης και ηλιοςδύσης © Icons8 (icons8.com), χρησιμοποιούνται υπό την ελεύθερη άδεια Icons8 με αναφορά στην Open Source Licenses.';
 
   @override
   String shellGlyphSymbolValue(String symbol) {
-    return 'Symbol $symbol';
+    return 'Σύμβολο $symbol';
   }
 
   @override
-  String get shellGlyphCustomArtwork => 'Custom artwork';
+  String get shellGlyphCustomArtwork => 'Προσαρμοσμένο έργο τέχνης';
 
   @override
-  String get shellGlyphCustomColour => 'Custom colour';
+  String get shellGlyphCustomColour => 'Προσαρμοσμένο χρώμα';
 
   @override
-  String get shellGlyphClassicOne => 'Classic glyph';
+  String get shellGlyphClassicOne => 'Κλασικό σύμβολο';
 
   @override
-  String get shellGlyphEmojiOne => 'Emoji pack';
+  String get shellGlyphEmojiOne => 'Λίστα emoji';
 
   @override
-  String get shellGlyphPairedOne => 'Glyph + emoji';
+  String get shellGlyphPairedOne => 'Σύμβολο + emoji';
 
   @override
-  String get shellGlyphTypeSymbol => 'Type a symbol or emoji';
+  String get shellGlyphTypeSymbol => 'Γράψτε ένα σύμβολο ή emoji';
 
   @override
-  String get shellGlyphImport => 'Import PNG or SVG';
+  String get shellGlyphImport => 'Εισαγωγή PNG ή SVG';
 
   @override
-  String get shellGlyphResetBody => 'Reset this body';
+  String get shellGlyphResetBody => 'Επαναφορά αυτού του σώματος';
 
   @override
-  String get shellGlyphColourTitle => 'Glyph Colour';
+  String get shellGlyphColourTitle => 'Χρώμα Συμβόλου';
 
   @override
-  String get shellUseThemeColour => 'Use theme colour';
+  String get shellUseThemeColour => 'Χρήση χρώματος θέματος';
 
   @override
-  String get shellGlyphSymbolTitle => 'Glyph Symbol';
+  String get shellGlyphSymbolTitle => 'Σύμβολο Συμβόλου';
 
   @override
-  String get shellGlyphSymbolLabel => 'Unicode character, emoji or short text';
+  String get shellGlyphSymbolLabel =>
+      'Χαρακτήρας Unicode, emoji ή σύντομο κείμενο';
 
   @override
-  String get shellGlyphArtworkPathTitle => 'Glyph Artwork Path';
+  String get shellGlyphArtworkPathTitle => 'Μοιβή Έργου Τέχνης Συμβόλου';
 
   @override
   String get shellGlyphArtworkPathLabel =>
-      'Path to .png / .jpg / .webp / .svg artwork';
+      'Μοιβή έργου τέχνης .png / .jpg / .webp / .svg';
 
   @override
-  String get shellUseArtwork => 'Use Artwork';
+  String get shellUseArtwork => 'Χρήση Έργου Τέχνης';
 
   @override
-  String get shellWallpaperPathTitle => 'Custom Wallpaper Image Path';
+  String get shellWallpaperPathTitle => 'Μοιβή Προσαρμοσμένης Εικόνας Τοίχου';
 
   @override
-  String get shellWallpaperPathLabel => 'Path to .jpg / .png / .webp image';
+  String get shellWallpaperPathLabel => 'Μοιβή εικόνας .jpg / .png / .webp';
 
   @override
-  String get shellUsePhoto => 'Use Photo';
+  String get shellUsePhoto => 'Χρήση Φωτογραφίας';
 
   @override
-  String get shellMoveToRecoveryBin => 'Move to Recovery Bin';
+  String get shellMoveToRecoveryBin => 'Μετακίνηση στο Κιβώτιο Ανάκτησης';
 
   @override
-  String get chartFallbackChart => 'Chart';
+  String get chartFallbackChart => 'Χάρτης';
 
   @override
-  String get chartFallbackNatal => 'Natal Chart';
+  String get chartFallbackNatal => 'Γενεθλιακό Χάρτη';
 
   @override
-  String get chartFallbackInner => 'Inner';
+  String get chartFallbackInner => 'Εσωτερικό';
 
   @override
-  String get featAstDownloading => 'Downloading';
+  String get featAstDownloading => 'Λήψη';
 
   @override
-  String get featAstVerifying => 'Verifying and installing';
+  String get featAstVerifying => 'Επαλήθευση και εγκατάσταση';
 
   @override
   String featAstCompiled(Object date) {
@@ -5986,94 +6067,94 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get featAstTitle => 'Every Known Asteroid';
+  String get featAstTitle => 'Κάθε Γνωστό Αστεροειδή';
 
   @override
   String featAstInstalled(Object count, Object built) {
-    return '$count minor planets from the Minor Planet Center$built. Search any of them in a chart\'s Asteroids tab and pin it to the wheel.';
+    return '$count μικρά πλανήτη από το Κέντρο Μικρών Πλανητών$built. Αναζήτηση οποιουδήποτε από αυτά σε χάρτη στην καρτέλα Αστεροειδή και προσθήκη στο τροχό.';
   }
 
   @override
   String featAstAbout(Object mb) {
-    return 'About 1.6 million minor planets from the Minor Planet Center: TNOs, centaurs, near-Earth objects, every named asteroid. Positions are integrated under the planets\' gravity, within about an arcsecond of JPL for 1950–2050. $mb MB download.';
+    return 'Περίπου 1,6 εκατομμύρια μικρά πλανήτη από το Κέντρο Μικρών Πλανητών: TNOs, κένταυροι, αντικείμενα κοντά στη Γη, κάθε ονόμαστες αστεροειδείς. Οι θέσεις ενσωματώνονται υπό την έλξη των πλανητών, μέσα σε περίπου ένα αρχosecond από το JPL για 1950–2050. $mb MB λήψη.';
   }
 
   @override
   String featAstPhaseLabel(Object phase) {
-    return '$phase asteroid catalogue';
+    return '$phase κατάλογο αστεροειδών';
   }
 
   @override
   String featPercent(int n) {
-    return '$n percent';
+    return '$n ποσοστό';
   }
 
   @override
   String featAstDownload(Object mb) {
-    return 'Download ($mb MB)';
+    return 'Λήψη ($mb MB)';
   }
 
   @override
-  String get featAstRemove => 'Remove download';
+  String get featAstRemove => 'Αφαίρεση λήψης';
 
   @override
-  String get chartTechniquesShort => 'Techniques';
+  String get chartTechniquesShort => 'Τεχνικές';
 
   @override
-  String get chartClientBadge => 'CLIENT';
+  String get chartClientBadge => 'ΠΕΛΑΤΗΣ';
 
   @override
-  String get chartDashaExplorer => 'Explorer';
+  String get chartDashaExplorer => 'Εξερευνητής';
 
   @override
-  String get toolObsLotOfFortune => 'Lot of Fortune';
+  String get toolObsLotOfFortune => 'Κλήρος της Τύχης';
 
   @override
-  String get toolObsLotOfSpirit => 'Lot of Spirit';
+  String get toolObsLotOfSpirit => 'Κλήρος του Πνεύματος';
 
   @override
-  String get toolObsLotOfEros => 'Lot of Eros';
+  String get toolObsLotOfEros => 'Κλήρος του Έρωτα';
 
   @override
-  String get toolObsLotOfNecessity => 'Lot of Necessity';
+  String get toolObsLotOfNecessity => 'Κλήρος της Ανάγκης';
 
   @override
-  String get toolObsLotOfCourage => 'Lot of Courage';
+  String get toolObsLotOfCourage => 'Κλήρος του Θάρσους';
 
   @override
-  String get toolObsLotOfVictory => 'Lot of Victory';
+  String get toolObsLotOfVictory => 'Κλήρος της Νίκης';
 
   @override
-  String get toolObsLotOfNemesis => 'Lot of Nemesis';
+  String get toolObsLotOfNemesis => 'Κλήρος της Νέμεσης';
 
   @override
   String toolObsDisqualifications(Object count) {
-    return 'Disqualifications & Transfers ($count)';
+    return 'Απορρίψεις & Μεταφορές ($count)';
   }
 
   @override
   String toolObsSub(Object name) {
-    return 'Sub: $name';
+    return 'Υποκυρίαρχος: $name';
   }
 
   @override
   String toolObsHouses(Object hsys) {
-    return '$hsys houses';
+    return '$hsys σπίτια';
   }
 
   @override
   String toolObsBestElection(Object category) {
-    return 'Best election ($category)';
+    return 'Καλύτερη επιλογή ($category)';
   }
 
   @override
   String toolObsAlertNote(Object lead) {
-    return 'Auto-saved from Electional Lab with $lead lead time.';
+    return 'Αποθηκεύτηκε αυτόματα από το Electional Lab με $lead προειδοποίηση.';
   }
 
   @override
   String toolObsAlertSaved(Object lead) {
-    return 'Election alert saved ($lead lead).';
+    return 'Η ειδοποίηση επιλογής αποθηκεύθηκε ($lead προειδοποίηση).';
   }
 
   @override
@@ -6081,17 +6162,17 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count candidate(s)',
+      other: '$count υποψήφιο(α)',
     );
-    return '$charts charts scanned • $_temp0';
+    return '$charts χαρτιά σαρώθηκαν • $_temp0';
   }
 
   @override
-  String get toolObsPolarRegime => 'Polar regime — hours undefined';
+  String get toolObsPolarRegime => 'Πολικό régime — ώρες μη ορισμένες';
 
   @override
   String toolObsDayRulerSunrise(Object ruler) {
-    return 'Day ruler: $ruler • sunrise-anchored';
+    return 'Κυρίαρχος ημέρας: $ruler • στηρίζεται στην ανατολή';
   }
 
   @override
@@ -6101,1012 +6182,1025 @@ class AppLocalizationsEl extends AppLocalizations {
     Object eighth,
     Object twelfth,
   ) {
-    return 'Severity: $severity • 6th lord $sixth • 8th lord $eighth • 12th lord $twelfth';
+    return 'Βαρύτητα: $severity • 6ος κυρίαρχος $sixth • 8ος κυρίαρχος $eighth • 12ος κυρίαρχος $twelfth';
   }
 
   @override
   String toolObsAlertsSaved(Object count) {
-    return '$count saved • lead time configurable per alert';
+    return '$count αποθηκεύθηκαν • ο χρόνος προειδοποίησης ρυθμίζεται ανά ειδοποίηση';
   }
 
   @override
   String toolObsLeadMinutes(Object minutes) {
-    return 'lead ${minutes}m';
+    return 'προειδοποίηση $minutesλεπ';
   }
 
   @override
   String get toolObsDecennialsSubtitle =>
-      'Valens\' 129-month periods, the Persian annual orb lord, and diurnal-arc sectors';
+      'Περίοδοι 129 μήνων του Βαλένς, ο Περσικός ετήσιος κυρίαρχος ορβίτιδας, και τομές ημερινού τόξου';
 
   @override
   String toolObsBirthHour(Object hour) {
-    return 'Birth hour: $hour';
+    return 'Ώρα γενναίου: $hour';
   }
 
   @override
-  String get toolObsSubLordHyphen => 'Sub-lord';
+  String get toolObsSubLordHyphen => 'Υποκυρίαρχος';
 
   @override
-  String get toolObsUnifiedEpochBrief => 'Unified Epoch Brief';
+  String get toolObsUnifiedEpochBrief => 'Ενιαία Εποχή Σύνοψη';
 
   @override
   String get toolObsSiderealPanchangaCrossSystemAnchors =>
-      'Sidereal Panchanga + Cross-System Anchors';
+      'Σιδηρικό Panchanga + Αναφορές Διασυστημάτων';
 
   @override
-  String get toolObsTithiPhase => 'Tithi / Phase';
+  String get toolObsTithiPhase => 'Tithi / Φάση';
 
   @override
-  String get toolObsJanmaActiveNakshatra => 'Janma / Active Nakshatra';
+  String get toolObsJanmaActiveNakshatra => 'Janma / Ενεργό Nakshatra';
 
   @override
-  String get toolObsVaraHoraLord => 'Vara / Hora Lord';
+  String get toolObsVaraHoraLord => 'Vara / Κυρίαρχος Hora';
 
   @override
-  String get toolObsMainGraphicalChart => 'Main Graphical Chart';
+  String get toolObsMainGraphicalChart => 'Κύριος Γραφικός Χάρτης';
 
   @override
-  String get toolObsDashaTimeline => 'Dasha Timeline';
+  String get toolObsDashaTimeline => 'Χρονοδιάγραμμα Dasha';
 
   @override
-  String get toolObsZodiacalReleasing => 'Zodiacal Releasing';
+  String get toolObsZodiacalReleasing => 'Ζωδιακή Αποδέσμευση';
 
   @override
   String get toolObsLiveChartWheelVedicSquareOverlays =>
-      'Live Chart Wheel & Vedic Square Overlays';
+      'Ζωντανός Τροχός Χάρτη & Επικάλυψη Βεδικής Τετραγωνικής';
 
   @override
   String get toolObsPersistedCleanlyInsideDefaultChartSettings =>
-      'Persisted cleanly inside Default Chart Settings';
+      'Αποθηκεύθηκε καθαρά στις Προεπιλογές Ρυθμίσεων Χαρτών';
 
   @override
   String get toolObsAntisciaMirrorChords180 =>
-      'Antiscia Mirror Chords (180° − λ)';
+      'Αντίσκια Καθρεπτικά Ακορντ (180° − λ)';
 
   @override
   String get toolObsContraAntisciaReflections360 =>
-      'Contra-Antiscia Reflections (360° − λ)';
+      'Αντι-Αντίσκια Κατακερματισμοί (360° − λ)';
 
   @override
   String get toolObsEgyptianBoundsTermsTickRing =>
-      'Egyptian Bounds / Terms Tick Ring';
+      'Αιγυπτία Όρια / Όροι Δακτυλίου Τικ';
 
   @override
   String get toolObsSpecialLagnasUpagrahaMarkers =>
-      'Special Lagnas & Upagraha Markers';
+      'Ειδικά Lagnas & Σήματα Upagraha';
 
   @override
   String get toolObsJaiminiArudhaPadasAlUl => 'Jaimini Arudha Padas (AL / UL)';
 
   @override
   String get toolObsMasterAlmutenHighlightRing =>
-      'Master / Almuten Highlight Ring';
+      'Δακτύλιο Επισήμανσης Κυρίου / Almuten';
 
   @override
   String get toolObsEssentialDignitiesBoundsSect =>
-      'Essential Dignities, Bounds & Sect';
+      'Θεμελιώδεις Αξιώσεις, Όρια & Σέκτα';
 
   @override
-  String get toolObsPlanet => 'Planet';
+  String get toolObsPlanet => 'Πλανήτης';
 
   @override
-  String get toolObsPeregrine => 'Peregrine';
+  String get toolObsPeregrine => 'Περεγκρίνος';
 
   @override
-  String get toolObsBoundsConvention => 'Bounds Convention';
+  String get toolObsBoundsConvention => 'Συνέπεια Ορίων';
 
   @override
   String get toolObsMasterOfTheNativityOikodespotesAlmutenFiguri =>
-      'Master of the Nativity (Oikodespotes / Almuten Figuris / Kurios)';
+      'Κύριος της Γενεθλίας (Oikodespotes / Almuten Figuris / Kurios)';
 
   @override
   String get toolObsModernOuterCoRulersOptedInUranusNeptunePluto =>
-      'Modern outer co-rulers opted in (Uranus/Neptune/Pluto) — Sun is never Master';
+      'Σύγχρονοι εξωτερικοί συνκυρίαρχοι ενεργοποιήθηκαν (Ουρανός/Ποσειδώνας/Πλούτωνας) — Ο Ήλιος δεν είναι ποτέ Κύριος';
 
   @override
   String get toolObsClassicalStewardSelectionSunIsNeverMasterOfT =>
-      'Classical steward selection — Sun is never Master of the Nativity';
+      'Επιλογή κλασικού οικονόμου — Ο Ήλιος δεν είναι ποτέ Κύριος της Γενεθλιακής';
 
   @override
-  String get toolObsPorphyryAntiochus => 'Porphyry / Antiochus';
+  String get toolObsPorphyryAntiochus => 'Πορφύριος / Αντίοχος';
 
   @override
-  String get toolObsValensBound => 'Valens Bound';
+  String get toolObsValensBound => 'Όρια Βάλεντς';
 
   @override
   String get toolObsStrict5PlanetRuleExcludeSunMoon =>
-      'Strict 5-Planet Rule (Exclude Sun & Moon)';
+      'Ακριβής Κανόνας των 5 Πλανητών (Εξαίρεση Ηλίου & Σελήνης)';
 
   @override
-  String get toolObsAllowModernOuters => 'Allow Modern Outers (♅ ♆ ♇)';
+  String get toolObsAllowModernOuters =>
+      'Επιτρέψτε Σύγχρονες Εξωτερικές (♅ ♆ ♇)';
 
   @override
   String get toolObsModernOuterCoRulersEnabledUranusNeptunePluto =>
-      'Modern outer co-rulers enabled (Uranus/Neptune/Pluto)';
+      'Ενεργοποιημένοι σύγχρονοι εξωτερικοί συνκυρίακοι (Ουρανός/Ποσειδώνας/Πλούτωνας)';
 
   @override
-  String get toolObsMasterOfTheNativity => 'Master of the Nativity';
+  String get toolObsMasterOfTheNativity => 'Κύριος της Γενεθλιακής';
 
   @override
-  String get toolObsPredominatorEpikratetor => 'Predominator (Epikratetor)';
+  String get toolObsPredominatorEpikratetor => 'Πρεδόμινάτορας (Επικρατέτωρ)';
 
   @override
-  String get toolObsOikodespotesBound => 'Oikodespotes / Bound';
+  String get toolObsOikodespotesBound => 'Οικοδεσπότης / Όριο';
 
   @override
-  String get toolObsFirmicusIv19Dominus => 'Firmicus IV.19 Dominus';
+  String get toolObsFirmicusIv19Dominus => 'Φίρμικος ΙV.19 Δόμινους';
 
   @override
-  String get toolObsKuriosCaptain => 'Kurios (Captain)';
+  String get toolObsKuriosCaptain => 'Κύριος (Καπετάνιος)';
 
   @override
-  String get toolObsAlmutenFigurisWinner => 'Almuten Figuris Winner';
+  String get toolObsAlmutenFigurisWinner => 'Νικητής Αλμούuten Φιγούρις';
 
   @override
   String get toolObsAntiscia180ContraAntiscia360 =>
-      'Antiscia (180° − λ) & Contra-Antiscia (360° − λ)';
+      'Αντίσκια (180° − λ) & Αντίστροφα Αντίσκια (360° − λ)';
 
   @override
   String get toolObsSolsticeAxisMirrorsDeclinationalParallels =>
-      'Solstice axis mirrors & declinational parallels';
+      'Αντίστροφα του άξονα της ηλιοστασίου & δεκλινazionali παράλληλοι';
 
   @override
   String get toolObsComputesAntisciaMirrorsContraAntisciaCloseOr =>
-      'Computes Antiscia mirrors, Contra-Antiscia & close orb contacts natively.';
+      'Υπολογίζει αντίστροφα αντίσκια, αντίστροφα αντίσκια & επαφές σε στενή ορμή εγγενώς.';
 
   @override
-  String get toolObsBody => 'Body';
+  String get toolObsBody => 'Σώμα';
 
   @override
-  String get toolObsLongitude => 'Longitude';
+  String get toolObsLongitude => 'Μήκος';
 
   @override
-  String get toolObsAntiscion => 'Antiscion';
+  String get toolObsAntiscion => 'Αντίσκιο';
 
   @override
-  String get toolObsContraAntiscion => 'Contra-Antiscion';
+  String get toolObsContraAntiscion => 'Αντίστροφο Αντίσκιο';
 
   @override
-  String get toolObsBodyA => 'Body A';
+  String get toolObsBodyA => 'Σώμα Α';
 
   @override
-  String get toolObsKind => 'Kind';
+  String get toolObsKind => 'Είδος';
 
   @override
-  String get toolObsBodyB => 'Body B';
+  String get toolObsBodyB => 'Σώμα Β';
 
   @override
-  String get toolObsOrb => 'Orb';
+  String get toolObsOrb => 'Ορμή';
 
   @override
   String get toolObsZodiacalReleasingHellenisticTimeLords =>
-      'Zodiacal Releasing (Hellenistic Time-Lords)';
+      'Ζωδιακή Αποδέσμευση (Ελληνιστικοί Χρόνιοι Κύριοι)';
 
   @override
   String get toolObsOpensHellenisticL1L8ZodiacalReleasingWithLoo =>
-      'Opens Hellenistic L1–L8 Zodiacal Releasing with Loosing of the Bond detection.';
+      'Ανοίγει Ελληνιστική L1–L8 Ζωδιακή Αποδέσμευση με ανίχνευση Αποδέσμευσης του Δεσμού.';
 
   @override
-  String get toolObsLoosingOfBond => 'Loosing of Bond';
+  String get toolObsLoosingOfBond => 'Αποδέσμευση Δεσμού';
 
   @override
   String get toolObsAnnualProfectionsPersianFirdaria =>
-      'Annual Profections & Persian Firdaria';
+      'Ετήσiais Προφεκσίες & Περσικές Φιρδαρίες';
 
   @override
-  String get toolObsProfectedHouseSign => 'Profected House / Sign';
+  String get toolObsProfectedHouseSign => 'Προφεκτευμένο Σπίτι / Ζωδιακό Σήμο';
 
   @override
-  String get toolObsLordOfTheYear => 'Lord of the Year';
+  String get toolObsLordOfTheYear => 'Κύριος του Χρόνου';
 
   @override
-  String get toolObsActiveFirdariaMajor => 'Active Firdaria Major';
+  String get toolObsActiveFirdariaMajor => 'Ενεργή Κύρια Φιρδαρία';
 
   @override
-  String get toolObsMajor => 'Major';
+  String get toolObsMajor => 'Κύρια';
 
   @override
-  String get toolObsStartAge => 'Start Age';
+  String get toolObsStartAge => 'Αρχική Ηλικία';
 
   @override
-  String get toolObsEndAge => 'End Age';
+  String get toolObsEndAge => 'Τελική Ηλικία';
 
   @override
   String get toolObsPrimaryDirectionsDistributionsThroughBounds =>
-      'Primary Directions & Distributions Through Bounds';
+      'Πρωτεύουσες Κατευθύνσεις & Διανομές Μέσω Ορίων';
 
   @override
-  String get toolObsSignificator => 'Significator';
+  String get toolObsSignificator => 'Σηματοδότης';
 
   @override
-  String get toolObsAspect => 'Aspect';
+  String get toolObsAspect => 'Άスペκτο';
 
   @override
-  String get toolObsPromissor => 'Promissor';
+  String get toolObsPromissor => 'Προμηθευτής';
 
   @override
-  String get toolObsArc => 'Arc';
+  String get toolObsArc => 'Κύκλος';
 
   @override
-  String get toolObsAge => 'Age';
+  String get toolObsAge => 'Ηλικία';
 
   @override
   String get toolObsObliqueAscensionDescensionPrimaryDirectionsP =>
-      'Oblique ascension / descension Primary Directions (Ptolemy, Naibod, Placidus).';
+      'Ομαλή ανάβαση / κατάβαση Πρωτεύουσες Κατευθύνσεις (Πτολεμαίος, Νάιβοντ, Πλακίδιος).';
 
   @override
-  String get toolObsBoundLord => 'Bound Lord';
+  String get toolObsBoundLord => 'Κύριος Ορίων';
 
   @override
-  String get toolObsAges => 'Ages';
+  String get toolObsAges => 'Εποχές';
 
   @override
   String get toolObsAddeyHarmonicsLocalSpaceAzimuths90Dial =>
-      'Addey Harmonics, Local Space Azimuths & 90° Dial';
+      'Αρμονίες Addey, Αζιμούθια Τοπικού Χώρου & Διάδρομος 90°';
 
   @override
-  String get toolObsHarmonic => 'Harmonic';
+  String get toolObsHarmonic => 'Αρμονία';
 
   @override
-  String get toolObsStrengthSN => 'Strength S(n)';
+  String get toolObsStrengthSN => 'Ισχύς S(n)';
 
   @override
-  String get toolObsAzimuth => 'Azimuth';
+  String get toolObsAzimuth => 'Αζιμούθιο';
 
   @override
-  String get toolObsAltitude => 'Altitude';
+  String get toolObsAltitude => 'Ύψος';
 
   @override
-  String get toolObsCardinalBearing => 'Cardinal Bearing';
+  String get toolObsCardinalBearing => 'Καρδινάλια Σημεία';
 
   @override
-  String get toolObsEntry => 'Entry';
+  String get toolObsEntry => 'Είσοδος';
 
   @override
-  String get toolObs90Dial => '90° Dial';
+  String get toolObs90Dial => 'Διάδρομος 90°';
 
   @override
-  String get toolObsModulusAxis => 'Modulus / Axis';
+  String get toolObsModulusAxis => 'Μοντύλος / Άξονας';
 
   @override
   String get toolObsComputesH1H12HarmonicResonanceTopocentricHor =>
-      'Computes H1–H12 harmonic resonance, topocentric horizon azimuths & Uranian 90° dial midpoints natively.';
+      'Υπολογίζει αρμονική αντάντηση H1–H12, τοποκεντρικά αζιμούθια ορίζοντος & μέσα διαδρόμου 90° Ουρανίου.';
 
   @override
   String get toolObsUnavailableForThisChartMoment =>
-      'Unavailable for this chart moment.';
+      'Δεν είναι διαθέσιμο για αυτόν τον στιγμιότυπο χάρτη.';
 
   @override
-  String get toolObsEpochUtc => 'Epoch (UTC)';
+  String get toolObsEpochUtc => 'Εποχή (UTC)';
 
   @override
-  String get toolObsDignity => 'Dignity';
+  String get toolObsDignity => 'Αξιοπρέπεια';
 
   @override
   String get toolObsNoReturnFoundInTheSearchWindow =>
-      'No return found in the search window.';
+      'Δεν βρέθηκε επιστροφή στο παράθυρο αναζήτησης.';
 
   @override
   String get toolObsExplicitReturnInstantNotApproximate =>
-      'Explicit return instant (not approximate)';
+      'Εξακριβωμένη στιγμή επιστροφής (όχι προσέγγιση)';
 
   @override
-  String get toolObsReturnUtc => 'Return UTC';
+  String get toolObsReturnUtc => 'UTC Επιστροφής';
 
   @override
-  String get toolObsNatalTarget => 'Natal Target';
+  String get toolObsNatalTarget => 'Γενεθλιακό Στόχος';
 
   @override
   String get toolObsSecondaryProgressionDayForAYear =>
-      'Secondary Progression (day-for-a-year)';
+      'Δευτερογενής Πρόοδος (μέρα-για-έτος)';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneYearOfLife =>
-      'One ephemeris day after birth maps to one year of life';
+      'Μια ημέρα εφημερίδας μετά τη γέννηση αντιστοιχεί σε ένα έτος ζωής';
 
   @override
   String get toolObsTertiaryProgressionDayForAMonth =>
-      'Tertiary Progression (day-for-a-month)';
+      'Τριτογενής Πρόοδος (μέρα-για-μήνα)';
 
   @override
   String get toolObsOneEphemerisDayAfterBirthMapsToOneSiderealMo =>
-      'One ephemeris day after birth maps to one sidereal month of life';
+      'Μια ημέρα εφημερίδας μετά τη γέννηση αντιστοιχεί σε ένα σιδηρικό μήνα ζωής';
 
   @override
   String get toolObsMinorProgressionMonthForAYear =>
-      'Minor Progression (month-for-a-year)';
+      'Μικρή Πρόοδος (μήνας-για-έτος)';
 
   @override
   String get toolObsOneSiderealMonthAfterBirthMapsToOneYearOfLif =>
-      'One sidereal month after birth maps to one year of life';
+      'Ένας σιδηρικός μήνας μετά τη γέννηση αντιστοιχεί σε ένα έτος ζωής';
 
   @override
-  String get toolObsSolarArcDirections => 'Solar Arc Directions';
+  String get toolObsSolarArcDirections => 'Ηλιακές Κατεύθυνσεις';
 
   @override
   String get toolObsArcOfTheProgressedSunAppliedToEveryBody =>
-      'Arc of the progressed Sun applied to every body';
+      'Αρχή της προελθούσης Ηλίου εφαρμοσμένη σε κάθε σώμα';
 
   @override
-  String get toolObsSolarReturn => 'Solar Return';
+  String get toolObsSolarReturn => 'Ηλιακή Επιστροφή';
 
   @override
-  String get toolObsLunarReturn => 'Lunar Return';
+  String get toolObsLunarReturn => 'Σελήνια Επιστροφή';
 
   @override
   String get toolObsElectionalSearchFitnessRankedWindows =>
-      'Electional Search — Fitness-Ranked Windows';
+      'Επιλογική Αναζήτηση — Παράθυρα κατά Βαθμολόγηση Ικανότητας';
 
   @override
   String get toolObsNoWindowClearedThe55100ThresholdShowingBestA =>
-      'No window cleared the 55/100 threshold — showing best available instead';
+      'Καθόλου παράθυρο δεν ξεπέρασε το όριο 55/100 — εμφανίζεται το καλύτερο διαθέσιμο';
 
   @override
   String get toolObsNoCandidateScoredAboveTheThresholdWidenTheDa =>
-      'No candidate scored above the threshold. Widen the date range, lower the score threshold, or relax the void-of-course veto in the CLI.';
+      'Καθόλου υποψήφιος δεν πέρασε το όριο. Επεκτείνε το εύρος ημερομηνιών, μείωσε το όριο βαθμολόγησης ή χαλάρα το veto void-of-course στη CLI.';
 
   @override
-  String get toolObsGrade => 'Grade';
+  String get toolObsGrade => 'Βαθμός';
 
   @override
-  String get toolObsDayRuler => 'Day Ruler';
+  String get toolObsDayRuler => 'Κύριος Ημέρας';
 
   @override
-  String get toolObsHourRuler => 'Hour Ruler';
+  String get toolObsHourRuler => 'Κύριος Ώρας';
 
   @override
-  String get toolObsMoon => 'Moon';
+  String get toolObsMoon => 'Σελήνη';
 
   @override
-  String get toolObsPhase => 'Phase';
+  String get toolObsPhase => 'Φάση';
 
   @override
-  String get toolObsAlert2hBeforeBest => 'Alert 2h before best';
+  String get toolObsAlert2hBeforeBest => 'Ειδοποίηση 2 ώρες πριν το καλύτερο';
 
   @override
-  String get toolObsAlert1hBefore => 'Alert 1h before';
+  String get toolObsAlert1hBefore => 'Ειδοποίηση 1 ώρα πριν';
 
   @override
-  String get toolObsAlert1DayBefore => 'Alert 1 day before';
+  String get toolObsAlert1DayBefore => 'Ειδοποίηση 1 ημέρα πριν';
 
   @override
-  String get toolObsUnequalPlanetaryHours => 'Unequal Planetary Hours';
+  String get toolObsUnequalPlanetaryHours => 'Ανίσα Πλανητικά Ώρες';
 
   @override
   String get toolObsPlanetaryHoursAreUndefinedAtThisLatitudeDate =>
-      'Planetary hours are undefined at this latitude/date (Sun does not rise or set).';
+      'Τα πλανητικά ώρα δεν είναι ορισμένα σε αυτό το ακρόαση/ημερομηνία (Ο Ήλιος δεν ανατέλει ή δύνει).';
 
   @override
-  String get toolObsDayNight => 'Day/Night';
+  String get toolObsDayNight => 'Ημέρα/Νύχτα';
 
   @override
-  String get toolObsRuler => 'Ruler';
+  String get toolObsRuler => 'Κυρίαρχος';
 
   @override
-  String get toolObsStartUtc => 'Start UTC';
+  String get toolObsStartUtc => 'Αρχή UTC';
 
   @override
-  String get toolObsEndUtc => 'End UTC';
+  String get toolObsEndUtc => 'Τέλος UTC';
 
   @override
-  String get toolObsDay => 'Day';
+  String get toolObsDay => 'Ημέρα';
 
   @override
-  String get toolObsNight => 'Night';
+  String get toolObsNight => 'Νύχτα';
 
   @override
-  String get toolObsMundaneCycles => 'Mundane Cycles';
+  String get toolObsMundaneCycles => 'Κοσμικοί Κύκλοι';
 
   @override
-  String get toolObsYear => 'Year';
+  String get toolObsYear => 'Χρόνος';
 
   @override
-  String get toolObsIngressUtc => 'Ingress UTC';
+  String get toolObsIngressUtc => 'Είσοδος UTC';
 
   @override
-  String get toolObsIngressSign => 'Ingress Sign';
+  String get toolObsIngressSign => 'Είσοδος Ζωδίου';
 
   @override
-  String get toolObsCycle => 'Cycle';
+  String get toolObsCycle => 'Κύκλος';
 
   @override
-  String get toolObsTrigonShift => 'Trigon Shift';
+  String get toolObsTrigonShift => 'Μετάβαση Τρίγωνου';
 
   @override
   String get toolObsNoAriesIngressOrJupiterSaturnConjunctionInsi =>
-      'No Aries ingress or Jupiter–Saturn conjunction inside the searched window.';
+      'Δεν υπάρχει είσοδος του Κριού ή σύναψη Δία–Κρόνου μέσα στο αναζητημένο παράθυρο.';
 
   @override
-  String get toolObsDecumbitureCrisisDays => 'Decumbiture — Crisis Days';
+  String get toolObsDecumbitureCrisisDays => 'Δεκουμπιτυρα — Ημέρες Κρίσης';
 
   @override
   String get toolObsNoDecumbitureReportForThisMoment =>
-      'No decumbiture report for this moment';
+      'Δεν υπάρχει αναφορά δεκουμπιτυρας για αυτόν τον στιγμο';
 
   @override
   String get toolObsCastAChartToReadTheIllnessSignificatorsAndTh =>
-      'Cast a chart to read the illness significators and the septenary crisis days.';
+      'Δημιουργήστε ένα χάρτη για να διαβάσετε τα σηματοδότηες της ασθένειας και τις επταδικές ημέρες κρίσης.';
 
   @override
-  String get toolObsSavedElectionAlerts => 'Saved Election Alerts';
+  String get toolObsSavedElectionAlerts => 'Αποθηκευμένες Ειδοποιήσεις Εκλογών';
 
   @override
   String get toolObsSaveACandidateAboveOrUseParabolaElectionsAle =>
-      'Save a candidate above, or use `parabola elections alert-set` from the CLI.';
+      'Αποθηκεύστε έναν υποψήφιο παραπάνω, ή χρησιμοποιήστε `parabola elections alert-set` από το CLI.';
 
   @override
-  String get toolObsDeleteAlert => 'Delete alert';
+  String get toolObsDeleteAlert => 'Διαγραφή ειδοποίησης';
 
   @override
   String get toolObsDecennialsLordOfTheOrbGauquelinSectors =>
-      'Decennials, Lord of the Orb & Gauquelin Sectors';
+      'Δεκεννίαλ, Κυρίαρχος της Ορβής & Τομείς Γκουκελίν';
 
   @override
-  String get toolObsDecennialLordNow => 'Decennial lord now';
+  String get toolObsDecennialLordNow => 'Κυρίαρχος Δεκεννίαλ τώρα';
 
   @override
-  String get toolObsLordOfTheOrbThisYear => 'Lord of the orb this year';
+  String get toolObsLordOfTheOrbThisYear => 'Κυρίαρχος της ορβής αυτό το έτος';
 
   @override
-  String get toolObsSector => 'Sector';
+  String get toolObsSector => 'Τομέας';
 
   @override
-  String get toolObsPlusZone => 'Plus zone';
+  String get toolObsPlusZone => 'Ζώνη Πρόσθετη';
 
   @override
-  String get setCdFilterHouses => 'Filter 22 house systems...';
+  String get setCdFilterHouses => 'Φίλτρο 22 συστημάτων σπιτιών...';
 
   @override
   String get setCdFilterAyanamsas =>
-      'Filter ayanamsas (Lahiri, Fagan, Rohini...)';
+      'Φίλτρο αYANAMSAS (Lahiri, Fagan, Rohini...)';
 
   @override
-  String get setCdCustomBodySet => 'Custom Celestial Body Set';
+  String get setCdCustomBodySet => 'Προσαρμοσμένο Σύνολο Ουρανίων Σωμάτων';
 
   @override
-  String get setCdApply => 'Apply';
+  String get setCdApply => 'Εφαρμογή';
 
   @override
-  String get setCdTitle => 'DEFAULT CHART SETTINGS';
+  String get setCdTitle => 'ΠΡΟΕΠΙΛΕΓΜΕΝΕΣ ΡΥΘΜΙΣΕΙΣ ΧΑΡΤΟΥ';
 
   @override
-  String get setCdReset => 'Reset';
+  String get setCdReset => 'Επαναφορά';
 
   @override
-  String get setCdTagClockwise => 'Clockwise';
+  String get setCdTagClockwise => 'Ψηφιακά';
 
   @override
-  String get setCdTagDeclinations => 'Declinations';
+  String get setCdTagDeclinations => 'Δεκλινάσεις';
 
   @override
   String get setCdFilterOptions =>
-      'Filter 35+ chart options (e.g. harmonic, uranian, bounds, clockwise)...';
+      'Φίλτρο 35+ επιλογές χαρτού (π.χ. αρμονικό, ουρανικό, όρια, ψηφιακά)...';
 
   @override
-  String get setCdClearSearch => 'Clear search';
+  String get setCdClearSearch => 'Καθαρισμός αναζήτησης';
 
   @override
-  String get setCdSecHouses => '1. HOUSES & ZODIAC SYSTEM';
+  String get setCdSecHouses => '1. ΣΠΙΤΙΑ & ΣΥΣΤΗΜΑ ΖΩΔΙΑΚΟΥ';
 
   @override
-  String get setCdHouseSystem => 'House System (22 Systems)';
+  String get setCdHouseSystem => 'Σύστημα Σπιτιών (22 Συστήματα)';
 
   @override
-  String get setCdZodiacMode => 'Zodiac Mode';
+  String get setCdZodiacMode => 'Λειτουργία Ζωδιακού';
 
   @override
-  String get setCdTropical => 'Tropical';
+  String get setCdTropical => 'Τροπικό';
 
   @override
-  String get setCdSidereal => 'Sidereal';
+  String get setCdSidereal => 'Σιδηρικό';
 
   @override
-  String get setCdDraconic => 'Draconic (0°♈ = Node)';
+  String get setCdDraconic => 'Δρακόνικο (0°♈ = Κόμβος)';
 
   @override
-  String get setCdCustomOffset => 'Custom Offset °';
+  String get setCdCustomOffset => 'Προσαρμοσμένη απόκλιση °';
 
   @override
-  String get setCdActualSky => 'Actual sky';
+  String get setCdActualSky => 'Αυθεντικός ουρανός';
 
   @override
-  String get setCdAyanamsa => 'Ayanamsa (47 Built-in Choices)';
+  String get setCdAyanamsa => 'Αγιαμάνσα (47 ενσωματωμένες επιλογές)';
 
   @override
-  String get setCdPrecessionPreset => 'Precession & Reference Frame Preset';
+  String get setCdPrecessionPreset =>
+      'Προεπιλογή Προεκκλίσης & Πλαισίου Αναφοράς';
 
   @override
-  String get setCdSecFrame => '2. ASTRONOMICAL FRAME & ODD MECHANICS';
+  String get setCdSecFrame => '2. ΑΣΤΡΟΝΟΜΙΚΟ ΠΛΑΙΣΙΟ & ΑΤΥΠΗ ΜΗΧΑΝΟΛΟΓΙΑ';
 
   @override
-  String get setCdObserverCenter => 'Observer Coordinate Center';
+  String get setCdObserverCenter => 'Κέντρο συντεταγών παρατηρητή';
 
   @override
-  String get setCdGeocentric => 'Geocentric';
+  String get setCdGeocentric => 'Γεωκεντρικό';
 
   @override
-  String get setCdTopocentric => 'Topocentric (Surface)';
+  String get setCdTopocentric => 'Τοποκεντρικό (Επιφάνεια)';
 
   @override
-  String get setCdHeliocentric => 'Heliocentric (Sun Center)';
+  String get setCdHeliocentric => 'Ηλιοκεντρικό (Κέντρο Ηλίου)';
 
   @override
-  String get setCdBarycentric => 'Solar Barycentric';
+  String get setCdBarycentric => 'Βαρυκεντρικό Ηλίου';
 
   @override
-  String get setCdPositionCalc => 'Position Calculation & Plane';
+  String get setCdPositionCalc => 'Υπολογισμός θέσης & Επίπεδο';
 
   @override
-  String get setCdApparent => 'Apparent (Light-Time + Aberr)';
+  String get setCdApparent => 'Φαντασματικό (Χρόνος Φωτός + Παράλειψη)';
 
   @override
-  String get setCdTrueGeometric => 'True Geometric (SEFLG_TRUEPOS)';
+  String get setCdTrueGeometric => 'Αληθινό Γεωμετρικό (SEFLG_TRUEPOS)';
 
   @override
-  String get setCdAstrometric => 'Astrometric J2000-style';
+  String get setCdAstrometric => 'Αστρομετρικό J2000-style';
 
   @override
-  String get setCdEclipticLon => 'Ecliptic Longitude';
+  String get setCdEclipticLon => 'Εκλειπτική Μήκος';
 
   @override
-  String get setCdEquatorialRa => 'Equatorial Right Ascension';
+  String get setCdEquatorialRa => 'Ισημερινή Αριστή Αύξηση';
 
   @override
-  String get setCdDecreaseHarmonic => 'Decrease harmonic number';
+  String get setCdDecreaseHarmonic => 'Μείωση αριθμού αρμονίας';
 
   @override
-  String get setCdIncreaseHarmonic => 'Increase harmonic number';
+  String get setCdIncreaseHarmonic => 'Αύξηση αριθμού αρμονίας';
 
   @override
-  String get setCdNutation => 'Include Nutation (True Equinox)';
+  String get setCdNutation => 'Περιλαμβάνει Νουτάση (Αληθινό Ισημερινό)';
 
   @override
-  String get setCdNutationSub => 'Disable for Mean Equinox (SEFLG_NONUT)';
+  String get setCdNutationSub =>
+      'Απενεργοποίηση για Μέσο Ισημερινό (SEFLG_NONUT)';
 
   @override
-  String get setCdLunarParallax => 'Topocentric Lunar Parallax';
+  String get setCdLunarParallax => 'Τοποκεντρική Σελήνια Παράλειψη';
 
   @override
   String get setCdLunarParallaxSub =>
-      'Adjust Moon longitude for surface parallax (Jyotish/Observatory)';
+      'Ρύθμιση μήκους Σελήνης για επιφανειακή παράλειψη (Jyotish/Οβserβατορίο)';
 
   @override
-  String get setCdBodyCollection => 'Default Body Collection';
+  String get setCdBodyCollection => 'Προεπιλεγμένη Συλλογή Αστέρων';
 
   @override
-  String get setCdBodiesStandard => 'Standard (Sun–Pluto + Chiron)';
+  String get setCdBodiesStandard => 'Τυπικό (Ήλιος–Πλούτων + Χείρων)';
 
   @override
-  String get setCdBodiesClassical => 'Classical 7 Only';
+  String get setCdBodiesClassical => 'Κλασικά 7 μόνο';
 
   @override
-  String get setCdBodiesModern => 'Modern + 4 Asteroids';
+  String get setCdBodiesModern => 'Σύγχρονο + 4 Αστεροειδή';
 
   @override
-  String get setCdBodiesUranian => 'Uranian (8 Hamburg TNPs)';
+  String get setCdBodiesUranian => 'Ουρανικό (8 Χαμβουργκ TNPs)';
 
   @override
-  String get setCdBodiesMax => 'Maximalist (28 Points)';
+  String get setCdBodiesMax => 'Μαξιμαλιστικό (28 Σημεία)';
 
   @override
-  String get setCdBodiesCustom => 'Custom Checklist...';
+  String get setCdBodiesCustom => 'Προσαρμοσμένη Λίστα Ελέγχου...';
 
   @override
-  String get setCdNodesLilith => 'Lunar Nodes & Black Moon Lilith Flavor';
+  String get setCdNodesLilith => 'Σελήνιοι Κόμβοι & Μαύρη Σελήνη Lilith';
 
   @override
-  String get setCdTrueNode => 'True Node';
+  String get setCdTrueNode => 'Αληθινός Κόμβος';
 
   @override
-  String get setCdMeanNode => 'Mean Node';
+  String get setCdMeanNode => 'Μέσος Κόμβος';
 
   @override
-  String get setCdNoLilith => 'No Lilith';
+  String get setCdNoLilith => 'Χωρίς Lilith';
 
   @override
-  String get setCdMeanLilith => 'Mean Lilith';
+  String get setCdMeanLilith => 'Μέση Lilith';
 
   @override
-  String get setCdTrueLilith => 'True/Osc. Lilith';
+  String get setCdTrueLilith => 'Αληθινή/Οσκ. Lilith';
 
   @override
-  String get setCdInterpLilith => 'Interp. Lilith';
+  String get setCdInterpLilith => 'Ενσωματωμένη Lilith';
 
   @override
-  String get setCdMidpoints => 'Midpoints';
+  String get setCdMidpoints => 'Μέσα Σημεία';
 
   @override
-  String get setCdAdd => 'Add';
+  String get setCdAdd => 'Προσθήκη';
 
   @override
-  String get setCdSouthNode => 'Include South Node (Ketu ☋)';
+  String get setCdSouthNode => 'Προσθήκη Κατωτάτου Κόμβου (Κέτου ☋)';
 
   @override
   String get setCdMajorAsteroids =>
-      'Include Major Asteroids (Ceres, Pallas, Juno, Vesta)';
+      'Προσθήκη Μεγάλων Αστεροειδών (Κέρης, Παλλάς, Ήρα, Εστία)';
 
   @override
-  String get setCdPholus => 'Include Centaur Pholus (Φ)';
+  String get setCdPholus => 'Προσθήκη Κένταυρου Φώλου (Φ)';
 
   @override
-  String get setCdSelena => 'Include White Moon Selena (☾)';
+  String get setCdSelena => 'Προσθήκη Λευκής Σελήνης Σελήνης (☾)';
 
   @override
   String get setCdTnps =>
-      'Include All 8 Hamburg School TNPs (Cupido..Poseidon)';
+      'Προσθήκη Όλων των 8 TNPs της Σχολής της Άμβουργης (Κούπιδο..Ποσειδώνας)';
 
   @override
   String get setCdAsteroidRim =>
-      'Show NASA 300-Asteroid Rim Overlay by Default';
+      'Εμφάνιση Επικάλυψης Ακτίνας 300 Αστεροειδών της NASA από Προεπιλογή';
 
   @override
   String get setCdAsteroidRimSub =>
-      'Computes minor planet positions from NAIF codes_300ast_20100725.';
+      'Υπολογίζει θέσεις μικρών πλανητών από κώδικες NAIF των 300ast_20100725.';
 
   @override
-  String get setCdAsteroidTier => 'NASA 300-Asteroid Tier';
+  String get setCdAsteroidTier => 'Κατηγορία 300 Αστεροειδών της NASA';
 
   @override
-  String get setCdTierGoddess => 'Goddess 4';
+  String get setCdTierGoddess => 'Θεά 4';
 
   @override
-  String get setCdTierClassic => 'Classic 16';
+  String get setCdTierClassic => 'Κλασική 16';
 
   @override
-  String get setCdTierExtended => 'Extended 50';
+  String get setCdTierExtended => 'Επεκταμένη 50';
 
   @override
-  String get setCdTierAll => 'All 300';
+  String get setCdTierAll => 'Όλα 300';
 
   @override
-  String get setCdAsteroidOrb => 'Asteroid Orb';
+  String get setCdAsteroidOrb => 'Ορβ Αστεροειδών';
 
   @override
-  String get setCdAsteroidConjOnly => 'Conjunctions Only for Rim Asteroids';
+  String get setCdAsteroidConjOnly =>
+      'Μόνο Σύγκλιση για Αστεροειδή της Ακτίνας';
 
   @override
-  String get setCdSecAspects => '4. ASPECTS, ORBS & DECLINATIONS';
+  String get setCdSecAspects => '4. ΑΣΦΑΛΕΙΕΣ, ΟΡΒ & ΔΙΚΛΙΝΩΣΕΙΣ';
 
   @override
-  String get setCdAspectSet => 'Aspect Tradition Set';
+  String get setCdAspectSet => 'Σετ Παράδοσης Ασπειών';
 
   @override
-  String get setCdAspPtolemaic => 'Ptolemaic (5 Major)';
+  String get setCdAspPtolemaic => 'Πτολεμαϊκό (5 Κύρια)';
 
   @override
-  String get setCdAspStandard => 'Standard (+ Quincunx)';
+  String get setCdAspStandard => 'Τυπικό (+ Κιγκκούνιξ)';
 
   @override
-  String get setCdAspModern => 'Modern (+ 30°/45°/135°)';
+  String get setCdAspModern => 'Σύγχρονο (+ 30°/45°/135°)';
 
   @override
-  String get setCdAspKepler => 'Kepler Harmonics (Q/S/N/D)';
+  String get setCdAspKepler => 'Αρμονικά Κέπλερ (Q/S/N/D)';
 
   @override
-  String get setCdAspWholeSign => 'Whole-Sign Hellenistic';
+  String get setCdAspWholeSign => 'Ολοσημείω Ελληνιστικό';
 
   @override
-  String get setCdAspUranian => 'Uranian Hard (8th Harmonic)';
+  String get setCdAspUranian => 'Ουρανιακό Σκληρό (8η Αρμονική)';
 
   @override
-  String get setCdOrbProfile => 'Orb Tolerance Profile';
+  String get setCdOrbProfile => 'Προφίλ Ανεξαρτησίας Ορβ';
 
   @override
-  String get setCdOrbStandard => 'Standard';
+  String get setCdOrbStandard => 'Τυπικό';
 
   @override
-  String get setCdOrbTight => 'Tight (0.6×)';
+  String get setCdOrbTight => 'Στενό (0.6×)';
 
   @override
-  String get setCdOrbWide => 'Wide (1.35×)';
+  String get setCdOrbWide => 'Ευρύ (1.35×)';
 
   @override
-  String get setCdOrbLuminary => 'Luminary Boost (+2°)';
+  String get setCdOrbLuminary => 'Αύξηση Φωτεινού (+2°)';
 
   @override
-  String get setCdOrbMoiety => 'Classical Moiety (Planetary Orbs)';
+  String get setCdOrbMoiety => 'Κλασική Μοϊρία (Ορβ Πλανητών)';
 
   @override
-  String get setCdOrbHellenistic => 'Hellenistic Flat 3°';
+  String get setCdOrbHellenistic => 'Ελληνιστικό Πλατό 3°';
 
   @override
-  String get setCdOrbUranian => 'Uranian Flat 1.5°';
+  String get setCdOrbUranian => 'Ουρανιακό Πλατό 1.5°';
 
   @override
-  String get setCdOrbCustom => 'Custom Scale';
+  String get setCdOrbCustom => 'Προσαρμοσμένη Κλίμακα';
 
   @override
-  String get setCdApplyingOnly => 'Applying Aspects Only';
+  String get setCdApplyingOnly => 'Μόνο Εφαρμοζόμενες Ασπείες';
 
   @override
   String get setCdApplyingOnlySub =>
-      'Hide separating aspects in list & analysis';
+      'Απόκρυψη αποχωριζουσών ασπειών στη λίστα και την ανάλυση';
 
   @override
   String get setCdParallels =>
-      'Include Parallel & Contra-Parallel (Declination)';
+      'Προσθήκη Παράλληλου & Αντιπαράλληλου (Δικλίνωσης)';
 
   @override
-  String get setCdSecDoctrines => '5. TRADITIONAL DOCTRINES & TIME-LORDS';
+  String get setCdSecDoctrines => '5. ΠΑΡΑΔΟΣΙΑΚΕΣ ΔΙΔΑΣΚΑΛΙΕΣ & ΧΡΟΝΟΚΥΡΙΕΣ';
 
   @override
-  String get setCdLotsSect => 'Hermetic Lots Sect Rule';
+  String get setCdLotsSect => 'Κανόνας Έκτασης Ερμητικού Κλήρου';
 
   @override
-  String get setCdLotsDayNight => 'Day / Night Reverse (Valens)';
+  String get setCdLotsDayNight => 'Ανάστροφη Ημέρα / Νύχτα (Βάλεντς)';
 
   @override
-  String get setCdLotsAlwaysDay => 'Always Day Formula (Ptolemy)';
+  String get setCdLotsAlwaysDay => 'Πάντα Ημέρα Φόρμουλα (Πτολεμαίος)';
 
   @override
-  String get setCdLotsAlwaysNight => 'Always Night Formula';
+  String get setCdLotsAlwaysNight => 'Πάντα Νύχτα Φόρμουλα';
 
   @override
-  String get setCdSectBoundary => 'Sect Day / Night Boundary';
+  String get setCdSectBoundary => 'Όριο Έκτασης Ημέρας / Νύχτας';
 
   @override
-  String get setCdSectHorizon => 'True Horizon (ASC/DSC)';
+  String get setCdSectHorizon => 'Αληθινός Ορίζοντας (ASC/DSC)';
 
   @override
-  String get setCdSectCivil => 'Civil Twilight (-6°)';
+  String get setCdSectCivil => 'Αστρική Σκιά (-6°)';
 
   @override
   String get setCdSectWholeSign => 'Whole-Sign 7H–12H Above';
 
   @override
   String get setCdDignitiesFirdaria =>
-      'Planetary Dignities & Night Firdaria Rule';
+      'Πλανητικές Αξιώσεις & Νυχτερινό Firdaria';
 
   @override
-  String get setCdRulersTraditional => 'Traditional Rulers (7)';
+  String get setCdRulersTraditional => 'Παραδοσικοί Κυρίαρχοι (7)';
 
   @override
-  String get setCdRulersModern => 'Modern Outers First';
+  String get setCdRulersModern => 'Πρώτα Σύγχρονα Εξωτερικά';
 
   @override
-  String get setCdRulersBoth => 'Co-Rulership (Both)';
+  String get setCdRulersBoth => 'Κοινή Κυριαρχία (Και τα δύο)';
 
   @override
-  String get setCdFirdariaAbuMashar => 'Firdaria: Abu Ma\'shar Nodes';
+  String get setCdFirdariaAbuMashar => 'Firdaria: Κόμβοι Abu Ma\'shar';
 
   @override
-  String get setCdFirdariaBonatti => 'Firdaria: Bonatti Variant';
+  String get setCdFirdariaBonatti => 'Firdaria: Μεταβολή Bonatti';
 
   @override
-  String get setCdDashaYear => 'Vedic Dasha System & Year Length Basis';
+  String get setCdDashaYear => 'Βεντικό Σύστημα Dasha & Βάση Διάρκειας Έτους';
 
   @override
-  String get setCdVimshottari => 'Vimshottari (120y)';
+  String get setCdVimshottari => 'Vimshottari (120χ)';
 
   @override
-  String get setCdYogini => 'Yogini (36y)';
+  String get setCdYogini => 'Yogini (36χ)';
 
   @override
-  String get setCdYearSolar => '365.2422d Solar';
+  String get setCdYearSolar => '365.2422d Ηλιακός';
 
   @override
-  String get setCdYearJulian => '365.25d Julian';
+  String get setCdYearJulian => '365.25d Ιουλιανός';
 
   @override
-  String get setCdYearSidereal => '365.2564d Sidereal';
+  String get setCdYearSidereal => '365.2564d Σιδηρικός';
 
   @override
   String get setCdYearSavana => '360d Savana';
 
   @override
   String get setCdModernMaster =>
-      'Allow modern outer planets as Master of the Nativity';
+      'Επιτρέψτε σύγχρονα εξωτερικά πλανήτες ως Κυρίαρχο της Γενεθλιακής Χάρτης';
 
   @override
   String get setCdModernMasterSub =>
-      'Off by default (traditional). Allows Uranus, Neptune, and Pluto as co-rulers in Almuten, Oikodespotes, and Kurios. The Sun can never be Master.';
+      'Απενεργοποιημένο από προεπιλογή (παραδοσιακό). Επιτρέπει τον Ουρανό, τον Ποσειδώνα και τον Πλούτωνα ως συν-κυρίαρχους στο Almuten, Oikodespotes, και Kurios. Ο Ήλιος δεν μπορεί να είναι Κυρίαρχος.';
 
   @override
   String get setCdReadDashas =>
-      'Read Knowledgebase: Vimshottari & Yogini Dashas';
+      'Διαβάστε Γνωσιακή Βάση: Vimshottari & Yogini Dashas';
 
   @override
-  String get setCdSecWheel => '6. WHEEL GEOMETRY & VISUAL QUIRKS';
+  String get setCdSecWheel => '6. ΓΕΩΜΕΤΡΙΑ ΚΥΚΛΟΥ & ΟΠΤΙΚΕΣ ΙΔΙΟΣΥΝΚΡΑΣΙΕΣ';
 
   @override
-  String get setCdLayoutStyle => 'Chart Layout Style';
+  String get setCdLayoutStyle => 'Στυλ Διατάξεως Χάρτη';
 
   @override
-  String get setCdLayoutWheel => 'Circular Wheel';
+  String get setCdLayoutWheel => 'Κυκλικός Κύκλος';
 
   @override
-  String get setCdLayoutNorth => 'North Indian Square';
+  String get setCdLayoutNorth => 'Βορειοϊνδικό Τετράγωνο';
 
   @override
-  String get setCdLayoutSouth => 'South Indian 4×4';
+  String get setCdLayoutSouth => 'Νοτιοϊνδικό 4×4';
 
   @override
-  String get setCdVedicSymbols => 'Vedic Planet Symbols';
+  String get setCdVedicSymbols => 'Βεντικά Σύμβολα Πλανητών';
 
   @override
-  String get setCdVedicAbbr => 'Jyotish Codes (Su, Mo)';
+  String get setCdVedicAbbr => 'Κώδικες Jyotish (Su, Mo)';
 
   @override
-  String get setCdWesternGlyphs => 'Western Symbols (☉, ☽)';
+  String get setCdWesternGlyphs => 'Δυτικά Σύμβολα (☉, ☽)';
 
   @override
-  String get setCdBothGlyphs => 'Both (☉Su, ☽Mo)';
+  String get setCdBothGlyphs => 'Και τα δύο (☉Su, ☽Mo)';
 
   @override
-  String get setCdVargaDefault => 'Default Vedic Varga Division (D1–D150)';
+  String get setCdVargaDefault =>
+      'Προκαθορισμένη Βεντική Διαίρεση Varga (D1–D150)';
 
   @override
   String get setCdReadSquare =>
-      'Read Knowledgebase: North & South Indian Square Charts';
+      'Διαβάστε Γνωσιακή Βάση: Βορειοϊνδικά & Νοτιοϊνδικά Τετράγωνα Χάρτη';
 
   @override
-  String get setCdAnchor => 'Wheel Anchor Orientation';
+  String get setCdAnchor => 'Κατεύθυνση Στήριξης Κύκλου';
 
   @override
-  String get setCdAscLeft => 'ASC at Left (Standard)';
+  String get setCdAscLeft => 'ASC Αριστερά (Τυπικό)';
 
   @override
-  String get setCdAriesLeft => '0° Aries at Left';
+  String get setCdAriesLeft => '0° Κριός Αριστερά';
 
   @override
-  String get setCdMcTop => 'MC at 12 O\'Clock';
+  String get setCdMcTop => 'MC στις 12 Ωρες';
 
   @override
-  String get setCdAscTop => 'ASC at Top';
+  String get setCdAscTop => 'ASC στην Κορυφή';
 
   @override
-  String get setCdSouthUp => 'Astronomical South-Up';
+  String get setCdSouthUp => 'Αστρονομική Νοτιοβόλη Θέση';
 
   @override
-  String get setCdCustomRotation => 'Custom Rotation °';
+  String get setCdCustomRotation => 'Προσαρμοσμένη Περιστροφή °';
 
   @override
-  String get setCdClockwise => 'Clockwise Zodiac Direction';
+  String get setCdClockwise => 'Κατεύθυνση Ζωδιακού Ωρολογιακών Καντών';
 
   @override
   String get setCdClockwiseSub =>
-      'Invert wheel progression so signs advance clockwise';
+      'Ανέστρεψε την πρόοδο του κύκλου ώστε τα ζώδια να προχωρούν ωρολογιακά';
 
   @override
-  String get setCdRingStyle => 'Zodiac Ring Subdivisions & Style';
+  String get setCdRingStyle => 'Κατηγορίες & Στυλ Ζωδιακού Κύκλου';
 
   @override
-  String get setCdRingStandard => 'Standard 5° Ticks';
+  String get setCdRingStandard => 'Κανονικά 5° Σημειώματα';
 
   @override
-  String get setCdRingElement => 'Element Tints';
+  String get setCdRingElement => 'Χρωματικά Στοιχεία';
 
   @override
-  String get setCdRingDecans => '36 Decans (10°)';
+  String get setCdRingDecans => '36 Δεκάνες (10°)';
 
   @override
-  String get setCdRingBounds => 'Egyptian Terms / Bounds';
+  String get setCdRingBounds => 'Αιγυπτιακά Όρια / Terms';
 
   @override
-  String get setCdRingNakshatras => '27 Nakshatras (13°20\')';
+  String get setCdRingNakshatras => '27 Ναξάτραντς (13°20\')';
 
   @override
-  String get setCdWhatDecans => 'What are Decans?';
+  String get setCdWhatDecans => 'Τι είναι οι Δεκάνες;';
 
   @override
-  String get setCdDegreeFormat => 'On-Chart Degree Format';
+  String get setCdDegreeFormat => 'Μορφή Βαθμών στο Γράφημα';
 
   @override
-  String get setCdDegWhole => '15° Whole';
+  String get setCdDegWhole => '15° Ολόκληρος';
 
   @override
-  String get setCdDegDecimal => '15.50° Decimal';
+  String get setCdDegDecimal => '15.50° Δεκαδικός';
 
   @override
-  String get setCdShowAspectLines => 'Show Aspect Lines on New Charts';
+  String get setCdShowAspectLines =>
+      'Εμφάνιση Γραμμών Ασπέκτων σε Νέα Γραφήματα';
 
   @override
-  String get setCdShowLots => 'Show Hermetic Lots on New Charts';
+  String get setCdShowLots => 'Εμφάνιση Ερμητικών Κλήρων σε Νέα Γραφήματα';
 
   @override
-  String get setCdShowTransits => 'Show Transits by Default on Natal Charts';
+  String get setCdShowTransits =>
+      'Εμφάνιση Μετακινήσεων Προκαθορισμένα σε Γενεθλιακά Γραφήματα';
 
   @override
   String get setCdShowTransitsSub =>
-      'Off by default so natal charts open clean; toggle Transits anytime on the chart.';
+      'Απενεργοποιημένο από προεπιλογή για καθαρά γενεθλιακά γραφήματα; ενεργοποίηση Μετακινήσεων οποιαδήποτε στιγμή στο γράφημα.';
 
   @override
-  String get setCdShowDegreeRuler => 'Show On-Chart Degree Indicators & Ruler';
+  String get setCdShowDegreeRuler =>
+      'Εμφάνιση Σχημάτων Βαθμών & Κανόνα στο Γράφημα';
 
   @override
-  String get setCdShowNakshatras => 'Show 27 Nakshatra Boundaries & Pictograms';
+  String get setCdShowNakshatras =>
+      'Εμφάνizei Ορίων & Πικτογραμμάτων 27 Ναξάτραντς';
 
   @override
   String get setCdShowNakshatrasSub =>
-      'Draws exact 13°20\' Nakshatra sectors and pictograms on Circular, North, and South charts.';
+      'Σχεδίαση ακριβών τομέων 13°20\' Ναξάτραντς και πικτογραμμάτων στα Κύκλικα, Βορειά και Νοτιά γραφήματα.';
 
   @override
-  String get setCdShowRetro => 'Show Retrograde (℞) Badge on Wheel';
+  String get setCdShowRetro => 'Εμφάνιση Σήμανσης Αναδρομής (℞) στον Κύκλο';
 
   @override
-  String get setCdShowOob => 'Show Out-of-Bounds (⁺) Badge on Wheel';
+  String get setCdShowOob => 'Εμφάνιση Σήμανσης Εκτός Ορίων (⁺) στον Κύκλο';
 
   @override
   String get setCdShowKarakas =>
-      'Show Jaimini Karaka Badges (AK … DK) on Wheel';
+      'Εμφάνιση Σήμανσεων Τζαϊμινί Καράκα (AK … DK) στον Κύκλο';
 
   @override
   String get setCdShowKarakasSub =>
-      'Atmakaraka, Darakaraka and the rest, ranked on sidereal degrees. Tap a planet to read about its role.';
+      'Ατμακαράκα, Νταρακαράκα και τα υπόλοιπο, ταξινομημένα σε σιδηρικούς βαθμούς. Πατήστε έναν πλανήτη για να διαβάσετε για τον ρόλο του.';
 
   @override
-  String get setCdKarakaEight => 'Eight Karakas (Rank Rahu Too)';
+  String get setCdKarakaEight => 'Οκτώ Καράκα (Ταξινόμηση και Ραχού)';
 
   @override
   String get setCdKarakaEightSub =>
-      'Off: seven karakas, Sun to Saturn. On: eight, with Rahu ranked on its degrees counted back from the end of its sign, adding the Pitrikaraka (father).';
+      'Απενεργοποιημένο: επτά καράκα, Ηλιος έως Κρόνος. Ενεργοποιημένο: οκτώ, με τον Ραχού να ταξινομείται στα βαθμούς του μετράμε από το τέλος του ζώδιου του, προσθέτοντας τον Πιτρικαράκα (πατέρα).';
 
   @override
-  String get chartKarakasChip => 'Karakas';
+  String get chartKarakasChip => 'Καράκα';
 
   @override
-  String get setCdShowArabicParts => 'Show Arabic Parts Catalog by Default';
+  String get setCdShowArabicParts =>
+      'Εμφάνιση Καταλόγου Αραβικών Κλήρων Προκαθορισμένα';
 
   @override
   String get setCdShowArabicPartsSub =>
-      'Off by default so charts stay clean; toggle per chart anytime in Lots.';
+      'Απενεργοποιημένο από προεπιλογή για καθαρά γραφήματα; ενεργοποίηση ανά γράφημα οποιαδήποτε στιγμή στα Κλήρα.';
 
   @override
-  String get setCdShowStars => 'Show Fixed Stars on New Charts';
+  String get setCdShowStars => 'Εμφάνιση Σταθερών Αστέρων σε Νέα Γραφήματα';
 
   @override
   String get setCdShowStarsSub =>
-      'Off by default; enable Fixed Stars anytime from the Stars tab or menu.';
+      'Απενεργοποιημένο από προεπιλογή; ενεργοποίηση Σταθερών Αστέρων οποιαδήποτε στιγμή από την καρτέλα ή το μενού Αστέρων.';
 
   @override
-  String get setCdStarCatalog => 'Default Fixed Star Catalog';
+  String get setCdStarCatalog => 'Προκαθορισμένο Κατάλογο Σταθερών Αστέρων';
 
   @override
-  String get setCdStarsRoyal => 'Royal 4';
+  String get setCdStarsRoyal => 'Βασιλικοί 4';
 
   @override
-  String get setCdStarsBehenian => 'Behenian 15';
+  String get setCdStarsBehenian => 'Βεχνιανοί 15';
 
   @override
-  String get setCdStarsMajor => 'Major 30';
+  String get setCdStarsMajor => 'Κύριοι 30';
 
   @override
-  String get setCdStarsAll => 'All Stars';
+  String get setCdStarsAll => 'Όλα τα Αστέρια';
 
   @override
-  String get setCdStarsConjOnly => 'Fixed Stars: Conjunctions Only by Default';
+  String get setCdStarsConjOnly =>
+      'Σταθερά Αστέρια: Μόνο Συγκρίσεις Προκαθορισμένα';
 
   @override
   String get setCdStarsConjOnlySub =>
-      'Show only stars tightly conjunct a natal planet or angle within orb.';
+      'Εμφάνιση μόνο αστέρων στενά συγκριτικών με γενεθλιακό πλανήτη ή γωνία εντός ορβ.';
 
   @override
-  String get setCdSecWorkflow => '7. WORKFLOW & INVESTIGATOR PROFILE';
+  String get setCdSecWorkflow => '7. ΡΟΥΤΙΝΑ ΕΡΓΑΣΙΑΣ & ΠΡΟΦΙΛ ΕΡΕΥΝΗΤΗ';
 
   @override
-  String get setCdTimePrecision => 'Default Birth Time Precision';
+  String get setCdTimePrecision => 'Προκαθορισμένη Ακρίβεια Ώρας Γέννησης';
 
   @override
-  String get setCdTimelineSpan => 'Default Embedded Timeline Span';
+  String get setCdTimelineSpan =>
+      'Προκαθορισμένο Πλάτος Ενσωματωμένου Χρονοδιαγράμματος';
 
   @override
-  String get setCdSpan5y => '±5Y Horizon';
+  String get setCdSpan5y => 'Ορίζοντας ±5ΧΡΟΝΙΑ';
 
   @override
-  String get setCdSpan120y => '120Y Cycle Map';
+  String get setCdSpan120y => 'Χάρτης Κύκλου 120ΧΡΟΝΙΩΝ';
 
   @override
-  String get setCdSetupProfile => 'Set Up Investigator Profile';
+  String get setCdSetupProfile => 'Ρύθμιση Προφίλ Ερευνητή';
 
   @override
-  String get setCdLinkNatal => 'Link or create your personal natal chart case';
+  String get setCdLinkNatal =>
+      'Σύνδεση ή δημιουργία προσωπικού γενεθλιακού χάρτη';
 
   @override
-  String get setCdResetAll => 'Reset All Chart Defaults to Standard';
+  String get setCdResetAll => 'Επαναφορά όλων των προεπιλογών χάρτη σε τυπικά';
 
   @override
   String toolObsVargaFlips(Object count, Object vargas) {
-    return '$count cusp/planet flips across $vargas';
+    return '$count αναστροφές κέντρου/πλανήτη σε $vargas';
   }
 
   @override
@@ -7120,73 +7214,73 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get toolObsChartStyle => 'Chart Style:';
+  String get toolObsChartStyle => 'Στυλ χάρτη:';
 
   @override
-  String get toolObsNorthSq => 'North Sq';
+  String get toolObsNorthSq => 'Βορείο Τετράγωνο';
 
   @override
-  String get toolObsSouthSq => 'South Sq';
+  String get toolObsSouthSq => 'Νοτιοδυτικό Τετράγωνο';
 
   @override
   String get toolObsDetectsSignBoundaryFlipsInFastVargasD60D150 =>
-      'Detects sign boundary flips in fast Vargas (D60–D150)';
+      'Ανίχνευση αναστροφών στα όρια ζώδιων σε ταχεία Vargas (D60–D150)';
 
   @override
   String get toolObsNoTSensitivityFlipsDetectedYetForTheActiveOf =>
-      'No ±Δt sensitivity flips detected yet for the active offsets.';
+      'Δεν έχουν ανιχνευθεί ακόμη αναστροφές ευαισθησίας ±Δt για τις ενεργές παραμέτρους.';
 
   @override
   String get toolObsTSec => 'Δt (sec)';
 
   @override
-  String get toolObsShifted => 'Shifted';
+  String get toolObsShifted => 'Μετατοπισμένο';
 
   @override
-  String get toolObsSanskritDomain => 'Sanskrit / Domain';
+  String get toolObsSanskritDomain => 'Σανσκριτικά / Τομέα';
 
   @override
-  String get toolObsLagnaSign => 'Lagna Sign';
+  String get toolObsLagnaSign => 'Ζώδιο Lagna';
 
   @override
-  String get chartNoLocationGeneralSky => 'No location — general sky';
+  String get chartNoLocationGeneralSky => 'Χωρίς τοποθεσία — γενικός ουρανός';
 
   @override
   String chartBirthMoment(String moment) {
-    return 'Birth: $moment';
+    return 'Γέννηση: $moment';
   }
 
   @override
-  String get chartOuterRingAction => 'Outer ring';
+  String get chartOuterRingAction => 'Εξωτερικός δακτύλιος';
 
   @override
-  String get chartSaveAsTab => 'Save as tab';
+  String get chartSaveAsTab => 'Αποθήκευση ως καρτέλα';
 
   @override
-  String get chartNewTab => 'New tab';
+  String get chartNewTab => 'Νέα καρτέλα';
 
   @override
-  String get chartNoHouses => 'No houses';
+  String get chartNoHouses => 'Χωρίς σπίτια';
 
   @override
-  String get chartDaySect => 'Day sect';
+  String get chartDaySect => 'Ημερινή διάκριση';
 
   @override
-  String get chartNightSect => 'Night sect';
+  String get chartNightSect => 'Νυχτερινή διάκριση';
 
   @override
-  String get chartSavedChart => 'Saved chart';
+  String get chartSavedChart => 'Αποθηκευμένος χάρτης';
 
   @override
   String chartTapToManage(String status) {
-    return '$status. Tap to manage.';
+    return '$status. Πατήστε για διαχείριση.';
   }
 
   @override
-  String get chartManageSavedChart => 'Manage saved chart';
+  String get chartManageSavedChart => 'Διαχείριση αποθηκευμένου χάρτη';
 
   @override
-  String get chartSaveChart => 'Save chart';
+  String get chartSaveChart => 'Αποθήκευση χάρτη';
 
   @override
   String chartWindingOverlay(String body, String direction, String delta) {
@@ -7194,76 +7288,76 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get chartWindingForward => 'FORWARD';
+  String get chartWindingForward => 'ΠΡΟΘΥΜΟΣ';
 
   @override
-  String get chartWindingBackward => 'BACKWARD';
+  String get chartWindingBackward => 'ΟΠΙΣΘΟΔΡΟΜΟΣ';
 
   @override
   String get chartWindingHint =>
-      'Smooth watch-hand winding · Houses normalize on release';
+      'Ομαλή κίνηση δεικτή ρολογιού · Τα σπίτια κανονίζονται στην απελευθέρωση';
 
   @override
   String chartSpeed(String value) {
-    return 'Speed $value°/d';
+    return 'Ταχύτητα $value°/η';
   }
 
   @override
-  String get chartCloseInspector => 'Close inspector';
+  String get chartCloseInspector => 'Κλείσιμο ελεγκτή';
 
   @override
   String chartUncertaintyChip(String deg) {
-    return 'UNCERTAINTY ±$deg°';
+    return 'ΑΝΙΣΟΧΙΑ ±$deg°';
   }
 
   @override
   String chartSignsChip(String signs) {
-    return 'SIGNS: $signs';
+    return 'ΖΩΔΙΑ: $signs';
   }
 
   @override
-  String get chartRetrogradeBadge => 'RETROGRADE ℞';
+  String get chartRetrogradeBadge => 'ΟΠΙΣΘΟΔΡΟΜΟΣ ℞';
 
   @override
   String get chartRetrogradeSummary =>
-      'Apparent backward motion from Earth-planet orbital parallax (dλ/dt < 0).';
+      'Φανερή πίσω κίνηση από παραλλ락τή τροχιά Γης-πλανήτη (dλ/dt < 0).';
 
   @override
-  String get chartOobBadge => 'OUT OF BOUNDS';
+  String get chartOobBadge => 'ΕΚΤΟΣ ΟΡΙΩΝ';
 
   @override
   String get chartOobSummary =>
-      'Declination exceeds Earth’s ±23.44° solstice obliquity due to orbital inclination.';
+      'Η κλίση ξεπερνά την ±23.44° καταιγιστική εκκλίση της Γης λόγω τροχιακής κλίσης.';
 
   @override
-  String get chartActiveMahadasha => 'ACTIVE MAHADASHA';
+  String get chartActiveMahadasha => 'ΕΝΕΡΓΗ ΜΑΧΑΝΤΑΣΑ';
 
   @override
-  String get chartActiveAntardasha => 'ACTIVE ANTARDASHA';
+  String get chartActiveAntardasha => 'ΕΝΕΡΓΗ ΑΝΤΑΝΤΑΣΑ';
 
   @override
-  String get chartActivePratyantardasha => 'ACTIVE PRATYANTARDASHA';
+  String get chartActivePratyantardasha => 'ΕΝΕΡΓΗ ΠΡΟΤΥΑΝΤΑΡΝΤΑΝΤΑΡΝΤΑ ΔΑΣΑ';
 
   @override
-  String get chartPhaseSummary => 'Laminar One optical phase & illumination.';
+  String get chartPhaseSummary => 'Laminar One οπτική φάση & φωτισμός.';
 
   @override
   String chartApparentMag(String value) {
-    return 'Apparent mag: $value';
+    return 'Οπτική magnituda: $value';
   }
 
   @override
   String chartGeocentricDist(String value) {
-    return 'Geocentric dist: $value AU';
+    return 'Γεωκεντρική απόσταση: $value ΑΥ';
   }
 
   @override
   String get chartApsisSummary =>
-      'Live Keplerian orbital distance position between closest apsis (Periapsis/Perigee) and farthest apsis (Apoapsis/Apogee).';
+      'Ζωντανή Κεπλεριανή τροχιακή θέση μεταξύ κοινοτάτηης αψίδας (Περιαψίδα/Περίγεια) και μακροτάτηης αψίδας (Αποαψίδα/Απόγεια).';
 
   @override
   String get chartSeasonSummary =>
-      'Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.';
+      'Υπολογίζεται ζωντανα από Laminar One J2000 ισημερινά διανύσματα + κατεύθυνση άξονα στροφής ΙΑΥ/ΝΑΣΑ.';
 
   @override
   String chartNasaScience(String body) {
@@ -7272,645 +7366,656 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String chartNasaScienceSummary(String body) {
-    return 'View Full-HD NASA imagery, physical orbital stats, and reference links for $body.';
+    return 'Προβολή Full-HD εικόνων NASA, φυσικών τροχιακών στατιστικών και συνδέσμων αναφοράς για $body.';
   }
 
   @override
   String get chartActualSkyNotDefined =>
-      'Sign, decan, nakshatra and dignity are not defined in Actual-Sky mode.';
+      'Σημείο, δεκάν, ναξάτρα και αξιοπρέπεια δεν ορίζονται σε λειτουργία Πραγματικού Ουρανού.';
 
   @override
   String chartDecanPill(String roman, String ruler) {
-    return 'Decan $roman ($ruler)';
+    return 'Δεκάν $roman ($ruler)';
   }
 
   @override
-  String get chartJumpDignities => 'Dignities';
+  String get chartJumpDignities => 'Αξιοπρέπειες';
 
   @override
-  String get chartJumpAntiscia => 'Antiscia';
+  String get chartJumpAntiscia => 'Αντίσκιες';
 
   @override
-  String get chartJumpMaster => 'Master of Nativity';
+  String get chartJumpMaster => 'Κύριος Γενεθλίων';
 
   @override
-  String get chartAspectsToBody => 'ASPECTS TO BODY';
+  String get chartAspectsToBody => 'ΑΣΦΑΛΕΙΕΣ ΠΡΟΣ ΣΩΜΑ';
 
   @override
-  String get chartStepBackward => 'Step chart backward';
+  String get chartStepBackward => 'Βήμα χαρτών πίσω';
 
   @override
   String chartWoundBackwardTo(String moment) {
-    return 'Wound backward to $moment';
+    return 'Ανάβαλμα πίσω σε $moment';
   }
 
   @override
-  String get chartStepForward => 'Step chart forward';
+  String get chartStepForward => 'Βήμα χαρτών μπροστά';
 
   @override
   String chartWoundForwardTo(String moment) {
-    return 'Wound forward to $moment';
+    return 'Ανάβαλμα μπροστά σε $moment';
   }
 
   @override
   String setCdTagBodies(int count) {
-    return '$count bodies';
+    return '$count σώματα';
   }
 
   @override
   String setCdCustomShift(String deg) {
-    return 'Custom Zodiac Shift: $deg°';
+    return 'Προσαρμοσμένη Μετατόπιση Ζωδιακού: $deg°';
   }
 
   @override
   String setCdElevation(String m) {
-    return 'Observer Elevation Above Sea Level: $m m';
+    return 'Ύψος Παρατηρητή Πάνω από την Θάλασσα: $m m';
   }
 
   @override
   String setCdHarmonic(String h) {
-    return 'Harmonic Chart Multiplier: H$h';
+    return 'Πολλαπλασιασμός Αρμονικού Χάρτη: H$h';
   }
 
   @override
   String setCdSecBodies(int count) {
-    return '3. CELESTIAL BODIES & ODD POINTS ($count ACTIVE)';
+    return '3. ΟΥΡΑΝΙΑ ΣΩΜΑΤΑ & ΠΕΡΙΤΤΑ ΣΗΜΕΙΑ ($count ΕΝΕΡΓΗ)';
   }
 
   @override
   String setCdOrbMultiplier(String x) {
-    return 'Custom Orb Multiplier: $x×';
+    return 'Προσαρμοσμένος Πολλαπλασιασμός Ορβ: $x×';
   }
 
   @override
   String setCdParallelsSub(String deg) {
-    return 'Detects declination matches within ±$deg°';
+    return 'Ανιχνεύει ταιριασμα δεκλινάσεων μέσα σε ±$deg°';
   }
 
   @override
   String setCdWheelOffset(String deg) {
-    return 'Custom Wheel Offset: $deg°';
+    return 'Προσαρμοσμένη Μετατόπιση Τροχού: $deg°';
   }
 
   @override
   String setCdSpread(String deg) {
-    return 'Planet Anti-Collision Spread: $deg°';
+    return 'Αντι-Συγκρούση Πλανητών Διαστήματος: $deg°';
   }
 
   @override
   String setCdStarOrb(String deg) {
-    return 'Fixed Star Orb: $deg°';
+    return 'Ορβ Σταθερού Αστέρα: $deg°';
   }
 
   @override
-  String get setCdPrecExact => 'EXACT';
+  String get setCdPrecExact => 'ΑΚΡΙΒΩΣ';
 
   @override
-  String get setCdPrecNoon => 'NOON';
+  String get setCdPrecNoon => 'ΜΕΣΗΜΕΡΙ';
 
   @override
-  String get setCdPrecSunrise => 'SUNRISE';
+  String get setCdPrecSunrise => 'ΑΝΑΤΟΛΗ';
 
   @override
-  String get setCdPrecUnknown => 'UNKNOWN';
+  String get setCdPrecUnknown => 'ΑΓΝΩΣΤΟ';
 
   @override
   String setCdInvestigator(String name) {
-    return 'Investigator: $name';
+    return 'Ερευνητής: $name';
   }
 
   @override
   String setCdTradition(String name) {
-    return 'Tradition: $name';
+    return 'Παράδοση: $name';
   }
 
   @override
   String featTsQuickTitle(Object code) {
-    return '$code Sky Timeline';
+    return '$code Χρονολίγο Ουρανού';
   }
 
   @override
-  String get featTsSelectCity => 'Select Observer City';
+  String get featTsSelectCity => 'Επιλογή Πόλης Παρατηρητή';
 
   @override
-  String get featTsSearchCity => 'Search city';
+  String get featTsSearchCity => 'Αναζήτηση πόλης';
 
   @override
-  String get featTsNoCities => 'No matching cities found';
+  String get featTsNoCities => 'Δεν βρέθηκαν ταιριάζουσες πόλεις';
 
   @override
-  String get featTsUnknown => 'Unknown';
+  String get featTsUnknown => 'Άγνωστο';
 
   @override
-  String get featTsCustomTitleDefault => 'Custom Sky Timeline';
+  String get featTsCustomTitleDefault => 'Προσαρμοσμένος Χρονολίγος Ουρανού';
 
   @override
-  String get featTsCustomSpanTitle => 'Custom Timeline Span';
+  String get featTsCustomSpanTitle => 'Προσαρμοσμένο Διάστημα Χρόνου';
 
   @override
   String get featTsCustomHelp =>
-      'Enter ISO dates (2026-01-01), BCE years (500 BCE or -0499-01-01), whole years (1969), JD (2451545), or \"now\".';
+      'Εισάγετε ημερομηνίες ISO (2026-01-01), έτη BCE (500 BCE ή -0499-01-01), ολόκληρα έτη (1969), JD (2451545), ή \"now\".';
 
   @override
-  String get featTsTimelineTitle => 'Timeline Title';
+  String get featTsTimelineTitle => 'Τίτλος Χρονοδιαγράμματος';
 
   @override
-  String get featTsStartDate => 'Start Date / Epoch';
+  String get featTsStartDate => 'Ημερομηνία Έναρξης / Εποχή';
 
   @override
-  String get featTsStartHint => 'e.g. 500 BCE or 2020-01-01';
+  String get featTsStartHint => 'π.χ. 500 BCE ή 2020-01-01';
 
   @override
-  String get featTsEndDate => 'End Date / Epoch';
+  String get featTsEndDate => 'Ημερομηνία Λήξης / Εποχή';
 
   @override
-  String get featTsEndHint => 'e.g. 2026-01-01 or now';
+  String get featTsEndHint => 'π.χ. 2026-01-01 ή now';
 
   @override
   String get featTsParseError =>
-      'Could not parse one or both dates. Try YYYY-MM-DD or \"500 BCE\".';
+      'Δεν ήταν δυνατή η ανάλυση μιας ή και των δύο ημερομηνιών. Δοκιμάστε YYYY-MM-DD ή \"500 BCE\".';
 
   @override
-  String get featTsDatesMustDiffer => 'Start and end dates must differ.';
+  String get featTsDatesMustDiffer =>
+      'Οι ημερομηνίες έναρξης και λήξης πρέπει να διαφέρουν.';
 
   @override
-  String get featTsCustomSpan => 'Custom Span';
+  String get featTsCustomSpan => 'Προσαρμοσμένο Διάστημα';
 
   @override
-  String get featTsApplySpan => 'Apply Span';
+  String get featTsApplySpan => 'Εφαρμογή Διαστήματος';
 
   @override
-  String get featTsPresetYearTitle => 'Current Year Overview';
+  String get featTsPresetYearTitle => 'Επισκόπηση Τρέχοντος Έτους';
 
   @override
   String get featTsPresetYearSub =>
-      'All solar ingresses, stations, and Full/New Moons';
+      'Όλες ηλιώσιες εισόδους, στασιάσμους και Πλησή/Νεomenias';
 
   @override
-  String get featTsPresetLunationTitle => 'Lunation Window (32 Days)';
+  String get featTsPresetLunationTitle => 'Παράθυρο Σελήνης (32 Ημέρες)';
 
   @override
   String get featTsPresetLunationSub =>
-      'Full synodic lunar cycle around scrubbed date';
+      'Πλήρης συνδικτική σεληνιακή κύκλος γύρω από καθαρημένη ημερομηνία';
 
   @override
-  String get featTsPresetDecadeTitle => 'Decade Overview (10 Years)';
+  String get featTsPresetDecadeTitle => 'Επισκόπηση Δεκαετιάς (10 Χρόνια)';
 
   @override
   String get featTsPresetDecadeSub =>
-      'Outer planet ingresses and major conjunctions';
+      'Εισόδους εξωτερικών πλανητών και μεγάλες συν conjunctions';
 
   @override
-  String get featTsPresetCenturyTitle => 'Century Sweeper (100 Years)';
+  String get featTsPresetCenturyTitle => 'Καθαρίζων Αιώνα (100 Χρόνια)';
 
   @override
   String get featTsPresetCenturySub =>
-      'Long-wave secular Jupiter-Saturn-Pluto cycles';
+      'Μακροπρόθεσμες σεκουλαρικές κύκλους Δία-Κρόνου-Πλούτωνα';
 
   @override
-  String get featTsPresetSaturnTitle => 'Saturn Return Window';
+  String get featTsPresetSaturnTitle => 'Παράθυρο Επιστροφής Κρόνου';
 
   @override
   String featTsPresetSaturnSub(Object anchor) {
-    return 'Biwheel reference at $anchor across ~29.5y cycle';
+    return 'Διπλόχρονο αναφορά σε $anchor μέσω κύκλου ~29.5 ετών';
   }
 
   @override
-  String get featTsPresetHorizonTitle => 'Transit Horizon (±5Y Centered)';
+  String get featTsPresetHorizonTitle => 'Ορίζοντας Μεταβασεων (±5Y Κεντρικο)';
 
   @override
   String get featTsPresetHorizonSub =>
-      'Symmetric orbital window around current sky without countdown framing';
+      'Συμμετρικός ορβιτικός παράθυρος γύρω από τον τρέχοντα ουρανό χωρίς πλαίσιο μετριασμού';
 
   @override
-  String get featTsPresetFullTitle => 'Full DE441 Ephemeris (~30,000 Years)';
+  String get featTsPresetFullTitle => 'Πλήρης Εφημερίδα DE441 (~30.000 Χρόνια)';
 
   @override
   String get featTsPresetFullSub =>
-      'Explore the entire JPL DE441 deep-time horizon';
+      'Εξερευνήστε ολόκληρο ορίζοντας βαθύχρονου JPL DE441';
 
   @override
-  String get featTsAnchorCase => 'case chart';
+  String get featTsAnchorCase => 'υπόθεση χάρτη';
 
   @override
-  String get featTsAnchorJd => 'scrubbed JD';
+  String get featTsAnchorJd => 'καθαρημένο JD';
 
   @override
-  String get featTsAutoTimelines => 'AUTO-GENERATED TIMELINES';
+  String get featTsAutoTimelines => 'ΑΥΤΟΜΑΤΑ ΧΡΟΝΟΔΙΑΓΡΑΜΜΑΤΑ';
 
   @override
-  String get featTsCaseMaps => 'CASE ORBITAL CYCLE MAPS';
+  String get featTsCaseMaps => 'ΧΑΡΤΗΣ ΚΥΚΛΟΥ ΟΡΒΙΤΑΣ ΥΠΟΘΕΣΗΣ';
 
   @override
   String featTsCaseMapTitle(Object title) {
-    return '$title — 120Y Orbital Cycle Map';
+    return '$title — Χάρτης Ορβιτικού Κύκλου 120Χ';
   }
 
   @override
-  String get featTsCaseMapSub => 'Scrub with case chart pinned on outer wheel';
+  String get featTsCaseMapSub =>
+      'Σκρμπ με υπόθεση χάρτη επινεμένη στον εξωτερικό τροχό';
 
   @override
-  String get featTsLocation => 'Location';
+  String get featTsLocation => 'Τοποθεσία';
 
   @override
-  String get featTsGeneralSky => 'General Sky';
+  String get featTsGeneralSky => 'Γενικός Ουρανός';
 
   @override
-  String get featTsTitle => 'Time Scrubber';
+  String get featTsTitle => 'Χρονοσκόπηση';
 
   @override
-  String get featTsApply => 'APPLY';
+  String get featTsApply => 'ΕΦΑΡΜΟΓΗ';
 
   @override
-  String get featTsOpenChart => 'Open full chart at scrubbed time';
+  String get featTsOpenChart => 'Άνοιγμα πλήρους χάρτη σε καθαρημένη ώρα';
 
   @override
   String featTsLocationChip(Object place) {
-    return 'Location: $place';
+    return 'Τοποθεσία: $place';
   }
 
   @override
-  String get featTsCity => 'City';
+  String get featTsCity => 'Πόλη';
 
   @override
-  String get featTsHouseSystem => 'House System';
+  String get featTsHouseSystem => 'Σύστημα Σπιτιών';
 
   @override
-  String get featTsWholeSign => 'Whole Sign (W)';
+  String get featTsWholeSign => 'Ολόκληρο Ζώδιο (W)';
 
   @override
-  String get featTsEqual => 'Equal (E)';
+  String get featTsEqual => 'Ίσες (E)';
 
   @override
   String featTsHouses(Object hsys) {
-    return 'Houses: $hsys';
+    return 'Σπίτια: $hsys';
   }
 
   @override
-  String get featTsAuto => 'Auto';
+  String get featTsAuto => 'Αυτόματα';
 
   @override
   String featTsQuickSpan(Object code) {
-    return 'Quick span preset $code';
+    return 'Προκαθορισμένο διάστημα $code';
   }
 
   @override
-  String get featTsLocatedDial => 'LOCATED DIAL';
+  String get featTsLocatedDial => 'ΔΙΑΔΡΟΜΗ ΣΤΟΙΧΕΙΩΝ';
 
   @override
-  String get featTsHouselessSky => 'HOUSELESS SKY';
+  String get featTsHouselessSky => 'ΟΥΡΑΝΟΣ ΧΩΡΙΣ ΣΠΙΤΙΑ';
 
   @override
-  String get featTsAspectsOn => 'ASPECTS ON';
+  String get featTsAspectsOn => 'ΑΣΦΑΛΕΣ ΣΕ ΕΝΕΡΓΕΙΑ';
 
   @override
-  String get featTsAspectsOff => 'ASPECTS OFF';
+  String get featTsAspectsOff => 'ΑΣΦΑΛΕΣ ΣΕ ΑΝΕΝΕΡΓΕΙΑ';
 
   @override
-  String get featTsScrubHint => 'Scrub timeline to inspect planetary telemetry';
+  String get featTsScrubHint =>
+      'Σκαρμπάρισμα χρονοδιαγράμματος για εξέταση πλανητικών δεδομένων';
 
   @override
-  String get featTsTelemetry => 'TIMELINE TELEMETRY';
+  String get featTsTelemetry => 'ΤΗΛΕΜΕΤΡΙΑ ΧΡΟΝΟΔΙΑΓΡΑΜΜΑΤΟΣ';
 
   @override
-  String get featTsRelevant => 'RELEVANT TRANSITS & ASPECTS';
+  String get featTsRelevant => 'ΣΧΕΤΙΚΕΣ ΠΑΡΟΔΟΙ & ΑΣΦΑΛΕΣ';
 
   @override
-  String get featTsBodies => 'BODIES';
+  String get featTsBodies => 'ΣΩΜΑΤΙΔΙΑ';
 
   @override
   String featTsHouseAbbr(Object n) {
-    return 'H$n';
+    return 'Σ$n';
   }
 
   @override
-  String get featTsCrossAspects => 'CROSS-ASPECTS TO REFERENCE';
+  String get featTsCrossAspects => 'ΔΙΑΓΟΝΙΑΚΑ ΑΣΦΑΛΕΣ ΠΡΟΣ ΑΝΑΦΟΡΑ';
 
   @override
   String featTsActiveAspects(int count) {
-    return 'ACTIVE ASPECTS ($count)';
+    return 'ΕΝΕΡΓΑ ΑΣΦΑΛΕΣ ($count)';
   }
 
   @override
-  String get featTsRefConnector => 'ref ';
+  String get featTsRefConnector => 'αναφορά ';
 
   @override
   String shellCrashPrompt(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'PARABOLA ran into $count problems last time.',
-      one: 'PARABOLA ran into a problem last time.',
+      other: 'Το PARABOLA αντιμετώπισε $count προβλήματα την τελευταία φορά.',
+      one: 'Το PARABOLA αντιμετώπισε πρόβλημα την τελευταία φορά.',
     );
     return '$_temp0';
   }
 
   @override
-  String get shellReport => 'Report';
+  String get shellReport => 'Αναφορά';
 
   @override
   String shellNoChartMatches(String query) {
-    return 'No saved chart matches \"$query\".';
+    return 'Δεν βρέθηκε αποθηκευμένο χαρτί που να ταιριάζει με \"$query\".';
   }
 
   @override
-  String get shellAttachFileTitle => 'Attach Received File to Case';
+  String get shellAttachFileTitle => 'Συνημμένο Αρχείο στην Περίπτωση';
 
   @override
-  String get shellAttachCreateNewCase => 'Create new Case for this file';
+  String get shellAttachCreateNewCase =>
+      'Δημιουργία νέας Περίπτωσης για αυτό το αρχείο';
 
   @override
-  String get shellAttachNewCaseTitle => 'New Case Title';
+  String get shellAttachNewCaseTitle => 'Τίτλος Νέας Περίπτωσης';
 
   @override
-  String get shellAttachNewCaseHint => 'e.g. Incoming Evidence';
+  String get shellAttachNewCaseHint => 'π.χ. Εισερχόμενο Αποδεικτικό';
 
   @override
-  String get shellAttachTargetCase => 'Target Case';
+  String get shellAttachTargetCase => 'Στόχος Περίπτωσης';
 
   @override
-  String get shellAttachCaption => 'Caption (optional)';
+  String get shellAttachCaption => 'Επigraphή (προαιρετικό)';
 
   @override
-  String get shellAttach => 'Attach';
+  String get shellAttach => 'Σύναψη';
 
   @override
   String shellAttachedToCase(String file) {
-    return 'Attached \"$file\" to case';
+    return 'Συνημμένο \"$file\" στην περίπτωση';
   }
 
   @override
-  String get shellThisCase => 'this case';
+  String get shellThisCase => 'αυτή η περίπτωση';
 
   @override
   String shellMoveCaseToBinTitle(String title) {
-    return 'Move \"$title\" to Recovery Bin?';
+    return 'Μετακίνηση \"$title\" στο Κιβώτιο Ανάκτησης;';
   }
 
   @override
   String get shellMoveCaseToBinMessage =>
-      'This case and its charts, notes, ZR pages, and media will be moved to the Recovery Bin so you can restore them anytime.';
+      'Αυτή η περίπτωση και τα χαρτιά, σημειώσεις, σελίδες ZR και μέσα θα μετακινηθούν στο Κιβώτιο Ανάκτησης για να μπορείτε να τις επαναφέρετε οποιαδήποτε στιγμή.';
 
   @override
   String shellCouldNotDeleteCase(String error) {
-    return 'Could not delete case: $error';
+    return 'Αδυναμία διαγραφής περίπτωσης: $error';
   }
 
   @override
   String shellMovedCaseToBin(String title) {
-    return 'Moved \"$title\" to Recovery Bin.';
+    return 'Μετακινήθηκε \"$title\" στο Κιβώτιο Ανάκτησης.';
   }
 
   @override
-  String get shellUndo => 'UNDO';
+  String get shellUndo => 'ΑΝΑΚΑΛΥΨΗ';
 
   @override
-  String get shellAppearanceTooltip => 'Appearance, Accessibility & Advanced';
+  String get shellAppearanceTooltip =>
+      'Εμφάνιση, Προσβασιμότητα & Προχωρημένες';
 
   @override
-  String get shellDiagnosticsTooltip => 'System Diagnostics & Intent Bus';
+  String get shellDiagnosticsTooltip =>
+      'Διαγνωστικά Συστήματος & Ιερεύς Προσδοκίας';
 
   @override
-  String get shellMoreOptionsTooltip => 'More Options & Lenses';
+  String get shellMoreOptionsTooltip => 'Περισσότερες Επιλογές & Φακοί';
 
   @override
-  String get shellMenuCreateShare => 'Create & Share: Stickers, Videos, Posts';
+  String get shellMenuCreateShare =>
+      'Δημιουργία & Κοινή Χρήση: Στικερ, Βίντεο, Αναρτήσεις';
 
   @override
-  String get shellMenuReportProblem => 'Report a Problem';
+  String get shellMenuReportProblem => 'Αναφορά Προβλήματος';
 
   @override
-  String get shellSupportParabola => 'Support PARABOLA';
+  String get shellSupportParabola => 'Υποστήριξη PARABOLA';
 
   @override
-  String get shellMenuQrImport => 'Scan or Import Chart QR';
+  String get shellMenuQrImport => 'Σάρωση ή Εισαγωγή QR Χαρτιού';
 
   @override
-  String get shellMenuMassImport => 'Import Chart Files';
+  String get shellMenuMassImport => 'Εισαγωγή Αρχείων Χαρτών';
 
   @override
   String get shellMenuCast => 'Cast / Wide TV Stage';
 
   @override
-  String get shellMenuWallpaper => 'Chart Wallpaper & Glass';
+  String get shellMenuWallpaper => 'Χαρτί τοίχου Χάρτη & Γυαλί';
 
   @override
-  String get shellMenuContribute => 'Contribute to KB';
+  String get shellMenuContribute => 'Συνεισφορά στη Βάση Γνώσεων';
 
   @override
-  String get shellMenuBackup => 'Vault Backup & Sync';
+  String get shellMenuBackup => 'Αντίγραφο Ασφαλείας & Συγχρονισμός Τρελού';
 
   @override
-  String get shellRecoveryBin => 'Recovery Bin';
+  String get shellRecoveryBin => 'Κιβώτιο Ανάκτησης';
 
   @override
-  String get shellMenuThemes => 'Themes & Accessibility';
+  String get shellMenuThemes => 'Θέματα & Προσβασιμότητα';
 
   @override
-  String get shellMenuDisableMultiTab => 'Disable Multi-Tab Browser';
+  String get shellMenuDisableMultiTab => 'Απενεργοποίηση Πολυ-Καρτέλας';
 
   @override
-  String get shellMenuEnableMultiTab => 'Enable Multi-Tab Browser';
+  String get shellMenuEnableMultiTab => 'Ενεργοποίηση Πολυ-Καρτέλας';
 
   @override
-  String get shellMenuNewDesktopWindow => 'New Desktop Window';
+  String get shellMenuNewDesktopWindow => 'Νέο Παράθυρο Επιφάνειας Εργασίας';
 
   @override
   String get shellMenuIntentBus => 'Aphelion Intent Bus';
 
   @override
-  String get shellEmptyVaultTitle => 'Your PARABOLA Vault is Empty';
+  String get shellEmptyVaultTitle => 'Το Τρελό σας PARABOLA είναι Άδειο';
 
   @override
   String get shellEmptyVaultBody =>
-      'Create your first natal, event, relationship, or investigation chart — or restore from a .parabola-backup archive.';
+      'Δημιουργήστε τον πρώτο σας γενεθλιακό, γεγονότος, σχέσης ή έρευνα χάρτη — ή επαναφέρετε από αρχείο .parabola-backup.';
 
   @override
-  String get shellCreateFirstChart => 'Create First Chart';
+  String get shellCreateFirstChart => 'Δημιουργία Πρώτου Χάρτη';
 
   @override
-  String get shellRestoreBackup => 'Restore Backup';
+  String get shellRestoreBackup => 'Επαναφορά Αντιγράφου Ασφαλείας';
 
   @override
-  String get shellSetUpProfile => 'Set Up Investigator Profile';
+  String get shellSetUpProfile => 'Ρύθμιση Προφίλ Ερευνητή';
 
   @override
-  String get shellImportRivalCharts => 'Import Rival Charts';
+  String get shellImportRivalCharts => 'Εισαγωγή Χαρτών Ριβάλ';
 
   @override
   String shellNoCasesMatch(String query) {
-    return 'No cases match \"$query\".';
+    return 'Καμία υπόθεση δεν ταιριάζει με \"$query\".';
   }
 
   @override
-  String get shellNavNow => 'Now';
+  String get shellNavNow => 'Τώρα';
 
   @override
-  String get shellNewCaseTooltip => 'New case';
+  String get shellNewCaseTooltip => 'Νέα υπόθεση';
 
   @override
-  String get shellContributeEntry => 'Contribute Knowledge Entry';
+  String get shellContributeEntry => 'Συνεισφορά Γνώσης';
 
   @override
-  String get shellKbArticlesLenses => 'Articles & Lenses';
+  String get shellKbArticlesLenses => 'Άρθρα & Φακοί';
 
   @override
   String get caseImportNativeMissing =>
-      'Native astrology core library is not loaded; build libparabola_cli to import files.';
+      'Η βιβλιοθήκη πυρήνα αστρολογίας δεν φορτώθηκε; δημιουργήστε το libparabola_cli για εισαγωγή αρχείων.';
 
   @override
   String caseImportSelectedFiles(int count) {
-    return '$count selected files';
+    return '$count επιλεγμένα αρχεία';
   }
 
   @override
   String get caseImportNoChartsInFiles =>
-      'No valid birth/event charts found in selected file(s).';
+      'Δεν βρέθηκαν έγκυροι γενεθλιακοί ή γεγονότων χάρτες στα επιλεγμένα αρχεία.';
 
   @override
   String caseImportPreviewFailed(String error) {
-    return 'Preview failed: $error';
+    return 'Αποτυχία προεπισκόπησης: $error';
   }
 
   @override
-  String get caseImportEnterPath => 'Enter a file path or pick a file.';
+  String get caseImportEnterPath =>
+      'Εισάγετε μια διαδρομή αρχείου ή επιλέξτε ένα αρχείο.';
 
   @override
-  String get caseImportPasteFirst => 'Paste or extract chart text first.';
+  String get caseImportPasteFirst =>
+      'Επικολλήστε ή εξαγάγετε κείμενο χάρτη πρώτα.';
 
   @override
   String get caseImportNoDateRows =>
-      'Could not detect valid birth/event date rows in input.';
+      'Δεν ήταν δυνατο να εντοπιστούν έγκυρες γραμμές ημερομηνιών γενέθλιας/γεγονότος στην είσοδο.';
 
   @override
   String caseImportParseFailed(String error) {
-    return 'Parse failed: $error';
+    return 'Αποτυχία ανάλυσης: $error';
   }
 
   @override
-  String get caseImportEnterUrl => 'Enter a webpage URL to fetch.';
+  String get caseImportEnterUrl =>
+      'Εισάγετε μια διεύθυνση URL ιστοσελίδας για ανάκτηση.';
 
   @override
   String caseImportUrlFailed(String error) {
-    return 'URL extraction failed: $error';
+    return 'Αποτυχία εξαγωγής URL: $error';
   }
 
   @override
   String caseImportGeminiFailed(String error) {
-    return 'Gemini extraction failed: $error';
+    return 'Αποτυχία εξαγωγής Gemini: $error';
   }
 
   @override
   String get caseImportPromptCopied =>
-      'Copied Assistant Extraction Prompt! Paste it into Gemini / Apple Intelligence / ChatGPT and paste or share the JSON back.';
+      'Το Ερώτημα Εξαγωγής Βοήθου Αντιγράφθηκε! Επικολλήστε το στο Gemini / Apple Intelligence / ChatGPT και επικολλήστε ή κοινοποιήστε το JSON πίσω.';
 
   @override
   String get caseImportDetailsCopied =>
-      'Import details copied. Describe the issue and send the report.';
+      'Λεπτομέρειες εισαγωγής αντιγράφθηκαν. Περιγράψτε το πρόβλημα και στείλτε την αναφορά.';
 
   @override
   String caseImportImported(int count) {
-    return 'Imported $count chart(s)';
+    return 'Εισήχθησαν $count χάρτες';
   }
 
   @override
   String caseImportImportedInbox(int count) {
-    return 'Imported $count chart(s) into Inbox for sorting';
+    return 'Εισήχθησαν $count χάρτες στο Εισερχόμενα για ταξινόμηση';
   }
 
   @override
   String caseImportFailed(String error) {
-    return 'Import failed: $error';
+    return 'Αποτυχία εισαγωγής: $error';
   }
 
   @override
-  String get caseImportTitle => 'RIVAL IMPORT & AI EXTRACT';
+  String get caseImportTitle => 'ΕΙΣΑΓΩΓΗ ΡΙΒΑΛ & ΕΞΑΓΩΓΗ ΤΕΧΝΗΤΗΣ ΝΟΗΜΟΣΥΝΗΣ';
 
   @override
-  String get caseImportTabFiles => 'Files';
+  String get caseImportTabFiles => 'Αρχεία';
 
   @override
-  String get caseImportTabPaste => 'Paste';
+  String get caseImportTabPaste => 'Επικόλληση';
 
   @override
   String get caseImportTabAi => 'AI & Web';
 
   @override
-  String get caseImportFilesHeading => 'Mass-Import Rival Chart Files';
+  String get caseImportFilesHeading => 'Μαζική Εισαγωγή Αρχείων Ριβάλ Chart';
 
   @override
   String get caseImportFilesIntro =>
-      'Pick one or multiple exports from Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, or CSV/TSV/JSON.';
+      'Επιλέξτε ένα ή περισσότερα αρχεία εξαγωγής από Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, ή CSV/TSV/JSON.';
 
   @override
-  String get caseImportPickFiles => 'Pick Rival Files or Exports';
+  String get caseImportPickFiles => 'Επιλογή Αρχείων Ριβάλ ή Εξαγωγών';
 
   @override
-  String get caseImportPathLabel => 'Or enter file path directly';
+  String get caseImportPathLabel => 'Ή εισαγωγή διαδρομής αρχείου απευθείας';
 
   @override
-  String get caseImportPreview => 'Preview';
+  String get caseImportPreview => 'Προεπισκόπηση';
 
   @override
   String caseImportSelected(String files) {
-    return 'Selected: $files';
+    return 'Επιλεγμένα: $files';
   }
 
   @override
   String caseImportFormatsHeading(int count) {
-    return 'SUPPORTED RIVAL & STANDARD FORMATS ($count)';
+    return 'ΥΠΟΣΤΗΡΙΚΤΑ ΡΙΒΑΛ & ΣΤΑΝΤΑΝΤ FORMATS ($count)';
   }
 
   @override
-  String get caseImportFormatAuto => 'Auto-detect any format';
+  String get caseImportFormatAuto => 'Αυτόματη ανίχνευση μορφής';
 
   @override
   String get caseImportFormatSmartText => 'Smart Webpage HTML / Natural Text';
 
   @override
-  String get caseImportFormatHintLabel => 'Format Hint';
+  String get caseImportFormatHintLabel => 'Σημείωση Μορφής';
 
   @override
   String get caseImportPasteLabel =>
-      'Paste XML, JSON, QCK, AAF, Astrolog script, Astro-Seek URL(s), or plain text bio';
+      'Επικολλήστε XML, JSON, QCK, AAF, σενάριο Astrolog, URL(s) Astro-Seek, ή απλό κείμενο βιογραφίας';
 
   @override
-  String get caseImportParsePreview => 'Parse & Preview';
+  String get caseImportParsePreview => 'Ανάλυση & Προεπισκόπηση';
 
   @override
   String get caseImportUrlHeading =>
-      'Webpage & URL Extractor (Offline Heuristic + AI)';
+      'Εξαγωγή Ιστοσελίδας & URL (Αφετηρία Offline + AI)';
 
   @override
   String get caseImportUrlIntro =>
-      'Fetch an Astro-Seek, Astrotheme, Astrodienst, or Wikipedia bio page and extract birth date, time, and city directly into PARABOLA.';
+      'Λήψη σελίδας Astro-Seek, Astrotheme, Astrodienst, ή Wikipedia και εξαγωγή ημερομηνίας, ώρας και πόλης γενναίων απευθείας στο PARABOLA.';
 
   @override
-  String get caseImportFetchUrl => 'Fetch URL & Extract Offline';
+  String get caseImportFetchUrl => 'Λήψη URL & Εξαγωγή Offline';
 
   @override
   String get caseImportAssistantHeading =>
-      'Assistant Task Handoff (Gemini / Apple Intelligence / Siri)';
+      'Χειροκίνητη Εργασία Assistant (Gemini / Apple Intelligence / Siri)';
 
   @override
   String get caseImportAssistantIntro =>
-      'Ask Gemini, Apple Intelligence, or Siri Shortcuts to read what is on your screen using our structured `parabola-extract-v1` task prompt, or highlight text on Android and choose \"Cast in PARABOLA\".';
+      'Ρωτήστε το Gemini, το Apple Intelligence, ή το Siri Shortcuts να διαβάσει αυτό που είναι στην οθόνη σας χρησιμοποιώντας το δομημένο `parabola-extract-v1` prompt εργασίας μας, ή επισημάνετε κείμενο στο Android και επιλέξτε \"Cast in PARABOLA\".';
 
   @override
-  String get caseImportCopyPrompt => 'Copy Task Prompt for Assistant';
+  String get caseImportCopyPrompt => 'Αντιγραφή Task Prompt για Assistant';
 
   @override
   String get caseImportGeminiHeading =>
-      'Direct Gemini Vision / Text Extraction (BYOK)';
+      'Απευθείας Εξαγωγή Gemini Vision / Text (BYOK)';
 
   @override
-  String get caseImportGeminiKey => 'Gemini API Key (stored locally only)';
+  String get caseImportGeminiKey =>
+      'Κλειδί API Gemini (αποθηκεύεται τοπικά μόνο)';
 
   @override
-  String get caseImportRememberKey => 'Remember key locally';
+  String get caseImportRememberKey => 'Απομνημόνευση κλειδιού τοπικά';
 
   @override
-  String get caseImportGeminiModel => 'Gemini Model';
+  String get caseImportGeminiModel => 'Μοντέλο Gemini';
 
   @override
   String get caseImportGeminiFast => 'gemini-2.5-flash (Fast Multimodal)';
@@ -7919,13 +8024,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get caseImportGeminiPro => 'gemini-2.5-pro (High Precision)';
 
   @override
-  String get caseImportPickScreenshot => 'Pick Screenshot';
+  String get caseImportPickScreenshot => 'Επιλογή Στιγμιότυπου Οθόνης';
 
   @override
-  String get caseImportExtractGemini => 'Extract with Gemini';
+  String get caseImportExtractGemini => 'Εξαγωγή με Gemini';
 
   @override
-  String get caseImportEditSource => 'Edit Source';
+  String get caseImportEditSource => 'Επεξεργασία Πηγής';
 
   @override
   String caseImportPreviewCount(int count, String format) {
@@ -7933,108 +8038,109 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get caseImportDetected => 'detected';
+  String get caseImportDetected => 'ανιχνεύθηκε';
 
   @override
-  String get caseImportDestinationMode => 'Destination Mode';
+  String get caseImportDestinationMode => 'Λειτουργία Προορισμού';
 
   @override
   String get caseImportModeSmart =>
-      'Smart (1 opens unsaved • 2+ saves to Import Inbox)';
+      'Smart (1 ανοίγει μη αποθηκευμένο • 2+ αποθηκεύει στο Import Inbox)';
 
   @override
-  String get caseImportModeInbox => 'Always Import into Inbox Case for Sorting';
+  String get caseImportModeInbox =>
+      'Πάντα Εισαγωγή στο Import Inbox Case για Ταξινόμηση';
 
   @override
-  String get caseImportModeExisting => 'Add All to Existing Case';
+  String get caseImportModeExisting => 'Προσθήκη Όλων στο Υπάρχον Case';
 
   @override
-  String get caseImportModeSeparate => 'Create Separate Case per Chart';
+  String get caseImportModeSeparate => 'Δημιουργία Ξεχωριστού Case ανά Chart';
 
   @override
-  String get caseImportTargetCase => 'Target Case';
+  String get caseImportTargetCase => 'Στόχος Case';
 
   @override
   String get caseImportCaseFallback => 'Case';
 
   @override
-  String get caseImportInboxTitle => 'Optional Import Inbox Case Title';
+  String get caseImportInboxTitle => 'Προαιρετικός Τίτλος Import Inbox Case';
 
   @override
-  String get caseImportOpenNow => 'Open Chart Now (Unsaved Tab)';
+  String get caseImportOpenNow => 'Άνοιγμα Chart Τώρα (Αποθηκευμένη Καρτέλα)';
 
   @override
   String caseImportCommit(int count) {
-    return 'Import $count Chart(s)';
+    return 'Εισαγωγή $count Χάρτη(ων)';
   }
 
   @override
-  String get caseImportReportIssue => 'Report an Import Issue';
+  String get caseImportReportIssue => 'Αναφορά Προβλήματος Εισαγωγής';
 
   @override
-  String get caseImportChartFallback => 'Chart';
+  String get caseImportChartFallback => 'Χάρτης';
 
   @override
-  String get caseImportLocationUnknown => 'Location Unknown';
+  String get caseImportLocationUnknown => 'Τοπολογία Άγνωστη';
 
   @override
   String caseImportMoreCharts(int count) {
-    return '+ $count more charts in batch…';
+    return '+ $count περισσότερα χάρτη στο χαρτί εισαγωγής…';
   }
 
   @override
-  String get chartUnpinFromWheel => 'Unpin from wheel';
+  String get chartUnpinFromWheel => 'Αποσύνδεση από τον τροχό';
 
   @override
   String chartTabPlanets(int count) {
-    return 'Planets ($count)';
+    return 'Πλανήτες ($count)';
   }
 
   @override
-  String get chartTabHouses => 'Houses';
+  String get chartTabHouses => 'Σπίτια';
 
   @override
   String chartTabLots(int count) {
-    return 'Lots ($count)';
+    return 'Λώτοι ($count)';
   }
 
   @override
   String chartTabAspects(int count) {
-    return 'Aspects ($count)';
+    return 'Ασπέκτ ($count)';
   }
 
   @override
   String chartTabMidpoints(int count) {
-    return 'Midpoints ($count)';
+    return 'Μέσα ($count)';
   }
 
   @override
   String chartTabStarsCount(int count) {
-    return 'Stars ($count)';
+    return 'Αστέρια ($count)';
   }
 
   @override
-  String get chartTabStars => 'Stars';
+  String get chartTabStars => 'Αστέρια';
 
   @override
   String chartTabAsteroidsCount(int count) {
-    return 'Asteroids ($count)';
+    return 'Αστεροειδείς ($count)';
   }
 
   @override
   String get chartLotsNotInActualSky =>
-      'Lots are not defined in Actual-Sky mode: they are read by 30° sign.';
+      'Οι Λώτοι δεν ορίζονται στη λειτουργία Actual-Sky: διαβάζονται κατά 30° ζώδιο.';
 
   @override
   String get chartDashasNotInActualSky =>
-      'Dashas are not defined in Actual-Sky mode: they are counted from nakshatras.';
+      'Τα Dashas δεν ορίζονται στη λειτουργία Actual-Sky: μετράνται από τα nakshatras.';
 
   @override
   String get chartDashaTabEmpty =>
-      'Open the full Vimshottari & Yogini Dasha Explorer or wait for Sidereal ephemeris analysis.';
+      'Ανοίξτε τον Πλήρη Εξερευνητή Vimshottari & Yogini Dasha ή περιμένετε ανάλυση Σιδηρικού Εφημερίδιου.';
 
   @override
-  String get chartOpenDashaExplorer => 'Open Dasha Explorer (L1–L5)';
+  String get chartOpenDashaExplorer => 'Ανοίξτε Εξερευνητή Dasha (L1–L5)';
 
   @override
   String chartBakedDasha(String system) {
@@ -8042,17 +8148,17 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get chartDashaAlertsActive => 'Dasha Alerts Active';
+  String get chartDashaAlertsActive => 'Ενεργοποιήθηκαν Ειδοποιήσεις Dasha';
 
   @override
-  String get chartDashaAlertsSubscribe => 'Subscribe Dasha Alerts';
+  String get chartDashaAlertsSubscribe => 'Εγγραφή σε Ειδοποιήσεις Dasha';
 
   @override
-  String get chartDashaGuideTooltip => 'Vimshottari Dasha Guide';
+  String get chartDashaGuideTooltip => 'Οδηγός Vimshottari Dasha';
 
   @override
   String chartNakshatraPadaLord(String nakshatra, String pada, String lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (Pada $pada) • Κυριεύει: $lord';
   }
 
   @override
@@ -8062,88 +8168,89 @@ class AppLocalizationsEl extends AppLocalizations {
     String lord,
     String ayanamsa,
   ) {
-    return '$nakshatra (Pada $pada) • Lord: $lord • Ayanamsa: $ayanamsa';
+    return '$nakshatra (Pada $pada) • Κυριεύει: $lord • Ayanamsa: $ayanamsa';
   }
 
   @override
   String chartBirthBalanceActive(String balance, String active) {
-    return 'Birth Balance: $balance • Active: $active';
+    return 'Ισορροπία Γέννησης: $balance • Ενεργό: $active';
   }
 
   @override
-  String get chartOpenFullDashaExplorer => 'Open Full Dasha Explorer (L1–L5)';
+  String get chartOpenFullDashaExplorer =>
+      'Ανοίξτε Πλήρη Εξερευνητή Dasha (L1–L5)';
 
   @override
-  String get chartDashaBalanceSuffix => ' (bal)';
+  String get chartDashaBalanceSuffix => ' (ισορροπία)';
 
   @override
-  String get chartActiveBadge => 'ACTIVE';
+  String get chartActiveBadge => 'ΕΝΕΡΓΟ';
 
   @override
-  String get chartNoPlanetaryData => 'No planetary data.';
+  String get chartNoPlanetaryData => 'Δεν υπάρχουν planetarικά δεδομένα.';
 
   @override
   String get chartActualSkyPlanetsNote =>
-      'Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart\'s place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.';
+      'Αυθεντικός ουρανός: κάθε σώμα βρίσκεται στο созвездие της IAU στο οποίο εμφανίζεται, τοποθετημένο με αύξηση και κλίση όπως φαίνεται από το σημείο του χάρτη. Τα ασπέκτ και τα επαφές με αστέρια είναι πραγματικές γωνίες στον ουρανό. Τα ζώδια, η αξιοπρέπεια, η κυριαρχία, τα όρια, τα δεκάν και τα nakshatras δεν ορίζονται στη λειτουργία Actual-Sky.';
 
   @override
   String chartDegFrom(String deg, String name) {
-    return '$deg° from $name';
+    return '$deg° από $name';
   }
 
   @override
   String chartSignsList(String signs) {
-    return 'Signs: $signs';
+    return 'Ζώδια: $signs';
   }
 
   @override
-  String get chartHousesOmitted => 'Omitted (Houseless)';
+  String get chartHousesOmitted => 'Παρελήφθη (Χωρίς Σπίτι)';
 
   @override
-  String get chartMetaZodiac => 'Zodiac';
+  String get chartMetaZodiac => 'Ζωδιακός';
 
   @override
   String get chartMetaAyanamsa => 'Ayanamsa';
 
   @override
-  String get chartMetaObliquity => 'Obliquity';
+  String get chartMetaObliquity => 'Κλίση';
 
   @override
   String get chartHouselessNote =>
-      'House cusps and local horizon angles (Ascendant, Midheaven) are omitted because exact birth time or geographic coordinates are unknown. Planetary longitudes reflect the uncertain window.';
+      'Οι κορυφές σπιτιών και οι τοπικές γωνίες ορίζοντος (Ανατολικός, Μεσούρανος) παραλείπονται επειδή η ακριβής ώρα γέννησης ή οι γεωγραφικές συντεταγμένες είναι άγνωστες. Οι πλανητικές طولιότητες αντικατοπτρίζουν τον αβέβαιο χρόνο.';
 
   @override
-  String get chartAngleAsc => 'Ascendant (ASC)';
+  String get chartAngleAsc => 'Ανατολικός (ASC)';
 
   @override
-  String get chartAngleMc => 'Midheaven (MC)';
+  String get chartAngleMc => 'Μεσούρανος (MC)';
 
   @override
-  String get chartAngleDsc => 'Descendant (DSC)';
+  String get chartAngleDsc => 'Δυτικός (DSC)';
 
   @override
   String get chartAngleIc => 'Imum Coeli (IC)';
 
   @override
-  String get chartMetaSect => 'Sect';
+  String get chartMetaSect => 'Σεκτ';
 
   @override
-  String get chartSectDay => 'Day';
+  String get chartSectDay => 'Ημέρα';
 
   @override
-  String get chartSectNight => 'Night';
+  String get chartSectNight => 'Νύχτα';
 
   @override
-  String get chartCardinalAngles => 'CARDINAL ANGLES';
+  String get chartCardinalAngles => 'ΚΑΡΔΙΝΑΛΙΕΣ ΓΩΝΙΕΣ';
 
   @override
-  String get chartHouseCusps => 'HOUSE CUSPS';
+  String get chartHouseCusps => 'ΑΚΡΩΤΗΡΙΑ ΣΠΙΤΩΝ';
 
   @override
-  String get chartSiderealFingerprint => 'SIDEREAL REPRODUCIBILITY FINGERPRINT';
+  String get chartSiderealFingerprint => 'ΣΙΔΗΡΕΟΔΑΚΤΥΛΙΚΟ ΑΝΑΠΑΡΑΓΟΓΙΚΟΤΗΤΑΣ';
 
   @override
-  String get chartObservatoryButton => 'OBSERVATORY';
+  String get chartObservatoryButton => 'ΑΣΤΕΡΟΣΚΟΠΕΙΟ';
 
   @override
   String get chartLotsUnavailable =>
@@ -8155,32 +8262,32 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get chartLotFortune => 'Fortune';
+  String get chartLotFortune => 'Τύχη';
 
   @override
-  String get chartLotSpirit => 'Spirit';
+  String get chartLotSpirit => 'Πνεύμα';
 
   @override
-  String get chartLotEros => 'Eros';
+  String get chartLotEros => 'Έρως';
 
   @override
-  String get chartLotNecessity => 'Necessity';
+  String get chartLotNecessity => 'Ανάγκη';
 
   @override
-  String get chartLotCourage => 'Courage';
+  String get chartLotCourage => 'Θάρρος';
 
   @override
-  String get chartLotVictory => 'Victory';
+  String get chartLotVictory => 'Νίκη';
 
   @override
-  String get chartLotNemesis => 'Nemesis';
+  String get chartLotNemesis => 'Νέμεσις';
 
   @override
   String get toolPlanSearchCityLabel =>
       'Search city (changes elevation & skyline)';
 
   @override
-  String get toolPlanCase => 'Case';
+  String get toolPlanCase => 'Περίπτωση';
 
   @override
   String toolPlanSuperimposedAnnounce(Object label) {
@@ -8193,13 +8300,13 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get toolPlanTitle => 'PLANETARIUM';
+  String get toolPlanTitle => 'ΠΛΑΝΗΤΑΡΙΟ';
 
   @override
-  String get toolPlanObserver => 'Observer';
+  String get toolPlanObserver => 'Παρατηρητής';
 
   @override
-  String get toolPlanGeocentric => 'Geocentric Ephemeris';
+  String get toolPlanGeocentric => 'Γεωκεντρική Εφημερίδα';
 
   @override
   String toolPlanWindingTo(Object label) {
@@ -8207,7 +8314,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get toolPlanTranslucentGround => 'Translucent Ground';
+  String get toolPlanTranslucentGround => 'Μισήδιαφανές Εδάφος';
 
   @override
   String get toolPlanRaDecDome => 'RA/Dec Dome • Equator Horizontal';
@@ -8234,13 +8341,13 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get toolPlanPause => 'Pause';
+  String get toolPlanPause => 'Παύση';
 
   @override
-  String get toolPlanAnimate => 'Animate';
+  String get toolPlanAnimate => 'Κίνηση';
 
   @override
-  String get toolPlanWind => 'Wind';
+  String get toolPlanWind => 'Ανάβαλμα';
 
   @override
   String toolPlanSuperimpose(Object label) {
@@ -8253,10 +8360,10 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get toolPlanChartsHeading => 'CHARTS IN THIS CASE';
+  String get toolPlanChartsHeading => 'ΧΑΡΤΗΣ ΣΕ ΑΥΤΗ ΤΗΝ ΠΕΡΙΠΤΩΣΗ';
 
   @override
-  String get toolPlanObserverHorizonLocation => 'Observer Horizon Location';
+  String get toolPlanObserverHorizonLocation => 'Τοποθεσία Ορίζοντα Παρατηρητή';
 
   @override
   String get toolPlanTypeACityNameEGDenverTokyoZermatt =>
@@ -8264,157 +8371,158 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get toolPlanTapToSetObserverHorizonLocation =>
-      'Tap to set Observer Horizon Location';
+      'Κάντε κλικ για ορισμό τοποθεσίας ορίζοντα παρατηρητή';
 
   @override
   String get toolPlanCastPlanetariumToWideDisplay =>
-      'Cast Planetarium to Wide Display';
+      'Αποστολή πλανηταρίου σε ευρύ displey';
 
   @override
-  String get toolPlanChartsInThisCase => 'Charts in this case';
+  String get toolPlanChartsInThisCase => 'Χάρτες σε αυτήν την περίπτωση';
 
   @override
-  String get toolPlanResetCameraView => 'Reset Camera View';
+  String get toolPlanResetCameraView => 'Επαναφορά θέας κάμερας';
 
   @override
-  String get toolPlanNightSky => 'NIGHT SKY';
+  String get toolPlanNightSky => 'ΝΥΧΤΙΝΟ ΟΥΡΑΝΟ';
 
   @override
-  String get toolPlanSolarSystem => 'SOLAR SYSTEM';
+  String get toolPlanSolarSystem => 'ΗΛΙΑΚΟΣ ΣΥΣΤΗΜΑΣ';
 
   @override
-  String get toolPlanArCamera => 'AR CAMERA';
+  String get toolPlanArCamera => 'AR ΚΑΜΕΡΑ';
 
   @override
-  String get toolPlanZenith => 'Zenith';
+  String get toolPlanZenith => 'Ζηνιθ';
 
   @override
-  String get toolPlanTop => 'Top';
+  String get toolPlanTop => 'Κορυφή';
 
   @override
-  String get toolPlanOblique => 'Oblique';
+  String get toolPlanOblique => 'Πλάγιο';
 
   @override
-  String get toolPlanEdge => 'Edge';
+  String get toolPlanEdge => 'Ακμή';
 
   @override
-  String get toolPlanClickToInspect => 'Click to inspect';
+  String get toolPlanClickToInspect => 'Κάντε κλικ για εξέταση';
 
   @override
-  String get toolPlanClearSelection => 'Clear selection';
+  String get toolPlanClearSelection => 'Καθαρισμός επιλογής';
 
   @override
   String get toolPlanNoEarlierChartInThisCase =>
-      'No earlier chart in this case';
+      'Δεν υπάρχει προηγούμενος χάρτης σε αυτήν την περίπτωση';
 
   @override
-  String get toolPlanWindTheSkyBackward => 'Wind the sky backward';
+  String get toolPlanWindTheSkyBackward => 'Ανάστροφή ουρανού πίσω';
 
   @override
-  String get toolPlanNow => 'Now';
+  String get toolPlanNow => 'Τώρα';
 
   @override
-  String get toolPlanChartTime => 'Chart Time';
+  String get toolPlanChartTime => 'Ώρα χάρτη';
 
   @override
-  String get toolPlanNoLaterChartInThisCase => 'No later chart in this case';
+  String get toolPlanNoLaterChartInThisCase =>
+      'Δεν υπάρχει επόμενος χάρτης σε αυτήν την περίπτωση';
 
   @override
   String get toolPlanTranslucentGroundEnabledBelowHorizonPlanetsA =>
-      'Translucent ground enabled. Below-horizon planets are visible underfoot.';
+      'Ενεργοποιήθηκε διαφανές έδαφος. Τα πλανήτες κάτω από τον ορίζοντα είναι ορατά κάτω από τα πόδια σας.';
 
   @override
   String get toolPlanOpaqueDarkSkyHorizonRestored =>
-      'Opaque dark-sky horizon restored.';
+      'Ο ατύφλως σκοτεινός ορίζοντας επαναφέρθηκε.';
 
   @override
-  String get toolPlanConstellations => 'Constellations';
+  String get toolPlanConstellations => 'Αστερισμοί';
 
   @override
-  String get toolPlanStarLabels => 'Star Labels';
+  String get toolPlanStarLabels => 'Ετικέτες αστέρων';
 
   @override
-  String get toolPlanEcliptic => 'Ecliptic';
+  String get toolPlanEcliptic => 'Εκλειπτική';
 
   @override
-  String get toolPlanEquator => 'Equator';
+  String get toolPlanEquator => 'Ισημερινός';
 
   @override
-  String get toolPlanHorizon => 'Horizon';
+  String get toolPlanHorizon => 'Ορίζοντας';
 
   @override
-  String get toolPlanHouses => 'Houses';
+  String get toolPlanHouses => 'Σπίτια';
 
   @override
-  String get toolPlanDarkSky => 'Dark Sky';
+  String get toolPlanDarkSky => 'Σκοτεινό ουρανό';
 
   @override
-  String get toolPlanAnglesVertex => 'Angles & Vertex';
+  String get toolPlanAnglesVertex => 'Γωνίες & Κορυφή';
 
   @override
-  String get toolPlanLots => 'Lots';
+  String get toolPlanLots => 'Λώτοι';
 
   @override
-  String get toolPlanAtlasFigures => 'Atlas Figures';
+  String get toolPlanAtlasFigures => 'Σχήματα Ατланτα';
 
   @override
-  String get toolPlanSignFigures => 'Sign Figures';
+  String get toolPlanSignFigures => 'Σχήματα ζώδιων';
 
   @override
-  String get toolPlanNakshatras => 'Nakshatras';
+  String get toolPlanNakshatras => 'Ναξάτρες';
 
   @override
-  String get toolPlanOrbits => 'Orbits';
+  String get toolPlanOrbits => 'Ορβιτές';
 
   @override
-  String get toolPlanZodiacSightline => 'Zodiac Sightline';
+  String get toolPlanZodiacSightline => 'Γραμμή όρασης ζωδιακού';
 
   @override
-  String get toolPlanScrubWindow => 'Scrub window';
+  String get toolPlanScrubWindow => 'Παράθυρο σκρμπ';
 
   @override
   String get toolPlanSuperimposeThisChartOnTheSky =>
-      'Superimpose this chart on the sky';
+      'Επικάλυψη αυτού του χάρτη στον ουρανό';
 
   @override
-  String get shellAllTraditionsShown => 'All traditions shown';
+  String get shellAllTraditionsShown => 'Όλες οι παράδοσεις εμφανίζονται';
 
   @override
   String shellLensesActive(int count) {
-    return '$count tradition lenses active';
+    return '$count ενεργές φακούς παράδοσης';
   }
 
   @override
-  String get shellToolsEphemerisHeader => 'EPHEMERIS & SKY TOOLS';
+  String get shellToolsEphemerisHeader => 'ΕΦΗΜΕΡΙΔΑ & ΕΞΟΠΛΙΣΜΟΣ ΟΥΡΑΝΟΥ';
 
   @override
-  String get shellToolHereNow => 'Here & Now Sky Chart';
+  String get shellToolHereNow => 'Χάρτης ουρανού Εδώ & Τώρα';
 
   @override
   String get shellToolHereNowSub =>
-      'Open real-time sky ephemeris with Timeline Scrubber';
+      'Άμεση ουράνια εφημερίδα με Timeline Scrubber';
 
   @override
   String get shellToolPlanetariumSub =>
-      'Sky positions, altitude/azimuth & NASA body cards';
+      'Θέσεις ουρανού, ύψος/αzimuth & κάρτες σωμάτων NASA';
 
   @override
   String get shellToolTimelineSub =>
-      'Scrub arbitrary time spans with transit activity spikes';
+      'Σκραμπάρισμα arbitrary χρονικών διαστημάτων με σπασμούς δραστηριότητας μεταβασεων';
 
   @override
-  String get shellToolPatterns => 'Aspect & Pattern Search';
+  String get shellToolPatterns => 'Αναζήτηση Σχημάτων & Ασπετωμάτων';
 
   @override
   String get shellToolPatternsSub =>
-      'Find exact synods, retrogrades & harmonic aspects';
+      'Βρες ακριβείς συνόδους, αναδρομές & αρμονικά ασπετώματα';
 
   @override
-  String get shellToolSidereal => 'Sidereal Observatory';
+  String get shellToolSidereal => 'Σιδηρικό Παρατηρητήριο';
 
   @override
   String get shellToolSiderealSub =>
-      'Precession, ayanamsha models & fixed star alignment';
+      'Προcession, μοντέλα ayanamsha & στοίχιση σταθερών αστερισμών';
 
   @override
   String get shellToolObservatory =>
@@ -8425,7 +8533,7 @@ class AppLocalizationsEl extends AppLocalizations {
       'Shodashavarga D1–D150, Shadbala, Ashtakavarga, Jaimini, KP, Almuten & Query Lab';
 
   @override
-  String get shellToolCreateShare => 'Create & Share';
+  String get shellToolCreateShare => 'Δημιουργία & Κοινή Χρήση';
 
   @override
   String get shellToolCreateShareSub =>
@@ -8439,25 +8547,25 @@ class AppLocalizationsEl extends AppLocalizations {
       'Vedic & Tropical widgets, custom slots, PowerGlove & PNG cards';
 
   @override
-  String get shellToolCircles => 'Circles';
+  String get shellToolCircles => 'Κύκλοι';
 
   @override
   String get shellToolCirclesSub =>
-      'The people closest to you, and how your charts cross';
+      'Οι άνθρωποι που σας είναι πιο κοντά, και πώς σταυρονομούν τα χάρτισά σας';
 
   @override
   String get shellToolMultiWheel => 'Multi-Wheel Workspace';
 
   @override
   String get shellToolMultiWheelSub =>
-      'Up to six wheels on one shared timeline';
+      'Μέχρι έξι τροχοί σε μία κοινή χρονική άξονα';
 
   @override
-  String get shellToolYearEphemeris => 'Year Ephemeris (Last Resort)';
+  String get shellToolYearEphemeris => 'Εφημερίδα Έτους (Last Resort)';
 
   @override
   String get shellToolYearEphemerisSub =>
-      'Fallback table when exact birth time is unavailable';
+      'Πίνακας επαρκούς επιπέδου όταν η ακριβή ώρα génνησης δεν είναι διαθέσιμη';
 
   @override
   String get shellToolLanSync => 'LAN Sync & Unlimited Device Pairing';
@@ -8469,14 +8577,14 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get shellToolLanSyncSub =>
-      'Pair unlimited PARABOLA devices over local WebSocket';
+      'Σύρρευση απεριόριστων συσκευών PARABOLA μέσω τοπικού WebSocket';
 
   @override
-  String get shellToolsKnowledgeHeader => 'KNOWLEDGE & PERSONALIZATION';
+  String get shellToolsKnowledgeHeader => 'ΓΝΩΣΗ & ΠΡΟΣΑΡΜΟΓΗ';
 
   @override
   String get shellToolContributeSub =>
-      'Add custom articles & tradition-tagged notes to Vault';
+      'Προσθέστε προσαρμοσμένα άρθρα & σημειώσεις με ετικέτα παράδοσης στο Vault';
 
   @override
   String shellFrostedWheelOn(String wallpaper) {
@@ -8488,725 +8596,744 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get shellToolIntentBusSub =>
-      'Execute CLI / daemon intent commands directly';
+      'Εκτέλεση εντολών intent CLI / daemon απευθείας';
 
   @override
   String get shellToolPowerGlove => 'PARABOLA PowerGlove Studio';
 
   @override
   String get shellToolPowerGloveSub =>
-      'Run multi-century queries & save `.pcalc.json` into Cases';
+      'Εκτελέστε ερωτήματα πολλών αιώνων & αποθηκεύστε `.pcalc.json` στα Cases';
 
   @override
   String get shellToolPowerGloveGuide => 'PARABOLA PowerGlove Guide';
 
   @override
   String get shellToolPowerGloveGuideSub =>
-      'Syntax reference, predicates & example recipes';
+      'Αναφορά σύνταξης, predicates & παραδείγματα συνταγών';
 
   @override
   String get shellEclectic => 'ECLECTIC';
 
   @override
-  String get shellMyCase => 'My Case';
+  String get shellMyCase => 'Το Κέις μου';
 
   @override
-  String get shellEditProfile => 'Edit Profile';
+  String get shellEditProfile => 'Επεξεργασία Προφίλ';
 
   @override
-  String get setApTitle => 'APPEARANCE & ACCESSIBILITY';
+  String get setApTitle => 'ΕΞΟΠΛΙΣΜΟΣ & ΠΡΟΣΒΑΣΤΡΟΦΙΚΟΤΗΤΑ';
 
   @override
-  String get setApTabThemes => 'Themes';
+  String get setApTabThemes => 'Θέματα';
 
   @override
-  String get setApTabCustom => 'Custom Theme';
+  String get setApTabCustom => 'Προσαρμοσμένο Θέμα';
 
   @override
-  String get setApTabReader => 'Screen Reader';
+  String get setApTabReader => 'Οθόνη Αναγνώστη';
 
   @override
-  String get setApWallpaperHeader => 'CHART WALLPAPER & FROSTED GLASS';
+  String get setApWallpaperHeader => 'ΤΑΠΕΤΣΑΡΙΑ ΧΑΡΤΙΟΥ & ΨΥΧΡΟ ΥΑΛΙ';
 
   @override
-  String get setApFrosted => 'Frosted Glass Chart Wheel';
+  String get setApFrosted => 'Τροχός Χαρτιού Ψυχρού Υαλιού';
 
   @override
   String get setApFrostedSub =>
-      'Translucent iOS BackdropFilter blur behind the chart wheel.';
+      'Μη διαφανές φίλτρο απομάκρυνσης iOS πίσω από τον τροχό του χάρτη.';
 
   @override
-  String get setApWallpaperControls => 'Wallpaper, Photo & Blur Controls';
+  String get setApWallpaperControls =>
+      'Έντονα, Φωτογραφία & Ελέγχοι Απομάκρυνσης';
 
   @override
-  String get setApGlyphs => 'Planet Glyphs & Colors';
+  String get setApGlyphs => 'Σύμβολα Πλανητών & Χρώματα';
 
   @override
-  String get setApGlyphsDefault => 'Theme symbols • Dynamic Sun & Moon on';
+  String get setApGlyphsDefault =>
+      'Σύμβολα θέματος • Δυναμικός Ήλιος & Σελήνη ενεργοί';
 
   @override
-  String get setApLensesHeader => 'KNOWLEDGEBASE TRADITION LENSES';
+  String get setApLensesHeader => 'ΦΑΚΟΙ ΠΑΡΑΔΟΣΗΣ ΓΝΩΣΗΣ';
 
   @override
-  String get setApLenses => 'Active Tradition Lenses';
+  String get setApLenses => 'Ενεργοί Φακοί Παραδόσεων';
 
   @override
-  String get setApLensesAll => 'Showing all traditions & terms';
+  String get setApLensesAll => 'Εμφάνιση όλων των παραδόσεων & όρων';
 
   @override
-  String get setApTypeface => 'Typeface';
+  String get setApTypeface => 'Γραμματοσειρά';
 
   @override
-  String get setApSystem => 'System';
+  String get setApSystem => 'Σύστημα';
 
   @override
-  String get setApColorblindSafe => 'Colorblind Safe';
+  String get setApColorblindSafe => 'Ασφαλές για Χρωματότυφλους';
 
   @override
-  String get setApAspectDash => 'Aspect Dash Geometry';
+  String get setApAspectDash => 'Γεωμετρία Διακεκομμένης Γωνίας';
 
   @override
-  String get setApDashPatterns => 'Geometric Aspect Line Patterns';
+  String get setApDashPatterns => 'Γεωμετρικά Μοτίβα Διακεκομμένων Γωνιών';
 
   @override
   String get setApDashPatternsSub =>
-      'Draws solid, dashed, dotted & dot-dash geometry on aspect chords so color is never the sole indicator.';
+      'Σχεδιάζει σταθερά, διακεκομμένα, στιγμιαία & στιγμιαία-διακεκομμένα γεωμετρικά σχήματα στις γωνιές των σχετικών ώστε το χρώμα να μην είναι ο μοναδικός δείκτης.';
 
   @override
-  String get setApDashOn => 'Geometric aspect dash patterns enabled';
+  String get setApDashOn =>
+      'Τα γεωμετρικά μοτίβα διακεκομμένων γωνιών είναι ενεργοποιημένα';
 
   @override
   String get setApDashDefault =>
-      'Geometric aspect dash patterns set to theme default';
+      'Τα γεωμετρικά μοτίβα διακεκομμένων γωνιών ορίστηκαν στην προεπιλογή του θέματος';
 
   @override
-  String get setApSelectTheme => 'SELECT THEME';
+  String get setApSelectTheme => 'ΕΠΙΛΕΞΕ ΘΕΜΑ';
 
   @override
-  String get setApBadgeDefault => 'DEFAULT';
+  String get setApBadgeDefault => 'ΠΡΟΕΠΙΛΟΓΗ';
 
   @override
-  String get setApBadgeLiquid => 'LIQUID GLASS';
+  String get setApBadgeLiquid => 'ΥΔΡΟΓΟΝΙΚΟ ΠΟΔΙΛΑΤΟ';
 
   @override
-  String get setApBadgeFrosted => 'FROSTED GLASS';
+  String get setApBadgeFrosted => 'ΠΟΔΙΛΑΤΟ ΨΥΧΡΟ';
 
   @override
-  String get setApBadgeTerminal => 'TERMINAL';
+  String get setApBadgeTerminal => 'ΤΕΡΜΑΤΙΚΟ';
 
   @override
-  String get setApBadgeColorblind => 'COLORBLIND';
+  String get setApBadgeColorblind => 'ΧΡΩΜΑΤΟΤΥΦΛΟΣ';
 
   @override
-  String get setApBadgeCustom => 'CUSTOM';
+  String get setApBadgeCustom => 'ΠΡΟΣΑΡΜΟΣΜΕΝΟ';
 
   @override
-  String get setApDeleteThemeTitle => 'Delete Custom Theme?';
+  String get setApDeleteThemeTitle => 'Διαγραφή Προσαρμοσμένου Θέματος;';
 
   @override
-  String get setApDeleteTheme => 'Delete Theme';
+  String get setApDeleteTheme => 'Διαγραφή Θέματος';
 
   @override
-  String get setApDuplicate => 'Duplicate Active Theme Into Custom Studio';
+  String get setApDuplicate =>
+      'Αντιγραφή Ενεργοποιημένου Θέματος στο Προσαρμοσμένο Studio';
 
   @override
   String get setApBackup =>
-      'Backup & Cloud Sync (Manual File / iCloud / Drive)';
+      'Αντίγραφο Ασφαλείας & Συγχρονισμός Cloud (Χειροκίνητο Αρχείο / iCloud / Drive)';
 
   @override
-  String get setApContrastAudit => 'LIVE WCAG 2.1 CONTRAST AUDIT';
+  String get setApContrastAudit => 'ΖΩΝΗΝΗ ΕΛΕΓΧΟΣ ΑΝΤΙΣΤΑΘΕΣΗΣ WCAG 2.1';
 
   @override
-  String get setApAaaPass => 'AAA PASS';
+  String get setApAaaPass => 'ΑΠΟΔΟΧΗ AAA';
 
   @override
-  String get setApAaPass => 'AA PASS';
+  String get setApAaPass => 'ΑΠΟΔΟΧΗ AA';
 
   @override
-  String get setApCheckContrast => 'CHECK CONTRAST';
+  String get setApCheckContrast => 'ΕΛΕΓΧΟΣ ΑΝΤΙΣΤΑΘΕΣΗΣ';
 
   @override
-  String get setApThemeName => 'Theme Display Name';
+  String get setApThemeName => 'Όνομα Εμφάνισης Θέματος';
 
   @override
-  String get setApThemeSlug => 'Theme ID Slug';
+  String get setApThemeSlug => 'Αναγνωριστικό Θέματος Slug';
 
   @override
-  String get setApThemeSlugHint => 'e.g. midnight_amber';
+  String get setApThemeSlugHint => 'π.χ. midnight_amber';
 
   @override
-  String get setApDarkMode => 'Dark Brightness Mode';
+  String get setApDarkMode => 'Λειτουργία Σκοτεινής Φωτεινότητας';
 
   @override
-  String get setApColorblindDash => 'Colorblind Safe & Aspect Dash Geometry';
+  String get setApColorblindDash =>
+      'Ασφαλές για Χρωματότυφλους & Γεωμετρία Διακεκομμένης Γωνίας';
 
   @override
-  String get setApSurfaceStyle => 'Surface Material Style';
+  String get setApSurfaceStyle => 'Στυλ Υλικού Επιφανείας';
 
   @override
-  String get setApSurfApple => 'Apple Frosted';
+  String get setApSurfApple => 'Apple Ψυχρό';
 
   @override
-  String get setApSurfLiquid => 'Liquid Glass (Specular)';
+  String get setApSurfLiquid => 'Υδρογονικό Ποδιλάτο (Ειδικό)';
 
   @override
-  String get setApSurfHeavy => 'Frosted Glass (Heavy)';
+  String get setApSurfHeavy => 'Ψυχρό Ποδιλάτο (Βαρύ)';
 
   @override
-  String get setApSurfTerminal => 'Terminal / Matrix';
+  String get setApSurfTerminal => 'Τερματικό / Matrix';
 
   @override
-  String get setApSurfClassic => 'Classic Observatory';
+  String get setApSurfClassic => 'Κλασική Παρατηρητήριο';
 
   @override
-  String get setApSurfFlat => 'Flat High Contrast';
+  String get setApSurfFlat => 'Ευρύτητα Υψηλής Αντίθεσης';
 
   @override
-  String get setApColBackground => 'Background';
+  String get setApColBackground => 'Φόντο';
 
   @override
-  String get setApColSurface => 'Card Surface';
+  String get setApColSurface => 'Επιφάνεια Καρτας';
 
   @override
-  String get setApColHighlight => 'Highlight Surface';
+  String get setApColHighlight => 'Επιφάνεια Επισήμανσης';
 
   @override
-  String get setApColPrimary => 'Primary Accent';
+  String get setApColPrimary => 'Πρωτεύον Χρώμα Έντασης';
 
   @override
-  String get setApColSecondary => 'Secondary Accent';
+  String get setApColSecondary => 'Δευτερεύον Χρώμα Έντασης';
 
   @override
-  String get setApColText => 'Body Text';
+  String get setApColText => 'Κύριο Κείμενο';
 
   @override
-  String get setApColMuted => 'Muted Text';
+  String get setApColMuted => 'Σιωπηλό Κείμενο';
 
   @override
-  String get setApColFire => 'Fire Element';
+  String get setApColFire => 'Στοιχείο Πυρός';
 
   @override
-  String get setApColWater => 'Water Element';
+  String get setApColWater => 'Στοιχείο Νερού';
 
   @override
-  String get setApSaveActivate => 'Save & Activate Custom Theme';
+  String get setApSaveActivate =>
+      'Αποθήκευση & Ενεργοποίηση Προσαρμοσμένου Θέματος';
 
   @override
-  String get setApCopiedJson => 'Copied custom theme JSON';
+  String get setApCopiedJson => 'Αντιγράφηκε προσαρμοσμένο JSON θέματος';
 
   @override
-  String get setApExportJson => 'Export JSON';
+  String get setApExportJson => 'Εξαγωγή JSON';
 
   @override
-  String get setApDisplayReading => 'DISPLAY & READING';
+  String get setApDisplayReading => 'ΟΘΟΝΗ & ΔΙΑΒΑΣΜΑ';
 
   @override
   String get setApDisplayReadingSub =>
-      'Saved on this device. These add to your phone\'s own text and display size settings.';
+      'Αποθηκεύεται σε αυτήν τη συσκευή. Αυτά προσθέτουν στις δικές ρυθμίσεις μεγέθους κειμένου και οθόνης του τηλεφώνου σας.';
 
   @override
-  String get setApHighVis => 'High visibility';
+  String get setApHighVis => 'Υψηλή Ορατότητα';
 
   @override
   String get setApHighVisSub =>
-      'Solid surfaces instead of glass, stronger text and borders, bigger icons and tap targets, and line patterns on aspects.';
+      'Στερεές επιφάνειες αντί για γυαλί, πιο ισχυρό κείμενο και περίγραμμα, μεγαλύτεροι εικονίδιοι και στόχοι αφής, και γραμμικά μοτίβα στις σχέσεις.';
 
   @override
   String get setApSystemContrastOn =>
-      'System (on: phone asks for more contrast)';
+      'Σύστημα (ενεργο: το τηλεφώνου ζητά περισσότερη αντίθεση)';
 
   @override
-  String get setApSystemContrast => 'System (follows phone contrast)';
+  String get setApSystemContrast =>
+      'Σύστημα (ακολουθεί την αντίθεση του τηλεφώνου)';
 
   @override
-  String get setApOn => 'On';
+  String get setApOn => 'Ενεργο';
 
   @override
-  String get setApOff => 'Off';
+  String get setApOff => 'Απενεργο';
 
   @override
-  String get setApIntelMono => 'Intel One Mono typeface';
+  String get setApIntelMono => 'Γραμματοσειρά Intel One Mono';
 
   @override
   String get setApIntelMonoSub =>
-      'Monospaced letters with very distinct shapes: Il1 O0 rn m';
+      'Μονοδιάστατα γράμματα με πολύ διακριτά σχήματα: Il1 O0 rn m';
 
   @override
   String get setApDisplaySizeSub =>
-      'Enlarges everything: icons, buttons, spacing and text.';
+      'Μεγαλώνει όλα: εικονίδια, κουμπιά, διαστήματα και κείμενο.';
 
   @override
-  String get setApClock => 'Clock';
+  String get setApClock => 'Ρολόι';
 
   @override
-  String get setApClockPhone => 'Phone setting';
+  String get setApClockPhone => 'Ρύθμιση τηλεφώνου';
 
   @override
-  String get setApClock12 => '12-hour (6:12 PM)';
+  String get setApClock12 => '12-ωρο (6:12 μ.μ.)';
 
   @override
-  String get setApClock24 => '24-hour (18:12)';
+  String get setApClock24 => '24-ωρο (18:12)';
 
   @override
-  String get setApResetDisplay => 'Reset display & reading';
+  String get setApResetDisplay => 'Επαναφορά οθόνης & διάβασματος';
 
   @override
-  String get setApBlindHeader => 'BLIND & SCREEN-READER ASTROLOGY';
+  String get setApBlindHeader => 'ΑΣΤΡΟΛΟΓΙΑ ΓΙΑ ΤΥΦΛΟΥΣ & ΟΘΟΝΕΣ ΔΙΑΒΑΣΜΑΤΟΣ';
 
   @override
   String get setApBlindIntro =>
-      'Spoken narration converts zodiac/planet symbols (☉ ♄ △ ℞) and degrees into natural speech, maps chart wheels onto a 12-hour analog clock (9 o\'clock = Ascendant), and exposes live planetarium targets to VoiceOver, TalkBack, Orca & NVDA.';
+      'Η ομιλία μετατρέπει σύμβολα ζωδιακού/πλανητών (☉ ♄ △ ℞) και μοίρες σε φυσική ομιλία, αντιστοιχίζει τροχοί χαρτών σε 12ωρο αναλογικό ρολόι (9 η ώρα = Ασκendant), και εκθέτει ζωντανούς στόχους πλανητηρίου σε VoiceOver, TalkBack, Orca & NVDA.';
 
   @override
-  String get setApReaderMode => 'Screen Reader Astrology Mode';
+  String get setApReaderMode => 'Λειτουργία Αστρολογίας Οθόνης Διαβασμάτων';
 
   @override
   String get setApReaderModeSub =>
-      'Enables full semantic trees on charts, wheels, globes & planetarium domes.';
+      'Ενεργοποιεί πλήρη σημασιολογικά δέντρα σε χαρτών, τροχών, γλωβών & ταμειακών πλανητηρίων.';
 
   @override
-  String get setApReaderModeOn => 'Screen reader astrology mode enabled.';
+  String get setApReaderModeOn =>
+      'Η λειτουργία αστρολογίας οθόνης διαβασμάτων ενεργοποιήθηκε.';
 
   @override
-  String get setApReaderModeOff => 'Screen reader astrology mode disabled.';
+  String get setApReaderModeOff =>
+      'Η λειτουργία αστρολογίας οθόνης διαβασμάτων απενεργοποιήθηκε.';
 
   @override
-  String get setApClockFace => '12-Hour Clock-Face Wheel Orientation';
+  String get setApClockFace => 'Κατεύθυνση Τροχού 12Ωρου Ρολόγιου';
 
   @override
   String get setApClockFaceSub =>
-      'Speaks wheel position as clock hours (9 o\'clock rising, 12 o\'clock meridian).';
+      'Ομιλεί τη θέση τροχού ως ώρες ρολογιού (9 η ώρα ανατολή, 12 η ώρα μεσημέρανο).';
 
   @override
-  String get setApAnnounceWinding => 'Announce Time Winding & Planet Changes';
+  String get setApAnnounceWinding =>
+      'Ανακοίνωση Αναβοσβήσης Χρόνου & Αλλαγών Πλανητών';
 
   @override
-  String get setApHoverTooltips => 'Wheel Hover Tooltips';
+  String get setApHoverTooltips => 'Επισήμανσεις Επάνω στο Τροχό';
 
   @override
   String get setApHoverTooltipsSub =>
-      'Show planet, sign and decan notes when you point at or tap the wheel. Turn off for a clean chart.';
+      'Εμφάνιση σημειώσεων πλανητών, ζώδιων και δεκανών κατά την επιλογή ή την άψιμη στο τροχό. Απενεργοποίηση για καθαρό χάρτη.';
 
   @override
-  String get setApReduceMotion => 'Reduce Motion Animations';
+  String get setApReduceMotion => 'Μείωση Κινούμενων Ανιματίσσεων';
 
   @override
-  String get setApVerbosity => 'Spoken Narration Verbosity';
+  String get setApVerbosity => 'Επίπεδο Ομιλίας';
 
   @override
-  String get setApConcise => 'Concise';
+  String get setApConcise => 'Συντόμο';
 
   @override
-  String get setApStandard => 'Standard';
+  String get setApStandard => 'Κανονικό';
 
   @override
-  String get setApDetailed => 'Detailed';
+  String get setApDetailed => 'Αναλυτικό';
 
   @override
   String get setApTestAnnouncementText =>
       'PARABOLA Screen Reader test: Sun at 10 degrees 28 minutes Capricorn, in the 10th House, at 12 o\'clock on the wheel.';
 
   @override
-  String get setApTestSent => 'Sent test screen-reader announcement';
+  String get setApTestSent =>
+      'Αποστάλη δοκιμαστική ανακοίνωση οθόνης ανάγνωσης';
 
   @override
-  String get setApTestAnnouncement => 'Test Screen Reader Announcement';
+  String get setApTestAnnouncement => 'Δοκιμαστική Ανακοίνωση Οθόνης Ανάγνωσης';
 
   @override
-  String get setApDevOptions => 'Developer Options';
+  String get setApDevOptions => 'Επιλογές Προγραμματιστή';
 
   @override
   String get setApDevIntro =>
-      'Developer tools are hidden by default to keep everyday charts uncluttered. Enable Developer Options to inspect the Aphelion Daemon IPC console, intent bus logs, and sidereal benchmarks.';
+      'Τα εργαλεία προγραμματιστή είναι κρυφά από προεπιλογή για να παραμένουν καθαρές οι καθημερινές καρτιές. Ενεργοποίηση Επιλογών Προγραμματιστή για έλεγχο της κονσόλας IPC του Aphelion Daemon, αρχείων καταγραφής intent bus και sidereal benchmarks.';
 
   @override
   String get setApDevOptionsSub =>
-      'Show System Diagnostics, Aphelion Intent Console, and advanced debug tools.';
+      'Εμφάνιση Διαγνωστικών Συστήματος, Κονσόλας Προθέσεων Aphelion και προχωρημένων εργαλείων αποσφαλμάτωσης.';
 
   @override
-  String get setApDiagnostics => 'DIAGNOSTICS & BENCHMARKS';
+  String get setApDiagnostics => 'ΔΙΑΓΝΩΣΤΙΚΑ & BENCHMARKS';
 
   @override
-  String get setApOpenDiagnostics => 'Open System Diagnostics & Intent Bus';
+  String get setApOpenDiagnostics =>
+      'Άνοιγμα Διαγνωστικών Συστήματος & Intent Bus';
 
   @override
-  String get setApOpenStudio => 'Open PARABOLA PowerGlove Studio';
+  String get setApOpenStudio => 'Άνοιγμα PARABOLA PowerGlove Studio';
 
   @override
-  String get setApOpenGuide => 'Open PARABOLA PowerGlove Language Guide';
+  String get setApOpenGuide => 'Άνοιγμα Οδηγού Γλώσσας PARABOLA PowerGlove';
 
   @override
-  String get setApOpenSidereal => 'Open Sidereal Diagnostics & Benchmarks';
+  String get setApOpenSidereal => 'Άνοιγμα Sidereal Diagnostics & Benchmarks';
 
   @override
-  String get setApTabsHeader => 'BROWSER TABS & DESKTOP WINDOWS';
+  String get setApTabsHeader => 'CARDS ΠΡΟΓΡΑΜΜΑΤΟΣ & ΕΠΙΤΑΓΕΣ ΥΠΟΛΟΓΙΣΤΗ';
 
   @override
-  String get setApMultiTab => 'Multi-Tab Browser Mode';
+  String get setApMultiTab => 'Λειτουργία Πολλαπλών Τάμπλων';
 
   @override
   String get setApMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs with Split View & epoch sync.';
+      'Άνοιγμα χαρτών, περιπτώσεων και εργαλείων σε παράλληλες καρτέλες με Split View & epoch sync.';
 
   @override
-  String get setApMultiWindow => 'Multiple Desktop Windows';
+  String get setApMultiWindow => 'Πολλαπλά Παράθυρα Υπολογιστή';
 
   @override
   String get setApMultiWindowSub =>
-      'Allow popping tabs, charts, and cases into independent desktop OS windows.';
+      'Επιτρέψτε την αναaparition των καρτελών, των χαρτών και των περιπτώσεων σε ανεξάρτητα παράθυρα λειτουργικού συστήματος υπολογιστή.';
 
   @override
-  String get setApLocationHeader => 'LOCATION & TIMEZONE';
+  String get setApLocationHeader => 'ΤΟΠΟΘΕΣΙΑ & ΖΩΝΗ ΏΡΑΣ';
 
   @override
-  String get setApCurrentLocation => 'Current Location';
+  String get setApCurrentLocation => 'Τρέχουσα Τοποθεσία';
 
   @override
-  String get setApLocationUnavailable => 'Location not available';
+  String get setApLocationUnavailable => 'Η τοποθεσία δεν είναι διαθέσιμη';
 
   @override
   String get setApDetectFailed =>
-      'Could not detect location. Try setting it manually below.';
+      'Αδυναμία ανίχνευσης τοποθεσίας. Δοκιμάστε να την ορίσετε χειροκίνητα παρακάτω.';
 
   @override
-  String get setApResetLocationTitle => 'Reset Location to Auto-Detect?';
+  String get setApResetLocationTitle =>
+      'Επαναφορά Τοποθεσίας σε Αυτόματη Ανίχνευση;';
 
   @override
-  String get setApResetAuto => 'Reset to Auto-Detect';
+  String get setApResetAuto => 'Επαναφορά σε Αυτόματη Ανίχνευση';
 
   @override
-  String get setApEditManual => 'Edit Manual Location';
+  String get setApEditManual => 'Επεξεργασία Χειροκίνητης Τοποθεσίας';
 
   @override
-  String get setApSetManual => 'Set Manual Location';
+  String get setApSetManual => 'Ορισμός Χειροκίνητης Τοποθεσίας';
 
   @override
-  String get setApLocName => 'Location Name (e.g. Brooklyn, NY)';
+  String get setApLocName => 'Όνομα Τοποθεσίας (π.χ. Brooklyn, NY)';
 
   @override
-  String get setApLatitude => 'Latitude';
+  String get setApLatitude => 'Γεωγραφικό Πλάτος';
 
   @override
-  String get setApLongitude => 'Longitude';
+  String get setApLongitude => 'Γεωγραφικό Μήκος';
 
   @override
-  String get setApTimezone => 'Timezone (e.g. America/New_York)';
+  String get setApTimezone => 'Ζώνη Ώρας (π.χ. America/New_York)';
 
   @override
-  String get setApErrName => 'Please enter a location name.';
+  String get setApErrName => 'Παρακαλώ εισάγετε ένα όνομα τοποθεσίας.';
 
   @override
-  String get setApErrLat => 'Enter a valid latitude (-90 to 90).';
+  String get setApErrLat => 'Εισάγετε έγκυρο γεωγραφικό πλάτος (-90 έως 90).';
 
   @override
-  String get setApErrLon => 'Enter a valid longitude (-180 to 180).';
+  String get setApErrLon => 'Εισάγετε έγκυρο γεωγραφικό μήκος (-180 έως 180).';
 
   @override
-  String get setApErrTz => 'Please enter a timezone.';
+  String get setApErrTz => 'Παρακαλώ εισάγετε μια ζώνη ώρας.';
 
   @override
-  String get setApManualSaved => 'Manual location saved.';
+  String get setApManualSaved => 'Η χειροκίνητη τοποθεσία αποθηκεύτηκε.';
 
   @override
   String get setApHex => 'Hex (#RRGGBB)';
 
   @override
   String toolSidComparisonError(Object error) {
-    return 'Comparison error: $error';
+    return 'Σφάλμα σύγκρισης: $error';
   }
 
   @override
-  String get toolSidBody => 'Body';
+  String get toolSidBody => 'Σώμα';
 
   @override
   String toolSidOps(Object count) {
-    return '$count ops';
+    return '$count επεξεργασίες';
   }
 
   @override
-  String get toolSidSiderealObservatory => 'SIDEREAL OBSERVATORY';
+  String get toolSidSiderealObservatory => 'ΣΙΔΗΡΕΟΣ ΠΑΡΑΤΗΡΗΤΗΡΙΟ';
 
   @override
-  String get toolSidReload => 'Reload';
+  String get toolSidReload => 'Ανανέωση';
 
   @override
-  String get toolSidCompare => 'Compare';
+  String get toolSidCompare => 'Σύγκριση';
 
   @override
-  String get toolSidDrift => 'Drift';
+  String get toolSidDrift => 'Διάκλιση';
 
   @override
-  String get toolSidDiagnostics => 'Diagnostics';
+  String get toolSidDiagnostics => 'Διαγνώσεις';
 
   @override
-  String get toolSidBenchmarks => 'Benchmarks';
+  String get toolSidBenchmarks => 'Βαθμολογίες';
 
   @override
-  String get toolSidComparedConfigurations => 'COMPARED CONFIGURATIONS';
+  String get toolSidComparedConfigurations => 'ΣΥΓΚΡΙΘΕΙΣΕΣ ΡΥΘΜΙΣΕΙΣ';
 
   @override
   String get toolSidNativeLibparabolaSoNotLoadedShowingPreviewSa =>
-      'Native libparabola.so not loaded — showing preview sample coordinates.';
+      'Το native libparabola.so δεν φορτώθηκε — εμφανίζεται δείγμα προεπισκόπησης συντεταγμένων.';
 
   @override
-  String get toolSidEpochSweepHorizon => 'EPOCH SWEEP HORIZON';
+  String get toolSidEpochSweepHorizon => 'ΟΡΙΖΩΝ ΣΥΡΟΥ ΕΠΟΧΩΝ';
 
   @override
-  String get toolSidModern18002200 => 'Modern (1800–2200)';
+  String get toolSidModern18002200 => 'Σύγχρονο (1800–2200)';
 
   @override
-  String get toolSidHistorical10002500 => 'Historical (-1000–2500)';
+  String get toolSidHistorical10002500 => 'Ιστορικό (-1000–2500)';
 
   @override
-  String get toolSidDeepTime50005000 => 'Deep Time (-5000–5000)';
+  String get toolSidDeepTime50005000 => 'Βαθύ Χρόνος (-5000–5000)';
 
   @override
-  String get toolSidNoDriftSeriesLoaded => 'No drift series loaded.';
+  String get toolSidNoDriftSeriesLoaded => 'Δεν φορτώθηκε σειρά διακλίσεων.';
 
   @override
   String get toolSidAyanamshaProgressionPrecessionalDivergence =>
-      'AYANAMSHA PROGRESSION & PRECESSIONAL DIVERGENCE';
+      'ΠΡΟΔΟΣΗ ΑΥΙΑΝΑΜΣΑΣ & ΠΡΟΕΚΚΛΙΣΙΑΚΗ ΔΙΑΚΛΙΣΗ';
 
   @override
-  String get toolSidReproducibilityFingerprint => 'REPRODUCIBILITY FINGERPRINT';
+  String get toolSidReproducibilityFingerprint =>
+      'ΔΑΚΤΥΛΙΟΤΥΠΟ ΑΝΑΠΑΡΑΓΩΓΙΚΟΤΗΤΑΣ';
 
   @override
-  String get toolSidCopyFingerprint => 'Copy Fingerprint';
+  String get toolSidCopyFingerprint => 'Αντιγραφή Δακτυλιοτύπου';
 
   @override
-  String get toolSidFingerprintCopied => 'Fingerprint copied';
+  String get toolSidFingerprintCopied => 'Ο δακτυλιοτύπος αντιγράφηκε';
 
   @override
-  String get toolSidEphemeris => 'Ephemeris';
+  String get toolSidEphemeris => 'Εφημερίδα';
 
   @override
-  String get toolSidDeSpan => 'DE Span';
+  String get toolSidDeSpan => 'Διάστημα DE';
 
   @override
-  String get toolSidPrecession => 'Precession';
+  String get toolSidPrecession => 'Προέκκλιση';
 
   @override
-  String get toolSidCitation => 'Citation';
+  String get toolSidCitation => 'Παράθεση';
 
   @override
-  String get toolSidNutation => 'Nutation';
+  String get toolSidNutation => 'Νutation';
 
   @override
-  String get toolSidFrameBias => 'Frame Bias';
+  String get toolSidFrameBias => 'Παράγοντας Πλαισίου';
 
   @override
-  String get toolSidRefFrame => 'Ref Frame';
+  String get toolSidRefFrame => 'Αναφορά Πλαισίου';
 
   @override
-  String get toolSidProjection => 'Projection';
+  String get toolSidProjection => 'Προβολή';
 
   @override
-  String get toolSidValidSpan => 'Valid Span';
+  String get toolSidValidSpan => 'Έγκυρο Διάστημα';
 
   @override
-  String get toolSidOrthogonality => 'Orthogonality';
+  String get toolSidOrthogonality => 'Ορθογώνιοτητα';
 
   @override
-  String get toolSidFlags => 'Flags';
+  String get toolSidFlags => 'Σήματα';
 
   @override
-  String get toolSidRunning7WorkloadSuite => 'RUNNING 7-WORKLOAD SUITE...';
+  String get toolSidRunning7WorkloadSuite => 'ΕΚΤΕΛΕΣΗ ΟΜΙΛΟΥ 7 ΕΡΓΑΣΙΩΝ...';
 
   @override
   String get toolSidRun7WorkloadSiderealBenchmark =>
-      'RUN 7-WORKLOAD SIDEREAL BENCHMARK';
+      'ΤΡΕΞΜΕ ΟΜΙΛΟ 7 ΕΡΓΑΣΙΩΝ ΣΙΔΗΡΕΟΥ ΒΑΘΜΟΛΟΓΙΑΣ';
 
   @override
   String get toolSidMeasuresTlsCachedSingleTransforms10BodyChart =>
-      'Measures TLS-cached single transforms, 10-body charts, 1k & 1M parallel Rayon 3D frame batches, multi-epoch DE441 sweeps, 6,000-day ayanamsha evaluations, and 5x5 matrix comparisons.';
+      'Απομετρά TLS-cache ενιαίων μετασχηματισμών, χαρτών 10 σωμάτων, παρελλοχρονικών 3D πλαισίων Rayon 1k & 1M, σωρών σάρωσης πολλαπλών εποχών DE441, αξιολογήσεων αϊανασάμας 6.000 ημερών και συγκρίσεων πινάκων 5x5.';
 
   @override
-  String get shellCustomPhoto => 'Custom Photo';
+  String get shellCustomPhoto => 'Προσαρμοσμένη Φωτογραφία';
 
   @override
-  String get shellSettingsHomeHeader => 'HOME';
+  String get shellSettingsHomeHeader => 'ΑΡΧΙΚΗ';
 
   @override
-  String get shellSetKeyboard => 'Keyboard Shortcuts';
+  String get shellSetKeyboard => 'Συντομεύσεις Πληκτρολογίου';
 
   @override
   String get shellSetKeyboardSub =>
-      'Every action, rebindable; export and import your keys (press ? anywhere)';
+      'Κάθε ενέργεια, αναδιαμορφώσιμη; εξαγωγή και εισαγωγή των κλειδιών σας (πατήστε ? οπουδήποτε)';
 
   @override
   String get shellSetLink => 'PARABOLA Link';
 
   @override
   String get shellSetLinkSub =>
-      'Let your scripts and apps use PARABOLA on this device: data in, astrology out';
+      'Αφήστε τα σενάρια και τις εφαρμογές σας να χρησιμοποιούν το PARABOLA σε αυτήν τη συσκευή: δεδομένα εισόδου, αστρολογία εξόδου';
 
   @override
-  String get shellSetHomeNow => 'Open to Here & Now';
+  String get shellSetHomeNow => 'Άνοιγμα Εδώ & Τώρα';
 
   @override
   String get shellSetHomeNowSub =>
-      'Start on the live chart of this moment where you are; cases get their own tab';
+      'Έναρξη στο ζωντανό χάρτη της στιγμής όπου είστε; κάθε υπόθεση έχει δικό της καρτέλα';
 
   @override
-  String get shellSettingsAppearanceHeader => 'APPEARANCE & CHART GLASS';
+  String get shellSettingsAppearanceHeader => 'ΕΙΔΟΣ & ΓΚΛΑΣ ΧΑΡΤΟΥ';
 
   @override
-  String get shellSetThemes => 'Themes, Accessibility & Screen Reader';
+  String get shellSetThemes => 'Θέματα, Προσβασιμότητα & Οθόνη Ανάγνωσης';
 
   @override
   String get shellSetThemesSub =>
-      'Palettes, custom colors, high contrast & spoken wheel';
+      'Παλέτες, προσαρμοσμένα χρώματα, υψηλή αντίθεση & ομιλία τροχού';
 
   @override
   String shellWallpaperBlurSummary(String wallpaper, int blur) {
-    return '$wallpaper • Blur $blur';
+    return '$wallpaper • Σύρριξη $blur';
   }
 
   @override
-  String get shellSettingsKnowledgeHeader => 'KNOWLEDGE & ALERTS';
+  String get shellSettingsKnowledgeHeader => 'ΓΝΩΣΗ & ΕΙΔΟΠΟΙΗΣΕΙΣ';
 
   @override
-  String get shellAllLensesEnabled => 'All lenses enabled';
+  String get shellAllLensesEnabled => 'Όλες οι λίνες ενεργοποιήθηκαν';
 
   @override
-  String get shellSetOpenKb => 'Open Knowledgebase Screen';
+  String get shellSetOpenKb => 'Άνοιγμα Οθόνης Γνωστικής Βάσης';
 
   @override
   String get shellSetOpenKbSub =>
-      'Browse NASA reference, traditions & custom articles';
+      'Περιήγηση στην αναφορά NASA, παραδόσεις & προσαρμοσμένα άρθρα';
 
   @override
-  String get shellSetNotifications => 'Notification Bus & Client Alerts';
+  String get shellSetNotifications =>
+      'Μηχανισμός Ειδοποιήσεων & Ειδοποιήσεις Πελάτη';
 
   @override
   String get shellSetNotificationsSub =>
-      'Advance transits, lunations, ZR shifts & opt-in client check-ins';
+      'Προχωρημένες διέξοδοι, λunations, μετατοπίσεις ZR & εθελοντικές επαλήθευσεις πελάτη';
 
   @override
-  String get shellSetBackup => 'Vault Backup, Encryption & Sync';
+  String get shellSetBackup =>
+      'Αποθεματικό Backup, Κρυπτογράφηση & Συγχρονισμός';
 
   @override
   String get shellSetBackupSub =>
-      'Full-vault or selective encryption, encrypted backups & Recovery Bin';
+      'Ολόκληρη ή επιλεγμένη κρυπτογράφηση, κρυπτογραφημένα backup & Κουτί Ανάκτησης';
 
   @override
   String get shellSetRecoveryBinSub =>
-      'Restore deleted cases, notes, media & overwritten chart revisions';
+      'Αποκατάσταση διαγραμμένων υποθέσεων, σημειώσεων, μέσων & επεγγραμμένων αναθεμάτων χαρτών';
 
   @override
-  String get shellSettingsDevHeader => 'DEVELOPER & DIAGNOSTICS';
+  String get shellSettingsDevHeader => 'ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ & ΔΙΑΓΝΩΣΤΙΚΑ';
 
   @override
-  String get shellSetDevOptions => 'Developer Options';
+  String get shellSetDevOptions => 'Επιλογές Προγραμματισμού';
 
   @override
   String get shellSetDevOptionsSub =>
-      'Show daemon & ephemeris diagnostic controls';
+      'Εμφάνιση ελεγχοντων διαγνώσεων daemon & ephemeris';
 
   @override
-  String get shellSetIntentConsole => 'Aphelion Intent Bus Console';
+  String get shellSetIntentConsole => 'Κονσόλα Μηχανής Σκοπού Aphelion';
 
   @override
-  String get shellSetIntentConsoleSub => 'Run raw daemon intent commands';
+  String get shellSetIntentConsoleSub =>
+      'Εκτέλεση εντολών intent daemon σε μορφή raw';
 
   @override
-  String get shellSetPowerGlove => 'PARABOLA PowerGlove Studio & Guide';
+  String get shellSetPowerGlove => 'PARABOLA PowerGlove Studio & Οδηγός';
 
   @override
   String get shellSetPowerGloveSub =>
-      'Complex cross-time queries & `.pcalc.json` Case scripts';
+      'Μορφωμένες ερωτήσεις μεταξύ χρόνων & σενάρια υπόθεσης `.pcalc.json`';
 
   @override
-  String get shellSettingsInvestigatorHeader => 'INVESTIGATOR & CHART DEFAULTS';
+  String get shellSettingsInvestigatorHeader => 'ΕΡΕΥΝΗΤΗΣ & ΠΡΟΕΙΡΙΚΟΙ ΧΑΡΤΩΝ';
 
   @override
-  String get shellProfile => 'Profile';
+  String get shellProfile => 'Προφίλ';
 
   @override
-  String get shellSetProfileSub => 'Set up your personal profile & natal case';
+  String get shellSetProfileSub =>
+      'Ρύθμιση προσωπικού προφίλ & υποθέσης γενεθλίων';
 
   @override
-  String get shellSetLocation => 'Here & Now Location';
+  String get shellSetLocation => 'Τοποθεσία Εδώ & Τώρα';
 
   @override
-  String get shellSettingsWorkspaceHeader => 'WORKSPACE, TABS & WINDOWS';
+  String get shellSettingsWorkspaceHeader => 'ΕΡΓΑΣΤΗΡΙΟ, ΚΑΡΤΕΛΕΣ & ΠΑΡΑΘΥΡΑ';
 
   @override
-  String get shellSetMultiTab => 'Multi-Tab Browser Mode';
+  String get shellSetMultiTab => 'Λειτουργία Πολυ-Καρτελών Περιηγητή';
 
   @override
   String get shellSetMultiTabSub =>
-      'Open charts, cases, and tools in parallel tabs & Split View';
+      'Άνοιγμα χαρτών, υποθέσεων & εργαλείων σε παράλληλες καρτέλες & Διαχωρισμένη Θέα';
 
   @override
-  String get shellSetMultiWindow => 'Multiple Desktop Windows';
+  String get shellSetMultiWindow => 'Πολλά Επιφανειακά Παράθυρα';
 
   @override
   String get shellSetMultiWindowSub =>
-      'Pop charts & cases into independent OS windows on desktop';
+      'Ανάβαλμα χαρτών & υποθέσεων σε ανεξάρτητα παράθυρα λειτουργικού συστήματος στον υπολογιστή';
 
   @override
-  String get shellSetReopenTabs => 'Reopen Tabs on Startup';
+  String get shellSetReopenTabs => 'Επανα-Άνοιγμα Καρτελών στην Εκκίνηση';
 
   @override
   String get shellSetReopenTabsSub =>
-      'Restore saved workspace tabs between sessions';
+      'Αποκατάσταση αποθηκευμένων καρτελών εργαστηρίου μεταξύ συνεδριών';
 
   @override
-  String get shellSetTabBarPosition => 'Tab Bar Position';
+  String get shellSetTabBarPosition => 'Θέση Γραμμής Καρτελών';
 
   @override
-  String get shellTop => 'Top';
+  String get shellTop => 'Πάνω';
 
   @override
-  String get shellBottom => 'Bottom';
+  String get shellBottom => 'Κάτω';
 
   @override
   String get shellSetNewWindowSub =>
-      'Launch an independent PARABOLA workspace window';
+      'Έκκριση ανεξάρτητου παραθύρου εργαστηρίου PARABOLA';
 
   @override
-  String get shellSettingsAboutHeader => 'ABOUT & OPEN SOURCE';
+  String get shellSettingsAboutHeader => 'ΣΧΕΤΙΚΑ & ΑΝΟΙΚΤΟΣ ΚΩΔΙΚΑΣ';
 
   @override
-  String get shellSetSupportSub => 'Voluntary sponsorships & community links';
+  String get shellSetSupportSub =>
+      'Εθελοντικές χορηγίες & συνδέσμων κοινότητας';
 
   @override
-  String get shellSetReport => 'Report a Problem or Idea';
+  String get shellSetReport => 'Αναφορά Προβλήματος ή Ιδέας';
 
   @override
   String get shellSetReportSub =>
-      'Goes to the developer. Anonymous unless you add your email.';
+      'Πηγαίνει στον προγραμματιστή. Ανώνυμο εκτός αν προσθέσετε το email σας.';
 
   @override
-  String get shellVersion => 'Version';
+  String get shellVersion => 'Έκδοση';
 
   @override
-  String get shellSetLicenses => 'Open-Source Licenses & Attributions';
+  String get shellSetLicenses => 'Άδειες Ανοικτού Κώδικα & Αναφορές';
 
   @override
   String setApCustomImageDim(int percent) {
-    return 'Custom image • Dim $percent%';
+    return 'Προσαρμοσμένη εικόνα • Σκοтиниά $percent%';
   }
 
   @override
   String setApPresetBlur(String name, String blur) {
-    return '$name • Blur $blur';
+    return '$name • Σπύρωμα $blur';
   }
 
   @override
   String setApGlyphsCustomOn(int count) {
-    return '$count customised • Dynamic Sun & Moon on';
+    return '$count προσαρμοσμένα • Δυναμικός Ήλιος & Σελήνη ενεργοποιημένοι';
   }
 
   @override
   String setApGlyphsCustomOff(int count) {
-    return '$count customised • Dynamic Sun & Moon off';
+    return '$count προσαρμοσμένα • Δυναμικός Ήλιος & Σελήνη απενεργοποιημένοι';
   }
 
   @override
   String setApLensesActive(int count, String names) {
-    return '$count lenses active ($names)';
+    return '$count ενεργοποιημένες φακές ($names)';
   }
 
   @override
@@ -9221,141 +9348,141 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String setApLowContrast(String ratio) {
-    return 'Low Contrast ($ratio:1)';
+    return 'Χαμηλή Αντίθεση ($ratio:1)';
   }
 
   @override
   String setApThemeCardActive(String name, String subtitle) {
-    return '$name theme. $subtitle. Currently active.';
+    return '$name θέμα. $subtitle. Τρέχον ενεργοποιημένο.';
   }
 
   @override
   String setApThemeCardInactive(String name, String subtitle) {
-    return '$name theme. $subtitle. Double tap to activate.';
+    return '$name θέμα. $subtitle. Διπλό πατήμα για ενεργοποίηση.';
   }
 
   @override
   String setApThemeActivated(String name) {
-    return 'Activated $name theme.';
+    return 'Ενεργοποιήθηκε θέμα $name.';
   }
 
   @override
   String setApDeleteThemeTooltip(String name) {
-    return 'Delete custom theme $name';
+    return 'Διαγραφή προσαρμοσμένου θέματος $name';
   }
 
   @override
   String setApDeleteThemeBody(String name) {
-    return 'Delete custom theme \"$name\" from your Vault?';
+    return 'Διαγραφή προσαρμοσμένου θέματος \"$name\" από το Vault σας;';
   }
 
   @override
   String setApAuditTextBg(String ratio) {
-    return 'Text/Bg $ratio:1';
+    return 'Κείμενο/Φόντο $ratio:1';
   }
 
   @override
   String setApAuditTextCard(String ratio) {
-    return 'Text/Card $ratio:1';
+    return 'Κείμενο/Κάρτα $ratio:1';
   }
 
   @override
   String setApAuditMuted(String ratio) {
-    return 'Muted $ratio:1';
+    return 'Σιωπηρό $ratio:1';
   }
 
   @override
   String setApThemeSavedAnnounce(String name) {
-    return 'Saved and activated custom theme $name.';
+    return 'Αποθηκεύθηκε και ενεργοποιήθηκε προσαρμοσμένο θέμα $name.';
   }
 
   @override
   String setApThemeSavedSnack(String name) {
-    return 'Saved & activated \"$name\"';
+    return 'Αποθηκεύθηκε & ενεργοποιήθηκε \"$name\"';
   }
 
   @override
   String setApTextSize(int percent) {
-    return 'Text size: $percent%';
+    return 'Μέγεθος κειμένου: $percent%';
   }
 
   @override
   String setApDisplaySize(int percent) {
-    return 'Display size: $percent%';
+    return 'Μέγεθος οθόνης: $percent%';
   }
 
   @override
   String setApPercentSpoken(int percent) {
-    return '$percent percent';
+    return '$percent ποσοστό';
   }
 
   @override
   String setApDisplayCapped(String max, String applied) {
-    return 'This screen fits up to $max%, so $applied% is used here. Larger screens use the full size.';
+    return 'Αυτή η οθόνη ταιριάζει μέχρι $max%, οπότε χρησιμοποιείται $applied%. Μεγαλύτερες οθόνες χρησιμοποιούν το πλήρες μέγεθος.';
   }
 
   @override
   String setApLocSource(String source) {
-    return 'Source: $source';
+    return 'Πηγή: $source';
   }
 
   @override
-  String get setApLocFallback => ' (fallback)';
+  String get setApLocFallback => ' (επιλογή προκαθορισμένης)';
 
   @override
-  String get setApLocManualActive => ' • Manual override active';
+  String get setApLocManualActive => ' • Χειρική παρακάμψη ενεργή';
 
   @override
-  String get setApDetecting => 'Detecting…';
+  String get setApDetecting => 'Ανίχνευση…';
 
   @override
-  String get setApUseCurrent => 'Use Current Location';
+  String get setApUseCurrent => 'Χρήση Τρέχουσας Τοποθεσίας';
 
   @override
   String get setApResetLocationBody =>
-      'This will clear your manual location override and let PARABOLA detect your location automatically again.';
+      'Αυτό θα διαγράψει την χειρική παρακάψή σας και θα αφήσει το PARABOLΑ να ανιχνεύει αυτόματα την τοποθεσία σας ξανά.';
 
   @override
   String get setApManualNote =>
-      'The manual override is used for “Here & Now” skies and as the default location when creating new charts. Auto-detection is resumed when you clear the override.';
+      'Η χειρική παρακάψη χρησιμοποιείται για ουρανούς «Εδώ & Τώρα» και ως προεπιλεγμένη τοποθεσία κατά τη δημιουργία νέων χαρτών. Η αυτόματη ανίχνευση επαναλαμβάνεται όταν διαγράψετε την παρακάψη.';
 
   @override
   String get setApManualDialogIntro =>
-      'Enter your location coordinates. PARABOLA will use this instead of auto-detected GPS for “Here & Now” charts.';
+      'Εισάγετε τις συντεταγμένες τοποθεσίας σας. Το PARABOLA θα χρησιμοποιήσει αυτό αντί για αυτόματη ανίχνευση GPS για χάρτες «Εδώ & Τώρα».';
 
   @override
   String setApSetLocationFailed(String error) {
-    return 'Failed to set location: $error';
+    return 'Αποτυχία ορισμού τοποθεσίας: $error';
   }
 
   @override
   String setApPickColor(String name) {
-    return 'Pick $name Color';
+    return 'Επιλογή Χρώματος $name';
   }
 
   @override
-  String get featPsPhaseNewMoon => 'New Moon';
+  String get featPsPhaseNewMoon => 'Νεή Σελήνη';
 
   @override
-  String get featPsPhaseWaxingCrescent => 'Waxing Crescent';
+  String get featPsPhaseWaxingCrescent => 'Αναβαλλόμενο Αιγόκερως';
 
   @override
-  String get featPsPhaseFirstQuarter => 'First Quarter';
+  String get featPsPhaseFirstQuarter => 'Πρώτο Τρίτονο';
 
   @override
-  String get featPsPhaseWaxingGibbous => 'Waxing Gibbous';
+  String get featPsPhaseWaxingGibbous => 'Αναβαλλόμενο Γιββούσο';
 
   @override
-  String get featPsPhaseFullMoon => 'Full Moon';
+  String get featPsPhaseFullMoon => 'Πληθυσμένη Σελήνη';
 
   @override
-  String get featPsPhaseWaningGibbous => 'Waning Gibbous';
+  String get featPsPhaseWaningGibbous => 'Μειωμένη Γιβούσιος';
 
   @override
-  String get featPsPhaseLastQuarter => 'Last Quarter';
+  String get featPsPhaseLastQuarter => 'Τελευταίο Τρίμηνο';
 
   @override
-  String get featPsPhaseWaningCrescent => 'Waning Crescent';
+  String get featPsPhaseWaningCrescent => 'Μειωμένο Σελινάκι';
 
   @override
   String get featPsEngineUnavailable =>
@@ -9486,465 +9613,470 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get featPsHorizon =>
-      'TIME HORIZON & SCAN ORDER (DE441 FULL 30,390-YEAR RANGE)';
+      'ΧΡΟΝΟΣ ΟΡΙΖΟΝΤΑ & ΤΑΞΙΣ ΣΚΑΝ (DE441 ΠΛΗΡΗΣ ΕΥΡΗΣΙ 30.390-ΕΤΩΝ)';
 
   @override
-  String get featPsAllTime => 'All Time (13,200 BCE – 17,191 CE)';
+  String get featPsAllTime => 'Όλα τα Χρόνια (13.200 π.Χ. – 17.191 μ.Χ.)';
 
   @override
-  String get featPsPm500 => '±500 Years';
+  String get featPsPm500 => '±500 Χρόνια';
 
   @override
-  String get featPsCustomYears => 'Custom Years';
+  String get featPsCustomYears => 'Προσαρμοσμένα Χρόνια';
 
   @override
-  String get featPsStartYear => 'Start Year (neg = BCE)';
+  String get featPsStartYear => 'Έναρξη Χρονιάς (αρν. = π.Χ.)';
 
   @override
-  String get featPsEndYear => 'End Year';
+  String get featPsEndYear => 'Τέλος Χρονιάς';
 
   @override
-  String get featPsNearest => 'Nearest';
+  String get featPsNearest => 'Πιο Κοντά';
 
   @override
-  String get featPsChronological => 'Chronological';
+  String get featPsChronological => 'Χρονολογικά';
 
   @override
-  String get featPsReverse => 'Reverse';
+  String get featPsReverse => 'Ανάστροφη';
 
   @override
   String featPsMax(int n) {
-    return 'Max $n';
+    return 'Μέγ. $n';
   }
 
   @override
-  String get featPsScanning => 'SCANNING DE441...';
+  String get featPsScanning => 'ΣΚΑΝΑΡΙΣΜΟΣ DE441...';
 
   @override
-  String get featPsSearchTime => 'SEARCH ACROSS TIME';
+  String get featPsSearchTime => 'ΑΝΑΖΗΤΗΣΗ ΣΤΟΝ ΧΡΟΝΟ';
 
   @override
-  String get featPsSaveWatch => 'Save Alert Watch';
+  String get featPsSaveWatch => 'Αποθήκευση Ειδοποίησης';
 
   @override
   String featPsMatchesBanner(Object count, Object ms, Object evals) {
-    return '$count MATCHES  •  $ms ms  •  $evals evals';
+    return '$count ΑΠΟΤΕΛΕΣΜΑΤΑ  •  $ms ms  •  $evals αξιολογήσεις';
   }
 
   @override
   String featPsGroupLabel(Object phase, Object count) {
-    return '$phase lunar phase, $count matches';
+    return '$phase σεληνιακή φάση, $count αποτελέσματα';
   }
 
   @override
   String featPsReadGuide(Object phase) {
-    return 'Read $phase Knowledgebase Guide';
+    return 'Διαβάστε Οδηγό Γνώσης $phase';
   }
 
   @override
-  String get featPsNoPhaseMatches => 'No matches in this lunar phase.';
+  String get featPsNoPhaseMatches =>
+      'Δεν υπάρχουν αποτελέσματα σε αυτή τη σεληνιακή φάση.';
 
   @override
-  String get featPsMidpoint => 'Midpoint…';
+  String get featPsMidpoint => 'Μέση Σημείο…';
 
   @override
-  String get featPsNatalFixed => 'Natal/Fixed°';
+  String get featPsNatalFixed => 'Γενεθλιακό/Σταθερό°';
 
   @override
-  String get featPsSkyBody => 'Sky Body';
+  String get featPsSkyBody => 'Αστέρας';
 
   @override
-  String get featPsLon => 'Lon °';
+  String get featPsLon => 'Μήκος °';
 
   @override
-  String get featPsOrb => 'Orb °';
+  String get featPsOrb => 'Ορβ °';
 
   @override
-  String get featPsApplyingOnly => 'Applying Only';
+  String get featPsApplyingOnly => 'Μόνο Εφαρμοζόμενα';
 
   @override
-  String get featPsRemoveClause => 'Remove clause';
+  String get featPsRemoveClause => 'Αφαίρεση όρου';
 
   @override
   String featPsEclipse(Object kind) {
-    return 'ECLIPSE: $kind';
+    return 'ΕΚΛΕΙΨΗ: $kind';
   }
 
   @override
   String featPsWindow(Object start, Object end, Object days, Object orb) {
-    return 'Window: $start  →  $end  (${days}d, peak orb $orb°)';
+    return 'Παράθυρο: $start  →  $end  ($days ημέρες, κορυφαίος ορβ $orb°)';
   }
 
   @override
-  String get featPsApplying => 'applying';
+  String get featPsApplying => 'εφαρμοζόμενο';
 
   @override
-  String get featPsSeparating => 'separating';
+  String get featPsSeparating => 'αποχωρίζομενο';
 
   @override
   String featPsPass(Object n, Object date) {
-    return 'Pass $n: $date';
+    return 'Πέρασμα $n: $date';
   }
 
   @override
-  String get featPsOpenChart => 'Open Chart';
+  String get featPsOpenChart => 'Άνοιγμα Χάρτη';
 
   @override
-  String get featPsUpcoming =>
-      'UPCOMING LIFECYCLE RETURNS & PUSH NOTIFICATIONS';
+  String get featPsUpcoming => 'ΕΡΧΟΜΕΝΕΣ ΕΠΙΣΤΡΟΦΕΣ ΖΩΗΣ & ΠΟΥΣΗ ΕΙΔΟΠΟΙΗΣΕΩΝ';
 
   @override
   String get featPsUpcomingSub =>
-      'Automatically scans saved Vault Cases for approaching Saturn Returns (5° applying orb), Saturn Oppositions/Squares, Jupiter Returns, Uranus Oppositions, Nodal/Chiron Returns, plus custom Watch Rules—each linked to Knowledgebase preparation guides.';
+      'Αυτόματη σάρωση αποθηκευμένων Υποθέσεων Τρησού για πλησιάζουσες Επιστροφές Σαρώνη (5° εφαρμοζόμενος ορβ), Αντίθεσεις/Τετράγωνα Σαρώνη, Επιστροφές Δία, Αντίθεσεις Ουρανού, Επιστροφές Κόμβου/Κείρωνα, προσαρμοσμένοι Κανόνες Παρατήρησης—καθένας συνδεδεμένος με Οδηγούς Προετοιμασίας Γνώσης.';
 
   @override
-  String get featPsNext30d => 'Next 30 days';
+  String get featPsNext30d => 'Επόμενες 30 ημέρες';
 
   @override
-  String get featPsNext6m => 'Next 6 months';
+  String get featPsNext6m => 'Επόμενοι 6 μήνες';
 
   @override
-  String get featPsNext1y => 'Next 1 year';
+  String get featPsNext1y => 'Επόμενο 1 έτος';
 
   @override
-  String get featPsNext2y => 'Next 2 years';
+  String get featPsNext2y => 'Επόμενα 2 έτη';
 
   @override
-  String get featPsNext5y => 'Next 5 years';
+  String get featPsNext5y => 'Επόμενα 5 έτη';
 
   @override
-  String get featPsScanAlerts => 'Scan Alerts';
+  String get featPsScanAlerts => 'Σάρωση Ειδοποιήσεων';
 
   @override
   String get featPsNoAlerts =>
-      'No lifecycle returns or custom watches fall inside the selected lookahead window. Increase lookahead (e.g. 2–5 years) or save a custom Pattern Watch.';
+      'Καμιά επιστροφή ζωής ή προσαρμοσμένη παρατήρηση δεν πέφτει μέσα στο επιλεγμένο παράθυρο προβολής. Αύξηση προβολής (π.χ. 2–5 έτη) ή αποθήκευση προσαρμοσμένης Παρατήρησης Προτύπου.';
 
   @override
-  String get featPsAboutToBegin => 'ABOUT TO BEGIN';
+  String get featPsAboutToBegin => 'ΜΕΛΛΕΙ ΝΑ ΞΕΚΙΝΗΣΕΙ';
 
   @override
-  String get featPsExactImminent => 'EXACT IMMINENT';
+  String get featPsExactImminent => 'ΑΚΡΙΒΩΣ ΕΞΕΠΙΣΚΕΥΖΟΜΕΝΟ';
 
   @override
-  String get featPsActiveWindow => 'ACTIVE WINDOW';
+  String get featPsActiveWindow => 'ΕΝΕΡΓΟ ΠΑΡΑΘΥΡΟ';
 
   @override
   String featPsAlertDates(Object start, Object peak, Object end) {
-    return 'Enters orb: $start  •  Peak: $peak  •  Exits: $end';
+    return 'Μπεί σε ορβ: $start  •  Κορυφή: $peak  •  Έξοδος: $end';
   }
 
   @override
-  String get featPsSendPush => 'Send Push Notification';
+  String get featPsSendPush => 'Αποστολή Push Notification';
 
   @override
-  String get featPsSavedRules => 'SAVED CUSTOM PATTERN WATCH RULES';
+  String get featPsSavedRules =>
+      'ΑΠΟΘΗΚΕΥΜΕΝΟΙ ΚΑΝΟΝΕΣ ΠΡΟΣΑΡΜΟΣΜΕΝΩΝ ΜΟΝΤΕΛΩΝ ΠΑΡΑΚΟΛΟΥΘΗΣΗΣ';
 
   @override
-  String get featPsWatch => 'Watch';
+  String get featPsWatch => 'Παρακολούθηση';
 
   @override
   String featPsLookahead(int days) {
-    return 'Lookahead: $days days';
+    return 'Προεπισκόπηση: $days ημέρες';
   }
 
   @override
-  String get featPsDeleteWatch => 'Delete saved watch';
+  String get featPsDeleteWatch => 'Διαγραφή αποθηκευμένης παρακολούθησης';
 
   @override
-  String get shellRefreshSky => 'Refresh Current Sky';
+  String get shellRefreshSky => 'Ανανέωση Τρέχοντος Ουρανού';
 
   @override
-  String get shellOpenLiveSkyWheel => 'Open Live Sky Chart Wheel';
+  String get shellOpenLiveSkyWheel => 'Άνοιγμα Ζωντανού Τροχού Ουρανού';
 
   @override
   String shellLiveTransitMoment(String place) {
-    return '$place • Live Transit Moment';
+    return '$place • Ζωντανή Στιγμή Μετακίνησης';
   }
 
   @override
   String get shellInspectTransitsHint =>
-      'Inspect transits, angles & exact positions now.';
+      'Επισκοπή μετακινήσεων, γωνιών και ακριβών θέσεων τώρα.';
 
   @override
-  String get shellPlanetariumCardHint => 'Sky dome, altitude & horizon view';
+  String get shellPlanetariumCardHint =>
+      'Θέα ουρανοσφαίρας, ύψους και ορίζοντα';
 
   @override
-  String get shellPlanetariumButton => 'PLANETARIUM';
+  String get shellPlanetariumButton => 'ΠΛΑΝΗΤΑΡΙΟ';
 
   @override
-  String get shellExploreKbSubBooks => 'NASA science & books';
+  String get shellExploreKbSubBooks => 'Επιστήμη NASA & βιβλία';
 
   @override
-  String get shellExploreKbSub => 'NASA science & concepts';
+  String get shellExploreKbSub => 'Επιστήμη NASA & έννοιες';
 
   @override
-  String get shellExploreLibrary => 'Resource Library';
+  String get shellExploreLibrary => 'Βιβλιοθήκη Πόρων';
 
   @override
-  String get shellExploreLibrarySub => 'Classic texts, public domain';
+  String get shellExploreLibrarySub => 'Κλασικά κείμενα, κοινό domen';
 
   @override
-  String get shellExploreTimeScrubber => 'Time Scrubber';
+  String get shellExploreTimeScrubber => 'Χρονοσκόπιζοντας';
 
   @override
-  String get shellExploreTimeScrubberSub => 'Deep-time dial';
+  String get shellExploreTimeScrubberSub => 'Διαδρομή βαθύχρονου';
 
   @override
-  String get shellExploreAspectSearch => 'Aspect Search';
+  String get shellExploreAspectSearch => 'Αναζήτηση Ασπίδων';
 
   @override
-  String get shellExploreAspectSearchSub => 'All-time patterns';
+  String get shellExploreAspectSearchSub => 'Μοτίβα όλου του χρόνου';
 
   @override
-  String get shellExploreBackupSub => 'Cloud & vault';
+  String get shellExploreBackupSub => 'Σύννεφο & κρυφό';
 
   @override
-  String get shellExploreAppearanceSub => 'Themes & accessibility';
+  String get shellExploreAppearanceSub => 'Θέματα & προσβασιμότητα';
 
   @override
-  String get shellExploreMassImportSub => 'From other apps';
+  String get shellExploreMassImportSub => 'Από άλλες εφαρμογές';
 
   @override
-  String get shellExploreHeader => 'EXPLORE & TOOLS';
+  String get shellExploreHeader => 'ΕΞΕΡΕΥΝΗΣΗ & ΕΞΟΠΛΙΣΜΟΣ';
 
   @override
-  String get chartPinOntoWheel => 'Pin onto wheel';
+  String get chartPinOntoWheel => 'Αffix στον τροχό';
 
   @override
-  String get chartPinStar => 'Pin star onto wheel';
+  String get chartPinStar => 'Αffix αστέρα στον τροχό';
 
   @override
   String chartPinNamed(String name) {
-    return 'Pin $name onto the wheel';
+    return 'Αffix $name στον τροχό';
   }
 
   @override
-  String get chartPinAsteroid => 'Pin asteroid onto wheel';
+  String get chartPinAsteroid => 'Αffix αστεροειδή στον τροχό';
 
   @override
-  String get chartArabicPartsTitle => 'Arabic Parts Catalog (150+ Parts)';
+  String get chartArabicPartsTitle => 'Κατάλογος Αραβικών Μερών (150+ Μερή)';
 
   @override
   String get chartArabicPartsSubtitle =>
-      'Off by default to keep charts uncluttered; browse & pin parts to the wheel.';
+      'Απενεργοποιημένο από προεπιλογή για να παραμένουν τα χάρτη καθαρά; περιήγηση και affix μερών στον τροχό.';
 
   @override
   String chartArabicPartsPlotPinned(int count) {
-    return 'Plot Pinned Parts on Wheel ($count)';
+    return 'Σχεδίαση Αffixed Μερών στον Τροχό ($count)';
   }
 
   @override
   String get chartArabicPartsPinHint =>
-      'Tap any pin icon below to toggle its ◇ diamond marker on the chart.';
+      'Κάντε κλικ σε οποιοδήποτε εικονίδιο affix παρακάτω για ενεργοποίηση/απενεργοποίηση του ◇ διαμαντιδίου σημάτων στο χάρτη.';
 
   @override
   String get chartArabicPartsSearchHint =>
-      'Search Arabic parts, formulas, topics...';
+      'Αναζήτηση αραβικών μερών, τύπων, θεμάτων...';
 
   @override
-  String get chartArabicPartsTraditional => 'Traditional';
+  String get chartArabicPartsTraditional => 'Παραδοσιακό';
 
   @override
   String chartArabicPartsShowing(int count) {
-    return 'Showing $count parts';
+    return 'Εμφάνιση $count μερών';
   }
 
   @override
   String chartArabicPartsShowingOf(int count, int total) {
-    return 'Showing $count of $total parts';
+    return 'Εμφάνιση $count από $total μέρη';
   }
 
   @override
-  String get chartArabicPartsDayFormulas => ' • Day formulas';
+  String get chartArabicPartsDayFormulas => ' • Τύποι ημέρας';
 
   @override
-  String get chartArabicPartsNightFormulas => ' • Night formulas';
+  String get chartArabicPartsNightFormulas => ' • Τύποι νύχτας';
 
   @override
-  String get chartArabicPartsNoMatch => 'No Arabic parts match this filter.';
+  String get chartArabicPartsNoMatch =>
+      'Δεν βρέθηκαν αραβικές μοίρες που να ταιριάζουν με αυτό το φίλτρο.';
 
   @override
-  String get chartArabicCatAll => 'All';
+  String get chartArabicCatAll => 'Όλα';
 
   @override
-  String get chartArabicCatHermetic => 'Hermetic';
+  String get chartArabicCatHermetic => 'Ερμητικό';
 
   @override
-  String get chartArabicCatLove => 'Love & Family';
+  String get chartArabicCatLove => 'Αγάπη & Οικογένεια';
 
   @override
-  String get chartArabicCatCareer => 'Career & Wealth';
+  String get chartArabicCatCareer => 'Καριέρα & Πλούτος';
 
   @override
-  String get chartArabicCatMind => 'Mind & Spirit';
+  String get chartArabicCatMind => 'Νους & Πνεύμα';
 
   @override
-  String get chartArabicCatHealth => 'Health & Crisis';
+  String get chartArabicCatHealth => 'Υγεία & Κρίση';
 
   @override
-  String get chartArabicCatTravel => 'Travel & Destiny';
+  String get chartArabicCatTravel => 'Ταξίδια & Μοίρα';
 
   @override
-  String get chartArabicCatGeneral => 'General';
+  String get chartArabicCatGeneral => 'Γενικά';
 
   @override
   String chartStarsCatalogSubtitle(int count) {
-    return 'Precessed J2000 catalog ($count stars); off by default.';
+    return 'Κατάλογος με προεξομάλυνση J2000 ($count αστέρια); απενεργοποιημένο από προεπιλογή.';
   }
 
   @override
-  String get chartStarsPreset => 'Star Catalog Preset';
+  String get chartStarsPreset => 'Προκαθορισμένο Καταλόγου Αστέρων';
 
   @override
-  String get chartStarsAll => 'All Stars';
+  String get chartStarsAll => 'Όλα τα Αστέρια';
 
   @override
-  String get chartStarsConjunctionOrb => 'Conjunction Orb';
+  String get chartStarsConjunctionOrb => 'Ορισμός Σύγκλισης';
 
   @override
   String chartConjunctionsOnly(String deg) {
-    return 'Conjunctions Only (≤ $deg°)';
+    return 'Μόνο Συγκλίσεις (≤ $deg°)';
   }
 
   @override
   String get chartStarsPinnedHint =>
-      'Pinned stars remain visible even without a tight contact.';
+      'Τα κρατημένα αστέρια παραμένουν ορατά ακόμα και χωρίς στενή επαφή.';
 
   @override
   String get chartStarsFilterHint =>
-      'Filter stars, Bayer designation, nature...';
+      'Φίλτρο αστέρων, designation Bayer, φύση...';
 
   @override
   String chartStarsNoneWithinOrb(String deg) {
-    return 'No fixed stars within $deg° of planets or angles. Turn off Conjunctions Only or widen orb to browse all stars.';
+    return 'Καμμία σταθερά αστέρια εντός $deg° από πλανήτες ή γωνίες. Απενεργοποιήστε Μόνο Συγκλίσεις ή επεκτείνετε τον ορισμό για να περιηγηθείτε σε όλα τα αστέρια.';
   }
 
   @override
-  String get chartStarsNoMatch => 'No fixed stars match the current search.';
+  String get chartStarsNoMatch =>
+      'Καμμία σταθερά αστέρια ταιριάζουν με την τρέχουσα αναζήτηση.';
 
   @override
-  String get chartRoyalStarPrefix => 'Royal Star • ';
+  String get chartRoyalStarPrefix => 'Βασιλικό Αστέρι • ';
 
   @override
   String chartMag(String value) {
-    return 'Mag $value';
+    return 'Μαγ $value';
   }
 
   @override
-  String get chartNoAspectsWithinOrb => 'No major aspects within orb.';
+  String get chartNoAspectsWithinOrb => 'Καμμία κύρια σχέσεις εντός ορίσματος.';
 
   @override
-  String get chartApplying => 'Applying';
+  String get chartApplying => 'Εφαρμοζόμενο';
 
   @override
-  String get chartSeparating => 'Separating';
+  String get chartSeparating => 'Αποχωρώντας';
 
   @override
   String chartAspectInfoTooltip(String aspect) {
-    return '$aspect angle geometry & astronomy info';
+    return '$aspect γεωμετρία γωνίας & πληροφορίες αστρονομίας';
   }
 
   @override
-  String get chartAspectCertain => 'CERTAIN';
+  String get chartAspectCertain => 'ΒΕΒΑΙΟ';
 
   @override
   String chartAspectTimeDependent(int percent) {
-    return 'TIME-DEP $percent%';
+    return 'ΧΡΟΝΟ-ΕΞΑΡΤΗΜΕΝΟ $percent%';
   }
 
   @override
-  String get chartApplyingShort => 'APP';
+  String get chartApplyingShort => 'ΕΦΑΡΜ';
 
   @override
-  String get chartSeparatingShort => 'SEP';
+  String get chartSeparatingShort => 'ΑΠΟΧΩ';
 
   @override
-  String get chartNoMidpoints => 'No midpoints available.';
+  String get chartNoMidpoints => 'Καμμία μέσα διαθέσιμα.';
 
   @override
   String chartMidpointSemantic(String pair, int deg, int min, String sign) {
-    return '$pair midpoint at $deg degrees $min minutes $sign';
+    return '$pair μέσα σε $deg βαθμούς $min λεπτά $sign';
   }
 
   @override
-  String get chartAsteroidsShowOnWheel => 'Show Asteroids on Wheel';
+  String get chartAsteroidsShowOnWheel => 'Εμφάνιση Αστεροειδών στον Κύκλο';
 
   @override
   String chartAsteroidsFullCatalog(int count) {
-    return 'Every known minor planet: $count from the Minor Planet Center, with JPL fits for the largest 300.';
+    return 'Κάθε γνωστός μικρός πλανήτης: $count από το Minor Planet Center, με JPL προσαρμογές για τους 300 μεγαλύτερους.';
   }
 
   @override
   String get chartAsteroids300Catalog =>
-      'NASA/JPL NAIF 300-Asteroid Ephemeris (300 bodies). Get the full catalogue in Chart Defaults.';
+      'NASA/JPL NAIF 300-Ephemeris Αστεροειδών (300 σώματα). Λάβετε το πλήρες κατάλογο στις Προεπιλογές Γράφου.';
 
   @override
-  String get chartAsteroidsTier => 'Asteroid Catalog Tier';
+  String get chartAsteroidsTier => 'Κατηγορία Καταλόγου Αστεροειδών';
 
   @override
-  String get chartAsteroidsAll300 => 'All 300';
+  String get chartAsteroidsAll300 => 'Όλα τα 300';
 
   @override
   String chartAsteroidsAspectOrb(String deg) {
-    return 'Aspect Orb ($deg°)';
+    return 'Ορισμός Σχέσης ($deg°)';
   }
 
   @override
   String chartAsteroidsSearchAll(int count) {
-    return 'Search $count minor planets by name, number or designation…';
+    return 'Αναζήτηση $count μικρών πλανητών κατά όνομα, αριθμό ή designation…';
   }
 
   @override
   String get chartAsteroidsFilterHint =>
-      'Filter by name, MPC number, or orbit class...';
+      'Φίλτρο κατά όνομα, αριθμό MPC, ή κλάση τροχιάς...';
 
   @override
-  String get chartAsteroidsAddFromCatalogue => 'Add from the catalogue';
+  String get chartAsteroidsAddFromCatalogue => 'Προσθήκη από το κατάλογο';
 
   @override
   String chartAsteroidsNoneWithinOrb(String deg) {
-    return 'No asteroid conjunctions within $deg°. Turn off Conjunctions Only or widen orb to browse.';
+    return 'Καμμία σύγκλιση αστεροειδών εντός $deg°. Απενεργοποιήστε Μόνο Συγκλίσεις ή επεκτείνετε τον ορισμό για περιήγηση.';
   }
 
   @override
   String get chartAsteroidsEnableHint =>
-      'Enable asteroids or widen catalog tier to inspect positions.';
+      'Ενεργοποίηση αστεριδιών ή επεκτάστε το επίπεδο καταλόγου για έλεγχο θέσεων.';
 
   @override
-  String get chartAsteroid => 'Asteroid';
+  String get chartAsteroid => 'Αστερίδα';
 
   @override
-  String get shellSearchCasesHint => 'Search cases by name, city, or date...';
+  String get shellSearchCasesHint =>
+      'Αναζήτηση περιπτώσεων με όνομα, πόλη ή ημερομηνία...';
 
   @override
   String shellFilterAll(int count) {
-    return 'All ($count)';
+    return 'Όλα ($count)';
   }
 
   @override
   String shellFilterNatal(int count) {
-    return 'Natal ($count)';
+    return 'Γενεθλιακό ($count)';
   }
 
   @override
   String shellFilterEvent(int count) {
-    return 'Event ($count)';
+    return 'Γεγονός ($count)';
   }
 
   @override
-  String get shellClientBadge => 'CLIENT';
+  String get shellClientBadge => 'ΠΕΛΑΤΗΣ';
 
   @override
   String get shellLockedCaseHint =>
-      'Encrypted & Locked Case • Tap to unlock inside workspace';
+      'Κρυπτογραφημένο & Κλειδωμένο Περίπτωση • Πατήστε για ξεκλείδωμα μέσα στον χώρο εργασίας';
 
   @override
   String shellChartCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count charts',
-      one: '$count chart',
+      other: '$count χαρτίδες',
+      one: '$count χαρτίδα',
     );
     return '$_temp0';
   }
@@ -9954,8 +10086,8 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count notes',
-      one: '$count note',
+      other: '$count σημειώσεις',
+      one: '$count σημείωση',
     );
     return '$_temp0';
   }
@@ -9967,426 +10099,433 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String shellMediaCount(int count) {
-    return '$count media';
+    return '$count μέσα';
   }
 
   @override
-  String get shellOpenPrimaryChart => 'Open Primary Chart Wheel';
+  String get shellOpenPrimaryChart => 'Άνοιγμα Κύριου Τροχού Χαρτίδας';
 
   @override
-  String get shellOpenCaseWorkspace => 'Open Case Workspace';
+  String get shellOpenCaseWorkspace => 'Άνοιγμα Χώρου Εργασίας Περίπτωσης';
 
   @override
-  String get shellOpenInBrowserTab => 'Open in Browser Tab';
+  String get shellOpenInBrowserTab => 'Άνοιγμα σε Καρτέλα Περιηγητή';
 
   @override
-  String get shellOpenInNewWindow => 'Open in New Window';
+  String get shellOpenInNewWindow => 'Άνοιγμα σε Νέο Παράθυρο';
 
   @override
-  String get shellAddChartToCase => 'Add Chart to Case';
+  String get shellAddChartToCase => 'Προσθήκη Χαρτίδας στην Περίπτωση';
 
   @override
-  String get shellShareViaQr => 'Share via QR Code';
+  String get shellShareViaQr => 'Κοινή Χρήση μέσω Κώδικα QR';
 
   @override
-  String get shellEditLegacyEntry => 'Edit Legacy Entry';
+  String get shellEditLegacyEntry => 'Επεξεργασία Παλαιάς Εγγραφής';
 
   @override
   String toolDashaFailed(Object error) {
-    return 'Failed to compute Dashas: $error';
+    return 'Αποτυχία υπολογισμού Δασών: $error';
   }
 
   @override
   String toolDashaSubscribed(Object system) {
-    return 'Subscribed to $system Dasha transition alerts for this chart.';
+    return 'Εγγραφή σε ειδοποιήσεις μετάβασης Δάσης $system για αυτό το χαρτίδα.';
   }
 
   @override
   String toolDashaSubscribeFailed(Object error) {
-    return 'Could not update Dasha alert subscription: $error';
+    return 'Αδυναμία ενημέρωσης συνδρομής ειδοποιήσεων Δάσης: $error';
   }
 
   @override
   String toolDashaNakLine(Object nakshatra, Object pada, Object lord) {
-    return '$nakshatra (Pada $pada) • Lord: $lord';
+    return '$nakshatra (Pada $pada) • Κύριος: $lord';
   }
 
   @override
   String toolDashaTraversed(Object pct) {
-    return '$pct% trav.';
+    return '$pct% περασμένο.';
   }
 
   @override
   String toolDashaBirthBalance(Object balance) {
-    return 'Birth Balance: $balance';
+    return 'Ισορροπία Γέννησης: $balance';
   }
 
   @override
   String toolDashaActive(Object summary) {
-    return 'ACTIVE DASHA: $summary';
+    return 'ΕΝΕΡΓΗ ΔΑΣΗ: $summary';
   }
 
   @override
   String toolDashaNextAd(Object lord) {
-    return 'Next AD -> $lord';
+    return 'Επόμενη AD -> $lord';
   }
 
   @override
   String toolDashaNextMd(Object lord) {
-    return 'Next MD -> $lord';
+    return 'Επόμενη MD -> $lord';
   }
 
   @override
   String toolDashaDrillHint(Object level) {
-    return 'TAP ANY PERIOD TO DRILL DOWN TO L$level (PRANADASHA)';
+    return 'ΠΑΤΗΣΕ ΟΠΟΙΑΔΗΠΟΤΕ ΠΕΡΙΟΔΟ ΓΙΑ ΒΑΘΜΟΣ ΣΤΟ L$level (PRANADASHA)';
   }
 
   @override
-  String get toolDashaBalanceBadge => 'BALANCE';
+  String get toolDashaBalanceBadge => 'ΙΣΟΡΡΟΠΙΑ';
 
   @override
-  String get toolDashaActiveBadge => 'ACTIVE';
+  String get toolDashaActiveBadge => 'ΕΝΕΡΓΗ';
 
   @override
   String get toolDashaCouldNotComputeDashaPeriodsForThisChart =>
-      'Could not compute Dasha periods for this chart.';
+      'Αδυναμία υπολογισμού περιόδων Δάσης για αυτό το χαρτίδα.';
 
   @override
   String get toolDashaParabolaCoreEngineUnavailableInThisEnvironme =>
-      'PARABOLA core engine unavailable in this environment.';
+      'Το πυρήνα PARABOLA δεν είναι διαθέσιμο σε αυτό το περιβάλλον.';
 
   @override
   String get toolDashaUnsubscribedFromDashaAlertsForThisChart =>
-      'Unsubscribed from Dasha alerts for this chart.';
+      'Απογραφή από ειδοποιήσεις Δάσης για αυτό το χαρτίδα.';
 
   @override
-  String get toolDashaJumpToActiveDashaNow => 'Jump to Active Dasha (Now)';
+  String get toolDashaJumpToActiveDashaNow => 'Πήγαινε σε Ενεργή Δάση (Τώρα)';
 
   @override
   String get toolDashaDashaTransitionAlertsEnabled =>
-      'Dasha Transition Alerts Enabled';
+      'Ειδοποιήσεις Μετάβασης Δάσης Ενεργοποιήθηκαν';
 
   @override
   String get toolDashaSubscribeToDashaTransitionAlerts =>
-      'Subscribe to Dasha Transition Alerts';
+      'Εγγραφή σε Ειδοποιήσεις Μετάβασης Δάσης';
 
   @override
-  String get toolDashaExportDashaTimeline => 'Export Dasha Timeline';
+  String get toolDashaExportDashaTimeline => 'Εξαγωγή Χρονολόγίου Δάσης';
 
   @override
-  String get toolDashaVimshottari120y => 'Vimshottari (120y)';
+  String get toolDashaVimshottari120y => 'Vimshottari (120ε)';
 
   @override
-  String get toolDashaYogini36y => 'Yogini (36y)';
+  String get toolDashaYogini36y => 'Yogini (36ε)';
 
   @override
-  String get toolDashaMoon => 'Moon';
+  String get toolDashaMoon => 'Σελήνη';
 
   @override
-  String get toolDashaYearLengthBasis => 'Year Length Basis';
+  String get toolDashaYearLengthBasis => 'Βάση μήκους έτους';
 
   @override
-  String get toolDashaBphsGuide => 'BPHS Guide';
+  String get toolDashaBphsGuide => 'Οδηγός BPHS';
 
   @override
-  String get toolDashaLahiriSiderealAutoApplied =>
-      'Lahiri Sidereal Auto-Applied';
+  String get toolDashaLahiriSiderealAutoApplied => 'Λαχίρη Σιδηρικό Αυτόματο';
 
   @override
   String get toolDashaVimshottariYoginiDashasAlwaysRequireSidereal =>
-      'Vimshottari/Yogini Dashas always require sidereal Nakshatras; Lahiri (SE_SIDM_LAHIRI=1) is automatically applied on tropical charts.';
+      'Τα Vimshottari/Yogini Dashas απαιτούν πάντα σιδηρικά Νάξατρα; το Λαχίρη (SE_SIDM_LAHIRI=1) εφαρμόζεται αυτόματα στα τροπικά χάρτη.';
 
   @override
-  String get chartApplyingLetter => 'A';
+  String get chartApplyingLetter => 'Α';
 
   @override
-  String get chartSeparatingLetter => 'S';
+  String get chartSeparatingLetter => 'Σ';
 
   @override
-  String get chartZodiacSystemHeading => 'ZODIAC SYSTEM';
+  String get chartZodiacSystemHeading => 'ΣΥΣΤΗΜΑ ΖΩΔΙΑΚΟΥ';
 
   @override
   String chartFilterAyanamsas(int count) {
-    return 'Filter $count ayanamsas...';
+    return 'Φίλτρο $count αιανάσματος...';
   }
 
   @override
-  String get chartTrackedBodies => 'TRACKED BODIES';
+  String get chartTrackedBodies => 'ΠΑΡΑΚΟΛΟΥΘΗΜΕΝΑ ΣΩΜΑΤΙΔΙΑ';
 
   @override
   String get chartTrackedBodiesHint =>
-      'Tap a category to show or hide it. Long-press it to show only that category, or long-press a body to sort it into your own.';
+      'Πατήστε μια κατηγορία για να εμφανίσετε ή να κρύψετε. Μακρός πατησμός για να εμφανίσετε μόνο αυτήν την κατηγορία, ή μακρός πατησμός σε ένα σώμα για να ταξινομήσετε στο δικό σας.';
 
   @override
-  String get chartFewerPoints => 'Fewer points';
+  String get chartFewerPoints => 'Λιγότερα σημεία';
 
   @override
-  String get chartAdvancedPoints => 'Advanced points: angles, lots, asteroids…';
+  String get chartAdvancedPoints =>
+      'Γνωριμότερα σημεία: γωνίες, κλήροι, αστεροειδείς…';
 
   @override
   String get chartMidpointsHint =>
-      'Add only the midpoints you work with; each one then shows on the wheel, in aspects, ACG and everywhere this chart is used.';
+      'Προσθέστε μόνο τα μέσα σημεία με τα οποία εργάζεστε; κάθε ένα εμφανίζεται στη τροχιά, στις γωνίες, στο ACG και παντού όπου χρησιμοποιείται αυτός ο χάρτης.';
 
   @override
-  String get chartAddMidpoint => 'Add midpoint';
+  String get chartAddMidpoint => 'Προσθήκη μέσα σημείου';
 
   @override
   String chartConjunctionOrbValue(String deg) {
-    return 'Conjunction Orb: $deg°';
+    return 'Ορβί συνελεύσεως: $deg°';
   }
 
   @override
-  String get chartOverlayAntiscia => 'Antiscia (180° − λ)';
+  String get chartOverlayAntiscia => 'Αντίσκια (180° − λ)';
 
   @override
-  String get chartOverlayContraAntiscia => 'Contra-Antiscia';
+  String get chartOverlayContraAntiscia => 'Καταπρόσωπο Αντίσκια';
 
   @override
-  String get chartOverlayBounds => 'Bounds Ring';
+  String get chartOverlayBounds => 'Κύκλος Ορίων';
 
   @override
-  String get chartOverlaySpecialLagnas => 'Special Lagnas';
+  String get chartOverlaySpecialLagnas => 'Ειδικά Λάγκνα';
 
   @override
-  String get chartOverlayArudha => 'Arudha Padas';
+  String get chartOverlayArudha => 'Αρούντα Πάδα';
 
   @override
-  String get chartOverlayAlmuten => 'Almuten Ring';
+  String get chartOverlayAlmuten => 'Κύκλος Αλμούτεν';
 
   @override
   String toolZrLotSpan(Object lot, Object years) {
-    return 'Lot of $lot (${years}y)';
+    return 'Κλήρος του $lot ($years έτη)';
   }
 
   @override
   String toolZrSavedPage(Object title) {
-    return 'Saved ZR page \"$title\" to case.';
+    return 'Αποθηκεύτηκε σελίδα ZR \"$title\" στην υπόθεση.';
   }
 
   @override
   String get toolZrComputeUnavailable =>
-      'Could not compute Zodiacal Releasing — houses/Ascendant or classical planets unavailable for this chart.';
+      'Αδύνατο υπολογισμό Αποδέσμευσης Ζωδιακού — σπίτια/Ανατολή ή κλασικά πλανήτες μη διαθέσιμα για αυτόν τον χάρτη.';
 
   @override
   String toolZrComputeFailed(Object error) {
-    return 'Failed to compute Zodiacal Releasing: $error';
+    return 'Αποτυχία υπολογισμού Αποδέσμευσης Ζωδιακού: $error';
   }
 
   @override
   String toolZrSubperiodsFailed(Object error) {
-    return 'Failed to load subperiods: $error';
+    return 'Αποτυχία φόρτωσης υποπερίODων: $error';
   }
 
   @override
   String toolZrExpandFailed(Object error) {
-    return 'Could not expand active period: $error';
+    return 'Αδύνατο επεκτάση ενεργής περιόδου: $error';
   }
 
   @override
   String toolZrDrillHint(String lot, int level) {
-    return 'LOT OF $lot • TAP TO DRILL DOWN TO L$level';
+    return 'ΚΛΗΡΟΣ ΤΟΥ $lot • ΠΑΤΗΣΤΕ ΓΙΑ ΒΑΘΜΟΣ ΣΤΟ L$level';
   }
 
   @override
   String toolZrRuledBy(Object ruler) {
-    return 'ruled by $ruler';
+    return 'κυβερνάται από $ruler';
   }
 
   @override
   String get toolZrVaultStorageRequiresNativeCoreLibrary =>
-      'Vault storage requires native core library.';
+      'Η αποθήκευση Vault απαιτεί εγγενή βιβλιοθήκη πυρήνα.';
 
   @override
-  String get toolZrSaveZrInvestigationToCase => 'Save ZR Investigation to Case';
+  String get toolZrSaveZrInvestigationToCase =>
+      'Αποθήκευση Έρευνας ZR στην Υπόθεση';
 
   @override
-  String get toolZrTargetCaseChart => 'Target Case & Chart';
+  String get toolZrTargetCaseChart => 'Στόχος Υπόθεσης & Χάρτη';
 
   @override
-  String get toolZrCreateCaseFirst => 'Create Case First';
+  String get toolZrCreateCaseFirst => 'Δημιουργία Υπόθεσης Πρώτα';
 
   @override
-  String get toolZrBookmarkTitle => 'Bookmark Title';
+  String get toolZrBookmarkTitle => 'Τίτλος Σελειδομετρητή';
 
   @override
-  String get toolZrResearchNotesOptional => 'Research Notes (Optional)';
+  String get toolZrResearchNotesOptional => 'Σημειώσεις Έρευνας (Προαιρετικά)';
 
   @override
-  String get toolZrSaveToCase => 'Save to Case';
+  String get toolZrSaveToCase => 'Αποθήκευση στην Υπόθεση';
 
   @override
-  String get toolZrFailedToSaveZrPage => 'Failed to save ZR page.';
+  String get toolZrFailedToSaveZrPage => 'Αποτυχία αποθήκευσης σελίδας ZR.';
 
   @override
-  String get toolZrNoChartSelected => 'No chart selected.';
+  String get toolZrNoChartSelected => 'Δεν έχει επιλεγεί χάρτης.';
 
   @override
   String get toolZrCurrentDateIsOutsideThis100YearZrSpan =>
-      'Current date is outside this 100-year ZR span.';
+      'Η τρέχουσα ημερομηνία είναι εκτός αυτής της 100ετίας ZR.';
 
   @override
-  String get toolZrZodiacalReleasing => 'ZODIACAL RELEASING';
+  String get toolZrZodiacalReleasing => 'ΖΩΔΙΑΚΗ ΑΠΕΛΕΥΘΕΡΩΣΗ';
 
   @override
-  String get toolZrExportZrReport => 'Export ZR Report';
+  String get toolZrExportZrReport => 'Εξαγωγή Αναφοράς ZR';
 
   @override
-  String get toolZrNoPeriodsComputed => 'No periods computed.';
+  String get toolZrNoPeriodsComputed => 'Δεν υπολογίστηκαν περιόδοι.';
 
   @override
-  String get toolZrActive => 'ACTIVE';
+  String get toolZrActive => 'ΕΝΕΡΓΟ';
 
   @override
   String get caseWsNativeUnavailable =>
-      'Parabola native library is unavailable.';
+      'Η βιβλιοθήκη Parabola δεν είναι διαθέσιμη.';
 
   @override
   String caseWsLoadFailed(String caseId) {
-    return 'Could not load case \"$caseId\".';
+    return 'Αδύνατη η φόρτωση της υπόθεσης \"$caseId\".';
   }
 
   @override
-  String get caseWsMoveToBin => 'Move to Recovery Bin';
+  String get caseWsMoveToBin => 'Μετακίνηση στο Κιβώτιο Ανάκτησης';
 
   @override
   String caseWsMovedToBin(String label) {
-    return 'Moved \"$label\" to Recovery Bin.';
+    return 'Το \"$label\" μετακινήθηκε στο Κιβώτιο Ανάκτησης.';
   }
 
   @override
-  String get caseWsUndo => 'UNDO';
+  String get caseWsUndo => 'ΑΝΑΚΛΗΣΗ';
 
   @override
-  String get caseWsCaseTitleLabel => 'Case Title';
+  String get caseWsCaseTitleLabel => 'Τίτλος Υπόθεσης';
 
   @override
-  String get caseWsCategoryLabel => 'Category';
+  String get caseWsCategoryLabel => 'Κατηγορία';
 
   @override
-  String get caseWsTagsLabel => 'Tags (comma separated)';
+  String get caseWsTagsLabel => 'Ετικέτες (χωρισμένες με κόμμα)';
 
   @override
-  String get caseWsTagsHint => 'client, synastry, career';
+  String get caseWsTagsHint => 'πελάτης, συναστρία, επάγγελμα';
 
   @override
-  String get caseWsSummaryLabel => 'Summary / Research Question';
+  String get caseWsSummaryLabel => 'Περίληψη / Ερώτημα Έρευνας';
 
   @override
-  String get caseWsAttachMediaTitle => 'Attach Case Media / Document';
+  String get caseWsAttachMediaTitle =>
+      'Συνημματοδότηση Μέσων / Έγγραφου Υπόθεσης';
 
   @override
-  String get caseWsChooseFiles => 'Choose Files from Device';
+  String get caseWsChooseFiles => 'Επιλογή Αρχείων από Συσκευή';
 
   @override
-  String get caseWsRemoveAttachment => 'Remove attachment';
+  String get caseWsRemoveAttachment => 'Αφαίρεση συνημμένου';
 
   @override
-  String get caseWsCaptionLabel => 'Caption / Description';
+  String get caseWsCaptionLabel => 'Υπότιτλος / Περιγραφή';
 
   @override
-  String get caseWsCaptionHint => 'e.g. Birth certificate scan';
+  String get caseWsCaptionHint => 'π.χ. σάρωση πιστοποιητικού γέννησης';
 
   @override
-  String get caseWsHideManualPath => 'Hide manual path';
+  String get caseWsHideManualPath => 'Απόκρυψη χειροκίνητης διαδρομής';
 
   @override
-  String get caseWsShowManualPath => 'Or enter local file path manually';
+  String get caseWsShowManualPath =>
+      'Ή εισαγωγή τοπικής διαδρομής αρχείου χειροκίνητα';
 
   @override
-  String get caseWsSourcePathLabel => 'Source File Path';
+  String get caseWsSourcePathLabel => 'Διαδρομή Αρχείου Πηγής';
 
   @override
-  String get caseWsSelectFileOrPath => 'Select a file or enter a path.';
+  String get caseWsSelectFileOrPath =>
+      'Επιλέξτε ένα αρχείο ή εισάγετε μια διαδρομή.';
 
   @override
-  String get caseWsFileMissing => 'File does not exist on disk.';
+  String get caseWsFileMissing => 'Το αρχείο δεν υπάρχει στο δίσκο.';
 
   @override
-  String get caseWsAttach => 'Attach';
+  String get caseWsAttach => 'Σύναψη';
 
   @override
-  String get caseWsOpenPlanetarium => 'Open in Planetarium';
+  String get caseWsOpenPlanetarium => 'Άνοιγμα στο Πλανητάριο';
 
   @override
-  String get caseWsOpenNewWindow => 'Open Case in New Window';
+  String get caseWsOpenNewWindow => 'Άνοιγμα Υπόθεσης σε Νέο Παράθυρο';
 
   @override
-  String get caseWsShareMenuTooltip => 'Share, Wallpaper & Lenses';
+  String get caseWsShareMenuTooltip => 'Κοινή Χρήση, Τείχος & Φακοί';
 
   @override
-  String get caseWsMenuShareCase => 'Share Case (QR / Quick Share / AirDrop)';
+  String get caseWsMenuShareCase =>
+      'Κοινή Χρήση Υπόθεσης (QR / Γρήγορη Κοινή Χρήση / AirDrop)';
 
   @override
-  String get caseWsMenuExportCase => 'Export Case / Send to Drive / LAN';
+  String get caseWsMenuExportCase =>
+      'Εξαγωγή Υπόθεσης / Αποστολή στο Drive / LAN';
 
   @override
-  String get caseWsMenuImportQr => 'Import QR or .parabola Bundle';
+  String get caseWsMenuImportQr => 'Εισαγωγή QR ή .parabola Συνολικού Αρχείου';
 
   @override
-  String get caseWsMenuMassImport => 'Mass Import Rival Charts';
+  String get caseWsMenuMassImport => 'Μαζική Εισαγωγή Ριβαλτικών Χαρτών';
 
   @override
-  String get caseWsMenuMakePost => 'Make a Post (Media Studio)';
+  String get caseWsMenuMakePost => 'Δημιουργία Δημοσίευσης (Μέσο Μέσων)';
 
   @override
-  String get caseWsMenuAlerts => 'Alerts for People in This Case';
+  String get caseWsMenuAlerts => 'Ειδοποιήσεις για Άτομα σε Αυτή την Υπόθεση';
 
   @override
-  String get caseWsMenuCast => 'Cast to Wide Display';
+  String get caseWsMenuCast => 'Αποστολή σε Εύρος Οθόνης';
 
   @override
-  String get caseWsMenuWallpaper => 'Wallpaper & Glass';
+  String get caseWsMenuWallpaper => 'Τείχος & Γυαλί';
 
   @override
-  String get caseWsMenuLenses => 'Tradition Lenses';
+  String get caseWsMenuLenses => 'Παραδοσιακοί Φακοί';
 
   @override
-  String get caseWsMenuImportContact => 'Import Contact / .vcf Card';
+  String get caseWsMenuImportContact => 'Εισαγωγή Επικοινωνίας / Καρτας .vcf';
 
   @override
-  String get caseWsMenuUnlockCase => 'Unlock Encrypted Case';
+  String get caseWsMenuUnlockCase => 'Ξεκλείδωμα Κρυτογραφημένης Υπόθεσης';
 
   @override
-  String get caseWsMenuManageEncryption => 'Manage Case Encryption / Lock';
+  String get caseWsMenuManageEncryption =>
+      'Διαχείριση Κρυτογράφησης / Κλειδώματος Υπόθεσης';
 
   @override
-  String get caseWsMenuEncryptCase => 'Encrypt Case Alone';
+  String get caseWsMenuEncryptCase => 'Κρυπτογράφηση Μόνο της Υπόθεσης';
 
   @override
-  String get caseWsEditDetailsTooltip => 'Edit Case Details';
+  String get caseWsEditDetailsTooltip => 'Επεξεργασία Λεπτομερειών Υπόθεσης';
 
   @override
-  String get caseWsAddChartButton => 'ADD CHART';
+  String get caseWsAddChartButton => 'ΠΡΟΣΘΕΣΗ ΧΑΡΤΟΥ';
 
   @override
-  String get caseWsTabCompare => 'Compare';
+  String get caseWsTabCompare => 'Σύγκριση';
 
   @override
   String caseWsTabNotes(int count) {
-    return 'Notes & Docs ($count)';
+    return 'Σημειώσεις & Έγγραφα ($count)';
   }
 
   @override
   String caseWsTabZr(int count) {
-    return 'ZR Pages ($count)';
+    return 'Σελίδες ZR ($count)';
   }
 
   @override
   String caseWsTabMedia(int count) {
-    return 'Media ($count)';
+    return 'Μέσα ($count)';
   }
 
   @override
-  String get caseWsTabFamily => 'Family Tree';
+  String get caseWsTabFamily => 'Γενεαλογικό Δέντρο';
 
   @override
   String caseWsTabSheets(int count) {
-    return 'Sheets ($count)';
+    return 'Φύλλα ($count)';
   }
 
   @override
   String caseWsTabCalculations(int count) {
-    return 'Calculations ($count)';
+    return 'Υπολογισμοί ($count)';
   }
 
   @override
@@ -10395,26 +10534,26 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get caseWsThisCase => 'This Case';
+  String get caseWsThisCase => 'Αυτή η Υπόθεση';
 
   @override
   String caseWsLockedTitle(String title) {
-    return '$title is Encrypted & Locked';
+    return '$title είναι Κρυπτογραφημένο & Κλειδωμένο';
   }
 
   @override
   String get caseWsLockedSubtitle =>
-      'Authenticate with your device lock or item passphrase to decrypt charts, notes, ZR sessions, and media.';
+      'Έλεγχος ταυτότητας με το κλειδωμα της συσκευής ή τον κωδικό του αντικειμένου για αποκρυπτογράφηση χαρτών, σημειώσεων, συνεδριών ZR και μέσων.';
 
   @override
-  String get caseWsNoCharts => 'This case does not have any charts yet.';
+  String get caseWsNoCharts => 'Αυτή η υπόθεση δεν έχει ακόμη χαρτς.';
 
   @override
   String get caseWsNoChartsHint =>
-      'Add a natal chart, partner chart, event, or year-only profile.';
+      'Προσθέστε γενεθλιακό χαρτί, χαρτί συντρόπου, γεγονός ή προφίλ μόνο με έτος.';
 
   @override
-  String get caseWsAddFirstChart => 'Add First Chart';
+  String get caseWsAddFirstChart => 'Προσθήκη Πρώτου Χαρτίου';
 
   @override
   String caseWsChartCount(int count) {
@@ -10423,986 +10562,1021 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String caseWsMoveSelected(int count) {
-    return 'Move ($count)';
+    return 'Μετακίνηση ($count)';
   }
 
   @override
-  String get caseWsBulkSort => 'Bulk Sort';
+  String get caseWsBulkSort => 'Μαζική Ταξινόμηση';
 
   @override
   String get caseWsEncryptedChartSubtitle =>
-      'Encrypted chart — unlock to view chart wheel or details.';
+      'Κρυπτογραφημένο χαρτί — ξεκλείδωμα για προβολή τροχού χαρτού ή λεπτομερειών.';
 
   @override
-  String get caseWsPrimaryChart => 'Primary Chart';
+  String get caseWsPrimaryChart => 'Κύριο Χαρτί';
 
   @override
-  String get caseWsSetPrimaryChart => 'Set as Primary Chart';
+  String get caseWsSetPrimaryChart => 'Ορισμός ως Κύριου Χαρτιού';
 
   @override
-  String get caseWsHouseless => 'HOUSELESS';
+  String get caseWsHouseless => 'ΧΩΡΙΣ ΣΠΙΤΙΑ';
 
   @override
   String caseWsDateLine(String date, String precision) {
-    return 'Date: $date ($precision)';
+    return 'Ημερομηνία: $date ($precision)';
   }
 
   @override
   String caseWsTimeLine(String time) {
-    return 'Time: $time';
+    return 'Ώρα: $time';
   }
 
   @override
   String caseWsLocationLine(String place) {
-    return 'Location: $place';
+    return 'Τοποθεσία: $place';
   }
 
   @override
-  String get caseWsCoordinates => 'Coordinates';
+  String get caseWsCoordinates => 'Συντεταγμένες';
 
   @override
-  String get caseWsLocationUnknown => 'Location: Unknown';
+  String get caseWsLocationUnknown => 'Τοποθεσία: Άγνωστη';
 
   @override
-  String get caseWsActionChartWheel => 'Chart Wheel';
+  String get caseWsActionChartWheel => 'Τροχός Χαρτού';
 
   @override
-  String get caseWsActionInTab => 'In Tab';
+  String get caseWsActionInTab => 'Στην Καρτέλα';
 
   @override
-  String get caseWsActionYearEphemeris => 'Year Ephemeris';
+  String get caseWsActionYearEphemeris => 'Εφημερίδα Έτους';
 
   @override
-  String get caseWsActionSky => 'Sky';
+  String get caseWsActionSky => 'Ουρανός';
 
   @override
-  String get caseWsActionPatternSearch => 'Pattern Search & Returns';
+  String get caseWsActionPatternSearch => 'Αναζήτηση Μοτίβων & Επιστροφές';
 
   @override
-  String get caseWsActionMove => 'Move / New Case';
+  String get caseWsActionMove => 'Μετακίνηση / Νέα Υπόθεση';
 
   @override
-  String get caseWsClientAlertsOn => 'Client • Alerts ON';
+  String get caseWsClientAlertsOn => 'Πελάτης • Ειδοποιήσεις ΕΝΕΡΓΕΣ';
 
   @override
-  String get caseWsClient => 'Client';
+  String get caseWsClient => 'Πελάτης';
 
   @override
-  String get caseWsAlertsOn => 'Alerts ON';
+  String get caseWsAlertsOn => 'Ειδοποιήσεις ΕΝΕΡΓΕΣ';
 
   @override
-  String get caseWsDesignationAlerts => 'Designation & Alerts';
+  String get caseWsDesignationAlerts => 'Ονομασία & Ειδοποιήσεις';
 
   @override
-  String get caseWsContact => 'Contact';
+  String get caseWsContact => 'Επαφή';
 
   @override
-  String get caseWsAddContact => 'Add Contact';
+  String get caseWsAddContact => 'Προσθήκη Επικοινωνίας';
 
   @override
-  String get caseWsLockDecrypt => 'Lock / Decrypt';
+  String get caseWsLockDecrypt => 'Κλείδωμα / Αποκρυπτογράφηση';
 
   @override
-  String get caseWsEncrypt => 'Encrypt';
+  String get caseWsEncrypt => 'Κρυπτογράφηση';
 
   @override
-  String get caseWsDeleteChartTooltip => 'Delete Chart';
+  String get caseWsDeleteChartTooltip => 'Διαγραφή Χάρτη';
 
   @override
   String caseWsDeleteChartTitle(String label) {
-    return 'Move chart \"$label\" to Recovery Bin?';
+    return 'Μετακίνηση χάρτη \"$label\" στο Αποθεματικό Αποκατάστασης;';
   }
 
   @override
   String get caseWsDeleteChartMessage =>
-      'You can restore this chart or any of its earlier revisions from the Recovery Bin.';
+      'Μπορείτε να επαναφέρετε αυτόν τον χάρτη ή οποιαδήποτε προηγούμενη έκδοση του από το Αποθεματικό Αποκατάστασης.';
 
   @override
   String get caseWsCompareNeedsChart =>
-      'Add at least one chart to run Bi-Wheel comparison.';
+      'Προσθέστε τουλάχιστον έναν χάρτη για σύγκριση Bi-Wheel.';
 
   @override
-  String get caseWsCurrentSkyLive => 'Current Sky (Live Transits)';
+  String get caseWsCurrentSkyLive => 'Τρέχων Ουρανός (Ζωντανές Μεταβάσεις)';
 
   @override
   String get caseWsMultiWheelHeading =>
-      'MULTI-WHEEL RINGS (CONCENTRIC + LIVE TRANSIT SCRUB)';
+      'ΜΟΝΟΔΙΑΣΤΑΤΟΙ ΚΥΚΛΟΙ (ΣΥΝΚΕΝΤΡΩΤΙΚΟΙ + ΖΩΝΤΑΝΗ ΣΚΡΟΒ ΜΕΤΑΒΑΣΗΣ)';
 
   @override
-  String get caseWsInnerWheel => 'Inner Wheel (A)';
+  String get caseWsInnerWheel => 'Εσωτερικός Κύκλος (Α)';
 
   @override
-  String get caseWsOuterWheel => 'Outer Wheel (B)';
+  String get caseWsOuterWheel => 'Εξωτερικός Κύκλος (Β)';
 
   @override
-  String get caseWsComparing => 'Comparing...';
+  String get caseWsComparing => 'Σύγκριση...';
 
   @override
   String caseWsInnerLegend(String label) {
-    return 'Inner: $label';
+    return 'Εσωτερικό: $label';
   }
 
   @override
   String caseWsRingLegend(String label) {
-    return 'Ring: $label';
+    return 'Δακτύλιος: $label';
   }
 
   @override
   String caseWsOuterTransitLegend(String moment) {
-    return 'Outer Transit: $moment';
+    return 'Εξωτερική Μεταβάση: $moment';
   }
 
   @override
-  String get caseWsSpanHorizon => '±5Y Horizon';
+  String get caseWsSpanHorizon => '±5Χ Ορίζοντας';
 
   @override
-  String get caseWsSpanCycleMap => 'Cycle Map 120Y';
+  String get caseWsSpanCycleMap => 'Χάρτης Κύκλου 120Χ';
 
   @override
   String caseWsSpanCycleMapYears(int years) {
-    return 'Cycle Map ${years}Y';
+    return 'Χάρτης Κύκλου $yearsΧ';
   }
 
   @override
-  String get caseWsSpanFull => 'Full Ephem';
+  String get caseWsSpanFull => 'Πλήρης Εφημερίδα';
 
   @override
   String caseWsCrossAspects(int count) {
-    return 'CROSS-ASPECTS ($count)';
+    return 'ΔΙΑΣΤΑΥΩΣΕΙΣ ($count)';
   }
 
   @override
-  String get caseWsNoCrossAspects => 'No exact cross-aspects within orb.';
+  String get caseWsNoCrossAspects => 'Χωρίς ακριβείς διασταυώσεις εντός ορβ.';
 
   @override
-  String get caseWsCertain => 'CERTAIN';
+  String get caseWsCertain => 'ΑΣΦΑΛΕΣ';
 
   @override
-  String get caseWsTimeDependent => 'TIME-DEP';
+  String get caseWsTimeDependent => 'ΧΡΟΝΟΕΞΕΡΕΥΝΗΤΙΚΟ';
 
   @override
-  String get caseWsOuterInInner => 'OUTER (B) PLANETS IN INNER (A) HOUSES';
+  String get caseWsOuterInInner =>
+      'ΕΞΩΤΕΡΙΚΑ (Β) ΠΛΑΝΗΤΙΚΑ ΣΤΑ ΕΣΩΤΕΡΙΚΑ (Α) ΣΠΙΤΙΑ';
 
   @override
-  String get caseWsInnerInOuter => 'INNER (A) PLANETS IN OUTER (B) HOUSES';
+  String get caseWsInnerInOuter =>
+      'ΕΣΩΤΕΡΙΚΑ (Α) ΠΛΑΝΗΤΙΚΑ ΣΤΑ ΕΞΩΤΕΡΙΚΑ (Β) ΣΠΙΤΙΑ';
 
   @override
-  String get caseWsCycleMapTitle => 'Orbital Cycle Map';
+  String get caseWsCycleMapTitle => 'Χάρτης Ορβιτικού Κύκλου';
 
   @override
   String get caseWsCycleMapBody =>
-      'Plots slow planetary orbital returns across a selectable window from the primary chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.';
+      'Σχεδιάζει αργές πλανητικές ορβιτικές επιστροφές σε ένα επιλέξιμο παράθυρο από τον αρχικό χάρτη. Αυτό είναι αυστηρά γεωμετρικός χάρτης κύκλου — όχι εκτίμηση ζωής ή αντίστροφη μέτρηση. Μπορείτε να επιστρέψετε στο κεντρικό ±5Χ Ορίζοντας οποιαδήποτε στιγμή.';
 
   @override
-  String get caseWsOpenCycleMap => 'Open Cycle Map';
+  String get caseWsOpenCycleMap => 'Ανοιγμα Χάρτη Κύκλου';
 
   @override
-  String get caseWsNotesLockedTitle => 'Case Notes are Locked';
+  String get caseWsNotesLockedTitle => 'Οι Σημειώσεις Υπόθεσης Κλειδωμένες';
 
   @override
   String get caseWsNotesLockedSubtitle =>
-      'Unlock this encrypted case to read or add notes.';
+      'Αποκλειδώστε αυτό το κρυπτογραφημένο υπόθεση για να διαβάσετε ή να προσθέσετε σημειώσεις.';
 
   @override
-  String get caseWsNotesHeading => 'INVESTIGATION NOTES & SYNTHESIS';
+  String get caseWsNotesHeading => 'ΣΗΜΕΙΩΣΕΙΣ ΕΡΕΥΝΑΣ & ΣΥΝΘΕΣΗ';
 
   @override
-  String get caseWsNewDocument => 'New Document';
+  String get caseWsNewDocument => 'Νέο Έγγραφο';
 
   @override
-  String get caseWsJournalEntry => 'Journal Entry';
+  String get caseWsJournalEntry => 'Καταχώρηση Ημερολόγιου';
 
   @override
-  String get caseWsNoNotes => 'No notes saved in this case yet.';
+  String get caseWsNoNotes =>
+      'Δεν έχουν αποθηκευτεί σημειώσεις σε αυτή την υπόθεση ακόμα.';
 
   @override
   String caseWsEncryptedNote(String title) {
-    return '$title (Encrypted Note)';
+    return '$title (Κρυπτογραφημένη Σημείωση)';
   }
 
   @override
-  String get caseWsEncryptNote => 'Encrypt Note Alone';
+  String get caseWsEncryptNote => 'Κρυπτογράφηση Μόνο Σημείωσης';
 
   @override
-  String get caseWsManageNoteEncryption => 'Manage Note Encryption / Lock';
+  String get caseWsManageNoteEncryption =>
+      'Διαχείριση Κρυπτογράφησης / Κλειδώματος Σημείωσης';
 
   @override
-  String get caseWsEditNote => 'Edit Note';
+  String get caseWsEditNote => 'Επεξεργασία Σημείωσης';
 
   @override
-  String get caseWsDeleteNote => 'Delete Note';
+  String get caseWsDeleteNote => 'Διαγραφή Σημείωσης';
 
   @override
   String caseWsDeleteNoteTitle(String title) {
-    return 'Move note \"$title\" to Recovery Bin?';
+    return 'Μετακίνηση σημείωσης \"$title\" στο Αποθεματικό Αποκατάστασης;';
   }
 
   @override
   String get caseWsDeleteNoteMessage =>
-      'The note will be kept safely in the Recovery Bin until you restore or purge it.';
+      'Η σημείωση θα παραμείνει ασφαλώς στο Καλάθι Ανακατάστασης μέχρι να την επαναφέρετε ή να την διαγράψετε οριστικά.';
 
   @override
-  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
+  String get caseWsZrLockedTitle =>
+      'Αποθηκευμένες συνεδρίες ZR σε κλειδωμένη κατάσταση';
 
   @override
   String get caseWsZrLockedSubtitle =>
-      'Unlock this encrypted case to view Zodiacal Releasing studies.';
+      'Ξεκλειδώστε αυτό το κρυπτογραφημένο κέισο για να δείτε μελέτες Ζοδιακού Απελευθερώματος.';
 
   @override
   String get caseWsNoZr =>
-      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
+      'Δεν υπάρχουν σελίδες Ζοδιακού Απελευθερώματος σε σελιδοδείκτες ακόμα.\nΑνοίξτε οποιαδήποτε χρονολίγια ZR του χάρτη και πατήστε \"ΑΠΟΘΗΚΕΥΣΕ ΣΤΟ ΚΕΪΣΟ\".';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (Encrypted ZR Study)';
+    return '$title (Κρυπτογραφημένη Μελέτη ZR)';
   }
 
   @override
-  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
+  String get caseWsEncryptZr => 'Κρυπτογράφηση Μελέτης ZR Μόνη της';
 
   @override
-  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
+  String get caseWsManageZrEncryption =>
+      'Διαχείριση Κρυπτογράφησης / Κλειδώματος ZR';
 
   @override
-  String get caseWsDeleteZr => 'Delete ZR Page';
+  String get caseWsDeleteZr => 'Διαγραφή Σελίδας ZR';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return 'Move ZR page \"$title\" to Recovery Bin?';
+    return 'Μετακίνηση σελίδας ZR \"$title\" στο Κιβώτιο Αποκατάστασης;';
   }
 
   @override
   String get caseWsDeleteZrMessage =>
-      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
+      'Μπορείτε να επαναφέρετε αυτή την αποθηκευμένη μελέτη Ζοδιακού Απελευθερώματος οποιαδήποτε στιγμή από το Κιβώτιο Αποκατάστασης.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return 'No viewer found for \"$filename\" — try Share to send to another app.';
+    return 'Δεν βρέθηκε προβολέας για \"$filename\" — δοκιμάστε Κοινή Χρήση για αποστολή σε άλλη εφαρμογή.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'Case Media is Locked';
+  String get caseWsMediaLockedTitle => 'Μέσα Κέισου σε Κλειδωμένη Κατάσταση';
 
   @override
   String get caseWsMediaLockedSubtitle =>
-      'Unlock this encrypted case to view encrypted attachments.';
+      'Ξεκλειδώστε αυτό το κρυπτογραφημένο κέισο για να δείτε τα κρυπτογραφημένα συνημμένα.';
 
   @override
-  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
+  String get caseWsMediaHeading => 'ΑΠΟΔΕΙΓΜΑΤΑ, ΕΓΓΡΑΦΑ & ΕΙΚΟΝΕΣ ΚΕΪΣΟΥ';
 
   @override
-  String get caseWsAttachFile => 'Attach File';
+  String get caseWsAttachFile => 'Σύναψη Αρχείου';
 
   @override
-  String get caseWsNoMedia => 'No media files attached to this case yet.';
+  String get caseWsNoMedia =>
+      'Δεν έχουν συνδεθεί ακόμη αρχεία μέσων σε αυτό το κέισο.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (Encrypted Media)';
+    return '$filename (Κρυπτογραφημένα Μέσα)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • Encrypted';
+  String get caseWsEncryptedSuffix => ' • Κρυπτογραφημένα';
 
   @override
-  String get caseWsShare => 'Share';
+  String get caseWsShare => 'Κοινή Χρήση';
 
   @override
-  String get caseWsEncryptMedia => 'Encrypt Media Alone';
+  String get caseWsEncryptMedia => 'Κρυπτογράφηση Μέσων Μόνη της';
 
   @override
-  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
+  String get caseWsManageMediaEncryption =>
+      'Διαχείριση Κρυπτογράφησης / Κλειδώματος Μέσων';
 
   @override
-  String get caseWsShareFile => 'Share File';
+  String get caseWsShareFile => 'Κοινή Χρήση Αρχείου';
 
   @override
-  String get caseWsRemoveMedia => 'Remove Media';
+  String get caseWsRemoveMedia => 'Αφαίρεση Μέσων';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return 'Move media \"$filename\" to Recovery Bin?';
+    return 'Μετακίνηση μέσων \"$filename\" στο Κιβώτιο Αποκατάστασης;';
   }
 
   @override
   String get caseWsDeleteMediaMessage =>
-      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
+      'Και το αρχείο συνημμένου και τα μεταδεδομένα επigraphής του θα παραμένουν ανακτήσιμα από το Κιβώτιο Αποκατάστασης.';
 
   @override
-  String get caseWsUnlock => 'Unlock';
+  String get caseWsUnlock => 'Ξεκλείδωμα';
 
   @override
-  String get caseWsUnlockItem => 'Unlock Item';
+  String get caseWsUnlockItem => 'Ξεκλείδωμα Αντικειμένου';
 
   @override
   String get caseWsNoKeyringKey =>
-      'No legacy Linux Keyring key found for this item.';
+      'Δεν βρέθηκε κλειδί legacy Linux Keyring για αυτό το αντικείμενο.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'Αποτυχία ξεκλειδώματος: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return 'Unlock $label';
+    return 'Ξεκλείδωμα $label';
   }
 
   @override
-  String get caseWsItemPassphrase => 'Item Passphrase';
+  String get caseWsItemPassphrase => 'Κωδικός Αντικειμένου';
 
   @override
   String caseWsUnlockReason(String label) {
-    return 'Unlock \"$label\"';
+    return 'Ξεκλείδωμα \"$label\"';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return 'Protect \"$label\" with your device lock';
+    return 'Προστασία \"$label\" με το κλείδωμα συσκευής σας';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'Encryption failed: $error';
+    return 'Αποτυχία κρυπτογράφησης: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'Security: $label';
+    return 'Ασφάλεια: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'This $scope is encrypted and currently unlocked in memory.';
+    return 'Αυτό το $scope είναι κρυπτογραφημένο και τρέχοντα ξεκλειδωμένο στη μνήμη.';
   }
 
   @override
-  String get caseWsLockNow => 'Lock Now';
+  String get caseWsLockNow => 'Κλείδωμα Τώρα';
 
   @override
-  String get caseWsRemoveEncryption => 'Remove Encryption';
+  String get caseWsRemoveEncryption => 'Αφαίρεση Κρυπτογράφησης';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'Could not remove encryption: $error';
+    return 'Αδυναμία αφαίρεσης κρυπτογράφησης: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
+  String get caseWsClientAlertsOptIn =>
+      'Εγγραφή σε Ειδοποιήσεις Έλεγχου Πελάτη';
 
   @override
-  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
+  String get caseWsChartAlertsOptIn =>
+      'Ενεργοποίηση Προενεργοποιούμενων Ειδοποιήσεων για αυτό το Χάρτη';
 
   @override
   String get caseWsAlertsDescription =>
-      'Sends upcoming lunations, transits & lifecycle returns.';
+      'Αποστέλλει επερχόμενες λunations, μετακινώσεις & επιστροφές ζωής.';
 
   @override
-  String get caseWsImportOsContact => 'Import OS Contact';
+  String get caseWsImportOsContact => 'Εισαγωγή Επαφής Συστήματος';
 
   @override
-  String get caseWsContactExported => 'Exported contact to device Contacts.';
+  String get caseWsContactExported => 'Η επαφή εξάχθη στις Επαφές συσκευής.';
 
   @override
-  String get caseWsContactExportFailed => 'Could not export contact to device.';
+  String get caseWsContactExportFailed =>
+      'Αδυναμία εξαγωγής επαφής στη συσκευή.';
 
   @override
-  String get caseWsExportToContacts => 'Export to Contacts';
+  String get caseWsExportToContacts => 'Εξαγωγή στις Επαφές';
 
   @override
-  String get caseWsExportVcf => 'Export .vcf';
+  String get caseWsExportVcf => 'Εξαγωγή .vcf';
 
   @override
-  String get caseWsSaveContact => 'Save Contact';
+  String get caseWsSaveContact => 'Αποθήκευση Επαφής';
 
   @override
-  String get caseWsCalcLockedTitle => 'Case Calculations are Locked';
+  String get caseWsCalcLockedTitle => 'Οι Υπολογισμοί Υποθέσεων Κλειδωμένοι';
 
   @override
   String get caseWsCalcLockedSubtitle =>
-      'Unlock this encrypted Case to inspect `.pcalc.json` calculation artifacts.';
+      'Ξεκλειδώστε αυτό το κρυπτογραφημένο Υπόθεση για να ελέγξετε τα αρχεία υπολογισμού `.pcalc.json`.';
 
   @override
   String caseWsCalcHeading(int count) {
-    return 'SAVED `.pcalc.json` SCRIPT CALCULATIONS ($count)';
+    return 'ΑΠΟΘΗΚΕΥΜΕΝΑ ΥΠΟΛΟΓΙΣΜΟΣ ΣΚΡΙΠΤ `.pcalc.json` ($count)';
   }
 
   @override
-  String get caseWsNewCalculation => 'New Calculation';
+  String get caseWsNewCalculation => 'Νέος Υπολογισμός';
 
   @override
   String get caseWsNoCalcsPowerGlove =>
-      'No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.';
+      'Δεν υπάρχουν ακόμη υπολογισμοί `.pcalc.json` σε αυτήν την Υπόθεση. Εκτελέστε ένα ερώτημα στο PowerGlove Studio για να προσαρτήσετε αποτελέσματα εδώ.';
 
   @override
-  String get caseWsNoCalcs => 'No saved calculations in this Case.';
+  String get caseWsNoCalcs =>
+      'Δεν υπάρχουν αποθηκευμένοι υπολογισμοί σε αυτήν την Υπόθεση.';
 
   @override
-  String get caseWsCalcLocked => 'Encrypted `.pcalc.json` item is locked.';
+  String get caseWsCalcLocked =>
+      'Το κρυπτογραφημένο στοιχείο `.pcalc.json` είναι κλειδωμένο.';
 
   @override
-  String get caseWsEncryptCalc => 'Encrypt Calculation';
+  String get caseWsEncryptCalc => 'Κρυπτογράφηση Υπολογισμού';
 
   @override
-  String get caseWsManageEncryption => 'Manage Encryption';
+  String get caseWsManageEncryption => 'Διαχείριση Κρυπτογράφησης';
 
   @override
-  String get caseWsExportCalc => 'Export / Send Calculation';
+  String get caseWsExportCalc => 'Εξαγωγή / Αποστολή Υπολογισμού';
 
   @override
-  String get caseWsMoveCalcToBin => 'Move Calculation to Recovery Bin';
+  String get caseWsMoveCalcToBin =>
+      'Μετακίνηση Υπολογισμού στο Καλάθι Ανακατάστασης';
 
   @override
-  String get caseWsRerunPowerGlove => 'Re-run in PowerGlove Studio';
+  String get caseWsRerunPowerGlove => 'Εκτέλεση ξανά στο PowerGlove Studio';
 
   @override
-  String get setBkPackaging => 'Packaging & computing BLAKE3 digest...';
+  String get setBkPackaging => 'Συσκευασία & υπολογισμός BLAKE3 digest...';
 
   @override
-  String get setBkExportFailed => 'Manual backup export failed';
+  String get setBkExportFailed =>
+      'Η εξαγωγή χειροκίνητου αντιγράφου ασφαλείας απέτυχε';
 
   @override
-  String get setBkSaveArchive => 'Save Backup Archive';
+  String get setBkSaveArchive => 'Αποθήκευση Αρχείου Αντιγράφου Ασφαλείας';
 
   @override
-  String get setBkDestPath => 'Destination .parabola-backup File Path';
+  String get setBkDestPath => 'Μοιβαία Διαδρομή Αρχείου .parabola-backup';
 
   @override
-  String get setBkSaveBackup => 'Save Backup';
+  String get setBkSaveBackup => 'Αποθήκευση Αντιγράφου Ασφαλείας';
 
   @override
-  String get setBkPreparingShare => 'Preparing shareable archive...';
+  String get setBkPreparingShare => 'Προετοιμασία κοινοποιήσιμου αρχείου...';
 
   @override
-  String get setBkShareFailed => 'Share failed';
+  String get setBkShareFailed => 'Η κοινοποίηση απέτυχε';
 
   @override
-  String get setBkSharedBackup => 'Shared Backup';
+  String get setBkSharedBackup => 'Κοινωμένο Αντίγραφο Ασφαλείας';
 
   @override
-  String get setBkShareTitle => 'Share PARABOLA Vault Backup';
+  String get setBkShareTitle =>
+      'Κοινή Χρήση Αντιγράφου Ασφαλείας Τρελού PARABOLA';
 
   @override
-  String get setBkShareOpened => 'Opened OS share sheet for backup archive.';
+  String get setBkShareOpened =>
+      'Ανοίχθηκε το πλαίσιο κοινοποίησης συστήματος για το αρχείο αντιγράφου ασφαλείας.';
 
   @override
-  String get setBkOpenFile => 'Open Backup File';
+  String get setBkOpenFile => 'Ανοιγμα Αρχείου Αντιγράφου Ασφαλείας';
 
   @override
-  String get setBkArchivePath => 'Path to .parabola-backup archive';
+  String get setBkArchivePath => 'Διαδρομή αρχείου .parabola-backup';
 
   @override
-  String get setBkInspect => 'Inspect Backup';
+  String get setBkInspect => 'Έλεγχος Αντιγράφου Ασφαλείας';
 
   @override
-  String get setBkVerifying =>
-      'Verifying BLAKE3 checksum & archive structure...';
+  String get setBkVerifying => 'Επαλήθευση BLAKE3 checksum & δομής αρχείου...';
 
   @override
-  String get setBkDecrypting => 'Decrypting and verifying encrypted backup...';
+  String get setBkDecrypting =>
+      'Αποκρυπτογράφηση & επαλήθευση κρυπτογραφημένου αντιγράφου ασφαλείας...';
 
   @override
-  String get setBkVerified => 'Verified Vault Backup';
+  String get setBkVerified => 'Επαλήθευση Αντιγράφου Ασφαλείας Τρελού';
 
   @override
-  String get setBkStrategy => 'Restore Strategy';
+  String get setBkStrategy => 'Αρχή Αποκατάστασης';
 
   @override
-  String get setBkMerge => 'Merge (Safe)';
+  String get setBkMerge => 'Συγχώνευση (Ασφαλές)';
 
   @override
-  String get setBkReplace => 'Replace All (Snapshots First)';
+  String get setBkReplace => 'Αντικατάσταση Όλων (Στιγμιότυπα Πρώτα)';
 
   @override
   String get setBkMergeSub =>
-      'Keeps your existing Cases & custom themes and merges non-colliding entries from the backup.';
+      'Κρατά τα Υπόθεση και τα προσαρμοσμένα θέματα σας και συγχωνεύει καταχωρήσεις μη-αμπλοκ από το αντίγραφο ασφαλείας.';
 
   @override
   String get setBkReplaceSub =>
-      'Saves a local pre-restore safety snapshot first, then replaces your Vault with the backup contents.';
+      'Αποθηκεύει πρώτα ένα τοπικό ασφαλές στιγμιότυπο πριν την επαναφορά, στη συνέχεια αντικαθιστά το Vault σας με τα περιεχόμενα του αντιγράφου ασφαλείας.';
 
   @override
-  String get setBkRestoreVault => 'Restore Vault';
+  String get setBkRestoreVault => 'Επαναφορά Vault';
 
   @override
-  String get setBkCreatingSnapshot => 'Creating local Vault snapshot...';
+  String get setBkCreatingSnapshot =>
+      'Δημιουργία τοπικού στιγμιότυπου Vault...';
 
   @override
-  String get setBkSnapshotFailed => 'Snapshot failed';
+  String get setBkSnapshotFailed => 'Αποτυχία στιγμιότυπου';
 
   @override
-  String get setBkUploadingIcloud => 'Uploading Vault backup to iCloud...';
+  String get setBkUploadingIcloud =>
+      'Ανέβασμα αντιγράφου ασφαλείας Vault στο iCloud...';
 
   @override
-  String get setBkIcloudUnavailable => 'iCloud backup unavailable';
+  String get setBkIcloudUnavailable =>
+      'Το αντίγραφο ασφαλείας iCloud δεν είναι διαθέσιμο';
 
   @override
-  String get setBkBackedUpIcloud => 'Backed up Vault to Apple iCloud.';
+  String get setBkBackedUpIcloud =>
+      'Το Vault αντιγράφηκε ασφαλώς στο Apple iCloud.';
 
   @override
-  String get setBkSetDriveFolder => 'Set Google Drive Sync Folder';
+  String get setBkSetDriveFolder => 'Ορισμός φακέλου συγχρονισμού Google Drive';
 
   @override
-  String get setBkDriveFolderPath => 'Local Google Drive / Sync Directory Path';
+  String get setBkDriveFolderPath =>
+      'Τοπική διαδρομή φακέλου Google Drive / Συγχρονισμού';
 
   @override
-  String get setBkLinkFolder => 'Link Folder';
+  String get setBkLinkFolder => 'Σύνδεση φακέλου';
 
   @override
-  String get setBkWritingFolder => 'Writing backup to Drive sync folder...';
+  String get setBkWritingFolder =>
+      'Γράψιμο αντιγράφου ασφαλείας στον φακέλο συγχρονισμού Drive...';
 
   @override
-  String get setBkFolderSyncFailed => 'Folder sync failed';
+  String get setBkFolderSyncFailed => 'Αποτυχία συγχρονισμού φακέλου';
 
   @override
   String get setBkSavedSaf =>
-      'Saved backup to Android Storage Access Framework folder.';
+      'Το αντίγραφο ασφαλείας αποθηκεύθηκε στον φακέλο Android Storage Access Framework.';
 
   @override
   String get setBkEnterClientId =>
-      'Enter your Google OAuth 2.0 Client ID or use \"Paste OAuth Token\" / Sync Folder.';
+      'Εισάγετε το Google OAuth 2.0 Client ID σας ή χρησιμοποιήστε \"Paste OAuth Token\" / Sync Folder.';
 
   @override
   String get setBkWaitingGoogle =>
-      'Waiting for Google Drive browser authorization...';
+      'Αναμονή για εξουσιοδότηση περιηγητή Google Drive...';
 
   @override
-  String get setBkGoogleSignInFailed => 'Google Drive sign-in failed';
+  String get setBkGoogleSignInFailed => 'Αποτυχία σύνδεσης στο Google Drive';
 
   @override
   String get setBkGoogleConnected =>
-      'Connected Google Drive via OAuth 2.0 PKCE.';
+      'Σύνδεση Google Drive μέσω OAuth 2.0 PKCE.';
 
   @override
-  String get setBkPasteTokenTitle => 'Paste Google Drive OAuth Access Token';
+  String get setBkPasteTokenTitle =>
+      'Επικόλληση Google Drive OAuth Access Token';
 
   @override
   String get setBkBearerToken => 'Bearer Access Token (ya29...)';
 
   @override
-  String get setBkConnect => 'Connect';
+  String get setBkConnect => 'Σύνδεση';
 
   @override
-  String get setBkTokenConnected => 'Connected Google Drive session token.';
+  String get setBkTokenConnected =>
+      'Το συνεδρικό token του Google Drive συνδέθηκε.';
 
   @override
-  String get setBkUploadingDrive => 'Uploading Vault backup to Google Drive...';
+  String get setBkUploadingDrive =>
+      'Ανέβασμα αντιγράφου ασφαλείας Vault στο Google Drive...';
 
   @override
-  String get setBkDriveUploadFailed => 'Google Drive upload failed';
+  String get setBkDriveUploadFailed => 'Αποτυχία ανεβάσματος στο Google Drive';
 
   @override
   String get setBkInventory => 'PARABOLA VAULT INVENTORY';
 
   @override
   String get setBkIncludes =>
-      'Includes cases, charts, themes, tradition lenses, wallpapers & custom Knowledgebase entries.';
+      'Περιλαμβάνει υποθέσεις, χάρτες, θέματα, φίλτρα παραδόσεων, τοίχους και προσαρμοσμένες καταχωρήσεις Γνωστικής Βάσης.';
 
   @override
-  String get setBkIncludeMedia => 'Include Case Media Attachments';
+  String get setBkIncludeMedia => 'Συμπερίληψη συνημμένων πολυμέσων υποθέσεων';
 
   @override
   String get setBkIncludeMediaSub =>
-      'Turn off for fast chart/theme-only archives.';
+      'Απενεργοποίηση για γρήγορα αρχεία μόνο χαρτών/θεμάτων.';
 
   @override
   String get setBkOfflineHeader => 'OFFLINE MANUAL FILE BACKUP';
 
   @override
   String get setBkOfflineIntro =>
-      'Export your entire Vault—Cases, charts, notes, ZR logs, custom themes, pattern watches, and optional media—to a single BLAKE3-verified .parabola-backup file with zero cloud account required.';
+      'Εξαγωγή ολόκληρου του Vault σας—Υποθέσεις, χάρτες, σημειώσεις, αρχεία ZR, προσαρμοσμένα θέματα, παρατηρήσεις μοτίβων και προαιρετικά πολυμέσα—σε ένα μόνο αρχείο .parabola-backup επαληθευμένο με BLAKE3, χωρίς απαιτούμενο λογαριασμό cloud.';
 
   @override
-  String get setBkExportFile => 'Export Backup to File';
+  String get setBkExportFile => 'Εξαγωγή αντιγράφου ασφαλείας σε αρχείο';
 
   @override
-  String get setBkRestoreFile => 'Restore from File';
+  String get setBkRestoreFile => 'Επαναφορά από αρχείο';
 
   @override
-  String get setBkQuickSnapshot => 'Quick Local Snapshot';
+  String get setBkQuickSnapshot => 'Γρήγορο τοπικό στιγμιότυπο';
 
   @override
   String get setBkLanTitle => 'LAN Sync & Unlimited Device Pairing';
 
   @override
   String get setBkNoSnapshots =>
-      'No local snapshots yet. Tap \"Export Backup to File\" or \"Quick Local Snapshot\".';
+      'Δεν υπάρχουν ακόμη τοπικά στιγμιότυπα. Πατήστε \"Εξαγωγή αντιγράφου ασφαλείας σε αρχείο\" ή \"Γρήγορο τοπικό στιγμιότυπο\".';
 
   @override
-  String get setBkRestore => 'Restore';
+  String get setBkRestore => 'Επαναφορά';
 
   @override
-  String get setBkShare => 'Share';
+  String get setBkShare => 'Κοινή χρήση';
 
   @override
-  String get setBkDeleteSnapshotTitle => 'Delete Local Snapshot?';
+  String get setBkDeleteSnapshotTitle => 'Διαγραφή τοπικού στιγμιότυπου;';
 
   @override
-  String get setBkDeletePermanently => 'Delete Permanently';
+  String get setBkDeletePermanently => 'Οριστική διαγραφή';
 
   @override
-  String get setBkDelete => 'Delete';
+  String get setBkDelete => 'Διαγραφή';
 
   @override
   String get setBkIcloudHeader => 'APPLE ICLOUD DRIVE';
 
   @override
-  String get setBkAvailable => 'Available';
+  String get setBkAvailable => 'Διαθέσιμο';
 
   @override
-  String get setBkPickerFallback => 'Picker Fallback';
+  String get setBkPickerFallback => 'Εναλλακτική επιλογή';
 
   @override
-  String get setBkAppleOrFolder => 'Apple Devices / Sync Folder';
+  String get setBkAppleOrFolder => 'Συσκευές Apple / Φάκελος συγχρονισμού';
 
   @override
   String get setBkIcloudNoEntitlement =>
-      'On iOS/macOS without a provisioned iCloud entitlement, backing up opens the native Files / iCloud Drive Save sheet directly.';
+      'Σε iOS/macOS χωρίς προετοιμασμένο iCloud entitlement, το backup ανοίγει απευθείας το αρχείο Αποθήκευση iCloud Drive.';
 
   @override
   String get setBkIcloudNonApple =>
-      'On non-Apple OSes you can mirror backups to an exported .parabola-backup file or configure PARABOLA_ICLOUD_DIR, then restore seamlessly on iOS/macOS.';
+      'Σε μη Apple λειτουργικά συστήματα μπορείτε να αντιγράψετε τα backups σε αρχείο .parabola-backup ή να ρυθμίσετε το PARABOLA_ICLOUD_DIR, και να επαναφέρετε απρόσκοπτα σε iOS/macOS.';
 
   @override
-  String get setBkPreferIcloud => 'Prefer iCloud as Auto-Backup Destination';
+  String get setBkPreferIcloud =>
+      'Προτίμηση iCloud ως προορισμού αυτόματου backup';
 
   @override
-  String get setBkBackupIcloudNow => 'Back Up Vault to iCloud Now';
+  String get setBkBackupIcloudNow => 'Backup Αποθετηρίου στο iCloud Τώρα';
 
   @override
-  String get setBkNoIcloud => 'No iCloud backups listed yet.';
+  String get setBkNoIcloud => 'Δεν υπάρχουν ακόμη backups στο iCloud.';
 
   @override
-  String get setBkDownloadRestore => 'Download & Restore';
+  String get setBkDownloadRestore => 'Λήψη & Επαναφορά';
 
   @override
-  String get setBkDeleteIcloud => 'Delete iCloud Archive';
+  String get setBkDeleteIcloud => 'Διαγραφή αρχείου iCloud';
 
   @override
-  String get setBkDeleteIcloudTitle => 'Delete iCloud Archive?';
+  String get setBkDeleteIcloudTitle => 'Διαγραφή αρχείου iCloud;';
 
   @override
   String get setBkSyncFolderHeader =>
-      'SYNC FOLDER (SAF / NEXTCLOUD / DRIVE — FOSS)';
+      'ΦΑΚΕΛΟΣ ΣΥΓΧΡΟΝΙΣΜΟΥ (SAF / NEXTCLOUD / DRIVE — FOSS)';
 
   @override
   String get setBkSafSub =>
-      'Uses standard Android Storage Access Framework (F-Droid compliant). Select \"My Drive\" in Google Drive or any cloud provider folder.';
+      'Χρησιμοποιεί το πλαίσιο πρόσβασης σε αποθήκευση Android (συμβατό με F-Droid). Επιλέξτε \"Ο δίσκός μου\" στο Google Drive ή οποιοδήποτε φάκελο cloud.';
 
   @override
   String get setBkDesktopFolderSub =>
-      'Works automatically with Google Drive for Desktop, Nextcloud, Syncthing, or any synced directory.';
+      'Λειτουργεί αυτόματα με το Google Drive για Desktop, Nextcloud, Syncthing, ή οποιονδήποτε συγχρονιζόμενο κατάλογο.';
 
   @override
-  String get setBkChooseFolder => 'Choose Drive / Sync Folder';
+  String get setBkChooseFolder => 'Επιλογή δίσκου / φακέλου συγχρονισμού';
 
   @override
-  String get setBkSyncNow => 'Sync to Folder Now';
+  String get setBkSyncNow => 'Συγχρονισμός στο φάκελο Τώρα';
 
   @override
-  String get setBkGdriveHeader => 'DIRECT GOOGLE DRIVE API (OAUTH 2.0 PKCE)';
+  String get setBkGdriveHeader => 'ΑΠΕΥΘΕΙΑΣ API GOOGLE DRIVE (OAUTH 2.0 PKCE)';
 
   @override
-  String get setBkConnected => 'Connected';
+  String get setBkConnected => 'Συνδεδεμένο';
 
   @override
-  String get setBkDisconnected => 'Disconnected';
+  String get setBkDisconnected => 'Αποσυνδεδεμένο';
 
   @override
   String get setBkClientId => 'Google OAuth 2.0 Client ID (Desktop / Loopback)';
 
   @override
-  String get setBkAppData => 'Use Hidden App Data Folder (drive.appdata)';
+  String get setBkAppData =>
+      'Χρήση κρυφού φακέλου δεδομένων εφαρμογής (drive.appdata)';
 
   @override
   String get setBkAppDataSub =>
-      'Off = stores inside visible \"PARABOLA Backups\" Drive folder (drive.file).';
+      'Απενεργοποιημένο = αποθήκευση στον ορατό φάκελο \"PARABOLA Backups\" του Drive (drive.file).';
 
   @override
-  String get setBkConnectDrive => 'Connect Google Drive';
+  String get setBkConnectDrive => 'Σύνδεση με το Google Drive';
 
   @override
-  String get setBkPasteToken => 'Paste OAuth Token';
+  String get setBkPasteToken => 'Επικόλληση OAuth Token';
 
   @override
-  String get setBkUploadDrive => 'Upload Vault to Google Drive';
+  String get setBkUploadDrive => 'Ανέβασμα αποθετηρίου στο Google Drive';
 
   @override
-  String get setBkRefreshList => 'Refresh List';
+  String get setBkRefreshList => 'Ανανέωση λίστας';
 
   @override
-  String get setBkDisconnect => 'Disconnect';
+  String get setBkDisconnect => 'Αποσύνδεση';
 
   @override
-  String get setBkNoRemote => 'No remote backups found yet.';
+  String get setBkNoRemote => 'Δεν βρέθηκαν ακόμη απομακρυσμένα backups.';
 
   @override
-  String get setBkDeleteRemote => 'Delete Remote Backup';
+  String get setBkDeleteRemote => 'Διαγραφή απομακρυσμένου backup';
 
   @override
-  String get setBkDeleteRemoteTitle => 'Delete Remote Backup?';
+  String get setBkDeleteRemoteTitle => 'Διαγραφή απομακρυσμένου backup;';
 
   @override
-  String get setBkKindCase => 'CASE';
+  String get setBkKindCase => 'ΥΠΟΘΕΣΗ';
 
   @override
-  String get setBkKindChart => 'CHART';
+  String get setBkKindChart => 'ΧΑΡΤΗΣ';
 
   @override
-  String get setBkKindRevision => 'REVISION';
+  String get setBkKindRevision => 'ΑΝΑΣΚΟΠΗΣΗ';
 
   @override
-  String get setBkKindNote => 'NOTE';
+  String get setBkKindNote => 'ΣΗΜΕΙΩΣΗ';
 
   @override
   String get setBkKindZr => 'ZR';
 
   @override
-  String get setBkKindMedia => 'MEDIA';
+  String get setBkKindMedia => 'ΜΕΣΑ';
 
   @override
-  String get setBkPurgeFailed => 'Purge failed';
+  String get setBkPurgeFailed => 'Αποτυχία καθαρισμού';
 
   @override
-  String get setBkEmptyBinTitle => 'Empty Recovery Bin permanently?';
+  String get setBkEmptyBinTitle => 'Μόνιμη άδειασμα του καλαθιού ανάκτησης;';
 
   @override
-  String get setBkEmptyPermanently => 'Empty Permanently';
+  String get setBkEmptyPermanently => 'Μόνιμη διαγραφή';
 
   @override
-  String get setBkEmptyBinFailed => 'Empty Bin failed';
+  String get setBkEmptyBinFailed => 'Αποτυχία άδειασμού καλαθιού';
 
   @override
-  String get setBkBinTitle => 'Vault Recovery Bin';
+  String get setBkBinTitle => 'Αρχείο Ανάκτησης';
 
   @override
-  String get setBkEmptyBin => 'Empty Bin';
+  String get setBkEmptyBin => 'Αδειάσμα Κιβωτίου';
 
   @override
   String get setBkBinIntro =>
-      'Deleted cases, charts, notes, ZR pages, and media are moved here instead of being erased. Overwritten charts also keep up to 50 automatic prior revisions.';
+      'Τα διαγραμμένα κείμενα, χαρτιά, σημειώσεις, σελίδες ZR και μέσα μεταφέρονται εδώ αντί να διαγράφονται. Τα αντιγράψιμα χαρτιά κρατούν επίσης έως 50 αυτόματες προηγούμενες εκδόσεις.';
 
   @override
-  String get setBkBinEmpty => 'Recovery Bin is Empty';
+  String get setBkBinEmpty => 'Το Κιβώτιο Ανάκτησης είναι Άδειο';
 
   @override
   String get setBkBinEmptySub =>
-      'Deleted charts, notes, and pre-overwrite chart revisions will appear here automatically.';
+      'Τα διαγραμμένα χαρτιά, σημειώσεις και προηγούμενες εκδόσεις χαρτιών πριν από την επεγγραφή θα εμφανίζονται εδώ αυτόματα.';
 
   @override
-  String get setBkPriorRevision => 'Prior revision snapshot';
+  String get setBkPriorRevision =>
+      'Μπλεγματικό στιγμιότυπο προηγούμενης έκδοσης';
 
   @override
-  String get setBkSoftDeleted => 'Soft-deleted';
+  String get setBkSoftDeleted => 'Προσωρινά διαγραμμένο';
 
   @override
-  String get setBkPurge => 'Purge';
+  String get setBkPurge => 'Καθαρισμός';
 
   @override
-  String get setBkTitle => 'BACKUP & CLOUD SYNC';
+  String get setBkTitle => 'ΑΠΟΘΗΚΕΥΣΗ & ΣΙΓΧΡΟΝΟΠΟΙΗΣΗ ΝΕΦΟΥ';
 
   @override
-  String get setBkTabManual => 'Manual File';
+  String get setBkTabManual => 'Χειροκίνητο Αρχείο';
 
   @override
-  String get setBkTabSyncFolder => 'Sync Folder';
+  String get setBkTabSyncFolder => 'Φάκελος Συγχρονισμού';
 
   @override
-  String get setBkRecoveryBin => 'Recovery Bin';
+  String get setBkRecoveryBin => 'Κιβώτιο Ανάκτησης';
 
   @override
-  String get setBkPlatformLock => 'Platform Lock';
+  String get setBkPlatformLock => 'Κλείδωμα Πλατφόρμας';
 
   @override
-  String get setBkUnencrypted => 'Unencrypted (Plaintext Vault)';
+  String get setBkUnencrypted => 'Χωρίς Κρυπτογράφηση (Απλό Κιβώτιο)';
 
   @override
   String get setBkCustomPassphrase =>
-      'Custom Passphrase (Argon2id + XChaCha20)';
+      'Προσαρμοσμένος Κωδικός (Argon2id + XChaCha20)';
 
   @override
-  String get setBkSecurityHeader => 'VAULT ENCRYPTION & SECURITY';
+  String get setBkSecurityHeader => 'ΚΡΥΠΤΟΓΡΑΦΗΣΗ & ΑΣΦΑΛΕΙΑ ΚΙΒΩΤΙΟΥ';
 
   @override
-  String get setBkUnlocked => 'UNLOCKED';
+  String get setBkUnlocked => 'ΑΝΚΛΕΙΔΩΜΕΝΟ';
 
   @override
-  String get setBkLocked => 'LOCKED';
+  String get setBkLocked => 'ΚΛΕΙΔΩΜΕΝΟ';
 
   @override
-  String get setBkOff => 'OFF';
+  String get setBkOff => 'ΑΠΟ';
 
   @override
   String get setBkEncryptPassphraseOnly =>
-      'Encrypt the full Vault using a custom passphrase (Argon2id + XChaCha20-Poly1305), or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+      'Κρυπτογραφήστε το ολόκληρο Κιβώτιο με προσαρμοσμένο κωδικό (Argon2id + XChaCha20-Poly1305), ή κρυπτογραφήστε ξεχωριστά κείμενα, χαρτιά, σημειώσεις, υπολογισμούς, σελίδες ZR και μέσα σε οποιοδήποτε χώρο εργασίας.';
 
   @override
-  String get setBkEnableEncryption => 'Enable Vault Encryption';
+  String get setBkEnableEncryption => 'Ενεργοποίηση Κρυπτογράφησης Κιβωτίου';
 
   @override
-  String get setBkLockNow => 'Lock Vault Now';
+  String get setBkLockNow => 'Κλείδωμα Κιβωτίου Τώρα';
 
   @override
-  String get setBkChangePassphrase => 'Change Passphrase / Mode';
+  String get setBkChangePassphrase => 'Αλλαγή Κωδικού / Λειτουργίας';
 
   @override
-  String get setBkDisableEncryption => 'Disable Encryption';
+  String get setBkDisableEncryption => 'Απενεργοποίηση Κρυπτογράφησης';
 
   @override
-  String get setBkLock => 'Lock';
+  String get setBkLock => 'Κλείδωμα';
 
   @override
-  String get setBkUnlock => 'Unlock';
+  String get setBkUnlock => 'Ξεκλείδωμα';
 
   @override
   String get setBkArchiveHeader =>
-      'ARCHIVE ENCRYPTION & SELECTIVE BACKUP SCOPE';
+      'ΚΡΥΠΤΟΓΡΑΦΗΣΗ ΑΡΧΕΙΟΥ & ΕΠΙΛΕΓΜΕΝΟ ΠΕΡΙΟΧΟ ΣΩΣΗΣ';
 
   @override
   String get setBkEncryptBackups =>
-      'Encrypt Created Backups (.parabola-backup)';
+      'Κρυπτογράφηση Δημιουργημένων Αποθεμάτων (.parabola-backup)';
 
   @override
   String get setBkEncryptBackupsSub =>
-      'Seals archive contents with XChaCha20-Poly1305 and strips plaintext case titles.';
+      'Σεγνώνει τα περιεχόμενα αρχείου με XChaCha20-Poly1305 και αφαιρεί απλοκείμενους τίτλους κειμένων.';
 
   @override
-  String get setBkUseVaultKey => 'Use Vault Key';
+  String get setBkUseVaultKey => 'Χρήση Κλειδιού Κιβωτίου';
 
   @override
-  String get setBkBackupPassphrase => 'Backup Passphrase';
+  String get setBkBackupPassphrase => 'Κωδικός Αποθήκευσης';
 
   @override
-  String get setBkChange => 'Change';
+  String get setBkChange => 'Αλλαγή';
 
   @override
   String get setBkSelective =>
-      'Selective Backup (Specific Cases, Charts, Notes or ZR)';
+      'Επιλεγμένη Αποθήκευση (Συγκεκριμένα Κείμενα, Χαρτιά, Σημειώσεις ή ZR)';
 
   @override
-  String get setBkFullVault => 'Currently backing up the complete Vault.';
+  String get setBkFullVault => 'Τρέχουσα αποθήκευση του ολόκληρου Κιβωτίου.';
 
   @override
   String get setBkIncludeThemes =>
-      'Include UI themes, knowledge & pattern watches';
+      'Συμπερίληψη θεμάτων περιβάλλοντος, γνώσης & παρατηρήσεων προτύπων';
 
   @override
   String get setBkNoUnlockedCases =>
-      'No unlocked cases available for selection.';
+      'Δεν υπάρχουν ανεκleidωμένα κείμενα για επιλογή.';
 
   @override
   String get setBkUnlockToSelect =>
-      'Unlock case to select individual charts/notes/ZR pages.';
+      'Ξεκλείδωμα κειμένου για επιλογή ξεχωριστών χαρτιών/σημειώσεων/σελίδων ZR.';
 
   @override
   String get setBkSelectAtLeastOne =>
-      'Select at least one case, chart, note, or ZR page for selective backup (or turn off Selective Backup).';
+      'Επιλέξτε τουλάχιστον ένα κείμενο, χαρτί, σημείωση ή σελίδα ZR για επιλεγμένη αποθήκευση (ή απενεργοποιήστε την Επιλεγμένη Αποθήκευση).';
 
   @override
   String get setBkAuthEncrypt =>
-      'Authenticate to encrypt this PARABOLA backup archive';
+      'Έλεγχος ταυτότητας για κρυπτογράφηση αυτού του αρχείου αποθήκευσης PARABOLA';
 
   @override
   String get setBkDeviceLockCancelled =>
-      'Device lock authentication was cancelled.';
+      'Ο έλεγχος ταυτότητας κλειδώματος συσκευής ακυρώθηκε.';
 
   @override
-  String get setBkPassphrase => 'Passphrase';
+  String get setBkPassphrase => 'Κωδικός πρόσβασης';
 
   @override
-  String get setBkUsePassphrase => 'Use Passphrase';
+  String get setBkUsePassphrase => 'Χρήση κωδικού πρόσβασης';
 
   @override
-  String get setBkUnlockEncrypted => 'Unlock Encrypted Backup';
+  String get setBkUnlockEncrypted =>
+      'Ξεκλείδωμα κρυπτογραφημένου αντιγράφου ασφαλείας';
 
   @override
-  String get setBkDecryptArchive => 'Decrypt Archive';
+  String get setBkDecryptArchive => 'Αποκρυπτογράφηση αρχείου';
 
   @override
-  String get setBkDecryptReason => 'Decrypt PARABOLA backup archive';
+  String get setBkDecryptReason =>
+      'Αποκρυπτογράφηση αρχείου αντιγράφου ασφαλείας του PARABOLA';
 
   @override
-  String get setBkDeviceAuthWasCancelled =>
-      'Device authentication was cancelled.';
+  String get setBkDeviceAuthWasCancelled => 'Η έλεγχος συσκευής ακυρώθηκε.';
 
   @override
   String get setBkBindReason =>
-      'Bind PARABOLA Vault encryption key to your device lock';
+      'Σύνδεση κλειδιού κρυπτογράφησης του PARABOLA Vault με το κλείδωμα συσκευής σας';
 
   @override
-  String get setBkDeviceAuthCancelled => 'Device authentication cancelled.';
+  String get setBkDeviceAuthCancelled => 'Ο έλεγχος συσκευής ακυρώθηκε.';
 
   @override
-  String get setBkEncrypting => 'Encrypting PARABOLA Vault at rest...';
+  String get setBkEncrypting =>
+      'Κρυπτογράφηση του PARABOLA Vault σε αναμονή...';
 
   @override
-  String get setBkEncryptionEnabled => 'Full-Vault encryption enabled.';
+  String get setBkEncryptionEnabled =>
+      'Η πλήρη κρυπτογράφηση του Vault ενεργοποιήθηκε.';
 
   @override
-  String get setBkUpdatingPolicy => 'Updating Vault passphrase & policy...';
+  String get setBkUpdatingPolicy =>
+      'Ενημέρωση κωδικού πρόσβασης και πολιτικής του Vault...';
 
   @override
-  String get setBkUpdatedSecurity => 'Updated Vault security settings.';
+  String get setBkUpdatedSecurity =>
+      'Ενημερωμένες ρυθμίσεις ασφαλείας του Vault.';
 
   @override
   String get setBkPassphraseRequired =>
-      'Vault passphrase is required to decrypt.';
+      'Απαιτείται κωδικός πρόσβασης του Vault για αποκρυπτογράφηση.';
 
   @override
   String get setBkVerifyDisable =>
-      'Verify device lock to disable Vault encryption';
+      'Επαλήθευση κλειδώματος συσκευής για απενεργοποίηση κρυπτογράφησης Vault';
 
   @override
   String get setBkStillEncrypted =>
-      'Device authentication cancelled; Vault remains encrypted.';
+      'Ο έλεγχος συσκευής ακυρώθηκε; το Vault παραμένει κρυπτογραφημένο.';
 
   @override
   String get setBkNoKeyring =>
-      'No Linux Keyring key found and Vault session is locked.';
+      'Δεν βρέθηκε κλειδί Linux Keyring και η συνεδρία του Vault είναι κλειδωμένη.';
 
   @override
   String get setBkDecryptingFiles =>
-      'Verifying & decrypting Vault files to plaintext...';
+      'Επαλήθευση και αποκρυπτογράφηση αρχείων του Vault σε απλό κείμενο...';
 
   @override
-  String get setBkEncryptionDisabled => 'Disabled Vault encryption.';
+  String get setBkEncryptionDisabled =>
+      'Η κρυπτογράφηση του Vault απενεργοποιήθηκε.';
 
   @override
-  String get setBkItemPassphrase => 'Item Passphrase';
+  String get setBkItemPassphrase => 'Κωδικός πρόσβασης αντικειμένου';
 
   @override
   String chartPhotoOf(String title) {
-    return 'Photo: $title';
+    return 'Φωτογραφία: $title';
   }
 
   @override
-  String get chartGoDeeper => 'Go deeper';
+  String get chartGoDeeper => 'Μάθε περισσότερα';
 
   @override
-  String get chartFullArticle => 'Full article';
+  String get chartFullArticle => 'Ολόκληρο άρθρο';
 
   @override
   String chartHouseOrdinal(String ordinal) {
-    return '$ordinal house';
+    return '$ordinal σπίτι';
   }
 
   @override
-  String get chartRetrogradeWord => 'retrograde';
+  String get chartRetrogradeWord => 'αναδρομή';
 
   @override
-  String get chartWhatItMeans => 'What it means';
+  String get chartWhatItMeans => 'Τι σημαίνει';
 
   @override
-  String get chartInThisChart => 'In this chart';
+  String get chartInThisChart => 'Σε αυτό το χάρτη';
 
   @override
   String chartInSign(String sign) {
-    return 'In $sign';
+    return 'Στο $sign';
   }
 
   @override
   String chartInHouseOrdinal(String ordinal) {
-    return 'In the $ordinal house';
+    return 'Στο $ordinal σπίτι';
   }
 
   @override
@@ -11410,89 +11584,90 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String chartBodyAspectsIntro(String body) {
-    return 'How $body works with other bodies here, tightest first.';
+    return 'Πώς ο $body λειτουργεί με άλλα σώματα εδώ, από τα πιο στενά πρώτα.';
   }
 
   @override
   String chartDignityDomicile(String body) {
-    return '$body is at home here (domicile): its nature flows freely.';
+    return 'Ο $body είναι στο σπίτι του εδώ (domicile): η φύση του ρέει ελεύθερα.';
   }
 
   @override
   String chartDignityExaltation(String body) {
-    return '$body is exalted here: honoured and at its best.';
+    return 'Ο $body είναι υψωμένος εδώ: τιμημένος και στην καλύτερη του κατάσταση.';
   }
 
   @override
   String chartDignityDetriment(String body) {
-    return '$body is in detriment here: working against the sign\'s grain.';
+    return 'Ο $body είναι σε βλάβη εδώ: λειτουργεί ενάντια στη φύση του ζώδιου.';
   }
 
   @override
   String chartDignityFall(String body) {
-    return '$body is in fall here: its expression is muted.';
+    return 'Ο $body είναι σε πτώση εδώ: η έκφρασή του είναι σιωπηρή.';
   }
 
   @override
   String chartDignityPeregrine(String body, String sign, String ruler) {
-    return '$body acts through $sign\'s style, guided by its ruler $ruler.';
+    return 'Ο $body λειτουργεί μέσω του στυλ του $sign, υπό την καθοδήγηση του αρχοντα του $ruler.';
   }
 
   @override
-  String get chartElementFire => 'Fire';
+  String get chartElementFire => 'Φωτιά';
 
   @override
-  String get chartElementEarth => 'Earth';
+  String get chartElementEarth => 'Γη';
 
   @override
-  String get chartElementAir => 'Air';
+  String get chartElementAir => 'Αέρας';
 
   @override
-  String get chartElementWater => 'Water';
+  String get chartElementWater => 'Νερό';
 
   @override
-  String get chartModalityCardinal => 'Cardinal';
+  String get chartModalityCardinal => 'Καρδινάλιο';
 
   @override
-  String get chartModalityFixed => 'Fixed';
+  String get chartModalityFixed => 'Σταθερή';
 
   @override
-  String get chartModalityMutable => 'Mutable';
+  String get chartModalityMutable => 'Ευέλικτη';
 
   @override
   String chartRuledBy(String ruler) {
-    return 'ruled by $ruler';
+    return 'κυριαρχείται από $ruler';
   }
 
   @override
   String chartRuledByModern(String ruler, String modern) {
-    return 'ruled by $ruler (modern: $modern)';
+    return 'κυριαρχείται από $ruler (σύγχρονο: $modern)';
   }
 
   @override
-  String get chartArticleUnavailable => 'This article is not available.';
+  String get chartArticleUnavailable => 'Αυτό το άρθρο δεν είναι διαθέσιμο.';
 
   @override
-  String get chartKeyIdeas => 'Key ideas';
+  String get chartKeyIdeas => 'Κύριες ιδέες';
 
   @override
-  String get chartTagEmpty => 'Nothing else is filed under this tag yet.';
+  String get chartTagEmpty =>
+      'Δεν υπάρχει τίποτα άλλο με αυτό το ετικέτα ακόμα.';
 
   @override
-  String get chartTagArticles => 'Articles that mention it:';
+  String get chartTagArticles => 'Άρθρα που το αναφέρονται:';
 
   @override
   String get caseWsActionZr => 'ZR';
 
   @override
-  String get chartCustomizeLenses => 'Customize Lenses';
+  String get chartCustomizeLenses => 'Προσαρμογή Φακών';
 
   @override
   String get chartNoLensNotes =>
-      'No notes match active tradition lenses. Tap \"Customize Lenses\" to enable more.';
+      'Δεν υπάρχουν σημειώσεις που να ταιριάζουν με τα ενεργά φακούς παράδοσης. Πατήστε \"Προσαρμογή Φακών\" για να ενεργοποιήσετε περισσότερα.';
 
   @override
-  String get chartOpenArticle => 'Open Article';
+  String get chartOpenArticle => 'Άνοιγμα Άρθρου';
 
   @override
   String chartOrbValue(String deg) {
@@ -11500,19 +11675,19 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get chartKbLinks => 'KNOWLEDGEBASE LINKS';
+  String get chartKbLinks => 'ΣΥΝΔΕΣΜΟΙ ΓΝΩΣΗΣ';
 
   @override
   String get chartTransitContextFallback =>
-      'Astronomical transit geometry & ephemeris context';
+      'Αστρονομική γεωμετρία διάβασης & πλαίσιο εφημερίδων';
 
   @override
   String toolAcgKbLink(Object slug) {
-    return 'Knowledgebase Link: $slug';
+    return 'Σύνδεσμο Γνωσης: $slug';
   }
 
   @override
-  String get toolAcgAstrocartography => 'Astrocartography';
+  String get toolAcgAstrocartography => 'Αστροκαρτογραφία';
 
   @override
   String toolAcgOrb(Object deg) {
@@ -11521,326 +11696,327 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String toolAcgCitiesTab(Object count) {
-    return 'Cities ($count)';
+    return 'Πόλεις ($count)';
   }
 
   @override
   String toolAcgParansTab(Object count) {
-    return 'Parans ($count)';
+    return 'Παράνς ($count)';
   }
 
   @override
   String toolAcgLinesTab(Object count) {
-    return 'Lines ($count)';
+    return 'Γραμμές ($count)';
   }
 
   @override
   String toolAcgNear(Object place) {
-    return 'near $place';
+    return 'κοντά σε $place';
   }
 
   @override
   String toolAcgBand(Object band) {
-    return 'Band: $band';
+    return 'Ζώνη: $band';
   }
 
   @override
-  String get toolAcgZenith => 'Zenith';
+  String get toolAcgZenith => 'Ζηνίθ';
 
   @override
   String toolAcgAngleExplainer(Object angle) {
-    return '$angle Explainer';
+    return '$angle Εξήγηση';
   }
 
   @override
   String get toolAcgFailedToComputeAstrocartographyLines =>
-      'Failed to compute astrocartography lines.';
+      'Αποτυχία υπολογισμού γραμμών αστροκαρτογραφίας.';
 
   @override
-  String get toolAcgAstronomicalMechanics => 'Astronomical Mechanics';
+  String get toolAcgAstronomicalMechanics => 'Αστρονομική Μηχανική';
 
   @override
-  String get toolAcgAstrologicalInterpretation => 'Astrological Interpretation';
+  String get toolAcgAstrologicalInterpretation => 'Αστρολογική Ερμηνεία';
 
   @override
   String get toolAcgFullLongFormEssaysAndRelocatedChartCaseStudi =>
-      'Full long-form essays and relocated chart case studies will link directly to this URI once the compiled PARABOLA Knowledgebase is bundled.';
+      'Μεγάλα μακρά δοκίμια και περιπτώσεις μετεγκατάστασης χαρτών θα συνδέουν απευθείας με αυτόν τον URI μόλις το συλλογικό Γνωστικό Βάσει PARABOLA ενσωματωθεί.';
 
   @override
-  String get toolAcgChooseBodies => 'Choose Bodies';
+  String get toolAcgChooseBodies => 'Επιλογή Σωμάτων';
 
   @override
-  String get toolAcgBodiesOnTheMap => 'Bodies on the map';
+  String get toolAcgBodiesOnTheMap => 'Σώματα στον χάρτη';
 
   @override
-  String get toolAcgCast3dGlobeToWideDisplay => 'Cast 3D Globe to Wide Display';
+  String get toolAcgCast3dGlobeToWideDisplay =>
+      'Αποστολή 3D Γήινου Σφαίριου σε Εύρος Οθόνης';
 
   @override
-  String get toolAcgExportAcgReport => 'Export ACG Report';
+  String get toolAcgExportAcgReport => 'Εξαγωγή Αναφοράς ACG';
 
   @override
-  String get toolAcgRecomputeLinesParans => 'Recompute Lines & Parans';
+  String get toolAcgRecomputeLinesParans => 'Επανυπολογισμός Γραμμών & Παράνς';
 
   @override
   String get toolAcgInteractive3dSphericalGlobeHoverClickLinesOr =>
-      'Interactive 3D Spherical Globe • Hover & Click Lines or Parans';
+      'Ενεργολογικό 3D Σφαίριο • Επάφηση & Κλικ σε Γραμμές ή Παράνς';
 
   @override
   String get toolAcg2dEquirectangularMapGlobalLatitudeBands =>
-      '2D Equirectangular Map • Global Latitude Bands';
+      '2D Χάρτης Ισημερινής Προβολής • Παγκόσμιες Ζώνες Πλάτους';
 
   @override
-  String get toolAcgMore => 'More';
+  String get toolAcgMore => 'Περισσότερα';
 
   @override
   String get toolAcgOpenOrComputeANatalChartFirstToProjectPlanet =>
-      'Open or compute a natal chart first to project planetary lines, Parans, and zeniths onto the 3D globe.';
+      'Ανοίξτε ή υπολογίστε πρώτα ένα γενεθλιακό χάρτη για να προβάλλετε πλανητικές γραμμές, Παράνς και ζηνίθ στον 3D γλόμπ.';
 
   @override
-  String get toolAcg3dGlobe => '3D GLOBE';
+  String get toolAcg3dGlobe => '3D ΓΛΟΜΠ';
 
   @override
-  String get toolAcg2dMap => '2D MAP';
+  String get toolAcg2dMap => '2D ΧΑΡΤΗΣ';
 
   @override
-  String get toolAcgAllPlanets => 'All Planets';
+  String get toolAcgAllPlanets => 'Όλες οι Πλανήτες';
 
   @override
   String get toolAcgZoomInOrMouseWheelPinch =>
-      'Zoom In (or mouse wheel / pinch)';
+      'Μεγέθυνση (ρολόι ποντικιού / pinch)';
 
   @override
-  String get toolAcgZoomOut => 'Zoom Out';
+  String get toolAcgZoomOut => 'Σμίκρυνση';
 
   @override
-  String get toolAcgCenterGlobeOnBirthLocation =>
-      'Center Globe on Birth Location';
+  String get toolAcgCenterGlobeOnBirthLocation => 'Κέντρο Γήσεως στη Γένεση';
 
   @override
-  String get toolAcgPauseAutoSpin => 'Pause Auto-Spin';
+  String get toolAcgPauseAutoSpin => 'Παύση Αυτόματης Περιστροφής';
 
   @override
-  String get toolAcgAutoSpinEarthGlobe => 'Auto-Spin Earth Globe';
+  String get toolAcgAutoSpinEarthGlobe => 'Αυτόματη Περιστροφή Γήσεως';
 
   @override
-  String get toolAcgClickToPin => 'Click to pin';
+  String get toolAcgClickToPin => 'Κάντε κλικ για να κρατήσετε';
 
   @override
-  String get toolAcgCenterGlobe => 'Center Globe';
+  String get toolAcgCenterGlobe => 'Κέντρο Γήσεως';
 
   @override
   String get toolAcgFilterCitiesLinesOrLatitudeBands =>
-      'Filter cities, lines, or latitude bands...';
+      'Φίλτρο πόλεων, γραμμών ή ζωνών πλάτους...';
 
   @override
   String get toolAcgNoCityMarkersWithinOrbFilter =>
-      'No city markers within orb/filter.';
+      'Δεν υπάρχουν σημεία πόλεων εντός ορβ/φίλτρου.';
 
   @override
   String get toolAcgNoSphericalParansMatchFilter =>
-      'No spherical parans match filter.';
+      'Καμιά σφαιρική παράν δεν ταιριάζει με το φίλτρο.';
 
   @override
   String setBkExported(String hash, String dest) {
-    return 'Exported backup (BLAKE3 $hash) to $dest';
+    return 'Εξαγόμενο αντίγραφο ασφαλείας (BLAKE3 $hash) στο $dest';
   }
 
   @override
   String setBkSnapshotSavedCancelled(String hash) {
-    return 'Local snapshot saved (BLAKE3 $hash); external Save-As cancelled.';
+    return 'Το τοπικό στιγμιότυπο αποθηκεύτηκε (BLAKE3 $hash); η εξωτερική Αποθήκευση ως ακυρώθηκε.';
   }
 
   @override
   String setBkSavedSnapshotAt(String path) {
-    return 'Saved snapshot at $path';
+    return 'Αποθηκεύτηκε στιγμιότυπο στο $path';
   }
 
   @override
   String setBkCasesIncluded(String cases) {
-    return 'Cases included: $cases';
+    return 'Περιεχόμενες περιπτώσεις: $cases';
   }
 
   @override
   String setBkRestoring(String mode) {
-    return 'Restoring Vault data ($mode mode)...';
+    return 'Αποκατάσταση δεδομένων Vault (λειτουργία $mode)...';
   }
 
   @override
   String setBkRestored(String cases, String charts, String kb, String mode) {
-    return 'Restored $cases cases, $charts charts & $kb custom KB entries ($mode mode).';
+    return 'Αποκαταστάθηκαν $cases περιπτώσεις, $charts χάρτες & $kb προσαρμοσμένες καταχωρήσεις KB (λειτουργία $mode).';
   }
 
   @override
   String setBkFetchingIcloud(String name) {
-    return 'Fetching \"$name\" from iCloud...';
+    return 'Λήψη του \"$name\" από το iCloud...';
   }
 
   @override
   String setBkLinkedFolder(String path) {
-    return 'Linked sync folder: $path';
+    return 'Συνδεδεμένος φάκελος συγχρονισμού: $path';
   }
 
   @override
   String setBkUploadedDrive(String name, String hash) {
-    return 'Uploaded $name to Google Drive ($hash).';
+    return 'Ανέβηκε το $name στο Google Drive ($hash).';
   }
 
   @override
-  String get setBkVerifiedWord => 'verified';
+  String get setBkVerifiedWord => 'επαλήθευση';
 
   @override
   String setBkDownloadingDrive(String name) {
-    return 'Downloading \"$name\" from Google Drive...';
+    return 'Λήψη του \"$name\" από το Google Drive...';
   }
 
   @override
   String setBkPillCases(int count) {
-    return '$count Cases';
+    return '$count Περιστάσεις';
   }
 
   @override
   String setBkPillCharts(int count) {
-    return '$count Charts';
+    return '$count Χάρτες';
   }
 
   @override
   String setBkPillNotes(int count) {
-    return '$count Notes';
+    return '$count Σημειώσεις';
   }
 
   @override
   String setBkPillMedia(int count) {
-    return '$count Media Files';
+    return '$count Αρχεία Μέσων';
   }
 
   @override
   String setBkPillThemes(String themes, String watches) {
-    return '$themes Themes • $watches Watches';
+    return '$themes Θέματα • $watches Παρατηρήσεις';
   }
 
   @override
   String setBkPillKb(String kb, String notes) {
-    return '$kb Custom KB • $notes KB Notes';
+    return '$kb Προσαρμοσμένη Βάση Γνώσεων • $notes Σημειώσεις Βάσης Γνώσεων';
   }
 
   @override
   String setBkLastBackup(String time, String provider) {
-    return 'Last backup: $time ($provider)';
+    return 'Τελευταίο αντίγραφο ασφαλείας: $time ($provider)';
   }
 
   @override
   String setBkLocalSnapshots(int count) {
-    return 'LOCAL SNAPSHOTS ($count)';
+    return 'ΤΟΠΙΚΑ ΣΤΙΓΜΙΟΤΥΠΑ ($count)';
   }
 
   @override
   String setBkDeleteSnapshotBody(String name) {
-    return 'Permanently delete backup archive \"$name\"?';
+    return 'Μόνιμη διαγραφή του αρχείου αντιγράφου ασφαλείας \"$name\";';
   }
 
   @override
   String setBkIcloudActive(String path) {
-    return 'Private iCloud container active ($path). Backups sync automatically across your signed-in iPhone, iPad, and Mac.';
+    return 'Το ιδιωτικό κοντέινερ iCloud είναι ενεργοποιημένο ($path). Τα αντίγραφα ασφαλείας συγχρονίζονται αυτόματα μεταξύ των iPhone, iPad και Mac που έχετε συνδεθεί.';
   }
 
   @override
   String setBkIcloudArchives(int count) {
-    return 'ICLOUD ARCHIVES ($count)';
+    return 'ΑΡΧΕΙΑ ICloud ($count)';
   }
 
   @override
   String setBkDeleteIcloudBody(String name) {
-    return 'Permanently delete \"$name\" from iCloud Drive?';
+    return 'Μόνιμη διαγραφή του \"$name\" από το iCloud Drive;';
   }
 
   @override
   String setBkLinkedFolderLabel(String path) {
-    return 'Linked Folder: $path';
+    return 'Συνδεδεμένος Φάκελος: $path';
   }
 
   @override
   String setBkRemoteBackups(int count) {
-    return 'REMOTE GOOGLE DRIVE BACKUPS ($count)';
+    return 'ΑΝΤΙΓΡΑΦΑ ΑΣΦΑΛΕΙΑΣ ΑΠΟ ΤΟ GOOGLE DRIVE ($count)';
   }
 
   @override
   String setBkDeleteRemoteBody(String name) {
-    return 'Permanently delete \"$name\" from Google Drive?';
+    return 'Μόνιμη διαγραφή του \"$name\" από το Google Drive;';
   }
 
   @override
   String setBkRestoredItem(String name) {
-    return 'Restored \"$name\" back into the Vault.';
+    return 'Αποκαταστάθηκε το \"$name\" πίσω στο Vault.';
   }
 
   @override
   String setBkPurgeTitle(String name) {
-    return 'Delete \"$name\" Permanently?';
+    return 'Μόνιμη Διαγραφή του \"$name\";';
   }
 
   @override
   String setBkPurgeBody(String name) {
-    return 'This removes \"$name\" from the Recovery Bin permanently and cannot be undone.';
+    return 'Αυτό αφαιρεί το \"$name\" από το Κιβώτιο Ανάκτησης μόνιμα και δεν μπορεί να ανακαλεστεί.';
   }
 
   @override
   String setBkEmptyBinBody(int count) {
-    return 'Permanently erase all $count item(s) currently stored in the Recovery Bin? This cannot be undone.';
+    return 'Μόνιμη διαγραφή όλων των $count στοιχείων που αποθηκεύονται τώρα στο Καλάθι Ανάκτησης; Δεν μπορεί να ανακληθεί.';
   }
 
   @override
   String setBkBinEmptied(int count) {
-    return 'Emptied Recovery Bin ($count item(s)).';
+    return 'Το Καλάθι Ανάκτησης άδειασε ($count στοιχεία).';
   }
 
   @override
   String setBkCaseLabel(String title) {
-    return 'Case: $title';
+    return 'Υπόθεση: $title';
   }
 
   @override
   String setBkRecoveryBinCount(int count) {
-    return 'Recovery Bin ($count)';
+    return 'Καλάθι Ανάκτησης ($count)';
   }
 
   @override
   String setBkPlatformPlusPassphrase(String platform) {
-    return '$platform + Custom Passphrase';
+    return '$platform + Προσαρμοσμένος Κωδικός Πρόσβασης';
   }
 
   @override
   String setBkModeAutoLockOff(String mode) {
-    return 'Mode: $mode • Auto-lock: Off';
+    return 'Λειτουργία: $mode • Αυτόματο Κλείδωμα: Απενεργοποιημένο';
   }
 
   @override
   String setBkModeAutoLock(String mode, int minutes) {
-    return 'Mode: $mode • Auto-lock: ${minutes}m';
+    return 'Λειτουργία: $mode • Αυτόματο Κλείδωμα: $minutesλεπ';
   }
 
   @override
   String setBkEncryptWithPlatform(String platform) {
-    return 'Encrypt the full Vault using $platform and/or a custom passphrase, or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.';
+    return 'Κρυπτογράφηση του ολόκληρου Τρελού με $platform και/ή προσαρμοσμένο κωδικό πρόσβασης, ή κρυπτογράφηση ξεχωριστών υποθέσεων, χαρτών, σημειώσεων, υπολογισμών, σελίδων ZR και πολυμέσων μέσα σε οποιοδήποτε χώρο εργασίας.';
   }
 
   @override
   String setBkEncryptedItems(int count) {
-    return 'Selectively Encrypted Items ($count)';
+    return 'Επιλεγμένα Κρυπτογραφημένα Στοιχεία ($count)';
   }
 
   @override
-  String get setBkUnlockedInSession => 'Unlocked in session';
+  String get setBkUnlockedInSession => 'Ξεκλειδωμένο στην συνεδρία';
 
   @override
-  String get setBkLockedWord => 'Locked';
+  String get setBkLockedWord => 'Κλειδωμένο';
 
   @override
   String setBkPassphraseSetHint(String hint) {
-    return 'Passphrase set (hint: $hint)';
+    return 'Ο κωδικός πρόσβασης ορίστηκε (συμβουλή: $hint)';
   }
 
   @override
-  String get setBkPassphraseSetNoHint => 'Passphrase set (no hint)';
+  String get setBkPassphraseSetNoHint =>
+      'Ο κωδικός πρόσβασης ορίστηκε (χωρίς συμβουλή)';
 
   @override
   String setBkSelectedSummary(
@@ -11849,278 +12025,282 @@ class AppLocalizationsEl extends AppLocalizations {
     String notes,
     String zr,
   ) {
-    return '$cases cases, $charts charts, $notes notes, $zr ZR selected';
+    return '$cases υποθέσεις, $charts χάρτες, $notes σημειώσεις, $zr ZR επιλεγμένα';
   }
 
   @override
   String setBkDisableFailed(String error) {
-    return 'Could not disable encryption: $error';
+    return 'Αδυναμία απενεργοποίησης κρυπτογράφησης: $error';
   }
 
   @override
   String setBkUnlockItem(String name) {
-    return 'Unlock $name';
+    return 'Ξεκλείδωμα $name';
   }
 
   @override
   String setBkAuthUnavailable(String name) {
-    return 'Authentication unavailable or cancelled for $name.';
+    return 'Η έλεγχος ταυτότητας δεν είναι διαθέσιμος ή ακυρώθηκε για $name.';
   }
 
   @override
   String setBkDecryptingItem(String name) {
-    return 'Decrypting $name...';
+    return 'Αποκρυπτογράφηση $name...';
   }
 
   @override
   String setBkUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'Αποτυχία ξεκλειδώματος: $error';
   }
 
   @override
   String setBkVerifyFailed(String error) {
-    return 'Backup verification failed: $error';
+    return 'Αποτυχία επαλήθευσης αντιγράφου ασφαλείας: $error';
   }
 
   @override
   String setBkRestoreFailed(String error) {
-    return 'Restore failed: $error';
+    return 'Αποτυχία επαναφοράς: $error';
   }
 
   @override
   String setBkIcloudDownloadFailed(String error) {
-    return 'Could not download iCloud backup: $error';
+    return 'Αδυναμία λήψης αντιγράφου ασφαλείας iCloud: $error';
   }
 
   @override
   String setBkDriveDownloadFailed(String error) {
-    return 'Google Drive download failed: $error';
+    return 'Αποτυχία λήψης από το Google Drive: $error';
   }
 
   @override
   String setBkEnableFailed(String error) {
-    return 'Failed enabling Vault encryption: $error';
+    return 'Αποτυχία ενεργοποίησης κρυπτογράφησης Τρελού: $error';
   }
 
   @override
   String setBkUpdateFailed(String error) {
-    return 'Update failed: $error';
+    return 'Αποτυχία ενημέρωσης: $error';
   }
 
   @override
   String chartWheelAscAt9(String pos) {
-    return 'Ascendant at 9 o\'clock ($pos)';
+    return 'Ανατολικός στις 9 ωρολογιαρισμούς ($pos)';
   }
 
   @override
-  String get chartWheelHouselessDial => 'Houseless dial';
+  String get chartWheelHouselessDial => 'Διαμέτρος Χωρίς Σπίτια';
 
   @override
   String chartWheelMcNear12(String pos) {
-    return ', Midheaven near 12 o\'clock ($pos)';
+    return ', Μεσουράνημα κοντά στις 12 ωρολογιαρισμούς ($pos)';
   }
 
   @override
   String chartWheelSemantic(int count, String angles) {
-    return 'Astrological chart wheel with $count celestial bodies. $angles.';
+    return 'Αστρολογικός τροχός χαρτών με $count ουράνια σώματα. $angles.';
   }
 
   @override
-  String get chartWheelAxisAsc => 'Ascendant (9 o\'clock left horizon)';
+  String get chartWheelAxisAsc =>
+      'Ανατολικός (ορίζοντα αριστερά στις 9 ωρολογιαρισμούς)';
 
   @override
-  String get chartWheelAxisMc => 'Midheaven (top meridian)';
+  String get chartWheelAxisMc => 'Μεσουράνημα (κορυφαία μεσημβρινή)';
 
   @override
-  String get chartWheelAxisDsc => 'Descendant (3 o\'clock right horizon)';
+  String get chartWheelAxisDsc =>
+      'Δυτικός (ορίζοντα δεξιά στις 3 ωρολογιαρισμούς)';
 
   @override
-  String get chartWheelAxisIc => 'Imum Coeli (bottom meridian)';
+  String get chartWheelAxisIc => 'Ίμου Κόελι (κατωτέρα μεσημβρινή)';
 
   @override
-  String get toolHdNoChart => 'The core returned no Human Design chart.';
+  String get toolHdNoChart =>
+      'Το πυρήνας δεν επέστρεψε χάρτη Ανθρωπίνου Σχεδιασμού.';
 
   @override
   String toolHdTitle(Object name) {
-    return 'Human Design · $name';
+    return 'Ανθρωπικός Σχεδιασμός · $name';
   }
 
   @override
-  String get toolHdType => 'Type';
+  String get toolHdType => 'Τύπος';
 
   @override
-  String get toolHdAuthority => 'Authority';
+  String get toolHdAuthority => 'Αρχή';
 
   @override
-  String get toolHdProfile => 'Profile';
+  String get toolHdProfile => 'Προφίλ';
 
   @override
-  String get toolHdDefinition => 'Definition';
+  String get toolHdDefinition => 'Ορισμός';
 
   @override
-  String get toolHdIncarnationCross => 'Incarnation cross';
+  String get toolHdIncarnationCross => 'Σταυρό Ενησαρκώσεως';
 
   @override
-  String get toolHdGates => 'gates';
+  String get toolHdGates => 'θύρες';
 
   @override
   String toolHdGateLineSemantics(Object gate, Object line) {
-    return 'gate $gate line $line';
+    return 'θύρα $gate γραμμή $line';
   }
 
   @override
-  String get toolHdPersonalityBirth => 'Personality (birth)';
+  String get toolHdPersonalityBirth => 'Προσωπικότητα (γέννηση)';
 
   @override
-  String get toolHdDesignSun88Earlier => 'Design (Sun 88° earlier)';
+  String get toolHdDesignSun88Earlier => 'Σχεδιασμός (Ηλιος 88° νωρίτερα)';
 
   @override
   String get toolHdHumanDesignIsAModernSynthesisNotATraditional =>
-      'Human Design is a modern synthesis, not a traditional astrological technique.';
+      'Το Human Design είναι μια σύγχρονη σύνθεση, όχι μια παραδοσιακή αστρολογική τεχνική.';
 
   @override
-  String get toolHdAboutHumanDesign => 'About Human Design';
+  String get toolHdAboutHumanDesign => 'Σχετικά με το Human Design';
 
   @override
-  String get toolStudioMake => 'MAKE';
+  String get toolStudioMake => 'ΔΗΜΙΟΥΡΓΙΑ';
 
   @override
-  String get toolStudioShareDefaults => 'SHARE DEFAULTS';
+  String get toolStudioShareDefaults => 'ΠΡΟΕΠΙΛΕΓΜΕΝΑ ΚΟΙΝΟΠΟΙΗΣΗΣ';
 
   @override
-  String get toolStudioCreateShare => 'Create & Share';
+  String get toolStudioCreateShare => 'Δημιουργία & Κοινή χρήση';
 
   @override
-  String get toolStudioStickerStudio => 'Sticker Studio';
+  String get toolStudioStickerStudio => 'Σταúdio Στικερ';
 
   @override
   String get toolStudioRetrogradeAspectAndVibeStickersWithYourOwnWo =>
-      'Retrograde, aspect and vibe stickers with your own words, icon and colour';
+      'Στικερ αναδρομής, άσπεκτος και ντρέιμ με τα δικά σας λόγια, εικονίδιο και χρώμα';
 
   @override
-  String get toolStudioMotionStudio => 'Motion Studio';
+  String get toolStudioMotionStudio => 'Σταúdio Κίνησης';
 
   @override
   String get toolStudioScriptOrRecordChartVideosTooltipsPopUpOnTheP =>
-      'Script or record chart videos: tooltips pop up on the planets you pick';
+      'Σενάριο ή εγγραφή βίντεο χαρτών: τα tooltips εμφανίζονται στους πλανήτες που επιλέγετε';
 
   @override
-  String get toolStudioCarouselStudio => 'Carousel Studio';
+  String get toolStudioCarouselStudio => 'Σταúdio Καρουσέλ';
 
   @override
   String get toolStudioTurnAChartIntoA916SlideCarouselToPost =>
-      'Turn a chart into a 9:16 slide carousel to post';
+      'Μετατρέψτε ένα χάρτη σε καρουσέλ διαφανειών 9:16 για ανάρτηση';
 
   @override
-  String get toolStudioAudioStudio => 'Audio Studio';
+  String get toolStudioAudioStudio => 'Σταúdio Ήχου';
 
   @override
   String get toolStudioCutFadeAndMixNarrationMusicBedsAndPlanetaryT =>
-      'Cut, fade and mix narration, music beds and planetary tones';
+      'Κόψτε, εξαφανίστε και αναμείξτε αφηγηση, μουσικά υπόβαθρα και πλανητικούς τόνους';
 
   @override
-  String get toolStudioWidgetsCards => 'Widgets & Cards';
+  String get toolStudioWidgetsCards => 'Βιδζέτ & Κάρτες';
 
   @override
   String get toolStudioHomeScreenWidgetsAndPngCards =>
-      'Home-screen widgets and PNG cards';
+      'Βιδζέτ οθόνης αρχής και κάρτες PNG';
 
   @override
   String get toolStudioEveryShareSheetStartsWithTheseYouCanStillCha =>
-      'Every share sheet starts with these. You can still change them each time.';
+      'Κάθε φύλλο κοινοποίησης ξεκινά με αυτά. Μπορείτε να τα αλλάξετε κάθε φορά.';
 
   @override
-  String get toolStudioShowTheChartCodeFirst => 'Show the chart code first';
+  String get toolStudioShowTheChartCodeFirst =>
+      'Εμφάνιση του κώδικα χάρτη πρώτα';
 
   @override
   String get toolStudioAShortCodePeopleCanTypeBeforeTheQr =>
-      'A short code people can type, before the QR';
+      'Μικρός κώδικας που μπορούν να πληκτρολογήσουν οι άνθρωποι, πριν από το QR';
 
   @override
-  String get toolStudioIncludeNotes => 'Include notes';
+  String get toolStudioIncludeNotes => 'Συμπερίληψη σημειώσεων';
 
   @override
   String get toolStudioIncludeZodiacalReleasingPages =>
-      'Include Zodiacal Releasing pages';
+      'Συμπερίληψη σελίδων Ζωδιακής Απελευθέρωσης';
 
   @override
-  String get toolStudioDieCutStickers => 'Die-cut stickers';
+  String get toolStudioDieCutStickers => 'Στικερ με κοπή σε σχήμα';
 
   @override
   String get toolStudioTransparentBackgroundWithAWhitePeelOffEdge =>
-      'Transparent background with a white peel-off edge';
+      'Διαφανές υπόβαθρο με λευκό άκρο αποκόψης';
 
   @override
-  String get toolStudioQrStyle => 'QR style';
+  String get toolStudioQrStyle => 'Στυλ QR';
 
   @override
-  String get featLunSolarEclipse => 'Solar Eclipse';
+  String get featLunSolarEclipse => 'Ηλιακός Έκλειψις';
 
   @override
-  String get featLunLunarEclipse => 'Lunar Eclipse';
+  String get featLunLunarEclipse => 'Σελήνιος Έκλειψις';
 
   @override
-  String get featLunPrenatal => 'Prenatal Syzygy';
+  String get featLunPrenatal => 'Προγεννής Συζυγία';
 
   @override
-  String get featLunCycleNew => 'Cycle New Moon';
+  String get featLunCycleNew => 'Νεomenia Κύκλου';
 
   @override
-  String get featLunCycleFull => 'Cycle Full Moon';
+  String get featLunCycleFull => 'Πλησμήνη Κύκλου';
 
   @override
-  String get featLunPrevEclipse => 'Previous Eclipse';
+  String get featLunPrevEclipse => 'Προηγούμενος Έκλειψις';
 
   @override
-  String get featLunPrevSameSign => 'Previous Same-Sign';
+  String get featLunPrevSameSign => 'Προηγούμενο Ίδιο Ζώδιο';
 
   @override
-  String get featLunNoChart => 'No chart selected.';
+  String get featLunNoChart => 'Δεν έχει επιλεγεί χάρτης.';
 
   @override
-  String get featLunScanFailed => 'Could not scan lunations.';
+  String get featLunScanFailed => 'Αδυναμία σάρωσης λυνασιών.';
 
   @override
   String featLunScanError(Object error) {
-    return 'Failed to scan lunations: $error';
+    return 'Αποτυχία σάρωσης λυνασιών: $error';
   }
 
   @override
-  String get featLunTitle => 'LUNATIONS & FORENSICS';
+  String get featLunTitle => 'ΛΥΝΑΣΙΕΣ & ΦΟΡΕΝΣΙΚΑ';
 
   @override
-  String get featLunWindow => 'WINDOW:';
+  String get featLunWindow => 'ΠΑΡΑΘΥΡΟ:';
 
   @override
   String featLunDaysShort(Object n) {
-    return '${n}d';
+    return '$nημ';
   }
 
   @override
   String featLunTimeline(int days, int count) {
-    return 'TIMELINE (±$days DAYS • $count EVENTS · TAP TO OPEN CHART)';
+    return 'ΧΡΟΝΟΛΟΓΙΑ (±$days ΗΜΕΡΕΣ • $count ΣΥΝΕΒΕΙΑ · ΚΛΙΚ ΓΙΑ ΤΟ ΧΑΡΤΗ)';
   }
 
   @override
-  String get featLunNone => 'No lunations found in range.';
+  String get featLunNone => 'Δεν βρέθηκαν λunσεις στο εύρος.';
 
   @override
-  String get featLunVoc => 'MOON VOID OF COURSE';
+  String get featLunVoc => 'ΣΕΛΗΝΗ ΧΩΡΙΣ ΣΚΟΠΟ';
 
   @override
-  String get featLunInCourse => 'MOON IN COURSE';
+  String get featLunInCourse => 'ΣΕΛΗΝΗ ΣΕ ΔΡΟΜΟ';
 
   @override
-  String get featLunLinks => 'LUNATION CONTEXT LINKS';
+  String get featLunLinks => 'ΣΥΝΔΕΣΜΟΙ ΠΛΗΡΟΦΟΡΙΩΝ ΛUNΣΗΣ';
 
   @override
   String featLunOrbDays(Object n) {
-    return '${n}d orb';
+    return '$n ημέρες orb';
   }
 
   @override
   String featLunNode(Object orb) {
-    return 'Node $orb°';
+    return 'Κόμβος $orb°';
   }
 
   @override
@@ -12173,253 +12353,258 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get setPalCupertinoDarkSub =>
-      'Default Apple HIG dark surfaces, system blue & translucent chrome';
+      'Προεπιλεγμένες σκούστες επιφάνειες Apple HIG, σύστημα μπλε & διαφανές χρώμα';
 
   @override
   String get setPalCupertinoLightSub =>
-      'Apple HIG light grouped cards, crisp graphite typography & vibrancy';
+      'Φωτεινές ομαδοποιημένες κάρτες Apple HIG, ακριβής γραφική γραφίτη & χρώμα';
 
   @override
   String get setPalColorblindOkabeItoSub =>
-      'Deuteranopia, protanopia & tritanopia safe palette + distinct aspect dash geometry';
+      'Παλέτα ασφαλής για δευτερανοπία, πρωτανοπία & τριτανοπία + ξεχωριστή γεωμετρία διασταύρωσης';
 
   @override
   String get setPalHighContrastAaaSub =>
-      'Maximum 21:1 text contrast, crisp borders & aspect geometry for low vision';
+      'Μέγιστη αντίθεση 21:1 κειμένου, ακριβές περίγραμμα & γεωμετρία διασταύρωσης για χαμηλή όραση';
 
   @override
   String get setPalObsidianClassicSub =>
-      'Original PARABOLA deep obsidian observatory aesthetic';
+      'Αρχική αισθητική βαθύς οβσιδιανός παρατηρητήριου PARABOLA';
 
   @override
   String get setPalLiquidGlassSub =>
-      'Refractive specular glass panels, floating luminous chrome & deep prism backdrop';
+      'Πάνελ γυαλιού με διάσπαση φωτός, μετανευτικό χρωματιστό χρώμα & βαθύ πρίσμα παρασκηνίου';
 
   @override
   String get setPalFrostedGlassSub =>
-      'Heavy satin frosted acrylic panes, soft diffused blur & airy glacial surfaces';
+      'Βαρύ σάτινο μωρό γυαλί, μαλακή διασκέδαση σκιού & αέριες παγωμένες επιφάνειες';
 
   @override
   String get setPalNeonHackerSub =>
-      'Ultra-dark cyber console, glowing phosphor neon green & sharp terminal geometry';
+      'Υπερσκοτεινή κονσόλα cyber, φωτισμένο φωσφορικό νεόν πράσινο & ακριβή γεωμετρία τερματικού';
 
   @override
   String get setPalKawaiiBlossomSub =>
-      'Gentle Material 3 pink, rounded sakura cards, soft plum type & candy accents';
+      'Μαλακό Material 3 πινκ, στρογγυλοποιημένες κάρτες σακούρα, μαλακό πλουμ τυπογραφία & κονδυλάκι accents';
 
   @override
   String get setPalGentleVioletSub =>
-      'Soft lavender dusk, low-glare violet surfaces & warm moonlit accents';
+      'Μαλακό λεβάντα απόγευμα, χαμηλή εξόπλισμα βιολετές επιφάνειες & ζεστά accents σεληνίου φωτός';
 
   @override
   String get setPalLilacHazeSub =>
-      'Soft lilac paper, deep plum ink & lavender light';
+      'Μαλακό χαρτί λιλάκ, βαθύ μουρμί μύσμα & φως λεβάντα';
 
   @override
-  String get setPalLilacNightSub => 'Aubergine dusk with pink-lilac starlight';
+  String get setPalLilacNightSub =>
+      'Απόγευμα μελιτζάνας με αστερισμό πινκ-λιλάκ';
 
   @override
   String get setPalSageGardenSub =>
-      'Warm cream, muted sage & pressed-leaf greens';
+      'Ζεστό κρέμα, σιωπηρό σάγιο & πράσινα φύλλο';
 
   @override
   String get setPalOceanDepthsSub =>
-      'Midnight navy, bioluminescent teal & sea glass';
+      'Βαθύ ναυτικό μπλε, βιοφωτισμένο τζαλ & γυαλί θάλασσας';
 
   @override
-  String get setPalDesertDawnSub => 'Sunlit sand, terracotta & apricot sky';
+  String get setPalDesertDawnSub =>
+      'Ηλιωμμένο άμμο, τερακότα & ουρανός αμπρικοκίου';
 
   @override
-  String get setPalEmberNoirSub => 'Charcoal hearth, glowing embers & smoke';
+  String get setPalEmberNoirSub =>
+      'Ανθρακίνη καμινάδα, φωτισμένοι άνθρακες & καπνός';
 
   @override
-  String get setWpNone => 'Clean Canvas';
+  String get setWpNone => 'Καθαρός Κανβάς';
 
   @override
-  String get setWpDeepSky => 'Deep Sky';
+  String get setWpDeepSky => 'Βαθέως ουρανού';
 
   @override
-  String get setWpGalacticCenter => 'Galactic Core';
+  String get setWpGalacticCenter => 'Γαλακτικό κέντρο';
 
   @override
-  String get setWpLunarEclipse => 'Blood Moon';
+  String get setWpLunarEclipse => 'Αίμα σε Σελήνη';
 
   @override
-  String get setWpSolarEclipse => 'Solar Corona';
+  String get setWpSolarEclipse => 'Ηλιακή Κορώνα';
 
   @override
-  String get setWpSaturn => 'Saturn Rings';
+  String get setWpSaturn => 'Διακτύκιο του Κρόνου';
 
   @override
-  String get setWpEarthOrbit => 'Earth Orbit';
+  String get setWpEarthOrbit => 'Τροχιά Γης';
 
   @override
-  String get setWpDesertJoshuaTree => 'Desert Milky Way';
+  String get setWpDesertJoshuaTree => 'Γαλαξίας Ερήμου';
 
   @override
-  String get setWpCanyonGrandCanyon => 'Canyon Rim';
+  String get setWpCanyonGrandCanyon => 'Ακρη Κανьόνι';
 
   @override
-  String get setWpStarTrailsArches => 'Star Trails';
+  String get setWpStarTrailsArches => 'Αστέρια Σειρές';
 
   @override
-  String get setWpLakeMcdonald => 'Lake Night';
+  String get setWpLakeMcdonald => 'Νυχτερινή Λίμνη';
 
   @override
-  String get setWpPrairieGlacier => 'Prairie Galaxy';
+  String get setWpPrairieGlacier => 'Γαλαξίας Πρασινού';
 
   @override
-  String get setWpMoonsetYellowstone => 'Moonset';
+  String get setWpMoonsetYellowstone => 'Δύση Σελήνης';
 
   @override
-  String get setWpAuroraMoonGlacierBay => 'Aurora & Moon';
+  String get setWpAuroraMoonGlacierBay => 'Αυρώρα & Σελήνη';
 
   @override
-  String get setWpAuroraBorealForest => 'Boreal Aurora';
+  String get setWpAuroraBorealForest => 'Βορειά Αυρώρα';
 
   @override
-  String get setWpMidnightAurora => 'Cupertino Twilight';
+  String get setWpMidnightAurora => 'Αυγή Κουπερτίνο';
 
   @override
-  String get setWpNoneSub => 'Theme background';
+  String get setWpNoneSub => 'Φόντο θέματος';
 
   @override
-  String get setWpSolarEclipseSub => 'Totality corona';
+  String get setWpSolarEclipseSub => 'Κορώνα ολότητας';
 
   @override
-  String get setWpMidnightAuroraSub => 'Ambient gradient';
+  String get setWpMidnightAuroraSub => 'Αμβιέντ κλίση';
 
   @override
-  String get toolGuideTitle => 'PARABOLA PowerGlove Guide';
+  String get toolGuideTitle => 'Οδηγός PARABOLA PowerGlove';
 
   @override
   String get toolGuideNeedsDevOptions =>
-      'Enable Developer Options to access the PowerGlove Guide.';
+      'Ενεργοποιήστε τις Επιλογές Προγραμματιστή για πρόσβαση στον Οδηγό PowerGlove.';
 
   @override
-  String get toolGuideSearchHint => 'Search syntax, predicates, or recipes...';
+  String get toolGuideSearchHint =>
+      'Αναζήτηση σύνταξης, προκαταβολών, ή συνταγών...';
 
   @override
   String toolGuideOverview(Object count) {
-    return 'Language Overview ($count)';
+    return 'Επισκόπηση Γλώσσας ($count)';
   }
 
   @override
   String toolGuideFunctions(Object count) {
-    return 'Built-In Predicates & Functions ($count)';
+    return 'Ενσωματωμένες Προκαταβολές & Συναρτήσεις ($count)';
   }
 
   @override
   String toolGuideRecipes(Object count) {
-    return 'Ready-To-Run Recipes ($count)';
+    return 'Έτοιμες Συνταγές ($count)';
   }
 
   @override
-  String get toolGuideLoadInPowergloveStudio => 'Load in PowerGlove Studio';
+  String get toolGuideLoadInPowergloveStudio => 'Φόρτωση στο PowerGlove Studio';
 
   @override
   String featYeActivityTitle(Object year) {
-    return '$year Activity Timeline';
+    return 'Χρονολίγραφο Δραστικότητας $year';
   }
 
   @override
-  String get featYeObserverLocation => 'Observer Location';
+  String get featYeObserverLocation => 'Τοποθεσία Παρατηρητή';
 
   @override
   String get featYeLibUnavailable =>
-      'LaminarOne ephemeris library is unavailable in this environment.';
+      'Η βιβλιοθήκη εφημερίδων LaminarOne δεν είναι διαθέσιμη σε αυτό το περιβάλλον.';
 
   @override
   String featYeComputeFailed(Object year) {
-    return 'Failed to compute ephemeris breakdown for $year.';
+    return 'Αποτυχία υπολογισμού αναλύσεων εφημερίδων για $year.';
   }
 
   @override
   String featYeLoadError(Object year, Object error) {
-    return 'Error loading $year ephemeris: $error';
+    return 'Σφάλμα φόρτωσης εφημερίδων $year: $error';
   }
 
   @override
-  String get featYeSelectYear => 'Select Ephemeris Year';
+  String get featYeSelectYear => 'Επιλογή Έτους Εφημερίδων';
 
   @override
-  String get featYeYearLabel => 'Year (YYYY)';
+  String get featYeYearLabel => 'Έτος (ΧΧΧΧ)';
 
   @override
-  String get featYeYearHint => 'e.g. 1998 or 2026';
+  String get featYeYearHint => 'π.χ. 1998 ή 2026';
 
   @override
-  String get featYeLoadYear => 'Load Year';
+  String get featYeLoadYear => 'Φόρτωση Έτους';
 
   @override
   String featYeMonthProfile(Object month, Object year) {
-    return '$month $year Profile';
+    return 'Προφίλ $month $year';
   }
 
   @override
   String featYeAddedMonth(Object month, Object year, Object caseTitle) {
-    return 'Added $month $year profile to $caseTitle.';
+    return 'Προστέθηκε προφίλ $month $year στο $caseTitle.';
   }
 
   @override
-  String get featYeAddMonthFailed => 'Could not add month profile to case.';
+  String get featYeAddMonthFailed =>
+      'Αδυναμία προσθήκης προφίλ μήνα στην υπόθεση.';
 
   @override
-  String get featYeObserverHorizon => 'Observer Horizon';
+  String get featYeObserverHorizon => 'Ορίζοντας Παρατηρητή';
 
   @override
-  String get featYeTropical => 'Tropical';
+  String get featYeTropical => 'Τροπικό';
 
   @override
-  String get featYeSidereal => 'Sidereal';
+  String get featYeSidereal => 'Αστρικό';
 
   @override
   String featYeTitle(Object year) {
-    return '$year EPHEMERIS';
+    return '$year ΕΦΗΜΕΡΙΔΑ';
   }
 
   @override
-  String get featYePrevYear => 'Previous Year';
+  String get featYePrevYear => 'Προηγούμενο Έτος';
 
   @override
-  String get featYeNextYear => 'Next Year';
+  String get featYeNextYear => 'Επόμενο Έτος';
 
   @override
-  String get featYeExport => 'Export Year Ephemeris';
+  String get featYeExport => 'Εξαγωγή Εφημερίδας Έτους';
 
   @override
   String featYeExportTitle(Object year) {
-    return 'Year Ephemeris $year';
+    return 'Εφημερίδα Έτους $year';
   }
 
   @override
-  String get featYeToSidereal => 'Switch to Sidereal (Lahiri)';
+  String get featYeToSidereal => 'Μετάβαση στο Σιδηρικό (Λαχίρη)';
 
   @override
-  String get featYeToTropical => 'Switch to Tropical';
+  String get featYeToTropical => 'Μετάβαση στο Τροπικό';
 
   @override
-  String get featYeNoData => 'No ephemeris data available.';
+  String get featYeNoData => 'Δεν υπάρχουν δεδομένα εφημερίδας.';
 
   @override
-  String get featYeResidencies => 'ANNUAL PLANETARY RESIDENCIES & RETROGRADES';
+  String get featYeResidencies => 'ΕΤΗΣΙΕΣ ΔΙΑΜΟΝΕΣ ΠΛΑΝΗΤΩΝ & ΕΠΙΣΤΡΟΦΕΣ';
 
   @override
   String featYeMonthByMonth(Object year) {
-    return 'MONTH-BY-MONTH EPHEMERIS ($year)';
+    return 'ΜΗΝΑ ΚΑΤΑ ΜΗΝΑ ΕΦΗΜΕΡΙΔΑ ($year)';
   }
 
   @override
   String get featYeNoMonthly =>
-      'No monthly breakdown records generated for this year.';
+      'Δεν δημιουργήθηκαν εγγραφές μηνιαίας ανάλυσης για αυτό το έτος.';
 
   @override
   String featYeActivityHeader(Object year) {
-    return 'YEAR ACTIVITY & SCRUBBABLE TIMELINE ($year)';
+    return 'ΔΡΑΣΤΗΡΙΟΤΗΤΑ ΕΤΟΥΣ & ΚΑΘΑΡΙΖΟΜΕΝΗ ΧΡΟΝΟΓΡΑΜΜΙΚΗ ($year)';
   }
 
   @override
-  String get featYeFallbackBadge => 'MINIMAL-DATA FALLBACK • YEAR ONLY';
+  String get featYeFallbackBadge => 'ΕΛΑΧΙΣΤΑ ΔΕΔΟΜΕΝΑ • ΜΟΝΟ ΕΤΟΣ';
 
   @override
   String featYeCounts(
@@ -12428,266 +12613,272 @@ class AppLocalizationsEl extends AppLocalizations {
     Object lunations,
     Object aspects,
   ) {
-    return '$ingresses ingresses • $stations stations • $lunations lunations • $aspects aspects';
+    return '$ingresses εισόδους • $stations στασίες • $lunations σεληνιασίες • $aspects σχέσεις';
   }
 
   @override
   String get featYeLastResort =>
-      'Last-resort annual ephemeris for charts with only a year (no month, day, or birth time). Scrub the activity curve below or inspect sign residencies and retrograde intervals across all 12 months.';
+      'Τελευταία λύση ετήσιας εφημερίδας για χάρτες με μόνο έτος (χωρίς μήνα, ημέρα ή ώρα γενναίου). Σκαρβάρετε την καμπύλη δραστηριότητας παρακάτω ή εξετάστε τις διαμονές σημείων και τα διαστήματα επιστροφών σε όλους τους 12 μήνες.';
 
   @override
   String get featYeGlobalProfile =>
-      'Global Geocentric Profile (No Specific Horizon)';
+      'Παγκόσμιο Γεωκεντρικό Προφίλ (Χωρίς Ειδικό Ορίζοντα)';
 
   @override
-  String get featYeYearWheel => 'YEAR CHART WHEEL';
+  String get featYeYearWheel => 'ΤΡΟΧΟΣ ΕΤΟΥΣ';
 
   @override
   String featYeSparseProfile(Object year) {
-    return '$year Sparse Profile';
+    return '$year Σπαρσό Προφίλ';
   }
 
   @override
-  String get featYeOpenScrubbed => 'OPEN SCRUBBED MOMENT';
+  String get featYeOpenScrubbed => 'ΑΝΟΙΞΗ ΣΚΑΡΒΑΡΙΣΜΕΝΗΣ ΣΤΙΓΜΗΣ';
 
   @override
   String featYeMomentChart(Object date) {
-    return '$date Chart';
+    return '$date Χάρτης';
   }
 
   @override
-  String get featYePlanetarium => 'PLANETARIUM';
+  String get featYePlanetarium => 'ΠΛΑΝΗΤΑΡΙΟ';
 
   @override
   String featYeSky(Object year) {
-    return '$year Sky';
+    return 'Ουρανός $year';
   }
 
   @override
   String featYeSpan(Object min, Object max) {
-    return 'Span $min°–$max°';
+    return 'Εύρος $min°–$max°';
   }
 
   @override
-  String get featYeAllEvents => 'All Events';
+  String get featYeAllEvents => 'Όλα τα Συμβάντα';
 
   @override
-  String get featYeLunationsEclipses => 'Lunations & Eclipses';
+  String get featYeLunationsEclipses => 'Σελινάσιες & Εκλείψεις';
 
   @override
-  String get featYeOuterAspects => 'Outer Aspects';
+  String get featYeOuterAspects => 'Εξωτερικές Σχέσεις';
 
   @override
-  String get featYeAddMonthChart => 'Add Month Chart';
+  String get featYeAddMonthChart => 'Προσθήκη Χάρτη Μήνα';
 
   @override
-  String get featYeHouseless => 'Houseless';
+  String get featYeHouseless => 'Χωρίς Σπίτια';
 
   @override
-  String get featYeSparseWheel => 'Sparse Wheel';
+  String get featYeSparseWheel => 'Σπαρσός Τρόχος';
 
   @override
-  String get featYeNoMonthEvents => 'No major filtered events in this month.';
+  String get featYeNoMonthEvents =>
+      'Δεν υπάρχουν σημαντικά φιλτραρισμένα συμβάντα σε αυτόν τον μήνα.';
 
   @override
-  String get featYeSky2 => 'Sky →';
+  String get featYeSky2 => 'Ουρανός →';
 
   @override
-  String get toolStickerColourCyan => 'Cyan';
+  String get toolStickerColourCyan => 'Κυανό';
 
   @override
-  String get toolStickerColourViolet => 'Violet';
+  String get toolStickerColourViolet => 'Βιολέτι';
 
   @override
-  String get toolStickerColourPink => 'Pink';
+  String get toolStickerColourPink => 'Ροζ';
 
   @override
-  String get toolStickerColourRose => 'Rose';
+  String get toolStickerColourRose => 'Ροδινό';
 
   @override
-  String get toolStickerColourEmber => 'Ember';
+  String get toolStickerColourEmber => 'Άνθρακας';
 
   @override
-  String get toolStickerColourGold => 'Gold';
+  String get toolStickerColourGold => 'Χρυσό';
 
   @override
-  String get toolStickerColourMint => 'Mint';
+  String get toolStickerColourMint => 'Μέντα';
 
   @override
-  String get toolStickerColourPeriwinkle => 'Periwinkle';
+  String get toolStickerColourPeriwinkle => 'Περιβίνκλι';
 
   @override
-  String get toolStickerShareOpened => 'Opened the share sheet.';
+  String get toolStickerShareOpened => 'Ανοίχθηκε το μενού κοινοποίησης.';
 
   @override
-  String get toolStickerShareFailed => 'Couldn\'t open a share target.';
+  String get toolStickerShareFailed =>
+      'Αδύνατο άνοιγμα προορισμού κοινοποίησης.';
 
   @override
   String toolStickerPackFull(Object max) {
-    return 'Your pack is full ($max). Remove one first.';
+    return 'Το πακέτο σας είναι γεμάτο ($max). Αφαίρεσε ένα πρώτα.';
   }
 
   @override
-  String get toolStickerAdded => 'Added to your sticker pack.';
+  String get toolStickerAdded => 'Προστέθηκε στο πακέτο στιγμιότυπων σας.';
 
   @override
   String get toolStickerSavedPhoneSync =>
-      'Saved. The keyboard pack syncs on a phone.';
+      'Αποθηκεύτηκε. Το πακέτο πληκτρολογίου συγχρονίζεται στο τηλέφωνο.';
 
   @override
-  String get toolStickerRemoved => 'Removed from your sticker pack.';
+  String get toolStickerRemoved => 'Αφαιρέθηκε από το πακέτο στιγμιότυπων σας.';
 
   @override
-  String get toolStickerBigText => 'Big text';
+  String get toolStickerBigText => 'Μεγάλο κείμενο';
 
   @override
-  String get toolStickerLeaveEmpty => 'Leave empty for the original';
+  String get toolStickerLeaveEmpty => 'Αφήστε κενό για το αρχικό';
 
   @override
   String get toolStickerAllowedChars =>
-      'Letters, numbers and basic punctuation';
+      'Γράμματα, αριθμοί και βασικά σημεία στίξης';
 
   @override
-  String get toolStickerSmallText => 'Small text';
+  String get toolStickerSmallText => 'Μικρό κείμενο';
 
   @override
-  String get toolStickerOriginal => 'Original';
+  String get toolStickerOriginal => 'Αρχικό';
 
   @override
   String toolStickerMyPack(Object count) {
-    return 'MY PACK ($count)';
+    return 'ΤΟ ΠΑΚΕΤΟ ΜΟΥ ($count)';
   }
 
   @override
   String toolStickerColourSemantics(Object name) {
-    return '$name colour';
+    return '$name χρώμα';
   }
 
   @override
-  String get toolStickerStartFrom => 'START FROM';
+  String get toolStickerStartFrom => 'ΑΡΧΙΣΕ ΑΠΟ';
 
   @override
-  String get toolStickerWords => 'WORDS';
+  String get toolStickerWords => 'ΛΕΞΕΙΣ';
 
   @override
-  String get toolStickerIcon => 'ICON';
+  String get toolStickerIcon => 'ΕΙΚΟΝΙΔΙΟ';
 
   @override
-  String get toolStickerColour => 'COLOUR';
+  String get toolStickerColour => 'ΧΡΩΜΑ';
 
   @override
   String get toolStickerStickerStudio => 'Sticker Studio';
 
   @override
   String get toolStickerStickersNeedTheParabolaCore =>
-      'Stickers need the PARABOLA core.';
+      'Τα στιγμιότυπα χρειάζονται το PARABOLA core.';
 
   @override
-  String get toolStickerShare => 'Share';
+  String get toolStickerShare => 'Κοινοποίηση';
 
   @override
-  String get toolStickerAddToMyStickerPack => 'Add to my sticker pack';
+  String get toolStickerAddToMyStickerPack =>
+      'Προσθήκη στο πακέτο μου στιγμιότυπων';
 
   @override
   String get toolStickerStickersYouAddShowUpInYourKeyboardAndMessage =>
-      'Stickers you add show up in your keyboard and Messages sticker pack.';
+      'Τα στιγμιότυπα που προσθέτετε εμφανίζονται στο πληκτρολόγιό σας και στο πακέτο στιγμιότυπων μηνυμάτων.';
 
   @override
-  String get toolStickerRemoveFromPack => 'Remove from pack';
+  String get toolStickerRemoveFromPack => 'Αφαίρεση από πακέτο';
 
   @override
   String toolMediaComputeFailed(Object name) {
-    return 'Couldn\'t compute $name\'s chart.';
+    return 'Αδύνατος υπολογισμός χάρτη $name.';
   }
 
   @override
   String toolMediaSlidesReady(Object count) {
-    return '$count slides ready. Post caption copied.';
+    return '$count διαφάνειες έτοιμες. Το κείμενο ανάρτησης αντιγράφηκε.';
   }
 
   @override
   String toolMediaSlidesSaved(Object path) {
-    return 'Slides saved to $path. Post caption copied.';
+    return 'Οι διαφάνειες αποθηκεύτηκαν στο $path. Το κείμενο ανάρτησης αντιγράφηκε.';
   }
 
   @override
   String toolMediaExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'Η εξαγωγή απέτυχε: $error';
   }
 
   @override
-  String get toolMediaWhoAbout => 'Who is it about?';
+  String get toolMediaWhoAbout => 'Για ποιον είναι;';
 
   @override
   String toolMediaPickTwo(Object count) {
-    return 'Pick two people ($count/2)';
+    return 'Επιλέξτε δύο άτομα ($count/2)';
   }
 
   @override
   String get toolMediaSaveChartFirst =>
-      'Save a birth chart first (yours, a friend\'s or a celebrity\'s), then come back.';
+      'Αποθηκεύστε πρώτα ένα χάρτη γενεθλίων (δικό σας, ενός φίλου ή ενός famous), έπειτα επιστρέψτε.';
 
   @override
-  String get toolMediaMakeSlides => 'Make slides';
+  String get toolMediaMakeSlides => 'Δημιουργία διαφανειών';
 
   @override
-  String get toolMediaChooseTemplate => 'Choose a template and who it\'s about';
+  String get toolMediaChooseTemplate =>
+      'Επιλέξτε ένα πρότυπο και για ποιον είναι';
 
   @override
-  String get toolMediaYouBadge => 'YOU';
+  String get toolMediaYouBadge => 'ΕΣΥ';
 
   @override
-  String get toolMediaCelebrityBadge => 'CELEBRITY';
+  String get toolMediaCelebrityBadge => 'FAMOUS';
 
   @override
   String toolMediaSlideSemantics(Object index, Object total, Object alt) {
-    return 'Slide $index of $total: $alt';
+    return 'Διαφάνεια $index από $total: $alt';
   }
 
   @override
   String toolMediaShareSlides(Object count) {
-    return 'Share $count slides';
+    return 'Κοινοποίηση $count διαφανειών';
   }
 
   @override
-  String get toolMediaEditText => 'Edit text';
+  String get toolMediaEditText => 'Επεξεργασία κειμένου';
 
   @override
-  String get toolMediaShareYourSlides => 'Share your slides';
+  String get toolMediaShareYourSlides => 'Κοινοποίηση των διαφανειών σας';
 
   @override
   String get toolMediaMediaStudio => 'Media Studio';
 
   @override
-  String get toolMediaWhatAreYouMaking => 'What are you making?';
+  String get toolMediaWhatAreYouMaking => 'Τι δημιουργείτε;';
 
   @override
-  String get toolMediaShowBirthDateTimePlace => 'Show birth date, time & place';
+  String get toolMediaShowBirthDateTimePlace =>
+      'Εμφάνιση ημερομηνίας, ώρας και τόπου γέννησης';
 
   @override
   String get toolMediaOffByDefaultToProtectPrivacy =>
-      'Off by default to protect privacy';
+      'Απενεργοποιημένο από προεπιλογή για προστασία της ιδιωτικότητας';
 
   @override
-  String get toolMediaPublicForCelebrities => 'Public for celebrities';
+  String get toolMediaPublicForCelebrities => 'Δημόσιο για famous';
 
   @override
-  String get toolMediaAddASmallParabolaTag => 'Add a small PARABOLA tag';
+  String get toolMediaAddASmallParabolaTag =>
+      'Προσθήκη μικρής ετικέτας PARABOLA';
 
   @override
-  String get toolMediaMakingImages => 'Making images…';
+  String get toolMediaMakingImages => 'Δημιουργία εικόνων…';
 
   @override
   String get toolMotionNoCore =>
-      'The PARABOLA core isn\'t available here, so scripts can\'t be compiled.';
+      'Το πυρήνα του PARABOLA δεν είναι διαθέσιμο εδώ, οπότε τα σενάρια δεν μπορούν να μεταγλωττιστούν.';
 
   @override
   String get toolMotionNoCompiler =>
-      'This build of the PARABOLA core has no motion script compiler yet.';
+      'Αυτή η έκδοση του πυρήνα του PARABOLA δεν έχει ακόμα μεταγλωττιστή σεναρίων κίνησης.';
 
   @override
   String toolMotionScriptError(Object message) {
-    return 'Script error. $message';
+    return 'Σφάλμα σεναρίου. $message';
   }
 
   @override
@@ -12695,187 +12886,189 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       warnings,
       locale: localeName,
-      other: ', $warnings warnings.',
+      other: ', $warnings σφάλματα.',
       zero: '.',
     );
-    return 'Compiled. $duration long, $overlays overlays$_temp0';
+    return 'Μεταγλωττισμένο. $duration διάρκεια, $overlays επικάλυψεις$_temp0';
   }
 
   @override
   String toolMotionAddedTooltip(Object body, Object time) {
-    return 'Added $body tooltip at $time';
+    return 'Προστέθηκε tooltip $body στο $time';
   }
 
   @override
   String toolMotionAddedCaption(Object time) {
-    return 'Added caption at $time';
+    return 'Προστέθηκε υπότιτλος στο $time';
   }
 
   @override
   String get toolMotionRecordingAnnounce =>
-      'Recording. Tap planets on the preview to add tooltips.';
+      'Εγγραφή. Πατήστε πλανήτες στην προεπισκόπηση για προσθήκη tooltips.';
 
   @override
-  String get toolMotionRecordingStopped => 'Recording stopped.';
+  String get toolMotionRecordingStopped => 'Η εγγραφή σταμάτησε.';
 
   @override
   String get toolMotionExportingAnnounce =>
-      'Exporting video. This can take a minute.';
+      'Εξαγωγή βίντεο. Μπορεί να πάρει ένα λεπτό.';
 
   @override
   String toolMotionSavedTo(Object path) {
-    return 'Saved to $path';
+    return 'Αποθηκεύτηκε στο $path';
   }
 
   @override
   String toolMotionExportFailed(Object error) {
-    return 'Export failed: $error';
+    return 'Η εξαγωγή απέτυχε: $error';
   }
 
   @override
   String toolMotionReady(Object duration) {
-    return 'Ready · $duration';
+    return 'Έτοιμο · $duration';
   }
 
   @override
   String toolMotionLine(Object line) {
-    return 'Line $line';
+    return 'Γραμμή $line';
   }
 
   @override
   String toolMotionGoToLine(Object line) {
-    return 'Go to line $line in the script';
+    return 'Μετάβαση στη γραμμή $line του σεναρίου';
   }
 
   @override
   String toolMotionPositionOf(Object position, Object duration) {
-    return '$position of $duration';
+    return '$position από $duration';
   }
 
   @override
-  String get toolMotionFieldSign => 'Sign';
+  String get toolMotionFieldSign => 'Σημείο';
 
   @override
-  String get toolMotionFieldDegree => 'Degree';
+  String get toolMotionFieldDegree => 'Μοίρα';
 
   @override
-  String get toolMotionFieldHouse => 'House';
+  String get toolMotionFieldHouse => 'Σπίτι';
 
   @override
-  String get toolMotionFieldRetrograde => 'Retrograde';
+  String get toolMotionFieldRetrograde => 'Ανάδρομο';
 
   @override
-  String get toolMotionFieldSpeed => 'Speed';
+  String get toolMotionFieldSpeed => 'Ταχύτητα';
 
   @override
-  String get toolMotionFieldAspect => 'Aspect';
+  String get toolMotionFieldAspect => 'Αスペκτ';
 
   @override
-  String get toolMotionFieldOrb => 'Orb';
+  String get toolMotionFieldOrb => 'Ορβ';
 
   @override
   String get toolMotionScreenRecorderHint =>
-      'To save a video, start your phone\'s screen recorder, then tap Play clean.';
+      'Για να αποθηκεύσετε βίντεο, ξεκινήστε το enregistreur οθόνης του τηλεφώνου σας, στη συνέχεια πατήστε Play clean.';
 
   @override
-  String get toolMotionBackToStart => 'Back to start';
+  String get toolMotionBackToStart => 'Επιστροφή στην αρχή';
 
   @override
   String get toolMotionTheCompilerReturnedNothing =>
-      'The compiler returned nothing.';
+      'Ο μεταγλωττιστής δεν επέστρεψε τίποτα.';
 
   @override
   String get toolMotionTheCompilerReturnedNoVideoSpec =>
-      'The compiler returned no video spec.';
+      'Ο μεταγλωττιστής δεν επέστρεψε προδιαγραφή βίντεο.';
 
   @override
-  String get toolMotionYourCaption => 'Your caption';
+  String get toolMotionYourCaption => 'Ο υπότιτλος σας';
 
   @override
   String get toolMotionMotionStudio => 'Motion Studio';
 
   @override
-  String get toolMotionMotionScript => 'Motion script';
+  String get toolMotionMotionScript => 'Μοτίβο κίνησης';
 
   @override
-  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enter compiles';
+  String get toolMotionCtrlEnterCompiles => 'Ctrl+Enter μεταγλωτίζει';
 
   @override
-  String get toolMotionCompile => 'Compile';
+  String get toolMotionCompile => 'Μεταγλωτίσεις';
 
   @override
-  String get toolMotionScriptCheatSheet => 'Script cheat-sheet';
+  String get toolMotionScriptCheatSheet => 'Τσέπε σεναρίου';
 
   @override
   String get toolMotionCompileTheScriptToPreviewIt =>
-      'Compile the script to preview it.';
+      'Μεταγλωτίστε το σενάριο για να το δείτε σε προεπισκόπηση.';
 
   @override
   String get toolMotionPreviewRecordingPlanetsAreButtonsThatAddTool =>
-      'Preview, recording. Planets are buttons that add tooltips.';
+      'Προεπισκόπηση, εγγραφή. Οι πλανήτες είναι κουμπιά που προσθέτουν tooltips.';
 
   @override
-  String get toolMotionVideoPreview => 'Video preview';
+  String get toolMotionVideoPreview => 'Προεπισκόπηση βίντεο';
 
   @override
-  String get toolMotionPause => 'Pause';
+  String get toolMotionPause => 'Παύση';
 
   @override
-  String get toolMotionPlay => 'Play';
+  String get toolMotionPlay => 'Αναπαραγωγή';
 
   @override
-  String get toolMotionLoopOn => 'Loop on';
+  String get toolMotionLoopOn => 'Βρόχος: ενεργοποιήθηκε';
 
   @override
-  String get toolMotionLoopOff => 'Loop off';
+  String get toolMotionLoopOff => 'Βρόχος: απενεργοποιήθηκε';
 
   @override
-  String get toolMotionStopRecording => 'Stop recording';
+  String get toolMotionStopRecording => 'Σταμάτημα εγγραφής';
 
   @override
-  String get toolMotionRecord => 'Record';
+  String get toolMotionRecord => 'Εγγραφή';
 
   @override
-  String get toolMotionCaptionAtNow => 'Caption at now';
+  String get toolMotionCaptionAtNow => 'Σημείωση τώρα';
 
   @override
   String get toolMotionTapPlanetsOnThePreviewToAddTooltipsAtTheCurr =>
-      'Tap planets on the preview to add tooltips at the current time.';
+      'Κάντε κλικ στα πλανήτες στην προεπισκόπηση για προσθήκη tooltip στην τρέχουσα ώρα.';
 
   @override
   String get toolMotionRecordPlaysFromTheStartEachPlanetYouTapAddsA =>
-      'Record plays from the start; each planet you tap adds a 3-second tooltip.';
+      'Η αναπαραγωγή ξεκινά από την αρχή; κάθε πλανήτης που πατάτε προσθέτει ένα tooltip 3 δευτερολέπτων.';
 
   @override
   String get toolMotionFactsRecordedTooltipsShow =>
-      'Facts recorded tooltips show';
+      'Εγγραφημένα στοιχεία: εμφάνιση tooltip';
 
   @override
-  String get toolMotionCustomTextOptional => 'Custom text (optional)';
+  String get toolMotionCustomTextOptional =>
+      'Προσαρμοσμένο κείμενο (προαιρετικό)';
 
   @override
   String get toolMotionUsedInsteadOfTheFactsAboveAndForCaptions =>
-      'Used instead of the facts above, and for captions';
+      'Χρησιμοποιείται αντί για τα στοιχεία παραπάνω, και για σημειώσεις';
 
   @override
-  String get toolMotionPlayClean => 'Play clean';
+  String get toolMotionPlayClean => 'Καθαρή αναπαραγωγή';
 
   @override
-  String get toolMotionExporting => 'Exporting…';
+  String get toolMotionExporting => 'Εξαγωγή…';
 
   @override
-  String get toolMotionExportVideo => 'Export video';
+  String get toolMotionExportVideo => 'Εξαγωγή βίντεο';
 
   @override
   String get toolMotionCleanPlaybackStartsIn3TapAnywhereToExit =>
-      'Clean playback starts in 3. Tap anywhere to exit.';
+      'Η καθαρή αναπαραγωγή ξεκινά σε 3. Κάντε κλικ όπουδήποτε για έξοδο.';
 
   @override
-  String get toolMotionCleanPlaybackTapToExit => 'Clean playback. Tap to exit.';
+  String get toolMotionCleanPlaybackTapToExit =>
+      'Καθαρή αναπαραγωγή. Κάντε κλικ για έξοδο.';
 
   @override
   String toolConsoleSyntaxValid(Object steps) {
-    return 'Syntax valid • Est. steps: $steps';
+    return 'Σύνταξη έγκυρη • Εικ. βήματα: $steps';
   }
 
   @override
@@ -12883,9 +13076,9 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count diagnostic(s)',
+      other: '$count διάγνωση(σεις)',
     );
-    return '$_temp0 • Est. steps: $steps';
+    return '$_temp0 • Εικ. βήματα: $steps';
   }
 
   @override
@@ -12894,73 +13087,73 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get toolConsoleDeveloperConsole => 'Developer Console';
+  String get toolConsoleDeveloperConsole => 'Κονσόλα προγραμματιστή';
 
   @override
   String get toolConsoleDeveloperOptionsRequired =>
-      'Developer Options Required';
+      'Απαιτούνται Επιλογές Προγραμματιστή';
 
   @override
   String get toolConsoleEnableDeveloperOptionsInThemesAccessibilityA =>
-      'Enable Developer Options in Themes & Accessibility -> Advanced to unlock Aphelion Intent Bus Debugging and PARABOLA PowerGlove Studio.';
+      'Ενεργοποιήστε Επιλογές Προγραμματιστή σε Θέματα & Προσβασιμότητα -> Προχωρημένα για να ξεκλειδώσετε το Aphelion Intent Bus Debugging και το PARABOLA PowerGlove Studio.';
 
   @override
   String get toolConsoleAphelionDeveloperConsole =>
-      'Aphelion Developer Console';
+      'Κονσόλα Προγραμματιστή Aphelion';
 
   @override
-  String get toolConsoleLanguageGuide => 'Language Guide';
+  String get toolConsoleLanguageGuide => 'Οδηγός Γλώσσας';
 
   @override
   String get toolConsoleIntentBusDebug => 'Intent Bus & Debug';
 
   @override
-  String get toolConsoleConnectedApheliond => 'Connected: apheliond';
+  String get toolConsoleConnectedApheliond => 'Σύνδεση: apheliond';
 
   @override
   String get toolConsoleInProcessFfi => 'In-Process FFI';
 
   @override
-  String get toolConsoleRefreshDiagnostics => 'Refresh Diagnostics';
+  String get toolConsoleRefreshDiagnostics => 'Ανανέωση Διάγνωσης';
 
   @override
   String get toolConsoleAphelionIntentExpressionOrJsonCommand =>
-      'Aphelion Intent Expression or JSON Command';
+      'Έκφραση Intent Aphelion ή Εντολή JSON';
 
   @override
-  String get toolConsoleExecuteIntent => 'Execute Intent';
+  String get toolConsoleExecuteIntent => 'Εκτέλεση Intent';
 
   @override
-  String get toolConsoleRuntimeMetrics => 'Runtime Metrics';
+  String get toolConsoleRuntimeMetrics => 'Μετρικά Χρόνου Εκτέλεσης';
 
   @override
-  String get toolConsoleClearRecorder => 'Clear Recorder';
+  String get toolConsoleClearRecorder => 'Καθαρισμός Εγγραφής';
 
   @override
-  String get toolConsoleLoadRecipeExample => 'Load Recipe Example';
+  String get toolConsoleLoadRecipeExample => 'Φόρτωση Παραδείγματος Συνταγής';
 
   @override
   String get toolConsoleQuickSyntaxTokensMobileFriendly =>
-      'Quick Syntax Tokens (Mobile-Friendly)';
+      'Γρήγορα Τόκengen Σύνταξης (Φιλικό για Κινητά)';
 
   @override
-  String get toolConsoleTargetCasePcalcJson => 'Target Case (.pcalc.json)';
+  String get toolConsoleTargetCasePcalcJson => 'Αποστολή (.pcalc.json)';
 
   @override
   String get toolConsoleCreateNewCaseAutomatically =>
-      'Create New Case Automatically';
+      'Δημιουργία Νέας Υπόθεσης Αυτόματα';
 
   @override
-  String get toolConsoleTitleOpt => 'Title (opt)';
+  String get toolConsoleTitleOpt => 'Τίτλος (προαιρετικό)';
 
   @override
-  String get toolConsoleDryRunPreview => 'Dry Run Preview';
+  String get toolConsoleDryRunPreview => 'Προεπισκόπηση Dry Run';
 
   @override
-  String get toolConsoleCalculating => 'Calculating...';
+  String get toolConsoleCalculating => 'Υπολογισμός...';
 
   @override
-  String get toolConsoleRunOpenInCase => 'Run & Open in Case';
+  String get toolConsoleRunOpenInCase => 'Εκτέλεση & Άνοιγμα στην Υπόθεση';
 
   @override
   String chartKarakaSentence(
@@ -12969,16 +13162,16 @@ class AppLocalizationsEl extends AppLocalizations {
     String code,
     String meaning,
   ) {
-    return '$body is the $karaka ($code): $meaning';
+    return '$body είναι ο $karaka ($code): $meaning';
   }
 
   @override
   String get setBkLanBlurb =>
-      'Pair any number of devices with PARABOLA installed — phones, tablets, desktops and servers — over local WebSocket for remote chart open and two-way Vault sync. Coming next: live collaboration and integrated content creation across paired devices.';
+      'Συνδέστε όσες συσκευές θέλετε με το PARABOLA — τηλέφωνα, tablet, υπολογιστές και servers — μέσω τοπικού WebSocket για απομακρυσμένη άνοιγμα χάρτη και δύοκατεύθυνση συγχρονισμό Vault. Επόμενο: ζωντανή συνεργασία και ενσωματωμένη δημιουργία περιεχομένου μεταξύ συνδεδεμένων συσκευών.';
 
   @override
   String setApCustomDerived(String name) {
-    return 'Custom theme derived from $name';
+    return 'Προσαρμοσμένο θέμα από $name';
   }
 
   @override
@@ -12988,27 +13181,27 @@ class AppLocalizationsEl extends AppLocalizations {
     String degree,
     String sign,
   ) {
-    return '$body stations $direction at $degree° $sign';
+    return '$body σταματά $direction στο $degree° $sign';
   }
 
   @override
   String astroEventIngress(String body, String sign) {
-    return '$body enters $sign';
+    return '$body μπαίνει στο $sign';
   }
 
   @override
   String astroEventIngressRx(String body, String sign) {
-    return '$body enters $sign (retrograde)';
+    return '$body μπαίνει στο $sign (αναδρομή)';
   }
 
   @override
   String astroEventNewMoon(String sign) {
-    return 'New Moon in $sign';
+    return 'Νεή σε $sign';
   }
 
   @override
   String astroEventFullMoon(String sign) {
-    return 'Full Moon in $sign';
+    return 'Πλησ σε $sign';
   }
 
   @override
@@ -13021,175 +13214,181 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get adsHidePlacement => 'Hide this placement';
+  String get adsHidePlacement => 'Απόκρυψη αυτής της τοποθέτησης';
 
   @override
-  String get adsHideForNow => 'Hide for now';
+  String get adsHideForNow => 'Απόκρυψη για τώρα';
 
   @override
-  String get adsTurnOffPlacements => 'Turn off sponsor placements';
+  String get adsTurnOffPlacements => 'Απενεργοποίηση τοποθετήσεων χορηγού';
 
   @override
   String get adsPlacementsTurnedOff =>
-      'Sponsor placements are off. You can turn them back on in Support PARABOLA.';
+      'Οι τοποθετήσεις χορηγού είναι απενεργοποιημένες. Μπορείτε να τις ενεργοποιήσετε ξανά στην Υποστήριξη PARABOLA.';
 
   @override
-  String get adsShowPlacementsTitle => 'Show sponsor placements';
+  String get adsShowPlacementsTitle => 'Εμφάνιση τοποθετήσεων χορηγού';
 
   @override
   String get adsShowPlacementsSubtitle =>
-      'Off unless you turn it on. When off, no ad network is contacted.';
+      'Απενεργοποιημένο εκτός αν το ενεργοποιήσετε. Όταν είναι απενεργοποιημένο, κανένα δίκτυο διαφημίσεων δεν επικοινωνείται.';
 
   @override
-  String get photoAdd => 'Add photo';
+  String get photoAdd => 'Προσθήκη φωτογραφίας';
 
   @override
-  String get photoChange => 'Change photo';
+  String get photoChange => 'Αλλαγή φωτογραφίας';
 
   @override
-  String get photoEditDescription => 'Edit description';
+  String get photoEditDescription => 'Επεξεργασία περιγραφής';
 
   @override
-  String get photoRemove => 'Remove photo';
+  String get photoRemove => 'Αφαίρεση φωτογραφίας';
 
   @override
   String photoOf(String label) {
-    return 'Photo of $label';
+    return 'Φωτογραφία του $label';
   }
 
   @override
-  String get photoLocked => 'Photo locked';
+  String get photoLocked => 'Κλειδωμένη φωτογραφία';
 
   @override
   String photoOptionsFor(String label) {
-    return 'Photo options for $label';
+    return 'Επιλογές φωτογραφίας για $label';
   }
 
   @override
-  String get photoDescribeTitle => 'Describe this photo';
+  String get photoDescribeTitle => 'Περιγραφή αυτής της φωτογραφίας';
 
   @override
-  String get photoDescribeLabel => 'Description for screen readers';
+  String get photoDescribeLabel => 'Περιγραφή για οθόνες ανάγνωσης';
 
   @override
   String get photoDescribeHint =>
-      'What would someone see? For example: Ada smiling on a beach at sunset.';
+      'Τι θα δει κάποιος; Για παράδειγμα: Η Άδα χαμογελά σε μια παραλία κατά τη δύση.';
 
   @override
   String photoAddedFor(String label) {
-    return 'Photo added for $label';
+    return 'Η φωτογραφία προστέθηκε για $label';
   }
 
   @override
-  String get photoDescriptionUpdated => 'Photo description updated';
+  String get photoDescriptionUpdated =>
+      'Η περιγραφή της φωτογραφίας ενημερώθηκε';
 
   @override
-  String get photoRemoved => 'Photo removed';
+  String get photoRemoved => 'Η φωτογραφία αφαιρέθηκε';
 
   @override
   String photoFailed(String error) {
-    return 'Couldn\'t update the photo: $error';
+    return 'Δεν ήταν δυνατή η ενημέρωση της φωτογραφίας: $error';
   }
 
   @override
   String get numerologyUnlockBlurb =>
-      'An optional lens adds Pythagorean and Indian number meanings: a Life Path, a birthday number and, if you type a name, a name number, on a small card in the chart view, plus articles on each number. Numerology is a symbolic practice, not a predictive one, and you will be asked to read a short note before it turns on.';
+      'Ένα προαιρετικό φακό προσθέτει Πυθαγοριακές και Ινδικές αριθμητικές έννοιες: έναν Ζωικό Δρόμο, έναν αριθμό γενεθλίων και, αν πληκτρολογήσετε ένα όνομα, έναν αριθμό ονόματος, σε μια μικρή κάρτα στην προβολή χάρτη, además άρθρα για κάθε αριθμό. Η Αριθμολογία είναι μια συμβολική πρακτική, όχι προβλεπτική, και θα σας ζητηθεί να διαβάσετε μια σύντομη σημείωση πριν ενεργοποιηθεί.';
 
   @override
-  String get numerologyUnlockTurnOn => 'Turn on the Numerology lens';
+  String get numerologyUnlockTurnOn => 'Ενεργοποίηση του φακού Αριθμολογίας';
 
   @override
-  String get numerologyUnlockTurnOff => 'Turn off the Numerology lens';
+  String get numerologyUnlockTurnOff => 'Απενεργοποίηση του φακού Αριθμολογίας';
 
   @override
-  String get numerologyUnlockOnMessage => 'The Numerology lens is on.';
+  String get numerologyUnlockOnMessage =>
+      'Ο φακός Αριθμολογίας είναι ενεργοποιημένος.';
 
   @override
-  String get numerologyUnlockOffMessage => 'The Numerology lens is off.';
+  String get numerologyUnlockOffMessage =>
+      'Ο φακός Αριθμολογίας είναι απενεργοποιημένος.';
 
   @override
-  String get numerologyDisclaimerTitle => 'Before you turn on numerology';
+  String get numerologyDisclaimerTitle => 'Πριν ενεργοποιήσετε την αριθμολογία';
 
   @override
   String get numerologyDisclaimerBody =>
-      'Numbers are everywhere: dates, times, prices, number plates. If you look for patterns among them you will always find some. That is how attention works, not a sign that the numbers mean something.\n\nNumerology is a symbolic, cultural practice with a long history. It is not a science and it cannot predict anything.\n\nPlease don\'t make decisions about your health, money, relationships or safety from numbers alone.\n\nIf numbers start to feel like they are sending you messages, or you notice you keep checking them and find it hard to stop, step away from them for a while and talk to someone you trust or to a professional.';
+      'Οι αριθμοί είναι παντού: ημερομηνίες, ώρες, τιμές, πινακίδες οχημάτων. Αν ψάξετε για μοτίβα μεταξύ τους, θα βρείτε πάντα κάποια. Αυτό είναι η λειτουργία της προσοχής, όχι ένα σημάδι ότι οι αριθμοί σημαίνουν κάτι.\n\nΗ Αριθμολογία είναι μια συμβολική, πολιτιστική πρακτική με μεγάλη ιστορία. Δεν είναι επιστήμη και δεν μπορεί να προβλέψει τίποτα.\n\nΠαρακαλώ μην λαμβάνετε αποφάσεις για την υγεία, τα χρήματα, τις σχέσεις ή την ασφαλειά σας μόνο από αριθμούς.\n\nΑν οι αριθμοί αρχίσουν να σας φαίνονται ότι σας στέλνουν μηνύματα, ή αν παρατηρήσετε ότι Continua να τους ελέγχετε και σας είναι δύσκολο να σταματήσετε, απομακρυnete από τους για λίγο και μιλήστε με κάποιον που εμπιστεύεστε ή με έναν επαγγελματία.';
 
   @override
-  String get numerologyDisclaimerAccept => 'I understand';
+  String get numerologyDisclaimerAccept => 'Καταλαβαίνω';
 
   @override
-  String get numerologyDisclaimerCancel => 'Cancel';
+  String get numerologyDisclaimerCancel => 'Ακύρωση';
 
   @override
-  String get numerologyDisclaimerClose => 'Close';
+  String get numerologyDisclaimerClose => 'Κλείσιμο';
 
   @override
   String get numerologyReminder =>
-      'Symbolic, not predictive. Don\'t decide anything from numbers alone.';
+      'Συμβολική, όχι προβλεπτική. Μην λαμβάνετε αποφάσεις μόνο από αριθμούς.';
 
   @override
-  String get numerologyReminderOpen => 'Read the full note';
+  String get numerologyReminderOpen => 'Διαβάστε την πλήρη σημείωση';
 
   @override
-  String get numerologyCardTitle => 'Numerology';
+  String get numerologyCardTitle => 'Νυμερολογία';
 
   @override
-  String get numerologyCardBadge => 'ADJACENT SYSTEM';
+  String get numerologyCardBadge => 'ΣΥΝΕΧΟΜΕΝΟ ΣΥΣΤΗΜΑ';
 
   @override
-  String get numerologyTraditionWestern => 'Western';
+  String get numerologyTraditionWestern => 'Δυτική';
 
   @override
-  String get numerologyTraditionHindu => 'Hindu';
+  String get numerologyTraditionHindu => 'Ινδική';
 
   @override
-  String get numerologyTraditionSemantic => 'Numerology tradition';
+  String get numerologyTraditionSemantic => 'Παράδοση νυμερολογίας';
 
   @override
-  String get numerologyNameLabel => 'Name (optional)';
+  String get numerologyNameLabel => 'Όνομα (προαιρετικό)';
 
   @override
-  String get numerologyNameHint => 'Type a name to add a name number';
+  String get numerologyNameHint =>
+      'Γράψτε ένα όνομα για να προσθέσετε αριθμό ονόματος';
 
   @override
-  String get numerologyCompute => 'Compute';
+  String get numerologyCompute => 'Υπολογισμός';
 
   @override
-  String get numerologyRecompute => 'Recompute';
+  String get numerologyRecompute => 'Επανυπολογισμός';
 
   @override
-  String get numerologySave => 'Save to chart';
+  String get numerologySave => 'Αποθήκευση στο χάρτη';
 
   @override
-  String get numerologyRemove => 'Remove from chart';
+  String get numerologyRemove => 'Αφαίρεση από τον χάρτη';
 
   @override
-  String get numerologySavedMessage => 'Numerology saved with this chart.';
+  String get numerologySavedMessage =>
+      'Η νυμερολογία αποθηκεύτηκε με αυτόν τον χάρτη.';
 
   @override
-  String get numerologyRemovedMessage => 'Numerology removed from this chart.';
+  String get numerologyRemovedMessage =>
+      'Η νυμερολογία αφαιρέθηκε από αυτόν τον χάρτη.';
 
   @override
-  String get numerologyStoredNote => 'Saved with this chart.';
+  String get numerologyStoredNote => 'Αποθηκεύτηκε με αυτόν τον χάρτη.';
 
   @override
   String get numerologyAdHocNote =>
-      'This chart is not in a case, so the numbers can\'t be saved with it.';
+      'Αυτός ο χάρτης δεν ανήκει σε υπόθεση, οπότε οι αριθμοί δεν μπορούν να αποθηκευτούν μαζί του.';
 
   @override
-  String get numerologyLifePath => 'Life Path';
+  String get numerologyLifePath => 'Διαδρομή Ζωής';
 
   @override
-  String get numerologyBirthday => 'Birthday number';
+  String get numerologyBirthday => 'Αριθμός γενεθλίων';
 
   @override
-  String get numerologyNameNumber => 'Name number';
+  String get numerologyNameNumber => 'Αριθμός ονόματος';
 
   @override
-  String get numerologyMulank => 'Mulank (birth-day number)';
+  String get numerologyMulank => 'Mulank (αριθμός ημέρας γενναίων)';
 
   @override
-  String get numerologyBhagyank => 'Bhagyank (destiny number)';
+  String get numerologyBhagyank => 'Bhagyank (αριθμός προορισμού)';
 
   @override
   String numerologyRowSemantic(String label, int number, String meaning) {
@@ -13203,118 +13402,120 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get numerologyNeedsExactDate =>
-      'Numerology needs a full birth date. This chart records only part of it, so no numbers are shown rather than a guess.';
+      'Η νυμερολογία χρειάζεται πλήρη ημερομηνία γέννησης. Αυτός ο χάρτης καταγράφει μόνο μέρος της, οπότε δεν εμφανίζονται αριθμοί αντί για μια εικασία.';
 
   @override
   String get numerologyNameNoLetters =>
-      'That name has no letters from A to Z to count, so there is no name number for it.';
+      'Αυτό το όνομα δεν έχει γράμματα από το Α έως το Ζ για να μετρηθούν, οπότε δεν υπάρχει αριθμός ονόματος για αυτό.';
 
   @override
   String numerologyFailed(String reason) {
-    return 'Couldn\'t compute: $reason';
+    return 'Αδύνατος ο υπολογισμός: $reason';
   }
 
   @override
-  String get photoShareIncludeInFile => 'Include photos in the file';
+  String get photoShareIncludeInFile => 'Συμπεριλάβετε φωτογραφίες στο αρχείο';
 
   @override
   String get photoShareIncludeHint =>
-      'Photos travel in the shared file, AirDrop and Quick Share, not in the QR code.';
+      'Οι φωτογραφίες μεταφέρονται στο κοινόχρηστο αρχείο, το AirDrop και το Quick Share, όχι στον κωδικό QR.';
 
   @override
-  String get adsOptInTitle => 'Show sponsor placements?';
+  String get adsOptInTitle => 'Εμφάνιση τοποθεσιών χορηγού;';
 
   @override
   String get adsOptInBody =>
-      'This copy of PARABOLA can show small sponsor placements. They stay off unless you turn them on, and you can change this at any time in Support PARABOLA. Every feature works the same either way.';
+      'Αυτή η αντίγραφο του PARABOLA μπορεί να εμφανίσει μικρές τοποθεσίες χορηγού. Μείνουν απενεργοποιημένες εκτός αν τις ενεργοποιήσετε, και μπορείτε να το αλλάξετε οπότε θελήσετε στην Υποστήριξη PARABOLA. Όλα τα χαρακτηριστικά λειτουργούν ομοίως και στις δύο περιπτώσεις.';
 
   @override
   String get adsOptInMobileData =>
-      'If you say yes, ads come from Google AdMob. Google\'s consent form asks for your choice first where the law requires it, and AdMob may collect device identifiers and ad interactions. Nothing from your charts or vault is ever shared.';
+      'Αν πείτε ναι, οι διαφημίσεις έρχονται από το Google AdMob. Το φόρμομο συγκατάθεσης του Google ρωτά για την επιλογή σας πρώτα όπου το απαιτεί ο νόμος, και το AdMob μπορεί να συλλέξει αναγνωριστικά συσκευών και αλληλεπιδράσεις με διαφημίσεις. Τίποτα από τα χάρτη ή το ταμείο σας δεν μοιράζεται ποτέ.';
 
   @override
   String get adsOptInDesktopData =>
-      'If you say yes, ads come from Flutter Ads (Voyant Networks), which receives a random ID made only for this app, your platform, your device type and the app\'s name. No cross-app tracking, and nothing from your charts or vault is ever shared.';
+      'Αν πείτε ναι, οι διαφημίσεις έρχονται από το Flutter Ads (Voyant Networks), το οποίο λαμβάνει ένα τυχαίο αναγνωριστικό που φτιάχνεται μόνο για αυτή την εφαρμογή, την πλατφόρμα σας, τον τύπο συσκευής και το όνομα της εφαρμογής. Κανένα παρακολούθηση μεταξύ εφαρμογών, και τίποτα από τα χάρτη ή το ταμείο σας δεν μοιράζεται ποτέ.';
 
   @override
   String get adsOptInHouseData =>
-      'On this platform the only placement is a card from the Department, which loads nothing from the internet.';
+      'Σε αυτή την πλατφόρμα η μοναδική τοποθεσία είναι μια κάρτα από το Τμήμα, που δεν φορτώνει τίποτα από το διαδίκτυο.';
 
   @override
   String get adsOptInNoData =>
-      'If you say no, no ad code runs and nothing is sent to any ad network.';
+      'Αν πείτε όχι, κανένας κώδικα διαφημίσεων δεν τρέχει και τίποτα δεν αποστέλλεται σε κανένα δίκτυο διαφημίσεων.';
 
   @override
-  String get adsOptInDecline => 'Keep off';
+  String get adsOptInDecline => 'Μείνουν απενεργοποιημένες';
 
   @override
-  String get adsOptInAccept => 'Turn on';
+  String get adsOptInAccept => 'Ενεργοποίηση';
 
   @override
   String get adsOptInAccepted =>
-      'Sponsor placements are on. You can turn them off at any time in Support PARABOLA.';
+      'Οι τοποθεσίες χορηγού είναι ενεργοποιημένες. Μπορείτε να τις απενεργοποιήσετε οπότε θελήσετε στην Υποστήριξη PARABOLA.';
 
   @override
-  String get adsWhyAdsTitle => 'Why ads?';
+  String get adsWhyAdsTitle => 'Γιατί διαφημίσεις;';
 
   @override
-  String get adsWhyAdsSubtitle => 'Opens deptoftheunseen.science';
+  String get adsWhyAdsSubtitle => 'Άνοιγμα deptoftheunseen.science';
 
   @override
-  String get calAddToCalendar => 'Add to calendar';
+  String get calAddToCalendar => 'Προσθήκη στο ημερολόγιο';
 
   @override
-  String get calTransitsMenu => 'Transits to calendar';
+  String get calTransitsMenu => 'Διαβάσεις στο ημερολόγιο';
 
   @override
   String calTransitsTitle(String name) {
-    return 'Transits to $name';
+    return 'Διαβάσεις στο $name';
   }
 
   @override
   String get calTransitsSubtitle =>
-      'Every exact transit from the Sun to Pluto to this chart over twelve months. Choose one to add it to your calendar.';
+      'Κάθε ακριβής διάβαση από τον Ήλιο έως τον Πλούτωνο σε αυτό το χάρτη για δώδεκα μήνες. Επιλέξτε μία για να την προσθέσετε στο ημερολόγιό σας.';
 
   @override
   String calFrom(String date) {
-    return 'From $date';
+    return 'Από $date';
   }
 
   @override
-  String get calNoTransits => 'No exact transits in these twelve months.';
+  String get calNoTransits =>
+      'Δεν υπάρχουν ακριβείς διαβάσεις σε αυτά τα δώδεκα μήνες.';
 
   @override
   String calLoadFailed(String reason) {
-    return 'Couldn\'t find transits: $reason';
+    return 'Αδυναμία εύρεσης διαβάσεων: $reason';
   }
 
   @override
   String calTransitLine(String mover, String aspect, String natal) {
-    return '$mover $aspect natal $natal';
+    return '$mover $aspect γενεθλιακό $natal';
   }
 
   @override
   String calTransitDescription(String transit, String name) {
-    return '$transit for $name, exact at this time.';
+    return '$transit για $name, ακριβές σε αυτήν την ώρα.';
   }
 
   @override
-  String get calOpened => 'Opened in your calendar. Save it there to keep it.';
+  String get calOpened =>
+      'Ανοίξτηκε στο ημερολόγιό σας. Αποθηκεύστε το εκεί για να το κρατήσετε.';
 
   @override
-  String get calNotOpened => 'Couldn\'t open a calendar app.';
+  String get calNotOpened => 'Αδυναμία άνοιγμα εφαρμογής ημερολογίου.';
 
   @override
-  String get calElectionPick => 'Choose a window to add';
+  String get calElectionPick => 'Επιλέξτε ένα παράθυρο για προσθήκη';
 
   @override
   String calElectionScore(String score, String grade) {
-    return 'Score $score · grade $grade';
+    return 'Βαθμολογία $score · βαθμός $grade';
   }
 
   @override
   String calElectionEventTitle(String category) {
-    return 'Election: $category';
+    return 'Εκλογή: $category';
   }
 
   @override
@@ -13324,20 +13525,20 @@ class AppLocalizationsEl extends AppLocalizations {
     String moon,
     String phase,
   ) {
-    return 'Day ruler $day · hour ruler $hour · Moon in $moon, $phase';
+    return 'Κυρίαρχος ημέρας $day · κυρίαρχος ώρας $hour · Σελήνη σε $moon, $phase';
   }
 
   @override
-  String get sourcesReadButton => 'Read traditional sources';
+  String get sourcesReadButton => 'Διαβάστε παραδοσιακές πηγές';
 
   @override
   String sourcesButtonSemantics(String topic, int passages, int books) {
-    return 'Read traditional sources about $topic: $passages passages in $books bundled books';
+    return 'Διαβάστε παραδοσιακές πηγές για $topic: $passages αποσπάσματα σε $books συνημμένα βιβλία';
   }
 
   @override
   String sourcesPickerTitle(String topic) {
-    return 'Read about $topic in';
+    return 'Διαβάστε για $topic σε';
   }
 
   @override
@@ -13345,8 +13546,8 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count passages',
-      one: '1 passage',
+      other: '$count αποσπάσματα',
+      one: '1 απόσπασμα',
     );
     return '$_temp0';
   }
@@ -13358,12 +13559,12 @@ class AppLocalizationsEl extends AppLocalizations {
     int count,
     String topic,
   ) {
-    return '$title, $author: $count passages about $topic';
+    return '$title, $author: $count αποσπάσματα για $topic';
   }
 
   @override
   String sourcesPassageOf(int index, int total, String topic) {
-    return 'Passage $index of $total about $topic';
+    return 'Απόσπασμα $index από $total για $topic';
   }
 
   @override
@@ -13374,710 +13575,717 @@ class AppLocalizationsEl extends AppLocalizations {
     String book,
     String location,
   ) {
-    return 'Passage $index of $total about $topic, $book, $location';
+    return 'Απόσπασμα $index από $total για $topic, $book, $location';
   }
 
   @override
-  String get sourcesPrevPassage => 'Previous passage';
+  String get sourcesPrevPassage => 'Προηγούμενο απόσπασμα';
 
   @override
-  String get sourcesNextPassage => 'Next passage';
+  String get sourcesNextPassage => 'Επόμενο απόσπασμα';
 
   @override
   String sourcesMoreInBook(String topic) {
-    return 'More about $topic in this book';
+    return 'Περισσότερα για $topic σε αυτό το βιβλίο';
   }
 
   @override
   String get sourcesRankedNote =>
-      'Ranked by how much each passage says about the topic; chapter headings that name it count most.';
+      'Ταξινόμηση με βάση το πόσο λέει κάθε απόσπασμα για το θέμα; οι κεφαλαιακές επικεφαλίδες που το ονομάζουν μετρούν περισσότερο.';
 
   @override
   String sourcesOpenFailed(String title) {
-    return 'Couldn\'t open $title';
+    return 'Αδυναμία άνοιγμα $title';
   }
 
   @override
-  String get shellSetConnectionsHeader => 'CONNECTIONS & SHARING';
+  String get shellSetConnectionsHeader => 'ΣΥΝΔΕΣΕΙΣ & ΚΟΙΝΟΠΟΙΗΣΗ';
 
   @override
-  String get connSheetTitle => 'Connections & Sharing';
+  String get connSheetTitle => 'Συνδέσεις & Κοινόποίηση';
 
   @override
-  String get connToolsSub => 'Share, cast and pair devices in one place';
+  String get connToolsSub =>
+      'Κοινή χρήση, αποστολή και ζεύγιση συσκευών σε ένα μέρος';
 
   @override
-  String get connShareTitle => 'Share';
+  String get connShareTitle => 'Κοινή χρήση';
 
   @override
   String get connShareSub =>
-      'Share your profile from Home, or the chart or case you have open';
+      'Κοινοποιήστε το προφίλ σας από την Αρχική, ή το χάρτη ή το κείμενο που έχετε ανοιχτό';
 
   @override
-  String get connCastSub => 'Send the chart to a TV or wide display';
+  String get connCastSub => 'Αποστολή του χάρτη σε τηλεόραση ή ευρύ οθόνη';
 
   @override
-  String get shellSetAutoReconnect => 'Reconnect Paired Devices Automatically';
+  String get shellSetAutoReconnect =>
+      'Αυτόματη επανασύνδεση ζευγωμένων συσκευών';
 
   @override
   String get shellSetAutoReconnectSub =>
-      'Retry a silent authenticated connection when a paired device comes back online; no new pairing code';
+      'Επαναλήψη σιωπηρής ελεγχόμενης σύνδεσης όταν μια ζευγωμένη συσκευή επιστρέψει σε σύνδεση; χωρίς νέο κωδικό ζεύγισης';
 
   @override
-  String get connManagePeers => 'Manage Paired Devices';
+  String get connManagePeers => 'Διαχείριση ζευγωμένων συσκευών';
 
   @override
   String get connManagePeersSub =>
-      'See paired devices, permissions and sync addresses';
+      'Δείτε ζευγωμένες συσκευές, άδειες και διευθύνσεις συγχρονισμού';
 
   @override
-  String get connOpenSettings => 'Connection Settings';
+  String get connOpenSettings => 'Ρυθμίσεις σύνδεσης';
 
   @override
   String get connOpenSettingsSub =>
-      'Choose which share, cast and pairing controls appear';
+      'Επιλέξτε ποιες επιλογές κοινής χρήσης, αποστολής και ζεύγισης εμφανίζονται';
 
   @override
   String get connAllHidden =>
-      'Share, cast and LAN sync are all hidden. Turn one back on in Settings.';
+      'Η κοινή χρήση, η αποστολή και η συγχρονισμός LAN είναι κρυφοί. Ενεργοποιήστε έναν από τους δύο στις Ρυθμίσεις.';
 
   @override
   String connPeersPaired(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count paired devices',
-      one: '1 paired device',
-      zero: 'No paired devices',
+      other: '$count ζευγωμένες συσκευές',
+      one: '1 ζευγωμένη συσκευή',
+      zero: 'Καμία ζευγωμένη συσκευή',
     );
     return '$_temp0';
   }
 
   @override
-  String get printAction => 'Print';
+  String get printAction => 'Εκτύπωση';
 
   @override
-  String get printTitle => 'Print preview';
+  String get printTitle => 'Προεπισκόπηση εκτύπωσης';
 
   @override
   String get printNothingHere =>
-      'There is nothing to print on this screen yet.';
+      'Δεν υπάρχει τίποτα να εκτυπωθεί σε αυτήν την οθόνη ακόμα.';
 
   @override
-  String get printPreparing => 'Preparing pages…';
+  String get printPreparing => 'Προετοιμασία σελίδων…';
 
   @override
   String printFailed(String error) {
-    return 'Could not prepare the document: $error';
+    return 'Αδυναμία προετοιμασίας του εγγράφου: $error';
   }
 
   @override
   String printFooter(String date, int page, int pages) {
-    return 'PARABOLA · $date · Page $page of $pages';
+    return 'PARABOLA · $date · Σελίδα $page από $pages';
   }
 
   @override
   String printPageOf(int page, int pages) {
-    return 'Page $page of $pages';
+    return 'Σελίδα $page από $pages';
   }
 
   @override
   String printPreparingPages(int done, int total) {
-    return 'Preparing page $done of $total';
+    return 'Προετοιμασία σελίδας $done από $total';
   }
 
   @override
   String get printOpenedInViewer =>
-      'Opened in your PDF viewer. Print from there.';
+      'Άνοιξε στον προβολέα PDF σας. Εκτύπωση από εκεί.';
 
   @override
   String get printUnavailable =>
-      'This device has no way to print. Save the PDF instead.';
+      'Αυτή η συσκευή δεν υποστηρίζει εκτύπωση. Αποθήκευση ως PDF.';
 
   @override
   String printSaved(String path) {
-    return 'Saved to $path';
+    return 'Αποθηκεύτηκε στο $path';
   }
 
   @override
-  String get printSavePdf => 'Save as PDF';
+  String get printSavePdf => 'Αποθήκευση ως PDF';
 
   @override
-  String get printPaper => 'Paper';
+  String get printPaper => 'Χαρτί';
 
   @override
-  String get printPortrait => 'Portrait';
+  String get printPortrait => 'Κατακόρυφη';
 
   @override
-  String get printLandscape => 'Landscape';
+  String get printLandscape => 'Οριζόντια';
 
   @override
-  String get printBlackAndWhite => 'Black and white';
+  String get printBlackAndWhite => 'Λευκό και μαύρο';
 
   @override
-  String get printInclude => 'Include';
+  String get printInclude => 'Περιλαμβάνει';
 
   @override
-  String get printNothingIncluded => 'Choose at least one part to print.';
+  String get printNothingIncluded =>
+      'Επιλέξτε τουλάχιστον ένα μέρος για εκτύπωση.';
 
   @override
-  String get printScreenPicture => 'Picture of the screen';
+  String get printScreenPicture => 'Φωτογραφία οθόνης';
 
   @override
-  String get printSecChart => 'Chart';
+  String get printSecChart => 'Χάρτης';
 
   @override
-  String get printSecBirth => 'Birth data';
+  String get printSecBirth => 'Στοιχεία γέννησης';
 
   @override
-  String get printSecPositions => 'Positions';
+  String get printSecPositions => 'Θέσεις';
 
   @override
-  String get printSecMap => 'Map';
+  String get printSecMap => 'Χάρτης';
 
   @override
-  String get printSecFamily => 'Family tree';
+  String get printSecFamily => 'Γενεαλογικό δέντρο';
 
   @override
-  String get printSecPeople => 'People';
+  String get printSecPeople => 'Άτομα';
 
   @override
-  String get printMajorPeriods => 'Major periods';
+  String get printMajorPeriods => 'Κύριες περιόδους';
 
   @override
-  String get printSubPeriods => 'Sub-periods';
+  String get printSubPeriods => 'Υπεριοδικές περιόδους';
 
   @override
-  String get printResults => 'Results';
+  String get printResults => 'Αποτελέσματα';
 
   @override
-  String get printScript => 'Script';
+  String get printScript => 'Σενάριο';
 
   @override
-  String get printCalculation => 'Calculation';
+  String get printCalculation => 'Υπολογισμός';
 
   @override
-  String get printRun => 'Calculated';
+  String get printRun => 'Υπολογίστηκε';
 
   @override
-  String get printHits => 'Hits';
+  String get printHits => 'Συμβατότητες';
 
   @override
-  String get printDate => 'Date';
+  String get printDate => 'Ημερομηνία';
 
   @override
-  String get printTime => 'Time';
+  String get printTime => 'Ώρα';
 
   @override
-  String get printPlace => 'Place';
+  String get printPlace => 'Τόπος';
 
   @override
-  String get printCoordinates => 'Coordinates';
+  String get printCoordinates => 'Συντεταγμένες';
 
   @override
-  String get printUniversalTime => 'Universal time';
+  String get printUniversalTime => 'Χρονική μονάδα';
 
   @override
-  String get printHouseSystem => 'House system';
+  String get printHouseSystem => 'Σύστημα σπιτιών';
 
   @override
-  String get printSystem => 'System';
+  String get printSystem => 'Σύστημα';
 
   @override
-  String get printZodiac => 'Zodiac';
+  String get printZodiac => 'Ζωδιακός';
 
   @override
-  String get printAyanamsa => 'Ayanamsa';
+  String get printAyanamsa => 'Αγιαμάνσα';
 
   @override
-  String get printNakshatra => 'Nakshatra';
+  String get printNakshatra => 'Νακシャτρα';
 
   @override
-  String get printNakshatraLord => 'Nakshatra lord';
+  String get printNakshatraLord => 'Κύριος Νακシャτρα';
 
   @override
-  String get printBirthBalance => 'Balance at birth';
+  String get printBirthBalance => 'Ισορροπία κατά τη γέννηση';
 
   @override
-  String get printNow => 'now';
+  String get printNow => 'τώρα';
 
   @override
-  String get printColPosition => 'Position';
+  String get printColPosition => 'Θέση';
 
   @override
-  String get printColMotion => 'Motion';
+  String get printColMotion => 'Κίνηση';
 
   @override
-  String get printColDeclination => 'Declination';
+  String get printColDeclination => 'Δεκλίνηση';
 
   @override
-  String get printColCusp => 'Cusp';
+  String get printColCusp => 'Κούσπι';
 
   @override
-  String get printColFormula => 'Formula';
+  String get printColFormula => 'Τύπος';
 
   @override
-  String get printColLevel => 'Level';
+  String get printColLevel => 'Επίπεδο';
 
   @override
-  String get printColNotes => 'Notes';
+  String get printColNotes => 'Σημειώσεις';
 
   @override
-  String get printColPeriod => 'Period';
+  String get printColPeriod => 'Περίοδος';
 
   @override
-  String get printColYears => 'Years';
+  String get printColYears => 'Χρόνια';
 
   @override
-  String get printColAngle => 'Angle';
+  String get printColAngle => 'Γωνία';
 
   @override
-  String get printColCountry => 'Country';
+  String get printColCountry => 'Χώρα';
 
   @override
-  String get printColDistance => 'Distance';
+  String get printColDistance => 'Απόσταση';
 
   @override
-  String get printColLatitude => 'Latitude';
+  String get printColLatitude => 'Γεωγραφικό πλάτος';
 
   @override
-  String get printColNear => 'Near';
+  String get printColNear => 'Κοντά';
 
   @override
-  String get printColDetails => 'Details';
+  String get printColDetails => 'Λεπτομέρειες';
 
   @override
   String printDegPerDay(String speed) {
-    return '$speed°/day';
+    return '$speed°/ημέρα';
   }
 
   @override
   String printKm(String km) {
-    return '$km km';
+    return '$km χλμ';
   }
 
   @override
-  String get printOutOfBounds => 'out of bounds';
+  String get printOutOfBounds => 'εκτός ορίων';
 
   @override
-  String get printZrPeak => 'peak';
+  String get printZrPeak => 'ακμή';
 
   @override
-  String get printZrPrePeak => 'before the peak';
+  String get printZrPrePeak => 'πριν από την ακμή';
 
   @override
-  String get printZrPostPeak => 'after the peak';
+  String get printZrPostPeak => 'μετά την ακμή';
 
   @override
-  String get printZrForeshadowing => 'foreshadowing';
+  String get printZrForeshadowing => 'προσώπιση';
 
   @override
-  String get printZrLoosing => 'loosing of the bond';
+  String get printZrLoosing => 'λύση του δεσμού';
 
   @override
-  String get printWheelLabel => 'Chart wheel';
+  String get printWheelLabel => 'Τροχός χάρτη';
 
   @override
   String printBiwheelCaption(String outer) {
-    return 'Inner wheel: natal. Outer wheel: $outer.';
+    return 'Εσωτερικός τροχός: γενεθλιακό. Εξωτερικός τροχός: $outer.';
   }
 
   @override
   String printPhotoOf(String name) {
-    return 'Photo of $name';
+    return 'Φωτογραφία του $name';
   }
 
   @override
-  String get printLocked => 'Locked. Unlock the vault to print this.';
+  String get printLocked =>
+      'Κλειδωμένο. Ξεκλειδώστε το τρελό για να εκτυπώσετε αυτό.';
 
   @override
-  String get printAcgMapLabel => 'World map with planetary lines';
+  String get printAcgMapLabel => 'Χάρτης κόσμου με πλανητικές γραμμές';
 
   @override
   String get printAcgLegend =>
-      'Solid lines: Midheaven and Ascendant. Dashed lines: Imum Coeli and Descendant. Small circles mark where each planet was overhead. The double ring marks the birthplace.';
+      'Σταθερές γραμμές: Μεσουράνημα και Ανατολή. Σπασμένες γραμμές: Ιμουν Κόελι και Δύση. Μικροί κύκλοι σημαινοῦν πού κάθε πλανήτης ήταν επάνω από την κεφαλή. Το διπλό δαχτυλίδι σημειώνει τον τόπο γέννησης.';
 
   @override
-  String get printAcgPerPlanet => 'One map per planet';
+  String get printAcgPerPlanet => 'Ένας χάρτης ανά πλανήτη';
 
   @override
-  String get printAcgCities => 'Cities near the lines';
+  String get printAcgCities => 'Πόλεις κοντά στις γραμμές';
 
   @override
-  String get printAcgParans => 'Parans';
+  String get printAcgParans => 'Παράνς';
 
   @override
   String printFamilyTitle(String name) {
-    return '$name — family tree';
+    return '$name — δέντρο οικογένειας';
   }
 
   @override
   String printFamilyLabel(int count) {
-    return 'Family tree of $count people';
+    return 'Δέντρο οικογένειας από $count άτομα';
   }
 
   @override
   String get printFamilyLegend =>
-      'Lines down: parent to child. Double lines: partners. Dashed lines: siblings.';
+      'Γραμμές προς τα κάτω: γονέας σε τέκνο. Διπλές γραμμές: συζυγοί. Σπασμένες γραμμές: αδελφοί.';
 
   @override
-  String get printParents => 'Parents';
+  String get printParents => 'Γονείς';
 
   @override
-  String get printPartners => 'Partners';
+  String get printPartners => 'Σύζυγοι';
 
   @override
-  String get printChildren => 'Children';
+  String get printChildren => 'Τέκνα';
 
   @override
-  String get progTitle => 'Progressions & solar arc';
+  String get progTitle => 'Προόδοι & ηλιακή τόξο';
 
   @override
   String get progSubtitle =>
-      'Where the chart has moved to, next to where it began';
+      'Πού έχει κινηθεί το χάρτης, δίπλα στην αρχική του θέση';
 
   @override
-  String get progSecondary => 'Secondary';
+  String get progSecondary => 'Δευτερεύουσα';
 
   @override
-  String get progSolarArc => 'Solar arc';
+  String get progSolarArc => 'Ηλιακή τόξο';
 
   @override
-  String get progTertiary => 'Tertiary';
+  String get progTertiary => 'Τριτιάριο';
 
   @override
-  String get progMinor => 'Minor';
+  String get progMinor => 'Μικρό';
 
   @override
-  String get progSecondaryFull => 'Secondary progressions';
+  String get progSecondaryFull => 'Δευτερεύουσες προόδοι';
 
   @override
-  String get progSolarArcFull => 'Solar arc directions';
+  String get progSolarArcFull => 'Ηλιακές κατευθύνσεις τόξου';
 
   @override
-  String get progTertiaryFull => 'Tertiary progressions';
+  String get progTertiaryFull => 'Τριτιάρειες προόδους';
 
   @override
-  String get progMinorFull => 'Minor progressions';
+  String get progMinorFull => 'Μικρές προόδοι';
 
   @override
   String get progSecondaryHelp =>
-      'One day after birth stands for one year of life.';
+      'Ένα μήνα μετά τη γέννηση αντιστοιχεί σε ένα χρόνο ζωής.';
 
   @override
   String get progSolarArcHelp =>
-      'Every point moves by the distance the progressed Sun has travelled, about one degree a year.';
+      'Κάθε σημείο κινείται με το απόσταση που έχει περάσει η προχωρημένη Ηλιος, περίπου ένα μοίρα το χρόνο.';
 
   @override
   String get progTertiaryHelp =>
-      'One day after birth stands for one lunar month of life.';
+      'Ένα μήνα μετά τη γέννηση αντιστοιχεί σε ένα μήνα ζωής.';
 
   @override
   String get progMinorHelp =>
-      'One lunar month after birth stands for one year of life.';
+      'Ένας μήνας μετά τη γέννηση αντιστοιχεί σε ένα χρόνο ζωής.';
 
   @override
-  String get progDate => 'Date';
+  String get progDate => 'Ημερομηνία';
 
   @override
   String progAgeValue(String age) {
-    return 'Age $age';
+    return 'Ηλικία $age';
   }
 
   @override
-  String get progArc => 'Arc';
+  String get progArc => 'Τόξο';
 
   @override
-  String get progProgressedDay => 'Progressed moment';
+  String get progProgressedDay => 'Προχωρημένη στιγμή';
 
   @override
-  String get progAYearBack => 'One year back';
+  String get progAYearBack => 'Ένα χρόνο πίσω';
 
   @override
-  String get progAYearOn => 'One year on';
+  String get progAYearOn => 'Ένα χρόνο μετά';
 
   @override
-  String get progAMonthBack => 'One month back';
+  String get progAMonthBack => 'Ένα μήνα πίσω';
 
   @override
-  String get progAMonthOn => 'One month on';
+  String get progAMonthOn => 'Ένα μήνα μετά';
 
   @override
-  String get progToday => 'Today';
+  String get progToday => 'Σήμερα';
 
   @override
-  String get progPickDate => 'Choose a date';
+  String get progPickDate => 'Επιλέξτε μια ημερομηνία';
 
   @override
-  String get progContacts => 'Contacts to the natal chart';
+  String get progContacts => 'Επαφές με το γενεθλιακό χάρτη';
 
   @override
   String get progNoContacts =>
-      'No exact contacts within one degree on this date.';
+      'Δεν υπάρχουν ακριβείς επαφές σε ένα μοίρα σε αυτήν την ημερομηνία.';
 
   @override
-  String get progNatalHouse => 'Natal house';
+  String get progNatalHouse => 'Γενεθλιακό σπίτι';
 
   @override
-  String get progLunations => 'Progressed new and full moons';
+  String get progLunations => 'Προχωρημένες νεomenies και πλησimmenies';
 
   @override
-  String get progNewMoon => 'Progressed new moon';
+  String get progNewMoon => 'Προχωρημένη νεomenia';
 
   @override
-  String get progFullMoon => 'Progressed full moon';
+  String get progFullMoon => 'Προχωρημένη πλησimenia';
 
   @override
-  String get progOpenInChart => 'Open in the full chart view';
+  String get progOpenInChart => 'Άνοιγμα στην πλήρη προβολή χάρτη';
 
   @override
-  String get progRelated => 'More timing techniques';
+  String get progRelated => 'Περισσότερες τεχνικές χρονισμού';
 
   @override
-  String get progTransits => 'Transits timeline';
+  String get progTransits => 'Χρονοδιάγραμμα μετακινήσεων';
 
   @override
-  String get progProfections => 'Profections';
+  String get progProfections => 'Προεκφράσεις';
 
   @override
-  String get progPrimary => 'Primary directions';
+  String get progPrimary => 'Πρωτεύουσες κατευθύνσεις';
 
   @override
-  String get progReturns => 'Solar and lunar returns';
+  String get progReturns => 'Ηλιακές και σεληνιακές επιστροφές';
 
   @override
-  String get progZr => 'Zodiacal releasing';
+  String get progZr => 'Ζωδιακός απελευθέρωσης';
 
   @override
   String get progNeedsChart =>
-      'Choose a chart to see its progressions and solar arc.';
+      'Επιλέξτε ένα χάρτη για να δείτε τις προοδόπισες και τον ηλιακό τόξο του.';
 
   @override
   String get progNoHouses =>
-      'This chart has no exact time or place, so houses and angles are left out.';
+      'Αυτός ο χάρτης δεν έχει ακριβή ώρα ή τόπο, οπότε οι σπίτες και οι γωνίες παραλείπονται.';
 
   @override
   String progFailed(String error) {
-    return 'Could not calculate this date: $error';
+    return 'Δεν ήταν δυνατή η υπολογισμός αυτής της ημερομηνίας: $error';
   }
 
   @override
   String get progCardHint =>
-      'Secondary, solar arc, tertiary and minor, for any date';
+      'Δευτερεύουσες, ηλιακό τόξο, τριτιarniες και μικρές, για οποιαδήποτε ημερομηνία';
 
   @override
-  String get printArabicParts => 'Arabic parts';
+  String get printArabicParts => 'Αραβικά μέρη';
 
   @override
-  String get printFixedStars => 'Fixed stars';
+  String get printFixedStars => 'Στερεά άστρα';
 
   @override
-  String get printAsteroids => 'Asteroids';
+  String get printAsteroids => 'Αστεροειδή';
 
   @override
-  String get printOrPdf => 'Print or save as PDF';
+  String get printOrPdf => 'Εκτύπωση ή αποθήκευση ως PDF';
 
   @override
   String progExactAround(String date) {
-    return 'exact around $date';
+    return 'ακριβώς γύρω από $date';
   }
 
   @override
-  String get printYearSigns => 'Signs through the year';
+  String get printYearSigns => 'Σημεία ζωδιακού κατά τη διάρκεια του έτους';
 
   @override
-  String get printPeak => 'Exact (UTC)';
+  String get printPeak => 'Ακριβές (UTC)';
 
   @override
-  String get printDateUtc => 'Date (UTC)';
+  String get printDateUtc => 'Ημερομηνία (UTC)';
 
   @override
-  String get printStartUtc => 'Start (UTC)';
+  String get printStartUtc => 'Έναρξη (UTC)';
 
   @override
-  String get printEndUtc => 'End (UTC)';
+  String get printEndUtc => 'Τέλος (UTC)';
 
   @override
   String chartShowBodyAspectLines(String body) {
-    return 'Show $body\'s aspect lines';
+    return 'Εμφάνιση γραμμών σχετικών του $body';
   }
 
   @override
-  String get caseCreateTypeFamily => 'Family';
+  String get caseCreateTypeFamily => 'Οικογένεια';
 
   @override
-  String get chartLinkAddExisting => 'Add existing chart…';
+  String get chartLinkAddExisting => 'Προσθήκη υπάρχοντος χάρτη…';
 
   @override
-  String get chartLinkAddExistingTitle => 'Add a chart from your vault';
+  String get chartLinkAddExistingTitle => 'Προσθήκη χάρτη από την θήκη σας';
 
   @override
   String get chartLinkAddExistingIntro =>
-      'The chart stays in its own case and shows here too. Edits made in either case change the same chart.';
+      'Ο χάρτης παραμένει στην δική του περίπτωση και εμφανίζεται εδώ επίσης. Οι αλλαγές που γίνουν σε οποιαδήποτε περίπτωση αλλάζουν τον ίδιο χάρτη.';
 
   @override
-  String get chartLinkSearchLabel => 'Search charts by name, case or date';
+  String get chartLinkSearchLabel =>
+      'Αναζήτηση χαρτών κατά όνομα, περίπτωση ή ημερομηνία';
 
   @override
-  String get chartLinkNoCharts => 'No other charts to add yet.';
+  String get chartLinkNoCharts =>
+      'Δεν υπάρχουν άλλοι χάρτες για προσθήκη ακόμα.';
 
   @override
   String chartLinkNoMatch(String query) {
-    return 'Nothing matches “$query”.';
+    return 'Καμία αντιστοίχιση με “$query”.';
   }
 
   @override
   String chartLinkPickSubtitle(String caseTitle, String date) {
-    return 'In $caseTitle · $date';
+    return 'Σε $caseTitle · $date';
   }
 
   @override
   String chartLinkAdded(String chart, String caseTitle) {
-    return '$chart added to $caseTitle';
+    return '$chart προστέθηκε στο $caseTitle';
   }
 
   @override
   String chartLinkFailed(String error) {
-    return 'Could not add the chart: $error';
+    return 'Δεν ήταν δυνατή η προσθήκη του χάρτη: $error';
   }
 
   @override
-  String get chartLinkAlsoAdd => 'Also add to…';
+  String get chartLinkAlsoAdd => 'Και προσθήκη σε…';
 
   @override
   String chartLinkAlsoAddTitle(String chart) {
-    return 'Also show $chart in another case';
+    return 'Εμφάνιση του $chart και σε άλλη περίπτωση';
   }
 
   @override
-  String get chartLinkCaseSearchLabel => 'Search cases';
+  String get chartLinkCaseSearchLabel => 'Αναζήτηση περιπτώσεων';
 
   @override
-  String get chartLinkNoCases => 'There is no other case to add it to.';
+  String get chartLinkNoCases =>
+      'Δεν υπάρχει άλλη περίπτωση για να το προσθέσετε.';
 
   @override
-  String get chartLinkBadge => 'Linked';
+  String get chartLinkBadge => 'Συνδεδεμένος';
 
   @override
   String chartLinkedFrom(String caseTitle) {
-    return 'Linked from case $caseTitle';
+    return 'Συνδεδεμένος από περίπτωση $caseTitle';
   }
 
   @override
   String chartLinkRemove(String chart, String caseTitle) {
-    return 'Remove $chart from this case (it stays in $caseTitle)';
+    return 'Αφαίρεση του $chart από αυτήν την περίπτωση (μένει στο $caseTitle)';
   }
 
   @override
   String chartLinkRemoved(String chart) {
-    return '$chart removed from this case';
+    return '$chart αφαιρέθηκε από αυτήν την περίπτωση';
   }
 
   @override
-  String get familyAddMember => 'Add family member';
+  String get familyAddMember => 'Προσθήκη μέλους οικογένειας';
 
   @override
-  String get familyNewPerson => 'New person';
+  String get familyNewPerson => 'Νέο πρόσωπο';
 
   @override
   String get familyMemberHint =>
-      'Add people from any case in your vault, or create a new chart, then connect them with relationships.';
+      'Προσθέστε άτομα από οποιαδήποτε περίπτωση στην θήκη σας, ή δημιουργήστε έναν νέο χάρτη, και συνδέστε τους με σχέσεις.';
 
   @override
-  String get globePickerTitle => 'Pick a place on the globe';
+  String get globePickerTitle => 'Επιλέξτε ένα μέρος στον γλόβο';
 
   @override
-  String get globePickerAction => 'Pick on globe';
+  String get globePickerAction => 'Επιλογή στον γλόβο';
 
   @override
-  String get globePickerButtonTooltip => 'Find the place on a globe';
+  String get globePickerButtonTooltip => 'Βρείτε το μέρος στον γλόβο';
 
   @override
   String get globePickerIntro =>
-      'Drag to turn the globe, pinch or scroll to zoom, tap to drop a pin. You can also search for a city or type coordinates.';
+      'Σύρτε για να στρίψετε τον γλόβο, πινχ ή κύλιση για zoom, πατήστε για να βάλετε ένα pin. Μπορείτε επίσης να αναζητήσετε μια πόλη ή να πληκτρολογήσετε συντεταγμένες.';
 
   @override
-  String get globePickerSearchLabel => 'Search for a city';
+  String get globePickerSearchLabel => 'Αναζήτηση πόλης';
 
   @override
   String globePickerNoMatch(String query) {
-    return 'No city matches “$query”. Tap the globe or type coordinates instead.';
+    return 'Δεν βρέθηκε πόλη που να ταιριάζει με “$query”. Πατήστε το γλόμπι ή γράψτε συντεταγμένες.';
   }
 
   @override
   String get globePickerGlobeLabel =>
-      'Globe. Arrow keys move the pin, plus and minus zoom, Enter confirms.';
+      'Γλόμπι. Τα βελάκια κινούν το πín, το plus και το minus μεγενθύνουν/συμπτυγνώνουν, το Enter επιβεβαιώνει.';
 
   @override
-  String get globePickerNoPin => 'No pin yet';
+  String get globePickerNoPin => 'Αún δεν υπάρχει πín';
 
   @override
   String get globePickerNoPinHint =>
-      'Tap the globe, search for a city, or type coordinates.';
+      'Πατήστε το γλόμπι, αναζητήστε πόλη ή γράψτε συντεταγμένες.';
 
   @override
-  String get globePickerLatLabel => 'Latitude (degrees)';
+  String get globePickerLatLabel => 'Πλάτος (βαθμοί)';
 
   @override
-  String get globePickerLonLabel => 'Longitude (degrees)';
+  String get globePickerLonLabel => 'Μήκος (βαθμοί)';
 
   @override
-  String get globePickerNorth => 'north';
+  String get globePickerNorth => 'βορρά';
 
   @override
-  String get globePickerSouth => 'south';
+  String get globePickerSouth => 'νότου';
 
   @override
-  String get globePickerEast => 'east';
+  String get globePickerEast => 'ανατολής';
 
   @override
-  String get globePickerWest => 'west';
+  String get globePickerWest => 'δύσης';
 
   @override
-  String get globePickerHemiN => 'N';
+  String get globePickerHemiN => 'Β';
 
   @override
-  String get globePickerHemiS => 'S';
+  String get globePickerHemiS => 'Ν';
 
   @override
-  String get globePickerHemiE => 'E';
+  String get globePickerHemiE => 'Α';
 
   @override
-  String get globePickerHemiW => 'W';
+  String get globePickerHemiW => 'Δ';
 
   @override
-  String get globePickerApplyCoords => 'Go to coordinates';
+  String get globePickerApplyCoords => 'Μετάβαση σε συντεταγμένες';
 
   @override
   String get globePickerBadCoords =>
-      'Latitude must be 0–90 and longitude 0–180.';
+      'Το πλάτος πρέπει να είναι 0–90 και το μήκος 0–180.';
 
   @override
-  String get globePickerNudgeNorth => 'Move pin north';
+  String get globePickerNudgeNorth => 'Κίνηση πín βορρά';
 
   @override
-  String get globePickerNudgeSouth => 'Move pin south';
+  String get globePickerNudgeSouth => 'Κίνηση πín νότου';
 
   @override
-  String get globePickerNudgeEast => 'Move pin east';
+  String get globePickerNudgeEast => 'Κίνηση πín ανατολής';
 
   @override
-  String get globePickerNudgeWest => 'Move pin west';
+  String get globePickerNudgeWest => 'Κίνηση πín δύσης';
 
   @override
-  String get globePickerZoomIn => 'Zoom in';
+  String get globePickerZoomIn => 'Μεγέθυνση';
 
   @override
-  String get globePickerZoomOut => 'Zoom out';
+  String get globePickerZoomOut => 'Συμπτυγνώνηση';
 
   @override
   String globePickerNear(String city, String km) {
-    return 'Near $city, $km km';
+    return 'Κοντά σε $city, $km χλμ';
   }
 
   @override
   String globePickerTimezone(String tz) {
-    return 'Time zone: $tz';
+    return 'Ζώνη ώρας: $tz';
   }
 
   @override
@@ -14086,447 +14294,449 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get globePickerUse => 'Use this place';
+  String get globePickerUse => 'Χρήση αυτού του τόπου';
 
   @override
-  String get globePickerCancel => 'Cancel';
+  String get globePickerCancel => 'Ακύρωση';
 
   @override
-  String get lwTitle => 'Desktop chart widgets';
+  String get lwTitle => 'Βιβλιοθήκη γραφικών χαρτών επιφανείας εργασίας';
 
   @override
-  String get lwStudioEntry => 'Desktop chart widget';
+  String get lwStudioEntry => 'Γραφικός χάρτης επιφανείας εργασίας';
 
   @override
   String get lwIntro =>
-      'A live chart wheel that sits on your desktop. Each widget runs in its own small window.';
+      'Ένα ζωντανό τροχό χαρτού που βρίσκεται στην επιφάνεια εργασίας σας. Κάθε γραφικό τρέχει στο δικό του μικρό παράθυρο.';
 
   @override
-  String get lwAdd => 'Add widget';
+  String get lwAdd => 'Προσθήκη γραφικού';
 
   @override
-  String get lwEdit => 'Edit widget';
+  String get lwEdit => 'Επεξεργασία γραφικού';
 
   @override
-  String get lwEmpty => 'No desktop widgets yet.';
+  String get lwEmpty => 'Αún δεν υπάρχουν γραφικά επιφανείας εργασίας.';
 
   @override
-  String get lwSkyNow => 'Sky now';
+  String get lwSkyNow => 'Ο ουρανός τώρα';
 
   @override
-  String get lwChart => 'Chart';
+  String get lwChart => 'Χάρτης';
 
   @override
-  String get lwWidgetName => 'Name';
+  String get lwWidgetName => 'Όνομα';
 
   @override
-  String get lwTransits => 'Show transits on an outer ring';
+  String get lwTransits => 'Εμφάνιση διέλευσης σε εξωτερικό δακτύλιο';
 
   @override
-  String get lwAspects => 'Show aspect lines';
+  String get lwAspects => 'Εμφάνιση γραμμών σχετικών';
 
   @override
   String lwSize(int px) {
-    return 'Size: $px px';
+    return 'Μέγεθος: $px px';
   }
 
   @override
   String lwOpacity(int percent) {
-    return 'Opacity: $percent%';
+    return 'Απαλότητα: $percent%';
   }
 
   @override
-  String get lwRefresh => 'Refresh';
+  String get lwRefresh => 'Ανανέωση';
 
   @override
-  String get lwRefreshLive => 'Live (whenever something visibly moves)';
+  String get lwRefreshLive => 'Ζωντανά (όποτε κινείται ορατά κάτι)';
 
   @override
-  String get lwEvery10s => 'Every 10 seconds';
+  String get lwEvery10s => 'Κάθε 10 δευτερόλεπτα';
 
   @override
-  String get lwEvery30s => 'Every 30 seconds';
+  String get lwEvery30s => 'Κάθε 30 δευτερόλεπτα';
 
   @override
-  String get lwEvery1m => 'Every minute';
+  String get lwEvery1m => 'Κάθε λεπτό';
 
   @override
-  String get lwEvery5m => 'Every 5 minutes';
+  String get lwEvery5m => 'Κάθε 5 λεπτά';
 
   @override
-  String get lwEvery15m => 'Every 15 minutes';
+  String get lwEvery15m => 'Κάθε 15 λεπτά';
 
   @override
-  String get lwEvery1h => 'Every hour';
+  String get lwEvery1h => 'Κάθε ώρα';
 
   @override
-  String get lwPosition => 'Position';
+  String get lwPosition => 'Θέση';
 
   @override
-  String get lwAnchorTopLeft => 'Top left';
+  String get lwAnchorTopLeft => 'Αριστερά πάνω';
 
   @override
-  String get lwAnchorTopRight => 'Top right';
+  String get lwAnchorTopRight => 'Δεξιά πάνω';
 
   @override
-  String get lwAnchorBottomLeft => 'Bottom left';
+  String get lwAnchorBottomLeft => 'Αριστερά κάτω';
 
   @override
-  String get lwAnchorBottomRight => 'Bottom right';
+  String get lwAnchorBottomRight => 'Δεξιά κάτω';
 
   @override
-  String get lwAnchorCenter => 'Center';
+  String get lwAnchorCenter => 'Κέντρο';
 
   @override
   String lwMarginX(int px) {
-    return 'Distance from the side: $px px';
+    return 'Απόσταση από την πλευρά: $px px';
   }
 
   @override
   String lwMarginY(int px) {
-    return 'Distance from the top or bottom: $px px';
+    return 'Απόσταση από την κορυφή ή το κάτω μέρος: $px px';
   }
 
   @override
-  String get lwMonitor => 'Screen';
+  String get lwMonitor => 'Οθόνη';
 
   @override
-  String get lwMonitorPrimary => 'Main screen';
+  String get lwMonitorPrimary => 'Κύρια οθόνη';
 
   @override
   String lwMonitorN(int n) {
-    return 'Screen $n';
+    return 'Οθόνη $n';
   }
 
   @override
-  String get lwSave => 'Save';
+  String get lwSave => 'Αποθήκευση';
 
   @override
-  String get lwCancel => 'Cancel';
+  String get lwCancel => 'Ακύρωση';
 
   @override
-  String get lwStart => 'Show on desktop';
+  String get lwStart => 'Εμφάνιση στην επιφάνεια εργασίας';
 
   @override
-  String get lwStop => 'Close widget';
+  String get lwStop => 'Κλείσιμο widget';
 
   @override
-  String get lwDelete => 'Delete';
+  String get lwDelete => 'Διαγραφή';
 
   @override
-  String get lwNotRunning => 'Not running';
+  String get lwNotRunning => 'Δεν τρέχει';
 
   @override
   String lwRunningMode(String mode) {
-    return 'Running: $mode';
+    return 'Τρέχει: $mode';
   }
 
   @override
-  String get lwModeLayerShell => 'on the desktop layer';
+  String get lwModeLayerShell => 'στρώμα επιφάνειας εργασίας';
 
   @override
-  String get lwModeKeepBelow => 'borderless window kept below others';
+  String get lwModeKeepBelow =>
+      'παράθυρο χωρίς περίθωρο που παραμένει κάτω από τα άλλα';
 
   @override
   String get lwModeUnpositioned =>
-      'borderless window kept below others (this desktop chooses where it goes)';
+      'παράθυρο χωρίς περίθωρο που παραμένει κάτω από τα άλλα (η επιφάνεια εργασίας επιλέγει πού θα πάει)';
 
   @override
-  String get lwModeDesktopLevel => 'on the desktop level';
+  String get lwModeDesktopLevel => 'επίπεδο επιφάνειας εργασίας';
 
   @override
   String get lwModeToolWindow =>
-      'borderless window at the bottom, no taskbar button';
+      'παράθυρο χωρίς περίθωρο στο κάτω μέρος, χωρίς κουμπί γραμμής εργασιών';
 
   @override
-  String get lwModeUnknown => 'window';
+  String get lwModeUnknown => 'παράθυρο';
 
   @override
-  String get lwAutostart => 'Start with my session';
+  String get lwAutostart => 'Έναρξη με την συνεδρία μου';
 
   @override
   String lwAutostartWritten(String path) {
-    return 'Added to session startup: $path';
+    return 'Προστέθηκε στην εκκίνηση συνεδρίας: $path';
   }
 
   @override
-  String get lwAutostartRemoved => 'Removed from session startup.';
+  String get lwAutostartRemoved => 'Αφαιρέθηκε από την εκκίνηση συνεδρίας.';
 
   @override
   String get lwSupportLayerShell =>
-      'Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.';
+      'Η επιφάνεια εργασίας σας υποστηρίζει widget στο επίπεδο επιφάνειας (wlr-layer-shell, όπως στο KDE Plasma, Sway, Hyprland, niri και COSMIC): το widget παραμένει κάτω από τα παράθυρά σας.';
 
   @override
   String get lwSupportGnome =>
-      'GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.';
+      'Το GNOME δεν επιτρέπει στις εφαρμογές να τοποθετούν παράθυρα στο επίπεδο επιφάνειας, οπότε το widget ανοίγει ως παράθυρο χωρίς περίθωρο που παραμένει κάτω από τα άλλα.';
 
   @override
   String get lwSupportX11 =>
-      'On X11 the widget opens as a borderless window kept below others.';
+      'Στο X11 το widget ανοίγει ως παράθυρο χωρίς περίθωρο που παραμένει κάτω από τα άλλα.';
 
   @override
   String get lwSupportWindows =>
-      'On Windows the widget is a borderless window with no taskbar button, kept below other windows.';
+      'Στα Windows το widget είναι παράθυρο χωρίς περίθωρο και χωρίς κουμπί γραμμής εργασιών, που παραμένει κάτω από τα άλλα παράθυρα.';
 
   @override
   String get lwSupportMac =>
-      'On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.';
+      'Στο macOS το widget βρίσκεται στο επίπεδο επιφάνειας εργασίας σε κάθε Space και παραμένει εκτός από το Dock και τον επιλογέα εφαρμογών.';
 
   @override
   String get lwDesktopOnly =>
-      'Desktop widgets are available on Linux, Windows and macOS.';
+      'Τα widgets επιφάνειας εργασίας είναι διαθέσιμα σε Linux, Windows και macOS.';
 
   @override
-  String get lwMenuRefresh => 'Refresh now';
+  String get lwMenuRefresh => 'Ανανέωση τώρα';
 
   @override
-  String get lwMenuTransitsOn => 'Show transits';
+  String get lwMenuTransitsOn => 'Εμφάνιση διόδων';
 
   @override
-  String get lwMenuTransitsOff => 'Hide transits';
+  String get lwMenuTransitsOff => 'Απόκρυψη διόδων';
 
   @override
-  String get lwMenuOpen => 'Open in PARABOLA';
+  String get lwMenuOpen => 'Άνοιγμα στο PARABOLA';
 
   @override
-  String get lwMenuSettings => 'Widget settings';
+  String get lwMenuSettings => 'Ρυθμίσεις widget';
 
   @override
-  String get lwMenuClose => 'Close widget';
+  String get lwMenuClose => 'Κλείσιμο widget';
 
   @override
   String get lwWheelHint =>
-      'Press Enter for the widget menu, R to refresh, T to show or hide transits.';
+      'Πατήστε Enter για το μενού widget, R για ανανέωση, T για εμφάνιση ή απόκρυψη διόδων.';
 
   @override
-  String get lwLoading => 'Loading chart…';
+  String get lwLoading => 'Φόρτωση χάρτη…';
 
   @override
   String lwError(String reason) {
-    return 'Couldn\'t draw the chart: $reason';
+    return 'Αδυναμία σχεδίασης χάρτη: $reason';
   }
 
   @override
   String lwStartFailed(String reason) {
-    return 'Couldn\'t start the widget: $reason';
+    return 'Αδυναμία εκκίνησης widget: $reason';
   }
 
   @override
-  String get wwTitle => 'Home screen chart wheel';
+  String get wwTitle => 'Χαλκωτός χάρτης στην αρχική οθόνη';
 
   @override
   String get wwIntro =>
-      'A big chart wheel for your home screen. Add it from your home screen\'s widget list, then choose here what it shows.';
+      'Ένας μεγάλος χαλκωτός χάρτης για την αρχική σας οθόνη. Προσθέστε τον από τη λίστα widgets της αρχικής οθόνης, στη συνέχεια επιλέξτε εδώ τι θα εμφανίζει.';
 
   @override
   String get wwLiveAndroid =>
-      'The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.';
+      'Ο χαλκωτός χάρτης ξανασχεδιάζεται κάθε φορά που κάτι κινείται ορατά πάνω του, ενώ η οθόνη είναι ενεργοποιημένη. Λειτουργεί ακόμα και όταν το PARABOLA είναι κλειστό.';
 
   @override
   String get wwLiveIos =>
-      'PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.';
+      'Το PARABOLA προετοιμάζει τα επόμενα 12 ωράρια του χαλκωτού χάρτη κάθε φορά που το ανοίγετε. Ανοίξτε την εφαρμογή τουλάχιστον δύο φορές την ημέρα για να παραμένει ενημερωμένος.';
 
   @override
   String get wwPrivacy =>
-      'When the vault is locked, the widget shows the sky now, without names.';
+      'Όταν η κρυφή θήκη είναι κλειδωμένη, το widget εμφανίζει τον ουρανό τώρα, χωρίς ονόματα.';
 
   @override
-  String get wwPreview => 'Preview';
+  String get wwPreview => 'Προεπισκόπηση';
 
   @override
-  String get wwSave => 'Save and update widget';
+  String get wwSave => 'Αποθήκευση και ενημέρωση widget';
 
   @override
-  String get wwSaved => 'Chart wheel widget updated.';
+  String get wwSaved => 'Ο χαλκωτός χάρτης widget ενημερώθηκε.';
 
   @override
-  String get wwSaveFailed => 'The widget could not be updated. Try again.';
+  String get wwSaveFailed =>
+      'Το widget δεν pudo να ενημερωθεί. Δοκιμάστε ξανά.';
 
   @override
-  String get toolPlanStandInside => 'Stand inside this sky';
+  String get toolPlanStandInside => 'Σταθείτε μέσα σε αυτόν τον ουρανό';
 
   @override
   String get toolPlanSkyAppMissing =>
-      'PARABOLA Sky is not installed on this device.';
+      'Το PARABOLA Sky δεν είναι εγκατεστημένο σε αυτήν τη συσκευή.';
 
   @override
   String setLanRevokeConfirm(Object name) {
-    return '$name stops syncing until you pair it again.';
+    return '$name σταματά το συγχρονισμό μέχρι να το συνδέσετε ξανά.';
   }
 
   @override
-  String get setLinkRevoke => 'Revoke';
+  String get setLinkRevoke => 'Αναίρεση';
 
   @override
   String get setLinkRevokeConfirm =>
-      'Apps that use this token lose access at once. It can\'t be restored; you would make a new one.';
+      'Οι εφαρμογές που χρησιμοποιούν αυτό το token χάνουν πρόσβαση αμέσως. Δεν μπορεί να επαναφέρεται; θα δημιουργήσετε ένα νέο.';
 
   @override
   String get setLinkSeriesConfirm =>
-      'All its data points are deleted. This can\'t be undone.';
+      'Όλα τα σημεία δεδομένων του διαγράφονται. Αυτό δεν μπορεί να ανακαλέσεται.';
 
   @override
-  String get shellRemoved => 'Removed';
+  String get shellRemoved => 'Αφαίρεση';
 
   @override
   String shellRemovedNamed(Object name) {
-    return '$name removed';
+    return '$name αφαιρέθηκε';
   }
 
   @override
-  String get shellResetDone => 'Back to the defaults';
+  String get shellResetDone => 'Επιστροφή στις προεπιλογές';
 
   @override
   String dashUnpinNamed(Object name) {
-    return 'Unpin $name';
+    return 'Αποσύνδεση $name';
   }
 
   @override
-  String get shellUndoFailed => 'Couldn\'t bring that back';
+  String get shellUndoFailed => 'Αδυναμία επαναφοράς του';
 
   @override
   String toolZrAge(int from, int to) {
-    return 'Age $from–$to';
+    return 'Ηλικία $from–$to';
   }
 
   @override
-  String get sessTitle => 'Live session';
+  String get sessTitle => 'Ζωντανή συνεδρία';
 
   @override
-  String get sessEntrySub => 'Look at charts together, or record a video';
+  String get sessEntrySub => 'Δείτε χάρτες μαζί, ή καταγράψτε ένα βίντεο';
 
   @override
   String get sessIntro =>
-      'Look at a chart together: you share the chart and the moment, everyone points and talks over it, and you can record it with your face in the corner. For now guests join on this device; joining from other devices comes next.';
+      'Δείτε έναν χάρτη μαζί: μοιράζεστε τον χάρτη και τη στιγμή, όλοι δείχνουν και μιλούν πάνω του, και μπορείτε να το καταγράψετε με το πρόσωπό σας στην γωνία. Για το παρών οι гости συνδέονται σε αυτήν τη συσκευή; η σύνδεση από άλλες συσκευές έρχεται επακόμα.';
 
   @override
   String sessHostingSub(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people are here.',
-      one: '1 person is here.',
-      zero: 'Nobody has joined yet.',
+      other: '$count άτομα είναι εδώ.',
+      one: 'Ένα άτομο είναι εδώ.',
+      zero: 'Ούτε κανένας δεν έχει συνδεθεί ακόμα.',
     );
-    return 'You\'re hosting. $_temp0';
+    return 'Διαχειρίζεστε μια συνεδρία. $_temp0';
   }
 
   @override
   String get sessGuestSub =>
-      'You\'re following the host\'s chart. Your pointer and notes are shared with everyone here.';
+      'Ακολουθείτε τον χάρτη του διαχειριστή. Ο δείκτης και οι σημειώσεις σας μοιράζονται με όλους εδώ.';
 
   @override
-  String get sessEnded => 'This session has ended.';
+  String get sessEnded => 'Αυτή η συνεδρία έχει τελειώσει.';
 
   @override
-  String get sessHostHeader => 'Host a session';
+  String get sessHostHeader => 'Διαχείριση συνεδρίας';
 
   @override
-  String get sessTitleLabel => 'Session name';
+  String get sessTitleLabel => 'Όνομα συνεδρίας';
 
   @override
-  String get sessTitleHint => 'Tuesday class, Saturn return chat…';
+  String get sessTitleHint => 'Τρίτη μαθήματος, επιστροφή Κρόνου…';
 
   @override
-  String get sessStart => 'Start session';
+  String get sessStart => 'Έναρξη συνεδρίας';
 
   @override
-  String get sessJoinHeader => 'Join a session';
+  String get sessJoinHeader => 'Συμμετοχή σε συνεδρία';
 
   @override
-  String get sessInviteLabel => 'Invite link';
+  String get sessInviteLabel => 'Σύνδεσμο πρόσκλησης';
 
   @override
-  String get sessYourName => 'Your name';
+  String get sessYourName => 'Το όνομά σας';
 
   @override
-  String get sessConsentTitle => 'I agree to be recorded';
+  String get sessConsentTitle => 'Συμφωνώ να καταγραφώ';
 
   @override
   String get sessConsentSub =>
-      'The host can record only when everyone here has agreed. You can change your mind at any time.';
+      'Ο διαχειριστής μπορεί να καταγράψει μόνο όταν όλοι εδώ έχουν συμφωνήσει. Μπορείτε να αλλάξετε γνώμη ανά πάσα στιγμή.';
 
   @override
   String get sessConsentWithdrawSub =>
-      'Turning this off stops any recording at once.';
+      'Η απενεργοποίηση αυτής της επιλογής σταματάει την εγγραφή αμέσως.';
 
   @override
-  String get sessJoin => 'Join';
+  String get sessJoin => 'Συμμετοχή';
 
   @override
-  String get sessGuest => 'Guest';
+  String get sessGuest => 'Επισκέπτης';
 
   @override
-  String get sessInviteHeader => 'Invite someone';
+  String get sessInviteHeader => 'Πρόσκληση κάποιου';
 
   @override
-  String get sessGuestNameLabel => 'Their name';
+  String get sessGuestNameLabel => 'Το όνομά του/της';
 
   @override
-  String get sessMakeInvite => 'Make invite';
+  String get sessMakeInvite => 'Δημιουργία πρόσκλησης';
 
   @override
   String get sessInviteCopied =>
-      'Invite link copied. It works for this one person until the session ends.';
+      'Ο σύνδεσμος πρόσκλησης αντιγράφηκε. Λειτουργεί για αυτόν τον ένα άτομο μέχρι το τέλος της συνεδρίας.';
 
   @override
-  String get sessCopyInvite => 'Copy invite link';
+  String get sessCopyInvite => 'Αντιγραφή συνδέσμου πρόσκλησης';
 
   @override
   String get sessInviteNote =>
-      'Each invite is for one person and stops working when the session ends. For now, guests join on this device.';
+      'Κάθε πρόσκληση είναι για ένα άτομο και σταματά να λειτουργεί όταν τελειώνει η συνεδρία. Για την ώρα, οι επισκέπτες συνδέονται σε αυτήν τη συσκευή.';
 
   @override
-  String get sessPeopleHeader => 'People';
+  String get sessPeopleHeader => 'Άτομα';
 
   @override
-  String get sessNobodyYet => 'Nobody invited yet.';
+  String get sessNobodyYet => 'Δεν έχει πρόσκληση κανενός ακόμα.';
 
   @override
-  String get sessHere => 'Here';
+  String get sessHere => 'Εδώ';
 
   @override
-  String get sessInvited => 'Invited';
+  String get sessInvited => 'Προσκλημένοι';
 
   @override
-  String get sessAgreedToRecording => 'Agreed to recording';
+  String get sessAgreedToRecording => 'Συμφωνία για εγγραφή';
 
   @override
   String sessRemoveNamed(String name) {
-    return 'Remove $name';
+    return 'Αφαίρεση $name';
   }
 
   @override
   String sessWaitingConsent(String names) {
-    return 'Recording waits for a yes from $names.';
+    return 'Η εγγραφή περιμένει ναί από $names.';
   }
 
   @override
-  String get sessRecordHeader => 'Record';
+  String get sessRecordHeader => 'Εγγραφή';
 
   @override
   String get sessRecordSub =>
-      'Records PARABOLA\'s window only, never other apps or notifications. Videos are saved in your vault\'s recordings folder.';
+      'Καταγράφει μόνο το παράθυρο του PARABOLΑ, ποτέ άλλες εφαρμογές ή ειδοποιήσεις. Τα βίντεο αποθηκεύουν στον φάκελο εγγραφών της θήκης σας.';
 
   @override
   String get sessRecordUnsupported =>
-      'Recording from inside PARABOLA works on computers for now. On a phone, use its own screen recorder.';
+      'Η εγγραφή από μέσα στο PARABOLΑ λειτουργία για την ώρα μόνο σε υπολογιστές. Σε τηλέφωνο, χρησιμοποιήστε τον δικό του enregistreur οθόνης.';
 
   @override
   String get sessFacecam => 'Facecam';
 
   @override
   String get sessFacecamSub =>
-      'Your camera in a bubble over the chart. Drag it where you like; it appears in the recording.';
+      'Η κάμερά σας σε μπουμπά πάνω στον χάρτη. Σέρνετε το όπου θέλετε; εμφανίζεται στην εγγραφή.';
 
   @override
-  String get sessFacecamLabel => 'Your camera';
+  String get sessFacecamLabel => 'Η κάμερά σας';
 
   @override
-  String get sessFacecamHint => 'Drag to move';
+  String get sessFacecamHint => 'Σύρση για μετακίνηση';
 
   @override
-  String get sessFacecamSize => 'Facecam size';
+  String get sessFacecamSize => 'Μέγεθος Facecam';
 
   @override
   String sessFacecamSizeValue(int px) {
@@ -14534,96 +14744,97 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get sessShapeRound => 'Circle';
+  String get sessShapeRound => 'Κύκλος';
 
   @override
-  String get sessShapeFrame => 'Frame';
+  String get sessShapeFrame => 'Πλαίσιο';
 
   @override
-  String get sessMicrophone => 'Microphone';
+  String get sessMicrophone => 'Μικρόφωνο';
 
   @override
-  String get sessRecordSession => 'Record session';
+  String get sessRecordSession => 'Εγγραφή συνεδρίας';
 
   @override
-  String get sessRecord => 'Record';
+  String get sessRecord => 'Εγγραφή';
 
   @override
-  String get sessStopRecording => 'Stop recording';
+  String get sessStopRecording => 'Σταμάτημα εγγραφής';
 
   @override
   String sessSaved(String path) {
-    return 'Saved to $path';
+    return 'Αποθηκεύτηκε σε $path';
   }
 
   @override
   String get sessErrNothingRecorded =>
-      'Nothing was recorded. Check that ffmpeg is installed.';
+      'Δεν καταγράφηκε τίποτα. Ελέγξτε ότι το ffmpeg είναι εγκατεστημένο.';
 
   @override
   String get sessErrInvalidInvite =>
-      'That isn\'t a PARABOLA invite for this device. Ask the host for a new link.';
+      'Αυτό δεν είναι πρόσκληση PARABOLA για αυτή τη συσκευή. Ζητήστε από τον host έναν νέο σύνδεσμο.';
 
   @override
   String get sessErrNoFfmpeg =>
-      'Recording needs ffmpeg. Install it, for example from your package manager, then try again.';
+      'Η καταγραφή απαιτεί ffmpeg. Εγκαταστήστε το, π.χ. από τον διαχειριστή πακέτων σας, και δοκιμάστε ξανά.';
 
   @override
   String get sessErrNoCamera =>
-      'No camera found. Plug one in, or check that PARABOLA may use it.';
+      'Δεν βρέθηκε κάμερα. Συνδέστε μία, ή ελέγξτε ότι το PARABOLA μπορεί να τη χρησιμοποιήσει.';
 
   @override
   String get sessErrCameraStopped =>
-      'The camera stopped. Turn the facecam off and on again.';
+      'Η κάμερα σταμάτησε. Απενεργοποιήστε και ενεργοποιήστε ξανά το facecam.';
 
   @override
   String get sessErrNotReady =>
-      'PARABOLA isn\'t ready to record yet. Try again in a moment.';
+      'Το PARABOLA δεν είναι έτοιμο για καταγραφή ακόμα. Δοκιμάστε ξανά σε λίγο.';
 
   @override
-  String get sessNotesHeader => 'Notes';
+  String get sessNotesHeader => 'Σημειώσεις';
 
   @override
-  String get sessNoNotes => 'Questions and notes from everyone appear here.';
+  String get sessNoNotes =>
+      'Ερωτήσεις και σημειώσεις από όλους εμφανίζονται εδώ.';
 
   @override
-  String get sessNoteLabel => 'Write a note';
+  String get sessNoteLabel => 'Γράψτε μια σημείωση';
 
   @override
-  String get sessSend => 'Send';
+  String get sessSend => 'Αποστολή';
 
   @override
-  String get sessRaiseHand => '✋ Raise hand';
+  String get sessRaiseHand => '✋ Ψήξιμο χεριού';
 
   @override
-  String get sessRaisedHand => '✋ raised a hand';
+  String get sessRaisedHand => '✋ ψήξιψε χέρι';
 
   @override
-  String get sessEnd => 'End session';
+  String get sessEnd => 'Τερματισμός συνεδρίας';
 
   @override
-  String get sessLeave => 'Leave session';
+  String get sessLeave => 'Αποχώρηση συνεδρίας';
 
   @override
-  String get sessClose => 'Close';
+  String get sessClose => 'Κλείσιμο';
 
   @override
   String get sessHost => 'Host';
 
   @override
-  String get sessRecordingBadge => 'Recording';
+  String get sessRecordingBadge => 'Καταγραφή';
 
   @override
-  String get sessRecordingStarted => 'Recording started.';
+  String get sessRecordingStarted => 'Η καταγραφή ξεκίνησε.';
 
   @override
-  String get sessRecordingStopped => 'Recording stopped.';
+  String get sessRecordingStopped => 'Η καταγραφή σταμάτησε.';
 
   @override
   String get sessInviteHint => 'parabola-session://…';
 
   @override
-  String get sessRecordingFileName => 'PARABOLA recording';
+  String get sessRecordingFileName => 'Καταγραφή PARABOLA';
 
   @override
   String sessNoteFrom(String name) {
@@ -14632,34 +14843,34 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get shellAboutAstrologyNote =>
-      'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
+      'Το PARABOLA υπολογίζει τον ουρανό με ακρίβεια. Οι αστρολογικές αναγνώσεις είναι για σκέψη και διασκέδαση, όχι για ιατρικές, νομικές ή χρηματοοικονομικές αποφάσεις.';
 
   @override
-  String get kbSectionStarContacts => 'With the planets and angles';
+  String get kbSectionStarContacts => 'Με τους πλανήτες και τις γωνίες';
 
   @override
-  String get kbSectionStarMagic => 'Magic and talismans';
+  String get kbSectionStarMagic => 'Μαγεία και ταλίσματα';
 
   @override
-  String get kbSectionStarMansions => 'Nakshatra and lunar mansion';
+  String get kbSectionStarMansions => 'Nakshatra και σεληνιακά σπίτια';
 
   @override
-  String get kbStarMagicStone => 'Stone';
+  String get kbStarMagicStone => 'Λίθος';
 
   @override
-  String get kbStarMagicPlant => 'Plant';
+  String get kbStarMagicPlant => 'Βότανο';
 
   @override
-  String get kbStarMagicSigil => 'Sigil';
+  String get kbStarMagicSigil => 'Σίγιλ';
 
   @override
-  String get kbStarMagicUse => 'Use';
+  String get kbStarMagicUse => 'Χρήση';
 
   @override
   String get kbStarNakshatra => 'Nakshatra';
 
   @override
-  String get kbStarLunarMansion => 'Lunar mansion';
+  String get kbStarLunarMansion => 'Σελνιακό σπίτι';
 
   @override
   String chartStarContactSemantics(
@@ -14668,14 +14879,14 @@ class AppLocalizationsEl extends AppLocalizations {
     String orb,
     String reading,
   ) {
-    return '$target conjunct $star, orb $orb degrees. $reading Opens the article on $star.';
+    return '$target σε σύγκλιση με $star, ορίζον $orb βαθμούς. $reading Άνοιγμα του άρθρου για $star.';
   }
 
   @override
-  String get chartStarsRoyalBehenian => 'Royal + Behenian';
+  String get chartStarsRoyalBehenian => 'Βασιλικά + Βεχηνιά';
 
   @override
-  String get setCdStarsRoyalBehenian => 'Royal + Behenian';
+  String get setCdStarsRoyalBehenian => 'Βασιλικά + Βεχηνιά';
 
   @override
   String chartStarContactHeading(String target, String orb) {
@@ -14683,17 +14894,17 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get caseHowCasesWork => 'How cases work';
+  String get caseHowCasesWork => 'Πώς λειτουργούν τα cases';
 
   @override
-  String get caseOpenWithoutSaving => 'Open without saving';
+  String get caseOpenWithoutSaving => 'Άνοιγμα χωρίς αποθήκευση';
 
   @override
-  String get chartMenuSaveAsCase => 'Save as case';
+  String get chartMenuSaveAsCase => 'Αποθήκευση ως case';
 
   @override
   String suggestionDirect(String title) {
-    return 'What about $title?';
+    return 'Τι λέτε για $title?';
   }
 
   @override
@@ -14702,19 +14913,19 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get suggestionHint => 'Opens the article';
+  String get suggestionHint => 'Άνοιγμα του άρθρου';
 
   @override
   String chartSkyVisibleMargin(String mag) {
-    return 'Visible from here, $mag mag above the sky\'s limit';
+    return 'Ορατό από εδώ, $mag mag πάνω από το όριο του ουρανού';
   }
 
   @override
-  String get chartSkyNotVisible => 'Not visible from here at this moment';
+  String get chartSkyNotVisible => 'Δεν είναι ορατό από εδώ αυτήν τη στιγμή';
 
   @override
   String chartPhasisLine(String event, String date) {
-    return 'Phasis: $event, $date';
+    return 'Φάση: $event, $date';
   }
 
   @override
@@ -14733,348 +14944,348 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String chartHouseInMundo(String n) {
-    return 'in mundo: house $n';
+    return 'in mundo: σπίτι $n';
   }
 
   @override
   String chartOrbitElements(String a, String e, String i, String p) {
-    return 'a $a AU • e $e • i $i° • period $p yr';
+    return 'a $a AU • e $e • i $i° • περίοδος $p ετών';
   }
 
   @override
   String chartOrbitDistance(String min, String max) {
-    return 'Sun distance $min–$max AU';
+    return 'Απόσταση από τον Ήλιο $min–$max AU';
   }
 
   @override
-  String get featSkyKindEclipses => 'Eclipses';
+  String get featSkyKindEclipses => 'Εκλείψεις';
 
   @override
-  String get featSkyKindHeliacal => 'Heliacal risings & settings';
+  String get featSkyKindHeliacal => 'Ηλιειακές ανατολές & δύσεις';
 
   @override
-  String get featSkyKindOccultations => 'Occultations';
+  String get featSkyKindOccultations => 'Αποκάλυψεις';
 
   @override
-  String get featSkyEclipseTotal => 'total';
+  String get featSkyEclipseTotal => 'ολική';
 
   @override
-  String get featSkyEclipseAnnular => 'annular';
+  String get featSkyEclipseAnnular => 'δωματιακή';
 
   @override
-  String get featSkyEclipseHybrid => 'hybrid';
+  String get featSkyEclipseHybrid => 'υβριδική';
 
   @override
-  String get featSkyEclipsePartial => 'partial';
+  String get featSkyEclipsePartial => 'μερική';
 
   @override
-  String get featSkyEclipsePenumbral => 'penumbral';
+  String get featSkyEclipsePenumbral => 'πενμβραλική';
 
   @override
   String featSkyEclipseSolar(Object type, Object magnitude) {
-    return 'Solar eclipse ($type), magnitude $magnitude';
+    return 'Ηλιακή έκλειψη ($type), μέγεθος $magnitude';
   }
 
   @override
   String featSkyEclipseLunar(Object type, Object magnitude) {
-    return 'Lunar eclipse ($type), magnitude $magnitude';
+    return 'Σελήνιακή έκλειψη ($type), μέγεθος $magnitude';
   }
 
   @override
   String featSkyEclipseSaros(Object series, Object member) {
-    return 'Saros series $series, member $member';
+    return 'Σειρά Saros $series, μέλος $member';
   }
 
   @override
   String featSkyEclipseSeen(Object time, Object magnitude) {
-    return 'Visible from your place: greatest at $time, magnitude $magnitude';
+    return 'Ορατό από το μέρος σας: μέγιστη σε $time, μέγεθος $magnitude';
   }
 
   @override
-  String get featSkyEclipseUnseen => 'Not visible from your place';
+  String get featSkyEclipseUnseen => 'Δεν είναι ορατό από το μέρος σας';
 
   @override
   String featSkyHeliacalRising(Object body) {
-    return '$body rises heliacally: first seen again before dawn';
+    return '$body ανατέλλει ηλιειακά: πρώτη φορά ορατό πρὸ το πρωί';
   }
 
   @override
   String featSkyHeliacalSetting(Object body) {
-    return '$body sets heliacally: last seen after dusk';
+    return '$body δύνει ηλιειακά: τελευταία φορά μετά το σκοτάδι';
   }
 
   @override
   String featSkyHeliacalEveningFirst(Object body) {
-    return '$body first appears in the evening sky';
+    return '$body εμφανίζεται για πρώτη φορά στον βραχύ ουρανό';
   }
 
   @override
   String featSkyHeliacalMorningLast(Object body) {
-    return '$body is last seen in the morning sky';
+    return '$body είναι τελευταία φορά ορατό στον πρωινό ουρανό';
   }
 
   @override
   String featSkyOccults(Object target) {
-    return 'Moon occults $target, visible from your place';
+    return 'Η Σελήνη αποκάλυψε $target, ορατό από το μέρος σας';
   }
 
   @override
   String featSkyPlaceNote(Object place) {
-    return 'Visibility is computed for $place';
+    return 'Η ορατότητα υπολογίζεται για $place';
   }
 
   @override
-  String get lotCardAbout => 'About this lot';
+  String get lotCardAbout => 'Σχετικά με αυτό το lot';
 
   @override
-  String get lotCardHowZr => 'How Zodiacal Releasing works';
+  String get lotCardHowZr => 'Πώς λειτουργεί η Ζωδιακή Αποδέσμευση';
 
   @override
-  String get lotCardRelease => 'Release from this lot';
+  String get lotCardRelease => 'Αποδέσμευση από αυτό το lot';
 
   @override
   String lotCardDay(String formula) {
-    return 'By day: $formula';
+    return 'Κατά ημέρα: $formula';
   }
 
   @override
   String lotCardNight(String formula) {
-    return 'By night: $formula';
+    return 'Κατά νύχτα: $formula';
   }
 
   @override
-  String get lotCardTapHint => 'Opens an explanation of this lot';
+  String get lotCardTapHint => 'Άνοιγμα εξήγησης για αυτό το lot';
 
   @override
   String kbReleaseFromLot(String name) {
-    return 'Release from the Lot of $name';
+    return 'Αποδέσμευση από το Lot του $name';
   }
 
   @override
-  String get shellMyChart => 'My chart';
+  String get shellMyChart => 'Το χάρτι μου';
 
   @override
-  String get shellMyChartSetUp => 'My chart: add your birth details';
+  String get shellMyChartSetUp =>
+      'Το χάρτι μου: προσθήκη των στοιχείων γέννησής σας';
 
   @override
-  String get kbFactsGeneralHeading => 'KEY FACTS';
+  String get kbFactsGeneralHeading => 'ΚΥΡΙΑ ΣΗΜΕΙΑ';
 
   @override
-  String get chartMansions => 'Mansions';
+  String get chartMansions => 'Μανσίες';
 
   @override
-  String get chartMansionsSemantic => 'Lunar mansions, the Moon\'s 28 stations';
+  String get chartMansionsSemantic =>
+      'Σελήνιακές μανσίες, οι 28 σταθμοί της Σελήνης';
 
   @override
-  String get chartMansionsEqual => 'Equal';
+  String get chartMansionsEqual => 'Ίσες';
 
   @override
-  String get chartMansionsEqualSemantic =>
-      '28 equal mansions counted from 0° Aries';
+  String get chartMansionsEqualSemantic => '28 ίσες μάνσινες από 0° Κριό';
 
   @override
-  String get chartMansionsStars => 'By the stars';
+  String get chartMansionsStars => 'Από τα άστρα';
 
   @override
-  String get chartMansionsStarsSemantic =>
-      'Mansions measured from their marker stars';
+  String get chartMansionsStarsSemantic => 'Μάνσινες με βάση τα σημεία τους';
 
   @override
-  String get chartMansionsAll => 'All 28';
+  String get chartMansionsAll => 'Όλες οι 28';
 
   @override
   String chartMansionTitle(String name, String number) {
-    return '$name · mansion $number';
+    return '$name · μάνσινη $number';
   }
 
   @override
   String chartMoonMansion(String name, String number) {
-    return 'Moon in $name, lunar mansion $number';
+    return 'Σελήνη σε $name, σεληνιακή μάνσινη $number';
   }
 
   @override
   String chartMansionSpan(String from, String to) {
-    return 'From $from to $to';
+    return 'Από $from έως $to';
   }
 
   @override
   String chartMansionStar(String star) {
-    return 'Marker star: $star';
+    return 'Σήμανση αστέρας: $star';
   }
 
   @override
-  String get setCdMansions => 'Lunar Mansions on New Charts';
+  String get setCdMansions => 'Σελινιακές μάνσινες σε νέα χάρτη';
 
   @override
-  String get setCdMansionsOff => 'Off';
+  String get setCdMansionsOff => 'Απενεργοποιημένο';
 
   @override
-  String get setCdMansionsEqual => '28 equal parts';
+  String get setCdMansionsEqual => '28 ίσα μέρη';
 
   @override
-  String get setCdMansionsStars => 'By their stars';
+  String get setCdMansionsStars => 'Από τα άστρα τους';
 
   @override
-  String get setCdWhatMansions => 'What are lunar mansions?';
+  String get setCdWhatMansions => 'Τι είναι οι σεληνιακές μάνσινες;';
 
   @override
-  String get kbSectionMansionNatal => 'Born with the Moon here';
+  String get kbSectionMansionNatal => 'Γεννημένος με την Σελήνη εδώ';
 
   @override
-  String get kbSectionMansionTiming => 'Choosing times';
+  String get kbSectionMansionTiming => 'Επιλογή χρόνου';
 
   @override
-  String get kbMansionFavours => 'Good for';
+  String get kbMansionFavours => 'Καλό για';
 
   @override
-  String get kbMansionAvoid => 'Best avoided';
+  String get kbMansionAvoid => 'Να αποφεύγεται';
 
   @override
-  String get kbMansionPurpose => 'Purpose';
+  String get kbMansionPurpose => 'Σκοπός';
 
   @override
-  String get kbMansionImage => 'Image';
+  String get kbMansionImage => 'Εικόνα';
 
   @override
-  String get kbMansionMaterial => 'Material';
+  String get kbMansionMaterial => 'Υλικό';
 
   @override
-  String get kbMansionIncense => 'Incense';
+  String get kbMansionIncense => 'Θυμίαμα';
 
   @override
-  String get kbMansionSpirit => 'Lord of the mansion';
+  String get kbMansionSpirit => 'Κύριος της μάνσινης';
 
   @override
   String get skyZodiacHint =>
-      'Real constellations, true positions seen from the place, and the fixed stars.';
+      'Πραγματικές созвезδίες, αληθινές θέσεις από τον τόπο, και τα σταθερά άστρα.';
 
   @override
   String skyBodyIn(String body, String constellation) {
-    return '$body in $constellation';
+    return '$body σε $constellation';
   }
 
   @override
   String skyNearBoundary(String constellation, String deg) {
-    return 'Near the boundary with $constellation ($deg°)';
+    return 'Κοντά στα όρια με $constellation ($deg°)';
   }
 
   @override
   String skyFromBoundary(String deg, String constellation) {
-    return '$deg° from the $constellation boundary';
+    return '$deg° από τα όρια του $constellation';
   }
 
   @override
   String skySpokenBoundary(String base, String deg, String constellation) {
-    return '$base, $deg degrees from the $constellation boundary';
+    return '$base, $deg βαθμούς από τα όρια του $constellation';
   }
 
   @override
   String skyRaDec(String ra, String dec) {
-    return 'RA $ra, Dec $dec';
+    return 'ΑΑ $ra, Δεκ $dec';
   }
 
   @override
   String skyEclipticLatitude(String deg) {
-    return '$deg° from the ecliptic';
+    return '$deg° από την εκλιπτική';
   }
 
   @override
   String skyStarMag(String mag) {
-    return 'Fixed star, magnitude $mag';
+    return 'Σταθερό αστέρας, magnituda $mag';
   }
 
   @override
   String skyStarSpoken(String star, String constellation, String mag) {
-    return '$star, fixed star in $constellation, magnitude $mag';
+    return '$star, σταθερό αστέρας σε $constellation, magnituda $mag';
   }
 
   @override
   String skyOpenStar(String star) {
-    return 'Read about $star';
+    return 'Διαβάστε για $star';
   }
 
   @override
   String skyBandSummary(String from, String to, String held) {
-    return 'Actual sky, from $from to $to degrees along the ecliptic. $held.';
+    return 'Πραγματικός ουρανός, από $from έως $to βαθμούς κατά την εκλιπτική. $held.';
   }
 
   @override
   String get skyBandHint =>
-      'Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.';
+      'Σύρτε προς πάνω ή κάτω για να κινεθείτε στον ουρανό. Σέρφαρε για να μετακινηθείτε, πιντσάρετε για να μεγαλώσετε. Πατήστε N για το επόμενο όνομα αστέρα.';
 
   @override
   String skyOffLeft(String label) {
-    return '$label, off to the left';
+    return '$label, στα αριστερά';
   }
 
   @override
   String skyOffRight(String label) {
-    return '$label, off to the right';
+    return '$label, στα δεξιά';
   }
 
   @override
   String skyConstellation(String constellation) {
-    return '$constellation, constellation';
+    return '$constellation, созвездие';
   }
 
   @override
   String skyConstellationHolds(String constellation, String bodies) {
-    return '$constellation, constellation, holds $bodies';
+    return '$constellation, созвездие, κρατά $bodies';
   }
 
   @override
-  String get skyAnd => ' and ';
+  String get skyAnd => ' και ';
 
   @override
-  String get skyLookNorth => 'Look further north';
+  String get skyLookNorth => 'Περαιτέρω βορειά';
 
   @override
-  String get skyLookSouth => 'Look further south';
+  String get skyLookSouth => 'Περαιτέρω νότια';
 
   @override
-  String get almTitle => 'Almanac';
+  String get almTitle => 'Ημερολόγιο';
 
   @override
-  String get almSubtitle => 'Planting by the signs';
+  String get almSubtitle => 'Φυτεία κατά τα ζώδια';
 
   @override
   String get almFeatureSub =>
-      'Moon signs, the Man of Signs and best days for garden and farm work';
+      'Σελήνη στα ζώδια, ο Άνθρωπος των Ζωδίων και οι καλύτερες ημέρες για εργασίες κήπου και αγρότηκας';
 
   @override
   String get almHeritageNote =>
-      'This is the old almanac way of working by the Moon, kept here as heritage from Appalachian and American farm families. It is folklore, not growing advice: your soil, your weather and your seed packet still have the last word.';
+      'Αυτός είναι ο παλιός τρόπος εργασίας με την Σελήνη του ημερολογίου, διατηρημένος εδώ ως κληρονομιά από αγροτικές οικογένειες των Απαλατσίων και της Αμερικής. Είναι παραδοσιακή γνώση, όχι συμβουλή καλλιέργειας: το έδαφος σας, ο καιρός και το σακέτο σπόρων σας έχουν την τελευταία λέξη.';
 
   @override
-  String get almReadTradition => 'Planting by the signs';
+  String get almReadTradition => 'Φυτεία κατά τα ζώδια';
 
   @override
-  String get almReadManOfSigns => 'The Man of Signs';
+  String get almReadManOfSigns => 'Ο Άνθρωπος των Ζωδίων';
 
   @override
-  String get almReadLore => 'Almanac lore';
+  String get almReadLore => 'Παραδοσιακή γνώση ημερολογίου';
 
   @override
   String almPlaceNote(String zone, String place) {
-    return 'Days run midnight to midnight in $zone, for $place.';
+    return 'Οι ημέρες τρέχουν από μεσάνυχτα σε μεσάνυχτα στην $zone, για $place.';
   }
 
   @override
-  String get almZodiacMenu => 'Which signs';
+  String get almZodiacMenu => 'Ποια ζώδια';
 
   @override
-  String get almZodiacTropical => 'Tropical signs, as most almanacs';
+  String get almZodiacTropical => 'Τροπικά ζώδια, όπως τα περισσή ημερολόγια';
 
   @override
   String get almZodiacSidereal =>
-      'Sidereal signs, closer to the stars the Moon is among';
+      'Σιδηρικά ζώδια, πιο κοντά στα άστρα μεταξύ των οποίων είναι η Σελήνη';
 
   @override
   String almFertility(String rating) {
     String _temp0 = intl.Intl.selectLogic(rating, {
-      'fruitful': 'Fruitful',
-      'semi_fruitful': 'Fair',
-      'other': 'Barren',
+      'fruitful': 'Πληθυόμενο',
+      'semi_fruitful': 'Μέτριο',
+      'other': 'Απληστό',
     });
     return '$_temp0';
   }
@@ -15082,10 +15293,10 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String almElement(String element) {
     String _temp0 = intl.Intl.selectLogic(element, {
-      'fire': 'Fire sign',
-      'earth': 'Earth sign',
-      'air': 'Air sign',
-      'other': 'Water sign',
+      'fire': 'Πυρινό ζώδιο',
+      'earth': 'Γαινοζώδιο',
+      'air': 'Αερόζώδιο',
+      'other': 'Υδρινό ζώδιο',
     });
     return '$_temp0';
   }
@@ -15093,45 +15304,45 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String almBodyPart(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
-      'head': 'the head',
-      'neck': 'the neck',
-      'arms': 'the arms',
-      'breast': 'the breast',
-      'heart': 'the heart',
-      'bowels': 'the bowels',
-      'loins': 'the loins',
-      'secrets': 'the secrets',
-      'thighs': 'the thighs',
-      'knees': 'the knees',
-      'legs': 'the legs',
-      'other': 'the feet',
+      'head': 'το κεφάλι',
+      'neck': 'ο τραχήλος',
+      'arms': 'τα βραχιά',
+      'breast': 'το στήθος',
+      'heart': 'η καρδιά',
+      'bowels': 'τα έντερα',
+      'loins': 'οι λarniές',
+      'secrets': 'τα μυστικά',
+      'thighs': 'τα μηρά',
+      'knees': 'τα γόνατα',
+      'legs': 'τα πόδια',
+      'other': 'τα πόδια',
     });
     return '$_temp0';
   }
 
   @override
   String almMoonIn(String sign) {
-    return 'Moon in $sign';
+    return 'Σελήνη στο $sign';
   }
 
   @override
   String almSignsIn(String part) {
-    return 'The signs are in $part';
+    return 'Τα ζώδια είναι στο $part';
   }
 
   @override
-  String get almLight => 'Light of the Moon (waxing)';
+  String get almLight => 'Φως της Σελήνης (αύξηση)';
 
   @override
-  String get almDark => 'Dark of the Moon (waning)';
+  String get almDark => 'Σκοτάδι της Σελήνης (μείωση)';
 
   @override
   String almQuarter(String quarter) {
     String _temp0 = intl.Intl.selectLogic(quarter, {
-      '1': 'First quarter',
-      '2': 'Second quarter',
-      '3': 'Third quarter',
-      'other': 'Fourth quarter',
+      '1': 'Πρώτο τέταρτο',
+      '2': 'Δεύτερο τέταρτο',
+      '3': 'Τρίτο τέταρτο',
+      'other': 'Τέταρτο τέταρτο',
     });
     return '$_temp0';
   }
@@ -15139,35 +15350,36 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String almPhaseEvent(String kind, String time) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'first_quarter': 'First quarter',
-      'full_moon': 'Full Moon',
-      'other': 'Last quarter',
+      'new_moon': 'Νεomenία',
+      'first_quarter': 'Πρώτο τέταρτο',
+      'full_moon': 'Πλησήνη',
+      'other': 'Τελευταίο τέταρτο',
     });
-    return '$_temp0 at $time';
+    return '$_temp0 στο $time';
   }
 
   @override
   String almSignChange(String sign, String time) {
-    return 'The Moon enters $sign at $time';
+    return 'Η Σελήνη μπαίνει στο $sign στο $time';
   }
 
   @override
-  String get almGoodFor => 'Good for';
+  String get almGoodFor => 'Καλό για';
 
   @override
-  String get almAvoid => 'Better to wait';
+  String get almAvoid => 'Καλύτερα να περιμένετε';
 
   @override
-  String get almNothingToday => 'The almanac says nothing either way today.';
+  String get almNothingToday =>
+      'Το ημερολόγιο δεν λέει τίποτα καλά ή καλά σήμερα.';
 
   @override
   String almVerdict(String verdict) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Best',
-      'good': 'Good',
-      'neutral': 'Neither',
-      'other': 'Avoid',
+      'best': 'Καλύτερο',
+      'good': 'Καλό',
+      'neutral': 'Ουδέτερο',
+      'other': 'Να αποφύγετε',
     });
     return '$_temp0';
   }
@@ -15175,23 +15387,23 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String almJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'Plant above-ground crops',
-      'plant_root': 'Plant root crops',
-      'transplant': 'Transplant',
-      'graft': 'Graft',
-      'flowers': 'Plant flowers',
-      'weed': 'Weed, clear and kill pests',
-      'harvest': 'Harvest and store',
-      'can': 'Can and pickle',
-      'kraut': 'Make kraut',
-      'cut_timber': 'Cut timber, posts and shingles',
-      'set_posts': 'Set posts and lay roofs',
-      'hair': 'Cut hair to grow',
-      'wean': 'Wean',
-      'castrate': 'Castrate and dehorn',
-      'butcher': 'Butcher',
-      'set_eggs': 'Set eggs',
-      'other': 'Other work',
+      'plant_above': 'Φύτευση επάνω από το έδαφος',
+      'plant_root': 'Φύτευση ριζοκλαδικών',
+      'transplant': 'Μεταφύτευση',
+      'graft': 'Εμβολή',
+      'flowers': 'Φύτευση λουλουδιών',
+      'weed': 'Απόσπασμα, καθαρισμός και απομάκρυνση ζημιών',
+      'harvest': 'Συλλογή και αποθήκευση',
+      'can': 'Κονσερβogénesis και μπόρτσ',
+      'kraut': 'Καλαμπόκι',
+      'cut_timber': 'Κοπή ξυλείας, στύλ και σιντιρ',
+      'set_posts': 'Θέση στύλ και στέγωση',
+      'hair': 'Κόψτε μαλλιά για να μεγαλώσει',
+      'wean': 'Απογαλακτισμός',
+      'castrate': 'Ασθενεία και αποκέφαλιση',
+      'butcher': 'Μαγειρική',
+      'set_eggs': 'Θέση αυγών',
+      'other': 'Άλλη εργασία',
     });
     return '$_temp0';
   }
@@ -15199,9 +15411,9 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String almStance(String stance) {
     String _temp0 = intl.Intl.selectLogic(stance, {
-      'favour': 'In favour',
-      'avoid': 'Against',
-      'other': 'Sources disagree',
+      'favour': 'Σε όψη',
+      'avoid': 'Κατά',
+      'other': 'Οι πηγές δεν συμφωνούν',
     });
     return '$_temp0';
   }
@@ -15280,16 +15492,16 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get almBestDaysTitle => 'Best days for…';
+  String get almBestDaysTitle => 'Καλύτερες ημέρες για…';
 
   @override
   String almBestDaysHint(String days) {
-    return 'The next $days days, best first.';
+    return 'Τα επόμενα $days ημέρες, καλύτερα πρώτα.';
   }
 
   @override
   String almBestDaysNone(String days) {
-    return 'No good days for this in the next $days days. The signs come round again; look at a later month.';
+    return 'Καμιά καλή ημέρα για αυτό στα επόμενα $days ημέρες. Τα ζώδια ξαναγίνονται; κοιτάξτε έναν πιο καθυστέρημένο μήνα.';
   }
 
   @override
@@ -15299,52 +15511,52 @@ class AppLocalizationsEl extends AppLocalizations {
     String sign,
     String quarter,
   ) {
-    return '$date: $verdict. Moon in $sign, $quarter.';
+    return '$date: $verdict. Σελήνη στο $sign, $quarter.';
   }
 
   @override
   String almCellJob(String verdict, String job) {
-    return '$verdict for $job';
+    return '$verdict για $job';
   }
 
   @override
-  String get almAlertMe => 'Remind me the evening before the next good day';
+  String get almAlertMe => 'Υπενθύμιση το απόγευμα πριν την επόμενη καλή ημέρα';
 
   @override
   String almAlertOn(String job) {
-    return 'Reminder on: $job. It comes the evening before.';
+    return 'Υπενθύμιση ενεργοποιημένη: $job. Έρχεται το απόγευμα πριν.';
   }
 
   @override
   String almAlertOff(String job) {
-    return 'Reminder off: $job.';
+    return 'Υπενθύμιση απενεργοποιημένη: $job.';
   }
 
   @override
-  String get almLoading => 'Turning the almanac page…';
+  String get almLoading => 'Αναστρέφοντας τη σελίδα του ημερολογίου…';
 
   @override
   String almLoadFailed(String reason) {
-    return 'The almanac page would not open: $reason';
+    return 'Η σελίδα του ημερολογίου δεν άνοιξε: $reason';
   }
 
   @override
   String get almLightDarkNote =>
-      'Light and dark follow the almanacs: waxing is the light of the Moon, waning the dark. Some old-timers kept the dark nights for the last three nights before the new Moon.';
+      'Το φως και το σκοτάδι ακολουθούν τα ημερολόγια: το αυξάμενο φεγγάρι είναι το φως, το φθίνων το σκοτάδι. Κάποιοι παλιοί κρατούσαν τις σκοτεινές νύχτες για τις τελευταίες τρεις νύχτες πριν από τη νέα Σελήνη.';
 
   @override
-  String get almNotifCategory => 'Almanac: planting by the signs';
+  String get almNotifCategory => 'Ημερολόγιο: φυτική σπαρτή με τα ζώδια';
 
   @override
   String get almNotifJobsHint =>
-      'Remind me the evening before the next good day to:';
+      'Να με θυμώνεις το βράδυ πριν από την επόμενη καλή ημέρα για:';
 
   @override
-  String get cyclesSectionTitle => 'Cyclic Index';
+  String get cyclesSectionTitle => 'Κυκλικός Δείκτης';
 
   @override
   String get cyclesIntro =>
-      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+      'Προσθέστε τις δέκα γωνίες μεταξύ Δία, Κρόνου, Ουρανού, Ποσειδ�ωνα και Πλούτωνα. Ένα χαμηλό σύνολο σημαίνει ότι οι αργοί πλανήτες είναι συνηγμένοι σε ένα μέρος του ουρανού και πολλά από τα κύκλους τους αρχίζουν ξανά μαζί; ένα υψηλό σύνολο σημαίνει ότι είναι εξαπομείνωμένοι. Ο Barbault διάβασε τα χαμηλά ως χρονές συλλογικής πίεσης και τα υψηλά ως πιο ήρεμες διαστήματα. 1080° είναι το όριο, όταν οι πέντε είναι εξαπομείνωμένοι όσο μπορεί να είναι.';
 
   @override
   String cyclesValueOn(String date) {
@@ -15422,73 +15634,73 @@ class AppLocalizationsEl extends AppLocalizations {
       'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
 
   @override
-  String get stargazeTitle => 'Stargazing';
+  String get stargazeTitle => 'Αστρονομία';
 
   @override
   String get stargazeToolSub =>
-      'Dark nights, planets, the Milky Way and alerts';
+      'Σκοτεινές νύχτες, πλανήτες, η Γαλαξίας και ειδοποιήσεις';
 
   @override
   String get stargazeLensHint =>
-      'Tonight\'s dark hours, planets and the Milky Way';
+      'Τα σκοτεινά ωρά της νύχτας σήμερα, πλανήτες και η Γαλαξίας';
 
   @override
-  String get stargazeTonightButton => 'Tonight';
+  String get stargazeTonightButton => 'Απόψε';
 
   @override
   String stargazeTonightFrom(String place) {
-    return 'Tonight from $place';
+    return 'Απόψε από $place';
   }
 
   @override
-  String get stargazeChangePlace => 'Change place';
+  String get stargazeChangePlace => 'Αλλαγή τόπου';
 
   @override
-  String get stargazeNeedPlaceTitle => 'Where do you look up from?';
+  String get stargazeNeedPlaceTitle => 'Από πού παρατηρείτε;';
 
   @override
   String get stargazeNeedPlaceBody =>
-      'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.';
+      'Επιλέξτε τον τόπο σας και το PARABOLA υπολογίζει τα δικά σας σκοτεινά ωρά, πλανήτες και μετεωροβομβαρδismenά, απευθείας σε αυτήν τη συσκευή.';
 
   @override
-  String get stargazeChoosePlace => 'Choose a place';
+  String get stargazeChoosePlace => 'Επιλέξτε έναν τόπο';
 
   @override
-  String get stargazeLoading => 'Reading tonight\'s sky…';
+  String get stargazeLoading => 'Ανάγνωση του ουρανού της νύχτας σήμερα…';
 
   @override
   String stargazeError(String reason) {
-    return 'The sky couldn\'t be worked out: $reason';
+    return 'Ο ουρανός δεν μπόρεσε να υπολογιστεί: $reason';
   }
 
   @override
-  String get stargazeRetry => 'Try again';
+  String get stargazeRetry => 'Δοκιμάστε ξανά';
 
   @override
-  String get stargazeSunset => 'Sunset';
+  String get stargazeSunset => 'Δύση ήλιου';
 
   @override
-  String get stargazeSunrise => 'Sunrise';
+  String get stargazeSunrise => 'Ανατολή ήλιου';
 
   @override
-  String get stargazeDarkFrom => 'Dark from';
+  String get stargazeDarkFrom => 'Σκοτεινό από';
 
   @override
-  String get stargazeDarkUntil => 'Dark until';
+  String get stargazeDarkUntil => 'Σκοτεινό μέχρι';
 
   @override
   String stargazeDuration(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours ώ $minutes λεπτ';
   }
 
   @override
   String stargazeDarkHours(String duration) {
-    return '$duration of true darkness';
+    return '$duration από αληθινό σκοτάδι';
   }
 
   @override
   String get stargazeNoDarkness =>
-      'No truly dark sky tonight: twilight or moonlight lasts all night.';
+      'Καμία αληθινά σκοτεινή νύχτα σήμερα: ο ορθρινός ή ο εσπερινός φως ή το φεγγάρι διαρκεί όλη τη νύχτα.';
 
   @override
   String stargazeTimelineSemantics(
@@ -15497,59 +15709,59 @@ class AppLocalizationsEl extends AppLocalizations {
     String moon,
     String sunrise,
   ) {
-    return 'Tonight\'s sky from noon to noon. $sunset. $dark. $moon. $sunrise.';
+    return 'Ο ουρανός της νύχτας από το μεσημέρι μέχρι το μεσημέρι. $sunset. $dark. $moon. $sunrise.';
   }
 
   @override
   String stargazeSunsetAt(String time) {
-    return 'Sunset at $time';
+    return 'Δύση ήλιου στις $time';
   }
 
   @override
   String stargazeSunriseAt(String time) {
-    return 'Sunrise at $time';
+    return 'Ανατολή ήλιου στις $time';
   }
 
   @override
-  String get stargazeNoSunset => 'The Sun does not set';
+  String get stargazeNoSunset => 'Ο Ήλιος δεν δύνει';
 
   @override
-  String get stargazeNoSunrise => 'The Sun does not rise';
+  String get stargazeNoSunrise => 'Ο Ήλιος δεν ανατέλει';
 
   @override
   String stargazeDarkSpan(String from, String until) {
-    return 'Truly dark from $from to $until';
+    return 'Αληθινά σκοτεινό από $from έως $until';
   }
 
   @override
   String stargazeMoonLine(String phase, String percent) {
-    return '$phase, $percent% lit';
+    return '$phase, $percent% φωτεινό';
   }
 
   @override
   String stargazeMoonrise(String time) {
-    return 'Moonrise $time';
+    return 'Ανατολή φεγγαριού $time';
   }
 
   @override
   String stargazeMoonset(String time) {
-    return 'Moonset $time';
+    return 'Δύση φεγγαριού $time';
   }
 
   @override
-  String get stargazeMoonNoRiseSet => 'No moonrise or moonset tonight';
+  String get stargazeMoonNoRiseSet => 'Καμία ανατολή ή δύση φεγγαριού απόψε';
 
   @override
-  String get stargazeLegendDark => 'True darkness';
+  String get stargazeLegendDark => 'Αληθινό σκοτάδι';
 
   @override
-  String get stargazeLegendMoon => 'Moon up';
+  String get stargazeLegendMoon => 'Το Φεγγάρι είναι ανώτατο';
 
   @override
-  String get stargazeLegendCore => 'Milky Way core';
+  String get stargazeLegendCore => 'Κέντρο της Γαλαξίας';
 
   @override
-  String get stargazeMilkyWayTitle => 'Milky Way core';
+  String get stargazeMilkyWayTitle => 'Κέντρο της Γαλαξίας';
 
   @override
   String stargazeCoreWindow(
@@ -15559,26 +15771,28 @@ class AppLocalizationsEl extends AppLocalizations {
     String alt,
     String dir,
   ) {
-    return 'Up in a dark sky $from–$until. Best at $best, $alt° high in the $dir.';
+    return 'Άνω σε σκοτεινό ουρανό $from–$until. Καλύτερο στις $best, $alt° ψηλά στην $dir.';
   }
 
   @override
   String get stargazeCoreNotTonight =>
-      'Not up in a dark sky tonight. The best nights are listed below.';
+      'Δεν είναι ανώτατο σε σκοτεινό ουρανό απόψε. Οι καλύτερες νύχτες είναι παρακάτω.';
 
   @override
   String stargazeCoreLow(String alt) {
-    return 'Too low from here: at this latitude the core never climbs above $alt°.';
+    return 'Πολύ χαμηλό από εδώ: σε αυτό το γεωγραφικό πλάτος το κέντρο δεν ανεβαίνει πάνω από $alt°.';
   }
 
   @override
-  String get stargazeCoreNever => 'The core never rises at this latitude.';
+  String get stargazeCoreNever =>
+      'Το κέντρο δεν ανατέλει σε αυτό το γεωγραφικό πλάτος.';
 
   @override
-  String get stargazePlanetsTitle => 'Planets tonight';
+  String get stargazePlanetsTitle => 'Πλανήτες σήμερα το βράδυ';
 
   @override
-  String get stargazeNoPlanets => 'No planets in a dark enough sky tonight.';
+  String get stargazeNoPlanets =>
+      'Καμία планета σε αρκετά σκοτεινό ουρανό σήμερα το βράδυ.';
 
   @override
   String stargazePlanetLine(
@@ -15588,216 +15802,217 @@ class AppLocalizationsEl extends AppLocalizations {
     String dir,
     String mag,
   ) {
-    return '$when. Best at $time, $alt° high in the $dir. Magnitude $mag.';
+    return '$when. Καλύτερα στις $time, $alt° ψηλά προς την $dir. Αστερική magnituda $mag.';
   }
 
   @override
-  String get stargazeEvening => 'Evening';
+  String get stargazeEvening => 'Βράδυ';
 
   @override
-  String get stargazeMorning => 'Before dawn';
+  String get stargazeMorning => 'Πριν το orthogonal';
 
   @override
-  String get stargazeAllNight => 'All night';
+  String get stargazeAllNight => 'Όλη τη νύχτα';
 
   @override
-  String get stargazeBinoculars => 'Binoculars';
+  String get stargazeBinoculars => 'Διόπτρες';
 
   @override
-  String get stargazeTelescope => 'Telescope';
+  String get stargazeTelescope => 'Τηλεσκόπιο';
 
   @override
-  String get stargazeDirN => 'north';
+  String get stargazeDirN => 'βορρά';
 
   @override
-  String get stargazeDirNE => 'northeast';
+  String get stargazeDirNE => 'βορειοανατολικά';
 
   @override
-  String get stargazeDirE => 'east';
+  String get stargazeDirE => 'ανατολικά';
 
   @override
-  String get stargazeDirSE => 'southeast';
+  String get stargazeDirSE => 'νοτιοανατολικά';
 
   @override
-  String get stargazeDirS => 'south';
+  String get stargazeDirS => 'νότου';
 
   @override
-  String get stargazeDirSW => 'southwest';
+  String get stargazeDirSW => 'νοτιοδυτικά';
 
   @override
-  String get stargazeDirW => 'west';
+  String get stargazeDirW => 'δυτικά';
 
   @override
-  String get stargazeDirNW => 'northwest';
+  String get stargazeDirNW => 'βοροδυτικά';
 
   @override
-  String get stargazeUpcomingTitle => 'Coming up';
+  String get stargazeUpcomingTitle => 'Επόμενα';
 
   @override
-  String get stargazeUpcomingLoading => 'Scanning the coming year…';
+  String get stargazeUpcomingLoading => 'Σάρωση του επόμενου έτους…';
 
   @override
   String get stargazeUpcomingEmpty =>
-      'Nothing major from here in the coming year. New moons still bring dark nights.';
+      'Τίποτα σημαντικό από εδώ στο επόμενο έτος. Οι νεomenes φέρνουν ακόμη σκοτεινές νύχτες.';
 
   @override
-  String get stargazeAlertMe => 'Alert me';
+  String get stargazeAlertMe => 'Ενημέρωσέ με';
 
   @override
-  String get stargazeAlertSet => 'Alert set';
+  String get stargazeAlertSet => 'Ενημέρωση ορίστηκε';
 
   @override
   String stargazeAlertMeFor(String event) {
-    return 'Alert me: $event';
+    return 'Ενημέρωσέ με: $event';
   }
 
   @override
   String stargazeAlertSetFor(String event) {
-    return 'Alert set: $event';
+    return 'Ενημέρωση: $event';
   }
 
   @override
-  String get stargazeAlertSaved => 'You\'ll get a reminder a few hours before.';
+  String get stargazeAlertSaved => 'Θα λάβετε υπενθύμιση λίγες ώρες πριν.';
 
   @override
-  String get stargazeAlertRemoved => 'Alert removed.';
+  String get stargazeAlertRemoved => 'Η ενημέρωση αφαιρέθηκε.';
 
   @override
   String stargazeAlertFailed(String reason) {
-    return 'The alert couldn\'t be saved: $reason';
+    return 'Η ενημέρωση δεν pudo να αποθηκευτεί: $reason';
   }
 
   @override
-  String get stargazeAlertSettings => 'Automatic stargazing alerts';
+  String get stargazeAlertSettings =>
+      'Αυτόματες ενημερώσεις παρατήρησης ουρανού';
 
   @override
   String stargazeEvParadeEvening(int count) {
-    return '$count planets in the evening sky';
+    return '$count πλανήτες στον βραχύομο ουρανό';
   }
 
   @override
   String stargazeEvParadeMorning(int count) {
-    return '$count planets before dawn';
+    return '$count πλανήτες πριν το orthogonal';
   }
 
   @override
   String stargazeEvShower(String name) {
-    return '$name peak';
+    return 'Κορυφή $name';
   }
 
   @override
   String stargazeEvShowerSub(String rate, String moon) {
-    return 'Up to $rate meteors an hour. $moon';
+    return 'Μέχρι $rate μετεωρίτες την ώρα. $moon';
   }
 
   @override
-  String get stargazeMoonNone => 'No Moon in the way.';
+  String get stargazeMoonNone => 'Καμία Σελήνη στη διαδρομή.';
 
   @override
-  String get stargazeMoonSome => 'Some moonlight.';
+  String get stargazeMoonSome => 'Μερικό φως Σελήνης.';
 
   @override
-  String get stargazeMoonStrong => 'A bright Moon hides the faint ones.';
+  String get stargazeMoonStrong => 'Ένα λαμπρό Σελήνη κρύβει τα αδύνατα.';
 
   @override
-  String get stargazeEvMilkyWay => 'Milky Way core night';
+  String get stargazeEvMilkyWay => 'Νύχτα πυρήνα Γαλαξίου';
 
   @override
   String stargazeEvMilkyWaySub(String duration) {
-    return '$duration with the core up in a dark sky';
+    return '$duration με τον πυρήνα σε σκοτεινό ουρανό';
   }
 
   @override
-  String get stargazeEvDarkWeekend => 'New-moon weekend';
+  String get stargazeEvDarkWeekend => 'Σαββατοκύριακο Νεomenias';
 
   @override
   String stargazeEvDarkWeekendSub(String duration) {
-    return '$duration of true darkness on Saturday night';
+    return '$duration αληθινού σκοτεινού το Σάββατο το βράδυ';
   }
 
   @override
-  String get stargazeEvSolarEclipse => 'Solar eclipse visible here';
+  String get stargazeEvSolarEclipse => 'Ηλιακή εκλείψης ορατή εδώ';
 
   @override
-  String get stargazeEvLunarEclipse => 'Lunar eclipse visible here';
+  String get stargazeEvLunarEclipse => 'Σελήνιος εκλείψης ορατός εδώ';
 
   @override
   String stargazeEvEclipseSub(String type, String mag) {
-    return '$type, magnitude $mag from here';
+    return '$type, μέγεθος $mag από εδώ';
   }
 
   @override
-  String get stargazeEclTotal => 'Total';
+  String get stargazeEclTotal => 'Ολική';
 
   @override
-  String get stargazeEclAnnular => 'Annular';
+  String get stargazeEclAnnular => 'Κυκλική';
 
   @override
-  String get stargazeEclHybrid => 'Hybrid';
+  String get stargazeEclHybrid => 'Υβριδική';
 
   @override
-  String get stargazeEclPartial => 'Partial';
+  String get stargazeEclPartial => 'Μερική';
 
   @override
-  String get stargazeEclPenumbral => 'Penumbral';
+  String get stargazeEclPenumbral => 'Πενμβραλική';
 
   @override
   String stargazeEvOccultation(String body) {
-    return 'The Moon covers $body';
+    return 'Η Σελήνη καλύπτει το $body';
   }
 
   @override
-  String get stargazeShowerQUA => 'Quadrantids';
+  String get stargazeShowerQUA => 'Κουαραντιδές';
 
   @override
-  String get stargazeShowerLYR => 'Lyrids';
+  String get stargazeShowerLYR => 'Λυρίδες';
 
   @override
-  String get stargazeShowerETA => 'Eta Aquariids';
+  String get stargazeShowerETA => 'Ήτα Αкваρίδων';
 
   @override
-  String get stargazeShowerSDA => 'Southern Delta Aquariids';
+  String get stargazeShowerSDA => 'Νοτιά Δελτα Αкваρίδων';
 
   @override
-  String get stargazeShowerPER => 'Perseids';
+  String get stargazeShowerPER => 'Περσεΐδες';
 
   @override
-  String get stargazeShowerSTA => 'Southern Taurids';
+  String get stargazeShowerSTA => 'Νοτιά Ταυρίδες';
 
   @override
-  String get stargazeShowerORI => 'Orionids';
+  String get stargazeShowerORI => 'Ωριόνιδες';
 
   @override
-  String get stargazeShowerNTA => 'Northern Taurids';
+  String get stargazeShowerNTA => 'Βορειά Ταυρίδες';
 
   @override
-  String get stargazeShowerLEO => 'Leonids';
+  String get stargazeShowerLEO => 'Λεοντίδες';
 
   @override
-  String get stargazeShowerGEM => 'Geminids';
+  String get stargazeShowerGEM => 'Διδυμίδες';
 
   @override
-  String get stargazeShowerURS => 'Ursids';
+  String get stargazeShowerURS => 'Ορσίδες';
 
   @override
-  String get stargazeCatHeader => 'Stargazing at your saved place';
+  String get stargazeCatHeader => 'Αστρονομία στον αποθηκευμένο τόπο σας';
 
   @override
   String get stargazeCatHint =>
-      'Off until you switch them on. Events you tap \"Alert me\" on always arrive.';
+      'Απενεργοποιημένο μέχρι να το ενεργοποιήσετε. Τα γεγονότα στα οποία πατάτε \"Ενημέρωσέ με\" πάντα φτάνουν.';
 
   @override
-  String get stargazeCatParades => 'Planet parades';
+  String get stargazeCatParades => 'Παρέες πλανητών';
 
   @override
-  String get stargazeCatMeteors => 'Meteor shower peaks';
+  String get stargazeCatMeteors => 'Κορυφές μετεωρίδων';
 
   @override
-  String get stargazeCatMilkyWay => 'Milky Way dark nights';
+  String get stargazeCatMilkyWay => 'Νυχtia γαλαξίου';
 
   @override
-  String get stargazeCatDarkWeekends => 'New-moon dark weekends';
+  String get stargazeCatDarkWeekends => 'Νεομηνιακά σκούρα Σαββατοκύριακα';
 
   @override
-  String get stargazeCatEclipses => 'Eclipses visible from your place';
+  String get stargazeCatEclipses => 'Εκλείψεις ορατές από τον τόπο σας';
 }

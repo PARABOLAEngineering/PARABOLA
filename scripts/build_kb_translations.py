@@ -114,17 +114,27 @@ def api_key() -> str:
     )
 
 
+def nvidia_key() -> str:
+    import re
+    text = (Path.home() / ".config" / "opencode" / "opencode.json").read_text()
+    m = re.search(r'"nvidia"[\s\S]*?"apiKey"\s*:\s*"([^"]+)"', text)
+    if not m:
+        raise SystemExit("No NVIDIA key in OpenCode's config.")
+    return m.group(1)
+
+
 def call_api(messages: list[dict[str, str]], max_tokens: int, model: str) -> str:
-    key = api_key()
+    nvidia = model.startswith("nvidia/")  # Nemotron on NVIDIA's API; thinking off, or it spends the budget reasoning
+    key = nvidia_key() if nvidia else api_key()
     payload = {
         "model": model,
-        "messages": messages,
+        "messages": ([{"role": "system", "content": "/no_think"}] if nvidia else []) + messages,
         "temperature": 0.15,
         "max_tokens": max_tokens,
-        "reasoning_effort": "none",
+        **({"chat_template_kwargs": {"enable_thinking": False}} if nvidia else {"reasoning_effort": "none"}),
     }
     req = urllib.request.Request(
-        "https://api.deepseekv4pro.com/v1/chat/completions",
+        "https://integrate.api.nvidia.com/v1/chat/completions" if nvidia else "https://api.deepseekv4pro.com/v1/chat/completions",
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {key}",
