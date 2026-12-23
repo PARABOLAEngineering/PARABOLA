@@ -24,6 +24,14 @@ fn default_comet_window_days() -> f64 {
     365.0
 }
 
+fn default_parade_planets() -> u32 {
+    4
+}
+
+fn default_milky_way_limit() -> usize {
+    12
+}
+
 /// Commands represent deterministic requests that mutate state or return a specific response.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub enum Command {
@@ -616,6 +624,52 @@ pub enum Command {
         lon: Option<f64>,
         #[serde(default)]
         alt_m: Option<f64>,
+    },
+    /// One night at a place: Sun and Moon times, the truly dark window, the Milky Way core and
+    /// the planets that are up (the night containing `jd_ut`, from local noon to local noon).
+    GetNightSky {
+        jd_ut: f64,
+        lat: f64,
+        lon: f64,
+    },
+    /// Everything worth going out for between two dates at a place: planet parades, meteor
+    /// showers, Milky Way nights, new-moon weekends, local eclipses, occultations, lunations.
+    GetStargazingOutlook {
+        jd_start: f64,
+        jd_end: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_parade_planets")]
+        min_planets: u32,
+        /// Empty = all kinds.
+        #[serde(default)]
+        kinds: Vec<String>,
+    },
+    /// Evenings and mornings with at least `min_planets` bright planets up together.
+    FindPlanetParades {
+        jd_start: f64,
+        jd_end: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_parade_planets")]
+        min_planets: u32,
+        #[serde(default)]
+        include_moon: bool,
+    },
+    /// The year's major meteor showers at a place, with radiant height and Moon interference.
+    GetMeteorShowers {
+        year: i32,
+        lat: f64,
+        lon: f64,
+    },
+    /// The best Milky Way core nights between two dates, best first.
+    GetMilkyWaySeason {
+        jd_start: f64,
+        jd_end: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_milky_way_limit")]
+        limit: usize,
     },
     /// Verifies and installs the shards the app downloaded into the status's `stagingDir`.
     InstallAsteroidCatalog,
@@ -2270,6 +2324,21 @@ pub enum CommandResult {
     },
     SkyEvents {
         events: Vec<crate::sky_events::SkyEvent>,
+    },
+    NightSky {
+        report: crate::stargazing::NightReport,
+    },
+    StargazingOutlook {
+        events: Vec<crate::stargazing::StargazingEvent>,
+    },
+    PlanetParades {
+        parades: Vec<crate::stargazing::PlanetParade>,
+    },
+    MeteorShowers {
+        showers: Vec<crate::stargazing::MeteorShowerNight>,
+    },
+    MilkyWaySeason {
+        season: crate::stargazing::MilkyWaySeason,
     },
     TwilightReport {
         report: crate::twilight::TwilightReport,
@@ -3926,6 +3995,35 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ok_res!(
                 crate::sky_events::scan_sky_events(*jd_start, *jd_end, kinds, obs),
                 SkyEvents { events }
+            )
+        }
+        Command::GetNightSky { jd_ut, lat, lon } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(crate::stargazing::night_report(*jd_ut, *lat, *lon), NightSky { report })
+        }
+        Command::GetStargazingOutlook { jd_start, jd_end, lat, lon, min_planets, kinds } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(
+                crate::stargazing::stargazing_outlook(*jd_start, *jd_end, *lat, *lon, *min_planets, kinds),
+                StargazingOutlook { events }
+            )
+        }
+        Command::FindPlanetParades { jd_start, jd_end, lat, lon, min_planets, include_moon } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(
+                crate::stargazing::find_planet_parades(*jd_start, *jd_end, *lat, *lon, *min_planets, *include_moon),
+                PlanetParades { parades }
+            )
+        }
+        Command::GetMeteorShowers { year, lat, lon } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(crate::stargazing::meteor_showers(*year, *lat, *lon), MeteorShowers { showers })
+        }
+        Command::GetMilkyWaySeason { jd_start, jd_end, lat, lon, limit } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(
+                crate::stargazing::milky_way_season(*jd_start, *jd_end, *lat, *lon, *limit),
+                MilkyWaySeason { season }
             )
         }
         Command::InstallAsteroidCatalog => ok_res!(
