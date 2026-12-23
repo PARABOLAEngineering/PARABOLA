@@ -61,6 +61,9 @@ pub struct NotificationCategorySettings {
     /// Custom-election reminders created from the Electional Lab or CLI.
     #[serde(default = "default_true")]
     pub elections: bool,
+    /// Planting-by-the-signs reminders for the jobs in `almanac_jobs`. Off until asked for.
+    #[serde(default)]
+    pub almanac: bool,
 }
 
 impl Default for NotificationCategorySettings {
@@ -75,6 +78,7 @@ impl Default for NotificationCategorySettings {
             stations: true,
             custom_watches: true,
             elections: true,
+            almanac: false,
         }
     }
 }
@@ -128,6 +132,12 @@ pub struct NotificationPreferences {
     /// predates that and stays for stored preferences).
     #[serde(default)]
     pub midpoint_targets: Vec<i32>,
+    /// Almanac jobs (`almanac::JOBS`) to be reminded of the evening before their next good day.
+    #[serde(default)]
+    pub almanac_jobs: Vec<String>,
+    /// Sidereal ayanamsa code for the almanac's Moon signs; `None` is tropical, as most almanacs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub almanac_sidereal_ayanamsa: Option<i32>,
 }
 
 use crate::serde_defaults::default_true;
@@ -178,6 +188,8 @@ impl Default for NotificationPreferences {
             quiet_end_hour: default_quiet_end(),
             per_chart_overrides: BTreeMap::new(),
             midpoint_targets: Vec::new(),
+            almanac_jobs: Vec::new(),
+            almanac_sidereal_ayanamsa: None,
         }
     }
 }
@@ -193,6 +205,9 @@ impl NotificationPreferences {
         self.midpoint_targets.sort_unstable();
         self.midpoint_targets.dedup();
         self.midpoint_targets.truncate(24);
+        self.almanac_jobs.retain(|j| crate::almanac::JOBS.contains(&j.as_str()));
+        self.almanac_jobs.sort_unstable();
+        self.almanac_jobs.dedup();
         self.default_lead_days = self.default_lead_days.clamp(0, 60);
         self.horizon_days = self.horizon_days.clamp(1, 180);
         self.check_interval_minutes = self.check_interval_minutes.clamp(5, 1440);
@@ -664,6 +679,68 @@ fn jd_to_datetime_utc(jd_ut: f64) -> DateTime<Utc> {
         .unwrap_or_else(Utc::now)
 }
 
+/// One reminder per chosen job: its next best day in the horizon, else its next good
+/// one, never today. Notified at about 18:00 local the evening before.
+fn almanac_alerts(prefs: &NotificationPreferences, tz_name: &str, now_dt: DateTime<Utc>) -> Vec<AstroAlertItem> {
+    let Ok(tz) = tz_name.parse::<chrono_tz::Tz>() else { return Vec::new() };
+    let today = now_dt.with_timezone(&tz).date_naive().format("%Y-%m-%d").to_string();
+    let Ok(days) = crate::almanac::compute_almanac(
+        &today,
+        prefs.horizon_days.clamp(2, 180),
+        tz_name,
+        prefs.almanac_sidereal_ayanamsa,
+    ) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for job in &prefs.almanac_jobs {
+        let pick = |want: &str| {
+            days.iter().skip(1).find_map(|d| {
+                let v = d.jobs.iter().find(|v| &v.job == job && v.verdict == want)?;
+                Some((d, v))
+            })
+        };
+        let Some((d, v)) = pick("best").or_else(|| pick("good")) else { continue };
+        let event_dt = jd_to_datetime_utc(d.jd_start);
+        // shortcut: 6 h before local midnight is 18:00 except on a DST change night.
+        let notify_dt = jd_to_datetime_utc(d.jd_start - 0.25).max(now_dt);
+        let label = crate::almanac::job_label(job);
+        let title = if v.verdict == "best" {
+            format!("Tomorrow is one of the best days to {label}")
+        } else {
+            format!("Tomorrow is a good day to {label}")
+        };
+        let why = v
+            .reasons
+            .iter()
+            .find(|r| r.stance == crate::almanac::Stance::Favour)
+            .map(|r| format!(" {}", r.text))
+            .unwrap_or_default();
+        let light = if d.waxing { "light" } else { "dark" };
+        out.push(AstroAlertItem {
+            id: format!("almanac:{job}:{}", d.date),
+            category: "almanac".into(),
+            audience: "personal".into(),
+            severity: "info".into(),
+            case_id: String::new(),
+            chart_id: String::new(),
+            chart_label: "Almanac".into(),
+            title,
+            body: format!("Moon in {} ({}), {light} of the Moon.{why}", d.sign_name, d.body_part),
+            event_utc: event_dt.to_rfc3339(),
+            event_jd: d.jd_start,
+            notify_at_utc: notify_dt.to_rfc3339(),
+            days_until: calendar_days_between(now_dt, event_dt),
+            house_number: None,
+            sign_name: Some(d.sign_name.clone()),
+            deep_link_uri: format!("parabola://v1/almanac?date={}&job={job}", d.date),
+            dismissed: false,
+            delivered: false,
+        });
+    }
+    out
+}
+
 fn calendar_days_between(now_dt: DateTime<Utc>, event_dt: DateTime<Utc>) -> i64 {
     event_dt
         .date_naive()
@@ -1080,6 +1157,7 @@ fn chart_category_allowed(
         "station" => prefs.categories.stations,
         "custom_watch" => prefs.categories.custom_watches,
         "election" | "elections" => prefs.categories.elections,
+        "almanac" => prefs.categories.almanac,
         _ => true,
     }
 }
@@ -2088,6 +2166,23 @@ pub fn evaluate_notification_bus_in_root(
         }
     }
 
+    // 8. Planting by the signs: the evening before each chosen job's next good day.
+    if prefs.enabled && prefs.categories.almanac && !prefs.almanac_jobs.is_empty() {
+        let tz = ui_prefs
+            .user_location
+            .as_ref()
+            .map_or("UTC", |l| l.timezone.as_str());
+        for a in almanac_alerts(&prefs, tz, now_dt) {
+            if seen_ids.insert(a.id.clone()) {
+                alerts.push(AstroAlertItem {
+                    dismissed: state.dismissed_ids.contains(&a.id),
+                    delivered: state.delivered_ids.contains_key(&a.id),
+                    ..a
+                });
+            }
+        }
+    }
+
     alerts.sort_by(|a, b| {
         a.event_jd
             .partial_cmp(&b.event_jd)
@@ -2273,6 +2368,36 @@ mod tests {
         assert!(alert.chart_id.is_empty());
         assert!(alert.days_until <= 30);
         assert!(!alert.dismissed);
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn almanac_alerts_are_off_by_default_and_remind_the_evening_before() {
+        let tmp = std::env::temp_dir().join(format!("parabola_notify_almanac_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let reference = unsafe { swe_julday(2026, 4, 1, 12.0, SE_GREG_CAL as i32) };
+
+        let snap = evaluate_notification_bus_in_root(&tmp, Some(reference)).unwrap();
+        assert!(!snap.preferences.categories.almanac);
+        assert!(snap.alerts.iter().all(|a| a.category != "almanac"));
+
+        let mut prefs = load_notification_preferences_in_root(&tmp);
+        prefs.categories.almanac = true;
+        prefs.almanac_jobs = vec!["plant_root".into(), "not_a_job".into(), "weed".into()];
+        save_notification_preferences_in_root(&tmp, prefs).unwrap();
+        let snap = evaluate_notification_bus_in_root(&tmp, Some(reference)).unwrap();
+        assert_eq!(snap.preferences.almanac_jobs, vec!["plant_root".to_string(), "weed".to_string()]);
+        let hits: Vec<_> = snap.alerts.iter().filter(|a| a.category == "almanac").collect();
+        assert_eq!(hits.len(), 2, "one reminder per job");
+        for a in hits {
+            assert!(a.days_until >= 1, "never today: {}", a.id);
+            assert!(a.title.starts_with("Tomorrow"));
+            assert!(a.deep_link_uri.starts_with("parabola://v1/almanac?date="));
+            let notify = DateTime::parse_from_rfc3339(&a.notify_at_utc).unwrap();
+            let event = DateTime::parse_from_rfc3339(&a.event_utc).unwrap();
+            assert_eq!((event - notify).num_hours(), 6, "the evening before");
+        }
         let _ = fs::remove_dir_all(&tmp);
     }
 

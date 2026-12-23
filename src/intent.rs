@@ -20,6 +20,10 @@ fn default_true() -> bool {
     true
 }
 
+fn default_almanac_limit() -> usize {
+    10
+}
+
 fn default_comet_window_days() -> f64 {
     365.0
 }
@@ -445,6 +449,27 @@ pub enum Command {
         lon: f64,
         #[serde(default = "default_comet_window_days")]
         window_days: f64,
+    },
+
+    /// Planting-by-the-signs almanac: one page per local day from `start` ("YYYY-MM-DD")
+    /// in the IANA time zone `tz`. `sidereal_ayanamsa` gives sidereal Moon signs.
+    GetAlmanac {
+        start: String,
+        days: u32,
+        tz: String,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+    },
+    /// The almanac's "best days" for one job (see `almanac::JOBS`), best first.
+    FindAlmanacBestDays {
+        job: String,
+        start: String,
+        days: u32,
+        tz: String,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+        #[serde(default = "default_almanac_limit")]
+        limit: usize,
     },
 
     /// Human Design bodygraph for a birth moment. Refused until the lens is unlocked.
@@ -2294,6 +2319,8 @@ pub enum CommandResult {
     PlanetariumFrame { frame: crate::planetarium::PlanetariumFrame },
     ActualSkyFrame { frame: crate::actual_sky::ActualSkyFrame },
     CometEvents { events: Vec<crate::guest_stars::CometEvent> },
+    Almanac { days: Vec<crate::almanac::AlmanacDay> },
+    AlmanacBestDays { days: Vec<crate::almanac::AlmanacBestDay> },
     HumanDesignChart { chart: crate::human_design::Bodygraph },
     Numerology { profile: crate::numerology::NumerologyProfile },
     ShareQr { bundle: crate::share::ShareQrBundle },
@@ -3674,6 +3701,16 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 CometEvents { events }
             )
         }
+
+        Command::GetAlmanac { start, days, tz, sidereal_ayanamsa } => ok_res!(
+            crate::almanac::compute_almanac(start, *days, tz, *sidereal_ayanamsa),
+            Almanac { days }
+        ),
+
+        Command::FindAlmanacBestDays { job, start, days, tz, sidereal_ayanamsa, limit } => ok_res!(
+            crate::almanac::best_days(job, start, *days, tz, *sidereal_ayanamsa, *limit),
+            AlmanacBestDays { days }
+        ),
 
         Command::GetHumanDesignChart { jd_ut } => {
             if crate::ui_theme::is_experiment_unlocked("human_design") {
