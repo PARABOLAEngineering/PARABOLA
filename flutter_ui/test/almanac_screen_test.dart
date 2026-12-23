@@ -134,6 +134,20 @@ void main() {
     expect(find.byKey(const Key('almanac_day_10')), findsOneWidget);
   });
 
+  test('the real core returns almanac pages and best days', () async {
+    if (!ParabolaBridge.isAvailable) return; // Needs libparabola; skipped without it.
+    const src = AlmanacSource();
+    final days = await src.days('2026-01-01', 31, 'UTC', null);
+    expect(days, hasLength(31));
+    // Full Moon 2026-01-03 10:03 UT.
+    final full = days.firstWhere((d) => d['date'] == '2026-01-03');
+    expect((full['phaseEvents'] as List).single['kind'], 'full_moon');
+    expect(days.every((d) => (d['jobs'] as List).length == kAlmanacJobs.length), isTrue);
+    final best = await src.bestDays('plant_root', '2026-01-01', 60, 'UTC', null);
+    expect(best, isNotEmpty);
+    expect(best.every((b) => b['waxing'] == false), isTrue);
+  });
+
   test('notification preferences round-trip the almanac fields', () {
     final p = NotificationPreferences.fromJson({
       'categories': {'almanac': true},
