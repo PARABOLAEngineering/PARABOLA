@@ -480,6 +480,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'ПОЯСНЕНИЕ ТЕРМИНОВ';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => 'ПОДРОБНО';
 
   @override

@@ -470,6 +470,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get kbSectionClarifyingTerms => '用語の整理';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => '詳細解説';
 
   @override

@@ -481,6 +481,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'ÉCLAIRCIR LES TERMES';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => 'EN PROFONDEUR';
 
   @override

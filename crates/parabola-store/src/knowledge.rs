@@ -8474,7 +8474,7 @@ mod tests {
         // them up in `to_article`, but signs, decans, nakshatras and houses are
         // generated procedurally and used to drop the whole note set.
         let expansions = kb_expansions();
-        assert_eq!(expansions.len(), 137);
+        assert_eq!(expansions.len(), 155);
         for slug in expansions.keys() {
             let article = get_knowledge_article(slug)
                 .unwrap_or_else(|| panic!("expansion slug {slug} has no article"));
@@ -8483,7 +8483,9 @@ mod tests {
                 .expansion
                 .unwrap_or_else(|| panic!("{slug} lost its curated expansion"));
             assert!(
-                !attached.disambiguation.trim().is_empty() || !attached.in_depth.trim().is_empty(),
+                !attached.disambiguation.trim().is_empty()
+                    || !attached.in_depth.trim().is_empty()
+                    || !attached.disagreements.is_empty(),
                 "{slug} expansion is empty"
             );
         }

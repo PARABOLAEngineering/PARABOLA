@@ -480,6 +480,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'ESCLARECENDO OS TERMOS';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => 'EM PROFUNDIDADE';
 
   @override

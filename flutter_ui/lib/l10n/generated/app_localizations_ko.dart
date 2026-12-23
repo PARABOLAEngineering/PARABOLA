@@ -470,6 +470,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get kbSectionClarifyingTerms => '용어 정리';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => '심층 해설';
 
   @override

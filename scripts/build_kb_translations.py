@@ -299,6 +299,9 @@ def kb_items(
     existing = pack.get("articles") or {}
     items = []
     for slug, exp in expansions.items():
+        # shortcut: disagreements stay English; translate them here once they settle.
+        if not (exp.get("disambiguation") or exp.get("inDepth") or exp.get("ambiguities")):
+            continue
         item: dict[str, Any] = {
             "slug": slug,
             "disambiguation": exp.get("disambiguation", ""),

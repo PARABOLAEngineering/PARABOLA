@@ -626,6 +626,15 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
             ((expansion?['disambiguation'] as String?) ?? '').trim();
         final inDepth = ((expansion?['inDepth'] as String?) ?? '').trim();
         final ambiguities = asMapList(expansion?['ambiguities']);
+        final disagreements = [
+          for (final d in asMapList(expansion?['disagreements']))
+            [
+              '“${d['question']}”',
+              '${'${d['books']}'.replaceFirst(RegExp(r'\.$'), '')}'
+                  '${(d['sources'] as List?)?.isNotEmpty ?? false ? ' (${(d['sources'] as List).join('; ')})' : ''}.',
+              '${d['practitioners']}',
+            ].join('\n'),
+        ].join('\n\n');
         final isUser = art['isUserContributed'] == true;
         const contactOrder = [
           'Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn',
@@ -1278,6 +1287,15 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                       '• ${m['traditionOrAuthor']}: ${m['meaning']}',
                   ].join('\n'),
               ].join('\n\n'),
+            ),
+          ],
+          if (disagreements.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _SectionCard(
+              key: const Key('kb_section_disagreements'),
+              title: l10n.kbSectionDisagreements,
+              icon: PIcons.menu_book_rounded,
+              body: disagreements,
             ),
           ],
           if (starContacts.isNotEmpty) ...[

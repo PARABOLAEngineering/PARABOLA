@@ -477,6 +477,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'توضيح المصطلحات';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => 'تحليل معمّق';
 
   @override

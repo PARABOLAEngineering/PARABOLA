@@ -106,6 +106,21 @@ pub struct KbExpansion {
     pub avoid: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub talisman: Option<parabola_astro::lunar_mansions::MansionTalisman>,
+    /// Where the books and some modern practitioners part ways (scripts/kb_disagreements.py).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub disagreements: Vec<KbDisagreement>,
+}
+
+/// The books' position with its sources, then the practitioners' view in paraphrase.
+/// Both sentences arrive fully worded; social posters are never named.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct KbDisagreement {
+    pub question: String,
+    pub books: String,
+    #[serde(default)]
+    pub sources: Vec<String>,
+    pub practitioners: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -132,5 +147,18 @@ pub(crate) fn bf(tradition: &str, slug_key: &str, term: &str, text: &str) -> Tra
         is_user_contributed: false,
         created_utc: None,
         updated_utc: None,
+    }
+}
+
+#[cfg(test)]
+mod disagreement_tests {
+    #[test]
+    fn an_expansion_can_hold_only_disagreements() {
+        let e: super::KbExpansion = serde_json::from_str(
+            r#"{"disambiguation":"","inDepth":"","ambiguities":[],"sources":[],"disagreements":[{"question":"q","books":"The books say: b.","sources":["s"],"practitioners":"p"}]}"#,
+        )
+        .unwrap();
+        assert_eq!(e.disagreements[0].sources, ["s"]);
+        assert!(serde_json::to_string(&e).unwrap().contains(r#""disagreements":[{"question":"q""#));
     }
 }

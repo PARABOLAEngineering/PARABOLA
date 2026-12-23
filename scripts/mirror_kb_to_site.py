@@ -31,7 +31,7 @@ LANGS = ["en", "es", "fr", "pt_BR", "ru", "el", "ar", "hi", "bn", "mr", "ta", "j
 NAMES = {"en": "English", "es": "Español", "fr": "Français", "pt_BR": "Português (Brasil)", "ru": "Русский", "el": "Ελληνικά", "ar": "العربية",
          "hi": "हिन्दी", "bn": "বাংলা", "mr": "मराठी", "ta": "தமிழ்", "ja": "日本語", "ko": "한국어", "zh_Hans": "简体中文", "zh_Hant": "繁體中文"}
 LABELS = {"astronomy": "kbSectionAstronomy", "astrology": "kbSectionAstrologyContext", "notes": "toolKbPracticalNotesHeading", "facts": "kbFactsGeneralHeading",
-          "factoids": "kbSectionFactoids", "depth": "kbSectionInDepth", "terms": "kbSectionClarifyingTerms", "sources": "toolKbSourcesHeading", "related": "toolKbRelatedHeading"}
+          "factoids": "kbSectionFactoids", "depth": "kbSectionInDepth", "terms": "kbSectionClarifyingTerms", "disagree": "kbSectionDisagreements", "sources": "toolKbSourcesHeading", "related": "toolKbRelatedHeading"}
 MAX_FILES, MAX_BYTES = 19_000, 25 * 1024 * 1024
 CSS = ".kb-facts div{margin:.3rem 0}.kb-facts dt{display:inline;font-weight:600}.kb-facts dd{display:inline;margin:0 0 0 .4rem}.kb-langs{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1.5rem}"
 HUB_DIR = {"years_of_life": "years", "sabian_symbols": "sabian"}  # categories whose articles live in another folder
@@ -111,7 +111,7 @@ def seo_title(a, lang, cat):
 
 TRADITION_HUBS = {"hellenistic": "kb://traditions/hellenistic-and-medieval-methods", "medieval": "kb://traditions/hellenistic-and-medieval-methods",
                   "uranian": "kb://traditions/uranian-midpoints-90-dial", "financial": "kb://traditions/financial-astrology", "medical": "kb://traditions/medical-astrology"}
-NOT_BOOKS = re.compile(r"podcast|nasa|jpl|iau|wikipedia|https?:|arabica|journal|catalog", re.I)
+NOT_BOOKS = re.compile(r"podcast|practitioner|nasa|jpl|iau|wikipedia|https?:|arabica|journal|catalog", re.I)
 
 
 def buy(source):
@@ -197,6 +197,10 @@ def render(a, lang, L, titles, date, parts, cat="", prev=None, nxt=None, summary
     if exp.get("ambiguities"):
         out.append(f'<h2>{esc(L["terms"])}</h2><ul>' + "".join(f'<li><strong>{esc(t.get("term", ""))}</strong><ul>' + "".join(
             f'<li>{esc(m.get("traditionOrAuthor", ""))}: {esc(m.get("meaning", ""))}</li>' for m in t.get("meanings", [])) + "</ul></li>" for t in exp["ambiguities"]) + "</ul>")
+    if exp.get("disagreements"):
+        out.append(f'<h2>{esc(L["disagree"])}</h2><ul class="kb-disagree">' + "".join(
+            f'<li><strong>{esc(d["question"])}</strong> {esc(d["books"].rstrip("."))}' + (f' ({esc("; ".join(d["sources"]))})' if d.get("sources") else "")
+            + f'. {esc(d["practitioners"])}</li>' for d in exp["disagreements"]) + "</ul>")
     if (srcs := sources_of(a)): out.append(f'<h2>{esc(L["sources"])}</h2><ul>' + "".join(f"<li>{esc(s)}{buy(s)}</li>" for s in srcs) + "</ul>")
     seen = [t for t in dict.fromkeys(f["tradition"] for f in facts) if t in TRADITION_HUBS and TRADITION_HUBS[t] != a["slug"]]
     if seen: out.append('<p class="kb-traditions">Traditions in this entry: ' + " · ".join(f'<a href="{url(page_path(lang, TRADITION_HUBS[t]))}">{esc(t.title())}</a>' for t in seen) + "</p>")
@@ -289,6 +293,9 @@ def markdown(a, date):
     if exp.get("inDepth"): out += ["## In depth", "", exp.get("disambiguation") or "", "", exp["inDepth"], ""]
     for t in exp.get("ambiguities") or []:
         out += [f"### {t.get('term', '')}", ""] + [f"- {m.get('traditionOrAuthor', '')}: {m.get('meaning', '')}" for m in t.get("meanings", [])] + [""]
+    if exp.get("disagreements"):
+        out += ["## Where practitioners disagree", ""] + [f"- **{d['question']}** {d['books'].rstrip('.')}" + (f" ({'; '.join(d['sources'])})" if d.get("sources") else "")
+                                                         + f". {d['practitioners']}" for d in exp["disagreements"]] + [""]
     if (srcs := sources_of(a)): out += ["## Sources", ""] + [f"- {x}" for x in srcs] + [""]
     return "\n".join(out)
 
@@ -510,6 +517,11 @@ def test():
     assert served("dist/kb/en/bodies/saturn.html") == HOST + "/kb/en/bodies/saturn" and served("dist/kb/en/index.html") == HOST + "/kb/en/" and served("dist/x.css") is None
     assert seo_title({"title": "♈ Aries (Mesha)", "category": "signs"}, "en", "") .startswith("Aries Zodiac Sign:")
     md = markdown({"slug": "kb://x/y", "category": "x", "title": "T", "sources": ["S"]}, "2026-01-01"); assert md.startswith("# T") and "- S" in md
+    dis = {"expansion": {"disagreements": [{"question": "How many rulers Taurus has", "books": "The books say: Venus alone rules Taurus.", "sources": ["A — B (1650)"],
+                                            "practitioners": "Some modern practitioners disagree; in paraphrase, they state: the Moon co-rules it."}]}}
+    _, t3 = render({"slug": "kb://signs/taurus", "category": "signs", "title": "Taurus", **dis}, "en", {k: k for k in LABELS}, {}, "2026-01-01", parts)
+    assert "<strong>How many rulers Taurus has</strong> The books say: Venus alone rules Taurus (A — B (1650)). Some modern practitioners disagree" in t3, t3
+    assert "Venus alone rules Taurus (A — B (1650)). Some modern" in markdown({"slug": "kb://signs/taurus", "category": "signs", "title": "Taurus", **dis}, "2026-01-01")
     print("ok")
 
 

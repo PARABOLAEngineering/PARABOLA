@@ -63,6 +63,10 @@ fn expansion_for(id: &str) -> Option<KbExpansion> {
         favours: l.favours.clone(),
         avoid: l.avoid.clone(),
         talisman: l.talisman.clone(),
+        disagreements: crate::knowledge::kb_expansions()
+            .get(&format!("{PREFIX}{id}"))
+            .map(|e| e.disagreements.clone())
+            .unwrap_or_default(),
         ..Default::default()
     })
 }
