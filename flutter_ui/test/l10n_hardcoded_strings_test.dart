@@ -27,7 +27,9 @@ Map<String, int> scan() {
     for (final p in _patterns) {
       for (final m in p.allMatches(src)) {
         final s = m.group(1) ?? m.group(2) ?? '';
-        if (_english.hasMatch(s) && !_keyLike.hasMatch(s)) n++;
+        // Interpolations only join strings already localized ('${l.a} · $b'); letters there aren't English.
+        final text = s.replaceAll(RegExp(r'\$\{[^}]*(\}|$)|\$\w+'), '');
+        if (_english.hasMatch(text) && !_keyLike.hasMatch(text)) n++;
       }
     }
     if (n > 0) counts[path] = n;

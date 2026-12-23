@@ -49,11 +49,12 @@ CAT_EN = {  # category: (page heading, introduction, title pattern for its Engli
     "transits": ("Returns and Transits", "Planetary returns and major transits, such as the Saturn return, and when they fall in a life.", "{s} in Astrology: Meaning and Timing"),
     "lunations": ("Moon Phases", "The eight phases of the Moon's cycle and what astrologers read in each.", "{s} in Astrology: Meaning"),
     "cycles": ("Mundane Cycles", "The long planetary cycles used to read history and world events, such as the Jupiter–Saturn great conjunctions.", "{s}: Astrological Cycle and History"),
-    "traditions": ("Traditions, Techniques and Terms", "Schools of astrology and their techniques and vocabulary, from Hellenistic sect and lots to Vedic, financial and medical astrology.", "{s}: Astrology Terms and History"),
+    "traditions": ("Traditions, Techniques and Terms", "Schools of astrology and their techniques and vocabulary, from Hellenistic sect and lots to Vedic, financial, medical and Appalachian almanac astrology.", "{s}: Astrology Terms and History"),
     "astronomy": ("Astronomy for Astrologers", "The astronomy behind the chart: the galactic centre, precession, the ecliptic and more.", "{s}: Astronomy for Astrologers"),
     "comets": ("Comets", "Comets as astronomers and astrologers have recorded them, from ancient omens to modern orbits.", "{s} in Astrology: Omens and Astronomy"),
+    "stargazing": ("Stargazing", "Seeing the real sky: twilight and darkness, the Milky Way, planets, meteor showers, the Moon, eclipses, aurora and dark skies.", "{f}"),
 }
-CAT_ORDER = ["bodies", "signs", "houses", "aspects", "stars", "nakshatras", "mansions", "decans", "transits", "lunations", "cycles", "traditions", "astronomy", "comets", "sabian_symbols", "years_of_life"]
+CAT_ORDER = ["bodies", "signs", "houses", "aspects", "stars", "nakshatras", "mansions", "decans", "transits", "lunations", "cycles", "traditions", "astronomy", "stargazing", "comets", "sabian_symbols", "years_of_life"]
 SUMMARIES = SITE / "content/kb/summaries.json"  # plain-language summaries, from scripts/kb_summaries.py
 INDEXNOW = SITE / "src/indexnow.txt"  # public key file for IndexNow (Bing, Yandex, Seznam, Naver)
 ORG = {"@type": "Organization", "name": "Department of the Unseen", "url": HOST}

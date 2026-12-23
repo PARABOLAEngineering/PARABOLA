@@ -367,12 +367,24 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _header(),
-          _chips(),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Text(_l.featSkyPlaceNote(_place.locationName),
-                style: TextStyle(color: AppTheme.textMuted, fontSize: 12)),
+          // Capped and scrollable, so large text or long translations leave
+          // room for the calendar below; in English it sits well under the cap.
+          ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _header(),
+                  _chips(),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(_l.featSkyPlaceNote(_place.locationName),
+                        style: TextStyle(color: AppTheme.textMuted, fontSize: 12)),
+                  ),
+                ],
+              ),
+            ),
           ),
           if (_loading) LinearProgressIndicator(color: AppTheme.primary, semanticsLabel: l.featSkyLoading),
           if (_error != null)
@@ -511,10 +523,18 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(4),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Row(children: [
-                    Text('${day.day}', style: TextStyle(color: AppTheme.text, fontSize: 12)),
-                    const Spacer(),
-                    Text(_kPhaseSymbols[_phaseIndex(day)], style: TextStyle(color: AppTheme.textMuted, fontSize: 10)),
+                  // Seven cells to a row cannot grow: very large text scales the
+                  // day and Moon phase down (the cell's label speaks both).
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Flexible(
+                        child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('${day.day}', style: TextStyle(color: AppTheme.text, fontSize: 12)))),
+                    Flexible(
+                        child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(_kPhaseSymbols[_phaseIndex(day)],
+                                style: TextStyle(color: AppTheme.textMuted, fontSize: 10)))),
                   ]),
                   const SizedBox(height: 2),
                   Expanded(

@@ -1347,6 +1347,14 @@ class WorkspaceNewTabScreen extends StatelessWidget {
         onTap: () => Navigator.pushReplacementNamed(context, '/sky_calendar'),
       ),
       (
+        key: const Key('new_tab_tile_stargazing'),
+        title: l10n.stargazeTitle,
+        subtitle: l10n.stargazeToolSub,
+        icon: PIcons.nights_stay_rounded,
+        color: AppTheme.secondary,
+        onTap: () => Navigator.pushReplacementNamed(context, '/stargazing'),
+      ),
+      (
         key: const Key('new_tab_tile_patterns'),
         title: l10n.shellTabPatternSearch,
         subtitle: l10n.shellNewTabPatternsSub,
@@ -1396,20 +1404,31 @@ class WorkspaceNewTabScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
         children: [
-          Row(
+          // Heading first, button at the end; long translations or large
+          // text move the button to the next line instead of overflowing.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              Icon(PIcons.explore_rounded, color: AppTheme.secondary, size: 22),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l10n.shellNewTabHeading,
-                  style: TextStyle(
-                    color: AppTheme.text,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.7,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(PIcons.explore_rounded, color: AppTheme.secondary, size: 22),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      l10n.shellNewTabHeading,
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.7,
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
               if (canPopOut)
                 OutlinedButton.icon(

@@ -6,7 +6,7 @@
 //! hierarchical sieve with sub-hour bisection, golden-section exactness refinement,
 //! multi-pass retrograde tracking, and octant Moon-phase splitting.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::os::raw::c_char;
 use std::path::{Path, PathBuf};
@@ -499,6 +499,9 @@ pub struct PatternAlertNotification {
     pub knowledge_links: Vec<KnowledgeLink>,
     pub deep_link_uri: String,
     pub query: CelestialPatternQuery,
+    /// Message arguments for custom watches (see `AstroAlertItem::args`); empty otherwise.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub args: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -2536,6 +2539,7 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
                             knowledge_links: w.knowledge_links,
                             deep_link_uri: deep_link,
                             query: q.clone(),
+                            args: BTreeMap::new(),
                         });
                     }
                 }
@@ -2589,6 +2593,17 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
                         "parabola://v1/knowledge/cycles/pattern-resonance".to_string()
                     });
 
+                let args = [
+                    ("title", watch.title.clone()),
+                    ("start", w.start_date_utc.clone()),
+                    ("end", w.end_date_utc.clone()),
+                    ("peak", w.peak_date_utc.clone()),
+                    ("symbol", w.moon_phase_symbol.clone()),
+                    ("phase", w.moon_phase_index.to_string()),
+                ]
+                .into_iter()
+                .map(|(k, v)| (k.to_string(), v))
+                .collect();
                 alerts.push(PatternAlertNotification {
                     id: format!(
                         "watch_alert_{}_{}",
@@ -2624,6 +2639,7 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
                     knowledge_links: links,
                     deep_link_uri: deep_link,
                     query: q.clone(),
+                    args,
                 });
             }
         }

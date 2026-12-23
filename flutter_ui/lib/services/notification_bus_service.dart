@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import '../ffi_bridge.dart';
+import 'alert_text.dart';
 import 'notification_digest.dart';
 import 'platform_service.dart';
 
@@ -105,8 +106,10 @@ class NotificationBusService extends ChangeNotifier {
         return null;
       }
 
-      final snap = ParabolaBridge().evaluateNotificationBus(
-        referenceJdUt: referenceJdUt,
+      // In the app language from here on: the screen, digests and OS notifications.
+      final snap = localizeSnapshot(
+        appL10n(),
+        ParabolaBridge().evaluateNotificationBus(referenceJdUt: referenceJdUt),
       );
       _snapshot = snap;
       _lastEvaluatedUtc = DateTime.now().toUtc();

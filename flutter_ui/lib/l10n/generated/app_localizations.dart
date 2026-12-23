@@ -25666,6 +25666,1458 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look further south'**
   String get skyLookSouth;
+
+  /// No description provided for @almTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Almanac'**
+  String get almTitle;
+
+  /// No description provided for @almSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting by the signs'**
+  String get almSubtitle;
+
+  /// No description provided for @almFeatureSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon signs, the Man of Signs and best days for garden and farm work'**
+  String get almFeatureSub;
+
+  /// No description provided for @almHeritageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the old almanac way of working by the Moon, kept here as heritage from Appalachian and American farm families. It is folklore, not growing advice: your soil, your weather and your seed packet still have the last word.'**
+  String get almHeritageNote;
+
+  /// No description provided for @almReadTradition.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting by the signs'**
+  String get almReadTradition;
+
+  /// No description provided for @almReadManOfSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'The Man of Signs'**
+  String get almReadManOfSigns;
+
+  /// No description provided for @almReadLore.
+  ///
+  /// In en, this message translates to:
+  /// **'Almanac lore'**
+  String get almReadLore;
+
+  /// No description provided for @almPlaceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Days run midnight to midnight in {zone}, for {place}.'**
+  String almPlaceNote(String zone, String place);
+
+  /// No description provided for @almZodiacMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Which signs'**
+  String get almZodiacMenu;
+
+  /// No description provided for @almZodiacTropical.
+  ///
+  /// In en, this message translates to:
+  /// **'Tropical signs, as most almanacs'**
+  String get almZodiacTropical;
+
+  /// No description provided for @almZodiacSidereal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sidereal signs, closer to the stars the Moon is among'**
+  String get almZodiacSidereal;
+
+  /// No description provided for @almFertility.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating, select, fruitful{Fruitful} semi_fruitful{Fair} other{Barren}}'**
+  String almFertility(String rating);
+
+  /// No description provided for @almElement.
+  ///
+  /// In en, this message translates to:
+  /// **'{element, select, fire{Fire sign} earth{Earth sign} air{Air sign} other{Water sign}}'**
+  String almElement(String element);
+
+  /// No description provided for @almBodyPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, head{the head} neck{the neck} arms{the arms} breast{the breast} heart{the heart} bowels{the bowels} loins{the loins} secrets{the secrets} thighs{the thighs} knees{the knees} legs{the legs} other{the feet}}'**
+  String almBodyPart(String part);
+
+  /// No description provided for @almMoonIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon in {sign}'**
+  String almMoonIn(String sign);
+
+  /// No description provided for @almSignsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'The signs are in {part}'**
+  String almSignsIn(String part);
+
+  /// No description provided for @almLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light of the Moon (waxing)'**
+  String get almLight;
+
+  /// No description provided for @almDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark of the Moon (waning)'**
+  String get almDark;
+
+  /// No description provided for @almQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'{quarter, select, 1{First quarter} 2{Second quarter} 3{Third quarter} other{Fourth quarter}}'**
+  String almQuarter(String quarter);
+
+  /// No description provided for @almPhaseEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, new_moon{New Moon} first_quarter{First quarter} full_moon{Full Moon} other{Last quarter}} at {time}'**
+  String almPhaseEvent(String kind, String time);
+
+  /// No description provided for @almSignChange.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon enters {sign} at {time}'**
+  String almSignChange(String sign, String time);
+
+  /// No description provided for @almGoodFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for'**
+  String get almGoodFor;
+
+  /// No description provided for @almAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Better to wait'**
+  String get almAvoid;
+
+  /// No description provided for @almNothingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'The almanac says nothing either way today.'**
+  String get almNothingToday;
+
+  /// No description provided for @almVerdict.
+  ///
+  /// In en, this message translates to:
+  /// **'{verdict, select, best{Best} good{Good} neutral{Neither} other{Avoid}}'**
+  String almVerdict(String verdict);
+
+  /// No description provided for @almJob.
+  ///
+  /// In en, this message translates to:
+  /// **'{job, select, plant_above{Plant above-ground crops} plant_root{Plant root crops} transplant{Transplant} graft{Graft} flowers{Plant flowers} weed{Weed, clear and kill pests} harvest{Harvest and store} can{Can and pickle} kraut{Make kraut} cut_timber{Cut timber, posts and shingles} set_posts{Set posts and lay roofs} hair{Cut hair to grow} wean{Wean} castrate{Castrate and dehorn} butcher{Butcher} set_eggs{Set eggs} other{Other work}}'**
+  String almJob(String job);
+
+  /// No description provided for @almStance.
+  ///
+  /// In en, this message translates to:
+  /// **'{stance, select, favour{In favour} avoid{Against} other{Sources disagree}}'**
+  String almStance(String stance);
+
+  /// No description provided for @almRule.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule, select, fruitful{Moon in a fruitful water sign (Cancer, Scorpio, Pisces), the best planting signs. Seward called Cancer the most fruitful of all.} semi_fruitful{Moon in a middling sign (Taurus, Libra, Capricorn), fair for hardy crops and roots.} barren{Barren sign: seed sown now comes up poorly. Save the day for clearing and weeding.} quarter_change{The Moon changes quarter today. Foxfire informants never planted on such a day, nor on the first day of the new Moon.} virgo_flowers{Signs in the bowels, ’the flowers’ (Virgo): crops bloom themselves out, or beans and corn speck and rot.} light_above{Light of the Moon (waxing): plant crops that bear above ground, so they grow up with it.} dark_above{Dark of the Moon (waning): the old rule keeps these days for root crops.} corn_old_moon{For corn some said the reverse: on the full or old Moon it grows shorter with fuller ears, while new-Moon corn runs tall with small ears at the top.} leo_corn{Corn planted in Leo makes a hard round stalk and small ears.} gemini_vines{Some gardeners plant beans, cucumbers and other vines ’in the arms’ (Gemini) so they reach and climb, though the lists call Gemini barren.} dark_root{Dark of the Moon (waning): plant root crops so the growth goes down. Less vine, more potatoes.} light_root{Light of the Moon: root crops planted now make vine instead of roots.} potatoes_low{Potatoes do well with the signs in the feet (Pisces) or the knees (Capricorn, a dry, productive earth sign).} potatoes_nubs{Other Foxfire voices warn that potatoes planted in the feet grow toe-like nubs, and plant them on a dark night in March instead.} peas_increase{Pennsylvania Dutch lore plants peas and potatoes on the increase of the Moon instead.} death_signs{Head and heart (Aries, Leo) are the death signs for transplanting.} graft_quarter{Graft in the first or second quarter, just before the sap rises.} graft_sign{Graft in a fruitful water sign or in Capricorn.} graft_sunday{Some never grafted or planted on Sunday, a barren, hot sun-day.} flowers_libra{Libra, the airy sign of beauty, is the flower sign.} flowers_quarter{Flowers set in the first quarter bloom best; from the second quarter to the full Moon if you want seed.} weed_barren{Barren sign: what you cut, pull or kill now stays gone, and the work stays done.} weed_waning{Old Moon: a time to destroy rather than grow.} weed_fourth{Fourth quarter: the time to turn sod, pull weeds and destroy.} weed_fruitful{Fruitful sign: better kept for sowing; what you cut may come back.} harvest_waning{Gather on the old Moon: bruised apples and pears dry instead of rotting, and hay dries about a third faster.} harvest_water{Never gather fruit in a watery sign, Hand’s Appalachian collection says: it will spoil.} harvest_new_moon{Nor at the new Moon, for the same reason.} harvest_roots_low{Foxfire: gather roots in the last quarter with the signs in the knees or feet. The feet are a water sign, which other sources say spoils a harvest.} can_last_quarter{Can, preserve and pickle in the last quarter.} pickle_bowels{Pickles put up with the signs in the bowels spoil (the Brown collection says it of beets).} kraut_increase{Make kraut on the increase of the Moon so the brine rises over it.} kraut_decrease{On the decrease the water won’t rise and the kraut spoils.} kraut_vs_pickles{Foxfire puts pickling in the last quarter, while the Brown collection makes kraut only on the increase. Families followed their own almanac.} timber_waning{Cut timber, posts and shingle wood on the old Moon: drier wood that won’t spew water in the fire.} timber_waxing{Wood cut on the new or growing Moon holds its sap, warps and rots, and the stump sprouts again.} timber_barren{A barren, dry sign (Leo above all) keeps cut brush and stumps from growing back.} deaden_heart{Deaden trees on the dark nights with the signs in the heart; May was the month for it.} posts_waning{Set posts and lay shingles on the old Moon: the post settles tight and shingles lie flat.} posts_waxing{On the growing Moon a post hole has dirt left over, the post works loose and shingles curl.} posts_low{Signs low in the body (knees, legs, feet) keep posts down and roofs in place.} hair_waxing{Hair cut on the growing Moon grows back fast.} hair_full{Hair cut at the full Moon grows fastest of all.} hair_waning{Cut on the waning Moon, some said, and it thins or falls out.} wean_low{Wean when the signs are going down the legs to the feet, so the fretting passes off.} wean_head_heart{Never wean with the signs in the head or the heart.} castrate_low{Castrate and dehorn with the signs below the loins, for less bleeding and less stress.} castrate_feet{Best in the feet, so the influence has gone down and out.} castrate_loins{Never with the signs in the loins or the secrets: heavy bleeding was feared.} castrate_upper{Not with the signs in the head, chest, heart or bowels. The oldest rule: leave alone the part the Moon rules.} castrate_change{One Foxfire informant blamed a lost hog on the Moon changing during the work.} butcher_waxing{Butcher on the growing Moon so the meat won’t shrink or curl in the pan.} butcher_low{With the signs low, below the bowels, toward the knees and feet.} eggs_cancer{Set eggs under a hen with the Moon in fruitful Cancer for chicks that mature fast and lay well.} other{}}'**
+  String almRule(String rule);
+
+  /// No description provided for @almBestDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best days for…'**
+  String get almBestDaysTitle;
+
+  /// No description provided for @almBestDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The next {days} days, best first.'**
+  String almBestDaysHint(String days);
+
+  /// No description provided for @almBestDaysNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No good days for this in the next {days} days. The signs come round again; look at a later month.'**
+  String almBestDaysNone(String days);
+
+  /// No description provided for @almBestDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {verdict}. Moon in {sign}, {quarter}.'**
+  String almBestDayLabel(
+    String date,
+    String verdict,
+    String sign,
+    String quarter,
+  );
+
+  /// No description provided for @almCellJob.
+  ///
+  /// In en, this message translates to:
+  /// **'{verdict} for {job}'**
+  String almCellJob(String verdict, String job);
+
+  /// No description provided for @almAlertMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me the evening before the next good day'**
+  String get almAlertMe;
+
+  /// No description provided for @almAlertOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder on: {job}. It comes the evening before.'**
+  String almAlertOn(String job);
+
+  /// No description provided for @almAlertOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder off: {job}.'**
+  String almAlertOff(String job);
+
+  /// No description provided for @almLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning the almanac page…'**
+  String get almLoading;
+
+  /// No description provided for @almLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The almanac page would not open: {reason}'**
+  String almLoadFailed(String reason);
+
+  /// No description provided for @almLightDarkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Light and dark follow the almanacs: waxing is the light of the Moon, waning the dark. Some old-timers kept the dark nights for the last three nights before the new Moon.'**
+  String get almLightDarkNote;
+
+  /// No description provided for @almNotifCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Almanac: planting by the signs'**
+  String get almNotifCategory;
+
+  /// No description provided for @almNotifJobsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me the evening before the next good day to:'**
+  String get almNotifJobsHint;
+
+  /// No description provided for @cyclesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic Index'**
+  String get cyclesSectionTitle;
+
+  /// No description provided for @cyclesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.'**
+  String get cyclesIntro;
+
+  /// No description provided for @cyclesValueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}'**
+  String cyclesValueOn(String date);
+
+  /// No description provided for @cyclesRising.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising, from the {from} low toward the {to} high'**
+  String cyclesRising(String from, String to);
+
+  /// No description provided for @cyclesFalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Falling, from the {from} high toward the {to} low'**
+  String cyclesFalling(String from, String to);
+
+  /// No description provided for @cyclesNextLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Next low: {date}, {value}°'**
+  String cyclesNextLow(String date, String value);
+
+  /// No description provided for @cyclesNextHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Next high: {date}, {value}°'**
+  String cyclesNextHigh(String date, String value);
+
+  /// No description provided for @cyclesChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic index chart, {from} to {to}'**
+  String cyclesChartLabel(String from, String to);
+
+  /// No description provided for @cyclesValueSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date} the index is {value} degrees'**
+  String cyclesValueSpoken(String date, String value);
+
+  /// No description provided for @cyclesScrub.
+  ///
+  /// In en, this message translates to:
+  /// **'Date on the chart'**
+  String get cyclesScrub;
+
+  /// No description provided for @cyclesZoomYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} years'**
+  String cyclesZoomYears(int years);
+
+  /// No description provided for @cyclesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get cyclesToday;
+
+  /// No description provided for @cyclesPairsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'The ten pairs on {date}'**
+  String cyclesPairsHeader(String date);
+
+  /// No description provided for @cyclesSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'All five lie within {deg}° of the zodiac'**
+  String cyclesSpan(String deg);
+
+  /// No description provided for @cyclesWaxing.
+  ///
+  /// In en, this message translates to:
+  /// **'waxing'**
+  String get cyclesWaxing;
+
+  /// No description provided for @cyclesWaning.
+  ///
+  /// In en, this message translates to:
+  /// **'waning'**
+  String get cyclesWaning;
+
+  /// No description provided for @cyclesPairSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b}, {deg} degrees apart, {phase}'**
+  String cyclesPairSpoken(String a, String b, String deg, String phase);
+
+  /// No description provided for @cyclesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding up three centuries of slow-planet angles…'**
+  String get cyclesLoading;
+
+  /// No description provided for @cyclesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The cyclic index needs the planetary ephemeris, which isn\'t available right now.'**
+  String get cyclesUnavailable;
+
+  /// No description provided for @stargazeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stargazing'**
+  String get stargazeTitle;
+
+  /// No description provided for @stargazeToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark nights, planets, the Milky Way and alerts'**
+  String get stargazeToolSub;
+
+  /// No description provided for @stargazeLensHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s dark hours, planets and the Milky Way'**
+  String get stargazeLensHint;
+
+  /// No description provided for @stargazeTonightButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get stargazeTonightButton;
+
+  /// No description provided for @stargazeTonightFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight from {place}'**
+  String stargazeTonightFrom(String place);
+
+  /// No description provided for @stargazeChangePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Change place'**
+  String get stargazeChangePlace;
+
+  /// No description provided for @stargazeNeedPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you look up from?'**
+  String get stargazeNeedPlaceTitle;
+
+  /// No description provided for @stargazeNeedPlaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your place and PARABOLA works out your own dark hours, planets and meteor showers, right on this device.'**
+  String get stargazeNeedPlaceBody;
+
+  /// No description provided for @stargazeChoosePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place'**
+  String get stargazeChoosePlace;
+
+  /// No description provided for @stargazeLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading tonight\'s sky…'**
+  String get stargazeLoading;
+
+  /// No description provided for @stargazeError.
+  ///
+  /// In en, this message translates to:
+  /// **'The sky couldn\'t be worked out: {reason}'**
+  String stargazeError(String reason);
+
+  /// No description provided for @stargazeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get stargazeRetry;
+
+  /// No description provided for @stargazeSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get stargazeSunset;
+
+  /// No description provided for @stargazeSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get stargazeSunrise;
+
+  /// No description provided for @stargazeDarkFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark from'**
+  String get stargazeDarkFrom;
+
+  /// No description provided for @stargazeDarkUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark until'**
+  String get stargazeDarkUntil;
+
+  /// No description provided for @stargazeDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String stargazeDuration(String hours, String minutes);
+
+  /// No description provided for @stargazeDarkHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} of true darkness'**
+  String stargazeDarkHours(String duration);
+
+  /// No description provided for @stargazeNoDarkness.
+  ///
+  /// In en, this message translates to:
+  /// **'No truly dark sky tonight: twilight or moonlight lasts all night.'**
+  String get stargazeNoDarkness;
+
+  /// No description provided for @stargazeTimelineSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s sky from noon to noon. {sunset}. {dark}. {moon}. {sunrise}.'**
+  String stargazeTimelineSemantics(
+    String sunset,
+    String dark,
+    String moon,
+    String sunrise,
+  );
+
+  /// No description provided for @stargazeSunsetAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset at {time}'**
+  String stargazeSunsetAt(String time);
+
+  /// No description provided for @stargazeSunriseAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise at {time}'**
+  String stargazeSunriseAt(String time);
+
+  /// No description provided for @stargazeNoSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun does not set'**
+  String get stargazeNoSunset;
+
+  /// No description provided for @stargazeNoSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun does not rise'**
+  String get stargazeNoSunrise;
+
+  /// No description provided for @stargazeDarkSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Truly dark from {from} to {until}'**
+  String stargazeDarkSpan(String from, String until);
+
+  /// No description provided for @stargazeMoonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase}, {percent}% lit'**
+  String stargazeMoonLine(String phase, String percent);
+
+  /// No description provided for @stargazeMoonrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonrise {time}'**
+  String stargazeMoonrise(String time);
+
+  /// No description provided for @stargazeMoonset.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonset {time}'**
+  String stargazeMoonset(String time);
+
+  /// No description provided for @stargazeMoonNoRiseSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No moonrise or moonset tonight'**
+  String get stargazeMoonNoRiseSet;
+
+  /// No description provided for @stargazeLegendDark.
+  ///
+  /// In en, this message translates to:
+  /// **'True darkness'**
+  String get stargazeLegendDark;
+
+  /// No description provided for @stargazeLegendMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon up'**
+  String get stargazeLegendMoon;
+
+  /// No description provided for @stargazeLegendCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way core'**
+  String get stargazeLegendCore;
+
+  /// No description provided for @stargazeMilkyWayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way core'**
+  String get stargazeMilkyWayTitle;
+
+  /// No description provided for @stargazeCoreWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Up in a dark sky {from}–{until}. Best at {best}, {alt}° high in the {dir}.'**
+  String stargazeCoreWindow(
+    String from,
+    String until,
+    String best,
+    String alt,
+    String dir,
+  );
+
+  /// No description provided for @stargazeCoreNotTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Not up in a dark sky tonight. The best nights are listed below.'**
+  String get stargazeCoreNotTonight;
+
+  /// No description provided for @stargazeCoreLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Too low from here: at this latitude the core never climbs above {alt}°.'**
+  String stargazeCoreLow(String alt);
+
+  /// No description provided for @stargazeCoreNever.
+  ///
+  /// In en, this message translates to:
+  /// **'The core never rises at this latitude.'**
+  String get stargazeCoreNever;
+
+  /// No description provided for @stargazePlanetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planets tonight'**
+  String get stargazePlanetsTitle;
+
+  /// No description provided for @stargazeNoPlanets.
+  ///
+  /// In en, this message translates to:
+  /// **'No planets in a dark enough sky tonight.'**
+  String get stargazeNoPlanets;
+
+  /// No description provided for @stargazePlanetLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{when}. Best at {time}, {alt}° high in the {dir}. Magnitude {mag}.'**
+  String stargazePlanetLine(
+    String when,
+    String time,
+    String alt,
+    String dir,
+    String mag,
+  );
+
+  /// No description provided for @stargazeEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get stargazeEvening;
+
+  /// No description provided for @stargazeMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Before dawn'**
+  String get stargazeMorning;
+
+  /// No description provided for @stargazeAllNight.
+  ///
+  /// In en, this message translates to:
+  /// **'All night'**
+  String get stargazeAllNight;
+
+  /// No description provided for @stargazeBinoculars.
+  ///
+  /// In en, this message translates to:
+  /// **'Binoculars'**
+  String get stargazeBinoculars;
+
+  /// No description provided for @stargazeTelescope.
+  ///
+  /// In en, this message translates to:
+  /// **'Telescope'**
+  String get stargazeTelescope;
+
+  /// No description provided for @stargazeDirN.
+  ///
+  /// In en, this message translates to:
+  /// **'north'**
+  String get stargazeDirN;
+
+  /// No description provided for @stargazeDirNE.
+  ///
+  /// In en, this message translates to:
+  /// **'northeast'**
+  String get stargazeDirNE;
+
+  /// No description provided for @stargazeDirE.
+  ///
+  /// In en, this message translates to:
+  /// **'east'**
+  String get stargazeDirE;
+
+  /// No description provided for @stargazeDirSE.
+  ///
+  /// In en, this message translates to:
+  /// **'southeast'**
+  String get stargazeDirSE;
+
+  /// No description provided for @stargazeDirS.
+  ///
+  /// In en, this message translates to:
+  /// **'south'**
+  String get stargazeDirS;
+
+  /// No description provided for @stargazeDirSW.
+  ///
+  /// In en, this message translates to:
+  /// **'southwest'**
+  String get stargazeDirSW;
+
+  /// No description provided for @stargazeDirW.
+  ///
+  /// In en, this message translates to:
+  /// **'west'**
+  String get stargazeDirW;
+
+  /// No description provided for @stargazeDirNW.
+  ///
+  /// In en, this message translates to:
+  /// **'northwest'**
+  String get stargazeDirNW;
+
+  /// No description provided for @stargazeUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get stargazeUpcomingTitle;
+
+  /// No description provided for @stargazeUpcomingLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning the coming year…'**
+  String get stargazeUpcomingLoading;
+
+  /// No description provided for @stargazeUpcomingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing major from here in the coming year. New moons still bring dark nights.'**
+  String get stargazeUpcomingEmpty;
+
+  /// No description provided for @stargazeAlertMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert me'**
+  String get stargazeAlertMe;
+
+  /// No description provided for @stargazeAlertSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert set'**
+  String get stargazeAlertSet;
+
+  /// No description provided for @stargazeAlertMeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert me: {event}'**
+  String stargazeAlertMeFor(String event);
+
+  /// No description provided for @stargazeAlertSetFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert set: {event}'**
+  String stargazeAlertSetFor(String event);
+
+  /// No description provided for @stargazeAlertSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a reminder a few hours before.'**
+  String get stargazeAlertSaved;
+
+  /// No description provided for @stargazeAlertRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert removed.'**
+  String get stargazeAlertRemoved;
+
+  /// No description provided for @stargazeAlertFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The alert couldn\'t be saved: {reason}'**
+  String stargazeAlertFailed(String reason);
+
+  /// No description provided for @stargazeAlertSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic stargazing alerts'**
+  String get stargazeAlertSettings;
+
+  /// No description provided for @stargazeEvParadeEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planets in the evening sky'**
+  String stargazeEvParadeEvening(int count);
+
+  /// No description provided for @stargazeEvParadeMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planets before dawn'**
+  String stargazeEvParadeMorning(int count);
+
+  /// No description provided for @stargazeEvShower.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} peak'**
+  String stargazeEvShower(String name);
+
+  /// No description provided for @stargazeEvShowerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {rate} meteors an hour. {moon}'**
+  String stargazeEvShowerSub(String rate, String moon);
+
+  /// No description provided for @stargazeMoonNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No Moon in the way.'**
+  String get stargazeMoonNone;
+
+  /// No description provided for @stargazeMoonSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Some moonlight.'**
+  String get stargazeMoonSome;
+
+  /// No description provided for @stargazeMoonStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'A bright Moon hides the faint ones.'**
+  String get stargazeMoonStrong;
+
+  /// No description provided for @stargazeEvMilkyWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way core night'**
+  String get stargazeEvMilkyWay;
+
+  /// No description provided for @stargazeEvMilkyWaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} with the core up in a dark sky'**
+  String stargazeEvMilkyWaySub(String duration);
+
+  /// No description provided for @stargazeEvDarkWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'New-moon weekend'**
+  String get stargazeEvDarkWeekend;
+
+  /// No description provided for @stargazeEvDarkWeekendSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} of true darkness on Saturday night'**
+  String stargazeEvDarkWeekendSub(String duration);
+
+  /// No description provided for @stargazeEvSolarEclipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar eclipse visible here'**
+  String get stargazeEvSolarEclipse;
+
+  /// No description provided for @stargazeEvLunarEclipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar eclipse visible here'**
+  String get stargazeEvLunarEclipse;
+
+  /// No description provided for @stargazeEvEclipseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, magnitude {mag} from here'**
+  String stargazeEvEclipseSub(String type, String mag);
+
+  /// No description provided for @stargazeEclTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get stargazeEclTotal;
+
+  /// No description provided for @stargazeEclAnnular.
+  ///
+  /// In en, this message translates to:
+  /// **'Annular'**
+  String get stargazeEclAnnular;
+
+  /// No description provided for @stargazeEclHybrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid'**
+  String get stargazeEclHybrid;
+
+  /// No description provided for @stargazeEclPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get stargazeEclPartial;
+
+  /// No description provided for @stargazeEclPenumbral.
+  ///
+  /// In en, this message translates to:
+  /// **'Penumbral'**
+  String get stargazeEclPenumbral;
+
+  /// No description provided for @stargazeEvOccultation.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon covers {body}'**
+  String stargazeEvOccultation(String body);
+
+  /// No description provided for @stargazeShowerQUA.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrantids'**
+  String get stargazeShowerQUA;
+
+  /// No description provided for @stargazeShowerLYR.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrids'**
+  String get stargazeShowerLYR;
+
+  /// No description provided for @stargazeShowerETA.
+  ///
+  /// In en, this message translates to:
+  /// **'Eta Aquariids'**
+  String get stargazeShowerETA;
+
+  /// No description provided for @stargazeShowerSDA.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern Delta Aquariids'**
+  String get stargazeShowerSDA;
+
+  /// No description provided for @stargazeShowerPER.
+  ///
+  /// In en, this message translates to:
+  /// **'Perseids'**
+  String get stargazeShowerPER;
+
+  /// No description provided for @stargazeShowerSTA.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern Taurids'**
+  String get stargazeShowerSTA;
+
+  /// No description provided for @stargazeShowerORI.
+  ///
+  /// In en, this message translates to:
+  /// **'Orionids'**
+  String get stargazeShowerORI;
+
+  /// No description provided for @stargazeShowerNTA.
+  ///
+  /// In en, this message translates to:
+  /// **'Northern Taurids'**
+  String get stargazeShowerNTA;
+
+  /// No description provided for @stargazeShowerLEO.
+  ///
+  /// In en, this message translates to:
+  /// **'Leonids'**
+  String get stargazeShowerLEO;
+
+  /// No description provided for @stargazeShowerGEM.
+  ///
+  /// In en, this message translates to:
+  /// **'Geminids'**
+  String get stargazeShowerGEM;
+
+  /// No description provided for @stargazeShowerURS.
+  ///
+  /// In en, this message translates to:
+  /// **'Ursids'**
+  String get stargazeShowerURS;
+
+  /// No description provided for @stargazeCatHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Stargazing at your saved place'**
+  String get stargazeCatHeader;
+
+  /// No description provided for @stargazeCatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off until you switch them on. Events you tap \"Alert me\" on always arrive.'**
+  String get stargazeCatHint;
+
+  /// No description provided for @stargazeCatParades.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet parades'**
+  String get stargazeCatParades;
+
+  /// No description provided for @stargazeCatMeteors.
+  ///
+  /// In en, this message translates to:
+  /// **'Meteor shower peaks'**
+  String get stargazeCatMeteors;
+
+  /// No description provided for @stargazeCatMilkyWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way dark nights'**
+  String get stargazeCatMilkyWay;
+
+  /// No description provided for @stargazeCatDarkWeekends.
+  ///
+  /// In en, this message translates to:
+  /// **'New-moon dark weekends'**
+  String get stargazeCatDarkWeekends;
+
+  /// No description provided for @stargazeCatEclipses.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipses visible from your place'**
+  String get stargazeCatEclipses;
+
+  /// When an alert's event happens, used inside alert sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{tomorrow} other{in {days} days}}'**
+  String alertTimingIn(int days);
+
+  /// An alert's event that has already passed, used inside alert sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d ago'**
+  String alertTimingAgo(int days);
+
+  /// A house of the birth chart, used mid-sentence after 'your' or 'their'.
+  ///
+  /// In en, this message translates to:
+  /// **'{house, select, 1{first house} 2{second house} 3{third house} 4{fourth house} 5{fifth house} 6{sixth house} 7{seventh house} 8{eighth house} 9{ninth house} 10{tenth house} 11{eleventh house} 12{twelfth house} other{chart}}'**
+  String alertHouse(String house);
+
+  /// Used mid-sentence after 'your' when the birth time is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'natal chart'**
+  String get alertNatalChart;
+
+  /// What a New or Full Moon in this house of your chart asks of you. Calm, never alarming.
+  ///
+  /// In en, this message translates to:
+  /// **'{house, select, 1{selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.} 2{finances, possessions, and personal values come to the forefront — review commitments calmly.} 3{messages, siblings, neighbors, and short trips may pick up — double-check details and tone.} 4{home, family, roots, and quiet grounding take priority — carve out restorative rest.} 5{creativity, romance, children, and playfulness come forward — make room for joy.} 6{work, chores, health, or pets may come to the forefront. Make sure to drink enough water.} 7{partnerships, close allies, and agreements come into view — listen with patience.} 8{shared resources, obligations, or deeper transitions emerge — move thoughtfully.} 9{study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.} 10{career, public visibility, and key responsibilities take center stage — pace your energy.} 11{friends, communities, networks, and future hopes light up — reconnect intentionally.} 12{solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.} other{notable themes come into focus — stay grounded and observant.}}'**
+  String alertHouseGuidance(String house);
+
+  /// Name of a lunation in alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, new_moon{New Moon} full_moon{Full Moon} solar_eclipse{Solar Eclipse} other{Lunar Eclipse}}'**
+  String alertLunationName(String kind);
+
+  /// Added after an eclipse alert's text.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.'**
+  String get alertEclipseNote;
+
+  /// Alert title, e.g. 'Full Moon in Libra'.
+  ///
+  /// In en, this message translates to:
+  /// **'{lunation} in {sign}'**
+  String alertLunationTitle(String lunation, String sign);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'. {house} is e.g. 'sixth house'; {guidance} is one sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{lunation} {timing} in your {house} ({sign}) — {guidance}'**
+  String alertLunationBodyHouse(
+    String lunation,
+    String timing,
+    String house,
+    String sign,
+    String guidance,
+  );
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{lunation} {timing} in {sign} — take a quiet moment to note what is shifting.'**
+  String alertLunationBody(String lunation, String timing, String sign);
+
+  /// Alert title for a client's chart; {name} is the client.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {lunation} ({sign})'**
+  String alertClientLunationTitle(String name, String lunation, String sign);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a {lunation} in their {house} ({sign}) {timing}; check in?'**
+  String alertClientLunationBodyHouse(
+    String name,
+    String lunation,
+    String house,
+    String sign,
+    String timing,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a {lunation} in {sign} {timing}; check in?'**
+  String alertClientLunationBody(
+    String name,
+    String lunation,
+    String sign,
+    String timing,
+  );
+
+  /// Alert title: a planet turns retrograde or direct.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} Stations {direction, select, retrograde{Retrograde} other{Direct}} in {sign}'**
+  String alertStationTitle(String body, String direction, String sign);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} stations {direction, select, retrograde{retrograde} other{direct}} {timing} in your {house} ({sign}) — pause before rushing key decisions.'**
+  String alertStationBodyHouse(
+    String body,
+    String direction,
+    String timing,
+    String house,
+    String sign,
+  );
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} stations {direction, select, retrograde{retrograde} other{direct}} {timing} in {sign} — pause before rushing key decisions.'**
+  String alertStationBody(
+    String body,
+    String direction,
+    String timing,
+    String sign,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {body} Stations {direction, select, retrograde{Retrograde} other{Direct}}'**
+  String alertClientStationTitle(String name, String body, String direction);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s chart sees {body} station {direction, select, retrograde{retrograde} other{direct}} in their {house} ({sign}) {timing}; check in?'**
+  String alertClientStationBodyHouse(
+    String name,
+    String body,
+    String direction,
+    String house,
+    String sign,
+    String timing,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s chart sees {body} station {direction, select, retrograde{retrograde} other{direct}} in {sign} {timing}; check in?'**
+  String alertClientStationBody(
+    String name,
+    String body,
+    String direction,
+    String sign,
+    String timing,
+  );
+
+  /// Name of a life-cycle transit in alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, saturn_return{Saturn Return} saturn_opposition{Saturn Opposition} saturn_square{Saturn Square} jupiter_return{Jupiter Return} uranus_opposition{Uranus Opposition} nodal_return{Nodal Return} chiron_return{Chiron Return} other{Return}}'**
+  String alertReturnName(String kind);
+
+  /// What a life-cycle transit traditionally asks; ends an alert sentence. Name the difficulty plainly, then say it passes.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, saturn_return{traditionally a demanding passage of maturity: review what you\'ve built, keep what holds, and commit to what you choose — it is time-limited.} saturn_square{traditionally a stress test of your structures; fix the bottlenecks you can, one at a time.} saturn_opposition{traditionally a weigh-in on past commitments; rebalance obligations while you still have room to choose.} uranus_opposition{traditionally a restless midlife turn; change what needs changing on purpose, not in a rush.} chiron_return{old wounds may resurface to be understood; be patient and kind with yourself.} nodal_return{a cycle of direction comes round again; revisit where you are headed.} other{an important milestone for long-term commitments.}}'**
+  String alertReturnLine(String kind);
+
+  /// Alert title, e.g. 'Your Saturn Return (Aries)'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {ret} ({sign})'**
+  String alertReturnTitle(String ret, String sign);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'. {house} is e.g. 'tenth house' or 'natal chart'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {ret} hits exact {timing} in your {house} ({sign}) — {line}'**
+  String alertReturnBody(
+    String ret,
+    String timing,
+    String house,
+    String sign,
+    String line,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {ret}'**
+  String alertClientReturnTitle(String name, String ret);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {ret} is coming up; check in?'**
+  String alertClientReturnSoonBody(String name, String ret);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {ret} is {timing}; check in?'**
+  String alertClientReturnBody(String name, String ret, String timing);
+
+  /// How a transiting planet meets a natal point, mid-sentence: 'Saturn square natal Sun'.
+  ///
+  /// In en, this message translates to:
+  /// **'{aspect, select, conjunct{conjunct} square{square} other{opposite}}'**
+  String alertAspectWord(String aspect);
+
+  /// What an outer-planet transit traditionally asks; ends an alert sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{line, select, saturn{a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes.} jupiter_hard{growth can overreach under this contact; right-size plans and promises.} jupiter{an opening for growth; say yes to what fits your real priorities.} uranus{traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction.} neptune_hard{a foggy contact; double-check facts and agreements, and give intuition time to settle before acting.} neptune{a softening, imaginative contact; keep one foot on practical ground.} pluto{an intense, slow pressure for change; name what has run its course and let help in.} chiron{old sore spots may surface; treat them gently and with care.} other{reflect on what needs patience or steady focus.}}'**
+  String alertTransitLine(String line);
+
+  /// Alert title, e.g. 'Transit Saturn square natal Sun'.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit {body} {aspect} natal {point}'**
+  String alertTransitTitle(String body, String aspect, String point);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'Transiting {body} peaks {aspect} your natal {point} in {sign} {timing} — {line}'**
+  String alertTransitBody(
+    String body,
+    String aspect,
+    String point,
+    String sign,
+    String timing,
+    String line,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {body} {aspect} {point}'**
+  String alertClientTransitTitle(
+    String name,
+    String body,
+    String aspect,
+    String point,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has transiting {body} {aspect} natal {point} {timing}; check in?'**
+  String alertClientTransitBody(
+    String name,
+    String body,
+    String aspect,
+    String point,
+    String timing,
+  );
+
+  /// Zodiacal Releasing term, added after a period's sign.
+  ///
+  /// In en, this message translates to:
+  /// **'(Loosing of the Bond)'**
+  String get alertLoosingBond;
+
+  /// Added after a sign in a Zodiacal Releasing alert.
+  ///
+  /// In en, this message translates to:
+  /// **'(activating your {house})'**
+  String alertActivatingHouse(String house);
+
+  /// Zodiacal Releasing alert title. {lb} is empty or starts with a space: ' (Loosing of the Bond)'.
+  ///
+  /// In en, this message translates to:
+  /// **'ZR {lot} L{level} shift -> {sign}{lb}'**
+  String alertZrTitle(String lot, String level, String sign, String lb);
+
+  /// {house} and {lb} are empty or start with a space. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Zodiacal Releasing from {lot} enters a Level {level} period in {sign}{house}{lb} {timing}.'**
+  String alertZrBody(
+    String lot,
+    String level,
+    String sign,
+    String house,
+    String lb,
+    String timing,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • ZR {lot} L{level} ({sign})'**
+  String alertClientZrTitle(String name, String lot, String level, String sign);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {lb} is empty or starts with a space. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} enters a new ZR {lot} L{level} period in {sign}{lb} {timing}; check in?'**
+  String alertClientZrBody(
+    String name,
+    String lot,
+    String level,
+    String sign,
+    String lb,
+    String timing,
+  );
+
+  /// Sanskrit names of Vedic dasha levels; keep them as they are.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, 1{Mahadasha} 2{Antardasha} 3{Pratyantardasha} 4{Sookshmadasha} 5{Pranadasha} other{Period}}'**
+  String alertDashaLevel(String level);
+
+  /// One sentence added after a dasha alert for the traditionally harder lords; empty for the rest.
+  ///
+  /// In en, this message translates to:
+  /// **'{lord, select, saturn{Saturn periods traditionally bring heavier duties and slower results; patience, routine and honest effort are what they reward.} mars{Mars periods traditionally raise heat and friction; channel the drive into one clear goal and pause before reacting.} rahu{Rahu periods traditionally stir ambition and restlessness; check that what you chase is really yours.} ketu{Ketu periods traditionally loosen attachments; simplify, and let go of what no longer fits.} sun{Sun periods can test pride and authority; lead by example and stay open to feedback.} other{}}'**
+  String alertDashaLine(String lord);
+
+  /// Alert title, e.g. 'Vimshottari Antardasha shifts to Saturn/Mercury'.
+  ///
+  /// In en, this message translates to:
+  /// **'{system} {level} shifts to {path}'**
+  String alertDashaTitle(String system, String level, String path);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {system} {level} shifts into {lord} ({path}) {timing}.'**
+  String alertDashaBody(
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {system} {level}: {path}'**
+  String alertClientDashaTitle(
+    String name,
+    String system,
+    String level,
+    String path,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {system} {level} shifts into {lord} ({path}) {timing}; check in?'**
+  String alertClientDashaBody(
+    String name,
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  );
+
+  /// Alert title; {title} is the name the user gave the watch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern Watch: {title}'**
+  String alertWatchTitle(String title);
+
+  /// Alert text for a pattern watch: dates, a Moon symbol and the Moon's phase name.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} window {start} – {end} (peak {peak}, {symbol} {phase})'**
+  String alertWatchBody(
+    String title,
+    String start,
+    String end,
+    String peak,
+    String symbol,
+    String phase,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: pattern watch window peaks {timing}; check in?'**
+  String alertClientWatchBody(String name, String timing);
+
+  /// Shown where an alert names its chart, for watches on the sky alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky transit'**
+  String get alertSkyTransit;
+
+  /// Reminder text for an electional moment the user saved; {score} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness score {score}.'**
+  String alertElectionScore(String score);
+
+  /// Reminder text when the user saved no note.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom election reminder.'**
+  String get alertElectionDefault;
+
+  /// A stargazer's good wish, used when a stargazing reminder has no note.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear skies.'**
+  String get alertClearSkies;
+
+  /// Stargazing alert text: where the sky is seen from.
+  ///
+  /// In en, this message translates to:
+  /// **'From {place}.'**
+  String alertFromPlace(String place);
+
+  /// Farm or household job, lower case, after 'a good day to'.
+  ///
+  /// In en, this message translates to:
+  /// **'{job, select, plant_above{plant above-ground crops} plant_root{plant root crops} transplant{transplant} graft{graft} flowers{plant flowers} weed{weed and clear} harvest{harvest and store} can{can and pickle} kraut{make kraut} cut_timber{cut timber} set_posts{set posts and lay shingles} hair{cut hair} wean{wean} castrate{castrate or dehorn} butcher{butcher} set_eggs{set eggs} other{work by the signs}}'**
+  String alertAlmanacJob(String job);
+
+  /// Almanac reminder title, sent the evening before.
+  ///
+  /// In en, this message translates to:
+  /// **'{verdict, select, best{Tomorrow is one of the best days to {job}} other{Tomorrow is a good day to {job}}}'**
+  String alertAlmanacTitle(String verdict, String job);
+
+  /// Almanac reminder text; {part} is the body part the Moon's sign rules, e.g. 'the head'. Light is the waxing Moon, dark the waning.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon in {sign} ({part}), {light, select, light{light of the Moon} other{dark of the Moon}}.'**
+  String alertAlmanacBody(String sign, String part, String light);
+
+  /// Names an alert's chart when it has no label.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get alertChartFallback;
+
+  /// Title of one notification that gathers several alerts for one person.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 alert for {name}} other{{count} alerts for {name}}}'**
+  String alertDigestTitleOne(int count, String name);
+
+  /// Title of one notification that gathers alerts for several people.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} alerts for {people} people'**
+  String alertDigestTitleMany(int count, int people);
+
+  /// Last line of a gathered notification: how many alerts are not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String alertDigestMore(int count);
 }
 
 class _AppLocalizationsDelegate

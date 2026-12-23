@@ -486,7 +486,7 @@ fn sun_lon(jd: f64, eph: &EphemerisConfig) -> f64 {
     normalize_deg(lon)
 }
 
-fn moon_lon(jd: f64, eph: &EphemerisConfig) -> f64 {
+pub(crate) fn moon_lon(jd: f64, eph: &EphemerisConfig) -> f64 {
     let (lon, _, _, _, _, _) = planet_vector(jd, SE_MOON as i32, eph);
     normalize_deg(lon)
 }

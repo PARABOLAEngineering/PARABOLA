@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
 import '../widgets/app_feedback.dart';
+import 'almanac_screen.dart' show kAlmanacJobs;
 
 /// Bodies offered when configuring a transit watch. Names come from the core.
 const List<int> kWatchBodyIds = [
@@ -440,7 +441,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
 
     if (visibleAlerts.isEmpty) {
       return Center(
-        child: Padding(
+        // Scrolls when large text makes the message taller than the tab.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -881,6 +883,12 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 cats.elections,
                 (bool v) => cats.copyWith(elections: v),
               ),
+              (
+                'notify_cat_almanac',
+                _l.almNotifCategory,
+                cats.almanac,
+                (bool v) => cats.copyWith(almanac: v),
+              ),
             ];
             return [
               for (final (keyName, title, value, updateCat)
@@ -919,6 +927,32 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                         },
                       );
                     }).toList(),
+                  ),
+                ],
+                if (keyName == 'notify_cat_almanac' && cats.almanac) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    _l.almNotifJobsHint,
+                    style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final job in kAlmanacJobs)
+                        FilterChip(
+                          key: Key('notify_almanac_$job'),
+                          label: Text(_l.almJob(job)),
+                          selected: prefs.almanacJobs.contains(job),
+                          onSelected: (on) => _savePreferences(prefs.copyWith(
+                            almanacJobs: [
+                              for (final j in kAlmanacJobs)
+                                if (j == job ? on : prefs.almanacJobs.contains(j)) j,
+                            ],
+                          )),
+                        ),
+                    ],
                   ),
                 ],
                 if (keyName == 'notify_cat_dashas' && cats.dashaShifts) ...[
@@ -971,6 +1005,34 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               ],
             ];
           }(),
+        ),
+        const SizedBox(height: 16),
+        _sectionCard(
+          title: _l.stargazeCatHeader,
+          children: [
+            Text(
+              _l.stargazeCatHint,
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+            ),
+            for (final (keyName, title, value, update) in [
+              ('notify_cat_parades', _l.stargazeCatParades, prefs.categories.planetParades,
+                  (bool v) => prefs.categories.copyWith(planetParades: v)),
+              ('notify_cat_meteors', _l.stargazeCatMeteors, prefs.categories.meteorShowers,
+                  (bool v) => prefs.categories.copyWith(meteorShowers: v)),
+              ('notify_cat_milky_way', _l.stargazeCatMilkyWay, prefs.categories.milkyWay,
+                  (bool v) => prefs.categories.copyWith(milkyWay: v)),
+              ('notify_cat_dark_weekends', _l.stargazeCatDarkWeekends, prefs.categories.darkWeekends,
+                  (bool v) => prefs.categories.copyWith(darkWeekends: v)),
+              ('notify_cat_local_eclipses', _l.stargazeCatEclipses, prefs.categories.localEclipses,
+                  (bool v) => prefs.categories.copyWith(localEclipses: v)),
+            ])
+              _catSwitch(
+                key: Key(keyName),
+                title: title,
+                value: value,
+                onChanged: (v) => _savePreferences(prefs.copyWith(categories: update(v))),
+              ),
+          ],
         ),
         const SizedBox(height: 16),
         _sectionCard(

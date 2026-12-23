@@ -20,8 +20,20 @@ fn default_true() -> bool {
     true
 }
 
+fn default_almanac_limit() -> usize {
+    10
+}
+
 fn default_comet_window_days() -> f64 {
     365.0
+}
+
+fn default_parade_planets() -> u32 {
+    4
+}
+
+fn default_milky_way_limit() -> usize {
+    12
 }
 
 /// Commands represent deterministic requests that mutate state or return a specific response.
@@ -447,6 +459,42 @@ pub enum Command {
         window_days: f64,
     },
 
+    /// Planting-by-the-signs almanac: one page per local day from `start` ("YYYY-MM-DD")
+    /// in the IANA time zone `tz`. `sidereal_ayanamsa` gives sidereal Moon signs.
+    GetAlmanac {
+        start: String,
+        days: u32,
+        tz: String,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+    },
+    /// The almanac's "best days" for one job (see `almanac::JOBS`), best first.
+    FindAlmanacBestDays {
+        job: String,
+        start: String,
+        days: u32,
+        tz: String,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+        #[serde(default = "default_almanac_limit")]
+        limit: usize,
+    },
+    /// Barbault's planetary cyclic index (sum of the ten Jupiter..Pluto pair
+    /// angles) at `jd_ut` with its pair breakdown, plus a series with turning
+    /// points from `start_jd` to `end_jd` every `step_days` when all three are set.
+    GetCyclicIndex {
+        jd_ut: f64,
+        #[serde(default)]
+        start_jd: Option<f64>,
+        #[serde(default)]
+        end_jd: Option<f64>,
+        #[serde(default)]
+        step_days: Option<f64>,
+        /// Half-width of the turning-point window; default five years.
+        #[serde(default)]
+        extremum_window_days: Option<f64>,
+    },
+
     /// Human Design bodygraph for a birth moment. Refused until the lens is unlocked.
     GetHumanDesignChart { jd_ut: f64 },
     /// Numerology lens (hidden experiment): numbers for a birth date and optional typed name.
@@ -616,6 +664,52 @@ pub enum Command {
         lon: Option<f64>,
         #[serde(default)]
         alt_m: Option<f64>,
+    },
+    /// One night at a place: Sun and Moon times, the truly dark window, the Milky Way core and
+    /// the planets that are up (the night containing `jd_ut`, from local noon to local noon).
+    GetNightSky {
+        jd_ut: f64,
+        lat: f64,
+        lon: f64,
+    },
+    /// Everything worth going out for between two dates at a place: planet parades, meteor
+    /// showers, Milky Way nights, new-moon weekends, local eclipses, occultations, lunations.
+    GetStargazingOutlook {
+        jd_start: f64,
+        jd_end: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_parade_planets")]
+        min_planets: u32,
+        /// Empty = all kinds.
+        #[serde(default)]
+        kinds: Vec<String>,
+    },
+    /// Evenings and mornings with at least `min_planets` bright planets up together.
+    FindPlanetParades {
+        jd_start: f64,
+        jd_end: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_parade_planets")]
+        min_planets: u32,
+        #[serde(default)]
+        include_moon: bool,
+    },
+    /// The year's major meteor showers at a place, with radiant height and Moon interference.
+    GetMeteorShowers {
+        year: i32,
+        lat: f64,
+        lon: f64,
+    },
+    /// The best Milky Way core nights between two dates, best first.
+    GetMilkyWaySeason {
+        jd_start: f64,
+        jd_end: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_milky_way_limit")]
+        limit: usize,
     },
     /// Verifies and installs the shards the app downloaded into the status's `stagingDir`.
     InstallAsteroidCatalog,
@@ -2271,6 +2365,21 @@ pub enum CommandResult {
     SkyEvents {
         events: Vec<crate::sky_events::SkyEvent>,
     },
+    NightSky {
+        report: crate::stargazing::NightReport,
+    },
+    StargazingOutlook {
+        events: Vec<crate::stargazing::StargazingEvent>,
+    },
+    PlanetParades {
+        parades: Vec<crate::stargazing::PlanetParade>,
+    },
+    MeteorShowers {
+        showers: Vec<crate::stargazing::MeteorShowerNight>,
+    },
+    MilkyWaySeason {
+        season: crate::stargazing::MilkyWaySeason,
+    },
     TwilightReport {
         report: crate::twilight::TwilightReport,
     },
@@ -2294,6 +2403,9 @@ pub enum CommandResult {
     PlanetariumFrame { frame: crate::planetarium::PlanetariumFrame },
     ActualSkyFrame { frame: crate::actual_sky::ActualSkyFrame },
     CometEvents { events: Vec<crate::guest_stars::CometEvent> },
+    Almanac { days: Vec<crate::almanac::AlmanacDay> },
+    AlmanacBestDays { days: Vec<crate::almanac::AlmanacBestDay> },
+    CyclicIndex { report: crate::cyclic_index::CyclicIndexReport },
     HumanDesignChart { chart: crate::human_design::Bodygraph },
     Numerology { profile: crate::numerology::NumerologyProfile },
     ShareQr { bundle: crate::share::ShareQrBundle },
@@ -3675,6 +3787,26 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             )
         }
 
+        Command::GetAlmanac { start, days, tz, sidereal_ayanamsa } => ok_res!(
+            crate::almanac::compute_almanac(start, *days, tz, *sidereal_ayanamsa),
+            Almanac { days }
+        ),
+
+        Command::FindAlmanacBestDays { job, start, days, tz, sidereal_ayanamsa, limit } => ok_res!(
+            crate::almanac::best_days(job, start, *days, tz, *sidereal_ayanamsa, *limit),
+            AlmanacBestDays { days }
+        ),
+        Command::GetCyclicIndex { jd_ut, start_jd, end_jd, step_days, extremum_window_days } => {
+            let range = match (start_jd, end_jd, step_days) {
+                (Some(a), Some(b), Some(s)) => Some((*a, *b, *s)),
+                _ => None,
+            };
+            ok_res!(
+                crate::cyclic_index::cyclic_index_report(*jd_ut, range, *extremum_window_days),
+                CyclicIndex { report }
+            )
+        }
+
         Command::GetHumanDesignChart { jd_ut } => {
             if crate::ui_theme::is_experiment_unlocked("human_design") {
                 ok_res!(crate::human_design::compute_human_design(*jd_ut), HumanDesignChart { chart })
@@ -3926,6 +4058,35 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ok_res!(
                 crate::sky_events::scan_sky_events(*jd_start, *jd_end, kinds, obs),
                 SkyEvents { events }
+            )
+        }
+        Command::GetNightSky { jd_ut, lat, lon } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(crate::stargazing::night_report(*jd_ut, *lat, *lon), NightSky { report })
+        }
+        Command::GetStargazingOutlook { jd_start, jd_end, lat, lon, min_planets, kinds } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(
+                crate::stargazing::stargazing_outlook(*jd_start, *jd_end, *lat, *lon, *min_planets, kinds),
+                StargazingOutlook { events }
+            )
+        }
+        Command::FindPlanetParades { jd_start, jd_end, lat, lon, min_planets, include_moon } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(
+                crate::stargazing::find_planet_parades(*jd_start, *jd_end, *lat, *lon, *min_planets, *include_moon),
+                PlanetParades { parades }
+            )
+        }
+        Command::GetMeteorShowers { year, lat, lon } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(crate::stargazing::meteor_showers(*year, *lat, *lon), MeteorShowers { showers })
+        }
+        Command::GetMilkyWaySeason { jd_start, jd_end, lat, lon, limit } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(
+                crate::stargazing::milky_way_season(*jd_start, *jd_end, *lat, *lon, *limit),
+                MilkyWaySeason { season }
             )
         }
         Command::InstallAsteroidCatalog => ok_res!(
@@ -8835,6 +8996,33 @@ mod tests {
                 output_path: "/tmp/out.png".to_string(),
             }
         );
+    }
+
+    #[test]
+    fn cyclic_index_intent_from_json() {
+        let point: Command = serde_json::from_str(r#"{"GetCyclicIndex":{"jd_ut":2451545.0}}"#).unwrap();
+        match execute_command_core(&point) {
+            CommandResult::CyclicIndex { report } => {
+                assert_eq!(report.at.pairs.len(), 10);
+                assert!(report.series.is_none());
+            }
+            other => panic!("{other:?}"),
+        }
+        let ranged: Command = serde_json::from_str(
+            r#"{"GetCyclicIndex":{"jd_ut":2451545.0,"start_jd":2415021.5,"end_jd":2469809.0,"step_days":30.4375}}"#,
+        )
+        .unwrap();
+        match execute_command_core(&ranged) {
+            CommandResult::CyclicIndex { report } => {
+                let s = report.series.expect("series");
+                assert_eq!(s.values.len(), 1801);
+                assert!(s.extrema.iter().any(|e| !e.is_max) && s.extrema.iter().any(|e| e.is_max));
+            }
+            other => panic!("{other:?}"),
+        }
+        let bad: Command =
+            serde_json::from_str(r#"{"GetCyclicIndex":{"jd_ut":2451545.0,"start_jd":10.0,"end_jd":5.0,"step_days":1.0}}"#).unwrap();
+        assert!(matches!(execute_command_core(&bad), CommandResult::Error { .. }));
     }
 
     #[test]

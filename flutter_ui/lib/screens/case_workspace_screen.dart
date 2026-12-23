@@ -1531,23 +1531,32 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 color: AppTheme.textMuted, size: 19),
             onPressed: _editMetadataDialog,
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: TextButton.icon(
-              style: TextButton.styleFrom(
-                visualDensity: AppDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-              ),
-              onPressed: _addChartToCase,
-              icon: Icon(PIcons.add_circle_outline_rounded,
-                  size: 16, color: AppTheme.secondary),
-              label: Text(
-                l10nOf(context).caseWsAddChartButton,
-                softWrap: false,
-                style: TextStyle(
-                  color: AppTheme.secondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
+          // The bar cannot grow: a long label ellipsizes, with the full text
+          // in the tooltip and the semantics tree.
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(end: 6),
+              child: Tooltip(
+                message: l10nOf(context).caseWsAddChartButton,
+                excludeFromSemantics: true,
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    visualDensity: AppDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  ),
+                  onPressed: _addChartToCase,
+                  icon: Icon(PIcons.add_circle_outline_rounded,
+                      size: 16, color: AppTheme.secondary),
+                  label: Text(
+                    l10nOf(context).caseWsAddChartButton,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppTheme.secondary,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -1709,20 +1718,31 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              // Heading first, button at the end; long translations or large
+              // text move the button to the next line instead of overflowing.
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 8,
                 children: [
-                  Icon(PIcons.folder_open_rounded,
-                      color: AppTheme.primary, size: 22),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      l10nOf(context).casePickerHeading,
-                      style: TextStyle(
-                        color: AppTheme.text,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(PIcons.folder_open_rounded,
+                          color: AppTheme.primary, size: 22),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: Text(
+                          l10nOf(context).casePickerHeading,
+                          style: TextStyle(
+                            color: AppTheme.text,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
                   FilledButton.icon(
                     key: const Key('case_workspace_create_new_btn'),

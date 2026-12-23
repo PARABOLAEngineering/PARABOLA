@@ -6010,13 +6010,16 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     color: color,
                   ),
                   const SizedBox(width: 5),
-                  Text(
-                    enabled ? _l.chartWheelNotes : _l.chartWheelNotesOff,
-                    softWrap: false,
-                    style: TextStyle(
-                      color: enabled ? AppTheme.secondary : AppTheme.text,
-                      fontSize: 11,
-                      fontWeight: enabled ? FontWeight.w800 : FontWeight.w600,
+                  Flexible(
+                    child: Text(
+                      enabled ? _l.chartWheelNotes : _l.chartWheelNotesOff,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: enabled ? AppTheme.secondary : AppTheme.text,
+                        fontSize: 11,
+                        fontWeight: enabled ? FontWeight.w800 : FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],

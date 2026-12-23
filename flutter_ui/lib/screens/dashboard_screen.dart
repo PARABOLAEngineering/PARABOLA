@@ -289,8 +289,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
           await showKnowledgebaseArticleSheet(context, slug: rawShare);
           return;
         }
+        if (rawShare.startsWith('parabola://v1/stargazing')) {
+          await Navigator.pushNamed(context, '/stargazing');
+          return;
+        }
         if (rawShare.startsWith('parabola://v1/patterns')) {
           await Navigator.pushNamed(context, '/pattern_search');
+          return;
+        }
+        if (rawShare.startsWith('parabola://v1/almanac')) {
+          final q = Uri.tryParse(rawShare)?.queryParameters ?? const {};
+          await Navigator.pushNamed(context, '/almanac', arguments: q);
           return;
         }
         // Alert digests open the full list, grouped by person.
@@ -2080,6 +2089,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: () => Navigator.pushNamed(context, '/sky_calendar'),
             ),
             IosGroupedRow(
+              key: const Key('tools_almanac_row'),
+              icon: PIcons.nights_stay_rounded,
+              iconBgColor: AppTheme.success,
+              title: _l.almTitle,
+              subtitle: _l.almFeatureSub,
+              onTap: () => Navigator.pushNamed(context, '/almanac'),
+            ),
+            IosGroupedRow(
+              key: const Key('tools_stargazing_row'),
+              icon: PIcons.nights_stay_rounded,
+              iconBgColor: const Color(0xFF2E3A7A),
+              title: _l.stargazeTitle,
+              subtitle: _l.stargazeToolSub,
+              onTap: () => Navigator.pushNamed(context, '/stargazing'),
+            ),
+            IosGroupedRow(
               key: const Key('tools_progressions_row'),
               icon: PIcons.trending_up_rounded,
               iconBgColor: const Color(0xFFFF9F0A),
@@ -3313,6 +3338,39 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
         ),
+        // The Stargazing lens, once switched on, puts tonight's sky one tap from the chart.
+        if (AppThemeController.instance.knowledgeLenses.isLensActive('stargazing')) ...[
+          const SizedBox(height: 8),
+          Material(
+            key: const Key('dashboard_stargazing_card'),
+            color: const Color(0xFF10172F),
+            borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => Navigator.pushNamed(context, '/stargazing'),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Row(
+                  children: [
+                    const ExcludeSemantics(
+                      child: Icon(PIcons.nights_stay_rounded, color: Color(0xFFF2C46D), size: 18),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _l.stargazeLensHint,
+                        style: const TextStyle(color: Color(0xFFEDF0FF), fontSize: 13),
+                      ),
+                    ),
+                    const ExcludeSemantics(
+                      child: Icon(PIcons.chevron_right_rounded, color: Color(0xFFADB6DB)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

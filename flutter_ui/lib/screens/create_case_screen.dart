@@ -1375,13 +1375,16 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     size: 16,
                     color: selected ? AppTheme.primary : AppTheme.textMuted),
                 const SizedBox(width: 8),
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: selected ? AppTheme.text : AppTheme.textMuted,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1,
+                Flexible(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: selected ? AppTheme.text : AppTheme.textMuted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1,
+                    ),
                   ),
                 ),
               ],

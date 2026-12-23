@@ -38,6 +38,7 @@ use crate::zodiac::Sign;
 
 pub const NOTIFICATION_PREFS_FILENAME: &str = "notification_bus.json";
 pub const NOTIFICATION_STATE_FILENAME: &str = "notification_state.json";
+const STARGAZING_LINK: &str = "parabola://v1/stargazing";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -61,6 +62,21 @@ pub struct NotificationCategorySettings {
     /// Custom-election reminders created from the Electional Lab or CLI.
     #[serde(default = "default_true")]
     pub elections: bool,
+    /// Planting-by-the-signs reminders for the jobs in `almanac_jobs`. Off until asked for.
+    #[serde(default)]
+    pub almanac: bool,
+    /// Stargazing at the saved place; each stays off until switched on. Events the user
+    /// taps "Alert me" on are delivered regardless.
+    #[serde(default)]
+    pub planet_parades: bool,
+    #[serde(default)]
+    pub meteor_showers: bool,
+    #[serde(default)]
+    pub milky_way: bool,
+    #[serde(default)]
+    pub dark_weekends: bool,
+    #[serde(default)]
+    pub local_eclipses: bool,
 }
 
 impl Default for NotificationCategorySettings {
@@ -75,6 +91,12 @@ impl Default for NotificationCategorySettings {
             stations: true,
             custom_watches: true,
             elections: true,
+            almanac: false,
+            planet_parades: false,
+            meteor_showers: false,
+            milky_way: false,
+            dark_weekends: false,
+            local_eclipses: false,
         }
     }
 }
@@ -128,6 +150,12 @@ pub struct NotificationPreferences {
     /// predates that and stays for stored preferences).
     #[serde(default)]
     pub midpoint_targets: Vec<i32>,
+    /// Almanac jobs (`almanac::JOBS`) to be reminded of the evening before their next good day.
+    #[serde(default)]
+    pub almanac_jobs: Vec<String>,
+    /// Sidereal ayanamsa code for the almanac's Moon signs; `None` is tropical, as most almanacs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub almanac_sidereal_ayanamsa: Option<i32>,
 }
 
 use crate::serde_defaults::default_true;
@@ -178,6 +206,8 @@ impl Default for NotificationPreferences {
             quiet_end_hour: default_quiet_end(),
             per_chart_overrides: BTreeMap::new(),
             midpoint_targets: Vec::new(),
+            almanac_jobs: Vec::new(),
+            almanac_sidereal_ayanamsa: None,
         }
     }
 }
@@ -193,6 +223,9 @@ impl NotificationPreferences {
         self.midpoint_targets.sort_unstable();
         self.midpoint_targets.dedup();
         self.midpoint_targets.truncate(24);
+        self.almanac_jobs.retain(|j| crate::almanac::JOBS.contains(&j.as_str()));
+        self.almanac_jobs.sort_unstable();
+        self.almanac_jobs.dedup();
         self.default_lead_days = self.default_lead_days.clamp(0, 60);
         self.horizon_days = self.horizon_days.clamp(1, 180);
         self.check_interval_minutes = self.check_interval_minutes.clamp(5, 1440);
@@ -255,6 +288,25 @@ pub struct AstroAlertItem {
     pub deep_link_uri: String,
     pub dismissed: bool,
     pub delivered: bool,
+    /// Message keys (app ARB names) the app renders in the user's language from
+    /// `args`; `title` and `body` stay the English fallback. Empty = no template.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub title_key: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub body_key: String,
+    /// Raw values: English body, sign and lot names and ids the app localizes itself.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub args: BTreeMap<String, String>,
+}
+
+/// Message arguments from `(name, value)` pairs, plus `house` when it is known.
+fn msg_args<const N: usize>(pairs: [(&str, &str); N], house: Option<u8>) -> BTreeMap<String, String> {
+    let mut args: BTreeMap<String, String> =
+        pairs.into_iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+    if let Some(h) = house {
+        args.insert("house".into(), h.to_string());
+    }
+    args
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -664,6 +716,75 @@ fn jd_to_datetime_utc(jd_ut: f64) -> DateTime<Utc> {
         .unwrap_or_else(Utc::now)
 }
 
+/// One reminder per chosen job: its next best day in the horizon, else its next good
+/// one, never today. Notified at about 18:00 local the evening before.
+fn almanac_alerts(prefs: &NotificationPreferences, tz_name: &str, now_dt: DateTime<Utc>) -> Vec<AstroAlertItem> {
+    let Ok(tz) = tz_name.parse::<chrono_tz::Tz>() else { return Vec::new() };
+    let today = now_dt.with_timezone(&tz).date_naive().format("%Y-%m-%d").to_string();
+    let Ok(days) = crate::almanac::compute_almanac(
+        &today,
+        prefs.horizon_days.clamp(2, 180),
+        tz_name,
+        prefs.almanac_sidereal_ayanamsa,
+    ) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for job in &prefs.almanac_jobs {
+        let pick = |want: &str| {
+            days.iter().skip(1).find_map(|d| {
+                let v = d.jobs.iter().find(|v| &v.job == job && v.verdict == want)?;
+                Some((d, v))
+            })
+        };
+        let Some((d, v)) = pick("best").or_else(|| pick("good")) else { continue };
+        let event_dt = jd_to_datetime_utc(d.jd_start);
+        // shortcut: 6 h before local midnight is 18:00 except on a DST change night.
+        let notify_dt = jd_to_datetime_utc(d.jd_start - 0.25).max(now_dt);
+        let label = crate::almanac::job_label(job);
+        let title = if v.verdict == "best" {
+            format!("Tomorrow is one of the best days to {label}")
+        } else {
+            format!("Tomorrow is a good day to {label}")
+        };
+        let reason = v.reasons.iter().find(|r| r.stance == crate::almanac::Stance::Favour);
+        let why = reason.map(|r| format!(" {}", r.text)).unwrap_or_default();
+        let light = if d.waxing { "light" } else { "dark" };
+        let args = msg_args([
+            ("job", job.as_str()),
+            ("verdict", v.verdict.as_str()),
+            ("sign", d.sign_name.as_str()),
+            ("part", d.body_part.as_str()),
+            ("light", light),
+            ("rule", reason.map_or("", |r| r.rule.as_str())),
+        ], None);
+        out.push(AstroAlertItem {
+            id: format!("almanac:{job}:{}", d.date),
+            category: "almanac".into(),
+            audience: "personal".into(),
+            severity: "info".into(),
+            case_id: String::new(),
+            chart_id: String::new(),
+            chart_label: "Almanac".into(),
+            title,
+            body: format!("Moon in {} ({}), {light} of the Moon.{why}", d.sign_name, d.body_part),
+            event_utc: event_dt.to_rfc3339(),
+            event_jd: d.jd_start,
+            notify_at_utc: notify_dt.to_rfc3339(),
+            days_until: calendar_days_between(now_dt, event_dt),
+            house_number: None,
+            sign_name: Some(d.sign_name.clone()),
+            deep_link_uri: format!("parabola://v1/almanac?date={}&job={job}", d.date),
+            dismissed: false,
+            delivered: false,
+            title_key: "alertAlmanacTitle".into(),
+            body_key: "alertAlmanacBody".into(),
+            args,
+        });
+    }
+    out
+}
+
 fn calendar_days_between(now_dt: DateTime<Utc>, event_dt: DateTime<Utc>) -> i64 {
     event_dt
         .date_naive()
@@ -735,27 +856,29 @@ fn personal_house_guidance(house: u8) -> &'static str {
 // Framing: name the traditional difficulty plainly, then say what the period asks
 // for and that it passes (see kb://transits/challenging-periods). No guaranteed outcomes.
 
-/// One "working with it" line for an outer-planet transit; `hard` = square or opposition.
-/// Saturn, Uranus and Pluto conjunctions are traditionally hard too, so they ignore `hard`.
-fn transit_working_line(body: &str, hard: bool) -> &'static str {
+/// One "working with it" line for an outer-planet transit, with its message id;
+/// `hard` = square or opposition. Saturn, Uranus and Pluto conjunctions are
+/// traditionally hard too, so they ignore `hard`.
+fn transit_working_line(body: &str, hard: bool) -> (&'static str, &'static str) {
     match (body, hard) {
-        ("Saturn", _) => {
-            "a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes."
-        }
-        ("Jupiter", true) => "growth can overreach under this contact; right-size plans and promises.",
-        ("Jupiter", false) => "an opening for growth; say yes to what fits your real priorities.",
-        ("Uranus", _) => {
-            "traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction."
-        }
-        ("Neptune", true) => {
-            "a foggy contact; double-check facts and agreements, and give intuition time to settle before acting."
-        }
-        ("Neptune", false) => "a softening, imaginative contact; keep one foot on practical ground.",
-        ("Pluto", _) => {
-            "an intense, slow pressure for change; name what has run its course and let help in."
-        }
-        ("Chiron", _) => "old sore spots may surface; treat them gently and with care.",
-        _ => "reflect on what needs patience or steady focus.",
+        ("Saturn", _) => (
+            "saturn",
+            "a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes.",
+        ),
+        ("Jupiter", true) => ("jupiter_hard", "growth can overreach under this contact; right-size plans and promises."),
+        ("Jupiter", false) => ("jupiter", "an opening for growth; say yes to what fits your real priorities."),
+        ("Uranus", _) => (
+            "uranus",
+            "traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction.",
+        ),
+        ("Neptune", true) => (
+            "neptune_hard",
+            "a foggy contact; double-check facts and agreements, and give intuition time to settle before acting.",
+        ),
+        ("Neptune", false) => ("neptune", "a softening, imaginative contact; keep one foot on practical ground."),
+        ("Pluto", _) => ("pluto", "an intense, slow pressure for change; name what has run its course and let help in."),
+        ("Chiron", _) => ("chiron", "old sore spots may surface; treat them gently and with care."),
+        _ => ("other", "reflect on what needs patience or steady focus."),
     }
 }
 
@@ -1080,6 +1203,7 @@ fn chart_category_allowed(
         "station" => prefs.categories.stations,
         "custom_watch" => prefs.categories.custom_watches,
         "election" | "elections" => prefs.categories.elections,
+        "almanac" => prefs.categories.almanac,
         _ => true,
     }
 }
@@ -1216,6 +1340,9 @@ pub fn evaluate_notification_bus_in_root(
                     case_id: String::new(),
                     chart_id: String::new(),
                     chart_label: "Sky transit".to_string(),
+                    title_key: if w.args.is_empty() { "" } else { "alertWatchTitle" }.into(),
+                    body_key: if w.args.is_empty() { "" } else { "alertWatchBody" }.into(),
+                    args: w.args,
                     title: w.title,
                     body: w.body,
                     event_utc: event_dt.to_rfc3339(),
@@ -1244,7 +1371,8 @@ pub fn evaluate_notification_bus_in_root(
                           days_until: i64,
                           house_number: Option<u8>,
                           sign_name: Option<&str>,
-                          deep_link_uri: String| {
+                          deep_link_uri: String,
+                          (title_key, body_key, args): (&str, &str, BTreeMap<String, String>)| {
         if seen_ids.insert(id.clone()) {
             let dismissed = state.dismissed_ids.contains(&id);
             let delivered = state.delivered_ids.contains_key(&id);
@@ -1267,6 +1395,9 @@ pub fn evaluate_notification_bus_in_root(
                 deep_link_uri,
                 dismissed,
                 delivered,
+                title_key: title_key.to_string(),
+                body_key: body_key.to_string(),
+                args,
             });
         }
     };
@@ -1418,13 +1549,15 @@ pub fn evaluate_notification_bus_in_root(
                     (format!("{lun_name} in {sign_name}"), body_txt)
                 };
 
-                let id = format!(
-                    "lun:{}:{}:{}:{:.2}",
-                    case_ref.id,
-                    ch.id,
-                    lun_name.replace(' ', "_").to_ascii_lowercase(),
-                    lun.jd
-                );
+                let kind = lun_name.replace(' ', "_").to_ascii_lowercase();
+                let id = format!("lun:{}:{}:{kind}:{:.2}", case_ref.id, ch.id, lun.jd);
+                let l10n = match (is_client, house_num.is_some()) {
+                    (true, true) => ("alertClientLunationTitle", "alertClientLunationBodyHouse"),
+                    (true, false) => ("alertClientLunationTitle", "alertClientLunationBody"),
+                    (false, true) => ("alertLunationTitle", "alertLunationBodyHouse"),
+                    (false, false) => ("alertLunationTitle", "alertLunationBody"),
+                };
+                let args = msg_args([("name", display_name), ("kind", &kind), ("sign", sign_name)], house_num);
                 let sev = if lun.is_eclipse { "major" } else { "notable" };
                 push_alert(
                     id,
@@ -1445,6 +1578,7 @@ pub fn evaluate_notification_bus_in_root(
                         "parabola://v1/cases/{}/charts/{}?jd={:.5}",
                         case_ref.id, ch.id, lun.jd
                     ),
+                    (l10n.0, l10n.1, args),
                 );
             }
         }
@@ -1495,6 +1629,17 @@ pub fn evaluate_notification_bus_in_root(
                 };
 
                 let id = format!("sta:{}:{}:{}:{:.2}", case_ref.id, ch.id, st.body_id, st.jd);
+                let l10n = match (is_client, house_num.is_some()) {
+                    (true, true) => ("alertClientStationTitle", "alertClientStationBodyHouse"),
+                    (true, false) => ("alertClientStationTitle", "alertClientStationBody"),
+                    (false, true) => ("alertStationTitle", "alertStationBodyHouse"),
+                    (false, false) => ("alertStationTitle", "alertStationBody"),
+                };
+                let direction = st.direction.to_ascii_lowercase();
+                let args = msg_args(
+                    [("name", display_name), ("body", st.body_name), ("direction", &direction), ("sign", sign_name)],
+                    house_num,
+                );
                 let sev = if st.body_id == SE_MERCURY as i32 {
                     "notable"
                 } else {
@@ -1519,6 +1664,7 @@ pub fn evaluate_notification_bus_in_root(
                         "parabola://v1/cases/{}/charts/{}?jd={:.5}",
                         case_ref.id, ch.id, st.jd
                     ),
+                    (l10n.0, l10n.1, args),
                 );
             }
         }
@@ -1625,6 +1771,16 @@ pub fn evaluate_notification_bus_in_root(
                                     )
                                 };
 
+                                let l10n = match (is_client, days_until > 0) {
+                                    (true, true) => ("alertClientReturnTitle", "alertClientReturnSoonBody"),
+                                    (true, false) => ("alertClientReturnTitle", "alertClientReturnBody"),
+                                    (false, _) => ("alertReturnTitle", "alertReturnBody"),
+                                };
+                                let kind = kb_slug.replace('-', "_");
+                                let args = msg_args(
+                                    [("name", display_name), ("kind", &kind), ("sign", sign_name)],
+                                    house_num,
+                                );
                                 let id = format!(
                                     "ret:{}:{}:{}:{:.1}",
                                     case_ref.id,
@@ -1653,6 +1809,7 @@ pub fn evaluate_notification_bus_in_root(
                                         "parabola://v1/cases/{}/charts/{}?jd={:.5}&kb=transits/{kb_slug}",
                                         case_ref.id, ch.id, exact_jd
                                     ),
+                                    (l10n.0, l10n.1, args),
                                 );
                             }
                         }
@@ -1697,6 +1854,23 @@ pub fn evaluate_notification_bus_in_root(
                                 let (notify_at_utc, days_until, timing) =
                                     make_notify_at(event_dt, exact_jd);
 
+                                let (line_id, line) = transit_working_line(t_name, ang != 0.0);
+                                let l10n = if is_client {
+                                    ("alertClientTransitTitle", "alertClientTransitBody")
+                                } else {
+                                    ("alertTransitTitle", "alertTransitBody")
+                                };
+                                let args = msg_args(
+                                    [
+                                        ("name", display_name),
+                                        ("body", t_name),
+                                        ("aspect", asp_word),
+                                        ("point", &pt_name),
+                                        ("sign", sign_name),
+                                        ("line", line_id),
+                                    ],
+                                    house_num,
+                                );
                                 let (title, body) = if is_client {
                                     (
                                         format!("{display_name} • {t_name} {asp_word} {pt_name}"),
@@ -1708,8 +1882,7 @@ pub fn evaluate_notification_bus_in_root(
                                     (
                                         format!("Transit {t_name} {asp_word} natal {pt_name}"),
                                         format!(
-                                            "Transiting {t_name} peaks {asp_word} your natal {pt_name} in {sign_name} {timing} — {}",
-                                            transit_working_line(t_name, ang != 0.0)
+                                            "Transiting {t_name} peaks {asp_word} your natal {pt_name} in {sign_name} {timing} — {line}"
                                         ),
                                     )
                                 };
@@ -1742,6 +1915,7 @@ pub fn evaluate_notification_bus_in_root(
                                         "parabola://v1/cases/{}/charts/{}?jd={:.5}",
                                         case_ref.id, ch.id, exact_jd
                                     ),
+                                    (l10n.0, l10n.1, args),
                                 );
                             }
                         }
@@ -1816,6 +1990,22 @@ pub fn evaluate_notification_bus_in_root(
                             )
                         };
 
+                        let l10n = if is_client {
+                            ("alertClientZrTitle", "alertClientZrBody")
+                        } else {
+                            ("alertZrTitle", "alertZrBody")
+                        };
+                        let level = p.level.to_string();
+                        let args = msg_args(
+                            [
+                                ("name", display_name),
+                                ("lot", &lot_name),
+                                ("level", &level),
+                                ("sign", sign_name),
+                                ("lb", if p.is_lob { "1" } else { "" }),
+                            ],
+                            house_num,
+                        );
                         let id = format!(
                             "zr:{}:{}:{}:l{}:{:.2}",
                             case_ref.id, ch.id, lot_idx, p.level, p.start_jd
@@ -1844,6 +2034,7 @@ pub fn evaluate_notification_bus_in_root(
                                 "parabola://v1/cases/{}/charts/{}?tab=zr&lot={}",
                                 case_ref.id, ch.id, lot_idx
                             ),
+                            (l10n.0, l10n.1, args),
                         );
                     }
                 }
@@ -1907,6 +2098,23 @@ pub fn evaluate_notification_bus_in_root(
                                 ),
                             )
                         };
+                        let l10n = if is_client {
+                            ("alertClientDashaTitle", "alertClientDashaBody")
+                        } else {
+                            ("alertDashaTitle", "alertDashaBody")
+                        };
+                        let level = p.level.to_string();
+                        let args = msg_args(
+                            [
+                                ("name", display_name),
+                                ("system", sys_title),
+                                ("level", &level),
+                                ("path", &p.path),
+                                ("lord", &p.lord),
+                                ("lordDisplay", &lord_display),
+                            ],
+                            None,
+                        );
                         let id = format!(
                             "dasha:{}:{}:{}:l{}:{}:{:.2}",
                             case_ref.id,
@@ -1942,6 +2150,7 @@ pub fn evaluate_notification_bus_in_root(
                                 ch.id,
                                 sys.id()
                             ),
+                            (l10n.0, l10n.1, args),
                         );
                     }
                 }
@@ -1978,6 +2187,15 @@ pub fn evaluate_notification_bus_in_root(
         let timing = timing_phrase(days_until);
 
         let id = format!("watch:{}:{}:{}", case_ref.id, ch.id, w.id);
+        let mut args = w.args;
+        let l10n = match (args.is_empty(), is_client) {
+            (true, _) => ("", ""),
+            (false, true) => ("alertWatchTitle", "alertClientWatchBody"),
+            (false, false) => ("alertWatchTitle", "alertWatchBody"),
+        };
+        if is_client && !args.is_empty() {
+            args.insert("name".into(), ch.label.clone());
+        }
         let (title, body) = if is_client {
             (
                 w.title,
@@ -2005,6 +2223,7 @@ pub fn evaluate_notification_bus_in_root(
             None,
             None,
             w.deep_link_uri,
+            (l10n.0, l10n.1, args),
         );
     }
 
@@ -2034,14 +2253,20 @@ pub fn evaluate_notification_bus_in_root(
                 house_number: None,
                 sign_name: None,
                 deep_link_uri: "parabola://v1/settings/link".into(),
+                // Written by the user's own scripts: shown as written.
+                title_key: String::new(),
+                body_key: String::new(),
+                args: BTreeMap::new(),
             });
         }
     }
 
-    // 7. Custom election reminders (Electional Lab / `parabola elections alert-set`).
-    if prefs.enabled && prefs.categories.elections {
+    // 7. Custom election reminders (Electional Lab / `parabola elections alert-set`), and the
+    // stargazing events the user tapped "Alert me" on, which share the store.
+    if prefs.enabled {
         for ea in crate::election_store::list_election_alerts(vault_root) {
-            if ea.dismissed {
+            let stargazing = ea.category.starts_with("stargazing");
+            if ea.dismissed || (!stargazing && !prefs.categories.elections) {
                 continue;
             }
             let notify_jd = ea.target_jd_ut - ea.lead_minutes as f64 / 1440.0;
@@ -2055,21 +2280,24 @@ pub fn evaluate_notification_bus_in_root(
             }
             let notify_dt = jd_to_datetime_utc(notify_jd);
             let event_dt = jd_to_datetime_utc(ea.target_jd_ut);
+            let score = ea.score.map(|s| format!("{s:.1}")).unwrap_or_default();
+            // The title is the user's (or the app's, already in their language) and stays as is.
+            let args = msg_args([("score", score.as_str()), ("note", ea.note.as_str())], None);
             let mut body = String::new();
-            if let Some(score) = ea.score {
-                body.push_str(&format!("Fitness score {score:.1}. "));
+            if !score.is_empty() {
+                body.push_str(&format!("Fitness score {score}. "));
             }
             if !ea.note.is_empty() {
                 body.push_str(&ea.note);
             }
             if body.trim().is_empty() {
-                body.push_str("Custom election reminder.");
+                body.push_str(if stargazing { "Clear skies." } else { "Custom election reminder." });
             }
             alerts.push(AstroAlertItem {
                 dismissed: state.dismissed_ids.contains(&ea.id),
                 delivered: ea.delivered || state.delivered_ids.contains_key(&ea.id),
                 id: ea.id.clone(),
-                category: "election".into(),
+                category: if stargazing { "stargazing" } else { "election" }.into(),
                 audience: "personal".into(),
                 severity: "notable".into(),
                 case_id: String::new(),
@@ -2083,8 +2311,83 @@ pub fn evaluate_notification_bus_in_root(
                 days_until: (ea.target_jd_ut - check_jd).round() as i64,
                 house_number: None,
                 sign_name: None,
-                deep_link_uri: "parabola://v1/observatory/electional_lab".into(),
+                deep_link_uri: if stargazing { STARGAZING_LINK } else { "parabola://v1/observatory/electional_lab" }.into(),
+                title_key: String::new(),
+                body_key: if stargazing { "alertStargazingNoteBody" } else { "alertElectionBody" }.into(),
+                args,
             });
+        }
+    }
+
+    // 8. Stargazing at the saved place, for the kinds switched on.
+    let cats = &prefs.categories;
+    let star_kinds: Vec<String> = [
+        (cats.planet_parades, "planet_parade"),
+        (cats.meteor_showers, "meteor_shower"),
+        (cats.milky_way, "milky_way"),
+        (cats.dark_weekends, "dark_weekend"),
+        (cats.local_eclipses, "eclipse"),
+    ]
+    .iter()
+    .filter(|(on, _)| *on)
+    .map(|(_, k)| k.to_string())
+    .collect();
+    let place = ui_prefs.user_location.as_ref().filter(|l| l.source != "fallback");
+    if let (true, false, Some(place)) = (prefs.enabled, star_kinds.is_empty(), place) {
+        // shortcut: scans at most 60 days so the bus stays quick; raise it if alerts need more notice.
+        let end = check_jd + horizon_f.min(60.0);
+        let events = crate::stargazing::stargazing_outlook(check_jd, end, place.lat, place.lon, 4, &star_kinds).unwrap_or_default();
+        for ev in events {
+            // One alert per kind and night, stable across evaluations.
+            let id = format!("stargazing:{}:{}:{}", ev.kind, ev.code, (ev.jd_ut + place.lon / 360.0).floor() as i64);
+            if !seen_ids.insert(id.clone()) {
+                continue;
+            }
+            // A few hours ahead, so there is time to plan the evening.
+            let notify_jd = ev.jd_ut - 0.25;
+            // The app builds its own title from the event's fields, as on the Stargazing screen.
+            let event = serde_json::to_string(&ev).unwrap_or_default();
+            let args = msg_args([("event", event.as_str()), ("place", place.location_name.as_str())], None);
+            alerts.push(AstroAlertItem {
+                dismissed: state.dismissed_ids.contains(&id),
+                delivered: state.delivered_ids.contains_key(&id),
+                category: "stargazing".into(),
+                audience: "personal".into(),
+                severity: if ev.kind == "eclipse" { "major" } else { "notable" }.into(),
+                case_id: String::new(),
+                chart_id: String::new(),
+                chart_label: String::new(),
+                body: format!("From {}.", place.location_name),
+                title: ev.title,
+                event_utc: jd_to_datetime_utc(ev.jd_ut).to_rfc3339(),
+                event_jd: ev.jd_ut,
+                notify_at_utc: jd_to_datetime_utc(notify_jd).to_rfc3339(),
+                days_until: (ev.jd_ut - check_jd).round() as i64,
+                house_number: None,
+                sign_name: None,
+                deep_link_uri: STARGAZING_LINK.into(),
+                id,
+                title_key: "stargazingEvent".into(),
+                body_key: "alertFromPlace".into(),
+                args,
+            });
+        }
+    }
+
+    // 8. Planting by the signs: the evening before each chosen job's next good day.
+    if prefs.enabled && prefs.categories.almanac && !prefs.almanac_jobs.is_empty() {
+        let tz = ui_prefs
+            .user_location
+            .as_ref()
+            .map_or("UTC", |l| l.timezone.as_str());
+        for a in almanac_alerts(&prefs, tz, now_dt) {
+            if seen_ids.insert(a.id.clone()) {
+                alerts.push(AstroAlertItem {
+                    dismissed: state.dismissed_ids.contains(&a.id),
+                    delivered: state.delivered_ids.contains_key(&a.id),
+                    ..a
+                });
+            }
         }
     }
 
@@ -2142,7 +2445,7 @@ mod tests {
 
     #[test]
     fn hard_periods_are_named_and_framed() {
-        let sat = transit_working_line("Saturn", false);
+        let (_, sat) = transit_working_line("Saturn", false);
         assert!(sat.contains("traditionally demanding") && sat.contains("passes"));
         assert!(lifecycle_working_line("kb://transits/saturn-return").contains("time-limited"));
         assert!(dasha_working_line("Saturn").contains("patience"));
@@ -2272,8 +2575,56 @@ mod tests {
         assert!(alert.case_id.is_empty());
         assert!(alert.chart_id.is_empty());
         assert!(alert.days_until <= 30);
+        assert_eq!((alert.title_key.as_str(), alert.body_key.as_str()), ("alertWatchTitle", "alertWatchBody"));
+        assert_eq!(alert.args.get("title").map(String::as_str), Some("Sky Full Moon"));
         assert!(!alert.dismissed);
         let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn almanac_alerts_are_off_by_default_and_remind_the_evening_before() {
+        let tmp = std::env::temp_dir().join(format!("parabola_notify_almanac_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let reference = unsafe { swe_julday(2026, 4, 1, 12.0, SE_GREG_CAL as i32) };
+
+        let snap = evaluate_notification_bus_in_root(&tmp, Some(reference)).unwrap();
+        assert!(!snap.preferences.categories.almanac);
+        assert!(snap.alerts.iter().all(|a| a.category != "almanac"));
+
+        let mut prefs = load_notification_preferences_in_root(&tmp);
+        prefs.categories.almanac = true;
+        prefs.almanac_jobs = vec!["plant_root".into(), "not_a_job".into(), "weed".into()];
+        save_notification_preferences_in_root(&tmp, prefs).unwrap();
+        let snap = evaluate_notification_bus_in_root(&tmp, Some(reference)).unwrap();
+        assert_eq!(snap.preferences.almanac_jobs, vec!["plant_root".to_string(), "weed".to_string()]);
+        let hits: Vec<_> = snap.alerts.iter().filter(|a| a.category == "almanac").collect();
+        assert_eq!(hits.len(), 2, "one reminder per job");
+        for a in hits {
+            assert!(a.days_until >= 1, "never today: {}", a.id);
+            assert!(a.title.starts_with("Tomorrow"));
+            assert_eq!((a.title_key.as_str(), a.body_key.as_str()), ("alertAlmanacTitle", "alertAlmanacBody"));
+            assert!(a.id.contains(&a.args["job"]) && !a.args["part"].is_empty());
+            assert!(a.deep_link_uri.starts_with("parabola://v1/almanac?date="));
+            let notify = DateTime::parse_from_rfc3339(&a.notify_at_utc).unwrap();
+            let event = DateTime::parse_from_rfc3339(&a.event_utc).unwrap();
+            assert_eq!((event - notify).num_hours(), 6, "the evening before");
+        }
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    /// Alerts saved or sent before message keys existed still load, with empty keys.
+    #[test]
+    fn alert_items_without_message_keys_still_deserialize() {
+        let old = r#"{"id":"x","category":"lunation","audience":"personal","severity":"info",
+            "caseId":"","chartId":"","chartLabel":"","title":"Full Moon in Libra","body":"b",
+            "eventUtc":"","eventJd":0.0,"notifyAtUtc":"","daysUntil":1,"deepLinkUri":"",
+            "dismissed":false,"delivered":false}"#;
+        let a: AstroAlertItem = serde_json::from_str(old).unwrap();
+        assert!(a.title_key.is_empty() && a.body_key.is_empty() && a.args.is_empty());
+        assert_eq!(a.title, "Full Moon in Libra");
+        let json = serde_json::to_string(&a).unwrap();
+        assert!(!json.contains("titleKey"), "empty keys stay out of the JSON");
     }
 
     #[test]
@@ -2377,6 +2728,15 @@ mod tests {
         assert_eq!(libra_fm.house_number, Some(6));
         assert!(libra_fm.body.contains("sixth house (Libra)"));
         assert!(libra_fm.body.contains("drink enough water"));
+        // The app renders these in the user's language from keys and raw arguments.
+        assert_eq!(libra_fm.title_key, "alertLunationTitle");
+        assert_eq!(libra_fm.body_key, "alertLunationBodyHouse");
+        assert_eq!(libra_fm.args.get("kind").map(String::as_str), Some("full_moon"));
+        assert_eq!(libra_fm.args.get("sign").map(String::as_str), Some("Libra"));
+        assert_eq!(libra_fm.args.get("house").map(String::as_str), Some("6"));
+        for a in snap_default.alerts.iter().filter(|a| !a.case_id.is_empty()) {
+            assert!(!a.title_key.is_empty() && !a.body_key.is_empty(), "unkeyed chart alert {}", a.id);
+        }
 
         // Opt IN client chart and check upcoming Saturn Return alert (~June 2026)
         set_chart_alert_subscription_in_root(&tmp, &client_cid, &client_chid, true, Some(14))
@@ -2399,6 +2759,9 @@ mod tests {
             sat_ret.body,
             "Morgan's Saturn Return is coming up; check in?"
         );
+        assert_eq!(sat_ret.body_key, "alertClientReturnSoonBody");
+        assert_eq!(sat_ret.args.get("kind").map(String::as_str), Some("saturn_return"));
+        assert_eq!(sat_ret.args.get("name").map(String::as_str), Some("Morgan"));
 
         // Opt OUT self chart -> no more alerts for self
         set_chart_alert_subscription_in_root(&tmp, &self_cid, &self_chid, false, None).unwrap();
@@ -2591,6 +2954,8 @@ mod tests {
         assert_eq!(hit.category, "election");
         assert!(hit.title.contains("marriage"));
         assert!(hit.body.contains("78.5"));
+        assert_eq!(hit.body_key, "alertElectionBody");
+        assert_eq!(hit.args.get("score").map(String::as_str), Some("78.5"));
         assert!(
             snap.upcoming_schedule
                 .iter()

@@ -1831,60 +1831,66 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                     onChanged: (v) => setState(() => _search = v),
                   ),
                   const SizedBox(height: 8),
-                  Row(
+                  // Status first, buttons at the end; long translations or large
+                  // text move the buttons to the next line instead of overflowing.
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 6,
                     children: [
-                      Expanded(
-                        child: Text(
-                          ctrl.knowledgeLenses.showAllLenses
-                              ? l10n.kbAllLensesActive
-                              : l10n.kbSomeLensesActive(
-                                  ctrl.knowledgeLenses.enabledLenses.length,
-                                ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: AppTheme.textMuted,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      OutlinedButton.icon(
-                        key: const Key('kb_lenses_manage_btn'),
-                        style: OutlinedButton.styleFrom(
-                          visualDensity: AppDensity.compact,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 6),
-                        ),
-                        onPressed: () => showTraditionLensesSheet(context),
-                        icon: const Icon(PIcons.filter_alt_outlined, size: 15),
-                        label: Text(l10n.kbLensesButton,
-                            style: const TextStyle(fontSize: 11.5)),
-                      ),
-                      const SizedBox(width: 6),
-                      FilledButton.tonalIcon(
-                        key: const Key('kb_contribute_btn'),
-                        style: FilledButton.styleFrom(
-                          visualDensity: AppDensity.compact,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 6),
-                        ),
-                        onPressed: () async {
-                          final added =
-                              await showKnowledgeEntryEditorSheet(context);
-                          if (added != null && context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                    'Added "${added['title']}" to Knowledgebase (backed up with Vault).'),
+                      Text(
+                        ctrl.knowledgeLenses.showAllLenses
+                            ? l10n.kbAllLensesActive
+                            : l10n.kbSomeLensesActive(
+                                ctrl.knowledgeLenses.enabledLenses.length,
                               ),
-                            );
-                          }
-                        },
-                        icon: const Icon(PIcons.add_rounded, size: 15),
-                        label: Text(l10n.kbContributeButton,
-                            style: const TextStyle(fontSize: 11.5)),
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          OutlinedButton.icon(
+                            key: const Key('kb_lenses_manage_btn'),
+                            style: OutlinedButton.styleFrom(
+                              visualDensity: AppDensity.compact,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
+                            ),
+                            onPressed: () => showTraditionLensesSheet(context),
+                            icon: const Icon(PIcons.filter_alt_outlined, size: 15),
+                            label: Text(l10n.kbLensesButton,
+                                style: const TextStyle(fontSize: 11.5)),
+                          ),
+                          FilledButton.tonalIcon(
+                            key: const Key('kb_contribute_btn'),
+                            style: FilledButton.styleFrom(
+                              visualDensity: AppDensity.compact,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
+                            ),
+                            onPressed: () async {
+                              final added =
+                                  await showKnowledgeEntryEditorSheet(context);
+                              if (added != null && context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                        'Added "${added['title']}" to Knowledgebase (backed up with Vault).'),
+                                  ),
+                                );
+                              }
+                            },
+                            icon: const Icon(PIcons.add_rounded, size: 15),
+                            label: Text(l10n.kbContributeButton,
+                                style: const TextStyle(fontSize: 11.5)),
+                          ),
+                        ],
                       ),
                     ],
                   ),

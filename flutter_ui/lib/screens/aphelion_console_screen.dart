@@ -347,7 +347,8 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
       return Scaffold(
         appBar: AppBar(title: Text(l10nOf(context).toolConsoleDeveloperConsole)),
         body: Center(
-          child: Padding(
+          // Scrolls when large text makes the message taller than the screen.
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
