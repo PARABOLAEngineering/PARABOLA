@@ -11,6 +11,7 @@ import '../theme.dart';
 import '../utils/astro_symbols.dart' show bodyGlyph, appL10n;
 import '../ffi_bridge.dart' show kSignGlyphs;
 import '../widgets/nakshatra_pictograms.dart';
+import '../widgets/body_tooltip.dart' show kKarakaRoles;
 
 const List<String> kZodiacGlyphs = kSignGlyphs;
 
@@ -3576,7 +3577,11 @@ class ChartWheelPainter extends CustomPainter {
                 height: 40,
               ),
               properties: SemanticsProperties(
-                label: formatSpokenPlanet(p, ascAnchorLon: ascLon),
+                // The badge is drawn, so speak it too.
+                label: switch (kKarakaRoles[karakaRoles[p['name']]]) {
+                  final k? => '${formatSpokenPlanet(p, ascAnchorLon: ascLon)}, ${k.name}',
+                  null => formatSpokenPlanet(p, ascAnchorLon: ascLon),
+                },
                 textDirection: TextDirection.ltr,
               ),
             ),

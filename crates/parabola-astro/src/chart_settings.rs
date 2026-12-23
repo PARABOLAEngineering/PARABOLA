@@ -215,6 +215,9 @@ pub struct DefaultChartSettings {
     /// Jaimini chara-karaka role (AK, AmK … DK) under each planet glyph.
     #[serde(default)]
     pub show_karaka_badges: bool,
+    /// Rank Rahu too: the eight-karaka scheme, which adds the Pitrikaraka.
+    #[serde(default)]
+    pub karaka_eight: bool,
 
     #[serde(default = "default_time_precision")]
     pub default_time_precision: String,
@@ -322,6 +325,7 @@ impl Default for DefaultChartSettings {
             show_retrograde_badge: true,
             show_oob_badge: true,
             show_karaka_badges: false,
+            karaka_eight: false,
             default_time_precision: default_time_precision(),
             default_timeline_span: default_timeline_span(),
             show_arabic_parts_default: false,

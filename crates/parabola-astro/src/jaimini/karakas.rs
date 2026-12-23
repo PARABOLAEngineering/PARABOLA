@@ -485,4 +485,15 @@ mod chart_badge_tests {
         assert_eq!(trop.chara_karakas[6].0, "DK");
         assert_eq!(trop.chara_karakas, sid.chara_karakas, "tropical charts rank on Lahiri sidereal degrees");
     }
+
+    #[test]
+    fn eight_karaka_scheme_ranks_the_node_and_keeps_the_planets_in_order() {
+        let c = compute_full_chart_analysis_with_options(2451545.0, 40.71, -74.01, "P", Some(1), None, &[], None).unwrap();
+        let roles: Vec<&str> = c.chara_karakas8.iter().map(|(r, _)| r.as_str()).collect();
+        assert_eq!(roles, ["AK", "AmK", "BK", "MK", "PiK", "PK", "GK", "DK"]);
+        assert!(c.chara_karakas8.iter().any(|(_, n)| n.ends_with("Node")), "{:?}", c.chara_karakas8);
+        let planets8: Vec<&String> = c.chara_karakas8.iter().map(|(_, n)| n).filter(|n| !n.ends_with("Node")).collect();
+        let planets7: Vec<&String> = c.chara_karakas.iter().map(|(_, n)| n).collect();
+        assert_eq!(planets8, planets7);
+    }
 }

@@ -3771,7 +3771,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       BodyTooltipData.fromPlanet(_inspectorPlanet(w, w.planets[i]),
           aspects: w.aspects,
           hasHouses: w.hasHouses,
-          karaka: w.karakaRoles[name]),
+          karaka: w.karakaRolesFor(_effectiveBaseSettings.karakaEight)[name]),
       anchor: anchor ?? Rect.fromCenter(center: c, width: 2, height: 2),
       aspectLinesShown: !_hiddenAspectBodies.contains(name),
       // With every aspect line off, a switch for one body would do nothing.
@@ -4508,7 +4508,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             chartDefs.showRetrogradeBadge,
                         showOobBadge: chartDefs.showOobBadge,
                         karakaRoles: chartDefs.showKarakaBadges
-                            ? w.karakaRoles
+                            ? w.karakaRolesFor(chartDefs.karakaEight)
                             : const {},
                         arabicParts: _pinnedArabicPartOverlays,
                         showArabicPartsOnWheel: _showArabicPartsOnWheel &&

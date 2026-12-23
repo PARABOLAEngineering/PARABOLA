@@ -1595,6 +1595,14 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       onChanged: (v) => _update(defs.copyWith(showKarakaBadges: v)),
                     ),
                     _switchRow(
+                      key: const Key('chart_defaults_karaka_eight_switch'),
+                      title: _l.setCdKarakaEight,
+                      subtitle: _l.setCdKarakaEightSub,
+                      subtitleSize: 11,
+                      value: defs.karakaEight,
+                      onChanged: (v) => _update(defs.copyWith(karakaEight: v)),
+                    ),
+                    _switchRow(
                       key: const Key('chart_defaults_arabic_parts_switch'),
                       title: _l.setCdShowArabicParts,
                       subtitle:

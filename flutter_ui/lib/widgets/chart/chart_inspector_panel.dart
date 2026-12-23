@@ -1052,11 +1052,21 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   ('observatory:master_of_nativity', l10n.chartJumpMaster),
                 if (isVedic) ('observatory:varga_explorer', 'Vargas'),
               ];
-              if (jumps.isEmpty) return const SizedBox.shrink();
+              if (jumps.isEmpty && !isVedic) return const SizedBox.shrink();
+              final defs = ctrl.defaultChartSettings;
               return Wrap(
                 spacing: 6,
                 runSpacing: 6,
                 children: [
+                  if (isVedic)
+                    FilterChip(
+                      key: const Key('inspector_karaka_badges_chip'),
+                      label: Text(l10n.chartKarakasChip, style: const TextStyle(fontSize: 10.5)),
+                      tooltip: l10n.setCdShowKarakasSub,
+                      selected: defs.showKarakaBadges,
+                      visualDensity: AppDensity.compact,
+                      onSelected: (v) => ctrl.updateDefaultChartSettings(defs.copyWith(showKarakaBadges: v)),
+                    ),
                   for (final j in jumps)
                     ActionChip(
                       key: Key('inspector_jump_${j.$1.substring(12)}'),

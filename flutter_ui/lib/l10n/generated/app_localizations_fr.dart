@@ -7035,6 +7035,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Atmakaraka, Darakaraka and the rest, ranked on sidereal degrees. Tap a planet to read about its role.';
 
   @override
+  String get setCdKarakaEight => 'Eight Karakas (Rank Rahu Too)';
+
+  @override
+  String get setCdKarakaEightSub =>
+      'Off: seven karakas, Sun to Saturn. On: eight, with Rahu ranked on its degrees counted back from the end of its sign, adding the Pitrikaraka (father).';
+
+  @override
+  String get chartKarakasChip => 'Karakas';
+
+  @override
   String get setCdShowArabicParts => 'Show Arabic Parts Catalog by Default';
 
   @override
