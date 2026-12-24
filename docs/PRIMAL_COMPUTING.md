@@ -16,7 +16,7 @@ Both moods are worn lightly. **PARABOLA is fun and mainstream,** even though it 
 
 ## Information flows to you
 
-Relevant information comes to the person; they never have to go looking for the next question. The model is the short-video app: swipe to a new video and the search bar quietly fills with something relevant to it, so going deeper is one tap and ignoring it costs nothing.
+Relevant information comes to the person; they never have to go looking for the next question. The ease to copy is Instagram, TikTok and Spotify: the next thing is obvious, in the same place, one tap, and ignoring it costs nothing. The purpose is the opposite of theirs. Those apps spend that ease to keep someone scrolling. PARABOLA spends it to take them one step further into the craft, on the chart they already have open.
 
 In PARABOLA, whatever is in view changes one small, familiar spot into the most relevant next step. That might be a planet you tapped, a moment you scrubbed to, an aspect, a person or a search result. Look at Saturn on your Ascendant and the search field offers "When did Saturn last cross your Ascendant?". Scrub the timeline to a lunation and it offers "Who else has the Moon here?". Open a friend's chart and it offers the synastry.
 
@@ -32,6 +32,19 @@ In PARABOLA, whatever is in view changes one small, familiar spot into the most 
 
 This serves both moods. Focus, because the next step is always at hand and the goal stays in view. Wonder, because the chart keeps opening onto something more.
 
+## As easy as a feed, pointed at the craft
+
+Judge a flow by whether a person who has used Spotify, TikTok or Instagram can do it without being taught. Not by copying their screens. By matching their lack of friction.
+
+- **One next thing.** A screen has one obvious continuation, the way a song has a next track and a post has a next post. Everything else is a search or one level deeper (F5, F10).
+- **Same place, every time.** The continuation lives where the last one did. People learn a spot, not a menu.
+- **One tap, and the chart stays.** Following it does the thing. It does not open a form, ask them to pick the chart again, or dump them in settings (F2, F8).
+- **Ignoring it is free.** No badge, streak, nag, or infinite column of more. Empty is better than a wrong nudge (F7, F9).
+- **The direction is the craft.** The next tap teaches a technique, answers the question in view, or returns them to their own chart at the place they left. It never exists to hold them in the app. A feed that does not end in the chart has failed, even if it feels smooth.
+- **The person can stop.** The way out is as obvious as the way in. PARABOLA does not hide the close, autoplay the next reading, or punish leaving.
+
+If a flow would be obvious in one of those apps and the only change is that it deepens the craft instead of the session, it is the right shape. If it needs a tour, a label for every button, or a reason to keep tapping, it is not.
+
 ## How to decide
 
 Ask of every element, in this order:
@@ -44,6 +57,7 @@ Two worked examples:
 
 - **Should this button cast a shadow?** Only if the shadow says something true: this floats above the sky or the chart, and can be pressed. A shadow that only decorates goes.
 - **Where should this function live?** Where the thing it acts on already is, so nobody leaves their chart to go looking. It should also be findable by name from search, and never in two places that behave differently.
+- **A chart is on screen. What else may show?** Only what serves this look at this chart. One control per job. If an icon and a word do the same thing, the icon is what you see and the words are its accessible name and tooltip. A bare icon with no name fails F6 and Label in Name. A word button beside an icon that already means the same thing is clutter. Advanced switches (nakshatra, mansion kind, varga, label style) sit one tap deeper, not in the same row as the wheel. Chrome floats, translucent, and gets out of the way. Selected state is never colour alone.
 
 ## Audit criteria
 
@@ -62,6 +76,8 @@ Cite these by number in reviews, issues and pull requests.
 | **F7** | **Nothing interrupts.** The app speaks up only when it matters to the goal. | A dialog, badge, message or movement takes attention without serving the task. |
 | **F8** | **Any technique, freely.** People can switch or combine techniques mid-investigation and carry their chart, date and place along. | Changing technique means picking the chart again or losing settings. |
 | **F9** | **The next question comes to you.** What is in view quietly turns one familiar spot (usually the search field) into the most relevant deeper step, one tap away; see *Information flows to you*. | Rich content offers no way deeper except menus; or a suggestion interrupts, moves, competes with others, changes place, or has nothing to do with what is on screen. |
+| **F10** | **The chart is the picture.** When a chart is on screen it is the largest thing, the first thing, and the quiet centre. Other options stay available as a thin icon bar, or one level deeper. | Word-buttons, duplicate controls, banners or panels take the space or the first glance that belong to the wheel. |
+| **F11** | **As easy as a feed, pointed at the craft.** Moving on is as frictionless as the next song or the next post: one obvious step, in the same place, one tap, free to ignore. That ease leads further into the craft on this chart, never into a longer session for its own sake. | The next step is a menu hunt or a tour; or the ease nags, autoplays, infinite-scrolls, or pulls the person off the chart they came to see. |
 
 ### Wonder
 

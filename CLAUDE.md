@@ -7,7 +7,7 @@ Skills available via MCP server. Use `skilldb_search` to find skills and `skilld
 
 ## Interface design
 `docs/PRIMAL_COMPUTING.md` is canonical: PARABOLA's mood is intense focus and wonder, fun and mainstream. Read it before changing anything a
-user sees, and cite its criteria (F1-F9, W1-W7) when designing or reviewing.
+user sees, and cite its criteria (F1-F11, W1-W7) when designing or reviewing. F10: a chart on screen is the focal point; chrome is icon-first with an accessible name, and advanced options sit one level deeper. F11: as easy as Instagram, TikTok or Spotify, pointed at the craft, not at keeping the session going.
 ## Emulator tests
 Emulators and simulators (Android, simbox, the Windows VM) overload the user's GPU. Run one only when the matching
 GitHub build fails and the emulator is needed to find or confirm the fix. Read the GitHub log first, start only the
