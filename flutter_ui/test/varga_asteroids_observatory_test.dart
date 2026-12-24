@@ -237,6 +237,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
 
       expect(find.byKey(const Key('chart_varga_switcher_btn')), findsOneWidget);
+      // The switcher sits under the wheel, so it can start below the fold.
+      await tester.ensureVisible(find.byKey(const Key('chart_varga_switcher_btn')));
+      await tester.pump(const Duration(milliseconds: 250));
       await tester.tap(find.byKey(const Key('chart_varga_switcher_btn')));
       await tester.pump(const Duration(milliseconds: 350));
       expect(find.byKey(const Key('varga_accordion_sheet')), findsOneWidget);
