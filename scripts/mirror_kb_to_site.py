@@ -226,6 +226,19 @@ def cards(lang, groups, names):
         + (f"<small>{esc(CAT_EN[c][1])}</small>" if lang == "en" and c in CAT_EN else "") + "</a></li>" for c in ordered(groups)) + "</ul>"
 
 
+# Articles shown above the categories on the homepage and the Knowledgebase index (seasonal or timely pieces).
+FEATURED = ["kb://traditions/the-magi-and-the-star-of-bethlehem"]
+
+
+def featured(lang, arts):
+    """A card for each featured article this language has, in the category cards' style."""
+    by = {a["slug"]: a for a in arts}
+    picks = [by[s] for s in FEATURED if s in by]
+    return ('<ul class="kb-cats kb-featured" role="list" aria-label="Featured">' + "".join(
+        f'<li><a href="{url(page_path(lang, a["slug"]))}"><span>{esc(a.get("symbol") or "★")}</span><strong>{esc(a["title"])}</strong>'
+        f'<small>{esc(a.get("subtitle") or "")}</small></a></li>' for a in picks) + "</ul>") if picks else ""
+
+
 def ordered(groups):
     return sorted(groups, key=lambda c: (CAT_ORDER.index(c) if c in CAT_ORDER else 99, c))
 
@@ -252,7 +265,7 @@ def index_page(lang, arts, parts):
                    json.loads(g.read_text()).get("status") == "ready" and json.loads(g.read_text())["kind"] == k for g in GUIDES.glob("*.json")))
                + '<a href="/kb/en/about">How these articles are written</a> · <a href="/kb/en/changes">What’s new</a> · <a href="/tools/">Free sky tools</a></p>' if lang == "en" else "")
             + ("" if lang == "en" else '<div class="kb-filter" data-kb-filter hidden><label for="kb-q">Find an article</label><input id="kb-q" type="search" autocomplete="off" spellcheck="false">'
-            '<p data-kb-count aria-live="polite"></p></div>') + f'{cards(lang, groups, names)}<div class="prose" data-kb-list>'
+            '<p data-kb-count aria-live="polite"></p></div>') + f'{featured(lang, arts)}{cards(lang, groups, names)}<div class="prose" data-kb-list>'
             + "".join(f'<section><h2><a href="{url(hub_path(lang, c))}">{esc(names(c))}</a></h2><ul>' + "".join(item(a) for a in groups[c]) + "</ul></section>" for c in ordered(groups))
             + "</div></div>")
     desc = f"Free astrology reference: {len(arts)} sourced articles on planets, signs, houses, aspects, fixed stars, nakshatras, lunar mansions, decans, Sabian symbols and astrological traditions."
@@ -452,7 +465,7 @@ def changes(parts):
 def home(arts):
     """Fill the homepage's knowledgebase section (src/index.html, <!-- kb:home -->) with the category cards."""
     page = DIST / "index.html"; html_ = page.read_text()
-    if "<!-- kb:home -->" in html_: page.write_text(html_.replace("<!-- kb:home -->", cards("en", group(arts), cat_names("en")), 1))
+    if "<!-- kb:home -->" in html_: page.write_text(html_.replace("<!-- kb:home -->", featured("en", arts) + cards("en", group(arts), cat_names("en")), 1))
 
 
 def check_budget():
@@ -523,6 +536,8 @@ def test():
     _, t3 = render({"slug": "kb://signs/taurus", "category": "signs", "title": "Taurus", **dis}, "en", {k: k for k in LABELS}, {}, "2026-01-01", parts)
     assert "<strong>How many rulers Taurus has</strong> The books say: Venus alone rules Taurus (A — B (1650)). Some modern practitioners disagree" in t3, t3
     assert "Venus alone rules Taurus (A — B (1650)). Some modern" in markdown({"slug": "kb://signs/taurus", "category": "signs", "title": "Taurus", **dis}, "2026-01-01")
+    f = featured("en", [{"slug": FEATURED[0], "category": "traditions", "title": "<Magi>", "symbol": "⭐", "subtitle": "s"}])
+    assert "&lt;Magi&gt;" in f and 'aria-label="Featured"' in f and featured("en", []) == "", f
     print("ok")
 
 

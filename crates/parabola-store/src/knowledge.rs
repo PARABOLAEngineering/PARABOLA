@@ -4130,6 +4130,150 @@ const ARTICLES: &[ArticleDef] = &[
         ],
     },
     ArticleDef {
+        slug: "kb://traditions/colours-of-the-signs-and-planets",
+        category: "traditions",
+        title: "Colours of the Signs and Planets",
+        subtitle: "From Lilly's horary colours and Varāhamihira's signs to the Golden Dawn's King Scale, and the palette PARABOLA draws from a chart",
+        symbol: "🎨",
+        astronomy: "Colours you can see. The planets do have colours of their own, and observers have described them since antiquity. Mars looks orange-red because the dust on its surface is rich in iron oxide. Jupiter and Saturn shine cream to pale gold, Venus a hard, brilliant white, and Mercury, always low in twilight, takes whatever tint the thick air near the horizon lends it. The Moon is grey-white, and turns copper or brick-red in a total lunar eclipse, when the only light reaching it is sunlight bent through Earth's atmosphere.\n\nStar colours are temperatures. A star's colour reports how hot its surface is. Cool red giants such as Antares and Aldebaran sit around 3,500 to 4,000 kelvin, the Sun near 5,800, and blue-white stars such as Rigel and Spica well above 10,000. Older writers read the same differences as temperament: Agrippa, following earlier authors, taught that the nature of a fixed star can be judged by comparing its colour with the planets'.\n\nColours you cannot see. The signs have no colour in the sky. A sign is a 30° stretch of the ecliptic, not a glowing region, and the constellations behind it are scattered stars of every hue. Every list of sign colours is therefore a symbolic system, built from rulerships, elements, seasons or the order of the circle itself. That is why the lists below disagree so freely: they follow different logics, not different observations.",
+        astrology: "The planets' colours. The working tradition gave each planet a colour and used it literally. In William Lilly's Christian Astrology (1647) Saturn signifies black; Jupiter green, spotted or ash-coloured; Mars red; the Sun saffron or a sandy tawny; Venus white; Mercury mixed and changeable colours; and the Moon white. A horary astrologer used these to describe a thief's coat, a strayed horse or the complexion of someone asked about, blending the significator's colour with the colour of the house and the sign it stands in. Indian practice ties planetary colours to remedies: in Parāśara's rites for appeasing a graha, cloth and flowers of that planet's colour are offered.\n\nThe houses' colours. Arabic authors passed a list of house colours to the Latin West through al-Qabīsī (Alchabitius), and it reappears in Agrippa, Lilly and their successors. Its pattern is easy to see once noticed: houses the same distance above and below the horizon share a colour. The 1st is white; the 2nd and 12th green; the 3rd and 11th yellow or saffron; the 4th and 10th red; the 5th and 9th honey-coloured or white; the 6th and 8th black; and the 7th dark. Abū Maʿshar gives a version of the scheme in which the Ascendant itself is a livid colour, and individual authors vary at the edges: Lilly makes the 10th red and white and the 9th green and white.\n\nThe signs in the English tradition. John Blagrave's Introduction to Astrology (1682) and James Wilson's Complete Dictionary of Astrology (1819) preserve the older European list: Aries white with some red, Taurus white mixed with citrine, Gemini white and red, Cancer green or russet, Leo red or a yellowish green, Virgo black flecked with blue, Libra black, deep crimson or tawny, Scorpio brown, Sagittarius yellow or green (olive in Wilson), Capricorn black, russet or a swarthy brown, Aquarius sky blue, and Pisces green in Blagrave but a glistening white in Wilson. These are mixed, earthy colours, meant for describing people and things rather than for decoration.\n\nThe signs in Jyotiṣa. Varāhamihira's Bṛhajjātaka, from the sixth century, gives an entirely different list: Aries red, Taurus white, Gemini the green of a parrot, Cancer the pale rose of the pāṭalī flower, Leo black and white, Virgo many-coloured, Libra black, Scorpio golden, Sagittarius the tawny colour of rice husk, Capricorn white with red, Aquarius the brown of a mongoose and Pisces the colour of a fish. He uses them to describe a newborn or a stolen object, and he warns against reading a person's skin colour from the Moon's sign: there are no parrot-coloured people, he observes, so country, climate and family must be weighed first.\n\nColour as a remedy. Modern Vedic astrologers make colour a remedy. David Frawley's Ayurvedic Astrology recommends surrounding yourself with a planet's colour to strengthen it, prefers clear, pure shades, which are said to raise a planet's higher side, over coarse and muddy ones, and advises bright surroundings for people dominated by dark planets such as Saturn and Rāhu. Lal Kitab remedies use colour too, down to the colour of the floor in a particular room.\n\nThe Golden Dawn's King Scale. The Hermetic Order of the Golden Dawn, founded in London in 1888, gave colours to the spheres and paths of the Qabalistic Tree of Life in four scales, one for each of the four worlds, and Aleister Crowley printed the tables in Liber 777 (1909). The first of them, the King Scale, is the one usually quoted for the signs, and it differs from every older list in one respect: it is a colour wheel. Beginning from Aries' scarlet, the signs step evenly through red-orange (Taurus), orange (Gemini), amber (Cancer), greenish yellow (Leo), yellowish green (Virgo), emerald (Libra), green-blue (Scorpio), blue (Sagittarius), indigo (Capricorn) and violet (Aquarius) to crimson or ultraviolet (Pisces). The planets take the colours of their paths: Mercury yellow, the Moon blue, Venus emerald, the Sun orange, Mars scarlet, Jupiter violet and Saturn indigo or blue-violet; the elements are fire scarlet, water blue, air pale yellow and earth olive, citrine and russet. Ceremonial magicians still use these colours for altar cloths, candles and visualisation, and tarot designers paint them into decks such as the Thoth. Colours that face each other across the wheel, such as red and green or yellow and violet, are called flashing colours, because they seem to vibrate side by side.\n\nModern popular lists. Twentieth-century books often derive a sign's colour from its ruler, so that Aries and Scorpio both come out red under Mars. C. Aq. Libra's list of 1917 is typical (Aries red, Taurus blue, Gemini yellow, Leo golden, Aquarius indigo, Pisces silvery blue), and he refused to blend the colour of a sign with that of the Sun or Moon in it, since deciding which influence wins takes knowledge of the person rather than a formula. Magazine 'lucky colours' descend from lists like his, and they rarely agree with one another.\n\nDissenting voices. Not every master trusted colour as evidence. Abū Maʿshar rejected the old argument that a planet's colour reveals its elemental nature by analogy with the colours of the four humours. In the nineteenth century George Broughton answered the astronomer Richard Proctor, who had claimed that ancient astrology rested on nothing more than the colours of the planets, by pointing to what the ancient books actually teach.\n\nHow PARABOLA's zodiac palette works. The Chart colours screen builds a palette from a birth chart on the King Scale, because a scale that runs evenly round the colour wheel gives every chart a balanced set of colours. The Rising sign leads (the Sun, when the birth time is unknown), followed by the Sun, Moon, Venus and Mars, each in the colour of its sign and in a tone of its own, so two planets in one sign still differ. The four element colours follow the scale's elements and grow deeper the more planets a chart has in that element. The palette can become the app's theme, checked for readable contrast, or colour the elements on every wheel. It is a design built on a tradition, not a reading: the choice of scale is ours, and any of the older lists would give a different palette.",
+        preparation_notes: "Colour correspondences are symbolic systems from different centuries and schools, and they contradict one another by design rather than by error. Lilly's and Varāhamihira's colours were working tools for describing people and things in horary and natal judgement; the King Scale belongs to nineteenth-century ceremonial magic; magazine lucky colours are modern. None of them describes what the planets look like through a telescope, and PARABOLA's palette is an aesthetic use of one of them.",
+        keywords: &[
+            "zodiac colors",
+            "zodiac sign colors",
+            "astrology colours",
+            "planet colors",
+            "colours of the signs",
+            "colors of the houses",
+            "King Scale",
+            "Golden Dawn colors",
+            "Liber 777",
+            "flashing colours",
+            "lucky colours",
+            "horary colours",
+            "zodiac palette",
+            "chart colours",
+        ],
+        related_slugs: &[
+            "kb://traditions/tarot",
+            "kb://traditions/hellenistic-and-medieval-methods",
+            "kb://astronomy/fixed-stars-and-proper-motion",
+            "kb://bodies/mars",
+            "kb://bodies/moon",
+            "kb://signs/aries",
+        ],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Why Mars is red", "Iron-oxide dust on its surface"),
+            FactPair("Red star", "Antares, about 3,500 K"),
+            FactPair("Blue-white star", "Spica, over 20,000 K"),
+            FactPair("Moon in a total eclipse", "Copper red: sunlight bent through Earth's air"),
+            FactPair("Sign colours in the sky", "None; every list is symbolic"),
+            FactPair("King Scale in print", "Crowley, Liber 777 (1909)"),
+        ],
+        sources: &[
+            "William Lilly — Christian Astrology (1647)",
+            "John Blagrave — Introduction to Astrology (1682)",
+            "James Wilson — A Complete Dictionary of Astrology (1819), as given in Nicholas deVore, Encyclopedia of Astrology (1947)",
+            "Varāhamihira — Bṛhajjātaka, ch. 1, tr. N. Chidambaram Iyer (1885)",
+            "Parāśara — Bṛhat Parāśara Horā Śāstra",
+            "Abū Maʿshar — The Great Introduction to Astrology, ed. and tr. Keiji Yamamoto and Charles Burnett (2019)",
+            "Heinrich Cornelius Agrippa — Three Books of Occult Philosophy (1533)",
+            "Aleister Crowley — Liber 777 (1909)",
+            "Benjamin N. Dykes and Jayne B. Gibson — Astrological Magic: Basic Rituals and Meditations (2012)",
+            "T. Susan Chang and M. M. Meleen — Tarot Deciphered (2021)",
+            "Michael Erlewine — How to Use Astrology",
+            "C. Aq. Libra — Astrology, Its Technics and Ethics (1917)",
+            "David Frawley — Ayurvedic Astrology (2005)",
+            "George C. Broughton — Elements of Astrology (1898)",
+            "H. L. Cornell — Encyclopaedia of Medical Astrology (1933)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/the-magi-and-the-star-of-bethlehem",
+        category: "traditions",
+        title: "The Magi and the Star of Bethlehem",
+        subtitle: "Who the wise men of Matthew's Gospel were, the sky omens they followed, and the astrology they would have practised",
+        symbol: "⭐",
+        astronomy: "One passage. The whole story comes from twelve verses of the Gospel of Matthew (2:1–12), probably written in the 80s CE. Magi 'from the east' arrive in Jerusalem in the reign of Herod the Great, saying they have seen the star of a newborn king of the Jews 'at its rising'. Herod's priests and scribes point them to Bethlehem from a prophecy in Micah; the star goes ahead of them and stops over the place where the child is; they offer gold, frankincense and myrrh, and a dream sends them home by another road. Mark has no birth story, Luke has angels and shepherds but no star, and John has neither. Matthew never says there were three Magi, or that they were kings, and never names them.\n\nWhen. Herod died soon after a lunar eclipse that the historian Josephus mentions. Most historians take it to be the partial eclipse of 13 March 4 BCE, and so place the birth around 7–4 BCE, since Herod ordered the killing of Bethlehem's boys aged two and under to match the time the Magi had given him. A minority prefer the total eclipse of 10 January 1 BCE, which moves the window to about 3–2 BCE. Every astronomical theory of the star depends on which chronology it accepts.\n\nThe candidates. Johannes Kepler, who had watched the great conjunction of Jupiter and Saturn in 1603 and then the bright supernova of 1604, proposed that the star was the triple conjunction of the same two planets in Pisces in 7 BCE, when they met three times in one year, perhaps with a new star beside them. Babylonian scribes predicted that conjunction: an almanac tablet for 7/6 BCE, published by Abraham Sachs and Christopher Walker in 1984, sets out the planets' movements for the year. Michael Molnar (1999) argued for 17 April 6 BCE, when Jupiter was rising as a morning star in Aries and the Moon passed in front of it, with the Sun and Saturn also in Aries, the sign Ptolemy assigns to Judaea; coins of Antioch showing a ram looking back at a star support his reading. Colin Humphreys (1991) and Mark Matney (2025) point to a 'broom star', a comet, which the Chinese Han shu records in the spring of 5 BCE as visible for more than seventy days; Matney shows how a comet passing close to Earth could seem to hang over one place for a while. Ernest Martin (1991) favoured the close meetings of Jupiter and Venus in 3–2 BCE and Jupiter's repeated passes by Regulus, the king star of Leo, which need the later date for Herod. Novae have been proposed too.\n\nWhy no object fits. A star that leads travellers south from Jerusalem and then halts over one house is not how anything in the sky behaves: every star and planet rises and sets with the turning Earth. In December 2026 the physicist Aaron Adair published an analysis in npj Heritage Science that modelled 529 million possible orbits and found no natural object matching Matthew's description. Other astronomers, Matney and Bradley Schaefer among them, answered that his reading of the text is too literal. The phrases themselves may be astrological rather than navigational, and that is where the Magi's own art comes in.",
+        astrology: "Who the Magi were. Magos is a Persian word. Herodotus names the Magi as one of the six tribes of the Medes, a hereditary priesthood that interpreted dreams and presided over sacrifice. By Roman times the word meant the priests of the Persian, Zoroastrian religion, and more loosely any learned easterner skilled in the stars, dreams and ritual; it is the root of 'magic', and the Acts of the Apostles uses it for two sorcerers. Matthew uses it with respect. Early Christian writers already disagreed about where his Magi came from: Persia, as Clement of Alexandria and John Chrysostom thought; Babylon, home of the most advanced astronomy of the age; or Arabia, as Justin Martyr held, since gold, frankincense and myrrh were Arabian trade goods. In the first century 'Chaldean' and 'magus' were both everyday words for an astrologer.\n\nOmens, not influences. The astrology of Babylon was a science of omens. For centuries scribes watched the sky every night, logged what they saw in the astronomical diaries, and read it against the great omen series Enūma Anu Enlil, whose concern was the king and the land rather than private lives. An eclipse could foretell a king's death, though if clouds hid it from the king's city the danger was thought to pass. By the first century BCE these scribes could also predict planetary phenomena years ahead from known cycles, which is exactly what the 7/6 BCE almanac does. A magus trained in this tradition would expect the sky to announce a king, and would treat a planet's first reappearance before dawn, its station or its meeting with another planet as a message.\n\nCharts as well as omens. The Magi lived as a second kind of astrology was being born. The oldest known birth horoscopes are Babylonian cuneiform tablets from 410 BCE, and in the last two centuries before Jesus the Greek-speaking world turned that practice into horoscopic astrology, with signs, houses, aspects and the Ascendant, written down under the names of Nechepso and Petosiris. Augustus published his own nativity, and Thrasyllus served as astrologer to the emperor Tiberius. Horoscopic astrology was only about a century old in the years Matthew describes, and it was the fashion of courts, where rulers used their charts to show their right to rule. Its practitioners wrote in the same Koine Greek as the New Testament and shared its technical words.\n\n'At its rising'. The key phrase in Matthew, en tē anatolē, is usually translated 'in the east', but anatolē is also the astrologers' word for a rising, and in Greek astrological texts it most often means a heliacal rising: the morning a planet first reappears from the Sun's glare before dawn. Many modern Bibles now print 'at its rising'. In Greek, 'star' (astēr) is also the everyday word for a planet. Read with an astrologer's ear, 'we saw his star at its rising' sounds like 'we saw his planet make its heliacal rising'. The star that 'stood over' the place may echo a planet's station, when it seems to stop before turning retrograde, or its culmination at the Midheaven. Whether Matthew meant these words technically is debated, but his first readers could have heard them that way.\n\nWhich astrology would point to Judaea. To send foreigners to Jerusalem asking after a king, a sign had to say three things: a king, of the Jews, now. Jupiter was the planet of kings, and Ptolemy's geography of the zodiac, compiled in the second century from older material, puts Judaea under Aries, which is the basis of Molnar's reading. A later school, the astrology of great conjunctions, read the twenty-year meetings of Jupiter and Saturn as the turning points of history and the signs of new religions. David Pingree traced it to Persian astrologers of the Sasanian era, and Māshāʾallāh and Abū Maʿshar made it famous, so it probably comes too late for the Magi themselves, though it is the lens through which Kepler and many Christian astrologers read the Nativity. Jewish hope supplied the rest. Balaam's prophecy that 'a star shall come out of Jacob' (Numbers 24:17) was read as messianic at Qumran, and the leader of the revolt of 132 CE took the name Bar Kokhba, 'son of the star'. Zoroastrian teaching, for its part, expected world saviours, the Saoshyants, born at the turning of the ages. The likeliest picture combines these threads: sky-watchers trained in Babylonian omens and the new horoscopy, who knew Jewish prophecy from the large Jewish community of Babylon.\n\nThe Magi's part in the story. Matthew sets the Magi against Herod. Foreign star-readers recognise the true king of the Jews while the reigning king, who held that title from Rome, plots to kill him. The scene recalls Pharaoh and the infant Moses, and the gifts answer Psalm 72 and Isaiah 60, where kings of distant lands bring gold and incense. In a world where rulers proved their legitimacy with their stars, astrologers were witnesses that outsiders would believe, and here the sky itself announces Jesus. The Magi also nearly lead Herod to the child, which is why the dream sends them home another way.\n\nWhat the Church made of them. As Christianity turned against astrology over fate and free will, its writers reworked the scene. Ignatius of Antioch, early in the second century, described a star outshining all others whose appearance put an end to magic. Origen thought it a comet. John Chrysostom argued that no natural star could single out one house, so it must have been an unseen power taking the look of a star. Tertullian held that astrology had been permitted only until the Gospel came. Some later preachers read the Magi's other road as a turning away from astrology, a meaning the text itself does not support. Meanwhile legend grew: three Magi from the three gifts; kings from the psalms; names first found in a chronicle of about 500 that survives in a Latin translation, the Excerpta Latina Barbari, which became Caspar, Melchior and Balthasar; relics enshrined in Cologne since 1164; the feast of Epiphany on 6 January; and Giotto's Adoration in Padua, painted around 1305, whose star is a comet drawn after Halley's return of 1301.\n\nA Christmas story with astrologers in it. The Nativity is the one place in the Gospels where astrologers appear, and they are on the side of the angels. Whatever happened in the sky over Judaea, Matthew chose star-wise foreigners to recognise Jesus first, and Christian astrologers from Theophilus of Edessa to William Lilly and Johannes Kepler took the scene as their charter. Epiphany customs such as chalking the year and the Magi's initials above a door still carry a trace of that blessing of the sky.",
+        preparation_notes: "This article describes history and texts; it takes no side on the truth of the Gospel or on any faith. Nobody knows what, if anything, the Magi saw, and the chronology of the Nativity is uncertain by several years. Each theory of the star is given with its proponent and its weak points, and where Christian tradition and historical scholarship differ, both are reported.",
+        keywords: &[
+            "Star of Bethlehem",
+            "Magi",
+            "Three Wise Men",
+            "Three Kings",
+            "were the wise men astrologers",
+            "Christmas star",
+            "Christmas astrology",
+            "Epiphany",
+            "Matthew 2",
+            "Nativity",
+            "Jupiter Saturn conjunction 7 BC",
+            "Michael Molnar",
+            "Kepler Star of Bethlehem",
+            "Bible and astrology",
+            "heliacal rising",
+            "Caspar Melchior Balthasar",
+        ],
+        related_slugs: &[
+            "kb://cycles/great-conjunction",
+            "kb://comets/comet",
+            "kb://comets/halleys-comet",
+            "kb://traditions/hellenistic-and-medieval-methods",
+            "kb://traditions/thema-mundi",
+            "kb://bodies/jupiter",
+            "kb://argumentarium/the-bible-forbids-astrology",
+            "kb://argumentarium/the-magi-gave-up-astrology",
+            "kb://argumentarium/nothing-in-the-sky-matches-the-star",
+        ],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Source", "Matthew 2:1–12 only"),
+            FactPair("Herod's death", "4 BCE (most), 1 BCE (some)"),
+            FactPair("7 BCE", "Jupiter–Saturn triple conjunction in Pisces"),
+            FactPair("6 BCE", "Moon passes Jupiter in Aries, 17 April (Molnar)"),
+            FactPair("5 BCE", "Chinese 'broom star', seen 70+ days"),
+            FactPair("3–2 BCE", "Jupiter–Venus and Jupiter–Regulus conjunctions"),
+            FactPair("'At its rising'", "en tē anatolē"),
+            FactPair("Oldest horoscopes", "Babylon, 410 BCE"),
+        ],
+        sources: &[
+            "Gospel of Matthew 2:1–12; Numbers 24:17; Micah 5:2; Psalm 72; Isaiah 60",
+            "Herodotus — Histories 1.101–132",
+            "Flavius Josephus — Jewish Antiquities 17",
+            "Ptolemy — Tetrabiblos 2.3",
+            "Ignatius of Antioch — Letter to the Ephesians 19",
+            "Justin Martyr — Dialogue with Trypho 77–78",
+            "Origen — Against Celsus 1.58–60",
+            "Tertullian — On Idolatry 9",
+            "John Chrysostom — Homilies on Matthew 6",
+            "Excerpta Latina Barbari",
+            "Han shu (History of the Former Han), astronomical treatise",
+            "Johannes Kepler — De vero anno quo aeternus Dei filius humanam naturam in utero benedictae Virginis Mariae assumpsit (1614)",
+            "A. J. Sachs and C. B. F. Walker — 'Kepler's View of the Star of Bethlehem and the Babylonian Almanac for 7/6 B.C.', Iraq 46 (1984)",
+            "Raymond E. Brown — The Birth of the Messiah (1977; rev. 1993)",
+            "Francesca Rochberg — Babylonian Horoscopes (1998)",
+            "David Pingree — From Astral Omens to Astrology: From Babylon to Bīkāner (1997)",
+            "Colin J. Humphreys — 'The Star of Bethlehem — a Comet in 5 BC', Quarterly Journal of the Royal Astronomical Society 32 (1991)",
+            "Ernest L. Martin — The Star That Astonished the World (1991)",
+            "Michael R. Molnar — The Star of Bethlehem: The Legacy of the Magi (1999)",
+            "Mark Kidger — The Star of Bethlehem: An Astronomer's View (1999)",
+            "Peter Barthel and George van Kooten, eds. — The Star of Bethlehem and the Magi (2015)",
+            "Mark Matney — 'The star that stopped: the Star of Bethlehem and the comet of 5 BCE', Journal of the British Astronomical Association 135 (2025)",
+            "Aaron Adair — 'Matthew's Star of Bethlehem is inconsistent with natural objects', npj Heritage Science 14 (2026)",
+            "Contemporary practitioners",
+        ],
+    },
+    ArticleDef {
         slug: "kb://traditions/man-of-signs",
         category: "traditions",
         title: "The Man of Signs",
@@ -5698,6 +5842,10 @@ fn builtin_traditions_and_factoids(
     (dedup_trad, factoids)
 }
 
+/// Links into the Argumentarium, where specific arguments against astrology get answered, can be
+/// written into articles before its pages exist; each one stays hidden until its article does.
+const UNWRITTEN_SECTION: &str = "kb://argumentarium/";
+
 fn to_article(def: &ArticleDef) -> KnowledgeArticle {
     let (traditions, mut factoids) = builtin_traditions_and_factoids(def.slug, def.category);
     factoids.extend(crate::knowledge_gemstones::factoids_for(def.slug));
@@ -5712,7 +5860,12 @@ fn to_article(def: &ArticleDef) -> KnowledgeArticle {
         astrology: def.astrology.to_string(),
         preparation_notes: def.preparation_notes.to_string(),
         keywords: def.keywords.iter().map(|s| (*s).to_string()).collect(),
-        related_slugs: def.related_slugs.iter().map(|s| (*s).to_string()).collect(),
+        related_slugs: def
+            .related_slugs
+            .iter()
+            .filter(|s| !s.starts_with(UNWRITTEN_SECTION) || ARTICLES.iter().any(|d| d.slug == **s))
+            .map(|s| (*s).to_string())
+            .collect(),
         preset_query_key: def.preset_query_key.map(str::to_string),
         image_asset: def.image_asset.map(str::to_string),
         nasa_id: def.nasa_id.map(str::to_string),
@@ -8859,6 +9012,18 @@ pub fn read_library_book(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn argumentarium_links_stay_hidden_until_written() {
+        let def = ARTICLES
+            .iter()
+            .find(|d| d.slug == "kb://traditions/the-magi-and-the-star-of-bethlehem")
+            .expect("Magi article");
+        assert!(def.related_slugs.iter().any(|s| s.starts_with(UNWRITTEN_SECTION)));
+        let art = to_article(def);
+        assert!(art.related_slugs.iter().all(|s| !s.starts_with(UNWRITTEN_SECTION)));
+        assert!(art.related_slugs.contains(&"kb://cycles/great-conjunction".to_string()));
+    }
 
     #[test]
     fn human_design_lens_stays_hidden_until_unlocked() {
