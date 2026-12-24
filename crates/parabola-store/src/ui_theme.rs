@@ -1,6 +1,7 @@
 //! Cross-layer PARABOLA Theme Registry, Apple-Inspired Presets,
 //! Colorblind-Safe Palettes, WCAG 2.1 Contrast Auditing & UI Preferences Vault.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -264,6 +265,19 @@ fn default_wheel_glass_opacity() -> f64 {
     0.35
 }
 
+fn default_aspect_line_scale() -> f64 {
+    1.0
+}
+
+/// Chart colours a person may set over their theme's: the four elements and the six major aspects.
+pub const CHART_COLOR_KEYS: [&str; 10] = [
+    "fire", "earth", "air", "water", "conjunction", "opposition", "trine", "square", "sextile", "quincunx",
+];
+
+fn is_hex_rgb(v: &str) -> bool {
+    v.len() == 7 && v.starts_with('#') && v[1..].chars().all(|c| c.is_ascii_hexdigit())
+}
+
 /// One imported custom chart wallpaper kept in the vault library.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -295,6 +309,11 @@ pub struct ChartAppearancePreferences {
     pub wheel_glass_opacity: f64,
     #[serde(default)]
     pub glyphs: GlyphPreferences,
+    /// Colour overrides by [CHART_COLOR_KEYS] key, as "#RRGGBB".
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub chart_colors: BTreeMap<String, String>,
+    #[serde(default = "default_aspect_line_scale")]
+    pub aspect_line_scale: f64,
 }
 
 impl Default for ChartAppearancePreferences {
@@ -309,6 +328,8 @@ impl Default for ChartAppearancePreferences {
             wheel_blur_sigma: default_wheel_blur_sigma(),
             wheel_glass_opacity: default_wheel_glass_opacity(),
             glyphs: GlyphPreferences::default(),
+            chart_colors: BTreeMap::new(),
+            aspect_line_scale: default_aspect_line_scale(),
         }
     }
 }
@@ -361,6 +382,16 @@ impl ChartAppearancePreferences {
         self.wheel_blur_sigma = self.wheel_blur_sigma.clamp(0.0, 28.0);
         self.wheel_glass_opacity = self.wheel_glass_opacity.clamp(0.0, 0.96);
         self.glyphs = std::mem::take(&mut self.glyphs).sanitized();
+        self.chart_colors = std::mem::take(&mut self.chart_colors)
+            .into_iter()
+            .map(|(k, v)| (k.trim().to_ascii_lowercase(), v.trim().to_ascii_uppercase()))
+            .filter(|(k, v)| CHART_COLOR_KEYS.contains(&k.as_str()) && is_hex_rgb(v))
+            .collect();
+        self.aspect_line_scale = if self.aspect_line_scale.is_finite() {
+            self.aspect_line_scale.clamp(0.5, 2.5)
+        } else {
+            1.0
+        };
         self
     }
 }
@@ -3180,6 +3211,22 @@ pub fn find_theme_by_id(id: &str) -> Option<ThemePalette> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn chart_colors_keep_only_known_keys_and_hex() {
+        let mut p = super::ChartAppearancePreferences::default();
+        for (k, v) in [("Fire", "#ff0000"), ("trine", "red"), ("halo", "#00FF00"), ("water", "#0A84FF ")] {
+            p.chart_colors.insert(k.into(), v.into());
+        }
+        p.aspect_line_scale = 9.0;
+        let s = p.sanitized();
+        assert_eq!(s.chart_colors.len(), 2);
+        assert_eq!(s.chart_colors["fire"], "#FF0000");
+        assert_eq!(s.chart_colors["water"], "#0A84FF");
+        assert_eq!(s.aspect_line_scale, 2.5);
+        let old: super::ChartAppearancePreferences = serde_json::from_str("{}").unwrap();
+        assert!(old.chart_colors.is_empty() && old.aspect_line_scale == 1.0);
+    }
+
     use super::*;
     use crate::bodies::SOUTH_NODE_ID;
     use laminar_one::bindings::{SE_CUPIDO, SE_POSEIDON, SE_WHITE_MOON};

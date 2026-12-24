@@ -16401,4 +16401,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count more';
   }
+
+  @override
+  String get palTitle => 'Chart colours';
+
+  @override
+  String get palOpen => 'Chart colours & zodiac palette';
+
+  @override
+  String get palOpenSub =>
+      'Colours from your chart, your own wheel colours, and a theme made from them';
+
+  @override
+  String get palYourPalette => 'Zodiac palette';
+
+  @override
+  String palFromChart(Object name) {
+    return 'From $name\'s chart';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return 'Rising in $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'Sun in $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'Moon in $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'Venus in $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'Mars in $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      'Each sign takes its colour from the Golden Dawn\'s King Scale, which runs the twelve signs once round the colour wheel, from Aries\' scarlet to Pisces\' crimson. The Rising sign leads; without a birth time, the Sun does.';
+
+  @override
+  String get palMakeTheme => 'Make it my app theme';
+
+  @override
+  String palThemeName(Object name) {
+    return '$name\'s palette';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return 'Made from the colours of $name\'s chart';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme is now your theme. You can switch back in Themes.';
+  }
+
+  @override
+  String get palUseOnCharts => 'Use on charts';
+
+  @override
+  String get palUsedOnCharts => 'The wheel\'s elements now use this palette';
+
+  @override
+  String get palCopyHint => 'Copies the colour code';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex copied';
+  }
+
+  @override
+  String get palNoChart => 'Add a birth chart and its colours appear here.';
+
+  @override
+  String get palChartColours => 'Wheel colours';
+
+  @override
+  String get palChartColoursNote =>
+      'These sit over your theme\'s colours on every wheel.';
+
+  @override
+  String get palFire => 'Fire';
+
+  @override
+  String get palEarth => 'Earth';
+
+  @override
+  String get palAir => 'Air';
+
+  @override
+  String get palWater => 'Water';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'Aspect line weight: ×$scale';
+  }
+
+  @override
+  String get palReset => 'Use the theme\'s colours';
+
+  @override
+  String get palResetDone => 'Wheel colours are the theme\'s again';
 }

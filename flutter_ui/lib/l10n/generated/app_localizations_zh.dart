@@ -15889,6 +15889,116 @@ class AppLocalizationsZh extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count 条更多';
   }
+
+  @override
+  String get palTitle => '图表颜色';
+
+  @override
+  String get palOpen => '图表颜色与黄道盘调色板';
+
+  @override
+  String get palOpenSub => '来自你的星盘的颜色、你自己的轮盘颜色，以及由它们生成的主题';
+
+  @override
+  String get palYourPalette => '黄道调色板';
+
+  @override
+  String palFromChart(Object name) {
+    return '来自 $name 的星盘';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return '上升于 $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return '太阳于 $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return '月亮于 $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return '金星于 $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return '火星于 $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      '每个星座的颜色取自金色黎明的国王色阶，该色阶将十二个星座绕色轮一周，从白羊座的猩红到双鱼座的深红。上升星座为首；没有出生时间时，以太阳为准。';
+
+  @override
+  String get palMakeTheme => '设为我的应用主题';
+
+  @override
+  String palThemeName(Object name) {
+    return '$name 的调色板';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return '由 $name 的星盘颜色生成';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme 现已是你的主题。可在主题中切换回来。';
+  }
+
+  @override
+  String get palUseOnCharts => '用于星盘';
+
+  @override
+  String get palUsedOnCharts => '轮盘元素现已使用此调色板';
+
+  @override
+  String get palCopyHint => '复制颜色代码';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex 已复制';
+  }
+
+  @override
+  String get palNoChart => '添加出生星盘，其颜色将显示于此。';
+
+  @override
+  String get palChartColours => '轮盘颜色';
+
+  @override
+  String get palChartColoursNote => '这些颜色会覆盖每个轮盘上的主题颜色。';
+
+  @override
+  String get palFire => '火';
+
+  @override
+  String get palEarth => '土';
+
+  @override
+  String get palAir => '风';
+
+  @override
+  String get palWater => '水';
+
+  @override
+  String palLineWeight(Object scale) {
+    return '相位线粗细：×$scale';
+  }
+
+  @override
+  String get palReset => '使用主题颜色';
+
+  @override
+  String get palResetDone => '轮盘颜色已恢复为主题颜色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -31776,6 +31886,116 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String alertDigestMore(int count) {
     return '+$count 条更多';
   }
+
+  @override
+  String get palTitle => '图表颜色';
+
+  @override
+  String get palOpen => '图表颜色与黄道盘调色板';
+
+  @override
+  String get palOpenSub => '来自你的星盘的颜色、你自己的轮盘颜色，以及由它们生成的主题';
+
+  @override
+  String get palYourPalette => '黄道调色板';
+
+  @override
+  String palFromChart(Object name) {
+    return '来自 $name 的星盘';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return '上升于 $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return '太阳于 $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return '月亮于 $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return '金星于 $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return '火星于 $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      '每个星座的颜色取自金色黎明的国王色阶，该色阶将十二个星座绕色轮一周，从白羊座的猩红到双鱼座的深红。上升星座为首；没有出生时间时，以太阳为准。';
+
+  @override
+  String get palMakeTheme => '设为我的应用主题';
+
+  @override
+  String palThemeName(Object name) {
+    return '$name 的调色板';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return '由 $name 的星盘颜色生成';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme 现已是你的主题。可在主题中切换回来。';
+  }
+
+  @override
+  String get palUseOnCharts => '用于星盘';
+
+  @override
+  String get palUsedOnCharts => '轮盘元素现已使用此调色板';
+
+  @override
+  String get palCopyHint => '复制颜色代码';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex 已复制';
+  }
+
+  @override
+  String get palNoChart => '添加出生星盘，其颜色将显示于此。';
+
+  @override
+  String get palChartColours => '轮盘颜色';
+
+  @override
+  String get palChartColoursNote => '这些颜色会覆盖每个轮盘上的主题颜色。';
+
+  @override
+  String get palFire => '火';
+
+  @override
+  String get palEarth => '土';
+
+  @override
+  String get palAir => '风';
+
+  @override
+  String get palWater => '水';
+
+  @override
+  String palLineWeight(Object scale) {
+    return '相位线粗细：×$scale';
+  }
+
+  @override
+  String get palReset => '使用主题颜色';
+
+  @override
+  String get palResetDone => '轮盘颜色已恢复为主题颜色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -47662,4 +47882,114 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String alertDigestMore(int count) {
     return '+$count more';
   }
+
+  @override
+  String get palTitle => '星盤色調';
+
+  @override
+  String get palOpen => '星盤色調與黃道帶調色板';
+
+  @override
+  String get palOpenSub => '來自您星盤的顏色、您自己的星盤輪色，以及由此製作的主題';
+
+  @override
+  String get palYourPalette => '黃道帶調色板';
+
+  @override
+  String palFromChart(Object name) {
+    return '來自 $name 的星盤';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return '上升宮位於 $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return '太陽位於 $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return '月亮位於 $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return '金星位於 $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return '火星位於 $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      '每個星座的顏色來自金色黎明的王者色階，它將十二個星座繞色輪一週，從白羊座的緋紅到雙魚座的深紅。上升星座為主；若無出生時間，則以太陽為準。';
+
+  @override
+  String get palMakeTheme => '設為我的應用程式主題';
+
+  @override
+  String palThemeName(Object name) {
+    return '$name 的調色板';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return '由 $name 星盤的顏色製作而成';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme 現在是您的主題。您可以在主題中切換回來。';
+  }
+
+  @override
+  String get palUseOnCharts => '用於星盤';
+
+  @override
+  String get palUsedOnCharts => '星盤輪的元素現在使用此調色板';
+
+  @override
+  String get palCopyHint => '複製顏色代碼';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex 已複製';
+  }
+
+  @override
+  String get palNoChart => '新增出生星盤，其顏色將顯示於此。';
+
+  @override
+  String get palChartColours => '星盤輪色';
+
+  @override
+  String get palChartColoursNote => '這些顏色會覆蓋在每個星盤輪的主題顏色之上。';
+
+  @override
+  String get palFire => '火';
+
+  @override
+  String get palEarth => '土';
+
+  @override
+  String get palAir => '風';
+
+  @override
+  String get palWater => '水';
+
+  @override
+  String palLineWeight(Object scale) {
+    return '相位線粗細：×$scale';
+  }
+
+  @override
+  String get palReset => '使用主題顏色';
+
+  @override
+  String get palResetDone => '星盤輪色已恢復為主題顏色';
 }

@@ -34,6 +34,7 @@ const _screens = <(String, Object?)>[
   ('/sky_calendar', null),
   ('/almanac', null),
   ('/stargazing', null),
+  ('/chart_colors', null),
   ('/pattern_search', null),
   ('/sidereal_observatory', null),
   ('/appearance', null),

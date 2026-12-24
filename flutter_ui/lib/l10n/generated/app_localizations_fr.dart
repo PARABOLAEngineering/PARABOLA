@@ -16686,4 +16686,119 @@ class AppLocalizationsFr extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count de plus';
   }
+
+  @override
+  String get palTitle => 'Couleurs du thème';
+
+  @override
+  String get palOpen => 'Couleurs du thème et palette zodiacale';
+
+  @override
+  String get palOpenSub =>
+      'Couleurs de votre thème, couleurs de votre propre roue et thème généré à partir de celles-ci';
+
+  @override
+  String get palYourPalette => 'Palette zodiacale';
+
+  @override
+  String palFromChart(Object name) {
+    return 'Du thème de $name';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return 'Ascendant en $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'Soleil en $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'Lune en $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'Vénus en $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'Mars en $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      'Chaque signe prend sa couleur de l\'échelle King de la Golden Dawn, qui parcourt les douze signes une fois autour du cercle chromatique, de l\'écarlate du Bélier au cramoisi des Poissons. Le signe Ascendant mène ; sans heure de naissance, c\'est le Soleil.';
+
+  @override
+  String get palMakeTheme => 'En faire mon thème d\'application';
+
+  @override
+  String palThemeName(Object name) {
+    return 'Palette de $name';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return 'Créée à partir des couleurs du thème de $name';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme est maintenant votre thème. Vous pouvez revenir en arrière dans Thèmes.';
+  }
+
+  @override
+  String get palUseOnCharts => 'Utiliser sur les thèmes';
+
+  @override
+  String get palUsedOnCharts =>
+      'Les éléments de la roue utilisent désormais cette palette';
+
+  @override
+  String get palCopyHint => 'Copie le code couleur';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex copié';
+  }
+
+  @override
+  String get palNoChart =>
+      'Ajoutez un thème natal et ses couleurs apparaissent ici.';
+
+  @override
+  String get palChartColours => 'Couleurs de la roue';
+
+  @override
+  String get palChartColoursNote =>
+      'Celles-ci se superposent aux couleurs de votre thème sur chaque roue.';
+
+  @override
+  String get palFire => 'Feu';
+
+  @override
+  String get palEarth => 'Terre';
+
+  @override
+  String get palAir => 'Air';
+
+  @override
+  String get palWater => 'Eau';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'Épaisseur des lignes d\'aspect : ×$scale';
+  }
+
+  @override
+  String get palReset => 'Utiliser les couleurs du thème';
+
+  @override
+  String get palResetDone =>
+      'Les couleurs de la roue sont à nouveau celles du thème';
 }

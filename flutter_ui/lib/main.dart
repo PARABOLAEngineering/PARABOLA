@@ -51,6 +51,7 @@ import 'screens/progressions_screen.dart';
 import 'screens/sky_calendar_screen.dart';
 import 'screens/almanac_screen.dart';
 import 'screens/stargazing_screen.dart';
+import 'screens/chart_colors_screen.dart';
 import 'screens/pattern_search_screen.dart';
 import 'screens/knowledgebase_screen.dart';
 import 'screens/resource_library_screen.dart';
@@ -122,6 +123,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
           );
     case '/stargazing':
       builder = (_) => const StargazingScreen();
+      break;
+    case '/chart_colors':
+      builder = (_) => const ChartColorsScreen();
       break;
     case '/pattern_search':
       builder = (_) => const PatternSearchScreen();

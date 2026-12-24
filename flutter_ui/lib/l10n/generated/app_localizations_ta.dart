@@ -16635,4 +16635,119 @@ class AppLocalizationsTa extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count மேலும்';
   }
+
+  @override
+  String get palTitle => 'চார்ட் வண்ணங்கள்';
+
+  @override
+  String get palOpen => 'চার್ಟ್ வண்ணங்கள் & ராசி பட்டை';
+
+  @override
+  String get palOpenSub =>
+      'உங்கள் சார்ட்டில் உள்ள வண்ணங்கள், உங்களுடைய சக்கர வண்ணங்கள், மற்றும் அவற்றில் இருந்து உருவாக்கப்பட்ட தீம்';
+
+  @override
+  String get palYourPalette => 'ராசி பட்டை';
+
+  @override
+  String palFromChart(Object name) {
+    return '$name\'ன் சார்ட்டில் இருந்து';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return '$sign லேடி';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'சூரியன் $sign லேடி';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'சந்திரன் $sign லேடி';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'சுக்கிரன் $sign லேடி';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'செவ்வாய் $sign லேடி';
+  }
+
+  @override
+  String get palKingScale =>
+      'ஒவ்வொரு ராசியும் அதன் வண்ணத்தை Golden Dawn-ன் King Scale-லிருந்து எடுக்கிறது, இது பன்னிரண்டு ராசிகளை வண்ண சக்கரத்தில் ஒருமுறை சுற்றுகிறது, மேஷத்தின் சிவப்பு வண்ணத்திலிருந்து மீனத்தின் சிவப்பு வண்ணம் வரை. உதய ராசி முன்னிலை வகிக்கிறது; பிறப்பு நேரம் இல்லையெனில், சூரியன் முன்னிலை வகிக்கிறது.';
+
+  @override
+  String get palMakeTheme => 'இதை எனது ஆப்ஸ் தீம் ஆக மாற்று';
+
+  @override
+  String palThemeName(Object name) {
+    return '$name\'ன் பட்டை';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return '$name\'ன் சார்ட்டின் வண்ணங்களில் இருந்து உருவாக்கப்பட்டது';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme இப்போது உங்கள் தீம். Themes-ல் மீண்டும் மாறலாம்.';
+  }
+
+  @override
+  String get palUseOnCharts => 'சார்ட்டுகளில் பயன்படுத்து';
+
+  @override
+  String get palUsedOnCharts =>
+      'சக்கரத்தின் கூறுகள் இப்போது இந்த பட்டையை பயன்படுத்துகின்றன';
+
+  @override
+  String get palCopyHint => 'வண்ண குறியீட்டை நகலெடு';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex நகலெடுக்கப்பட்டது';
+  }
+
+  @override
+  String get palNoChart =>
+      'ஒரு பிறப்பு சார்ட்டைச் சேர்க்கவும், அதன் வண்ணங்கள் இங்கு தோன்றும்.';
+
+  @override
+  String get palChartColours => 'சக்கர வண்ணங்கள்';
+
+  @override
+  String get palChartColoursNote =>
+      'இவை ஒவ்வொரு சக்கரத்திலும் உங்கள் தீமின் வண்ணங்களின் மேல் அமையும்.';
+
+  @override
+  String get palFire => 'தெளி';
+
+  @override
+  String get palEarth => 'பூமி';
+
+  @override
+  String get palAir => 'காற்று';
+
+  @override
+  String get palWater => 'நீர்';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'அம்சக் கோட்டு எடை: ×$scale';
+  }
+
+  @override
+  String get palReset => 'தீமின் வண்ணங்களைப் பயன்படுத்து';
+
+  @override
+  String get palResetDone =>
+      'சக்கர வண்ணங்கள் மீண்டும் தீமின் வண்ணங்களாகிவிட்டன';
 }

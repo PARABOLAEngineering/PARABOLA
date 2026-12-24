@@ -139,6 +139,39 @@ class ParabolaThemePalette extends ThemeExtension<ParabolaThemePalette> {
     return textMuted;
   }
 
+  /// This palette's colour for a [kChartColorKeys] key.
+  Color chartColor(String key) => switch (key) {
+        'fire' => fireElement,
+        'earth' => earthElement,
+        'air' => airElement,
+        'water' => waterElement,
+        'conjunction' => aspectConjunction,
+        'opposition' => aspectOpposition,
+        'trine' => aspectTrine,
+        'square' => aspectSquare,
+        'sextile' => aspectSextile,
+        'quincunx' => aspectQuincunx,
+        _ => textMuted,
+      };
+
+  /// This palette with chart colours set over it ([kChartColorKeys] → "#RRGGBB").
+  ParabolaThemePalette withChartColors(Map<String, String> c) {
+    if (c.isEmpty) return this;
+    Color? at(String k) => c[k] == null ? null : parseHex(c[k]!, chartColor(k));
+    return copyWith(
+      fireElement: at('fire'),
+      earthElement: at('earth'),
+      airElement: at('air'),
+      waterElement: at('water'),
+      aspectConjunction: at('conjunction'),
+      aspectOpposition: at('opposition'),
+      aspectTrine: at('trine'),
+      aspectSquare: at('square'),
+      aspectSextile: at('sextile'),
+      aspectQuincunx: at('quincunx'),
+    );
+  }
+
   static Color parseHex(String raw, Color fallback) {
     final cleaned = raw.trim().replaceFirst('#', '');
     if (cleaned.length == 6) {
@@ -1420,6 +1453,12 @@ class ChartAppearanceConfig {
   final double wheelGlassOpacity;
   final GlyphStyleConfig glyphs;
 
+  /// Colours set over the theme's, keyed by [kChartColorKeys], as "#RRGGBB".
+  final Map<String, String> chartColors;
+
+  /// Multiplies the width of aspect lines on the wheel (0.5–2.5).
+  final double aspectLineScale;
+
   const ChartAppearanceConfig({
     this.wallpaperKind = 'none',
     this.wallpaperPresetId = 'none',
@@ -1430,6 +1469,8 @@ class ChartAppearanceConfig {
     this.wheelBlurSigma = 14.0,
     this.wheelGlassOpacity = 0.35,
     this.glyphs = const GlyphStyleConfig(),
+    this.chartColors = const {},
+    this.aspectLineScale = 1.0,
   });
 
   bool get hasWallpaper =>
@@ -1468,6 +1509,13 @@ class ChartAppearanceConfig {
       wheelGlassOpacity: ((j['wheelGlassOpacity'] as num?)?.toDouble() ?? 0.35)
           .clamp(0.25, 0.96),
       glyphs: GlyphStyleConfig.fromWire(j['glyphs']),
+      chartColors: {
+        if (j['chartColors'] is Map)
+          for (final e in (j['chartColors'] as Map).entries)
+            if (kChartColorKeys.contains(e.key) && e.value is String) e.key as String: e.value as String,
+      },
+      aspectLineScale:
+          ((j['aspectLineScale'] as num?)?.toDouble() ?? 1.0).clamp(0.5, 2.5),
     );
   }
 
@@ -1483,6 +1531,8 @@ class ChartAppearanceConfig {
         'wheelBlurSigma': wheelBlurSigma,
         'wheelGlassOpacity': wheelGlassOpacity,
         'glyphs': glyphs.toWire(),
+        if (chartColors.isNotEmpty) 'chartColors': chartColors,
+        'aspectLineScale': aspectLineScale,
       };
 
   ChartAppearanceConfig copyWith({
@@ -1496,6 +1546,8 @@ class ChartAppearanceConfig {
     double? wheelBlurSigma,
     double? wheelGlassOpacity,
     GlyphStyleConfig? glyphs,
+    Map<String, String>? chartColors,
+    double? aspectLineScale,
   }) =>
       ChartAppearanceConfig(
         wallpaperKind: wallpaperKind ?? this.wallpaperKind,
@@ -1509,8 +1561,16 @@ class ChartAppearanceConfig {
         wheelBlurSigma: wheelBlurSigma ?? this.wheelBlurSigma,
         wheelGlassOpacity: wheelGlassOpacity ?? this.wheelGlassOpacity,
         glyphs: glyphs ?? this.glyphs,
+        chartColors: chartColors ?? this.chartColors,
+        aspectLineScale: aspectLineScale ?? this.aspectLineScale,
       );
 }
+
+/// Chart colours a person can set over the theme's (same keys as the core's CHART_COLOR_KEYS).
+const List<String> kChartColorKeys = [
+  'fire', 'earth', 'air', 'water',
+  'conjunction', 'opposition', 'trine', 'square', 'sextile', 'quincunx',
+];
 
 /// The settings' const default; equals the core's default body set ([kPlanetIds]).
 const List<int> kDefaultChartBodyIds = <int>[
@@ -2962,7 +3022,8 @@ class AppThemeController extends ChangeNotifier {
   bool get screenReaderActive =>
       _accessibility.screenReaderOptimized || ui.PlatformDispatcher.instance.accessibilityFeatures.accessibleNavigation;
 
-  ParabolaThemePalette? _hvBase, _hvPalette;
+  ParabolaThemePalette? _hvBase, _hvPalette, _ccBase, _ccPalette;
+  Map<String, String>? _ccColors;
 
   ParabolaThemePalette? _paintPalette;
 
@@ -2982,12 +3043,22 @@ class AppThemeController extends ChangeNotifier {
   /// The palette screens actually draw with.
   ParabolaThemePalette get effectiveTheme {
     if (_paintPalette != null) return _paintPalette!;
-    if (!highVisibilityActive) return _activeTheme;
-    if (!identical(_hvBase, _activeTheme) || _hvPalette == null) {
-      _hvBase = _activeTheme;
-      _hvPalette = highVisibilityPalette(_activeTheme);
+    var base = _activeTheme;
+    if (highVisibilityActive) {
+      if (!identical(_hvBase, _activeTheme) || _hvPalette == null) {
+        _hvBase = _activeTheme;
+        _hvPalette = highVisibilityPalette(_activeTheme);
+      }
+      base = _hvPalette!;
     }
-    return _hvPalette!;
+    final colors = _chartAppearance.chartColors;
+    if (colors.isEmpty) return base;
+    if (!identical(_ccBase, base) || !identical(_ccColors, colors)) {
+      _ccBase = base;
+      _ccColors = colors;
+      _ccPalette = base.withChartColors(colors);
+    }
+    return _ccPalette!;
   }
 
   /// The OS changed an accessibility setting (e.g. Increase Contrast).
@@ -3400,6 +3471,8 @@ class AppThemeController extends ChangeNotifier {
       wheelBlurSigma: next.wheelBlurSigma.clamp(0.0, 28.0),
       wheelGlassOpacity: next.wheelGlassOpacity.clamp(0.0, 0.96),
       glyphs: next.glyphs,
+      chartColors: next.chartColors,
+      aspectLineScale: next.aspectLineScale.clamp(0.5, 2.5),
     );
     GlyphAssetCache.instance.warmAll(_chartAppearance.glyphs);
     _persistPrefs(
