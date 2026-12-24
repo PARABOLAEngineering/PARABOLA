@@ -16454,4 +16454,116 @@ class AppLocalizationsHi extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count और';
   }
+
+  @override
+  String get palTitle => 'चार्ट रंग';
+
+  @override
+  String get palOpen => 'चार्ट रंग और राशि पैलेट';
+
+  @override
+  String get palOpenSub =>
+      'आपके चार्ट के रंग, आपके अपने पहिया रंग, और उनसे बना एक थीम';
+
+  @override
+  String get palYourPalette => 'राशि पैलेट';
+
+  @override
+  String palFromChart(Object name) {
+    return '$name के चार्ट से';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return '$sign में लग्न';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return '$sign में सूर्य';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return '$sign में चंद्रमा';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return '$sign में शुक्र';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return '$sign में मंगल';
+  }
+
+  @override
+  String get palKingScale =>
+      'प्रत्येक राशि अपना रंग गोल्डन डॉन के किंग स्केल से लेती है, जो बारह राशियों को एक बार रंग चक्र पर घुमाता है, मेष के लाल से मीन के गहरे लाल तक। लग्न अग्रणी है; जन्म समय न होने पर, सूर्य अग्रणी होता है।';
+
+  @override
+  String get palMakeTheme => 'इसे अपना ऐप थीम बनाएं';
+
+  @override
+  String palThemeName(Object name) {
+    return '$name का पैलेट';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return '$name के चार्ट के रंगों से बना';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme अब आपका थीम है। आप थीम्स में वापस स्विच कर सकते हैं।';
+  }
+
+  @override
+  String get palUseOnCharts => 'चार्ट पर उपयोग करें';
+
+  @override
+  String get palUsedOnCharts => 'पहिया के तत्व अब इस पैलेट का उपयोग करते हैं';
+
+  @override
+  String get palCopyHint => 'रंग कोड कॉपी करता है';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex कॉपी किया गया';
+  }
+
+  @override
+  String get palNoChart => 'एक जन्म चार्ट जोड़ें और इसके रंग यहां दिखाई देंगे।';
+
+  @override
+  String get palChartColours => 'पहिया रंग';
+
+  @override
+  String get palChartColoursNote =>
+      'ये हर पहिया पर आपके थीम के रंगों पर आते हैं।';
+
+  @override
+  String get palFire => 'अग्नि';
+
+  @override
+  String get palEarth => 'पृथ्वी';
+
+  @override
+  String get palAir => 'वायु';
+
+  @override
+  String get palWater => 'जल';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'अस्पेक्ट लाइन वज़न: ×$scale';
+  }
+
+  @override
+  String get palReset => 'थीम के रंगों का उपयोग करें';
+
+  @override
+  String get palResetDone => 'पहिया रंग फिर से थीम के हैं';
 }

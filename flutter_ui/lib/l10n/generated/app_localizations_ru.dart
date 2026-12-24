@@ -16606,4 +16606,117 @@ class AppLocalizationsRu extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count ещё';
   }
+
+  @override
+  String get palTitle => 'Цвета карты';
+
+  @override
+  String get palOpen => 'Цвета карты и палитра зодиака';
+
+  @override
+  String get palOpenSub =>
+      'Цвета из вашей карты, цвета вашего колеса и тема, созданная из них';
+
+  @override
+  String get palYourPalette => 'Палитра зодиака';
+
+  @override
+  String palFromChart(Object name) {
+    return 'Из карты $name';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return 'Асцендент в $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'Солнце в $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'Луна в $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'Венера в $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'Марс в $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      'Каждый знак получает свой цвет по Королевской шкале Золотой зари, которая проходит по двенадцати знакам вокруг цветового колеса, от алостого Овна до багровой Рыбы. Ведёт знак Асцендента; без времени рождения — Солнце.';
+
+  @override
+  String get palMakeTheme => 'Сделать темой приложения';
+
+  @override
+  String palThemeName(Object name) {
+    return 'Палитра $name';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return 'Создана из цветов карты $name';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme теперь ваша тема. Вернуться можно в Темы.';
+  }
+
+  @override
+  String get palUseOnCharts => 'Использовать на картах';
+
+  @override
+  String get palUsedOnCharts => 'Элементы колеса теперь используют эту палитру';
+
+  @override
+  String get palCopyHint => 'Копирует код цвета';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex скопировано';
+  }
+
+  @override
+  String get palNoChart =>
+      'Добавьте натальную карту, и её цвета появятся здесь.';
+
+  @override
+  String get palChartColours => 'Цвета колеса';
+
+  @override
+  String get palChartColoursNote =>
+      'Они накладываются на цвета вашей темы на каждом колесе.';
+
+  @override
+  String get palFire => 'Огонь';
+
+  @override
+  String get palEarth => 'Земля';
+
+  @override
+  String get palAir => 'Воздух';
+
+  @override
+  String get palWater => 'Вода';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'Толщина линий аспектов: ×$scale';
+  }
+
+  @override
+  String get palReset => 'Использовать цвета темы';
+
+  @override
+  String get palResetDone => 'Цвета колеса снова совпадают с темами';
 }

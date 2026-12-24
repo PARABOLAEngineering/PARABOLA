@@ -16075,4 +16075,114 @@ class AppLocalizationsKo extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count개 더 보기';
   }
+
+  @override
+  String get palTitle => '차트 색상';
+
+  @override
+  String get palOpen => '차트 색상 및 황도대 팔레트';
+
+  @override
+  String get palOpenSub => '차트에서 가져온 색상, 나만의 휠 색상, 그리고 이를 바탕으로 만든 테마';
+
+  @override
+  String get palYourPalette => '황도대 팔레트';
+
+  @override
+  String palFromChart(Object name) {
+    return '$name의 차트에서';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return '상승궁 $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return '태양 $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return '달 $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return '금성 $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return '화성 $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      '각 황도대는 황금 새벽단의 킹 스케일 색상을 취하며, 이는 양홍색의 양자리에서 자홍색의 물고기자리까지 열두 황도대를 색상 휠을 한 바퀴 도는 방식입니다. 상승궁이 우선이며, 출생 시간이 없으면 태양이 대신합니다.';
+
+  @override
+  String get palMakeTheme => '내 앱 테마로 만들기';
+
+  @override
+  String palThemeName(Object name) {
+    return '$name의 팔레트';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return '$name의 차트 색상으로 제작됨';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme이(가) 현재 테마로 설정되었습니다. 테마에서 다시 전환할 수 있습니다.';
+  }
+
+  @override
+  String get palUseOnCharts => '차트에 사용';
+
+  @override
+  String get palUsedOnCharts => '휠의 요소들이 이제 이 팔레트를 사용합니다';
+
+  @override
+  String get palCopyHint => '색상 코드 복사';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex 복사됨';
+  }
+
+  @override
+  String get palNoChart => '출생 차트를 추가하면 여기에 색상이 표시됩니다.';
+
+  @override
+  String get palChartColours => '휠 색상';
+
+  @override
+  String get palChartColoursNote => '이 색상은 모든 휠에서 테마 색상 위에 표시됩니다.';
+
+  @override
+  String get palFire => '불';
+
+  @override
+  String get palEarth => '땅';
+
+  @override
+  String get palAir => '바람';
+
+  @override
+  String get palWater => '물';
+
+  @override
+  String palLineWeight(Object scale) {
+    return '아스펙트 선 두께: ×$scale';
+  }
+
+  @override
+  String get palReset => '테마 색상 사용';
+
+  @override
+  String get palResetDone => '휠 색상이 다시 테마 색상이 되었습니다';
 }

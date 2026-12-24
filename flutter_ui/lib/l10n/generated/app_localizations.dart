@@ -27118,6 +27118,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{count} more'**
   String alertDigestMore(int count);
+
+  /// No description provided for @palTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart colours'**
+  String get palTitle;
+
+  /// No description provided for @palOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart colours & zodiac palette'**
+  String get palOpen;
+
+  /// No description provided for @palOpenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours from your chart, your own wheel colours, and a theme made from them'**
+  String get palOpenSub;
+
+  /// No description provided for @palYourPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Zodiac palette'**
+  String get palYourPalette;
+
+  /// No description provided for @palFromChart.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}\'s chart'**
+  String palFromChart(Object name);
+
+  /// No description provided for @palRoleRising.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising in {sign}'**
+  String palRoleRising(Object sign);
+
+  /// No description provided for @palRoleSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun in {sign}'**
+  String palRoleSun(Object sign);
+
+  /// No description provided for @palRoleMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon in {sign}'**
+  String palRoleMoon(Object sign);
+
+  /// No description provided for @palRoleVenus.
+  ///
+  /// In en, this message translates to:
+  /// **'Venus in {sign}'**
+  String palRoleVenus(Object sign);
+
+  /// No description provided for @palRoleMars.
+  ///
+  /// In en, this message translates to:
+  /// **'Mars in {sign}'**
+  String palRoleMars(Object sign);
+
+  /// No description provided for @palKingScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Each sign takes its colour from the Golden Dawn\'s King Scale, which runs the twelve signs once round the colour wheel, from Aries\' scarlet to Pisces\' crimson. The Rising sign leads; without a birth time, the Sun does.'**
+  String get palKingScale;
+
+  /// No description provided for @palMakeTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it my app theme'**
+  String get palMakeTheme;
+
+  /// No description provided for @palThemeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s palette'**
+  String palThemeName(Object name);
+
+  /// No description provided for @palThemeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Made from the colours of {name}\'s chart'**
+  String palThemeSubtitle(Object name);
+
+  /// No description provided for @palThemeMade.
+  ///
+  /// In en, this message translates to:
+  /// **'{theme} is now your theme. You can switch back in Themes.'**
+  String palThemeMade(Object theme);
+
+  /// No description provided for @palUseOnCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Use on charts'**
+  String get palUseOnCharts;
+
+  /// No description provided for @palUsedOnCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'The wheel\'s elements now use this palette'**
+  String get palUsedOnCharts;
+
+  /// No description provided for @palCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies the colour code'**
+  String get palCopyHint;
+
+  /// No description provided for @palCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{hex} copied'**
+  String palCopied(Object hex);
+
+  /// No description provided for @palNoChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a birth chart and its colours appear here.'**
+  String get palNoChart;
+
+  /// No description provided for @palChartColours.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel colours'**
+  String get palChartColours;
+
+  /// No description provided for @palChartColoursNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These sit over your theme\'s colours on every wheel.'**
+  String get palChartColoursNote;
+
+  /// No description provided for @palFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get palFire;
+
+  /// No description provided for @palEarth.
+  ///
+  /// In en, this message translates to:
+  /// **'Earth'**
+  String get palEarth;
+
+  /// No description provided for @palAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Air'**
+  String get palAir;
+
+  /// No description provided for @palWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get palWater;
+
+  /// No description provided for @palLineWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Aspect line weight: ×{scale}'**
+  String palLineWeight(Object scale);
+
+  /// No description provided for @palReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the theme\'s colours'**
+  String get palReset;
+
+  /// No description provided for @palResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel colours are the theme\'s again'**
+  String get palResetDone;
 }
 
 class _AppLocalizationsDelegate

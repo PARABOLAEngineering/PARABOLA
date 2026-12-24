@@ -802,6 +802,8 @@ class ChartWheelPainter extends CustomPainter {
           AppTheme.isDark,
           AppTheme.surface,
           AppTheme.primary,
+          Object.hashAll(kChartColorKeys.map(AppTheme.palette.chartColor)),
+          AppThemeController.instance.chartAppearance.aspectLineScale,
         ),
         super(repaint: GlyphAssetCache.instance.revision);
 
@@ -2221,8 +2223,9 @@ class ChartWheelPainter extends CustomPainter {
           Offset(center.dx + r * math.cos(rad2), center.dy + r * math.sin(rad2)),
           Paint()
             ..color = color.withValues(alpha: effAlpha)
-            ..strokeWidth =
-                (highlighted ? 1.9 : (exactOrb < 1.0 ? 1.35 : 0.95)) * s,
+            ..strokeWidth = (highlighted ? 1.9 : (exactOrb < 1.0 ? 1.35 : 0.95)) *
+                s *
+                AppThemeController.instance.chartAppearance.aspectLineScale,
           aspectName,
         );
       }

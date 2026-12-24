@@ -16405,4 +16405,115 @@ class AppLocalizationsAr extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count المزيد';
   }
+
+  @override
+  String get palTitle => 'ألوان الخارطة';
+
+  @override
+  String get palOpen => 'ألوان الخارطة ولوحة البروج';
+
+  @override
+  String get palOpenSub =>
+      'ألوان من خارطتك، ألوان عجلتك الخاصة، وسم مستمد منها';
+
+  @override
+  String get palYourPalette => 'لوحة البروج';
+
+  @override
+  String palFromChart(Object name) {
+    return 'من خارطة $name';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return 'الطالع في $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'الشمس في $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'القمر في $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'الزهرة في $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'المريخ في $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      'يأخذ كل برج لونه من مقياس الملك في الفجر الذهبي، الذي يدور بالبرج الاثني عشر مرة حول عجلة الألوان، من قرمزي الحمل إلى قرمزي الحوت. الطالع يتقدم؛ بدون وقت ميلاد، الشمس تفعل.';
+
+  @override
+  String get palMakeTheme => 'اجعله سمة تطبيقي';
+
+  @override
+  String palThemeName(Object name) {
+    return 'لوحة $name';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return 'مصنوعة من ألوان خارطة $name';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme هي الآن سمتك. يمكنك العودة في السمات.';
+  }
+
+  @override
+  String get palUseOnCharts => 'استخدم على الخرائط';
+
+  @override
+  String get palUsedOnCharts => 'عناصر العجلة تستخدم الآن هذه اللوحة';
+
+  @override
+  String get palCopyHint => 'ينسخ رمز اللون';
+
+  @override
+  String palCopied(Object hex) {
+    return 'تم نسخ $hex';
+  }
+
+  @override
+  String get palNoChart => 'أضف خارطة ميلاد وستظهر ألوانها هنا.';
+
+  @override
+  String get palChartColours => 'ألوان العجلة';
+
+  @override
+  String get palChartColoursNote => 'هذه تجلس فوق ألوان سمتك على كل عجلة.';
+
+  @override
+  String get palFire => 'نار';
+
+  @override
+  String get palEarth => 'تراب';
+
+  @override
+  String get palAir => 'هواء';
+
+  @override
+  String get palWater => 'ماء';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'سُمك خطوط الجوانب: ×$scale';
+  }
+
+  @override
+  String get palReset => 'استخدم ألوان السمة';
+
+  @override
+  String get palResetDone => 'ألوان العجلة هي ألوان السمة مرة أخرى';
 }

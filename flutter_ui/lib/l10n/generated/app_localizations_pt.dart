@@ -16609,6 +16609,118 @@ class AppLocalizationsPt extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count mais';
   }
+
+  @override
+  String get palTitle => 'Cores do mapa';
+
+  @override
+  String get palOpen => 'Cores do mapa e paleta do zodíaco';
+
+  @override
+  String get palOpenSub =>
+      'Cores do seu mapa, as suas cores da roda e um tema criado a partir delas';
+
+  @override
+  String get palYourPalette => 'Paleta do zodíaco';
+
+  @override
+  String palFromChart(Object name) {
+    return 'Do mapa de $name';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return 'Ascendente em $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'Sol em $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'Lua em $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'Vénus em $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'Marte em $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      'Cada signo recebe a sua cor da King Scale da Golden Dawn, que percorre os doze signos uma vez pela roda de cores, do escarlate de Áries ao carmim de Peixes. O signo Ascendente lidera; sem hora de nascimento, o Sol lidera.';
+
+  @override
+  String get palMakeTheme => 'Tornar o meu tema da app';
+
+  @override
+  String palThemeName(Object name) {
+    return 'Paleta de $name';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return 'Criada a partir das cores do mapa de $name';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme é agora o seu tema. Pode voltar atrás em Temas.';
+  }
+
+  @override
+  String get palUseOnCharts => 'Usar nos mapas';
+
+  @override
+  String get palUsedOnCharts => 'Os elementos da roda usam agora esta paleta';
+
+  @override
+  String get palCopyHint => 'Copia o código de cor';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex copiado';
+  }
+
+  @override
+  String get palNoChart => 'Adicione um mapa natal e as cores aparecem aqui.';
+
+  @override
+  String get palChartColours => 'Cores da roda';
+
+  @override
+  String get palChartColoursNote =>
+      'Estas sobrepõem as cores do tema em todas as rodas.';
+
+  @override
+  String get palFire => 'Fogo';
+
+  @override
+  String get palEarth => 'Terra';
+
+  @override
+  String get palAir => 'Ar';
+
+  @override
+  String get palWater => 'Água';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'Espessura da linha de aspeto: ×$scale';
+  }
+
+  @override
+  String get palReset => 'Usar as cores do tema';
+
+  @override
+  String get palResetDone => 'As cores da roda são novamente as do tema';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -33205,4 +33317,116 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String alertDigestMore(int count) {
     return '+$count a mais';
   }
+
+  @override
+  String get palTitle => 'Cores do mapa';
+
+  @override
+  String get palOpen => 'Cores do mapa e paleta do zodíaco';
+
+  @override
+  String get palOpenSub =>
+      'Cores do seu mapa, cores da sua roda e um tema criado a partir delas';
+
+  @override
+  String get palYourPalette => 'Paleta do zodíaco';
+
+  @override
+  String palFromChart(Object name) {
+    return 'Do mapa de $name';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return 'Ascendente em $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'Sol em $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'Lua em $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'Vênus em $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'Marte em $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      'Cada signo recebe sua cor da Escala do Rei da Golden Dawn, que percorre os doze signos uma vez ao redor da roda de cores, do escarlate de Áries ao carmim de Peixes. O signo ascendente lidera; sem horário de nascimento, o Sol assume.';
+
+  @override
+  String get palMakeTheme => 'Definir como tema do app';
+
+  @override
+  String palThemeName(Object name) {
+    return 'Paleta de $name';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return 'Criada a partir das cores do mapa de $name';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme agora é o seu tema. Você pode voltar em Temas.';
+  }
+
+  @override
+  String get palUseOnCharts => 'Usar em mapas';
+
+  @override
+  String get palUsedOnCharts => 'Os elementos da roda agora usam esta paleta';
+
+  @override
+  String get palCopyHint => 'Copia o código da cor';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex copiado';
+  }
+
+  @override
+  String get palNoChart => 'Adicione um mapa natal e suas cores aparecem aqui.';
+
+  @override
+  String get palChartColours => 'Cores da roda';
+
+  @override
+  String get palChartColoursNote =>
+      'Elas ficam sobre as cores do tema em todas as rodas.';
+
+  @override
+  String get palFire => 'Fogo';
+
+  @override
+  String get palEarth => 'Terra';
+
+  @override
+  String get palAir => 'Ar';
+
+  @override
+  String get palWater => 'Água';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'Espessura da linha de aspecto: ×$scale';
+  }
+
+  @override
+  String get palReset => 'Usar as cores do tema';
+
+  @override
+  String get palResetDone => 'As cores da roda são as do tema novamente';
 }

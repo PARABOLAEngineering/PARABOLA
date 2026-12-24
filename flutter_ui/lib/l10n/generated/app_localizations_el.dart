@@ -16622,4 +16622,118 @@ class AppLocalizationsEl extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count περισσότερα';
   }
+
+  @override
+  String get palTitle => 'Χρώματα χάρτη';
+
+  @override
+  String get palOpen => 'Χρώματα χάρτη & παλέτα ζωδιακού';
+
+  @override
+  String get palOpenSub =>
+      'Χρώματα από τον χάρτη σας, δικά σας χρώματα τροχού, και θέμα που δημιουργείται από αυτά';
+
+  @override
+  String get palYourPalette => 'Ζωδιακή παλέτα';
+
+  @override
+  String palFromChart(Object name) {
+    return 'Από τον χάρτη του $name';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return 'Ανατολή σε $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'Ήλιος σε $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'Σελήνη σε $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'Αφροδίτη σε $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'Άρης σε $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      'Κάθε ζώδιο παίρνει το χρώμα του από την Κανονική Κλίμακα της Χρυσής Αυγής, η οποία περνάει από τα δώδεκα ζώδια μία φορά γύρω από τον χρωματικό κύκλο, από το κόκκινο του Κριού έως το πορτοκαλί του Ιχθύων. Το Ανατολικό ζώδιο οδηγεί; χωρίς ώρα génνησης, ο Ήλιος.';
+
+  @override
+  String get palMakeTheme => 'Κάντο το θέμα της εφαρμογής μου';
+
+  @override
+  String palThemeName(Object name) {
+    return 'Παλέτα του $name';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return 'Δημιουργήθηκε από τα χρώματα του χάρτη του $name';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return 'Το $theme είναι τώρα το θέμα σας. Μπορείτε να επιστρέψετε στα Θέματα.';
+  }
+
+  @override
+  String get palUseOnCharts => 'Χρήση σε χάρτες';
+
+  @override
+  String get palUsedOnCharts =>
+      'Τα στοιχεία του τροχού χρησιμοποιούν τώρα αυτήν την παλέτα';
+
+  @override
+  String get palCopyHint => 'Αντιγράφει τον κωδικό χρώματος';
+
+  @override
+  String palCopied(Object hex) {
+    return 'Το $hex αντιγράφηκε';
+  }
+
+  @override
+  String get palNoChart =>
+      'Προσθέστε ένα χάρτη γενεθλίων και τα χρώματα του εμφανίζονται εδώ.';
+
+  @override
+  String get palChartColours => 'Χρώματα τροχού';
+
+  @override
+  String get palChartColoursNote =>
+      'Αυτά τοποθετούνται πάνω στα χρώματα του θέματος σας σε κάθε τροχό.';
+
+  @override
+  String get palFire => 'Φωτιά';
+
+  @override
+  String get palEarth => 'Γη';
+
+  @override
+  String get palAir => 'Αέρας';
+
+  @override
+  String get palWater => 'Νερό';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'Βάρος γραμμής σχετικότητας: ×$scale';
+  }
+
+  @override
+  String get palReset => 'Χρήση των χρωμάτων του θέματος';
+
+  @override
+  String get palResetDone => 'Τα χρώματα του τροχού είναι πάλι του θέματος';
 }

@@ -114,6 +114,10 @@ class FeatureRouteDispatcher {
       await Navigator.pushNamed(context, '/almanac');
       return;
     }
+    if (featureId == 'zodiac_palette') {
+      await Navigator.pushNamed(context, '/chart_colors');
+      return;
+    }
     if (featureId == 'progressions_solar_arc') {
       // Its own screen: date controls, biwheel and contacts. The Observatory
       // page of the same name keeps the returns.

@@ -16464,4 +16464,116 @@ class AppLocalizationsBn extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count আরও';
   }
+
+  @override
+  String get palTitle => 'চার্ট রঙ';
+
+  @override
+  String get palOpen => 'চার্ট রঙ ও রাশিচক্র প্যালেট';
+
+  @override
+  String get palOpenSub =>
+      'আপনার চার্টের রঙ, আপনার নিজস্ব চক্র রঙ এবং সেগুলো থেকে তৈরি থিম';
+
+  @override
+  String get palYourPalette => 'রাশিচক্র প্যালেট';
+
+  @override
+  String palFromChart(Object name) {
+    return '$name-এর চার্ট থেকে';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return '$sign-এ লগ্ন';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return '$sign-এ সূর্য';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return '$sign-এ চন্দ্র';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return '$sign-এ শুক্র';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return '$sign-এ মঙ্গল';
+  }
+
+  @override
+  String get palKingScale =>
+      'প্রতিটি রাশি গোল্ডেন ডন-এর কিং স্কেল থেকে তার রঙ নেয়, যা বারো রাশিকে রঙের চক্রে একবার ঘুরিয়ে নেয়, মেষের লাল থেকে মীনের গোলাপি রঙ পর্যন্ত। লগ্ন রাশি এগিয়ে চলে; জন্মের সময় না থাকলে সূর্য কাজ করে।';
+
+  @override
+  String get palMakeTheme => 'এটিকে আমার অ্যাপ থিম করুন';
+
+  @override
+  String palThemeName(Object name) {
+    return '$name-এর প্যালেট';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return '$name-এর চার্টের রঙ থেকে তৈরি';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme এখন আপনার থিম। আপনি থিমসে ফিরে যেতে পারেন।';
+  }
+
+  @override
+  String get palUseOnCharts => 'চার্টে ব্যবহার করুন';
+
+  @override
+  String get palUsedOnCharts => 'চক্রের উপাদানগুলো এখন এই প্যালেট ব্যবহার করে';
+
+  @override
+  String get palCopyHint => 'রঙের কোড কপি করে';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex কপি করা হয়েছে';
+  }
+
+  @override
+  String get palNoChart => 'একটি জন্ম চার্ট যোগ করুন এবং এর রঙগুলো এখানে আসবে।';
+
+  @override
+  String get palChartColours => 'চক্র রঙ';
+
+  @override
+  String get palChartColoursNote =>
+      'এগুলো প্রতিটি চক্রে আপনার থিমের রঙের ওপর থাকে।';
+
+  @override
+  String get palFire => 'আগ্নেয়';
+
+  @override
+  String get palEarth => 'পৃথিবী';
+
+  @override
+  String get palAir => 'বায়ু';
+
+  @override
+  String get palWater => 'জল';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'অスペক্ট লাইন ওজন: ×$scale';
+  }
+
+  @override
+  String get palReset => 'থিমের রঙ ব্যবহার করুন';
+
+  @override
+  String get palResetDone => 'চক্র রঙ আবার থিমের রঙ হলো';
 }

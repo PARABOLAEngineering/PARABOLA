@@ -16675,4 +16675,118 @@ class AppLocalizationsEs extends AppLocalizations {
   String alertDigestMore(int count) {
     return '+$count más';
   }
+
+  @override
+  String get palTitle => 'Colores de la carta';
+
+  @override
+  String get palOpen => 'Colores de la carta y paleta zodiacal';
+
+  @override
+  String get palOpenSub =>
+      'Colores de tu carta, colores propios para la rueda y un tema hecho con ellos';
+
+  @override
+  String get palYourPalette => 'Paleta zodiacal';
+
+  @override
+  String palFromChart(Object name) {
+    return 'De la carta de $name';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return 'Ascendente en $sign';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return 'Sol en $sign';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return 'Luna en $sign';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return 'Venus en $sign';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return 'Marte en $sign';
+  }
+
+  @override
+  String get palKingScale =>
+      'Cada signo toma su color de la Escala del Rey de la Golden Dawn, que recorre una vez la rueda de colores con los doce signos, del escarlata de Aries al carmesí de Piscis. Manda el Ascendente; sin hora de nacimiento, el Sol.';
+
+  @override
+  String get palMakeTheme => 'Usarla como tema de la app';
+
+  @override
+  String palThemeName(Object name) {
+    return 'Paleta de $name';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return 'Hecho con los colores de la carta de $name';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$theme es ahora tu tema. Puedes volver al anterior en Temas.';
+  }
+
+  @override
+  String get palUseOnCharts => 'Usar en las cartas';
+
+  @override
+  String get palUsedOnCharts =>
+      'Los elementos de la rueda usan ahora esta paleta';
+
+  @override
+  String get palCopyHint => 'Copia el código del color';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hex copiado';
+  }
+
+  @override
+  String get palNoChart =>
+      'Añade una carta natal y aquí aparecerán sus colores.';
+
+  @override
+  String get palChartColours => 'Colores de la rueda';
+
+  @override
+  String get palChartColoursNote =>
+      'Se aplican sobre los colores de tu tema en todas las ruedas.';
+
+  @override
+  String get palFire => 'Fuego';
+
+  @override
+  String get palEarth => 'Tierra';
+
+  @override
+  String get palAir => 'Aire';
+
+  @override
+  String get palWater => 'Agua';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'Grosor de las líneas de aspecto: ×$scale';
+  }
+
+  @override
+  String get palReset => 'Usar los colores del tema';
+
+  @override
+  String get palResetDone => 'La rueda vuelve a tener los colores del tema';
 }

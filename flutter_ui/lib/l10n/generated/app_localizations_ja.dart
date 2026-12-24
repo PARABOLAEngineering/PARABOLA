@@ -16086,4 +16086,114 @@ class AppLocalizationsJa extends AppLocalizations {
   String alertDigestMore(int count) {
     return '他 $count 件';
   }
+
+  @override
+  String get palTitle => 'チャートの色';
+
+  @override
+  String get palOpen => 'チャートの色と黄道帯パレット';
+
+  @override
+  String get palOpenSub => 'チャートからの色、自分だけのホイールカラー、そしてそれらから作られたテーマ';
+
+  @override
+  String get palYourPalette => '黄道帯パレット';
+
+  @override
+  String palFromChart(Object name) {
+    return '$nameのチャートから';
+  }
+
+  @override
+  String palRoleRising(Object sign) {
+    return '$signのASC';
+  }
+
+  @override
+  String palRoleSun(Object sign) {
+    return '$signの太陽';
+  }
+
+  @override
+  String palRoleMoon(Object sign) {
+    return '$signの月';
+  }
+
+  @override
+  String palRoleVenus(Object sign) {
+    return '$signの金星';
+  }
+
+  @override
+  String palRoleMars(Object sign) {
+    return '$signの火星';
+  }
+
+  @override
+  String get palKingScale =>
+      '各サインの色はゴールデン・ドーンのキング・スケールから取られ、牡羊座の緋色から魚座の深紅まで十二宮を色環に一周させたものです。ASCが先導します。出生時間がない場合は太陽が代わります。';
+
+  @override
+  String get palMakeTheme => 'アプリのテーマにする';
+
+  @override
+  String palThemeName(Object name) {
+    return '$nameのパレット';
+  }
+
+  @override
+  String palThemeSubtitle(Object name) {
+    return '$nameのチャートの色から作成';
+  }
+
+  @override
+  String palThemeMade(Object theme) {
+    return '$themeをテーマに設定しました。テーマから戻せます。';
+  }
+
+  @override
+  String get palUseOnCharts => 'チャートに使用';
+
+  @override
+  String get palUsedOnCharts => 'ホイールの要素にこのパレットが適用されました';
+
+  @override
+  String get palCopyHint => 'カラーコードをコピー';
+
+  @override
+  String palCopied(Object hex) {
+    return '$hexをコピーしました';
+  }
+
+  @override
+  String get palNoChart => '出生チャートを追加すると、ここに色が表示されます。';
+
+  @override
+  String get palChartColours => 'ホイールカラー';
+
+  @override
+  String get palChartColoursNote => 'これらはすべてのホイールでテーマの色の上に表示されます。';
+
+  @override
+  String get palFire => '火';
+
+  @override
+  String get palEarth => '地';
+
+  @override
+  String get palAir => '風';
+
+  @override
+  String get palWater => '水';
+
+  @override
+  String palLineWeight(Object scale) {
+    return 'アスペクト線の太さ: ×$scale';
+  }
+
+  @override
+  String get palReset => 'テーマの色を使用';
+
+  @override
+  String get palResetDone => 'ホイールカラーがテーマの色に戻りました';
 }
