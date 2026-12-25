@@ -17,10 +17,6 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **All 107 ordinary functions of Swiss Ephemeris 3.01.01 are now in the core**; 62 were missing. New are heliacal risings and settings, limiting magnitude and arcus visionis; solar and lunar eclipses for one place; occultations of planets and stars; Saros numbers; house positions in every system and Gauquelin sectors; crossings of the Sun, Moon and planets; orbital elements; and positions seen from another planet. They are for programs that use the core; the app has no new screens for them yet.
 - **1,710 more stars in the core**, with the IAU's names. Rigel, Capella, Procyon, Betelgeuse, Achernar, Altair, Pollux, Castor, Deneb and Canopus were not found by name.
 
-### Fixed (releases)
-- **GitHub releases can be made at last.** One failed platform no longer stops the rest: whatever built goes into a draft release that names what is missing. A manual run can make one too, given a tag.
-- The macOS build now produces its zip (`PARABOLA-macos-universal.zip`); it stopped on an undefined variable while the job still passed.
-
 ### Fixed (display)
 - **Linux: large wheels are drawn cleanly.** Wheels wider than about 500 pixels had a grey, blocky ring and a square behind the zodiac, and wide cards a wedge at the left; with the Liquid Glass theme, panels could turn half black. These were faults of Flutter's new Linux renderer, which is now switched off.
 - **Chart times no longer show a minute early.** A birth at 13:00 could read 12:59 (the example chart did). Only the display was wrong, not the chart.
@@ -33,6 +29,10 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **Flag rules**: topocentric wins over heliocentric and barycentric, and barycentric over heliocentric. Lunar nodes and apsides return zeros for heliocentric and barycentric requests, as documented; PARABOLA's own heliocentric and barycentric charts still show the geocentric points. In J2000 coordinates the node of date keeps its small latitude.
 - **Speed of the true node and true Lilith**: no longer wrong by up to 0.08 and 0.24 degrees a day within seconds of 0h TT on every fourth day.
 - **Solar eclipses**: the time of local apparent noon is 0 when the conjunction falls outside the eclipse.
+
+### Fixed (releases)
+- **GitHub releases can be made at last.** One failed platform no longer stops the rest: whatever built goes into a draft release that names what is missing. A manual run can make one too, given a tag.
+- The macOS build now produces its zip (`PARABOLA-macos-universal.zip`); it stopped on an undefined variable while the job still passed.
 
 ### Added (printing)
 - **Print or save as PDF, from almost anywhere**: charts (the wheel exactly as shown, including outer rings and square Vedic charts, with birth data and photo), family trees (photos, birth date, time and place, Sun, Moon and Ascendant), zodiacal releasing, dashas, progressions and solar arc, flat astrocartography maps redrawn for paper with every line labelled, PowerGlove calculations with every hit, Observatory results, year ephemeris, sky calendar, lunations, pattern search, multi-wheel, Human Design, and whole cases. A preview shows the real pages; parts can be left out, and paper size, orientation and black and white are chosen there. Ctrl/Cmd+P and File ▸ Print work on every screen; one without its own layout prints as a picture.
