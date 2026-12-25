@@ -4687,6 +4687,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Glisser pour faire pivoter le globe TV ou la caméra du ciel';
 
   @override
+  String get shellTvTrackpadHint =>
+      'Déplacez le pointeur d’un doigt, touchez pour cliquer. Défilez ou zoomez à deux doigts.';
+
+  @override
+  String get shellTvType => 'Écrire sur la TV';
+
+  @override
   String get shellZoomOut => 'Dézoomer';
 
   @override
@@ -4772,15 +4779,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return 'Copié $url';
   }
-
-  @override
-  String get shellRemoteMode => 'Mode Télécommande';
-
-  @override
-  String get shellSimulateTv => 'Simuler TV + Télécommande';
-
-  @override
-  String get shellPreviewTvStage => 'Aperçu du stage TV';
 
   @override
   String get shellDisconnectStage => 'Déconnecter le stage actif';

@@ -4660,6 +4660,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Перетащите, чтобы повернуть глобус ТВ или камеру неба';
 
   @override
+  String get shellTvTrackpadHint =>
+      'Двигайте указатель одним пальцем, касание — щелчок. Прокрутка и масштаб — двумя.';
+
+  @override
+  String get shellTvType => 'Ввод на ТВ';
+
+  @override
   String get shellZoomOut => 'Уменьшить';
 
   @override
@@ -4743,15 +4750,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return 'Скопировано $url';
   }
-
-  @override
-  String get shellRemoteMode => 'Режим пульта';
-
-  @override
-  String get shellSimulateTv => 'Симуляция ТВ + пульт';
-
-  @override
-  String get shellPreviewTvStage => 'Предпросмотр ТВ-сцены';
 
   @override
   String get shellDisconnectStage => 'Отключить активную сцену';

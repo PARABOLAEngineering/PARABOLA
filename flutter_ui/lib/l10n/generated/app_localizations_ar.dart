@@ -4606,6 +4606,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shellTrackpadHint => 'اسحب لتدوير كرة التلفاز أو كاميرا السماء';
 
   @override
+  String get shellTvTrackpadHint =>
+      'حرّك المؤشر بإصبع واحد وانقر للاختيار. مرّر أو كبّر بإصبعين.';
+
+  @override
+  String get shellTvType => 'اكتب على التلفاز';
+
+  @override
   String get shellZoomOut => 'تصغير';
 
   @override
@@ -4689,15 +4696,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return 'تم نسخ $url';
   }
-
-  @override
-  String get shellRemoteMode => 'وضع التحكم عن بعد';
-
-  @override
-  String get shellSimulateTv => 'محاكاة التلفاز + الريموت';
-
-  @override
-  String get shellPreviewTvStage => 'معاينة مسار التلفاز';
 
   @override
   String get shellDisconnectStage => 'فصل المسار النشط';

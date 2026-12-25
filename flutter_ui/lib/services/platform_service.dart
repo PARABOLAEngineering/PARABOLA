@@ -447,10 +447,13 @@ class ParabolaPlatformService {
       StreamController<IncomingPlatformPayload>.broadcast();
   final StreamController<ExternalDisplayStatus> _externalDisplayController =
       StreamController<ExternalDisplayStatus>.broadcast();
-  final StreamController<Map<String, dynamic>> _stageRemoteController =
-      StreamController<Map<String, dynamic>>.broadcast();
   final StreamController<Map<String, dynamic>> _externalStageStateController =
       StreamController<Map<String, dynamic>>.broadcast();
+  final StreamController<Map<String, dynamic>> _stageInputController =
+      StreamController<Map<String, dynamic>>.broadcast();
+
+  /// The live TV stream ended by itself (the TV went away or was switched off).
+  VoidCallback? onCastStreamStopped;
 
   bool _channelInitialized = false;
   bool _externalStageChannelInitialized = false;
@@ -491,6 +494,8 @@ class ParabolaPlatformService {
   Future<bool> Function(Map<String, dynamic> state)?
   pushExternalStageStateOverride;
   Future<bool> Function()? disconnectExternalDisplayOverride;
+  void Function(Map<String, Object?> input)? stageInputOverride;
+  Future<bool> Function(Map<String, Object?> args)? startCastStreamOverride;
   Future<bool> Function(String url)? openExternalUrlOverride;
   Future<bool> Function({
     required String title,
@@ -568,11 +573,8 @@ class ParabolaPlatformService {
           _externalDisplayController.add(
             ExternalDisplayStatus.fromDynamic(call.arguments),
           );
-        } else if (call.method == 'onStageRemoteAction' &&
-            call.arguments is Map) {
-          _stageRemoteController.add(
-            (call.arguments as Map).cast<String, dynamic>(),
-          );
+        } else if (call.method == 'onCastStreamStopped') {
+          onCastStreamStopped?.call();
         }
       });
     } catch (_) {}
@@ -589,6 +591,8 @@ class ParabolaPlatformService {
           if (parsed != null) {
             _externalStageStateController.add(parsed);
           }
+        } else if (call.method == 'onStageInput' && call.arguments is Map) {
+          _stageInputController.add((call.arguments as Map).cast<String, dynamic>());
         }
       });
     } catch (_) {}
@@ -719,6 +723,8 @@ class ParabolaPlatformService {
     externalDisplayStatusOverride = null;
     pushExternalStageStateOverride = null;
     disconnectExternalDisplayOverride = null;
+    stageInputOverride = null;
+    startCastStreamOverride = null;
     openExternalUrlOverride = null;
     dispatchNotificationOverride = null;
     saveDocumentOverride = null;
@@ -1134,11 +1140,6 @@ class ParabolaPlatformService {
   Stream<ExternalDisplayStatus> get externalDisplayStream {
     _ensureChannelHandler();
     return _externalDisplayController.stream;
-  }
-
-  Stream<Map<String, dynamic>> get stageRemoteActionStream {
-    _ensureChannelHandler();
-    return _stageRemoteController.stream;
   }
 
   Stream<Map<String, dynamic>> get externalStageStream {
@@ -1656,6 +1657,29 @@ end if
     return _invokeBool('pushExternalStageState', {
       'stateJson': jsonEncode(state),
     });
+  }
+
+  Stream<Map<String, dynamic>> get stageInputStream {
+    _ensureExternalStageChannelHandler();
+    return _stageInputController.stream;
+  }
+
+  /// Sends a pointer move, click or typed text to the app on the TV.
+  Future<void> sendStageInput(Map<String, Object?> input) async {
+    if (stageInputOverride != null) return stageInputOverride!(input);
+    await _invokeBool('stageInput', input);
+  }
+
+  /// Shows the app at desktop size on a hidden screen and streams it (Android).
+  Future<bool> startCastStream(Map<String, Object?> args) async {
+    if (startCastStreamOverride != null) return startCastStreamOverride!(args);
+    _ensureChannelHandler();
+    return _invokeBool('startCastStream', args);
+  }
+
+  Future<void> stopCastStream() async {
+    if (startCastStreamOverride != null || !_supportsNativeChannel) return;
+    await _invokeBool('stopCastStream');
   }
 
   Future<Map<String, dynamic>?> getInitialExternalStageState() async {

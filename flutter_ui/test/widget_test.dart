@@ -16,7 +16,6 @@ import 'package:flutter_ui/services/cast_session_service.dart';
 import 'package:flutter_ui/services/mdns_cast_discovery.dart';
 import 'package:flutter_ui/services/platform_service.dart';
 import 'package:flutter_ui/services/support_service.dart';
-import 'package:flutter_ui/screens/wide_stage_screen.dart';
 import 'package:flutter_ui/widgets/cast_remote_sheet.dart';
 import 'package:flutter_ui/widgets/support_parabola_sheet.dart';
 import 'package:flutter_ui/widgets/qr_share_sheet.dart';
@@ -2088,7 +2087,7 @@ lon = -85.18383
     });
 
     testWidgets(
-        'External Display Cast turns 360x800 phone into remote, renders WideStageScreen at 1920x1080, and serves LAN HTTP stage',
+        'External display turns a 360x800 phone into a trackpad for the app on the TV, and the LAN page is served',
         (WidgetTester tester) async {
       ParabolaFeatureGates.debugOverrideCastingEnabled = true;
       addTearDown(ParabolaFeatureGates.resetForTest);
@@ -2119,47 +2118,24 @@ lon = -85.18383
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(
-        find.byKey(const Key('parabola_remote_control_view')),
+        find.byKey(const Key('cast_trackpad_view')),
         findsOneWidget,
       );
       expect(find.byKey(const Key('cast_remote_trackpad')), findsOneWidget);
       expect(find.text('Living Room Apple TV'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.byKey(const Key('cast_mode_globe')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 150));
-      expect(CastSessionService.instance.state.viewMode, 'acg_globe');
-
       await tester.tap(find.byKey(const Key('cast_peek_phone_btn')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 150));
       expect(
-        find.byKey(const Key('parabola_remote_control_view')),
+        find.byKey(const Key('cast_trackpad_view')),
         findsNothing,
       );
       expect(find.byKey(const Key('cast_active_banner')), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      // 2) Render WideStageScreen at 1920x1080 across Chart, Globe & Night Sky modes
-      tester.view.physicalSize = const Size(1920, 1080);
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.darkTheme,
-          home: const WideStageScreen(),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
-
-      for (final mode in ['chart', 'acg_globe', 'planetarium_sky']) {
-        CastSessionService.instance.setMode(mode);
-        await tester.pump();
-        expect(find.byKey(const Key('wide_stage_screen')), findsOneWidget);
-        expect(tester.takeException(), isNull);
-      }
-
-      // 3) Verify Pure-Dart LAN HTTP Stage Server GET / and GET /state over real loopback TCP
+      // 2) Verify Pure-Dart LAN HTTP Stage Server GET / and GET /state over real loopback TCP
       await tester.runAsync(() async {
         Future<({int statusCode, String body})> rawHttpGet(Uri uri) async {
           final sock = await Socket.connect(uri.host, uri.port);
@@ -2322,7 +2298,7 @@ lon = -85.18383
     });
 
     testWidgets(
-        'WideStageScreen renders positioned planet glyphs, lon degrees & bodyA/bodyB aspects; CastConnectSheet shows discovered Chromecast',
+        'CastConnectSheet shows discovered Chromecast',
         (WidgetTester tester) async {
       tester.view.physicalSize = const Size(1280, 720);
       tester.view.devicePixelRatio = 1.0;
@@ -2332,63 +2308,6 @@ lon = -85.18383
         ParabolaPlatformService.instance.resetTestOverrides();
         await CastSessionService.instance.resetForTest();
       });
-
-      final snap = CastStageSnapshot(
-        connected: true,
-        transport: 'simulated_tv',
-        deviceName: 'Living Room TV',
-        title: 'Stage Wheel Repair Check',
-        subtitle: 'London, UK',
-        jdUt: 2451545.0,
-        cusps: [
-          0.0, 15.0, 45.0, 75.0, 105.0, 135.0, 165.0,
-          195.0, 225.0, 255.0, 285.0, 315.0, 345.0,
-        ],
-        planets: [
-          {
-            'id': 0,
-            'name': 'Sun',
-            'lon': 280.5,
-            'house': 10,
-            'isRetrograde': false,
-          },
-          {
-            'id': 1,
-            'name': 'Moon',
-            'lon': 160.25,
-            'house': 5,
-            'isRetrograde': false,
-          },
-        ],
-        aspects: [
-          {
-            'bodyA': 'Sun',
-            'bodyB': 'Moon',
-            'aspectName': 'Trine',
-            'orbDeg': 1.2,
-          },
-        ],
-        lots: [
-          {'name': 'Fortune', 'lon': 255.0},
-        ],
-      );
-
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.darkTheme,
-          home: WideStageScreen(snapshotOverride: snap),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      // Planet glyphs on the wheel + longitude in sidebar (NOT 0°00' Aries)
-      expect(find.byKey(const Key('stage_wheel_glyph_0')), findsOneWidget);
-      expect(find.byKey(const Key('stage_wheel_glyph_1')), findsOneWidget);
-      expect(find.textContaining("10°30'"), findsOneWidget);
-      expect(find.textContaining('Sun trine Moon'), findsOneWidget);
-      expect(find.text('1.2°'), findsOneWidget);
-      expect(find.textContaining('Fortune:'), findsOneWidget);
-      expect(tester.takeException(), isNull);
 
       // CastConnectSheet lists discovered Chromecast devices from platform + mDNS
       ParabolaPlatformService.instance.mobileNativeOverrideForTest = true;

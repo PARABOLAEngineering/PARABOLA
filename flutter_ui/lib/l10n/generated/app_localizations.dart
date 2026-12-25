@@ -8104,6 +8104,18 @@ abstract class AppLocalizations {
   /// **'Drag to rotate TV Globe or Sky camera'**
   String get shellTrackpadHint;
 
+  /// No description provided for @shellTvTrackpadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the pointer with one finger, tap to click. Scroll or zoom with two.'**
+  String get shellTvTrackpadHint;
+
+  /// No description provided for @shellTvType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type on the TV'**
+  String get shellTvType;
+
   /// No description provided for @shellZoomOut.
   ///
   /// In en, this message translates to:
@@ -8241,24 +8253,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied {url}'**
   String shellCopiedUrl(String url);
-
-  /// No description provided for @shellRemoteMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Remote Mode'**
-  String get shellRemoteMode;
-
-  /// No description provided for @shellSimulateTv.
-  ///
-  /// In en, this message translates to:
-  /// **'Simulate TV + Remote'**
-  String get shellSimulateTv;
-
-  /// No description provided for @shellPreviewTvStage.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview TV Stage'**
-  String get shellPreviewTvStage;
 
   /// No description provided for @shellDisconnectStage.
   ///

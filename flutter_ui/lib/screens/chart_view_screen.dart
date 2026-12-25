@@ -44,6 +44,7 @@ import 'create_case_screen.dart';
 import 'human_design_screen.dart';
 import '../services/case_tab_session.dart';
 import '../services/cast_session_service.dart';
+import '../services/cast_stage.dart';
 import '../services/feature_route_dispatcher.dart';
 import '../services/notification_bus_service.dart';
 import '../services/platform_service.dart';
@@ -170,6 +171,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   int _pinnedRingSeq = 0;
   bool _applyingSyncedEpoch = false;
   int? _lastSeenEpochSeq;
+  StageChart? _followedChart;
 
   late AnimationController _tickController;
   late Animation<double> _tickAnim;
@@ -249,6 +251,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   @override
   void initState() {
     super.initState();
+    if (isCastStage) CastStageHost.chart.addListener(_followPhoneChart);
     CollabSession.instance.addListener(_onSessionChanged);
     _tickController = AnimationController(
       vsync: this,
@@ -1378,11 +1381,23 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     if (!ParabolaFeatureGates.castingEnabled) return;
     final w = _winding;
     if (w == null || !mounted) return;
+    _syncStageFollow();
     CastSessionService.instance.syncFromWindingController(
       w,
       chartTitle: resolveChartTitle(_caseData, fallback: 'Chart'),
       locationName: (_caseData?['location'] as String?) ?? 'Observatory',
     );
+  }
+
+  /// Tells the copy of this chart on the TV which moment and planet to show.
+  void _syncStageFollow() {
+    final w = _winding;
+    if (w == null || !mounted) return;
+    StageFollow.instance.setChart((
+      jd: _isNatalTransitContext && _showTransitsOverlay ? _timeline?.currentJd ?? w.currentJd : w.currentJd,
+      transits: _showTransitsOverlay,
+      selected: _selectedPlanetIndex,
+    ));
   }
 
   Map<String, dynamic> _natalNavArgs() {
@@ -1507,6 +1522,29 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         if (w?.siderealConfig != null) 'siderealConfig': w!.siderealConfig,
       },
     );
+  }
+
+  /// On the TV: moves this chart to the moment the phone's chart shows.
+  void _followPhoneChart() {
+    final f = CastStageHost.chart.value;
+    final w = _winding;
+    if (!mounted || f == null || f == _followedChart || w == null || w.isLoading) return;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    if (_isNatalTransitContext && _timeline == null) return;
+    _followedChart = f;
+    if (_isNatalTransitContext && f.transits != _showTransitsOverlay) {
+      _setShowTransitsOverlay(f.transits);
+    }
+    final i = f.selected;
+    setState(() => _selectedPlanetIndex = i != null && i < w.planets.length ? i : null);
+    if ((w.currentJd - f.jd).abs() <= 1e-6) return;
+    if (_isNatalTransitContext && !f.transits) return; // The birth moment itself.
+    final tl = _timeline;
+    if (tl != null && f.jd >= tl.spec.jdStartUt && f.jd <= tl.spec.jdEndUt) {
+      tl.seekJd(f.jd);
+    } else {
+      w.jumpToJd(f.jd);
+    }
   }
 
   void _onWorkspaceEpochSignal() {
@@ -2445,6 +2483,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           );
         }
       }
+      if (isCastStage) _followPhoneChart();
       if (w != null && w.isDragging) {
         _dragFrame.value++;
       } else {
@@ -2461,6 +2500,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   @override
   void dispose() {
+    CastStageHost.chart.removeListener(_followPhoneChart);
     CollabSession.instance.removeListener(_onSessionChanged);
     hideBodyTooltip();
     WorkspaceTabManager.instance.epochBus
@@ -3725,6 +3765,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (CastSessionService.instance.isLive) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _syncStageFollow());
+    }
     if (chartMenuHandlers.value != _chartShortcuts) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) chartMenuHandlers.value = _chartShortcuts;

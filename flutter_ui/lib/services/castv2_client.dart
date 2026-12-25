@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 /// Google Cast V2 wire frame matching `extensions.api.cast_channel.CastMessage`.
@@ -207,12 +208,89 @@ class CastFrameStreamDecoder {
 }
 
 /// Pure-Dart direct Chromecast Castv2 TLS (`port 8009`) controller.
+/// What the TV agreed to receive.
+class CastMirrorSession {
+  static const int maxBitrate = 12000000;
+
+  final int udpPort;
+  final int senderSsrc;
+  final int receiverSsrc;
+  final Uint8List aesKey;
+  final Uint8List aesIvMask;
+  final int width;
+  final int height;
+  final int fps;
+  final int bitrate;
+
+  const CastMirrorSession({
+    required this.udpPort,
+    required this.senderSsrc,
+    required this.receiverSsrc,
+    required this.aesKey,
+    required this.aesIvMask,
+    required this.width,
+    required this.height,
+    required this.fps,
+    required this.bitrate,
+  });
+
+  static CastMirrorSession? fromAnswer(
+    Object? answer, {
+    required int senderSsrc,
+    required Uint8List aesKey,
+    required Uint8List aesIvMask,
+  }) {
+    if (answer is! Map) return null;
+    final port = answer['udpPort'];
+    final ssrcs = answer['ssrcs'];
+    final indexes = answer['sendIndexes'];
+    if (port is! int || port < 1 || port > 65535) return null;
+    if (ssrcs is! List || ssrcs.isEmpty || ssrcs.first is! int) return null;
+    if (indexes is! List || !indexes.contains(0)) return null;
+    final constraints = answer['constraints'];
+    final video = constraints is Map ? constraints['video'] : null;
+    final max = video is Map ? video['maxDimensions'] : null;
+    // Older Chromecasts do 1080p at 30 only, so 60 needs the TV to say so.
+    final maxFps = max is Map ? _rate(max['frameRate']) : 30.0;
+    final full = max is! Map || ((max['width'] as num?) ?? 1920) >= 1920;
+    final width = full ? 1920 : 1280;
+    final height = full ? 1080 : 720;
+    final pixels = video is Map ? video['maxPixelsPerSecond'] : null;
+    final fast = maxFps >= 59 && (pixels is! num || pixels >= width * height * 59);
+    final limit = video is Map ? video['maxBitRate'] : null;
+    return CastMirrorSession(
+      udpPort: port,
+      senderSsrc: senderSsrc,
+      receiverSsrc: ssrcs.first as int,
+      aesKey: aesKey,
+      aesIvMask: aesIvMask,
+      width: width,
+      height: height,
+      fps: fast ? 60 : 30,
+      bitrate: limit is num && limit > 0 ? min(limit.toInt(), maxBitrate) : maxBitrate,
+    );
+  }
+
+  /// "60", "60000/1001" or 60.
+  static double _rate(Object? raw) {
+    final parts = '$raw'.split('/').map(double.tryParse).toList();
+    final top = parts.first;
+    if (top == null) return 30;
+    final bottom = parts.length > 1 ? parts[1] : 1.0;
+    return bottom == null || bottom == 0 ? 30 : top / bottom;
+  }
+}
+
 class CastV2Client {
   static const String nsConnection = 'urn:x-cast:com.google.cast.tp.connection';
   static const String nsHeartbeat = 'urn:x-cast:com.google.cast.tp.heartbeat';
   static const String nsReceiver = 'urn:x-cast:com.google.cast.receiver';
   static const String nsMedia = 'urn:x-cast:com.google.cast.media';
+  static const String nsMirroring = 'urn:x-cast:com.google.cast.webrtc';
   static const String defaultMediaReceiverAppId = 'CC1AD845';
+
+  /// The receiver every Chromecast has for Chrome's tab mirroring.
+  static const String mirroringAppId = '0F5096E8';
 
   final void Function(Uint8List bytes) _sendRaw;
   final Future<void> Function()? _onClose;
@@ -225,6 +303,7 @@ class CastV2Client {
   int _nextRequestId = 1;
   String? _mediaTransportId;
   String? _appSessionId;
+  String? _wantedAppId;
   bool _closed = false;
 
   CastV2Client._({
@@ -346,6 +425,8 @@ class CastV2Client {
     if (apps is! List) return;
     for (final rawApp in apps) {
       if (rawApp is! Map) continue;
+      final appId = rawApp['appId']?.toString();
+      if (appId != null && appId != _wantedAppId) continue;
       final tId = rawApp['transportId']?.toString();
       if (tId != null && tId.isNotEmpty) {
         _mediaTransportId = tId;
@@ -359,7 +440,15 @@ class CastV2Client {
   /// and connects a virtual channel to the launched application's `transportId`.
   Future<String> launchDefaultMediaReceiver({
     Duration timeout = const Duration(seconds: 8),
-  }) async {
+  }) =>
+      _launchApp(defaultMediaReceiverAppId, timeout);
+
+  Future<String> _launchApp(String appId, Duration timeout) async {
+    if (appId != _wantedAppId) {
+      _wantedAppId = appId;
+      _mediaTransportId = null;
+      _appSessionId = null;
+    }
     sendJson(
       destinationId: 'receiver-0',
       namespace: nsConnection,
@@ -409,7 +498,7 @@ class CastV2Client {
       payload: {
         'type': 'LAUNCH',
         'requestId': reqId,
-        'appId': defaultMediaReceiverAppId,
+        'appId': appId,
       },
     );
 
@@ -424,6 +513,61 @@ class CastV2Client {
     } finally {
       await sub.cancel();
     }
+  }
+
+  /// Opens the TV's mirroring receiver and agrees on one H.264 video stream.
+  /// Returns null if the TV declines.
+  Future<CastMirrorSession?> startMirroring({
+    Duration timeout = const Duration(seconds: 8),
+  }) async {
+    final tId = await _launchApp(mirroringAppId, timeout);
+    final rng = Random.secure();
+    Uint8List bytes16() => Uint8List.fromList(List.generate(16, (_) => rng.nextInt(256)));
+    String hex(Uint8List b) => [for (final x in b) x.toRadixString(16).padLeft(2, '0')].join();
+    final key = bytes16();
+    final ivMask = bytes16();
+    final ssrc = 1 + rng.nextInt(1 << 30);
+    final seq = _nextRequestId++;
+    final reply = messages
+        .where((m) => m.namespace == nsMirroring)
+        .map((m) => m.jsonPayload)
+        .firstWhere((j) => j?['type'] == 'ANSWER' && (j?['seqNum'] ?? seq) == seq)
+        .timeout(timeout);
+    sendJson(
+      destinationId: tId,
+      namespace: nsMirroring,
+      payload: {
+        'type': 'OFFER',
+        'seqNum': seq,
+        'offer': {
+          'castMode': 'mirroring',
+          'receiverGetStatus': true,
+          'supportedStreams': [
+            {
+              'index': 0,
+              'type': 'video_source',
+              'codecName': 'h264',
+              'rtpProfile': 'cast',
+              'rtpPayloadType': 96,
+              'ssrc': ssrc,
+              'maxFrameRate': '60000/1000',
+              'timeBase': '1/90000',
+              'maxBitRate': CastMirrorSession.maxBitrate,
+              'resolutions': [
+                {'width': 1920, 'height': 1080},
+              ],
+              // Milliseconds from phone to picture: enough to resend a lost packet.
+              'targetDelay': 100,
+              'aesKey': hex(key),
+              'aesIvMask': hex(ivMask),
+            },
+          ],
+        },
+      },
+    );
+    final answer = await reply;
+    if (answer?['result'] != 'ok') return null;
+    return CastMirrorSession.fromAnswer(answer?['answer'], senderSsrc: ssrc, aesKey: key, aesIvMask: ivMask);
   }
 
   /// Loads PARABOLA's LAN `/stage_frame.png` image URL onto the active Chromecast session.

@@ -4533,6 +4533,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shellTrackpadHint => 'ドラッグしてTVグローブまたはスカイカメラを回転';
 
   @override
+  String get shellTvTrackpadHint => '1本指でポインタを動かし、タップでクリック。2本指でスクロールやズーム。';
+
+  @override
+  String get shellTvType => 'テレビに入力';
+
+  @override
   String get shellZoomOut => 'ズームアウト';
 
   @override
@@ -4612,15 +4618,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return '$urlをコピーしました';
   }
-
-  @override
-  String get shellRemoteMode => 'リモートモード';
-
-  @override
-  String get shellSimulateTv => 'TV＋リモートをシミュレート';
-
-  @override
-  String get shellPreviewTvStage => 'TVステージをプレビュー';
 
   @override
   String get shellDisconnectStage => 'アクティブステージを切断';

@@ -4,6 +4,7 @@ import android.app.Presentation
 import android.content.Context
 import android.os.Bundle
 import android.view.Display
+import android.view.WindowManager
 import android.widget.FrameLayout
 import io.flutter.FlutterInjector
 import io.flutter.embedding.android.FlutterTextureView
@@ -13,15 +14,13 @@ import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * Dedicated Android Presentation surface shown on external Chromecast / Miracast / HDMI displays.
- * Launches a secondary Flutter engine running `externalDisplayMain` so the TV displays the
- * widescreen desktop stage while the handheld phone becomes a low-glare remote control.
+ * A second copy of the app at desktop size, on an HDMI / Miracast screen or on the hidden
+ * screen that [ParabolaCastDisplay] streams to a Chromecast. The phone is its trackpad.
  */
 class ParabolaTvPresentation(
     outerContext: Context,
     display: Display,
-    private var latestStateJson: String,
-    private val onRemoteActionFromStage: (Map<String, Any?>) -> Unit
+    private var latestStateJson: String
 ) : Presentation(outerContext, display) {
 
     companion object {
@@ -34,6 +33,8 @@ class ParabolaTvPresentation(
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Typing comes from the phone; without this the phone's own keyboard would pop up.
+        window?.addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
 
         val appCtx = context.applicationContext
         val loader = FlutterInjector.instance().flutterLoader()
@@ -47,13 +48,6 @@ class ParabolaTvPresentation(
         ch.setMethodCallHandler { call, result ->
             when (call.method) {
                 "getInitialStageState" -> result.success(latestStateJson)
-                "onRemoteAction" -> {
-                    val args = (call.arguments as? Map<*, *>)?.entries
-                        ?.associate { (k, v) -> k.toString() to v }
-                        ?: emptyMap()
-                    onRemoteActionFromStage(args)
-                    result.success(true)
-                }
                 else -> result.notImplemented()
             }
         }
@@ -85,6 +79,11 @@ class ParabolaTvPresentation(
     fun pushStageState(stateJson: String) {
         latestStateJson = stateJson
         stageChannel?.invokeMethod("onStageStateUpdated", stateJson)
+    }
+
+    /** Pointer moves, clicks and typing from the phone. */
+    fun stageInput(input: Any?) {
+        stageChannel?.invokeMethod("onStageInput", input)
     }
 
     override fun onStop() {

@@ -4532,6 +4532,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shellTrackpadHint => '드래그하여 TV 글로브 또는 하늘 카메라 회전';
 
   @override
+  String get shellTvTrackpadHint =>
+      '한 손가락으로 포인터를 움직이고 탭하여 클릭하세요. 두 손가락으로 스크롤하거나 확대하세요.';
+
+  @override
+  String get shellTvType => 'TV에 입력';
+
+  @override
   String get shellZoomOut => '축소';
 
   @override
@@ -4609,15 +4616,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return '$url 복사됨';
   }
-
-  @override
-  String get shellRemoteMode => '리모컨 모드';
-
-  @override
-  String get shellSimulateTv => 'TV + 리모컨 시뮬레이트';
-
-  @override
-  String get shellPreviewTvStage => 'TV 스테이지 미리보기';
 
   @override
   String get shellDisconnectStage => '활성 스테이지 연결 해제';

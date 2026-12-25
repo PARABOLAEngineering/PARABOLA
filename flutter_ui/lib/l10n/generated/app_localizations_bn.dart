@@ -4614,6 +4614,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get shellTrackpadHint => 'টিভি গ্লোব বা স্কাই ক্যামেরা ঘোরাতে টানুন';
 
   @override
+  String get shellTvTrackpadHint =>
+      'এক আঙুলে পয়েন্টার সরান, ক্লিক করতে ট্যাপ করুন। দুই আঙুলে স্ক্রল বা জুম করুন।';
+
+  @override
+  String get shellTvType => 'টিভিতে লিখুন';
+
+  @override
   String get shellZoomOut => 'জুম আউট';
 
   @override
@@ -4699,15 +4706,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return 'কপি করা হয়েছে $url';
   }
-
-  @override
-  String get shellRemoteMode => 'রিমোট মোড';
-
-  @override
-  String get shellSimulateTv => 'টিভি + রিমোট সিমুলেট করুন';
-
-  @override
-  String get shellPreviewTvStage => 'টিভি স্টেজ প্রিভিউ';
 
   @override
   String get shellDisconnectStage => 'সক্রিয় স্টেজ সংযোগ বিচ্ছেদ করুন';

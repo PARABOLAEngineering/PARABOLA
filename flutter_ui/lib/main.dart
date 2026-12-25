@@ -14,6 +14,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/parabola_l10n.dart';
 import 'accessibility/display_scale.dart';
 import 'chart/glyph_assets.dart';
+import 'feature_gates.dart';
 import 'ffi_bridge.dart';
 import 'media/media_worker.dart';
 import 'screens/media_studio_screen.dart';
@@ -33,7 +34,6 @@ import 'services/lan_sync_service.dart';
 import 'services/platform_service.dart';
 import 'screens/time_scrubber_screen.dart';
 import 'screens/planetarium_screen.dart';
-import 'screens/wide_stage_screen.dart';
 import 'screens/year_ephemeris_screen.dart';
 import 'screens/circles_screen.dart';
 import 'theme.dart';
@@ -65,6 +65,7 @@ import 'screens/chart_wheel_widget_screen.dart';
 import 'desktop_widget/desktop_chart_widget_app.dart';
 import 'desktop_widget/desktop_widget_host.dart';
 import 'screens/advanced_analysis_hub_screen.dart';
+import 'services/cast_stage.dart';
 import 'services/notification_bus_service.dart';
 import 'widgets/cast_remote_sheet.dart';
 import 'widgets/vault_lock_gate.dart';
@@ -358,7 +359,10 @@ void main([List<String> args = const []]) {
 @pragma('vm:entry-point')
 void externalDisplayMain() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ParabolaExternalStageApp());
+  isCastStage = true;
+  LiquidGlassSurface.warmUp();
+  unawaited(GlyphAssetCache.instance.preloadBundled());
+  runApp(const ParabolaApp());
 }
 
 class ParabolaApp extends StatefulWidget {
@@ -381,6 +385,7 @@ class ParabolaApp extends StatefulWidget {
 class _ParabolaAppState extends State<ParabolaApp>
     with WidgetsBindingObserver {
   final Map<String, GlobalKey<NavigatorState>> _navKeys = {};
+  final Map<String, StageRouteObserver> _routeObservers = {};
   String _activeAppKey = '';
   StreamSubscription<Map<String, dynamic>>? _remoteOpenSub;
   SemanticsHandle? _semanticsHandle;
@@ -396,6 +401,9 @@ class _ParabolaAppState extends State<ParabolaApp>
         : VaultSecurityController.instance.refreshStatus();
     if (!secStatus.vaultEncrypted || secStatus.unlocked) {
       AppThemeController.instance.ensureInitializedFromRust();
+    }
+    // The copy on the TV only shows things; the phone's own copy runs these.
+    if (!isCastStage && !VaultSecurityController.instance.isLocked) {
       NotificationBusService.instance.start();
       LanSyncService.instance.maybeAutoStartOnDesktop();
       LanSyncService.instance.configureAutoReconnect(
@@ -453,6 +461,7 @@ class _ParabolaAppState extends State<ParabolaApp>
   void _handleVaultUnlocked(VaultSecurityStatus unlockedStatus) {
     AppThemeController.instance.syncFromRust();
     VaultSecurityController.instance.setStatus(unlockedStatus);
+    if (isCastStage) return;
     NotificationBusService.instance.start();
     NotificationBusService.instance.evaluateNow();
     LanSyncService.instance.maybeAutoStartOnDesktop();
@@ -470,6 +479,7 @@ class _ParabolaAppState extends State<ParabolaApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (isCastStage) return;
     final sec = VaultSecurityController.instance.status;
     // Coming back from system settings (or after a long background stint):
     // re-check, so newly allowed notifications and alerts that came due while
@@ -519,7 +529,7 @@ class _ParabolaAppState extends State<ParabolaApp>
         final vaultLocked = VaultSecurityController.instance.isLocked;
         final a11y = AppThemeController.instance.accessibility;
         final winSpec = ParabolaPlatformService.instance.startupWindowSpec;
-        final multiTab = AppThemeController.instance.multiTabEnabled;
+        final multiTab = !isCastStage && AppThemeController.instance.multiTabEnabled;
         final customWindowTitle = winSpec?.title?.trim();
         final appTitle =
             (customWindowTitle != null && customWindowTitle.isNotEmpty)
@@ -540,6 +550,12 @@ class _ParabolaAppState extends State<ParabolaApp>
         return MaterialApp(
           navigatorKey: navKey,
           key: ValueKey(appKeyStr),
+          navigatorObservers: [
+            _routeObservers.putIfAbsent(
+              appKeyStr,
+              () => StageRouteObserver(isCastStage ? null : StageFollow.instance.routesChanged),
+            ),
+          ],
           title: appTitle,
           theme: AppTheme.themeData,
           scrollBehavior: const ParabolaScrollBehavior(),
@@ -578,6 +594,7 @@ class _ParabolaAppState extends State<ParabolaApp>
                 child: wrapped,
               );
             }
+            if (isCastStage) wrapped = CastStageHost(navigatorKey: navKey, child: wrapped);
             return DisplayScale(scale: a11y.displayScale, child: wrapped);
           },
           home: vaultLocked

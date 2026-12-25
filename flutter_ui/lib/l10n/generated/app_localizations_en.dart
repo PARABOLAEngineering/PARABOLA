@@ -4595,6 +4595,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shellTrackpadHint => 'Drag to rotate TV Globe or Sky camera';
 
   @override
+  String get shellTvTrackpadHint =>
+      'Move the pointer with one finger, tap to click. Scroll or zoom with two.';
+
+  @override
+  String get shellTvType => 'Type on the TV';
+
+  @override
   String get shellZoomOut => 'Zoom Out';
 
   @override
@@ -4675,15 +4682,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return 'Copied $url';
   }
-
-  @override
-  String get shellRemoteMode => 'Remote Mode';
-
-  @override
-  String get shellSimulateTv => 'Simulate TV + Remote';
-
-  @override
-  String get shellPreviewTvStage => 'Preview TV Stage';
 
   @override
   String get shellDisconnectStage => 'Disconnect Active Stage';
