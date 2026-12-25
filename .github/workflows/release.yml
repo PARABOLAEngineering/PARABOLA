@@ -1,8 +1,15 @@
 name: GitHub Release
 
+# A pushed v* tag, or a manual run given a tag, builds every platform and makes a
+# draft release from whatever built. Publishing the draft on GitHub then runs the
+# Snap Store and Flathub jobs. A manual run without a tag only builds.
 on:
   workflow_dispatch:
     inputs:
+      tag:
+        description: "Make a draft release with this tag, e.g. v1.0.0-beta.1 (empty: only build)"
+        required: false
+        default: ""
       ephe_profile:
         description: "DE441 ephemeris profile (full | historical | modern | satellites)"
         required: true
@@ -10,6 +17,8 @@ on:
   push:
     tags:
       - "v*"
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -32,6 +41,7 @@ env:
 jobs:
   verify-parity-and-tests:
     name: legacy ephemeris Parity & Release Gate
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -183,6 +193,7 @@ jobs:
         with:
           name: linux-release-assets-${{ matrix.arch }}
           path: dist/release/
+          if-no-files-found: error
 
   build-android-fdroid:
     name: Android Pure-FOSS F-Droid APKs
@@ -236,6 +247,7 @@ jobs:
         with:
           name: android-fdroid-assets
           path: dist/fdroid/
+          if-no-files-found: error
 
       - name: Build signed Android release APKs (when Android keystore secrets are configured)
         if: >-
@@ -263,7 +275,7 @@ jobs:
           APKSIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -n 1)"
           for abi in arm64-v8a armeabi-v7a x86_64; do
             src="$(ls dist/fdroid/science.deptoftheunseen.parabola-fdroid-${abi}-*-release.apk)"
-            dst="dist/android-signed/$(basename "$src" -release.apk | sed 's/^org\.deptoftheunseen\.PARABOLA-fdroid-/PARABOLA-android-/')-signed.apk"
+            dst="dist/android-signed/$(basename "$src" -release.apk | sed 's/^science\.deptoftheunseen\.parabola-fdroid-/PARABOLA-android-/')-signed.apk"
             cp -f "$src" "$dst"
             "$APKSIGNER" verify --print-certs "$dst"
           done
@@ -368,6 +380,7 @@ jobs:
         with:
           name: android-play-assets
           path: dist/play/
+          if-no-files-found: error
 
   build-windows-x64:
     name: Windows ${{ matrix.arch }} Portable (Untested)
@@ -482,6 +495,7 @@ jobs:
           fi
           ./scripts/build_macos_release.sh --zip $NOTARIZE_FLAG
           for z in dist/PARABOLA-macos-*.zip; do
+            [ -f "$z" ] || { echo "ERROR: the build made no macOS zip" >&2; exit 1; }
             if unzip -Z1 "$z" | grep -i 'PARABOLA_VAULT' >/dev/null; then
               echo "ERROR: PARABOLA_VAULT leaked into $z" >&2
               exit 1
@@ -493,6 +507,7 @@ jobs:
         with:
           name: macos-release-assets
           path: dist/PARABOLA-macos-*.zip
+          if-no-files-found: error
 
   build-ios:
     name: iOS IPA (Untested on Hardware)
@@ -609,8 +624,14 @@ jobs:
             dist/PARABOLA-ios-*.ipa.sha256
 
   publish-github-release:
-    name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
+    name: Draft GitHub Release
+    # One failed platform must not hold back the others; the parity gate still must pass.
+    if: >-
+      ${{ !cancelled() && needs.verify-parity-and-tests.result == 'success' &&
+      (startsWith(github.ref, 'refs/tags/v') || startsWith(inputs.tag, 'v')) }}
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
     needs:
       - verify-parity-and-tests
       - build-linux-x64
@@ -637,12 +658,53 @@ jobs:
           find release_staging -type f \( -name '*.tar.xz' -o -name '*.apk' -o -name '*.zip' -o -name '*.ipa' -o -name '*.flatpak' -o -name '*.snap' -o -name '*.msix' -o -name '*.aab' \) -exec mv {} upload/ \;
           (cd upload && sha256sum * > SHA256SUMS.txt)
 
+      - name: List what is missing
+        id: missing
+        run: |
+          missing=""
+          while IFS='|' read -r name pattern; do
+            compgen -G "upload/$pattern" >/dev/null && { echo "- ✅ $name" >> "$GITHUB_STEP_SUMMARY"; continue; }
+            echo "- ❌ $name" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::This release has no $name"
+            missing="$missing${missing:+, }$name"
+          done <<'LIST'
+          Linux x64|PARABOLA-linux-x64.tar.xz
+          Linux arm64|PARABOLA-linux-arm64.tar.xz
+          Flatpak|*.flatpak
+          Snap|*.snap
+          Android signed (installable) APK|PARABOLA-android-*-signed.apk
+          Android unsigned APK|science.deptoftheunseen.parabola-fdroid-*.apk
+          Android Play bundle|*.aab
+          Windows x64|PARABOLA-Windows-x64-Portable.zip
+          Windows ARM64|PARABOLA-Windows-arm64-Portable.zip
+          macOS|PARABOLA-macos-*.zip
+          iOS|PARABOLA-ios-*.ipa
+          LIST
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+
+      - name: Create the tag, and never touch a published release
+        run: |
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then
+            echo "ERROR: $TAG is already published; use a new tag" >&2; exit 1
+          fi
+          # A tag made with this token starts no second run; one made by publishing the draft would.
+          if at="$(gh api "repos/$GITHUB_REPOSITORY/commits/refs%2Ftags%2F$TAG" --jq .sha 2>/dev/null)"; then
+            [ "$at" = "$GITHUB_SHA" ] || { echo "ERROR: $TAG already names another commit" >&2; exit 1; }
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" --silent
+          fi
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: upload/*
+          tag_name: ${{ env.TAG }}
+          draft: true
+          prerelease: ${{ contains(env.TAG, '-') }}
           generate_release_notes: true
           body: |
+            ${{ steps.missing.outputs.missing && format('**Not in this release:** {0}', steps.missing.outputs.missing) || '' }}
+
             ### PARABOLA Release Highlights
             - **Clean Empty Vault on First Run**: Every packaged build starts with a clean user-owned Vault (`$XDG_DATA_HOME/PARABOLA_VAULT` on Linux, `~/Library/Application Support/PARABOLA_VAULT` on macOS, `%LOCALAPPDATA%\PARABOLA_VAULT` on Windows, app documents on mobile).
             - **Laminar One DE441 Parity Verified**: Built only after `scripts/run_legacy_parity_suite.sh` passes all LaminarOne core/sidereal parity tests, DE441 reference vectors, and multi-threaded cache checks.
@@ -665,8 +727,7 @@ jobs:
     # so the store-credential gate lives on the steps that need it below. Keeping
     # `env.*` here made the whole workflow file invalid, which silently stopped
     # every release job (including Flatpak and Snap packaging) from starting.
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [publish-github-release]
+    if: github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease
     runs-on: ubuntu-latest
     steps:
       - name: Report whether Snap Store credentials are configured
@@ -685,9 +746,9 @@ jobs:
 
       - name: Download release artifacts
         if: env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          path: release_staging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --pattern '*.snap' --dir release_staging/snaps
 
       - name: Install snapcraft
         if: env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
@@ -714,8 +775,7 @@ jobs:
 
   publish-flathub:
     name: Publish Flatpak to Flathub
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [publish-github-release]
+    if: github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -724,10 +784,9 @@ jobs:
           fetch-depth: 0 # the build number is the commit count
 
       - name: Download the Linux x64 release artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: linux-release-assets-x64
-          path: release_staging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --pattern 'PARABOLA-linux-x64.tar.xz' --dir release_staging
 
       - name: Install Flatpak tooling
         run: |

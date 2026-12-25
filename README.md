@@ -257,7 +257,7 @@ cargo run --release -p apheliond
 ```
 
 ### Prebuilt GitHub Releases & Platform Status
-Tagging `v*` triggers [`.github/workflows/release.yml`](.github/workflows/release.yml) to run clean-room verification and build empty-Vault release artifacts for every platform:
+Tagging `v*` triggers [`.github/workflows/release.yml`](.github/workflows/release.yml) to run clean-room verification, build empty-Vault release artifacts for every platform, and put them in a **draft** release. A platform that fails is left out and named in the notes. Publish the draft on GitHub when it looks right; that also starts the Snap Store and Flathub jobs:
 
 | Platform | Artifact(s) | Status |
 | :--- | :--- | :--- |
@@ -265,7 +265,7 @@ Tagging `v*` triggers [`.github/workflows/release.yml`](.github/workflows/releas
 | **Android (Pure-FOSS, Google-free)** | `science.deptoftheunseen.parabola-fdroid-*.apk` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | **Tested** |
 | **Android Play + ChromeOS** | `PARABOLA-play-<version>-release.aab` (`arm64-v8a` phones, `x86_64` Chromebooks) | **CI-built — upload to Play Console** |
 | **Windows x64** | `PARABOLA-Windows-x64-Portable.zip`, `PARABOLA-Windows-x64-Store.msix` | **CI-built — currently untested on physical hardware** |
-| **macOS** | `PARABOLA-macos-arm64.zip` (notarized when Apple secrets exist) | **CI-built — currently untested on physical hardware** |
+| **macOS** | `PARABOLA-macos-universal.zip` (notarized when Apple secrets exist) | **CI-built — currently untested on physical hardware** |
 | **iOS (Unsigned IPA)** | `PARABOLA-ios-arm64-unsigned.ipa` (AltStore / TrollStore) | **CI-built — currently untested on physical hardware** |
 
 ### 2. Linux Desktop
