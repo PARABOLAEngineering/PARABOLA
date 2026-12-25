@@ -33,7 +33,7 @@ NAMES = {"en": "English", "es": "Español", "fr": "Français", "pt_BR": "Portugu
 LABELS = {"astronomy": "kbSectionAstronomy", "astrology": "kbSectionAstrologyContext", "notes": "toolKbPracticalNotesHeading", "facts": "kbFactsGeneralHeading",
           "factoids": "kbSectionFactoids", "depth": "kbSectionInDepth", "terms": "kbSectionClarifyingTerms", "disagree": "kbSectionDisagreements", "sources": "toolKbSourcesHeading", "related": "toolKbRelatedHeading"}
 MAX_FILES, MAX_BYTES = 19_000, 25 * 1024 * 1024
-CSS = ".kb-facts div{margin:.3rem 0}.kb-facts dt{display:inline;font-weight:600}.kb-facts dd{display:inline;margin:0 0 0 .4rem}.kb-langs{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1.5rem}"
+CSS = ".kb-facts{margin:0;display:grid;gap:0;max-width:68ch;border:1px solid var(--rule);border-radius:4px;background:rgb(21 25 35 / .35);overflow:hidden}.kb-facts>div{display:grid;grid-template-columns:minmax(8rem,14rem) minmax(0,1fr);gap:var(--space-4);padding:.8rem 1rem;margin:0;border-bottom:1px solid var(--rule)}.kb-facts>div:last-child{border-bottom:0}.kb-facts dt{font:500 .8125rem/1.45 var(--mono);color:var(--silver);margin:0}.kb-facts dd{margin:0;font-size:.98rem;line-height:1.6;color:var(--archive)}.kb-langs{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1.5rem}@media(max-width:40rem){.kb-facts>div{grid-template-columns:1fr;gap:.2rem}}"
 HUB_DIR = {"years_of_life": "years", "sabian_symbols": "sabian"}  # categories whose articles live in another folder
 CAT_EN = {  # category: (page heading, introduction, title pattern for its English articles: {s} short name, {f} full title, {n} house number)
     "bodies": ("Planets and Luminaries", "The Sun, Moon and planets: what each one signifies in Western, Hellenistic and Vedic astrology, with the astronomy behind it.", "{s} in Astrology: Meaning and Astronomy"),
@@ -202,11 +202,11 @@ def render(a, lang, L, titles, date, parts, cat="", prev=None, nxt=None, summary
         out.append(f'<h2>{esc(L["disagree"])}</h2><ul class="kb-disagree">' + "".join(
             f'<li><strong>{esc(d["question"])}</strong> {esc(d["books"].rstrip("."))}' + (f' ({esc("; ".join(d["sources"]))})' if d.get("sources") else "")
             + f'. {esc(d["practitioners"])}</li>' for d in exp["disagreements"]) + "</ul>")
-    if (srcs := sources_of(a)): out.append(f'<h2>{esc(L["sources"])}</h2><ul>' + "".join(f"<li>{esc(s)}{buy(s)}</li>" for s in srcs) + "</ul>")
+    if (srcs := sources_of(a)): out.append(f'<h2>{esc(L["sources"])}</h2><ol class="kb-sources">' + "".join(f"<li>{esc(s)}{buy(s)}</li>" for s in srcs) + "</ol>")
     seen = [t for t in dict.fromkeys(f["tradition"] for f in facts) if t in TRADITION_HUBS and TRADITION_HUBS[t] != a["slug"]]
     if seen: out.append('<p class="kb-traditions">Traditions in this entry: ' + " · ".join(f'<a href="{url(page_path(lang, TRADITION_HUBS[t]))}">{esc(t.title())}</a>' for t in seen) + "</p>")
     related = [s for s in a.get("relatedSlugs") or [] if s in titles]
-    if related: out.append(f'<h2>{esc(L["related"])}</h2><ul>' + "".join(f'<li><a href="{url(page_path(lang, s))}">{esc(titles[s])}</a></li>' for s in related) + "</ul>")
+    if related: out.append(f'<h2>{esc(L["related"])}</h2><ul class="kb-related">' + "".join(f'<li><a href="{url(page_path(lang, s))}">{esc(titles[s])}</a></li>' for s in related) + "</ul>")
     pager = (f'<a rel="prev" href="{url(page_path(lang, prev[0]))}">← {esc(prev[1])}</a>' if prev else "<span></span>") + f'<a href="{hub}">{esc(cat)}</a>' \
         + (f'<a rel="next" href="{url(page_path(lang, nxt[0]))}">{esc(nxt[1])} →</a>' if nxt else "<span></span>")
     out.append(f'<nav class="kb-pager" aria-label="{esc(cat)}">{pager}</nav>')
@@ -320,9 +320,7 @@ the planets, signs, houses, aspects, fixed stars, lunar mansions, nakshatras, de
 <h2>Sources</h2><p>Each article lists its sources. They are classical texts in translation, modern astrology books, and recorded lectures and
 interviews with practising astrologers. Astronomical figures come from NASA and JPL data. Where traditions or authors disagree, the article says so
 and names who holds which view, rather than choosing one.</p>
-<h2>How articles are made</h2><p>Notes are taken from the sources, paraphrased rather than quoted, and drafted into articles with the help of AI
-models, then checked against the notes. Mistakes are still possible. Ideas from social media posts are credited to contemporary practitioners
-of the tradition, not to named people.</p>
+<h2>How articles are made</h2><p>Notes are taken from the sources, paraphrased rather than quoted, and assembled through painstaking cross-referencing, an obsession with podcasts, and a measure of crowdsourcing. Each article is then checked against the notes. Mistakes are still possible. Ideas from social media posts are credited to contemporary practitioners of the tradition, not to named people.</p>
 <h2>What it is not</h2><p>Astrology is a cultural and symbolic practice, not a science, and nothing here is a prediction or a recommendation.
 The financial astrology pages teach other people's techniques and are never financial or investment advice. The medical astrology pages are
 history for personal study and never replace modern medicine.</p>
