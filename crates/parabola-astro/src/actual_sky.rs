@@ -64,6 +64,15 @@ pub struct SkyFigure {
     pub segments: Vec<[f64; 4]>,
 }
 
+/// Where the ecliptic enters a constellation; it leaves it where the next one starts.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EclipticSpan {
+    pub abbr: String,
+    pub name: String,
+    pub start_lon: f64,
+}
+
 /// Everything the sky band draws, in degrees on the mean ecliptic of date.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -76,6 +85,43 @@ pub struct ActualSkyFrame {
     pub boundaries: Vec<SkyBoundary>,
     pub labels: Vec<SkyLabel>,
     pub figures: Vec<SkyFigure>,
+    /// The ring of a wheel of the actual sky: thirteen constellations of unequal width.
+    #[serde(default)]
+    pub ecliptic: Vec<EclipticSpan>,
+}
+
+/// The constellations along the ecliptic, in order of longitude of date. Kept for one Julian
+/// year: precession moves them 0.014° in that time.
+fn ecliptic_spans(jd_tt: f64) -> Vec<EclipticSpan> {
+    static LAST: Mutex<Option<(i64, Vec<EclipticSpan>)>> = Mutex::new(None);
+    let year = (jd_tt / 365.25).floor() as i64;
+    let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some((y, spans)) = last.as_ref()
+        && *y == year
+    {
+        return spans.clone();
+    }
+    let to_icrs = mat3_transpose(&gcrs_to_mean_ecliptic_matrix((year as f64 + 0.5) * 365.25, PREC, BIAS));
+    let at = |lon: f64| {
+        let (ra, dec) = sph(mat3_apply(icrs_to_b1875(), mat3_apply(&to_icrs, unit(lon, 0.0))));
+        constellation_at_b1875(ra, dec)
+    };
+    const STEP: f64 = 0.25; // the narrowest, Scorpius, is over 6° wide
+    let mut spans = Vec::new();
+    for i in 0..(360.0 / STEP) as usize {
+        let (mut lo, mut hi) = (i as f64 * STEP, (i + 1) as f64 * STEP);
+        let (from, to) = (at(lo), at(hi));
+        if from == to {
+            continue;
+        }
+        while hi - lo > 1e-6 {
+            let mid = 0.5 * (lo + hi);
+            if at(mid) == from { lo = mid } else { hi = mid }
+        }
+        spans.push(EclipticSpan { abbr: to.into(), name: constellation_name(to).into(), start_lon: hi.rem_euclid(360.0) });
+    }
+    *last = Some((year, spans.clone()));
+    spans
 }
 
 /// The part of the frame that only precession and proper motion change.
@@ -171,6 +217,7 @@ pub fn compute_actual_sky_frame(
         boundaries: b.boundaries.clone(),
         labels: b.labels.clone(),
         figures: b.figures.clone(),
+        ecliptic: ecliptic_spans(jd_tt),
     })
 }
 
@@ -277,6 +324,27 @@ fn compute_backdrop(jd_tt: f64, band: f64) -> SkyBackdrop {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_ecliptic_crosses_thirteen_constellations_at_the_iau_borders() {
+        let f = compute_actual_sky_frame(2_451_545.0, None, None, false, Some(&[]), Some(5.0), true).unwrap();
+        assert!(f.bodies.is_empty() && f.stars.is_empty());
+        let order: Vec<&str> = f.ecliptic.iter().map(|s| s.abbr.as_str()).collect();
+        assert_eq!(order, ["Ari", "Tau", "Gem", "Cnc", "Leo", "Vir", "Lib", "Sco", "Oph", "Sgr", "Cap", "Aqr", "Psc"]);
+        // Published J2000 longitudes where the ecliptic crosses the borders.
+        for (abbr, lon) in [("Ari", 28.687), ("Tau", 53.417), ("Gem", 90.140), ("Cnc", 117.988), ("Leo", 138.038), ("Vir", 173.851), ("Lib", 217.810),
+            ("Sco", 241.047), ("Oph", 247.638), ("Sgr", 266.238), ("Cap", 299.656), ("Aqr", 327.488), ("Psc", 351.650)] {
+            let s = f.ecliptic.iter().find(|s| s.abbr == abbr).unwrap();
+            assert!((s.start_lon - lon).abs() < 0.05, "{abbr} starts at {} not {lon}", s.start_lon);
+        }
+        // The Sun has no latitude, so its own placement must agree with the ring all year.
+        for day in 0..73 {
+            let f = compute_actual_sky_frame(2_460_000.5 + day as f64 * 5.0, None, None, false, Some(&[0]), Some(5.0), true).unwrap();
+            let sun = &f.bodies[0];
+            let on = f.ecliptic.iter().rev().find(|s| s.start_lon <= sun.lon).unwrap_or(f.ecliptic.last().unwrap());
+            assert!(on.abbr == sun.constellation.abbr || sun.boundary_dist_deg < 0.03, "{} vs {}", on.abbr, sun.constellation.abbr);
+        }
+    }
 
     #[test]
     fn early_december_sun_is_in_ophiuchus_and_the_band_has_everything() {

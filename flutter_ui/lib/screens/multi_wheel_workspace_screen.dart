@@ -11,6 +11,7 @@ import '../print/print_document.dart';
 import '../print/print_jobs.dart';
 import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
+import '../planetarium/actual_sky_frame.dart' show constellationRing;
 import '../services/user_location_service.dart';
 import '../theme.dart';
 import 'chart_wheel_painter.dart';
@@ -35,6 +36,7 @@ Map<String, dynamic>? _analysisIsolate(Map<String, dynamic> req) =>
       lon: (req['lon'] as num).toDouble(),
       hsys: req['hsys'] as String,
       siderealAyanamsa: req['aya'] as int?,
+      chartOptions: req['sky'] == true ? const {'zodiacMode': 'actual_sky'} : null,
     );
 
 class _Source {
@@ -46,6 +48,9 @@ class _Source {
   final String hsys;
   final int? aya;
   final bool hasLocation;
+
+  /// Placed in the real constellations instead of a zodiac of signs.
+  final bool sky;
   final Map<String, dynamic> viewArgs;
 
   const _Source({
@@ -57,6 +62,7 @@ class _Source {
     required this.hsys,
     this.aya,
     this.hasLocation = true,
+    this.sky = false,
     this.viewArgs = const {},
   });
 }
@@ -107,7 +113,9 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
 
   void _loadSources() {
     final loc = UserLocationService.instance.currentLocation;
-    final hsys = AppThemeController.instance.defaultChartSettings.houseSystem;
+    final defs = AppThemeController.instance.defaultChartSettings;
+    final hsys = defs.houseSystem;
+    final skyDefault = defs.zodiacMode == 'actual_sky';
     final sources = <_Source>[];
     if (ParabolaBridge.isAvailable) {
       final cases = ParabolaBridge().listCases()
@@ -125,6 +133,8 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
         final lon = (pc['lon'] as num?)?.toDouble() ?? loc.lon;
         final h = (pc['hsys'] as String?) ?? hsys;
         final aya = (pc['siderealAyanamsa'] as num?)?.toInt();
+        final own = pc['zodiacMode'] as String?;
+        final sky = own == null ? skyDefault && aya == null : own == 'actual_sky';
         sources.add(_Source(
           key: '${c['id']}/${pc['id']}',
           label: title,
@@ -134,6 +144,7 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
           hsys: h,
           aya: aya,
           hasLocation: hasLoc,
+          sky: sky,
           viewArgs: {
             'label': title,
             'caseId': c['id'],
@@ -146,6 +157,7 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
             'hasLocation': hasLoc,
             'location': pc['locationName'] ?? '',
             'siderealAyanamsa': ?aya,
+            'zodiacMode': ?own,
           },
         ));
       }
@@ -158,6 +170,7 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
       lat: loc.lat,
       lon: loc.lon,
       hsys: hsys,
+      sky: skyDefault,
       viewArgs: {
         'label': 'Here & Now',
         'jd_ut': _jd,
@@ -190,6 +203,7 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
         'lon': s.lon,
         'hsys': s.hasLocation ? s.hsys : 'W',
         'aya': s.aya,
+        'sky': s.sky,
       });
 
   static List<Map<String, dynamic>> _planets(Object? raw) =>
@@ -237,7 +251,9 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
               lon: s.lon,
               bodyId: 0,
               hsys: s.hsys,
-              siderealAyanamsa: s.aya,
+              // In the actual sky the Sun returns to its place among the stars, not to the
+              // equinox: 18 is the J2000 frame, which only precession separates from the tropical.
+              siderealAyanamsa: s.sky ? 18 : s.aya,
             );
             final report = (ret['report'] as Map?)?.cast<String, dynamic>();
             final retJd = (report?['returnJdUt'] as num?)?.toDouble();
@@ -331,6 +347,7 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
     String pos(String name) {
       final p = planets.where((p) => p['name'] == name).firstOrNull;
       final lon = (p?['lon'] as num?)?.toDouble();
+      if (p?['constellation'] case final Map c) return l.skyBodyIn(localizeAstroName(l, name), '${c['name']}');
       return lon == null ? '' : localizeAstroPhrase(l, '$name ${formatSignDms(lon, includeSeconds: false)}');
     }
 
@@ -340,7 +357,8 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
       pos('Sun'),
       pos('Moon'),
       if (asc != null && cusps.length > 1)
-        localizeAstroPhrase(l, 'Ascendant ${formatSignDms(asc, includeSeconds: false)}'),
+        localizeAstroPhrase(l,
+            'Ascendant ${s.sky ? formatChartDegreeLabel(asc, absolute: true) : formatSignDms(asc, includeSeconds: false)}'),
     ].where((p) => p.isNotEmpty).join(', ');
     return l.featMwSummary(_labelOf(s), mode, _dateText(_slotJd(i)), parts);
   }
@@ -672,6 +690,7 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
             wheelRotationOffsetDeg: defs.wheelRotationOffsetDeg,
             clockwise: defs.wheelDirection == 'clockwise',
             zodiacRingStyle: defs.zodiacRingStyle,
+            constellations: a['framework'] == 'actual_sky' ? constellationRing((a['jdUt'] as num).toDouble()) : null,
           ),
         );
       }
