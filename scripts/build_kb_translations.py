@@ -24,6 +24,7 @@ import concurrent.futures
 import hashlib
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -149,7 +150,7 @@ def call_api(messages: list[dict[str, str]], max_tokens: int, model: str) -> str
         **({"chat_template_kwargs": {"enable_thinking": False}} if nvidia else {"reasoning_effort": "none"}),
     }
     last_err: Exception | None = None
-    for attempt in range(12):
+    for attempt in range(120 if nvidia else 12):
         # Fresh Request each try: urllib mutates the one it sends, so a timed-out call cannot be retried.
         req = urllib.request.Request(
             "https://integrate.api.nvidia.com/v1/chat/completions" if nvidia else "https://api.deepseekv4pro.com/v1/chat/completions",
@@ -170,6 +171,9 @@ def call_api(messages: list[dict[str, str]], max_tokens: int, model: str) -> str
                 body = exc.read().decode("utf-8", "replace")[:500]
             except Exception:
                 pass
+            if nvidia and exc.code == 429:   # its free pool refuses at random when busy: ask again steadily, long waits only waste openings
+                time.sleep(random.uniform(15, 25))
+                continue
             if exc.code in (429, 500, 502, 503, 504):
                 # A spent 5-hour allowance says how long to wait; otherwise back off.
                 hint = exc.headers.get("Retry-After") or ""
@@ -247,10 +251,10 @@ def untranslated(src: str, dst: str) -> bool:
 
 
 def missing_names(names: str, src: str, dst: str) -> str:
-    """Planet and sign names used 8+ times in the English whose local name never appears in the translation."""
+    """Planet and sign names used 4+ times in the English whose local name never appears in the translation."""
     pairs = (p.split(" = ", 1) for p in names.split("; ") if " = " in p)
     return "; ".join(f"{en} = {tr}" for en, tr in pairs
-                     if len(re.findall(rf"\b{re.escape(en)}\b", src)) >= 8 and tr.casefold() not in dst.casefold())
+                     if len(re.findall(rf"\b{re.escape(en)}\b", src)) >= 4 and tr.casefold() not in dst.casefold())
 
 
 def translation_prompt(language: str, names: str = "") -> str:
@@ -270,6 +274,35 @@ def translation_prompt(language: str, names: str = "") -> str:
     )
 
 
+def cache_path(lang: str, items: list[dict[str, Any]]) -> Path:
+    payload = json.dumps({"items": items}, ensure_ascii=False, sort_keys=True)
+    digest = hashlib.sha256((PROMPT_VERSION + "|" + lang + "|" + payload).encode("utf-8")).hexdigest()
+    return CACHE_DIR / f"{lang}-{digest}.json"
+
+
+def split_item(item: dict[str, Any], limit: int = 3500) -> list[dict[str, Any]]:
+    """A long article in pieces of whole paragraphs: in one go the model drops paragraphs or hands back the English."""
+    chunks: list[str] = []
+    for para in str(item.get("inDepth", "")).split("\n\n"):
+        if chunks and len(chunks[-1]) + len(para) <= limit:
+            chunks[-1] += "\n\n" + para
+        else:
+            chunks.append(para)
+    return [{**item, "inDepth": chunks[0]}] + [{"slug": item["slug"], "inDepth": c} for c in chunks[1:]]
+
+
+def translate_items(lang: str, items: list[dict[str, Any]], model: str, force: bool) -> list[dict[str, Any]]:
+    def call(part):
+        # Indic scripts need up to about two tokens per English character.
+        return translate_batch(lang, part, model=model, force=force,
+                               max_tokens=min(64000, max(6000, 2 * len(json.dumps(part, ensure_ascii=False)))))
+
+    if len(items) > 1 or (cache_path(lang, items).exists() and not force):
+        return call(items)
+    parts = [call([piece])[0] for piece in split_item(items[0])]
+    return [{**parts[0], "inDepth": "\n\n".join(str(x.get("inDepth", "")).strip() for x in parts)}]
+
+
 def translate_batch(
     lang: str,
     items: list[dict[str, Any]],
@@ -277,11 +310,7 @@ def translate_batch(
     force: bool,
     max_tokens: int,
 ) -> list[dict[str, Any]]:
-    payload = json.dumps({"items": items}, ensure_ascii=False, sort_keys=True)
-    digest = hashlib.sha256(
-        (PROMPT_VERSION + "|" + lang + "|" + payload).encode("utf-8")
-    ).hexdigest()
-    cache = CACHE_DIR / f"{lang}-{digest}.json"
+    cache = cache_path(lang, items)
     if cache.exists() and not force:
         try:
             return json.loads(cache.read_text())["items"]
@@ -422,14 +451,7 @@ def translate_kb(
 
     def run(task):
         lang, batch = task
-        return lang, batch, translate_batch(
-            lang,
-            batch,
-            model=model,
-            force=force,
-            # Indic scripts need up to about two tokens per English character.
-            max_tokens=min(64000, max(6000, 2 * len(json.dumps(batch, ensure_ascii=False)))),
-        )
+        return lang, batch, translate_items(lang, batch, model, force)
 
     completed = 0
     failed: list[tuple[str, list[dict[str, Any]]]] = []
