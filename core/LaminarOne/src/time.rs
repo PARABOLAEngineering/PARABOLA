@@ -908,7 +908,7 @@ fn deltat_file_override() -> Option<DeltatFileOverride> {
                 dirs.push(cwd);
             }
         } else {
-            for part in path_str.split([':', ';']) {
+            for part in split_ephe_path(&path_str) {
                 let t = part.trim();
                 if !t.is_empty() {
                     dirs.push(std::path::PathBuf::from(t));
@@ -1773,3 +1773,22 @@ mod tests {
     }
 }
 
+
+/// Splits an ephemeris search path into directories: on `;` everywhere, and on `:` too except on
+/// Windows, where it belongs to the drive letter (`C:\...`).
+pub(crate) fn split_ephe_path(path: &str) -> impl Iterator<Item = &str> {
+    path.split(move |c| c == ';' || (c == ':' && !cfg!(windows)))
+}
+
+#[cfg(test)]
+mod ephe_path_tests {
+    #[test]
+    fn splits_like_the_platform() {
+        let parts: Vec<&str> = super::split_ephe_path("C:\\eph;/opt/eph").collect();
+        if cfg!(windows) {
+            assert_eq!(parts, ["C:\\eph", "/opt/eph"]);
+        } else {
+            assert_eq!(parts, ["C", "\\eph", "/opt/eph"]);
+        }
+    }
+}

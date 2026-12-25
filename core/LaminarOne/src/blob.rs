@@ -1326,7 +1326,7 @@ pub(crate) fn ensure_auto_mounted(ephe_dir_hint: Option<&str>) {
         }
     }
     if let Some(hint) = ephe_dir_hint {
-        for part in hint.split([':', ';']) {
+        for part in crate::time::split_ephe_path(hint) {
             let trimmed = part.trim();
             if !trimmed.is_empty() {
                 let p = PathBuf::from(trimmed);

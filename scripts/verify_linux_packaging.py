@@ -112,7 +112,9 @@ def build_flatpak_flags(script: str) -> set[str]:
     pairs = set()
     for match in re.finditer(r"^\s*(--(?:share|socket|device|talk-name|filesystem|allow|env))(=([^\s\\]+))?", script, re.M):
         kind = match.group(1).lstrip("-")
-        pairs.add((kind, match.group(3) or ""))
+        value = match.group(3) or ""
+        # build_flatpak.sh picks input, or all on Flatpak older than 1.15.6; the manifest asks for input.
+        pairs.add((kind, "input" if value == '"$INPUT_DEVICE"' else value))
     return pairs
 
 
