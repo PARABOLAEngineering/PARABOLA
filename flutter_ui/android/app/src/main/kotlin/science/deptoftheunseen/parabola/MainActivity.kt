@@ -72,7 +72,6 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val CHANNEL = "science.deptoftheunseen.parabola/platform"
         private const val AUDIO_CHANNEL = "parabola/audio"
-        private const val GOOGLE_SEARCH_ACTION = "com.google.android.gms.actions.SEARCH_ACTION"
         private const val REQ_PICK_FILES = 3001
         private const val REQ_SCAN_QR = 3002
         private const val REQ_POST_NOTIFICATIONS = 3003
@@ -923,8 +922,9 @@ class MainActivity : FlutterActivity() {
             )
         }
 
-        // "Search PARABOLA for the Moon": Assistant and the system search box.
-        if (action == Intent.ACTION_SEARCH || action == GOOGLE_SEARCH_ACTION) {
+        // "Search PARABOLA for the Moon": the system search box, and Assistant in the store edition,
+        // whose overlay adds Google's own action (its full name may not appear in the default app).
+        if (action == Intent.ACTION_SEARCH || action.endsWith(".actions.SEARCH_ACTION")) {
             val query = intent.getStringExtra(SearchManager.QUERY).orEmpty().trim()
             return mapOf(
                 "type" to "share_payload",

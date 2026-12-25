@@ -258,6 +258,12 @@ if "google_mobile_ads" not in text:
     pubspec.write_text(text)
 
 text = manifest.read_text()
+if "actions.SEARCH_ACTION" not in text:  # "search PARABOLA for ..." in Google Assistant
+    anchor = '                <action android:name="android.intent.action.SEARCH"/>\n'
+    if text.count(anchor) != 1:
+        raise SystemExit("AndroidManifest.xml search filter shape changed")
+    text = text.replace(anchor, anchor + '                <action android:name="com.google.android.gms.actions.SEARCH_ACTION"/>\n', 1)
+    manifest.write_text(text)
 if "com.google.android.gms.ads.APPLICATION_ID" not in text and android_app_id:
     anchor = 'android:supportsRtl="true">'
     if anchor not in text:

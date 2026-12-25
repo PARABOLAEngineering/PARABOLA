@@ -5,7 +5,7 @@ What voice assistants can do is listed in [LINK_API.md](LINK_API.md#app-actions-
 ## By hand, before a release
 
 1. Ask the assistant to open PARABOLA.
-2. Ask it to search PARABOLA for "Moon". The search sheet opens with results.
+2. Ask it to search PARABOLA for "Moon". The search sheet opens with results. Google Assistant needs the Play (store) edition for this; the default build leaves out every Google Play Services name.
 3. Press and hold the icon: Tonight's sky, Moon now, Almanac, Knowledge. Open each one.
 4. Ask for the Moon in PARABOLA. The sign and phase are spoken. Then, without closing it, ask for the almanac.
 5. With a chart open, ask the assistant what is on the screen.
