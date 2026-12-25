@@ -196,15 +196,10 @@ def extract_json(text: str) -> Any:
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        start = text.find("{")
-        end = text.rfind("}")
-        if start >= 0 and end > start:
-            return json.loads(text[start : end + 1])
-        start = text.find("[")
-        end = text.rfind("]")
-        if start >= 0 and end > start:
-            return json.loads(text[start : end + 1])
-        raise
+        start = min((i for i in (text.find("{"), text.find("[")) if i >= 0), default=-1)
+        if start < 0:
+            raise
+        return json.JSONDecoder().raw_decode(text, start)[0]  # models add stray brackets or words after good JSON
 
 
 def source_articles(force: bool) -> dict[str, dict[str, Any]]:
