@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:flutter_ui/main.dart';
 import 'package:flutter_ui/planetarium/actual_sky_band.dart';
 import 'package:flutter_ui/planetarium/actual_sky_frame.dart';
 import 'package:flutter_ui/screens/chart_view_screen.dart';
+import 'package:flutter_ui/screens/chart_wheel_painter.dart';
 import 'package:flutter_ui/theme.dart';
 import 'package:flutter_ui/widgets/knowledgebase_sheet.dart';
 
@@ -222,5 +224,76 @@ void main() {
     expect(bodies!['framework'], 'actual_sky');
     expect(((bodies['planets'] as List).first as Map)['constellation']['name'], 'Sagittarius');
     expect(tester.takeException(), isNull);
+  });
+
+  ChartWheelPainter? wheel(WidgetTester tester) => tester
+      .widgetList<CustomPaint>(find.byType(CustomPaint))
+      .map((c) => c.painter)
+      .whereType<ChartWheelPainter>()
+      .firstOrNull;
+
+  testWidgets('a chart of the actual sky can be a wheel, ringed with the constellations', (tester) async {
+    await openChart(tester, const {'zodiacMode': 'actual_sky'});
+    expect(wheel(tester), isNull, reason: 'the strip is still the first view');
+    // Squares are made of twelve equal signs.
+    expect(find.byKey(const Key('chart_style_vedic_north')), findsNothing);
+    final pill = find.byKey(const Key('chart_style_western_wheel'));
+    await tester.ensureVisible(pill);
+    await tester.tap(pill);
+    await tester.pump();
+    for (var i = 0; i < 60 && wheel(tester)!.cusps.isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    final w = wheel(tester)!;
+    expect(w.constellations, hasLength(13));
+    expect(w.constellations!.map((c) => c.abbr), contains('Oph'));
+    expect(w.zodiacRingStyle, 'standard');
+    expect(w.showNakshatras, isFalse);
+    expect(w.cusps, hasLength(13), reason: 'houses are places in the sky and stay');
+    expect(w.aspects, isNotEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a second chart around it opens as a wheel', (tester) async {
+    await openChart(tester, const {
+      'zodiacMode': 'actual_sky',
+      'biwheelOuterChart': {
+        'label': 'Transits',
+        'chartData': {'jdUt': 2460000.5, 'lat': 51.5, 'lon': -0.12, 'hsys': 'P'},
+      },
+    });
+    expect(wheel(tester)?.constellations, hasLength(13));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a harmonic of the sky has no wheel: its degrees are not places', (tester) async {
+    final c = AppThemeController.instance;
+    c.updateDefaultChartSettings(c.defaultChartSettings.copyWith(zodiacMode: 'actual_sky', harmonicNumber: 5), persistToRust: false);
+    await openChart(tester, const {});
+    expect(find.byKey(const Key('chart_style_western_wheel')), findsNothing);
+    expect(find.byType(ActualSkyBand), findsOneWidget);
+  });
+
+  test('ring taps name the constellation, and degrees run 0-360', () {
+    final ring = constellationRing(2451545.0)!;
+    expect(ring.fold(0.0, (s, c) => s + c.width), closeTo(360, 1e-6));
+    expect(ring.singleWhere((c) => c.holds(250)).name, 'Ophiuchus');
+    expect(ring.singleWhere((c) => c.holds(0)).name, 'Pisces');
+    expect(formatChartDegreeLabel(252.1, absolute: true, precision: 'deg_sign_min'), "252°06'");
+    expect(formatChartDegreeLabel(359.9999, absolute: true), "0°00'");
+    // 0 Aries at nine o'clock, running anticlockwise: 250 degrees is up and to the right.
+    ChartWheelRingHit? at(double lon) {
+      final g = ChartWheelGeometry.compute(200, cuspsCount: 13, hasOuter: false, showNakshatras: false);
+      final r = (g.innerZodiac + g.outerZodiac) / 2;
+      final a = wheelLonToRad(lon, anchorLon: 0, baseScreenDeg: 180, clockwise: false);
+      return hitTestChartWheelRing(
+        localPos: Offset(200 + r * math.cos(a), 200 + r * math.sin(a)),
+        wheelSize: 400, cuspsCount: 13, hasOuter: false, anchorLon: 0, baseScreenDeg: 180,
+        clockwise: false, zodiacRingStyle: 'standard', showNakshatras: false, constellations: ring,
+      );
+    }
+    expect(at(250)?.constellation?.name, 'Ophiuchus');
+    expect(at(243)?.constellation?.name, 'Scorpius');
   });
 }

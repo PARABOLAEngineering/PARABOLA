@@ -7,6 +7,7 @@ import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
 import '../media/studio/slide_renderer.dart';
+import '../planetarium/actual_sky_frame.dart' show constellationRing;
 import '../screens/acg_view_screen.dart' show AcgWorldMapPainter;
 import '../screens/chart_wheel_painter.dart';
 import '../theme.dart' show DefaultChartSettingsConfig;
@@ -121,6 +122,7 @@ ChartWheelPainter analysisWheelPainter(JsonMap chart,
         ascOverride: hasHouses ? _d(chart['asc']) : null,
         mcOverride: hasHouses ? _d(chart['mc']) : null,
         vertexDeg: hasHouses ? _d(chart['vertex']) : null,
+        constellations: chart['framework'] == 'actual_sky' ? constellationRing(_d(chart['jdUt']) ?? 0) : null,
         isDayChart: chart['isDayChart'] != false,
         chartLat: _d(chart['lat']) ?? 0,
         chartArmc: _d(chart['armc']),
@@ -133,7 +135,10 @@ PrintTable positionsTable(AppLocalizations l, List<JsonMap> planets, {bool house
         for (final p in planets)
           [
             _withGlyph(l, p['name']),
-            formatSignDms(_d(p['lon']) ?? 0),
+            if (p['constellation'] case final Map c)
+              '${formatChartDegreeLabel(_d(p['lon']) ?? 0, absolute: true)} ${c['name']}'
+            else
+              formatSignDms(_d(p['lon']) ?? 0),
             if (houses) '${p['house'] ?? ''}',
             [
               if (p['isRetrograde'] == true) l.toolMotionFieldRetrograde,

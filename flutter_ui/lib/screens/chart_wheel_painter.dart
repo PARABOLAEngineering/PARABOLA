@@ -7,6 +7,7 @@ import '../chart/glyph_assets.dart';
 import '../chart/glyph_emoji_pack.dart';
 import '../chart/glyph_style.dart';
 import '../data/zodiac_kb_catalog.dart' show mansionIndexFor, zodiacCatalogJson;
+import '../planetarium/actual_sky_frame.dart' show EclipticSpan;
 import '../theme.dart';
 import '../utils/astro_symbols.dart' show bodyGlyph, appL10n;
 import '../ffi_bridge.dart' show kSignGlyphs;
@@ -123,6 +124,13 @@ double wheelScreenPosToLon(
   return ((lon % 360.0) + 360.0) % 360.0;
 }
 
+/// The ring colour of a zodiac constellation: its sign's, and Ophiuchus one of its own.
+Color constellationColor(String abbr) {
+  const order = ['Ari', 'Tau', 'Gem', 'Cnc', 'Leo', 'Vir', 'Lib', 'Sco', 'Sgr', 'Cap', 'Aqr', 'Psc'];
+  final i = order.indexOf(abbr);
+  return i < 0 ? AppTheme.secondary : kZodiacColors[i];
+}
+
 /// Decomposes an ecliptic longitude in degrees into zodiac sign index (`0..11`),
 /// degree within sign (`0..29`), and arcminute (`0..59`), rolling `29°60'`
 /// cleanly into `0°00'` of the next sign.
@@ -144,8 +152,17 @@ String formatChartDegreeLabel(
   bool includeMinutes = true,
   bool includeSignGlyph = false,
   String precision = 'deg_min',
+  bool absolute = false,
 }) {
   final norm = ((lon % 360.0) + 360.0) % 360.0;
+  if (absolute) {
+    // The actual sky has no 30° signs: the plain ecliptic longitude, 0–360°.
+    if (precision == 'decimal') return '${norm.toStringAsFixed(2)}°';
+    final m = (norm * 60).round() % (360 * 60);
+    return precision == 'deg_only' || !includeMinutes
+        ? '${m ~/ 60}°'
+        : '${m ~/ 60}°${(m % 60).toString().padLeft(2, '0')}\'';
+  }
   if (precision == 'decimal') {
     final sign = includeSignGlyph ? kZodiacGlyphs[(norm ~/ 30) % 12] : '';
     return '${(norm % 30.0).toStringAsFixed(2)}°$sign';
@@ -381,7 +398,7 @@ class ChartWheelGeometry {
   }
 }
 
-enum ChartWheelRingHitKind { sign, decan, nakshatra, mansion }
+enum ChartWheelRingHitKind { sign, decan, nakshatra, mansion, constellation }
 
 class ChartWheelRingHit {
   final ChartWheelRingHitKind kind;
@@ -391,6 +408,7 @@ class ChartWheelRingHit {
   final int pada1to4;
   final int mansionIndex;
   final double lonDeg;
+  final EclipticSpan? constellation;
 
   const ChartWheelRingHit._({
     required this.kind,
@@ -400,7 +418,15 @@ class ChartWheelRingHit {
     this.pada1to4 = 1,
     this.mansionIndex = 0,
     this.lonDeg = 0.0,
+    this.constellation,
   });
+
+  const ChartWheelRingHit.constellation(EclipticSpan span, {required double lonDeg})
+      : this._(
+          kind: ChartWheelRingHitKind.constellation,
+          constellation: span,
+          lonDeg: lonDeg,
+        );
 
   const ChartWheelRingHit.sign({
     required int signIndex,
@@ -451,12 +477,13 @@ class ChartWheelRingHit {
           decan1to3 == other.decan1to3 &&
           nakshatraIndex == other.nakshatraIndex &&
           pada1to4 == other.pada1to4 &&
-          mansionIndex == other.mansionIndex;
+          mansionIndex == other.mansionIndex &&
+          constellation?.abbr == other.constellation?.abbr;
 
   @override
   int get hashCode =>
       Object.hash(
-      kind, signIndex, decan1to3, nakshatraIndex, pada1to4, mansionIndex);
+      kind, signIndex, decan1to3, nakshatraIndex, pada1to4, mansionIndex, constellation?.abbr);
 }
 
 /// Hit-tests a local pointer position inside a [wheelSize]x[wheelSize] square
@@ -475,6 +502,7 @@ ChartWheelRingHit? hitTestChartWheelRing({
   required bool showNakshatras,
   double nakshatraOffsetDeg = 0.0,
   List<double>? mansionStarts,
+  List<EclipticSpan>? constellations,
 }) {
   if (wheelSize <= 0.0) return null;
   final radius = wheelSize / 2.0;
@@ -519,6 +547,11 @@ ChartWheelRingHit? hitTestChartWheelRing({
   }
 
   if (dist >= geom.innerZodiac && dist <= geom.outerZodiac) {
+    if (constellations != null) {
+      return ChartWheelRingHit.constellation(
+          constellations.firstWhere((c) => c.holds(lon), orElse: () => constellations.last),
+          lonDeg: lon);
+    }
     final signIndex = (lon ~/ 30.0).clamp(0, 11);
     final band = geom.outerZodiac - geom.innerZodiac;
     final splitR = geom.innerZodiac + band * 0.48;
@@ -697,6 +730,9 @@ class ChartWheelPainter extends CustomPainter {
   final double nakshatraOffsetDeg;
   /// Where the 28 lunar mansions begin, in chart longitude; null draws no ring.
   final List<double>? mansionStarts;
+
+  /// A wheel of the actual sky: these replace the twelve signs, and nothing sign-based is drawn.
+  final List<EclipticSpan>? constellations;
   final ChartOverlayPreferencesConfig chartOverlays;
   final String? masterOfNativityPlanetName;
   final bool traditionalLensActive;
@@ -753,6 +789,7 @@ class ChartWheelPainter extends CustomPainter {
     bool? showNakshatras,
     this.nakshatraOffsetDeg = 0.0,
     this.mansionStarts,
+    this.constellations,
     ChartOverlayPreferencesConfig? chartOverlays,
     this.masterOfNativityPlanetName,
     bool? traditionalLensActive,
@@ -777,8 +814,10 @@ class ChartWheelPainter extends CustomPainter {
         clockwise = clockwise ??
             (AppThemeController.instance.defaultChartSettings.wheelDirection ==
                 'clockwise'),
-        zodiacRingStyle = zodiacRingStyle ??
-            AppThemeController.instance.defaultChartSettings.zodiacRingStyle,
+        zodiacRingStyle = constellations != null
+            ? 'standard'
+            : zodiacRingStyle ??
+                AppThemeController.instance.defaultChartSettings.zodiacRingStyle,
         degreeLabelPrecision = degreeLabelPrecision ??
             AppThemeController
                 .instance.defaultChartSettings.degreeLabelPrecision,
@@ -790,7 +829,7 @@ class ChartWheelPainter extends CustomPainter {
                 .instance.defaultChartSettings.showRetrogradeBadge,
         showOobBadge = showOobBadge ??
             AppThemeController.instance.defaultChartSettings.showOobBadge,
-        showNakshatras = showNakshatras ??
+        showNakshatras = constellations != null ? false : showNakshatras ??
             (AppThemeController
                     .instance.defaultChartSettings.showNakshatrasDefault ||
                 (zodiacRingStyle ??
@@ -952,7 +991,7 @@ class ChartWheelPainter extends CustomPainter {
 
     final s = (radius / 160.0).clamp(0.75, 2.25);
 
-    if (ov.boundsTermsRing && zodiacRingStyle != 'bounds_egyptian') {
+    if (ov.boundsTermsRing && constellations == null && zodiacRingStyle != 'bounds_egyptian') {
       final tickPaint = Paint()
         ..color = AppTheme.gold.withValues(alpha: 0.65)
         ..strokeWidth = 0.9 * s;
@@ -1345,6 +1384,32 @@ class ChartWheelPainter extends CustomPainter {
 
     final sectorSweep = clockwise ? (math.pi / 6.0) : (-math.pi / 6.0);
     final fillOpacity = zodiacRingStyle == 'element_tint' ? 0.19 : 0.085;
+    final sky = constellations;
+    if (sky != null) {
+      for (final c in sky) {
+        final startRad = _lonToRad(c.start);
+        final color = constellationColor(c.abbr);
+        final sweep = c.width * math.pi / 180.0 * (clockwise ? 1 : -1);
+        sectorPaint.color = color.withValues(alpha: fillOpacity);
+        canvas.drawPath(_annularSectorPath(center, inner, outer, startRad, sweep), sectorPaint);
+        canvas.drawLine(_polar(center, inner, startRad), _polar(center, outer, startRad), dividerPaint);
+        // Scorpius is under 7° wide: its name shrinks to its own slice.
+        final room = c.width * math.pi / 180.0 * (inner + outer) / 2;
+        _paintText(
+          canvas,
+          c.abbr,
+          _polar(center, (outer + inner) / 2, _lonToRad(c.start + c.width / 2)),
+          color: color.withValues(alpha: 0.94),
+          fontSize: math.min(math.min(band * 0.5, 11.0 * s), room / 2.0).clamp(6.0, 22.0),
+          bold: true,
+        );
+      }
+      for (var deg = 0; deg < 360; deg += 5) {
+        final rad = _lonToRad(deg.toDouble());
+        canvas.drawLine(_polar(center, outer, rad), _polar(center, outer - 3.2 * s, rad), degTickPaint);
+      }
+      return;
+    }
     final tr =
         isSubdivided ? inner + (splitR - inner) * 0.52 : inner + band * 0.24;
     for (int i = 0; i < 12; i++) {
@@ -1665,7 +1730,8 @@ class ChartWheelPainter extends CustomPainter {
 
       if (deg % 30 == 0) {
         len = (compact ? 6.2 : 7.5) * s;
-        tickColor = kZodiacColors[(deg ~/ 30) % 12].withValues(alpha: 0.72);
+        tickColor = (constellations == null ? kZodiacColors[(deg ~/ 30) % 12] : AppTheme.textMuted)
+            .withValues(alpha: 0.72);
         strokeWidth = 1.25 * s;
       } else if (deg % 10 == 0) {
         len = (compact ? 4.8 : 5.8) * s;
@@ -1822,6 +1888,7 @@ class ChartWheelPainter extends CustomPainter {
       includeMinutes: radius >= 135.0,
       includeSignGlyph: radius >= 150.0,
       precision: degreeLabelPrecision,
+      absolute: constellations != null,
     );
     final compact = radius < 140.0;
     final labelTp = _layoutTp(
@@ -2096,6 +2163,7 @@ class ChartWheelPainter extends CustomPainter {
             rawLons[i],
             includeMinutes: false,
             precision: degreeLabelPrecision,
+            absolute: constellations != null,
           ),
           degPt,
           textColor: AppTheme.secondary.withValues(alpha: 0.94),
@@ -2814,6 +2882,7 @@ class ChartWheelPainter extends CustomPainter {
             rawLons[i],
             includeMinutes: fullMinutes,
             precision: degreeLabelPrecision,
+            absolute: constellations != null,
           ),
           rad: visualRad,
           selected: isSelected,
@@ -3513,16 +3582,24 @@ class ChartWheelPainter extends CustomPainter {
     tp.paint(canvas, Offset(center.dx - tp.width / 2, center.dy - tp.height / 2));
   }
 
+  /// "12 degrees Leo", or on a wheel of the actual sky "150 degrees, in Leo" (the constellation).
+  String _spokenLon(double lon) {
+    final sky = constellations;
+    if (sky == null) return formatSpokenSignLon(lon);
+    final c = sky.firstWhere((c) => c.holds(lon), orElse: () => sky.last);
+    return '${formatChartDegreeLabel(lon, absolute: true)}, ${c.name}';
+  }
+
   @override
   SemanticsBuilderCallback get semanticsBuilder => (Size size) {
         final radius = size.width / 2;
         final nodes = <CustomPainterSemantics>[];
         final l = appL10n();
         final ascStr = cusps.length > 1
-            ? l.chartWheelAscAt9(formatSpokenSignLon(ascOverride ?? cusps[1]))
+            ? l.chartWheelAscAt9(_spokenLon(ascOverride ?? cusps[1]))
             : l.chartWheelHouselessDial;
         final mcStr = cusps.length > 10
-            ? l.chartWheelMcNear12(formatSpokenSignLon(mcOverride ?? cusps[10]))
+            ? l.chartWheelMcNear12(_spokenLon(mcOverride ?? cusps[10]))
             : '';
         nodes.add(
           CustomPainterSemantics(
@@ -3553,7 +3630,7 @@ class ChartWheelPainter extends CustomPainter {
                   24,
                 ),
                 properties: SemanticsProperties(
-                  label: '${a.$1}: ${formatSpokenSignLon(a.$2)}',
+                  label: '${a.$1}: ${_spokenLon(a.$2)}',
                   textDirection: TextDirection.ltr,
                 ),
               ),
@@ -3640,6 +3717,7 @@ class ChartWheelPainter extends CustomPainter {
       old.showNakshatras != showNakshatras ||
       old.nakshatraOffsetDeg != nakshatraOffsetDeg ||
       !listEquals(old.mansionStarts, mansionStarts) ||
+      old.constellations != constellations ||
       old.chartOverlays != chartOverlays ||
       old.masterOfNativityPlanetName != masterOfNativityPlanetName ||
       old.traditionalLensActive != traditionalLensActive ||

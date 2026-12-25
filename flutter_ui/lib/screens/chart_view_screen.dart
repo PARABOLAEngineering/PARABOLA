@@ -1046,10 +1046,16 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 
   String get _effectiveChartStyle {
-    // An Actual-Sky chart has no 30° signs, so the wheel's sign ring would mislead.
-    if (_winding?.isActualSky == true ||
-        _effectiveBaseSettings.zodiacMode == 'actual_sky') {
-      return 'actual_sky';
+    // Square charts are made of 30° signs, which the actual sky does not have. Its wheel is ringed
+    // with the constellations instead; the strip stays the first view unless the wheel was chosen
+    // (here or in the defaults) or a second chart goes around it, which only a wheel can show.
+    if (_isSky) {
+      final chosen = _chartStyleOverride ??
+          (_biwheelOuterChartArgs != null ||
+                  AppThemeController.instance.defaultChartSettings.zodiacMode == 'actual_sky'
+              ? (_biwheelOuterChartArgs != null ? 'western_wheel' : _effectiveBaseSettings.chartStyle)
+              : 'actual_sky');
+      return chosen == 'western_wheel' && _skyRing != null ? chosen : 'actual_sky';
     }
     final raw = _chartStyleOverride ??
         (_preferUserDefaults
@@ -1060,6 +1066,23 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         ? raw
         : 'western_wheel';
   }
+
+  bool get _isSky =>
+      _winding?.isActualSky == true || _effectiveBaseSettings.zodiacMode == 'actual_sky';
+
+  /// The constellations around this chart's wheel; null when its longitudes are not places on the
+  /// ecliptic (a harmonic or an equatorial chart), so only the strip is true.
+  List<EclipticSpan>? get _skyRing {
+    final w = _winding;
+    final o = w?.chartOptions;
+    if (w == null || !_isSky || ((o?['harmonicNumber'] as num?) ?? 1) > 1 || o?['planeMode'] == 'equatorial_ra') {
+      return null;
+    }
+    return constellationRing(w.currentJd);
+  }
+
+  /// Decans, bounds and nakshatras divide signs, so a wheel of the sky keeps the plain ring.
+  String get _ringStyle => _isSky ? 'standard' : _effectiveBaseSettings.zodiacRingStyle;
 
   ActualSkyFrame? _skyFrame;
   String? _skyFrameKey;
@@ -1124,6 +1147,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 
   bool get _effectiveShowNakshatras {
+    if (_isSky) return false;
     final defs = _effectiveBaseSettings;
     final fromCase = _caseData?['showNakshatras'];
     if (_showNakshatrasOverride != null) return _showNakshatrasOverride!;
@@ -3844,7 +3868,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     if (!mounted || i >= w.planets.length) return;
     final p = w.planets[i];
     announceForAccessibility(
-        context, '${localizeAstroName(_l, '${p['name']}')} ${formatSignDms((p['lon'] as num).toDouble(), includeSeconds: false)}');
+        context,
+        p['constellation'] is Map
+            ? formatSpokenPlanet(p, includeClock: false)
+            : '${localizeAstroName(_l, '${p['name']}')} ${formatSignDms((p['lon'] as num).toDouble(), includeSeconds: false)}');
   }
 
   void _semanticWind(int i, double deg) {
@@ -4414,6 +4441,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final effectiveShowNakshatras = _effectiveShowNakshatras;
     final effectiveNakshatraOffset = _effectiveNakshatraOffset(w);
     final mansionStarts = _mansionStartsFor(w);
+    final skyRing = _skyRing;
     final hoverTooltipsEnabled =
         AppThemeController.instance.accessibility.chartHoverTooltips;
     _ensureMasterOfNativityLoaded(w);
@@ -4539,10 +4567,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         wheelRotationOffsetDeg:
                             chartDefs.wheelRotationOffsetDeg,
                         clockwise: isClockwise,
-                        zodiacRingStyle: chartDefs.zodiacRingStyle,
+                        zodiacRingStyle: _ringStyle,
                         showNakshatras: effectiveShowNakshatras,
                         nakshatraOffsetDeg: effectiveNakshatraOffset,
                         mansionStarts: mansionStarts,
+                        constellations: skyRing,
                         degreeLabelPrecision:
                             chartDefs.degreeLabelPrecision,
                         planetGlyphSpreadDeg:
@@ -4586,10 +4615,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         anchorLon: wheelAnchorLon,
                         baseScreenDeg: baseScreenDeg,
                         clockwise: isClockwise,
-                        zodiacRingStyle: chartDefs.zodiacRingStyle,
+                        zodiacRingStyle: _ringStyle,
                         showNakshatras: effectiveShowNakshatras,
                         nakshatraOffsetDeg: effectiveNakshatraOffset,
                         mansionStarts: mansionStarts,
+                        constellations: skyRing,
                       );
                   return Directionality(
                     textDirection: TextDirection.ltr,
@@ -4629,6 +4659,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                               final hit = hitAt(details.localPosition);
                               if (hit == null) return;
                               switch (hit.kind) {
+                                case ChartWheelRingHitKind.constellation:
+                                  // Touch has no hover: the same line, on and off.
+                                  setState(() => _hoveredWheelHit =
+                                      _hoveredWheelHit == hit ? null : hit);
                                 case ChartWheelRingHitKind.sign:
                                   showSignTooltipPopover(
                                     wheelCtx,
@@ -4683,7 +4717,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           cuspsCount: w.cusps.length,
                           hasOuter: outerPlanets.isNotEmpty,
                           extraRingCount: extraRings.length,
-                          zodiacRingStyle: chartDefs.zodiacRingStyle,
+                          zodiacRingStyle: _ringStyle,
                           showNakshatras: effectiveShowNakshatras,
                           showMansions: mansionStarts != null,
                         ),
@@ -4721,6 +4755,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                                   builder: (_) {
                                     final h = _hoveredWheelHit!;
                                     final text = switch (h.kind) {
+                                      ChartWheelRingHitKind.constellation =>
+                                        '${h.constellation!.name} · ${h.constellation!.start.toStringAsFixed(1)}°–${h.constellation!.end.toStringAsFixed(1)}°',
                                       ChartWheelRingHitKind.sign =>
                                         signHoverSummary(h.signIndex),
                                       ChartWheelRingHitKind.decan =>
@@ -5232,7 +5268,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final showNakshatras = _effectiveShowNakshatras;
     final mansions = _effectiveMansions;
     // Nakshatras, vargas and square charts are sign-based: not defined there.
-    final sky = w.isActualSky;
+    final sky = _isSky;
     return Container(
       key: const Key('chart_style_switcher'),
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
@@ -5248,7 +5284,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final opt in [
-            if (!sky)
+            if (!sky || _skyRing != null)
               ('western_wheel', _l.chartStyleWheel, PIcons.adjust_rounded, _l.chartStyleWheelSemantic),
             ('actual_sky', _l.chartStyleSky, PIcons.public_rounded, _l.chartStyleSkySemantic),
             if (!sky) ...[
@@ -6914,7 +6950,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       cuspsCount: cuspsCount,
       hasOuter: hasOuter,
       extraRingCount: extraRingCount,
-      zodiacRingStyle: defs.zodiacRingStyle,
+      zodiacRingStyle: _ringStyle,
       showNakshatras: showNakshatras,
       showMansions: showMansions,
     );
@@ -6983,7 +7019,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             child: Tooltip(
               triggerMode: TooltipTriggerMode.manual,
               waitDuration: const Duration(milliseconds: 350),
-              message: '${localizeAstroName(l10n, '${p['name']}')} · ${formatChartDegreeLabel((p['lon'] as num).toDouble(), includeSignGlyph: true)}'
+              message: '${localizeAstroName(l10n, '${p['name']}')} · ${formatChartDegreeLabel((p['lon'] as num).toDouble(), includeSignGlyph: true, absolute: _isSky)}'
+                  '${p['constellation'] is Map ? ' · ${(p['constellation'] as Map)['name']}' : ''}'
                   '${p['house'] != null && (w0?.hasHouses ?? false) ? ' · ${l10n.chartHouseLower('${p['house']}')}' : ''}'
                   '${p['isRetrograde'] == true ? ' · ℞' : ''}',
               textStyle: const TextStyle(fontFamily: 'AstroSymbols', fontSize: 12, color: Colors.white),

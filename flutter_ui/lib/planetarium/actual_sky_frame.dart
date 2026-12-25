@@ -1,4 +1,5 @@
 // The core's `ActualSkyFrame`: everything in ecliptic-of-date degrees.
+import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
 import '../l10n/locale_format.dart';
 import '../utils/astro_symbols.dart' show appL10n;
@@ -13,6 +14,44 @@ class SkyConstellation {
   static SkyConstellation? fromWire(Object? j) => j is Map
       ? SkyConstellation('${j['abbr'] ?? ''}', '${j['name'] ?? j['abbr'] ?? ''}')
       : null;
+}
+
+/// One constellation of the ecliptic, from [start] to [end] degrees of longitude.
+class EclipticSpan {
+  final String abbr, name;
+  final double start, end;
+  const EclipticSpan(this.abbr, this.name, this.start, this.end);
+
+  double get width => (end - start) % 360;
+  bool holds(double lon) => (lon - start) % 360 < width;
+}
+
+/// Spans from the core's `ecliptic` list, which gives only where each one starts.
+List<EclipticSpan>? eclipticSpansFromWire(Object? raw) {
+  final l = (raw as List? ?? const []).whereType<Map>().toList();
+  if (l.length < 2) return null;
+  return [
+    for (var i = 0; i < l.length; i++)
+      EclipticSpan('${l[i]['abbr']}', '${l[i]['name']}', _d(l[i]['startLon']), _d(l[(i + 1) % l.length]['startLon'])),
+  ];
+}
+
+(int, List<EclipticSpan>)? _lastRing;
+
+/// The thirteen constellations a wheel of the actual sky is ringed with at [jdUt]; null without the
+/// engine. One year is kept: precession moves the borders 50″ in that time.
+List<EclipticSpan>? constellationRing(double jdUt) {
+  final year = jdUt ~/ 365.25;
+  if (_lastRing?.$1 == year) return _lastRing!.$2;
+  if (!ParabolaBridge.isAvailable) return null;
+  try {
+    final spans = eclipticSpansFromWire(
+        ParabolaBridge().getActualSkyFrame(jdUt: jdUt, bodyIds: const [], bodiesOnly: true)?['ecliptic']);
+    if (spans != null) _lastRing = (year, spans);
+    return spans;
+  } catch (_) {
+    return null;
+  }
 }
 
 class ActualSkyBody {

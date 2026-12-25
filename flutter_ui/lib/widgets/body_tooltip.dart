@@ -32,6 +32,9 @@ class BodyTooltipData {
   /// Jaimini chara-karaka role ("AK" … "DK"), or null.
   final String? karaka;
 
+  /// The constellation a body of the actual sky stands in; it has no sign then.
+  final String? constellation;
+
   const BodyTooltipData({
     required this.name,
     required this.lon,
@@ -40,6 +43,7 @@ class BodyTooltipData {
     this.aspects = const [],
     this.dignity,
     this.karaka,
+    this.constellation,
   });
 
   factory BodyTooltipData.fromPlanet(
@@ -55,6 +59,7 @@ class BodyTooltipData {
     house: hasHouses ? (p['house'] as num?)?.toInt() : null,
     aspects: aspects,
     dignity: p['dignity'] as String?,
+    constellation: (p['constellation'] as Map?)?['name'] as String?,
   );
 
   ZodiacSignKbMeta get sign =>
@@ -438,8 +443,8 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
     final signName = localizeAstroName(l, sign.name);
     final houseOrdinal = house == null ? '' : (en ? house.ordinal : '${d.house}');
     final position = [
-      formatChartDegreeLabel(d.lon, includeSignGlyph: true),
-      signName,
+      formatChartDegreeLabel(d.lon, includeSignGlyph: true, absolute: d.constellation != null),
+      d.constellation ?? signName,
       if (house != null) l.chartHouseOrdinal(houseOrdinal),
       if (d.retrograde) '℞ ${l.chartRetrogradeWord}',
     ].join(' · ');
@@ -488,6 +493,9 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
         _photo(a),
         if (a != null) ...[_heading(l.chartWhatItMeans), _excerpts(a)],
         _heading(l.chartInThisChart),
+        if (d.constellation case final c?)
+          _placement(l.skyBodyIn(name, c), l.chartActualSkyNotDefined, const SizedBox.shrink())
+        else
         _placement(
           '${sign.glyph} ${l.chartInSign(signName)}',
           _signLine(l, name, sign, d.dignity),
