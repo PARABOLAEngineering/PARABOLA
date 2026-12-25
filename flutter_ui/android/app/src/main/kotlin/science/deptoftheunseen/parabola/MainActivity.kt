@@ -7,6 +7,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.SearchManager
 import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -71,6 +72,7 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val CHANNEL = "science.deptoftheunseen.parabola/platform"
         private const val AUDIO_CHANNEL = "parabola/audio"
+        private const val GOOGLE_SEARCH_ACTION = "com.google.android.gms.actions.SEARCH_ACTION"
         private const val REQ_PICK_FILES = 3001
         private const val REQ_SCAN_QR = 3002
         private const val REQ_POST_NOTIFICATIONS = 3003
@@ -918,6 +920,15 @@ class MainActivity : FlutterActivity() {
             return mapOf(
                 "type" to "media_file",
                 "file" to staged
+            )
+        }
+
+        // "Search PARABOLA for the Moon": Assistant and the system search box.
+        if (action == Intent.ACTION_SEARCH || action == GOOGLE_SEARCH_ACTION) {
+            val query = intent.getStringExtra(SearchManager.QUERY).orEmpty().trim()
+            return mapOf(
+                "type" to "share_payload",
+                "shareText" to "parabola://v1/search?q=" + Uri.encode(query)
             )
         }
 

@@ -738,7 +738,8 @@ pub fn search_universal(
                 result_kind: "knowledgebase".into(),
                 pinnable: true,
                 kb_slug: Some(art.slug.clone()),
-                route_payload: art.preset_query_key,
+                // Its own kb:// address; preset_query_key names a query, not a page.
+                route_payload: Some(art.slug),
             });
             if hits.len() >= 60 {
                 break;
@@ -944,4 +945,18 @@ pub fn evaluate_pinned_features(
             }
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn knowledge_hits_route_to_their_own_article() {
+        let hits = search_universal("moon", Some("knowledgebase_article"), true, false, false);
+        assert!(!hits.is_empty());
+        for h in hits {
+            assert!(h.route_payload.as_deref().is_some_and(|r| r.starts_with("kb://")), "{h:?}");
+        }
+    }
 }

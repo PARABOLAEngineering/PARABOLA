@@ -17,6 +17,7 @@ Future<void> showUniversalSearchSheet(
   String? hsys,
   int? ayanamsa,
   String? chartName,
+  String initialQuery = '',
   void Function(String featureId)? onOpenFeature,
 }) {
   return showModalBottomSheet<void>(
@@ -37,6 +38,7 @@ Future<void> showUniversalSearchSheet(
         hsys: hsys,
         ayanamsa: ayanamsa,
         chartName: chartName,
+        initialQuery: initialQuery,
         onOpenFeature: onOpenFeature,
       );
       if (!AppTheme.isLiquidGlass) return modal;
@@ -64,6 +66,7 @@ class _UniversalSearchModal extends StatefulWidget {
   final String? hsys;
   final int? ayanamsa;
   final String? chartName;
+  final String initialQuery;
   final void Function(String featureId)? onOpenFeature;
 
   const _UniversalSearchModal({
@@ -73,6 +76,7 @@ class _UniversalSearchModal extends StatefulWidget {
     this.hsys,
     this.ayanamsa,
     this.chartName,
+    this.initialQuery = '',
     this.onOpenFeature,
   });
 
@@ -81,7 +85,8 @@ class _UniversalSearchModal extends StatefulWidget {
 }
 
 class _UniversalSearchModalState extends State<_UniversalSearchModal> {
-  final TextEditingController _ctrl = TextEditingController();
+  late final TextEditingController _ctrl =
+      TextEditingController(text: widget.initialQuery);
   String _category = 'all';
 
   static const List<(String, String)> _categories = [
@@ -167,7 +172,8 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
                     TextField(
                       key: const Key('universal_search_field'),
                       controller: _ctrl,
-                      autofocus: true,
+                      // Arriving with a query, show the answers, not the keyboard.
+                      autofocus: widget.initialQuery.isEmpty,
                       onChanged: (_) => setState(() {}),
                       decoration: InputDecoration(
                         hintText: l10nOf(context).searchModalHint,

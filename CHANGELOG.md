@@ -4,6 +4,15 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Added (assistants and shortcuts)
+- **In-app search from assistants**: Android can search PARABOLA for people, techniques and knowledge articles, and Siri and Shortcuts have a Search action.
+- **Shortcuts to tonight's sky, the Moon, the almanac and the knowledge base**: press and hold the icon on Android, right-click it on Linux, or ask Siri. The Moon shortcut says its sign and phase aloud.
+
+### Fixed (assistants and search)
+- The Android long-press menu was empty.
+- A second assistant request was ignored while a screen opened by the first was still showing.
+- Knowledge articles in the search results open the article, not an empty Observatory page.
+
 ### Added (Apple Vision Pro, Meta Quest and large windows)
 - **PARABOLA Sky** (`visionos/ParabolaSky/`): a native Vision Pro companion that puts you inside the sky for any moment and place, on the Rust core. Pinch and drag turns the day, a twist moves whole days so the planets travel against the stars, and pinching a planet or constellation shows its card. Every gesture also has a button and VoiceOver actions. On Vision Pro the planetarium opens it at the same moment. Simulator builds only so far: `scripts/build_visionos_sky.sh`.
 - **Planetarium and chart gestures**: a flick keeps the sky moving (not with reduced motion), and turning two fingers winds time in the night sky and on the chart wheel.

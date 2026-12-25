@@ -12,3 +12,21 @@ Keywords=astrology;astronomy;ephemeris;vedic;dashas;zodiac;horoscope;
 StartupNotify=true
 StartupWMClass=science.deptoftheunseen.parabola
 MimeType=application/vnd.parabola+json;x-scheme-handler/parabola;
+Actions=tonight;moon;almanac;knowledge;
+
+[Desktop Action tonight]
+Name=Tonight's sky
+Exec=parabola "parabola://v1/open?feature=tonight"
+
+[Desktop Action moon]
+Name=Moon now
+Exec=parabola "parabola://v1/open?feature=moon"
+
+[Desktop Action almanac]
+Name=Almanac
+Exec=parabola "parabola://v1/open?feature=almanac"
+
+[Desktop Action knowledge]
+Name=Knowledge base
+Exec=parabola "parabola://v1/open?feature=knowledge"
+

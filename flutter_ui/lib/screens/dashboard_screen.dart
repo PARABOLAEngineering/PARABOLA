@@ -237,7 +237,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
     try {
       if (payload.type == 'share_payload' && payload.shareText != null) {
         final rawShare = payload.shareText!.trim();
+        // Links that only open a screen don't wait for it to close: waiting
+        // kept [_handlingIncoming] set and dropped the next request.
         // Assistant "open <feature>" requests, including a saved chart by name.
+        if (rawShare.startsWith('parabola://v1/search')) {
+          final q = Uri.tryParse(rawShare)?.queryParameters['q'] ?? '';
+          unawaited(showUniversalSearchSheet(context, initialQuery: q.trim()));
+          return;
+        }
         if (rawShare.startsWith('parabola://v1/open')) {
           final q = Uri.tryParse(rawShare)?.queryParameters ?? const <String, String>{};
           final feature =
@@ -250,7 +257,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
             case 'live sky':
             case 'current sky':
               _openLiveSkyChart();
+            case 'tonight':
+            case "tonight's sky":
+            case 'stargazing':
+              unawaited(Navigator.pushNamed(context, '/stargazing'));
+            case 'moon':
+            case 'the moon':
+              unawaited(Navigator.pushNamed(context, '/lunations_view'));
+              await VoiceActions.handle(context, 'parabola://v1/voice/moon');
+            case 'almanac':
+              unawaited(Navigator.pushNamed(context, '/almanac'));
             case 'knowledge':
+            case 'knowledgebase':
             case 'knowledge base':
               setState(() => _selectedNavTab = 1);
             case 'people':
@@ -286,25 +304,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
         }
         if (rawShare.startsWith('parabola://v1/knowledge/') ||
             rawShare.startsWith('kb://')) {
-          await showKnowledgebaseArticleSheet(context, slug: rawShare);
+          unawaited(showKnowledgebaseArticleSheet(context, slug: rawShare));
           return;
         }
         if (rawShare.startsWith('parabola://v1/stargazing')) {
-          await Navigator.pushNamed(context, '/stargazing');
+          unawaited(Navigator.pushNamed(context, '/stargazing'));
           return;
         }
         if (rawShare.startsWith('parabola://v1/patterns')) {
-          await Navigator.pushNamed(context, '/pattern_search');
+          unawaited(Navigator.pushNamed(context, '/pattern_search'));
           return;
         }
         if (rawShare.startsWith('parabola://v1/almanac')) {
           final q = Uri.tryParse(rawShare)?.queryParameters ?? const {};
-          await Navigator.pushNamed(context, '/almanac', arguments: q);
+          unawaited(Navigator.pushNamed(context, '/almanac', arguments: q));
           return;
         }
         // Alert digests open the full list, grouped by person.
         if (rawShare.startsWith('parabola://v1/notifications')) {
-          await Navigator.pushNamed(context, '/notifications');
+          unawaited(Navigator.pushNamed(context, '/notifications'));
           return;
         }
         final parsedUri = Uri.tryParse(rawShare);
@@ -316,10 +334,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
           final featureId =
               Uri.decodeComponent(parsedUri.pathSegments[1]).trim();
           if (featureId.isNotEmpty) {
-            await FeatureRouteDispatcher.dispatch(
+            unawaited(FeatureRouteDispatcher.dispatch(
               context,
               'observatory:$featureId',
-            );
+            ));
             return;
           }
         }
@@ -337,7 +355,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             chartId = Uri.decodeComponent(parsedUri.pathSegments[3]).trim();
           }
           if (caseId.isNotEmpty) {
-            await Navigator.pushNamed(
+            unawaited(Navigator.pushNamed(
               context,
               '/case_workspace',
               arguments: {
@@ -349,17 +367,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     case final jd?)
                   'transitFocusJd': jd,
               },
-            );
-            if (mounted) await _loadCases();
+            ).then((_) {
+              if (mounted) _loadCases();
+            }));
             return;
           }
         }
         if (rawShare.startsWith('parabola://v1/wheel-widget')) {
-          await Navigator.pushNamed(context, '/wheel_widget');
+          unawaited(Navigator.pushNamed(context, '/wheel_widget'));
           return;
         }
         if (rawShare.startsWith('parabola://v1/timeline')) {
-          await Navigator.pushNamed(context, '/timeline');
+          unawaited(Navigator.pushNamed(context, '/timeline'));
           return;
         }
         if (rawShare.startsWith('parabola://v1/widget/')) {
@@ -367,13 +386,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
           final wid = (uri != null && uri.pathSegments.length >= 2)
               ? Uri.decodeComponent(uri.pathSegments[1]).trim()
               : null;
-          await Navigator.pushNamed(
+          unawaited(Navigator.pushNamed(
             context,
             '/widget_studio',
             arguments: {
               if (wid != null && wid.isNotEmpty) 'initialWidgetId': wid,
             },
-          );
+          ));
           return;
         }
         if (rawShare.contains('parabola://v1/cast') ||
