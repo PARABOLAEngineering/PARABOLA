@@ -3,6 +3,9 @@
     <string name="shortcut_here_now">Here &amp; Now</string>
     <string name="shortcut_people">People</string>
     <string name="shortcut_knowledge">Knowledge</string>
+    <string name="shortcut_tonight">Tonight’s sky</string>
+    <string name="shortcut_moon">Moon now</string>
+    <string name="shortcut_almanac">Almanac</string>
     <string name="shortcut_public_figure">Public figure</string>
     <string name="shortcut_open_chart">Saved chart</string>
 
@@ -68,5 +71,22 @@
         <item>knowledge</item>
         <item>knowledge base</item>
         <item>learn</item>
+    </string-array>
+    <string-array name="TonightSynonyms">
+        <item>tonight\'s sky</item>
+        <item>the sky tonight</item>
+        <item>tonight</item>
+        <item>stargazing</item>
+    </string-array>
+    <string-array name="MoonSynonyms">
+        <item>the moon</item>
+        <item>moon</item>
+        <item>moon sign</item>
+        <item>moon phase</item>
+    </string-array>
+    <string-array name="AlmanacSynonyms">
+        <item>almanac</item>
+        <item>almanac mode</item>
+        <item>planting days</item>
     </string-array>
 </resources>

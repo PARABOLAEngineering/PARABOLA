@@ -7,6 +7,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.SearchManager
 import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -918,6 +919,16 @@ class MainActivity : FlutterActivity() {
             return mapOf(
                 "type" to "media_file",
                 "file" to staged
+            )
+        }
+
+        // "Search PARABOLA for the Moon": the system search box, and Assistant in the store edition,
+        // whose overlay adds Google's own action (its full name may not appear in the default app).
+        if (action == Intent.ACTION_SEARCH || action.endsWith(".actions.SEARCH_ACTION")) {
+            val query = intent.getStringExtra(SearchManager.QUERY).orEmpty().trim()
+            return mapOf(
+                "type" to "share_payload",
+                "shareText" to "parabola://v1/search?q=" + Uri.encode(query)
             )
         }
 

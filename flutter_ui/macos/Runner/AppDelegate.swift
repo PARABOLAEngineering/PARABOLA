@@ -98,7 +98,13 @@ struct ExtractChartsTextAppIntent: AppIntent {
 @available(macOS 13.0, *)
 @MainActor
 private func openVoiceLink(_ action: String, _ params: [String: String?]) {
-  guard var comps = URLComponents(string: "parabola://v1/voice/" + action) else { return }
+  openParabolaLink("voice/" + action, params)
+}
+
+@available(macOS 13.0, *)
+@MainActor
+private func openParabolaLink(_ path: String, _ params: [String: String?]) {
+  guard var comps = URLComponents(string: "parabola://v1/" + path) else { return }
   let items = params.compactMap { key, value -> URLQueryItem? in
     guard let v = value?.trimmingCharacters(in: .whitespacesAndNewlines), !v.isEmpty else { return nil }
     return URLQueryItem(name: key, value: v)
@@ -242,8 +248,58 @@ struct OpenHereAndNowAppIntent: AppIntent {
   }
 }
 
+/// The screens an assistant can open by name (`parabola://v1/open?feature=`).
+@available(macOS 13.0, *)
+enum ParabolaScreen: String, AppEnum {
+  case tonight, moon, almanac, knowledge, people
+  case hereAndNow = "here_and_now"
+
+  static var typeDisplayRepresentation: TypeDisplayRepresentation = "Screen"
+  static var caseDisplayRepresentations: [ParabolaScreen: DisplayRepresentation] = [
+    .tonight: "Tonight's Sky",
+    .moon: "The Moon",
+    .almanac: "Almanac",
+    .knowledge: "Knowledge Base",
+    .people: "People",
+    .hereAndNow: "Here and Now",
+  ]
+}
+
+@available(macOS 13.0, *)
+struct OpenScreenAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Open a Screen in PARABOLA"
+  static var description = IntentDescription("Open tonight's sky, the Moon, the almanac, the knowledge base or your people.")
+  static var openAppWhenRun: Bool = true
+
+  @Parameter(title: "Screen", requestValueDialog: "What should I open?")
+  var screen: ParabolaScreen
+
+  @MainActor
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    openParabolaLink("open", ["feature": screen.rawValue])
+    return .result(dialog: "Opening PARABOLA.")
+  }
+}
+
+@available(macOS 13.0, *)
+struct SearchAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Search PARABOLA"
+  static var description = IntentDescription("Search your people, the techniques and the knowledge base.")
+  static var openAppWhenRun: Bool = true
+
+  @Parameter(title: "Search for", requestValueDialog: "What should I search for?")
+  var query: String
+
+  @MainActor
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    openParabolaLink("search", ["q": query])
+    return .result(dialog: "Searching PARABOLA for \(query).")
+  }
+}
+
 @available(macOS 14.0, *)
 struct ParabolaAppShortcutsProvider: AppShortcutsProvider {
+  // Apple allows ten.
   static var appShortcuts: [AppShortcut] {
     AppShortcut(
       intent: CompatibilityAppIntent(),
@@ -301,15 +357,6 @@ struct ParabolaAppShortcutsProvider: AppShortcutsProvider {
       systemImageName: "chart.bar"
     )
     AppShortcut(
-      intent: OpenHereAndNowAppIntent(),
-      phrases: [
-        "Open here and now in \(.applicationName)",
-        "Show me the sky now in \(.applicationName)",
-      ],
-      shortTitle: "Here & Now",
-      systemImageName: "clock"
-    )
-    AppShortcut(
       intent: CastChartAppIntent(),
       phrases: [
         "Cast a chart in \(.applicationName)",
@@ -326,6 +373,24 @@ struct ParabolaAppShortcutsProvider: AppShortcutsProvider {
       ],
       shortTitle: "Extract Charts",
       systemImageName: "tray.and.arrow.down"
+    )
+    AppShortcut(
+      intent: OpenScreenAppIntent(),
+      phrases: [
+        "Open \(\.$screen) in \(.applicationName)",
+        "Show me \(\.$screen) in \(.applicationName)",
+      ],
+      shortTitle: "Open Screen",
+      systemImageName: "moon.stars"
+    )
+    AppShortcut(
+      intent: SearchAppIntent(),
+      phrases: [
+        "Search \(.applicationName)",
+        "Search in \(.applicationName)",
+      ],
+      shortTitle: "Search",
+      systemImageName: "magnifyingglass"
     )
   }
 }

@@ -16,6 +16,7 @@ import 'user_location_service.dart';
 ///   (a public figure, supplied from the assistant's search)
 /// - `open?name=Noah Kahan` or `open?feature=here_and_now`
 /// - `compat?with=Ana[&details=...][&person=Ben]`
+/// - `moon` (the Moon's sign and phase now)
 /// - `moment[?name=Our first date][&at=4 July 1776 at noon&place=Philadelphia]`
 ///
 /// Each runs one intent, speaks the answer, and shows it.
@@ -55,6 +56,8 @@ class VoiceActions {
         said = _open(q, openCase, openHereAndNow);
       case 'compat':
         said = _compatibility(context, q);
+      case 'moon':
+        said = _moonNow();
       case 'moment':
         said = _moment(q, openCase);
       default:
@@ -119,6 +122,21 @@ class VoiceActions {
     }
     return "I couldn't find a chart called $target in your vault. Say a saved "
         "person's name, or 'here and now'.";
+  }
+
+  static String _moonNow() {
+    final jd = nowUtcJd();
+    final loc = UserLocationService.instance.currentLocation;
+    final planets = ParabolaBridge()
+            .getChartAnalysis(jdUt: jd, lat: loc.lat, lon: loc.lon)?['planets'] as List? ??
+        const [];
+    final sign = planets
+        .whereType<Map>()
+        .where((p) => p['name'] == 'Moon')
+        .firstOrNull?['signName'] as String?;
+    if (sign == null) return "I couldn't work out where the Moon is right now.";
+    final phase = ParabolaBridge().getLunationContext(jdEvent: jd)?['moonPhaseName'] as String?;
+    return 'The Moon is in $sign${phase == null || phase.isEmpty ? '' : ', $phase'}.';
   }
 
   static bool _isHereAndNow(String raw) => const {

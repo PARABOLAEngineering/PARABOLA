@@ -30,8 +30,14 @@
 
     <!-- App shortcut long labels (spoken by TalkBack and matched by Voice Access) -->
     <string name="shortcut_here_now_long">Open the sky here and now</string>
+    <string name="shortcut_tonight_long">See tonight’s sky from where you are</string>
+    <string name="shortcut_moon_long">Hear the Moon’s sign and phase</string>
+    <string name="shortcut_almanac_long">Open the almanac</string>
     <string name="shortcut_people_long">Open people and their charts</string>
     <string name="shortcut_knowledge_long">Open the knowledge base</string>
+
+    <string name="app_search_label">PARABOLA</string>
+    <string name="app_search_hint">Search people, techniques and the knowledge base</string>
 
     <!-- Words used to speak astrology shorthand (widgets, notifications). -->
     <string name="spoken_position">in %1$s, %2$d degrees %3$d minutes</string>

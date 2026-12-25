@@ -111,8 +111,11 @@ tokens with `Link {"action":"createToken"}` through `parabola intent`).
 Siri, Google Assistant, Shortcuts, Tasker or any script can ask PARABOLA to
 save a chart, open a chart, or save a moment. On iOS 16+/macOS 13+ the same
 requests are registered as App Intents and App Shortcuts; on Android they are
-Google Assistant App Actions. All of them arrive as deep links and run through
+Google Assistant App Actions, app shortcuts and in-app search. All of them arrive as deep links and run through
 the intent bus, so the CLI and the GUI understand them the same way.
+
+Any app or web page can open a link, so links only open screens, answer, or add
+a new chart. None of them deletes or overwrites anything; keep it that way.
 
 | Link | What it does |
 |---|---|
@@ -121,6 +124,9 @@ the intent bus, so the CLI and the GUI understand them the same way.
 | `parabola://v1/voice/figure?name=Alexander Hamilton&details=born 11 January 1757 in Charlestown, Nevis` | Saves a public figure (`celebrity`) and opens the chart. The assistant supplies the birth details it found; without `details`, an already-saved chart opens by name |
 | `parabola://v1/voice/open?name=Noah Kahan` | Opens a saved chart by the name someone says |
 | `parabola://v1/open?feature=here_and_now` | Opens the chart of this moment at the user's location |
+| `parabola://v1/open?feature=tonight` | Opens tonight's sky. Also `moon` (speaks its sign and phase too), `almanac`, `knowledge`, `people` |
+| `parabola://v1/search?q=moon` | Searches people, techniques and the knowledge base |
+| `parabola://v1/voice/moon` | Says the Moon's sign and phase |
 | `parabola://v1/voice/compat?with=Ana[&details=…]` | Reads a compatibility in plain language |
 | `parabola://v1/voice/moment?name=Our first date` | Saves this moment as a chart |
 | `parabola://v1/voice/moment?name=Declaration&at=4 July 1776&place=Philadelphia` | Saves any moment by date, time and place |
