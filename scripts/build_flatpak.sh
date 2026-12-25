@@ -77,6 +77,10 @@ runtime=org.gnome.Platform/${FLATPAK_ARCH}/51
 sdk=org.gnome.Sdk/${FLATPAK_ARCH}/51
 EOF
 
+  # Game controllers need --device=input, which Flatpak knows only from 1.15.6; older builders (Ubuntu 24.04 CI) reject it.
+  INPUT_DEVICE=input
+  if [ "$(printf '%s\n' "$(flatpak --version | awk '{print $2}')" 1.15.6 | sort -V | head -1)" != 1.15.6 ]; then INPUT_DEVICE=all; fi
+
   flatpak build-finish \
     --command=parabola \
     --share=ipc \
@@ -84,7 +88,7 @@ EOF
     --socket=fallback-x11 \
     --socket=pulseaudio \
     --device=dri \
-    --device=input \
+    --device="$INPUT_DEVICE" \
     --share=network \
     --talk-name=org.freedesktop.Notifications \
     --filesystem=xdg-documents:create \
