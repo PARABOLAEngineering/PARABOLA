@@ -398,7 +398,8 @@ def build():
     if missing: sys.exit(f"The search index is incomplete, so nothing is published: {missing}")
     if "/kb/sitemap.xml" not in (DIST / "robots.txt").read_text():
         with open(DIST / "robots.txt", "a") as f: f.write(f"Sitemap: {HOST}/kb/sitemap.xml\n")
-    with open(DIST / "_redirects", "a") as f: f.write("/kb /kb/en/ 301\n")
+    if not re.search(r"^/kb\s", (DIST / "_redirects").read_text(), re.M):  # Cloudflare refuses the whole deploy over a repeated rule
+        with open(DIST / "_redirects", "a") as f: f.write("/kb /kb/en/ 301\n")
     if "/kb/pagefind/*" not in (DIST / "_headers").read_text():
         with open(DIST / "_headers", "a") as f: f.write("\n/kb/*.md\n  Content-Type: text/markdown; charset=utf-8\n/kb/pagefind/*\n  Cache-Control: public, max-age=3600\n")
 
