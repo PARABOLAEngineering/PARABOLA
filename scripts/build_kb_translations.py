@@ -139,13 +139,13 @@ def nvidia_key() -> str:
     return m.group(1)
 
 
-def call_api(messages: list[dict[str, str]], max_tokens: int, model: str) -> str:
+def call_api(messages: list[dict[str, str]], max_tokens: int, model: str, temperature: float = 0.15) -> str:
     nvidia = model.startswith("nvidia/")  # Nemotron on NVIDIA's API; thinking off, or it spends the budget reasoning
     key = nvidia_key() if nvidia else api_key()
     payload = {
         "model": model,
         "messages": ([{"role": "system", "content": "/no_think"}] if nvidia else []) + messages,
-        "temperature": 0.15,
+        "temperature": temperature,
         "max_tokens": max_tokens,
         **({"chat_template_kwargs": {"enable_thinking": False}} if nvidia else {"reasoning_effort": "none"}),
     }
@@ -190,6 +190,7 @@ def extract_json(text: str) -> Any:
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.I)
     text = re.sub(r"\s*```$", "", text)
+    text = re.sub(r'\\(\\|["/bfnrt]|u[0-9a-fA-F]{4})|\\', lambda m: m[0] if m[1] else "", text)  # a stray backslash breaks the JSON
     try:
         return json.loads(text)
     except json.JSONDecodeError:
@@ -334,6 +335,7 @@ def translate_batch(
                 ],
                 max_tokens=max_tokens,
                 model=model,
+                temperature=0.15 + 0.2 * attempt,  # the same question gets the same broken answer
             )
         try:
             parsed = extract_json(text)
