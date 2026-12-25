@@ -231,7 +231,16 @@ def source_articles(force: bool) -> dict[str, dict[str, Any]]:
     return by_slug
 
 
-def translation_prompt(language: str) -> str:
+def glossary(lang: str) -> str:
+    """The app's own planet and sign names, so an article never says "Mercury" in Latin sound-alikes."""
+    path = ARB_DIR / f"app_{lang}.arb"
+    if not path.exists():
+        return ""
+    en, tr = json.loads((ARB_DIR / "app_en.arb").read_text()), json.loads(path.read_text())
+    return "; ".join(f"{en[k]} = {tr[k]}" for k in en if re.match(r"astro(Body|Sign)[A-Z]", k) and tr.get(k))
+
+
+def translation_prompt(language: str, names: str = "") -> str:
     return (
         f"You are a precise literary and technical translator for PARABOLA, an astrology application. "
         f"Translate the JSON payload from English into {language}.\n"
@@ -244,6 +253,7 @@ def translation_prompt(language: str) -> str:
         "- The input is a JSON object {\"items\": [...]}. Return exactly one JSON object "
         "{\"items\": [...]} with the same number of items, the same order and the same keys. "
         "No markdown fences and no prose outside the JSON."
+        + (f"\n- Always use these names, inflected as the grammar needs: {names}." if names else "")
     )
 
 
@@ -265,7 +275,7 @@ def translate_batch(
         except Exception:
             pass
 
-    prompt = translation_prompt(LANG_NAMES.get(lang, lang))
+    prompt = translation_prompt(LANG_NAMES.get(lang, lang), glossary(lang))
     text = None
     for attempt in range(3):
         with _api_lock:
