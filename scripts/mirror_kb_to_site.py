@@ -63,6 +63,30 @@ esc = html.escape
 tag = lambda lang: lang.replace("_", "-")
 
 
+ENGLISH = set()  # every English string of the knowledgebase, filled by build(), to find what a translation left in English
+norm = lambda s: " ".join(s.split()).rstrip(".")
+
+
+def strings(x):
+    """Every piece of text in an article, paragraph by paragraph."""
+    if isinstance(x, str): yield from (norm(p) for p in re.split(r"\n\s*\n", x))
+    elif isinstance(x, (list, dict)):
+        for v in (x.values() if isinstance(x, dict) else x): yield from strings(v)
+
+
+def said(lang):
+    """Like esc, but text still in English on a translated page says so, or a screen reader reads it with the wrong voice."""
+    def e(s):
+        s = s or ""
+        return f'<span lang="en">{esc(s)}</span>' if lang != "en" and re.search(r"[A-Za-z]{3}", s) and norm(s) in ENGLISH else esc(s)
+    return e
+
+
+def en(lang):
+    """Marks a block that is written in English on every page."""
+    return "" if lang == "en" else ' lang="en" dir="ltr"'
+
+
 def page_path(lang, slug):
     """kb://bodies/saturn -> <lang>/bodies/saturn.html, the file under dist/kb."""
     return f"{lang}/" + re.sub(r"[^A-Za-z0-9/_.-]+", "-", slug.removeprefix("kb://")).strip("-/") + ".html"
@@ -123,7 +147,7 @@ def buy(source):
 
 def crumbs(lang, items):
     """Visible breadcrumb and its schema.org BreadcrumbList. items: [(name, url)]."""
-    nav = '<nav class="article-meta" aria-label="Breadcrumb">' + "".join(f'<a href="{u}">{esc(n)}</a>' for n, u in items[:-1]) + "</nav>"  # the page itself is the h1
+    e = said(lang); nav = '<nav class="article-meta" aria-label="Breadcrumb">' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in items[:-1]) + "</nav>"  # the page itself is the h1
     return nav, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": HOST + u} for i, (n, u) in enumerate(items)]}
 
 
@@ -139,8 +163,8 @@ def chrome():
     return (SITE / "src/_partials/head.html").read_text(), header, re.search(r'<footer class="site-footer">.*?</footer>', built, re.S)[0]
 
 
-def paras(text):
-    return "".join(f"<p>{esc(p.strip())}</p>" for p in re.split(r"\n\s*\n", text or "") if p.strip())
+def paras(text, e=esc):
+    return "".join(f"<p>{e(p.strip())}</p>" for p in re.split(r"\n\s*\n", text or "") if p.strip())
 
 
 def describe(a):
@@ -155,6 +179,8 @@ def sources_of(a):
 
 def shell(lang, title, head_extra, body, parts):
     head, header, footer = parts
+    if lang != "en":
+        for a in ('<a class="skip-link"', '<header class="site-header"', '<footer class="site-footer"'): header, footer = (x.replace(a, a + en(lang)) for x in (header, footer))
     return (f'<!doctype html><html lang="{tag(lang)}" class="no-js"{" dir=rtl" if lang == "ar" else ""}><head>{head}<title>{esc(title)}</title>{head_extra}'
             f'<style>{CSS}</style></head><body data-nav="kb">{header}<main id="main">{body}</main>{footer}</body></html>')
 
@@ -182,47 +208,49 @@ def seo(a, lang, here, date, title, trail, summary):
 
 def render(a, lang, L, titles, date, parts, cat="", prev=None, nxt=None, summary=None):
     here, exp = page_path(lang, a["slug"]), a.get("expansion") or {}
+    e = said(lang); sym = a.get("symbol") or ""; head = a["title"].replace(f"({sym} • ", "(") if sym else a["title"]  # the symbol is already in front
     cat = cat or a["category"]; hub = url(hub_path(lang, a["category"])); title = seo_title(a, lang, cat)
     nav, trail = crumbs(lang, [("PARABOLA Knowledgebase", f"/kb/{lang}/"), (cat, hub), (a["title"], url(here))])
     out = [f'<article{" data-pagefind-body" if lang == "en" else ""}><header class="article-head"><div class="wrap">{nav}',
-           f'<h1>{esc(a.get("symbol") or "")} {esc(a["title"])}</h1><p class="lede">{esc(a.get("subtitle") or "")}</p></div></header>',
+           f'<h1><span aria-hidden="true">{esc(sym)}</span> {e(a["title"]) if head == a["title"] else esc(head)}</h1><p class="lede">{e(a.get("subtitle"))}</p></div></header>',
            '<div class="wrap article-layout"><div class="article-body prose">']
     if summary: out.append(f'<div class="callout kb-brief"><h2 class="mark">In brief</h2><p>{esc(summary)}</p></div>')
     for key, field in (("notes", "preparationNotes"), ("astronomy", "astronomy"), ("astrology", "astrology")):
-        if a.get(field): out.append(f'<h2>{esc(L[key])}</h2>{paras(a[field])}')
+        if a.get(field): out.append(f'<h2>{esc(L[key])}</h2>{paras(a[field], e)}')
     if a.get("scienceFacts"):
-        out.append(f'<h2>{esc(L["facts"])}</h2><dl class="kb-facts">' + "".join(f'<div><dt>{esc(f["label"])}</dt><dd>{esc(f["value"])}</dd></div>' for f in a["scienceFacts"]) + "</dl>")
+        out.append(f'<h2>{esc(L["facts"])}</h2><dl class="kb-facts">' + "".join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}</dd></div>' for f in a["scienceFacts"]) + "</dl>")
     facts = [f for f in a.get("factoids") or [] if not f.get("isUserContributed")]
-    if facts: out.append(f'<h2>{esc(L["factoids"])}</h2><ul>' + "".join(f'<li><strong>{esc(f["term"])}</strong> ({esc(f["tradition"])}): {esc(f["text"])}</li>' for f in facts) + "</ul>")
-    if exp.get("inDepth"): out.append(f'<h2>{esc(L["depth"])}</h2>{paras(exp.get("disambiguation"))}{paras(exp["inDepth"])}')
+    if facts: out.append(f'<h2>{esc(L["factoids"])}</h2><ul>' + "".join(f'<li><strong>{e(f["term"])}</strong> ({e(f["tradition"])}): {e(f["text"])}</li>' for f in facts) + "</ul>")
+    if exp.get("inDepth"): out.append(f'<h2>{esc(L["depth"])}</h2>{paras(exp.get("disambiguation"), e)}{paras(exp["inDepth"], e)}')
     if exp.get("ambiguities"):
-        out.append(f'<h2>{esc(L["terms"])}</h2><ul>' + "".join(f'<li><strong>{esc(t.get("term", ""))}</strong><ul>' + "".join(
-            f'<li>{esc(m.get("traditionOrAuthor", ""))}: {esc(m.get("meaning", ""))}</li>' for m in t.get("meanings", [])) + "</ul></li>" for t in exp["ambiguities"]) + "</ul>")
+        out.append(f'<h2>{esc(L["terms"])}</h2><ul>' + "".join(f'<li><strong>{e(t.get("term"))}</strong><ul>' + "".join(
+            f'<li>{e(m.get("traditionOrAuthor"))}: {e(m.get("meaning"))}</li>' for m in t.get("meanings", [])) + "</ul></li>" for t in exp["ambiguities"]) + "</ul>")
     if exp.get("disagreements"):
         out.append(f'<h2>{esc(L["disagree"])}</h2><ul class="kb-disagree">' + "".join(
-            f'<li><strong>{esc(d["question"])}</strong> {esc(d["books"].rstrip("."))}' + (f' ({esc("; ".join(d["sources"]))})' if d.get("sources") else "")
-            + f'. {esc(d["practitioners"])}</li>' for d in exp["disagreements"]) + "</ul>")
-    if (srcs := sources_of(a)): out.append(f'<h2>{esc(L["sources"])}</h2><ol class="kb-sources">' + "".join(f"<li>{esc(s)}{buy(s)}</li>" for s in srcs) + "</ol>")
+            f'<li><strong>{e(d["question"])}</strong> {e(d["books"].rstrip("."))}' + (f' ({esc("; ".join(d["sources"]))})' if d.get("sources") else "")
+            + f'. {e(d["practitioners"])}</li>' for d in exp["disagreements"]) + "</ul>")
+    if (srcs := sources_of(a)): out.append(f'<h2>{esc(L["sources"])}</h2><ol class="kb-sources">' + "".join(f"<li>{e(s)}{buy(s).replace("<a ", "<a lang=en ", 1) if lang != "en" else buy(s)}</li>" for s in srcs) + "</ol>")
     seen = [t for t in dict.fromkeys(f["tradition"] for f in facts) if t in TRADITION_HUBS and TRADITION_HUBS[t] != a["slug"]]
-    if seen: out.append('<p class="kb-traditions">Traditions in this entry: ' + " · ".join(f'<a href="{url(page_path(lang, TRADITION_HUBS[t]))}">{esc(t.title())}</a>' for t in seen) + "</p>")
+    if seen: out.append('<p class="kb-traditions"' + en(lang) + '>Traditions in this entry: ' + " · ".join(f'<a href="{url(page_path(lang, TRADITION_HUBS[t]))}">{esc(t.title())}</a>' for t in seen) + "</p>")
     related = [s for s in a.get("relatedSlugs") or [] if s in titles]
-    if related: out.append(f'<h2>{esc(L["related"])}</h2><ul class="kb-related">' + "".join(f'<li><a href="{url(page_path(lang, s))}">{esc(titles[s])}</a></li>' for s in related) + "</ul>")
-    pager = (f'<a rel="prev" href="{url(page_path(lang, prev[0]))}">← {esc(prev[1])}</a>' if prev else "<span></span>") + f'<a href="{hub}">{esc(cat)}</a>' \
-        + (f'<a rel="next" href="{url(page_path(lang, nxt[0]))}">{esc(nxt[1])} →</a>' if nxt else "<span></span>")
+    if related: out.append(f'<h2>{esc(L["related"])}</h2><ul class="kb-related">' + "".join(f'<li><a href="{url(page_path(lang, s))}">{e(titles[s])}</a></li>' for s in related) + "</ul>")
+    pager = (f'<a rel="prev" href="{url(page_path(lang, prev[0]))}">← {e(prev[1])}</a>' if prev else "<span></span>") + f'<a href="{hub}">{e(cat)}</a>' \
+        + (f'<a rel="next" href="{url(page_path(lang, nxt[0]))}">{e(nxt[1])} →</a>' if nxt else "<span></span>")
     out.append(f'<nav class="kb-pager" aria-label="{esc(cat)}">{pager}</nav>')
-    out.append(f'<div class="callout kb-app"><h2 class="mark">Read it in PARABOLA</h2><p>For offline access, effortless navigation and the illustrations, '
+    out.append(f'<div class="callout kb-app"{en(lang)}><h2 class="mark">Read it in PARABOLA</h2><p>For offline access, effortless navigation and the illustrations, '
                f'read this in PARABOLA, the free and open-source astrology app, beside your own chart.</p><p class="btn-row">'
                f'<a class="btn btn--signal" href="/parabola/#download">Download PARABOLA</a><a class="btn" href="{REPO}">Source on GitHub</a></p></div>')
-    out.append(f'<section class="kb-cite" aria-labelledby="cite-{lang}"><h2 id="cite-{lang}" class="mark">Cite this page</h2>'
-               f'<p>Department of the Unseen. “{esc(a["title"])}.” <cite>PARABOLA Knowledgebase</cite>, updated {date}. {HOST}{url(here)}</p></section>')
-    out.append(f'<p class="article-meta">Updated <time datetime="{date}">{date}</time> · <a href="/kb/en/about">How these articles are written</a></p></div></div></article>')
+    out.append(f'<section class="kb-cite"{en(lang)} aria-labelledby="cite-{lang}"><h2 id="cite-{lang}" class="mark">Cite this page</h2>'
+               f'<p>Department of the Unseen. “{esc(a["title"]) if lang == "en" else f'<bdi lang="{tag(lang)}">{esc(a["title"])}</bdi>'}.” <cite>PARABOLA Knowledgebase</cite>, updated {date}. {HOST}{url(here)}</p></section>')
+    out.append(f'<p class="article-meta"{en(lang)}>Updated <time datetime="{date}">{date}</time> · <a href="/kb/en/about">How these articles are written</a></p></div></div></article>')
     return here, shell(lang, title, seo(a, lang, here, date, title, trail, summary), "".join(out), parts)
 
 
 def cards(lang, groups, names):
     """Category cards linking to each category page."""
+    e = said(lang)
     return '<ul class="kb-cats" role="list">' + "".join(
-        f'<li><a href="{url(hub_path(lang, c))}"><span>{len(groups[c])}</span><strong>{esc(names(c))}</strong>'
+        f'<li><a href="{url(hub_path(lang, c))}"><span>{len(groups[c])}</span><strong>{e(names(c))}</strong>'
         + (f"<small>{esc(CAT_EN[c][1])}</small>" if lang == "en" and c in CAT_EN else "") + "</a></li>" for c in ordered(groups)) + "</ul>"
 
 
@@ -232,11 +260,11 @@ FEATURED = ["kb://traditions/the-magi-and-the-star-of-bethlehem"]
 
 def featured(lang, arts):
     """A card for each featured article this language has, in the category cards' style."""
-    by = {a["slug"]: a for a in arts}
+    by = {a["slug"]: a for a in arts}; e = said(lang)
     picks = [by[s] for s in FEATURED if s in by]
     return ('<ul class="kb-cats kb-featured" role="list" aria-label="Featured">' + "".join(
-        f'<li><a href="{url(page_path(lang, a["slug"]))}"><span>{esc(a.get("symbol") or "★")}</span><strong>{esc(a["title"])}</strong>'
-        f'<small>{esc(a.get("subtitle") or "")}</small></a></li>' for a in picks) + "</ul>") if picks else ""
+        f'<li><a href="{url(page_path(lang, a["slug"]))}"><span aria-hidden="true">{esc(a.get("symbol") or "★")}</span><strong>{e(a["title"])}</strong>'
+        f'<small>{e(a.get("subtitle"))}</small></a></li>' for a in picks) + "</ul>") if picks else ""
 
 
 def ordered(groups):
@@ -254,19 +282,19 @@ def hreflangs(path_of):
 
 
 def index_page(lang, arts, parts):
-    groups, names = group(arts), cat_names(lang)
+    groups, names, e = group(arts), cat_names(lang), said(lang)
     langs = "".join(f'<a href="/kb/{l}/" hreflang="{tag(l)}" lang="{tag(l)}">{NAMES[l]}</a>' for l in LANGS)
-    item = lambda a: f'<li data-k="{esc(" ".join(a.get("keywords") or []).lower())}"><a href="{url(page_path(lang, a["slug"]))}">{esc(a["title"])}</a></li>'
-    body = (f'<header class="article-head"><div class="wrap"><h1>PARABOLA Knowledgebase</h1><p class="lede">{len(arts)} sourced articles on astrology and the astronomy behind it: '
+    item = lambda a: f'<li data-k="{esc(" ".join(a.get("keywords") or []).lower())}"><a href="{url(page_path(lang, a["slug"]))}">{e(a["title"])}</a></li>'
+    body = (f'<header class="article-head"><div class="wrap"><h1{en(lang)}>PARABOLA Knowledgebase</h1><p class="lede"{en(lang)}>{len(arts)} sourced articles on astrology and the astronomy behind it: '
             f'planets, signs, houses, aspects, fixed stars, nakshatras, lunar mansions, decans and the traditions that use them. Free to read in fifteen languages.</p>'
             f'<nav class="kb-langs" aria-label="Languages">{langs}</nav></div></header><div class="wrap">'
-            + ('<div class="kb-search" data-pagefind-ui role="search" aria-label="Search the Knowledgebase"></div>'
+            + ('<div class="kb-search" data-pagefind-ui></div>'
                '<p class="kb-meta-links">' + "".join(f'<a href="/kb/en/{f}/">{n}</a> · ' for k, (f, n, _) in KINDS.items() if any(GUIDES.glob("*.json")) and any(
                    json.loads(g.read_text()).get("status") == "ready" and json.loads(g.read_text())["kind"] == k for g in GUIDES.glob("*.json")))
                + '<a href="/kb/en/about">How these articles are written</a> · <a href="/kb/en/changes">What’s new</a> · <a href="/tools/">Free sky tools</a></p>' if lang == "en" else "")
-            + ("" if lang == "en" else '<div class="kb-filter" data-kb-filter hidden><label for="kb-q">Find an article</label><input id="kb-q" type="search" autocomplete="off" spellcheck="false">'
+            + ("" if lang == "en" else '<div class="kb-filter" data-kb-filter lang="en" dir="ltr" hidden><label for="kb-q">Find an article</label><input id="kb-q" type="search" autocomplete="off" spellcheck="false">'
             '<p data-kb-count aria-live="polite"></p></div>') + f'{featured(lang, arts)}{cards(lang, groups, names)}<div class="prose" data-kb-list>'
-            + "".join(f'<section><h2><a href="{url(hub_path(lang, c))}">{esc(names(c))}</a></h2><ul>' + "".join(item(a) for a in groups[c]) + "</ul></section>" for c in ordered(groups))
+            + "".join(f'<section><h2><a href="{url(hub_path(lang, c))}">{e(names(c))}</a></h2><ul>' + "".join(item(a) for a in groups[c]) + "</ul></section>" for c in ordered(groups))
             + "</div></div>")
     desc = f"Free astrology reference: {len(arts)} sourced articles on planets, signs, houses, aspects, fixed stars, nakshatras, lunar mansions, decans, Sabian symbols and astrological traditions."
     site = {"@type": "WebSite", "name": "PARABOLA Knowledgebase", "url": f"{HOST}/kb/en/", "inLanguage": [tag(l) for l in LANGS], "publisher": ORG, "description": desc}
@@ -280,11 +308,11 @@ def index_page(lang, arts, parts):
 
 def hub_page(lang, cat, arts, parts, date):
     """One page per category: an introduction and every article in it, for readers and for search engines."""
-    name = cat_names(lang)(cat); here = hub_path(lang, cat); link = HOST + url(here)
+    e = said(lang); name = cat_names(lang)(cat); here = hub_path(lang, cat); link = HOST + url(here)
     intro = CAT_EN[cat][1] if lang == "en" and cat in CAT_EN else ""
     nav, trail = crumbs(lang, [("PARABOLA Knowledgebase", f"/kb/{lang}/"), (name, url(here))])
-    body = (f'<header class="article-head"><div class="wrap">{nav}<h1>{esc(name)}</h1><p class="lede">{esc(intro)}</p></div></header><div class="wrap prose"><ul class="kb-list">'
-            + "".join(f'<li><a href="{url(page_path(lang, a["slug"]))}">{esc(a["title"])}</a><span>{esc(a.get("subtitle") or "")}</span></li>' for a in arts) + "</ul></div>")
+    body = (f'<header class="article-head"><div class="wrap">{nav}<h1>{e(name)}</h1><p class="lede">{esc(intro)}</p></div></header><div class="wrap prose"><ul class="kb-list">'
+            + "".join(f'<li><a href="{url(page_path(lang, a["slug"]))}">{e(a["title"])}</a><span>{e(a.get("subtitle"))}</span></li>' for a in arts) + "</ul></div>")
     page = {"@type": "CollectionPage", "name": name, "url": link, "inLanguage": tag(lang), "dateModified": date, "publisher": ORG, "description": intro or name,
             "mainEntity": {"@type": "DefinedTermSet", "name": name, "url": link, "hasDefinedTerm": [
                 {"@type": "DefinedTerm", "name": a["title"], "url": HOST + url(page_path(lang, a["slug"]))} for a in arts]}}
@@ -334,6 +362,7 @@ def build():
     subprocess.run(["node", "build.mjs"], cwd=SITE, check=True)       # the site's own build; it starts dist/ from scratch
     parts, date, full, sitemaps = chrome(), updated(), [], {}
     summaries = json.loads(SUMMARIES.read_text()) if SUMMARIES.exists() else {}
+    ENGLISH.update(x for a in articles("en") for x in strings(a)); ENGLISH.update(map(norm, labels("en").values())); ENGLISH.update(["PARABOLA Knowledgebase"] + [c[0] for c in CAT_EN.values()])
     for lang in LANGS:
         arts, L, names = articles(lang), labels(lang), cat_names(lang); titles = {a["slug"]: a["title"] for a in arts}; urls = sitemaps.setdefault(lang, [])
         assert not any(a["slug"].endswith("/index") for a in arts), "an article would replace a category page"
@@ -365,9 +394,14 @@ def build():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<sitemap><loc>{HOST}/kb/sitemaps/{l}.xml</loc><lastmod>{date}</lastmod></sitemap>" for l in sitemaps) + "</sitemapindex>")
     subprocess.run(["npx", "--yes", "pagefind@1", "--site", str(DIST), "--glob", "kb/en/**/*.html", "--output-subdir", "kb/pagefind"], check=True, capture_output=True)
-    with open(DIST / "robots.txt", "a") as f: f.write(f"Sitemap: {HOST}/kb/sitemap.xml\n")
-    with open(DIST / "_redirects", "a") as f: f.write("/kb /kb/en/ 301\n")
-    with open(DIST / "_headers", "a") as f: f.write("\n/kb/*.md\n  Content-Type: text/markdown; charset=utf-8\n/kb/pagefind/*\n  Cache-Control: public, max-age=3600\n")
+    missing = [n for n in ("pagefind.js", "pagefind-ui.js", "pagefind-ui.css", "pagefind-entry.json") if not (OUT / "pagefind" / n).exists()]
+    if missing: sys.exit(f"The search index is incomplete, so nothing is published: {missing}")
+    if "/kb/sitemap.xml" not in (DIST / "robots.txt").read_text():
+        with open(DIST / "robots.txt", "a") as f: f.write(f"Sitemap: {HOST}/kb/sitemap.xml\n")
+    if not re.search(r"^/kb\s", (DIST / "_redirects").read_text(), re.M):  # Cloudflare refuses the whole deploy over a repeated rule
+        with open(DIST / "_redirects", "a") as f: f.write("/kb /kb/en/ 301\n")
+    if "/kb/pagefind/*" not in (DIST / "_headers").read_text():
+        with open(DIST / "_headers", "a") as f: f.write("\n/kb/*.md\n  Content-Type: text/markdown; charset=utf-8\n/kb/pagefind/*\n  Cache-Control: public, max-age=3600\n")
 
 
 GUIDES = SITE / "content/kb/guides"  # written and checked by scripts/kb_guides.py
@@ -525,6 +559,9 @@ def test():
     assert "<title>1st House in Astrology: Meaning and Traditions | PARABOLA Knowledgebase</title>" in t2 and "<img" not in t2
     assert 'content="The first house is the body."' in t2 and "In brief" in t2 and '"DefinedTerm"' in t2 and "Cite this page" in t2 and "/parabola/#download" in t2
     assert t2.count("Find this book") == 1 and 'href="/kb/en/traditions/hellenistic-and-medieval-methods">Hellenistic' in t2
+    ENGLISH.add("Left in English"); _, t3 = render({"slug": "kb://x/y", "category": "x", "title": "Χ (♄ • Ψ)", "symbol": "♄", "subtitle": "Left in English.", "astronomy": "Ελληνικά"}, "el",
+                                                  {k: k for k in LABELS}, {}, "2026-01-01", (parts[0], '<header class="site-header"></header>', parts[2]))
+    assert '<span lang="en">Left in English.</span>' in t3 and '<header class="site-header" lang="en"' in t3 and "<p>Ελληνικά</p>" in t3 and "</span> Χ (Ψ)</h1>" in t3 and 'lang="en"><head' not in t3
     assert '"BreadcrumbList"' in t2 and '<a href="/kb/en/houses/">' in t2 and 'rel="next" href="/kb/en/houses/2"' in t2 and len(describe({"title": "", "astrology": "word " * 99})) <= 156
     assert served("dist/kb/en/bodies/saturn.html") == HOST + "/kb/en/bodies/saturn" and served("dist/kb/en/index.html") == HOST + "/kb/en/" and served("dist/x.css") is None
     assert seo_title({"title": "♈ Aries (Mesha)", "category": "signs"}, "en", "") .startswith("Aries Zodiac Sign:")
