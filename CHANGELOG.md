@@ -17,6 +17,9 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **All 107 ordinary functions of Swiss Ephemeris 3.01.01 are now in the core**; 62 were missing. New are heliacal risings and settings, limiting magnitude and arcus visionis; solar and lunar eclipses for one place; occultations of planets and stars; Saros numbers; house positions in every system and Gauquelin sectors; crossings of the Sun, Moon and planets; orbital elements; and positions seen from another planet. They are for programs that use the core; the app has no new screens for them yet.
 - **1,710 more stars in the core**, with the IAU's names. Rigel, Capella, Procyon, Betelgeuse, Achernar, Altair, Pollux, Castor, Deneb and Canopus were not found by name.
 
+### Fixed (knowledgebase credits)
+- **Al-Biruni gets the credit for his own book.** 37 articles on lunar mansions, stars and related topics credited *Alberuni's India* to W. W. Hunter, in English and 14 translations.
+
 ### Fixed (display)
 - **Linux: large wheels are drawn cleanly.** Wheels wider than about 500 pixels had a grey, blocky ring and a square behind the zodiac, and wide cards a wedge at the left; with the Liquid Glass theme, panels could turn half black. These were faults of Flutter's new Linux renderer, which is now switched off.
 - **Chart times no longer show a minute early.** A birth at 13:00 could read 12:59 (the example chart did). Only the display was wrong, not the chart.
