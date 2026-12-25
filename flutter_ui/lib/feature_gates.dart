@@ -1,5 +1,9 @@
 import 'package:flutter/foundation.dart';
 
+/// True in the second copy of the app: the one on the TV, at desktop size, that
+/// follows the phone. Set once, before `runApp`, in `externalDisplayMain`.
+bool isCastStage = false;
+
 /// Centralized release feature gates for PARABOLA UI.
 ///
 /// Unready surfaces (AR Sky Camera, Messaging Stickers, Direct Cloud
@@ -35,8 +39,9 @@ class ParabolaFeatureGates {
   @visibleForTesting
   static bool? debugOverrideMediaProductionEnabled;
 
+  /// Off on the TV itself, which must not offer to cast or report back.
   static bool get castingEnabled =>
-      debugOverrideCastingEnabled ?? _kReleaseCastingEnabled;
+      !isCastStage && (debugOverrideCastingEnabled ?? _kReleaseCastingEnabled);
 
   static bool get knowledgeLibraryEnabled =>
       debugOverrideKnowledgeLibraryEnabled ?? _kReleaseKnowledgeLibraryEnabled;

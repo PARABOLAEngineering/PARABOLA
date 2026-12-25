@@ -374,6 +374,10 @@ final class ParabolaPlatformManager: NSObject,
             externalStageChannel?.invokeMethod("onStageStateUpdated", arguments: stateJson)
             result(externalEngine != nil)
 
+        case "stageInput":
+            externalStageChannel?.invokeMethod("onStageInput", arguments: call.arguments)
+            result(externalStageChannel != nil)
+
         case "disconnectExternalDisplay":
             suppressExternalDisplay = true
             teardownExternalDisplay()
@@ -1122,9 +1126,6 @@ final class ParabolaPlatformManager: NSObject,
             switch call.method {
             case "getInitialStageState":
                 result(self.latestStageStateJson)
-            case "onRemoteAction":
-                self.channel?.invokeMethod("onStageRemoteAction", arguments: call.arguments)
-                result(true)
             default:
                 result(FlutterMethodNotImplemented)
             }

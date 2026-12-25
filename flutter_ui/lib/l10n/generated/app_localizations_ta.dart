@@ -4667,6 +4667,13 @@ class AppLocalizationsTa extends AppLocalizations {
       'கேட்கை சுழற்ற டிரேக் செய்யவும் TV Globe அல்லது Sky camera';
 
   @override
+  String get shellTvTrackpadHint =>
+      'ஒரு விரலால் சுட்டியை நகர்த்தவும், கிளிக் செய்ய தட்டவும். இரு விரல்களால் உருட்டவும் அல்லது பெரிதாக்கவும்.';
+
+  @override
+  String get shellTvType => 'டிவியில் தட்டச்சு செய்க';
+
+  @override
   String get shellZoomOut => 'Zoom Out';
 
   @override
@@ -4749,15 +4756,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return '$url நகலெடுக்கப்பட்டது';
   }
-
-  @override
-  String get shellRemoteMode => 'Remote Mode';
-
-  @override
-  String get shellSimulateTv => 'Simulate TV + Remote';
-
-  @override
-  String get shellPreviewTvStage => 'Preview TV Stage';
 
   @override
   String get shellDisconnectStage => 'Active Stage ஐத் துண்டிக்கவும்';

@@ -4501,6 +4501,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shellTrackpadHint => '拖动旋转 TV 星球仪或天空摄像机';
 
   @override
+  String get shellTvTrackpadHint => '单指移动指针，轻点即可点击。双指滚动或缩放。';
+
+  @override
+  String get shellTvType => '在电视上输入';
+
+  @override
   String get shellZoomOut => '缩小';
 
   @override
@@ -4578,15 +4584,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return '已复制 $url';
   }
-
-  @override
-  String get shellRemoteMode => '遥控模式';
-
-  @override
-  String get shellSimulateTv => '模拟 TV + 遥控器';
-
-  @override
-  String get shellPreviewTvStage => '预览 TV 舞台';
 
   @override
   String get shellDisconnectStage => '断开活动舞台连接';
@@ -20498,6 +20495,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get shellTrackpadHint => '拖动旋转 TV 星球仪或天空摄像机';
 
   @override
+  String get shellTvTrackpadHint => '单指移动指针，轻点即可点击。双指滚动或缩放。';
+
+  @override
+  String get shellTvType => '在电视上输入';
+
+  @override
   String get shellZoomOut => '缩小';
 
   @override
@@ -20575,15 +20578,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String shellCopiedUrl(String url) {
     return '已复制 $url';
   }
-
-  @override
-  String get shellRemoteMode => '遥控模式';
-
-  @override
-  String get shellSimulateTv => '模拟 TV + 遥控器';
-
-  @override
-  String get shellPreviewTvStage => '预览 TV 舞台';
 
   @override
   String get shellDisconnectStage => '断开活动舞台连接';
@@ -36497,6 +36491,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shellTrackpadHint => '拖曳以旋轉 TV 地球儀或天空相機';
 
   @override
+  String get shellTvTrackpadHint => '單指移動指標，輕點即可點按。雙指捲動或縮放。';
+
+  @override
+  String get shellTvType => '在電視上輸入';
+
+  @override
   String get shellZoomOut => '縮小';
 
   @override
@@ -36574,15 +36574,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String shellCopiedUrl(String url) {
     return '已複製 $url';
   }
-
-  @override
-  String get shellRemoteMode => '遙控模式';
-
-  @override
-  String get shellSimulateTv => '模擬 TV + 遙控器';
-
-  @override
-  String get shellPreviewTvStage => '預覽 TV 舞台';
 
   @override
   String get shellDisconnectStage => '中斷活動舞台連線';

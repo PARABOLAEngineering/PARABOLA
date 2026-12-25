@@ -43,6 +43,7 @@ import android.util.Base64
 import android.view.Display
 import android.view.InputDevice
 import android.view.MotionEvent
+import android.view.WindowManager
 import android.webkit.MimeTypeMap
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -107,6 +108,7 @@ class MainActivity : FlutterActivity() {
 
     private var displayManager: DisplayManager? = null
     private var activePresentation: ParabolaTvPresentation? = null
+    private var castDisplay: ParabolaCastDisplay? = null
     private var latestStageStateJson: String = "{}"
     private var suppressPresentation: Boolean = false
     private var arSkyBridge: ParabolaArSkyBridge? = null
@@ -145,6 +147,7 @@ class MainActivity : FlutterActivity() {
         }
         arSkyBridge = null
         displayManager?.unregisterDisplayListener(displayListener)
+        stopCastStream()
         (getSystemService(Context.INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(padListener)
         dismissPresentationOnly()
         WatchCommandInbox.onEnqueued = null
@@ -417,6 +420,18 @@ class MainActivity : FlutterActivity() {
                 latestStageStateJson = stateJson
                 activePresentation?.pushStageState(stateJson)
                 result.success(activePresentation != null)
+            }
+
+            "stageInput" -> {
+                activePresentation?.stageInput(call.arguments)
+                result.success(activePresentation != null)
+            }
+
+            "startCastStream" -> startCastStream(call, result)
+
+            "stopCastStream" -> {
+                stopCastStream()
+                result.success(true)
             }
 
             "disconnectExternalDisplay" -> {
@@ -1018,27 +1033,74 @@ class MainActivity : FlutterActivity() {
         return displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY }
     }
 
+    /** Shows the app at desktop size on a hidden screen and streams it to the TV. */
+    private fun startCastStream(call: MethodCall, result: MethodChannel.Result) {
+        stopCastStream()
+        dismissPresentationOnly()
+        fun int(name: String) = call.argument<Number>(name)!!.toInt()
+        Thread {
+            // Encoder and socket setup can block; the window itself needs the main thread.
+            val cast = try {
+                ParabolaCastDisplay(
+                    this,
+                    java.net.InetAddress.getByName(call.argument<String>("host")!!),
+                    int("port"), int("senderSsrc"), int("receiverSsrc"),
+                    call.argument<ByteArray>("aesKey")!!, call.argument<ByteArray>("aesIvMask")!!,
+                    int("width"), int("height"), int("fps"), int("bitrate"),
+                ) {
+                    runOnUiThread {
+                        stopCastStream()
+                        methodChannel?.invokeMethod("onCastStreamStopped", null)
+                    }
+                }
+            } catch (e: Exception) {
+                android.util.Log.w("ParabolaCast", "Could not start the TV stream", e)
+                null
+            }
+            runOnUiThread {
+                if (cast == null || isDestroyed) {
+                    cast?.stop()
+                    result.success(false)
+                    return@runOnUiThread
+                }
+                castDisplay = cast
+                val shown = presentOn(cast.display)
+                // Android turns every screen off with the phone's own.
+                if (shown) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                else stopCastStream()
+                result.success(shown)
+            }
+        }.start()
+    }
+
+    private fun stopCastStream() {
+        val cast = castDisplay ?: return
+        castDisplay = null
+        dismissPresentationOnly()
+        cast.stop()
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    private fun presentOn(target: Display): Boolean = try {
+        val pres = ParabolaTvPresentation(this, target, latestStageStateJson)
+        pres.show()
+        activePresentation = pres
+        true
+    } catch (e: Exception) {
+        android.util.Log.w("ParabolaCast", "Could not show the app on the second screen", e)
+        activePresentation = null
+        false
+    }
+
     private fun syncExternalDisplayState(notifyFlutter: Boolean) {
+        // While streaming, the hidden screen owns the one second copy of the app.
+        if (castDisplay != null) return
         val presDisplay = findPresentationDisplay()
         if (presDisplay != null && !suppressPresentation) {
             val currentId = activePresentation?.display?.displayId
             if (currentId != presDisplay.displayId) {
                 dismissPresentationOnly()
-                try {
-                    val pres = ParabolaTvPresentation(
-                        this,
-                        presDisplay,
-                        latestStageStateJson
-                    ) { actionMap ->
-                        runOnUiThread {
-                            methodChannel?.invokeMethod("onStageRemoteAction", actionMap)
-                        }
-                    }
-                    pres.show()
-                    activePresentation = pres
-                } catch (_: Throwable) {
-                    activePresentation = null
-                }
+                presentOn(presDisplay)
             }
         } else {
             dismissPresentationOnly()

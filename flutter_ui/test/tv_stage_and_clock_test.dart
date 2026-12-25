@@ -34,24 +34,20 @@ CastStageSnapshot snap({String mode = 'chart'}) => CastStageSnapshot(
 void main() {
   tearDown(() => AppThemeController.instance.resetForTest());
 
-  testWidgets('TV workspace fills 1920x1080 with no overflow and taps switch views',
+  testWidgets('TV workspace fills 1920x1080 with no overflow',
       (tester) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(MaterialApp(
       theme: AppTheme.themeData,
-      home: WideStageScreen(snapshotOverride: snap()),
+      home: TvWorkspace(st: snap()),
     ));
     await tester.pump();
     expect(tester.takeException(), isNull);
     expect(find.text('Ana'), findsOneWidget);
     expect(find.text('Night Sky'), findsOneWidget);
     expect(find.text('Cancer'), findsOneWidget); // rising from cusp 1 = 100°
-    await tester.tap(find.text('Globe'));
-    await tester.pump();
-    expect(CastSessionService.instance.state.viewMode, 'acg_globe');
-    await CastSessionService.instance.resetForTest();
   });
 
   testWidgets('Chromecast frame is a real 1920x1080 PNG of the workspace', (tester) async {

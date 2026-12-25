@@ -6,12 +6,10 @@ import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
-import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../planetarium/planetarium_renderer.dart';
 import '../planetarium/planetarium_scene.dart';
 import '../services/cast_session_service.dart';
-import '../services/platform_service.dart';
 import '../theme.dart';
 import 'acg_globe_painter.dart';
 import 'acg_view_screen.dart' show AcgWorldMapPainter;
@@ -22,268 +20,6 @@ import '../media/studio/slide_renderer.dart';
 
 double _bodyLonDeg(Map<String, dynamic> m) =>
     ((m['lon'] ?? m['longitude'] ?? 0) as num).toDouble();
-
-/// Root Flutter entrypoint widget hosted by native secondary engines (Android
-/// `ParabolaTvPresentation` / iOS AirPlay `UIScreen`) running `"externalDisplayMain"`.
-class ParabolaExternalStageApp extends StatefulWidget {
-  const ParabolaExternalStageApp({super.key});
-
-  @override
-  State<ParabolaExternalStageApp> createState() =>
-      _ParabolaExternalStageAppState();
-}
-
-class _ParabolaExternalStageAppState extends State<ParabolaExternalStageApp> {
-  StreamSubscription<Map<String, dynamic>>? _stageSub;
-  CastStageSnapshot _overrideSnapshot = CastSessionService.instance.state;
-  bool _hasPlatformPush = false;
-
-  @override
-  void initState() {
-    super.initState();
-    ParabolaPlatformService.instance.getInitialExternalStageState().then((raw) {
-      if (raw != null && mounted) {
-        setState(() {
-          _overrideSnapshot = _overrideSnapshot.mergeFullPayload(raw);
-          _hasPlatformPush = true;
-        });
-      }
-    });
-    _stageSub =
-        ParabolaPlatformService.instance.externalStageStream.listen((raw) {
-      final base = _hasPlatformPush
-          ? _overrideSnapshot
-          : CastSessionService.instance.state;
-      final next = base.mergeFullPayload(raw);
-      if (mounted) {
-        setState(() {
-          _overrideSnapshot = next;
-          _hasPlatformPush = true;
-        });
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _stageSub?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: AppThemeController.instance,
-      builder: (context, _) => MaterialApp(
-        title: 'PARABOLA Wide Stage',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.themeData,
-        home: _hasPlatformPush
-            ? WideStageScreen(snapshotOverride: _overrideSnapshot)
-            : const WideStageScreen(),
-      ),
-    );
-  }
-}
-
-/// 16:9 Wide Display / TV / Desktop Stage synchronized with phone remote control
-/// via `CastSessionService` (or external secondary-display MethodChannel payloads).
-class WideStageScreen extends StatelessWidget {
-  final CastStageSnapshot? snapshotOverride;
-  final bool showExitButton;
-
-  const WideStageScreen({
-    super.key,
-    this.snapshotOverride,
-    this.showExitButton = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: CastSessionService.instance,
-      builder: (context, _) {
-        final st = snapshotOverride ?? CastSessionService.instance.state;
-        return Scaffold(
-          key: const Key('wide_stage_screen'),
-          backgroundColor: AppTheme.background,
-          body: SafeArea(
-            child: Column(
-              children: [
-                if (MediaQuery.sizeOf(context).width < 760 || showExitButton)
-                  _StageHeaderBar(st: st, showExitButton: showExitButton),
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final isWide = constraints.maxWidth >= 760;
-                      if (isWide) {
-                        // The TV workspace, scaled to whatever the screen is.
-                        return FittedBox(
-                          child: TvWorkspace(st: st, interactive: true),
-                        );
-                      }
-                      return SingleChildScrollView(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              height: math.min(
-                                  420, constraints.maxWidth * 0.92),
-                              child: _StagePrimaryCanvas(st: st),
-                            ),
-                            const SizedBox(height: 12),
-                            SizedBox(
-                              height: 360,
-                              child: _StageTelemetrySidebar(st: st),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _StageHeaderBar extends StatelessWidget {
-  final CastStageSnapshot st;
-  final bool showExitButton;
-
-  const _StageHeaderBar({required this.st, required this.showExitButton});
-
-  String _modeLabel(AppLocalizations l10n, String mode) {
-    switch (mode) {
-      case 'acg_globe':
-        return l10n.chartStageModeAcgGlobe;
-      case 'planetarium_sky':
-        return l10n.chartStageModeNightSky;
-      case 'planetarium_solar':
-        return l10n.chartStageModeOrrery;
-      case 'synastry':
-        return l10n.chartStageModeSynastry;
-      case 'zr':
-        return l10n.chartStageModeZr;
-      case 'year_ephemeris':
-        return l10n.chartStageModeYearEphemeris;
-      default:
-        return l10n.chartStageModeWheel;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = l10nOf(context);
-    final jdText = formatChartMoment(st.jdUt,
-        lat: st.lat, lon: st.lon, hasLocation: st.hasLocation);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppTheme.appBarSurface,
-        border: Border(bottom: BorderSide(color: AppTheme.border)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: AppTheme.secondary.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: AppTheme.secondary.withValues(alpha: 0.45),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(PIcons.cast_connected_rounded,
-                    color: AppTheme.secondary, size: 15),
-                const SizedBox(width: 6),
-                Text(
-                  _modeLabel(l10n, st.viewMode),
-                  style: TextStyle(
-                    color: AppTheme.secondary,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.0,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  st.title.isEmpty ? l10n.chartStageDefaultTitle : st.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppTheme.text,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                Text(
-                  '${st.subtitle} • $jdText',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppTheme.textMuted,
-                    fontSize: 11,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (st.frozen)
-            Container(
-              margin: const EdgeInsets.only(right: 10),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppTheme.warning.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: AppTheme.warning.withValues(alpha: 0.5),
-                ),
-              ),
-              child: Text(
-                l10n.chartStageFrozen,
-                style: TextStyle(
-                  color: AppTheme.warning,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-          Text(
-            st.deviceName.isNotEmpty ? st.deviceName : l10n.chartStageWideDisplay,
-            style: TextStyle(
-              color: AppTheme.gold,
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (showExitButton) ...[
-            const SizedBox(width: 10),
-            IconButton(
-              tooltip: l10n.chartStageClosePreview,
-              icon: Icon(PIcons.close_rounded, color: AppTheme.text),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
 
 class _StagePrimaryCanvas extends StatelessWidget {
   final CastStageSnapshot st;
@@ -566,229 +302,6 @@ class _StageZrPanel extends StatelessWidget {
   }
 }
 
-class _StageTelemetrySidebar extends StatelessWidget {
-  final CastStageSnapshot st;
-
-  const _StageTelemetrySidebar({required this.st});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = l10nOf(context);
-    final planets = st.planets;
-    final selIdx = st.selectedPlanetIndex;
-    final selected =
-        (selIdx != null && selIdx >= 0 && selIdx < planets.length)
-            ? planets[selIdx]
-            : null;
-    final aspects = st.aspects;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppTheme.border),
-      ),
-      padding: const EdgeInsets.all(14),
-      child: ListView(
-        children: [
-          if (selected != null) ...[
-            Container(
-              padding: const EdgeInsets.all(12),
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
-                color: AppTheme.gold.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppTheme.gold.withValues(alpha: 0.45)),
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    bodyGlyph((selected['name'] as String?) ?? ''),
-                    style: TextStyle(fontSize: 24, color: AppTheme.gold),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.chartStageSpotlight(localizeAstroName(l10n, '${selected['name']}')),
-                          style: TextStyle(
-                            color: AppTheme.gold,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        Text(
-                          '${formatSignDms(_bodyLonDeg(selected), includeSeconds: false)}'
-                          '${selected['isRetrograde'] == true ? ' ℞' : ''}'
-                          '${selected['house'] != null ? ' • ${l10n.chartHouseN('${selected['house']}')}' : ''}',
-                          style: TextStyle(
-                            color: AppTheme.text,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-          Text(
-            l10n.chartStagePlanetaryPositions,
-            style: TextStyle(
-              color: AppTheme.secondary,
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.2,
-            ),
-          ),
-          const SizedBox(height: 8),
-          if (planets.isEmpty)
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppTheme.surfaceHighlight,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(
-                l10n.chartStageGeometryReady(st.hasLocation ? '${st.lat.toStringAsFixed(2)}°, ${st.lon.toStringAsFixed(2)}°' : l10n.chartStageHouseless),
-                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
-              ),
-            )
-          else
-            for (var i = 0; i < planets.length; i++)
-              Container(
-                margin: const EdgeInsets.only(bottom: 4),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: i == selIdx
-                      ? AppTheme.secondary.withValues(alpha: 0.14)
-                      : AppTheme.surfaceHighlight,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 24,
-                      child: Text(
-                        bodyGlyph((planets[i]['name'] as String?) ?? ''),
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: AppTheme.secondary,
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        localizeAstroName(l10n, (planets[i]['name'] as String?) ?? l10n.chartStageBody),
-                        style: TextStyle(
-                          color: AppTheme.text,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      formatSignDms(_bodyLonDeg(planets[i]),
-                          includeSeconds: false, shortSign: true),
-                      style: TextStyle(
-                        color: AppTheme.textMuted,
-                        fontSize: 12,
-                      ),
-                    ),
-                    if (planets[i]['house'] != null) ...[
-                      const SizedBox(width: 8),
-                      Text(
-                        'H${planets[i]['house']}',
-                        style: TextStyle(
-                          color: AppTheme.gold,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-          if (st.showAspects && aspects.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Text(
-              l10n.chartStageKeyAspects,
-              style: TextStyle(
-                color: AppTheme.secondary,
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.2,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: aspects.take(10).map((a) {
-                final b1 = (a['bodyA'] ?? a['body1'] ?? '') as String;
-                final b2 = (a['bodyB'] ?? a['body2'] ?? '') as String;
-                final typ = (a['aspectName'] ?? a['aspectType'] ?? '') as String;
-                final orb = ((a['orbDeg'] ?? a['orb']) as num?)?.toDouble() ?? 0.0;
-                final col = kAspectColors[typ] ?? AppTheme.border;
-                return Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: AppTheme.surfaceHighlight,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: col.withValues(alpha: 0.55)),
-                  ),
-                  child: Text(
-                    '${localizeAstroName(l10n, b1)} ${kAspectGlyphs[typ] ?? typ} ${localizeAstroName(l10n, b2)} (${formatDecimal(orb, 1)}°)',
-                    style: TextStyle(color: AppTheme.text, fontSize: 11),
-                  ),
-                );
-              }).toList(),
-            ),
-          ],
-          if (st.showLots && st.lots.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Text(
-              l10n.chartStageHermeticLots,
-              style: TextStyle(
-                color: AppTheme.secondary,
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.2,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: st.lots.map((l) {
-                return Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: AppTheme.surfaceHighlight,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppTheme.border),
-                  ),
-                  child: Text(
-                    '${localizeAstroName(l10n, '${l['name']}')}: ${formatSignDms(_bodyLonDeg(l), includeSeconds: false, shortSign: true)}',
-                    style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
-                  ),
-                );
-              }).toList(),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
 // ── 10-foot TV workspace ─────────────────────────────────────────────────────
 
 /// The views the TV can show, in the order the phone's ◀ ▶ cycle through.
@@ -823,11 +336,7 @@ const _aspectGlyphs = {
 /// the main canvas and a chart sidebar, sized for reading from a couch.
 class TvWorkspace extends StatelessWidget {
   final CastStageSnapshot st;
-  /// Tapping a view switches to it (wired screens, desktop preview). On a
-  /// Chromecast the bar only shows where the phone remote is.
-  final bool interactive;
-
-  const TvWorkspace({super.key, required this.st, this.interactive = false});
+  const TvWorkspace({super.key, required this.st});
 
   @override
   Widget build(BuildContext context) {
@@ -853,7 +362,7 @@ class TvWorkspace extends StatelessWidget {
           children: [
             _TvHeader(st: st),
             const SizedBox(height: 26),
-            _TvNavBar(st: st, interactive: interactive),
+            _TvNavBar(st: st),
             const SizedBox(height: 28),
             Expanded(
               child: Row(
@@ -931,8 +440,7 @@ class _TvHeader extends StatelessWidget {
 
 class _TvNavBar extends StatelessWidget {
   final CastStageSnapshot st;
-  final bool interactive;
-  const _TvNavBar({required this.st, required this.interactive});
+  const _TvNavBar({required this.st});
 
   @override
   Widget build(BuildContext context) {
@@ -952,20 +460,15 @@ class _TvNavBar extends StatelessWidget {
                     label: _tvViewLabel(l10nOf(context), id, label),
                     icon: icon,
                     selected: i == current || (current < 0 && i == 0),
-                    onTap: interactive
-                        ? () => CastSessionService.instance.setMode(id)
-                        : null,
                   ),
                 ],
               ],
             ),
           ),
         ),
-        if (!interactive) ...[
-          const SizedBox(width: 24),
-          Text(l10nOf(context).chartStageSwitchViewsHint,
-              style: TextStyle(fontSize: 24, color: AppTheme.textMuted)),
-        ],
+        const SizedBox(width: 24),
+        Text(l10nOf(context).chartStageSwitchViewsHint,
+            style: TextStyle(fontSize: 24, color: AppTheme.textMuted)),
       ],
     );
   }
@@ -975,8 +478,7 @@ class _TvNavPill extends StatelessWidget {
   final String label;
   final IconData icon;
   final bool selected;
-  final VoidCallback? onTap;
-  const _TvNavPill({required this.label, required this.icon, required this.selected, this.onTap});
+  const _TvNavPill({required this.label, required this.icon, required this.selected});
 
   @override
   Widget build(BuildContext context) {
@@ -987,7 +489,6 @@ class _TvNavPill extends StatelessWidget {
           side: BorderSide(color: selected ? AppTheme.primary : AppTheme.border, width: 2)),
       child: InkWell(
         customBorder: const StadiumBorder(),
-        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
           child: Row(

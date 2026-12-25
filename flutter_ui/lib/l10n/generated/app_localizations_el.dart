@@ -4669,6 +4669,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get shellTrackpadHint => 'Σύρετε για περιστροφή TV Globe ή Sky camera';
 
   @override
+  String get shellTvTrackpadHint =>
+      'Μετακινήστε τον δείκτη με ένα δάχτυλο, πατήστε για κλικ. Κύλιση ή ζουμ με δύο.';
+
+  @override
+  String get shellTvType => 'Πληκτρολόγηση στην TV';
+
+  @override
   String get shellZoomOut => 'Zoom Out';
 
   @override
@@ -4749,15 +4756,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return 'Copied $url';
   }
-
-  @override
-  String get shellRemoteMode => 'Remote Mode';
-
-  @override
-  String get shellSimulateTv => 'Simulate TV + Remote';
-
-  @override
-  String get shellPreviewTvStage => 'Preview TV Stage';
 
   @override
   String get shellDisconnectStage => 'Disconnect Active Stage';

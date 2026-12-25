@@ -9,10 +9,11 @@ import '../feature_gates.dart';
 import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
-import '../screens/wide_stage_screen.dart';
+import '../screens/wide_stage_screen.dart' show kTvViews;
 import '../services/cast_session_service.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import 'cast_trackpad.dart';
 import 'qr_themes.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
@@ -58,7 +59,10 @@ class _ParabolaCastShellState extends State<ParabolaCastShell> {
         }
 
         final width = MediaQuery.sizeOf(context).width;
-        final showFullRemote = width < 900 && !service.peekPhoneUi;
+        // A trackpad is no use without sight of the TV; the phone's own screens,
+        // which the TV follows, work with every screen reader.
+        final needsPhoneUi = service.isLive && MediaQuery.accessibleNavigationOf(context);
+        final showFullRemote = width < 900 && !service.peekPhoneUi && !needsPhoneUi;
 
         if (!showFullRemote) {
           return Column(
@@ -72,10 +76,12 @@ class _ParabolaCastShellState extends State<ParabolaCastShell> {
         return Stack(
           children: [
             Offstage(offstage: true, child: widget.child),
-            const Positioned.fill(
-              child: ParabolaRemoteControlView(
-                key: Key('parabola_remote_control_view'),
-              ),
+            Positioned.fill(
+              child: service.isLive
+                  ? const CastTrackpadView(key: Key('cast_trackpad_view'))
+                  : const ParabolaRemoteControlView(
+                      key: Key('parabola_remote_control_view'),
+                    ),
             ),
           ],
         );
@@ -965,6 +971,10 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                                           await _openNativeCastPicker();
                                         }
                                         if (!mounted) return;
+                                        if (service.isLive) {
+                                          Navigator.of(this.context).pop(); // The trackpad is underneath.
+                                          return;
+                                        }
                                         setState(() {
                                           _busy = false;
                                           _statusMsg = res.message;
@@ -1064,42 +1074,6 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                   );
                 }(),
               ],
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      key: const Key('cast_start_simulated_btn'),
-                      onPressed: () {
-                        Navigator.pop(context);
-                        service.startSimulatedCast();
-                      },
-                      icon: const Icon(PIcons.developer_board_rounded, size: 17),
-                      label: Text(
-                        service.isCasting
-                            ? l10n.shellRemoteMode
-                            : l10n.shellSimulateTv,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                const WideStageScreen(showExitButton: true),
-                          ),
-                        );
-                      },
-                      icon: const Icon(PIcons.tv_rounded, size: 17),
-                      label: Text(l10n.shellPreviewTvStage),
-                    ),
-                  ),
-                ],
-              ),
               if (service.isCasting) ...[
                 const SizedBox(height: 10),
                 TextButton.icon(

@@ -4655,6 +4655,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Arraste para rodar o Globo TV ou a câmara do Céu';
 
   @override
+  String get shellTvTrackpadHint =>
+      'Mova o ponteiro com um dedo e toque para clicar. Role ou amplie com dois.';
+
+  @override
+  String get shellTvType => 'Escrever na TV';
+
+  @override
   String get shellZoomOut => 'Zoom Out';
 
   @override
@@ -4738,15 +4745,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String shellCopiedUrl(String url) {
     return 'Copiado $url';
   }
-
-  @override
-  String get shellRemoteMode => 'Modo Remoto';
-
-  @override
-  String get shellSimulateTv => 'Simular TV + Remoto';
-
-  @override
-  String get shellPreviewTvStage => 'Pré-visualizar TV Stage';
 
   @override
   String get shellDisconnectStage => 'Desligar Stage Ativo';
@@ -21372,6 +21370,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Arraste para girar o Globo TV ou a câmera do Céu';
 
   @override
+  String get shellTvTrackpadHint =>
+      'Mova o ponteiro com um dedo e toque para clicar. Role ou amplie com dois.';
+
+  @override
+  String get shellTvType => 'Escrever na TV';
+
+  @override
   String get shellZoomOut => 'Diminuir zoom';
 
   @override
@@ -21456,15 +21461,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String shellCopiedUrl(String url) {
     return 'Copiado $url';
   }
-
-  @override
-  String get shellRemoteMode => 'Modo Remoto';
-
-  @override
-  String get shellSimulateTv => 'Simular TV + Remoto';
-
-  @override
-  String get shellPreviewTvStage => 'Pré-visualizar Estágio TV';
 
   @override
   String get shellDisconnectStage => 'Desconectar Estágio Ativo';

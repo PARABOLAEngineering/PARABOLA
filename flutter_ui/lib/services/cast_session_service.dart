@@ -11,6 +11,7 @@ import '../ffi_bridge.dart';
 import '../planetarium/planetarium_scene.dart';
 import '../screens/wide_stage_screen.dart' show renderTvStagePng;
 import '../winding_controller.dart';
+import 'cast_stage.dart';
 import 'castv2_client.dart';
 import 'mdns_cast_discovery.dart';
 import 'platform_service.dart';
@@ -376,7 +377,8 @@ class CastSessionService extends ChangeNotifier {
 
   CastStageSnapshot _state = _initialDefaultState();
   bool _peekPhoneUi = false;
-  bool _simulatedCasting = false;
+  bool _live = false;
+  bool _followQueued = false;
   ExternalDisplayStatus _externalDisplay = const ExternalDisplayStatus();
 
   HttpServer? _lanServer;
@@ -399,7 +401,6 @@ class CastSessionService extends ChangeNotifier {
       castV2ClientFactoryOverride;
 
   StreamSubscription<ExternalDisplayStatus>? _extSub;
-  StreamSubscription<Map<String, dynamic>>? _remoteSub;
   bool _listenersAttached = false;
 
   CastSessionService._internal() {
@@ -418,12 +419,15 @@ class CastSessionService extends ChangeNotifier {
   CastStageSnapshot get state => _state;
   bool get isCasting =>
       _state.connected ||
-      _simulatedCasting ||
+      _live ||
       _externalDisplay.connected ||
       _wsClients.isNotEmpty ||
       _remoteClientWs != null;
+
+  /// The TV runs the real app at desktop size, and the phone is its trackpad.
+  /// Otherwise it shows still pictures or the browser page.
+  bool get isLive => _live || _externalDisplay.connected;
   bool get peekPhoneUi => _peekPhoneUi;
-  bool get simulatedCasting => _simulatedCasting;
   ExternalDisplayStatus get externalDisplay => _externalDisplay;
   bool get lanServerRunning => _lanServer != null;
   String? get lanServerUrl => _lanServerUrl;
@@ -463,8 +467,10 @@ class CastSessionService extends ChangeNotifier {
     _listenersAttached = true;
     _extSub = ParabolaPlatformService.instance.externalDisplayStream
         .listen(_onExternalDisplayChanged);
-    _remoteSub = ParabolaPlatformService.instance.stageRemoteActionStream
-        .listen((msg) => applyRemoteCommandMap(msg));
+    StageFollow.instance.addListener(_queueFollow);
+    ParabolaPlatformService.instance.onCastStreamStopped = () {
+      if (_live) disconnect();
+    };
   }
 
   Future<void> refreshExternalDisplayStatus() async {
@@ -473,6 +479,19 @@ class CastSessionService extends ChangeNotifier {
         await ParabolaPlatformService.instance.getExternalDisplayStatus();
     _onExternalDisplayChanged(status);
   }
+
+  /// Tells the TV what the phone shows, at most once a frame.
+  void _queueFollow() {
+    if (!isLive || _state.frozen || _followQueued) return;
+    _followQueued = true;
+    scheduleMicrotask(() {
+      _followQueued = false;
+      if (isLive) _pushFollow();
+    });
+  }
+
+  Future<bool> _pushFollow() =>
+      ParabolaPlatformService.instance.pushExternalStageState(StageFollow.instance.toJson());
 
   void _onExternalDisplayChanged(ExternalDisplayStatus status) {
     _externalDisplay = status;
@@ -492,7 +511,7 @@ class CastSessionService extends ChangeNotifier {
 
   bool _resetDisconnectedIfIdle() {
     if (_externalDisplay.connected ||
-        _simulatedCasting ||
+        _live ||
         _wsClients.isNotEmpty ||
         _remoteClientWs != null ||
         _castV2Client != null) {
@@ -513,21 +532,9 @@ class CastSessionService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Starts a local simulated Wide Display session (ideal for desktop/emulator preview & testing).
-  void startSimulatedCast({String deviceName = 'PARABOLA Wide Display'}) {
-    _simulatedCasting = true;
-    _peekPhoneUi = false;
-    _patchAndSync({
-      'connected': true,
-      'transport': 'simulated_tv',
-      'deviceName': deviceName,
-    });
-    _ensureLiveComputation();
-    notifyListeners();
-  }
-
   Future<void> disconnect() async {
-    _simulatedCasting = false;
+    _live = false;
+    await ParabolaPlatformService.instance.stopCastStream();
     _peekPhoneUi = false;
     _castFramePushDebounce?.cancel();
     _castFramePushDebounce = null;
@@ -553,7 +560,7 @@ class CastSessionService extends ChangeNotifier {
   }
 
   Future<void> resetForTest() async {
-    _simulatedCasting = false;
+    _live = false;
     _peekPhoneUi = false;
     _externalDisplay = const ExternalDisplayStatus();
     _discoveredDevices = const [];
@@ -788,6 +795,9 @@ class CastSessionService extends ChangeNotifier {
     String? caseTitle,
     required Map<String, dynamic> chart,
   }) {
+    if (caseId != null) {
+      StageFollow.instance.openOnStage('/chart_view', {'caseId': caseId, 'chartId': ?chart['id']});
+    }
     final resolvedJd = _resolveChartJdUt(chart) ?? nowUtcJd();
     final lat = (chart['lat'] as num?)?.toDouble();
     final lon = (chart['lon'] as num?)?.toDouble();
@@ -1150,9 +1160,7 @@ class CastSessionService extends ChangeNotifier {
 
   void _broadcastState() {
     final jsonMap = _state.toJson();
-    if (_externalDisplay.connected) {
-      ParabolaPlatformService.instance.pushExternalStageState(jsonMap);
-    }
+    _queueFollow();
     if (_wsClients.isNotEmpty) {
       final encoded = jsonEncode({'type': 'stage_state', 'state': jsonMap});
       for (final ws in List<WebSocket>.from(_wsClients)) {
@@ -1169,7 +1177,7 @@ class CastSessionService extends ChangeNotifier {
   void _scheduleCastV2FramePush() {
     final client = _castV2Client;
     final url = _lanServerUrl;
-    if (client == null || client.isClosed || url == null || _activeCastDevice == null) {
+    if (_live || client == null || client.isClosed || url == null || _activeCastDevice == null) {
       return;
     }
     _castFramePushDebounce?.cancel();
@@ -1187,10 +1195,67 @@ class CastSessionService extends ChangeNotifier {
     });
   }
 
+  /// Streams the app itself, laid out for a desktop, to the TV's built-in
+  /// mirroring receiver. False where the phone or the TV can't; then
+  /// [connectToCastDevice] sends still pictures instead.
+  Future<bool> _startLiveCast(DiscoveredCastDevice dev) async {
+    final platform = ParabolaPlatformService.instance;
+    // shortcut: Android only; iPhones and desktops need their own encoder behind startCastStream.
+    if (!Platform.isAndroid && platform.startCastStreamOverride == null) return false;
+    await _closeCastV2Client();
+    CastV2Client? client;
+    try {
+      final factory = castV2ClientFactoryOverride;
+      client = factory != null
+          ? await factory(dev)
+          : await CastV2Client.connect(dev.host, port: dev.port > 0 ? dev.port : 8009);
+      final s = await client.startMirroring();
+      if (s != null) {
+        await _pushFollow();
+        if (await platform.startCastStream({
+          'host': dev.host,
+          'port': s.udpPort,
+          'senderSsrc': s.senderSsrc,
+          'receiverSsrc': s.receiverSsrc,
+          'aesKey': s.aesKey,
+          'aesIvMask': s.aesIvMask,
+          'width': s.width,
+          'height': s.height,
+          'fps': s.fps,
+          'bitrate': s.bitrate,
+        })) {
+          final active = client;
+          _castV2Client = active;
+          _activeCastDevice = dev;
+          _live = true;
+          _peekPhoneUi = false;
+          // The TV closes the connection when it is switched off or someone else casts.
+          unawaited(active.messages.drain<void>().whenComplete(() {
+            if (_live && identical(_castV2Client, active)) disconnect();
+          }));
+          _patchAndSync({'connected': true, 'transport': 'chromecast_live', 'deviceName': dev.name});
+          notifyListeners();
+          return true;
+        }
+      }
+    } catch (e) {
+      debugPrint('Live cast unavailable: $e');
+    }
+    await client?.close();
+    return false;
+  }
+
   /// Connects directly to [dev] over Castv2 TLS (`port 8009`) when Chromecast,
   /// backed by a subnet-matched local LAN `/stage_frame.png` HTTP stream.
   Future<({bool connectedDirect, String? lanUrl, String message})>
       connectToCastDevice(DiscoveredCastDevice dev) async {
+    if (dev.isChromecast && dev.host.isNotEmpty && await _startLiveCast(dev)) {
+      return (
+        connectedDirect: true,
+        lanUrl: null,
+        message: dev.name,
+      );
+    }
     final lanUrl = await startLanStageServer(targetHost: dev.host);
     if (!dev.isChromecast || dev.host.isEmpty) {
       return (
@@ -2255,7 +2320,6 @@ connectWs();
   @override
   void dispose() {
     _extSub?.cancel();
-    _remoteSub?.cancel();
     super.dispose();
   }
 }
