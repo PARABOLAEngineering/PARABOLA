@@ -115,11 +115,24 @@ def api_key() -> str:
 
 
 def nvidia_key() -> str:
-    import re
+    env = Path.home() / ".config" / "nvidia" / "agent.env"
+    if env.is_file():
+        for raw in env.read_text().splitlines():
+            line = raw.strip()
+            if line.startswith("export "):
+                line = line[7:].strip()
+            name, sep, value = line.partition("=")
+            if sep != "=" or name.strip() != "NVIDIA_API_KEY":
+                continue
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                value = value[1:-1]
+            if value:
+                return value
     text = (Path.home() / ".config" / "opencode" / "opencode.json").read_text()
     m = re.search(r'"nvidia"[\s\S]*?"apiKey"\s*:\s*"([^"]+)"', text)
     if not m:
-        raise SystemExit("No NVIDIA key in OpenCode's config.")
+        raise SystemExit("No NVIDIA key in ~/.config/nvidia/agent.env or OpenCode's config.")
     return m.group(1)
 
 
@@ -133,16 +146,17 @@ def call_api(messages: list[dict[str, str]], max_tokens: int, model: str) -> str
         "max_tokens": max_tokens,
         **({"chat_template_kwargs": {"enable_thinking": False}} if nvidia else {"reasoning_effort": "none"}),
     }
-    req = urllib.request.Request(
-        "https://integrate.api.nvidia.com/v1/chat/completions" if nvidia else "https://api.deepseekv4pro.com/v1/chat/completions",
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {key}",
-            "Content-Type": "application/json",
-        },
-    )
     last_err: Exception | None = None
     for attempt in range(12):
+        # Fresh Request each try: urllib mutates the one it sends, so a timed-out call cannot be retried.
+        req = urllib.request.Request(
+            "https://integrate.api.nvidia.com/v1/chat/completions" if nvidia else "https://api.deepseekv4pro.com/v1/chat/completions",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+            },
+        )
         try:
             with urllib.request.urlopen(req, timeout=900) as resp:
                 data = json.load(resp)

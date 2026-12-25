@@ -1,3 +1,4 @@
+# Manual Windows-only build (Actions > Windows Desktop Release > Run workflow). Tagged releases build Windows in release.yml.
 name: Windows Desktop Release (Manual)
 
 on:

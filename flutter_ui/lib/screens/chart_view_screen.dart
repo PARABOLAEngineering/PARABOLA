@@ -4880,113 +4880,66 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     return const [];
   }
 
-  /// The chart's single navigation entry point.
+  /// Progressions and the computation hub, as icons beside the wheel.
   ///
-  /// Eight 10 pt pills used to live here, in three stacked rows, next to six
-  /// app-bar icons. They now live behind one labelled hub with icons and
-  /// one-line descriptions, per `docs/UI_DESIGN_REVIEW.md` P0-3.
+  /// The words are the accessible name and the tooltip (F6, F10). The old
+  /// title-and-subtitle cards competed with the chart for the first glance.
   List<Widget> _buildActionNavButtons(WindingController w) => [
-        // Asked for often enough to sit beside the hub rather than inside it.
-        _buildNavCard(
-          key: const Key('chart_progressions_btn'),
-          icon: PIcons.trending_up_rounded,
-          title: _l.progTitle,
-          subtitle: _l.progCardHint,
-          onTap: () => _openProgressions(),
-        ),
-        const SizedBox(height: AppSpace.sm),
-        _buildNavCard(
-          key: const Key('chart_computation_hub_btn'),
-          icon: PIcons.widgets_rounded,
-          title: _l.chartHubTitle,
-          subtitle: _l.chartHubSubtitle,
-          onTap: () => _openComputationHub(w),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _chartIconButton(
+              key: const Key('chart_progressions_btn'),
+              icon: PIcons.trending_up_rounded,
+              label: _l.progTitle,
+              onTap: () => _openProgressions(),
+            ),
+            const SizedBox(width: 8),
+            _chartIconButton(
+              key: const Key('chart_computation_hub_btn'),
+              icon: PIcons.widgets_rounded,
+              label: _l.chartHubTitle,
+              onTap: () => _openComputationHub(w),
+            ),
+          ],
         ),
       ];
 
-  void _openProgressions() =>
-      Navigator.pushNamed(context, '/progressions', arguments: _natalNavArgs());
-
-  Widget _buildNavCard({
+  Widget _chartIconButton({
     required Key key,
     required IconData icon,
-    required String title,
-    required String subtitle,
+    required String label,
     required VoidCallback onTap,
   }) {
-    final radius = BorderRadius.circular(AppRadius.card);
-    return ButtonInkWell(
-      key: key,
-      borderRadius: radius,
-      onTap: onTap,
-      child: Ink(
-        decoration: BoxDecoration(
-          gradient: AppTheme.cardGradient,
-          borderRadius: radius,
-          border: Border.all(color: AppTheme.border),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpace.lg),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      AppTheme.primary.withValues(alpha: 0.22),
-                      AppTheme.secondary.withValues(alpha: 0.10),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(AppRadius.chip),
-                ),
-                child: Icon(
-                  icon,
-                  size: 20,
-                  color: AppTheme.secondary,
-                ),
-              ),
-              const SizedBox(width: AppSpace.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      style: AppText.headline(context).copyWith(
-                        color: AppTheme.text,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.caption(context).copyWith(
-                        color: AppTheme.textMuted,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSpace.sm),
-              Icon(
-                PIcons.chevron_right_rounded,
-                size: 20,
-                color: AppTheme.textMuted,
-              ),
-            ],
+    return Tooltip(
+      message: label,
+      excludeFromSemantics: true,
+      child: Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        child: ButtonInkWell(
+          key: key,
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Container(
+            width: 44,
+            height: 44,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppTheme.surface.withValues(alpha: 0.55),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppTheme.border),
+            ),
+            child: Icon(icon, size: 22, color: AppTheme.secondary),
           ),
         ),
       ),
     );
   }
+
+  void _openProgressions() =>
+      Navigator.pushNamed(context, '/progressions', arguments: _natalNavArgs());
 
   Future<void> _openComputationHub(WindingController w) {
     return showComputationHubSheet(
@@ -5151,49 +5104,84 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     Color? inactiveBorderColor,
     String? semanticLabel,
-  }) =>
-      TouchTarget(child: Semantics(
-        button: true,
-        selected: active,
-        label: semanticLabel ?? label,
-        excludeSemantics: true,
-        child: ButtonInkWell(
-        key: key,
-        borderRadius: BorderRadius.circular(8),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: AppMotion.fast,
-          padding: padding,
-          decoration: BoxDecoration(
-            color: active
-                ? activeColor.withValues(alpha: 0.18)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: active
-                  ? activeColor.withValues(
-                      alpha: activeColor == AppTheme.gold ? 0.70 : 0.65)
-                  : (inactiveBorderColor ?? Colors.transparent),
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (leading != null) ...[leading, const SizedBox(width: 4)],
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: active ? activeColor : AppTheme.textMuted,
-                  fontSize: 11,
-                  fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+    bool showLabel = false,
+  }) {
+    final name = semanticLabel ?? label;
+    // An icon is the control. The words stay as the accessible name and the
+    // tooltip, so a bare icon never fails F6 or Label in Name. Selected is a
+    // fill plus a bar, not a colour change alone. Pills whose words are state
+    // (the varga in view) keep them visible.
+    final iconOnly = leading != null && !showLabel;
+    return TouchTarget(
+      child: Tooltip(
+        message: name,
+        excludeFromSemantics: true,
+        child: Semantics(
+          button: true,
+          selected: active,
+          label: name,
+          excludeSemantics: true,
+          child: ButtonInkWell(
+            key: key,
+            borderRadius: BorderRadius.circular(10),
+            onTap: onTap,
+            child: AnimatedContainer(
+              duration: AppMotion.fast,
+              constraints: iconOnly
+                  ? const BoxConstraints(minWidth: 44, minHeight: 44)
+                  : null,
+              padding: iconOnly ? const EdgeInsets.all(8) : padding,
+              decoration: BoxDecoration(
+                color: active
+                    ? activeColor.withValues(alpha: 0.22)
+                    : AppTheme.surface.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: active
+                      ? activeColor
+                      : (inactiveBorderColor ?? AppTheme.border),
+                  width: active ? 1.6 : 1,
                 ),
               ),
-            ],
+              child: iconOnly
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(width: 22, height: 22, child: FittedBox(child: leading)),
+                        AnimatedContainer(
+                          duration: AppMotion.fast,
+                          margin: const EdgeInsets.only(top: 3),
+                          width: active ? 14 : 0,
+                          height: 2,
+                          decoration: BoxDecoration(
+                            color: activeColor,
+                            borderRadius: BorderRadius.circular(1),
+                          ),
+                        ),
+                      ],
+                    )
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (leading != null) ...[leading, const SizedBox(width: 4)],
+                        Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: active ? activeColor : AppTheme.textMuted,
+                            fontSize: 11,
+                            fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
           ),
         ),
-      )));
+      ),
+    );
+  }
 
   Widget _buildChartStyleSwitcher(WindingController w) {
     final style = _effectiveChartStyle;
@@ -5206,9 +5194,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       key: const Key('chart_style_switcher'),
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
       decoration: BoxDecoration(
-        color: AppTheme.surface.withValues(alpha: 0.9),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppTheme.border),
+        color: AppTheme.surface.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppTheme.border.withValues(alpha: 0.45)),
       ),
       child: Wrap(
         spacing: 4,
@@ -5279,8 +5267,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ),
           if (mansions != 'off')
             for (final m in [
-              ('equal', _l.chartMansionsEqual, _l.chartMansionsEqualSemantic),
-              ('stars', _l.chartMansionsStars, _l.chartMansionsStarsSemantic),
+              ('equal', _l.chartMansionsEqual, _l.chartMansionsEqualSemantic, '='),
+              ('stars', _l.chartMansionsStars, _l.chartMansionsStarsSemantic, '★'),
             ])
               _switcherPill(
                 semanticLabel: m.$3,
@@ -5288,6 +5276,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 active: mansions == m.$1,
                 activeColor: AppTheme.primary,
                 label: m.$2,
+                leading: Text(m.$4,
+                    style: TextStyle(
+                        color: mansions == m.$1 ? AppTheme.primary : AppTheme.textMuted,
+                        fontSize: 14)),
                 onTap: () => setState(() => _mansionsOverride = m.$1),
               ),
           if (style.startsWith('vedic_'))
@@ -5327,6 +5319,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final meta = vargaMetaForCode(w.vargaDivision);
     return _switcherPill(
       key: const Key('chart_varga_switcher_btn'),
+      showLabel: true,
       active: isDivisional,
       activeColor: AppTheme.gold,
       inactiveBorderColor: AppTheme.border.withValues(alpha: 0.55),
@@ -5797,8 +5790,6 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         : null,
                     child: Column(
                       children: [
-                        Center(child: _buildChartStyleSwitcher(w)),
-                        const SizedBox(height: 8),
                         ..._buildWheelOverlayBanners(w),
                         Center(
                           child: ChartZoomResizeFrame(
@@ -5820,7 +5811,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             ),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 8),
+                        Center(child: _buildChartStyleSwitcher(w)),
+                        const SizedBox(height: 8),
                         windingOverlay,
                         const SizedBox(height: 12),
                         stepControls,
@@ -5886,18 +5879,18 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         }
 
         final mobileWheelSize = constraints.hasBoundedHeight
-            ? math.min(size, math.max(220.0, constraints.maxHeight - 175.0))
+            ? math.min(size, math.max(220.0, constraints.maxHeight - 150.0))
             : size;
 
         return SingleChildScrollView(
           physics: w.isDragging ? const NeverScrollableScrollPhysics() : null,
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
           child: Column(
             children: [
-              ...statusHeaderWidgets,
-              const SizedBox(height: 10),
-              Center(child: _buildChartStyleSwitcher(w)),
-              const SizedBox(height: 10),
+              // Whose chart, which moment, and Save stay above the wheel; the
+              // quick settings and banners wait below it (F10).
+              statusHeaderWidgets.first,
+              const SizedBox(height: 8),
               ..._buildWheelOverlayBanners(w),
               ChartZoomResizeFrame(
               baseSize: mobileWheelSize,
@@ -5912,10 +5905,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 () => _withBetaBadge(_buildWheelView(w, effectiveSize)),
               ),
             ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 8),
+              Center(child: _buildChartStyleSwitcher(w)),
+              const SizedBox(height: 8),
               windingOverlay,
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               ...navButtons,
+              const SizedBox(height: 12),
+              ...statusHeaderWidgets.skip(2),
               if (AdEditionPolicy.adsAllowed)
                 const AdBannerSlot(slot: AdSlot.chartFooter),
               if (inspector != null) ...[
@@ -6119,65 +6116,61 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   Widget _buildTransitsToggleChip(WindingController w) {
     final active = _showTransitsOverlay;
+    final hint = active ? _l.chartTransitsHideTooltip : _l.chartTransitsShowTooltip;
     return Tooltip(
-      message: active
-          ? _l.chartTransitsHideTooltip
-          : _l.chartTransitsShowTooltip,
+      message: hint,
+      excludeFromSemantics: true,
       child: Semantics(
+        button: true,
         enabled: true,
         toggled: active,
+        label: _l.chartTransits,
+        hint: hint,
+        excludeSemantics: true,
         child: Material(
-        color: active
-            ? AppTheme.secondary.withValues(alpha: 0.18)
-            : AppTheme.surface,
-        borderRadius: BorderRadius.circular(10),
-        child: ButtonInkWell(
-          key: const Key('chart_transits_toggle_btn'),
-          borderRadius: BorderRadius.circular(10),
-          onTap: () => _setShowTransitsOverlay(!active),
-          child: Container(
-            constraints: BoxConstraints(minHeight: AppDensity.minTap(context)),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: active ? AppTheme.secondary : AppTheme.border,
-                width: active ? 1.2 : 0.9,
+          color: active
+              ? AppTheme.secondary.withValues(alpha: 0.18)
+              : AppTheme.surface.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(12),
+          child: ButtonInkWell(
+            key: const Key('chart_transits_toggle_btn'),
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => _setShowTransitsOverlay(!active),
+            child: Container(
+              width: 44,
+              height: 44,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: active ? AppTheme.secondary : AppTheme.border,
+                  width: active ? 1.6 : 1,
+                ),
               ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  PIcons.track_changes_rounded,
-                  size: 14,
-                  color: active ? AppTheme.secondary : AppTheme.textMuted,
-                ),
-                const SizedBox(width: 5),
-                Text(
-                  _l.chartTransits,
-                  style: TextStyle(
-                    color: active ? AppTheme.secondary : AppTheme.text,
-                    fontSize: 11,
-                    fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    PIcons.track_changes_rounded,
+                    size: 22,
+                    color: active ? AppTheme.secondary : AppTheme.textMuted,
                   ),
-                ),
-                if (active) ...[
-                  const SizedBox(width: 5),
-                  Container(
-                    width: 6,
-                    height: 6,
+                  AnimatedContainer(
+                    duration: AppMotion.fast,
+                    margin: const EdgeInsets.only(top: 3),
+                    width: active ? 14 : 0,
+                    height: 2,
                     decoration: BoxDecoration(
                       color: AppTheme.secondary,
-                      shape: BoxShape.circle,
+                      borderRadius: BorderRadius.circular(1),
                     ),
                   ),
                 ],
-              ],
+              ),
             ),
           ),
         ),
-      )),
+      ),
     );
   }
 
