@@ -141,7 +141,8 @@ def nvidia_key() -> str:
 
 def call_api(messages: list[dict[str, str]], max_tokens: int, model: str, temperature: float = 0.15) -> str:
     nvidia = model.startswith("nvidia/")  # Nemotron on NVIDIA's API; thinking off, or it spends the budget reasoning
-    key = nvidia_key() if nvidia else api_key()
+    relay = model == "relay"  # ai-relay on this computer picks a free model for each request
+    key = "local" if relay else nvidia_key() if nvidia else api_key()
     payload = {
         "model": model,
         "messages": ([{"role": "system", "content": "/no_think"}] if nvidia else []) + messages,
@@ -153,6 +154,7 @@ def call_api(messages: list[dict[str, str]], max_tokens: int, model: str, temper
     for attempt in range(120 if nvidia else 12):
         # Fresh Request each try: urllib mutates the one it sends, so a timed-out call cannot be retried.
         req = urllib.request.Request(
+            "http://127.0.0.1:8095/translate/v1/chat/completions" if relay else
             "https://integrate.api.nvidia.com/v1/chat/completions" if nvidia else "https://api.deepseekv4pro.com/v1/chat/completions",
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
             headers={
@@ -161,7 +163,7 @@ def call_api(messages: list[dict[str, str]], max_tokens: int, model: str, temper
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=900) as resp:
+            with urllib.request.urlopen(req, timeout=2400 if relay else 900) as resp:
                 data = json.load(resp)
             return data["choices"][0]["message"]["content"]
         except urllib.error.HTTPError as exc:
