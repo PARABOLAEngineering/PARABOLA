@@ -240,6 +240,12 @@ def glossary(lang: str) -> str:
     return "; ".join(f"{en[k]} = {tr[k]}" for k in en if re.match(r"astro(Body|Sign)[A-Z]", k) and tr.get(k))
 
 
+def untranslated(src: str, dst: str) -> bool:
+    """Did the model hand the English back? Long articles sometimes come back as they were."""
+    paras = [p.strip() for p in src.split("\n\n") if len(p.strip()) > 80]
+    return bool(paras) and sum(p in dst for p in paras) > len(paras) * 0.2
+
+
 def missing_names(names: str, src: str, dst: str) -> str:
     """Planet and sign names used 8+ times in the English whose local name never appears in the translation."""
     pairs = (p.split(" = ", 1) for p in names.split("; ") if " = " in p)
@@ -284,7 +290,7 @@ def translate_batch(
 
     names = glossary(lang)
     prompt = translation_prompt(LANG_NAMES.get(lang, lang), names)
-    text, wrong = None, ""
+    text, wrong, english = None, "", False
     for attempt in range(3):
         with _api_lock:
             text = call_api(
@@ -293,7 +299,8 @@ def translate_batch(
                     {
                         "role": "user",
                         "content": json.dumps({"items": items}, ensure_ascii=False)
-                        + (f"\n\nYour last translation used wrong names. Write exactly: {wrong}. Never spell the English word in local letters." if wrong else ""),
+                        + (f"\n\nYour last translation used wrong names. Write exactly: {wrong}. Never spell the English word in local letters." if wrong else "")
+                        + (f"\n\nYour last answer was still in English. Write every sentence in {LANG_NAMES.get(lang, lang)}." if english else ""),
                     },
                 ],
                 max_tokens=max_tokens,
@@ -315,6 +322,9 @@ def translate_batch(
                     want, got = (len(str(x.get("inDepth", "")).split("\n\n")) for x in (src, dst))
                     if want != got:
                         raise ValueError(f"{got} of {want} paragraphs for {src.get('slug')}")
+                    english = untranslated(str(src.get("inDepth", "")), str(dst.get("inDepth", "")))
+                    if english:
+                        raise ValueError(f"{src.get('slug')} is still in English")
                     src_amb = src.get("ambiguities") or []
                     dst_amb = dst.get("ambiguities") or []
                     if len(src_amb) != len(dst_amb):
