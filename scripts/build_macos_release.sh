@@ -209,6 +209,7 @@ if [ "$MAKE_ZIP" -eq 1 ]; then
   [ -f "$DAEMON_SRC" ] && cp "$DAEMON_SRC" "$STAGE_DIR/apheliond"
   cp "$DYLIB_SRC" "$STAGE_DIR/libparabola.dylib"
   [ -f "$EPHE_SRC" ] && cp "$EPHE_SRC" "$STAGE_DIR/ephe_blob.bin"
+  case "$RUST_TARGETS" in *" "*) ARCH=universal ;; *) ARCH="${RUST_TARGETS%%-*}" ;; esac
   ZIP_OUT="$ROOT_DIR/dist/PARABOLA-macos-${ARCH}.zip"
   rm -f "$ZIP_OUT"
   (cd "$STAGE_DIR" && zip -qry --symlinks "$ZIP_OUT" .)

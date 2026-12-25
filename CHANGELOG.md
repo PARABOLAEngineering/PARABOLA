@@ -42,6 +42,10 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **Speed of the true node and true Lilith**: no longer wrong by up to 0.08 and 0.24 degrees a day within seconds of 0h TT on every fourth day.
 - **Solar eclipses**: the time of local apparent noon is 0 when the conjunction falls outside the eclipse.
 
+### Fixed (releases)
+- **GitHub releases can be made at last.** One failed platform no longer stops the rest: whatever built goes into a draft release that names what is missing. A manual run can make one too, given a tag.
+- The macOS build now produces its zip (`PARABOLA-macos-universal.zip`); it stopped on an undefined variable while the job still passed.
+
 ### Added (printing)
 - **Print or save as PDF, from almost anywhere**: charts (the wheel exactly as shown, including outer rings and square Vedic charts, with birth data and photo), family trees (photos, birth date, time and place, Sun, Moon and Ascendant), zodiacal releasing, dashas, progressions and solar arc, flat astrocartography maps redrawn for paper with every line labelled, PowerGlove calculations with every hit, Observatory results, year ephemeris, sky calendar, lunations, pattern search, multi-wheel, Human Design, and whole cases. A preview shows the real pages; parts can be left out, and paper size, orientation and black and white are chosen there. Ctrl/Cmd+P and File ▸ Print work on every screen; one without its own layout prints as a picture.
 - Android, iOS and macOS open the system print dialog. On Windows and Linux the PDF opens in the default viewer, which prints it. Pages are images, so every script and glyph prints correctly, but text in the PDF cannot be selected.
