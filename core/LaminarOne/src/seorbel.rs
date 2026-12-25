@@ -645,7 +645,7 @@ fn load_user_rows(path_str: &str) -> Result<Option<(Vec<BodyRow>, usize)>, Strin
             dirs.push(cwd);
         }
     } else {
-        for part in path_str.split([':', ';']) {
+        for part in crate::time::split_ephe_path(&path_str) {
             let t = part.trim();
             if !t.is_empty() {
                 dirs.push(std::path::PathBuf::from(t));
