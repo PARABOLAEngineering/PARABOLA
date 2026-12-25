@@ -111,7 +111,7 @@ def seo_title(a, lang, cat):
 
 
 TRADITION_HUBS = {"hellenistic": "kb://traditions/hellenistic-and-medieval-methods", "medieval": "kb://traditions/hellenistic-and-medieval-methods",
-                  "uranian": "kb://traditions/uranian-midpoints-90-dial", "financial": "kb://traditions/financial-astrology", "medical": "kb://traditions/medical-astrology"}
+                  "jewish": "kb://traditions/jewish-and-kabbalistic-astrology", "uranian": "kb://traditions/uranian-midpoints-90-dial", "financial": "kb://traditions/financial-astrology", "medical": "kb://traditions/medical-astrology"}
 NOT_BOOKS = re.compile(r"podcast|practitioner|nasa|jpl|iau|wikipedia|https?:|arabica|journal|catalog", re.I)
 
 

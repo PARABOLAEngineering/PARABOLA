@@ -1657,6 +1657,10 @@ pub fn sign_articles() -> &'static [KnowledgeArticle] {
             .map(|i| {
                 let mut a = build_sign_article(i);
                 a.factoids.extend(crate::knowledge_gemstones::factoids_for(&a.slug));
+                for f in crate::knowledge::sign_lens_factoids(SIGN_METAS[i].slug) {
+                    a.traditions.push(f.tradition.clone());
+                    a.factoids.push(f);
+                }
                 a
             })
             .collect()

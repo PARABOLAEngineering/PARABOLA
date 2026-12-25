@@ -4194,6 +4194,69 @@ const ARTICLES: &[ArticleDef] = &[
         ],
     },
     ArticleDef {
+        slug: "kb://traditions/jewish-and-kabbalistic-astrology",
+        category: "traditions",
+        title: "Jewish and Kabbalistic Astrology",
+        subtitle: "Mazal in the Talmud, the letters of Sefer Yetzirah, Ibn Ezra and Maimonides, and how the Kabbalists read the sky",
+        symbol: "✡",
+        astronomy: "The sky and the calendar. Jewish time is kept by the Moon and corrected by the Sun. Months begin with the new Moon, and because twelve lunar months fall about eleven days short of a solar year, a thirteenth month is added in seven years out of every nineteen, so that Passover stays in spring. Nineteen solar years and 235 lunar months agree to within about two hours, the same cycle the Greeks named after Meton. The month was once declared when witnesses had seen the first crescent; the calendar in use today is calculated.\n\nNightfall and the Sun. A day begins at evening, and by custom the Sabbath ends when three stars can be seen. Once in 28 years comes Birkat ha-Chammah, the blessing of the Sun, when by the traditional reckoning of the Sun's year, 365¼ days, the Sun returns to its place at the Creation on the same weekday and at the same hour. It was last said on 8 April 2009, and falls next on 8 April 2037. The real tropical year is about eleven minutes shorter than 365¼ days, so this date now comes well after the equinox it once marked.",
+        astrology: "An old argument. Jewish teachers have never agreed about astrology. Few doubted that the stars mean something; the question was whether they rule a people bound to God. The Hebrew Bible warns against worshipping the host of heaven, and Jeremiah (10:2) tells Israel not to be dismayed at the signs of the heavens. Yet it has no separate word for astrology, and later astrologers could argue that their art was never named among the things forbidden.\n\nScrolls and mosaics. Among the Dead Sea Scrolls are an Aramaic text that follows the Moon through the signs and reads omens from thunder (4Q318), and another that links the shape of a person's body to their birth and mentions the foot of the Bull (4Q186). Centuries later, synagogues in the Galilee and beyond laid the zodiac on their floors. At Hammat Tiberias, in the fourth century, and Beth Alpha, in the sixth, the twelve signs with Hebrew names circle the Sun in his chariot, with the four seasons in the corners. What the pictures meant there, whether calendar, cosmos or prayer, is still debated.\n\nMazal. In the Talmud, mazal means a constellation or planet, and so the fortune that comes through it; 'mazal tov' began as a wish for a good star. The chief discussion is in tractate Shabbat 156a–b. It describes people born on each day of the week, then a reply that the planet of the hour counts, not the day: one born under the Sun will be radiant and self-reliant, under Venus rich and amorous, under Mercury bright and wise, under the Moon changeable, under Saturn frustrated in their plans, under Jupiter just, under Mars a shedder of blood, who may become a surgeon, a slaughterer or a circumciser. Then the rabbis divide. Rabbi Hanina says that mazal makes wise and makes rich, and that Israel too has a mazal. Rabbi Yohanan answers that Israel has none. Stories follow of people whose foretold fate was turned aside by charity and good deeds. Elsewhere (Mo'ed Katan 28a) Rava says that length of life, children and livelihood depend on mazal and not on merit.\n\nLetters that made the world. Sefer Yetzirah, the Book of Formation, is a short and very old Hebrew work of uncertain date. It teaches that God created the world through ten sefirot and the twenty-two letters. Three 'mother' letters stand for air, water and fire, seven 'double' letters for the planets and the days of the week, and twelve 'simple' letters for the signs, the months and parts of the body: He forms Aries and the month of Nisan, Vav Taurus and Iyar, and so on to Qof, Pisces and Adar. The letters of the signs are the same in the standard versions. Those of the planets are not: the surviving texts and their editors give several different lists, so any table of planets and Hebrew letters is one version among several.\n\nThe medieval astrologers. Jews stood at the centre of the art in the Middle Ages. Māshāʾallāh, who helped choose the moment for the founding of Baghdad in 762, was a Jew from Basra. Abraham bar Hiyya of Barcelona (died about 1136) read the history of the world, and the coming of the Messiah, in the great conjunctions of Jupiter and Saturn. Abraham ibn Ezra (about 1089–1167), poet, grammarian and Bible commentator, wrote the first broad set of astrological textbooks in Hebrew while travelling through Italy, France and England. His Beginning of Wisdom, finished in 1148, was still being translated and studied centuries later. Levi ben Gerson, known as Gersonides (1288–1344), who wrote the first known description of the cross-staff for measuring angles in the sky, held that the stars shape human affairs but that reason and choice can overcome them.\n\nThe great critic. Maimonides (1138–1204) rejected all of it. In a letter to the sages of southern France, dated 1194 or 1195, he says that he had read widely in astrology and found no science in it. A person should believe only what can be proved by reason, perceived by the senses or received from the prophets and the righteous, and the Talmud's sayings about the stars are the views of a few or are meant as parable. Before him Judah Halevi, in the Kuzari, had also set Israel's direct bond with God above the arts of the astrologers. Much of later Jewish law took a middle path: do not consult astrologers, but do not act against a danger you have learned of.\n\nThe Kabbalists. From the twelfth century the Kabbalists of Provence and Spain drew the sefirot as a living order of divine qualities, later pictured as a tree. The Zohar, which appeared in Spain around 1280, says that everything depends on mazal, even the Torah scroll in the ark. Kabbalists read the months, signs, letters and tribes of Israel together, and several systems pair the seven lower sefirot with the seven planets. They do not all pair them the same way. The common saying that Israel stands 'above the zodiac' is taken in this tradition to mean that a person can rise by prayer, charity and Torah above what the stars incline.\n\nThe Qabalah of the magicians. The Tree of Life in most modern astrology and tarot books comes by another road. Christian scholars of the Renaissance took up Kabbalah for their own purposes, and in the nineteenth century the Hermetic Order of the Golden Dawn assigned the planets, signs and tarot trumps to the letters and the paths of the Tree in its own way. Its table is influential and useful to know, but it is a modern Western system, and its planets do not match the traditional Jewish lists.",
+        preparation_notes: "This article reports what Jewish texts and teachers have said, including those who opposed astrology; it does not rule on Jewish law or practice. Dates of early works, above all Sefer Yetzirah, are uncertain, and versions of its text differ. Where 'Kabbalah' in a modern astrology book means the Golden Dawn's system, the article says so.",
+        keywords: &[
+            "Jewish astrology",
+            "Hebrew astrology",
+            "Kabbalistic astrology",
+            "Kabbalah",
+            "Qabalah",
+            "mazal",
+            "mazel tov",
+            "mazalot",
+            "Sefer Yetzirah",
+            "Zohar",
+            "Tree of Life",
+            "sefirot",
+            "Talmud",
+            "Abraham ibn Ezra",
+            "Maimonides",
+            "Hebrew letters and zodiac signs",
+            "Birkat ha-Chammah",
+            "synagogue zodiac mosaic",
+        ],
+        related_slugs: &[
+            "kb://cycles/great-conjunction",
+            "kb://traditions/hellenistic-and-medieval-methods",
+            "kb://traditions/the-magi-and-the-star-of-bethlehem",
+            "kb://signs/aries",
+            "kb://bodies/moon",
+        ],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Calendar", "Lunar months, solar year; 7 leap months in 19 years"),
+            FactPair("Next blessing of the Sun", "8 April 2037"),
+            FactPair("Hammat Tiberias zodiac", "4th century CE"),
+            FactPair("Beth Alpha zodiac", "6th century CE"),
+            FactPair("Ibn Ezra, Beginning of Wisdom", "1148"),
+            FactPair("Maimonides' letter on astrology", "1194 or 1195"),
+        ],
+        sources: &[
+            "Hebrew Bible — Deuteronomy 4:19; Jeremiah 10:2",
+            "Babylonian Talmud — Shabbat 156a–b; Mo'ed Katan 28a; Berakhot 59b",
+            "Dead Sea Scrolls — 4Q186 and 4Q318",
+            "Sefer Yetzirah, translated by W. Wynn Westcott (1893)",
+            "Judah Halevi — The Kuzari, translated by Hartwig Hirschfeld (1905)",
+            "Abraham ibn Ezra — The Beginning of Wisdom (1148)",
+            "Moses Maimonides — Letter on Astrology; The Guide for the Perplexed, translated by M. Friedländer (1904)",
+            "Zohar III, 134a",
+            "Christian D. Ginsburg — The Kabbalah: Its Doctrines, Development, and Literature (1865)",
+            "Matityahu Glazerson — Above the Zodiac: Astrology in Jewish Thought (1997)",
+            "The Astrology Podcast, episode 310 — Ancient Jewish Views on Astrology",
+        ],
+    },
+    ArticleDef {
         slug: "kb://traditions/the-magi-and-the-star-of-bethlehem",
         category: "traditions",
         title: "The Magi and the Star of Bethlehem",
@@ -5270,6 +5333,12 @@ const BUILTIN_TRADITION_LENSES: &[BuiltinLensDef] = &[
         description: "Classical dignities, terms/bounds, hayz, mutual reception, and Renaissance sources.",
     },
     BuiltinLensDef {
+        id: "jewish",
+        label: "Jewish & Kabbalistic",
+        symbol: "✡",
+        description: "Astrology in Jewish life and thought: the Talmud's debate on mazal, Sefer Yetzirah's letters, medieval astrologers such as Abraham ibn Ezra and their critic Maimonides, and the Kabbalists.",
+    },
+    BuiltinLensDef {
         id: "vedic",
         label: "Vedic / Jyotisha",
         symbol: "ॐ",
@@ -5350,6 +5419,7 @@ pub fn normalize_tradition_id(raw: &str) -> String {
         "traditional" | "renaissance" | "arabic" | "persian" | "lilly" | "bonatti" => {
             "medieval".to_string()
         }
+        "kabbalah" | "kabbalistic" | "jewish-kabbalistic" | "hebrew" | "judaism" => "jewish".to_string(),
         "jyotish" | "jyotisha" | "indian" | "sidereal" => "vedic".to_string(),
         "psychological" | "contemporary" | "humanistic" => "modern".to_string(),
         "cosmobiology" | "hamburg" | "midpoint" | "midpoints" => "uranian".to_string(),
@@ -5396,6 +5466,22 @@ const MELOTHESIA: &[(&str, &str)] = &[
     ("pisces", "Rules the feet in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
 ];
 
+/// Each sign's Hebrew letter and month in Sefer Yetzirah (chapter 5), for the Jewish lens.
+const HEBREW_LETTERS: &[(&str, &str, &str)] = &[
+    ("aries", "He (ה)", "Nisan"),
+    ("taurus", "Vav (ו)", "Iyar"),
+    ("gemini", "Zayin (ז)", "Sivan"),
+    ("cancer", "Chet (ח)", "Tammuz"),
+    ("leo", "Tet (ט)", "Av"),
+    ("virgo", "Yod (י)", "Elul"),
+    ("libra", "Lamed (ל)", "Tishrei"),
+    ("scorpio", "Nun (נ)", "Cheshvan"),
+    ("sagittarius", "Samekh (ס)", "Kislev"),
+    ("capricorn", "Ayin (ע)", "Tevet"),
+    ("aquarius", "Tsade (צ)", "Shevat"),
+    ("pisces", "Qof (ק)", "Adar"),
+];
+
 /// One teaching per body for the financial lens: what market astrologers watch, never advice.
 const FINANCIAL_FACTOIDS: &[(&str, &str, &str, &str)] = &[
     ("bodies/jupiter", "jupiter", "Jupiter–Saturn cycle", "Market astrologers read the conjunctions of Jupiter and Saturn, about every 20 years, as markers of long business cycles. A technique taught, not advice."),
@@ -5405,6 +5491,18 @@ const FINANCIAL_FACTOIDS: &[(&str, &str, &str, &str)] = &[
     ("bodies/mercury", "mercury", "Mercury stations", "Market astrologers watch the stations around each Mercury retrograde as possible reversals and times for errors in data and contracts. A technique taught, not advice."),
     ("bodies/uranus", "uranus", "Uranus cycle", "Some market astrologers link Uranus's 84-year return to the same signs with periods of upheaval in American history and markets. A technique taught, not advice."),
 ];
+
+/// Medical and Jewish lens cards for a sign page (built in `knowledge_zodiac`).
+pub(crate) fn sign_lens_factoids(sign: &str) -> Vec<TraditionFactoid> {
+    let mut out = Vec::new();
+    if let Some((_, part)) = MELOTHESIA.iter().find(|(s, _)| *s == sign) {
+        out.push(bf("medical", sign, "Zodiac Man (melothesia)", part));
+    }
+    if let Some((_, letter, month)) = HEBREW_LETTERS.iter().find(|(s, ..)| *s == sign) {
+        out.push(bf("jewish", sign, "Letter and month in Sefer Yetzirah", &format!("The Book of Formation gives this sign the Hebrew letter {letter} and the month of {month}.")));
+    }
+    out
+}
 
 fn builtin_traditions_and_factoids(
     slug: &str,
@@ -5642,6 +5740,9 @@ fn builtin_traditions_and_factoids(
                 "astronomy".to_string(),
             ];
         }
+        "traditions/jewish-and-kabbalistic-astrology" => {
+            traditions = vec!["jewish".to_string(), "medieval".to_string(), "astronomy".to_string()];
+        }
         "traditions/zodiacal-releasing" => {
             traditions = vec!["hellenistic".to_string(), "astronomy".to_string()];
         }
@@ -5827,11 +5928,6 @@ fn builtin_traditions_and_factoids(
         traditions.push("financial".to_string());
         factoids.push(bf("financial", key, term, text));
     }
-    if let Some(&(sign, part)) = tail.strip_prefix("signs/").and_then(|s| MELOTHESIA.iter().find(|(m, _)| *m == s)) {
-        traditions.push("medical".to_string());
-        factoids.push(bf("medical", sign, "Zodiac Man (melothesia)", part));
-    }
-
     let mut dedup_trad = Vec::new();
     for t in traditions {
         if !dedup_trad.contains(&t) {
@@ -9023,6 +9119,19 @@ mod tests {
         let art = to_article(def);
         assert!(art.related_slugs.iter().all(|s| !s.starts_with(UNWRITTEN_SECTION)));
         assert!(art.related_slugs.contains(&"kb://cycles/great-conjunction".to_string()));
+    }
+
+    #[test]
+    fn jewish_lens_has_its_article_and_all_twelve_letters() {
+        assert_eq!(normalize_tradition_id("Kabbalah"), "jewish");
+        let lens = vec!["jewish".to_string()];
+        let found = list_knowledge_articles_filtered(None, None, Some(&lens), None, true);
+        assert!(found.iter().any(|a| a.slug == "kb://traditions/jewish-and-kabbalistic-astrology"));
+        for (sign, letter, month) in HEBREW_LETTERS {
+            let art = get_knowledge_article(&format!("kb://signs/{sign}")).expect(sign);
+            assert!(art.factoids.iter().any(|f| f.tradition == "jewish" && f.text.contains(letter) && f.text.contains(month)), "{sign}");
+            assert!(art.factoids.iter().any(|f| f.tradition == "medical"), "{sign}");
+        }
     }
 
     #[test]

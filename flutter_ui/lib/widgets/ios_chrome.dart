@@ -950,6 +950,15 @@ const List<Map<String, dynamic>> kBuiltinTraditionLensesFallback = [
     'factoidCount': 8,
   },
   {
+    'id': 'jewish',
+    'label': 'Jewish & Kabbalistic',
+    'symbol': '✡',
+    'description': 'Mazal, Sefer Yetzirah, Ibn Ezra, Maimonides and the Kabbalists.',
+    'isBuiltin': true,
+    'articleCount': 1,
+    'factoidCount': 12,
+  },
+  {
     'id': 'vedic',
     'label': 'Vedic / Jyotisha',
     'symbol': 'ॐ',
