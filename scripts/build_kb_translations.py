@@ -240,6 +240,13 @@ def glossary(lang: str) -> str:
     return "; ".join(f"{en[k]} = {tr[k]}" for k in en if re.match(r"astro(Body|Sign)[A-Z]", k) and tr.get(k))
 
 
+def missing_names(names: str, src: str, dst: str) -> str:
+    """Planet and sign names used 8+ times in the English whose local name never appears in the translation."""
+    pairs = (p.split(" = ", 1) for p in names.split("; ") if " = " in p)
+    return "; ".join(f"{en} = {tr}" for en, tr in pairs
+                     if len(re.findall(rf"\b{re.escape(en)}\b", src)) >= 8 and tr.casefold() not in dst.casefold())
+
+
 def translation_prompt(language: str, names: str = "") -> str:
     return (
         f"You are a precise literary and technical translator for PARABOLA, an astrology application. "
@@ -275,8 +282,9 @@ def translate_batch(
         except Exception:
             pass
 
-    prompt = translation_prompt(LANG_NAMES.get(lang, lang), glossary(lang))
-    text = None
+    names = glossary(lang)
+    prompt = translation_prompt(LANG_NAMES.get(lang, lang), names)
+    text, wrong = None, ""
     for attempt in range(3):
         with _api_lock:
             text = call_api(
@@ -284,7 +292,8 @@ def translate_batch(
                     {"role": "system", "content": prompt},
                     {
                         "role": "user",
-                        "content": json.dumps({"items": items}, ensure_ascii=False),
+                        "content": json.dumps({"items": items}, ensure_ascii=False)
+                        + (f"\n\nYour last translation used wrong names. Write exactly: {wrong}. Never spell the English word in local letters." if wrong else ""),
                     },
                 ],
                 max_tokens=max_tokens,
@@ -313,6 +322,11 @@ def translate_batch(
                     for sa, da in zip(src_amb, dst_amb):
                         if len(sa.get("meanings") or []) != len(da.get("meanings") or []):
                             raise ValueError("ambiguity meaning count mismatch")
+                wrong = missing_names(names, json.dumps(items, ensure_ascii=False), json.dumps(out, ensure_ascii=False))
+                if wrong and attempt < 2:
+                    continue
+                if wrong:  # inflection can hide a name, so after two corrections a person decides
+                    log(f"CHECK NAMES {lang} {items[0].get('slug')}: {wrong}")
                 CACHE_DIR.mkdir(parents=True, exist_ok=True)
                 cache.write_text(
                     json.dumps({"items": out}, ensure_ascii=False, indent=2)
