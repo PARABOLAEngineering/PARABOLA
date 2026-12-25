@@ -9109,6 +9109,17 @@ pub fn read_library_book(
 mod tests {
     use super::*;
 
+    /// The source library had Al-Biruni's India labelled as this book, which it does not hold.
+    #[test]
+    fn al_birunis_india_is_not_credited_to_hunter() {
+        for text in [
+            include_str!("../../../assets/knowledge/kb_expansions.json"),
+            include_str!("../../../assets/knowledge/kb_stars.json"),
+        ] {
+            assert!(!text.contains("W. W. Hunter") && !text.contains("Indian Empire"));
+        }
+    }
+
     #[test]
     fn argumentarium_links_stay_hidden_until_written() {
         let def = ARTICLES
