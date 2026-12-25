@@ -13,6 +13,7 @@ It is resumable: each API response is cached by language + source hash under
 Usage:
   scripts/build_kb_translations.py --languages es,fr
   scripts/build_kb_translations.py --only-kb
+  scripts/build_kb_translations.py --only-kb --changed-since origin/DECLASSIFIED --batch-size 1
   scripts/build_kb_translations.py --only-welcome
   scripts/build_kb_translations.py --force
 """
@@ -24,6 +25,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -363,8 +365,14 @@ def translate_kb(
     model: str,
     batch_size: int,
     force: bool,
+    changed_since: str = "",
 ) -> None:
     expansions = json.loads(EXPANSIONS.read_text())
+    if changed_since:
+        old = json.loads(subprocess.check_output(
+            ["git", "show", f"{changed_since}:{EXPANSIONS.relative_to(ROOT)}"], cwd=ROOT))
+        expansions = {slug: e for slug, e in expansions.items() if e != old.get(slug)}
+        log(f"KB: {len(expansions)} article(s) changed since {changed_since}")
     articles = source_articles(force)
     tasks = []
     for lang in languages:
@@ -536,6 +544,7 @@ def main() -> None:
     parser.add_argument("--only-welcome", action="store_true")
     parser.add_argument("--force", action="store_true", help="Ignore the response cache.")
     parser.add_argument("--batch-size", type=int, default=3)
+    parser.add_argument("--changed-since", default="", help="Only KB articles whose English differs from this git ref.")
     parser.add_argument("--model", default="deepseek-v4-flash")
     args = parser.parse_args()
 
@@ -559,6 +568,7 @@ def main() -> None:
             model=args.model,
             batch_size=args.batch_size,
             force=args.force,
+            changed_since=args.changed_since,
         )
     if not args.only_kb:
         translate_welcome(welcome_langs, model=args.model, force=args.force)
