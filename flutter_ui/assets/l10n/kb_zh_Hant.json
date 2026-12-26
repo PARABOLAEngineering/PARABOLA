@@ -1880,6 +1880,33 @@
       "astronomy": "這是一張象徵性的圖，而非觀測到的天空：巨蟹座上升，白羊座中天，七顆可見行星位於從巨蟹座到摩羯座七個連續星座的15°。此序列遵循真實運動。水星與太陽的距離維持在約28°以內，金星在約47°以內，因此它們取得太陽之後的第一與第二個星座，接著是火星、木星與土星，依距離順序排列。以確切度數而言，此圖不可能成立：水星將距太陽30°，金星則距60°。",
       "astrology": "每顆行星都位於其所守護的星座：月亮在巨蟹座、太陽在獅子座、水星在處女座、金星在天秤座、火星在天蠍座、木星在射手座、土星在摩羯座。將此順序在月亮一側鏡像，便得到第二個家：水星在雙子座、金星在金牛座、火星在白羊座、木星在雙魚座、土星在水瓶座。從太陽與月亮的星座量起，金星的星座成六分相，火星的成四分相，木星的成三分相，土星的成對分相，這是為何這些相位被解讀為友善或困難的一種解釋。",
       "preparationNotes": "在圖中，較大的符號是此圖的七顆行星，較淡的符號是它們的第二個家。線條顯示從太陽到金星、火星與木星的相位，以及從月亮到土星的相位；緊鄰太陽的水星則沒有相位。若要將本命盤與之比較，計算七顆傳統行星中有多少顆位於其所守護的星座。"
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "The fifth house, fertility, and what you make and raise",
+      "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+      "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+      "preparationNotes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "月宮室14：無武裝者",
+      "astronomy": "月亮28個宮室中的第14號。以等份測量，自白羊座0°起算，其範圍從處女座17°08′至天秤座0°00′。以恆星測量，其始於角宿一（處女座α），終於下一宮室的恆星起始處，因此每72年在黃道帶上約漂移1度。",
+      "astrology": "皮卡特里克斯IV.9用此宮室來表示分離；按沃諾克的解讀，此宮室與斷絕、打破不適合的羈絆，以及愛與厭惡的緊密相連有關。"
+    },
+    "kb://topics/timing": {
+      "title": "時機判定與人生篇章",
+      "subtitle": "行運、回歸、釋放以及人生隨時間的形態",
+      "astronomy": "時機判定技術將移動的天空與固定的本命盤相比較。行運追蹤行星當前的位置，回歸標記行星回到本命度數的週期，而釋放系統則把人生劃分為各個時期。",
+      "astrology": "時機判定可從行運讀出當前狀況，從回歸讀出如土星回歸之類的週期，從黃道釋放讀出人生的各個篇章。年度推運和菲爾達里亞是傳統的時間主星方法。時間軸會把這些時期與本命盤一起顯示出來。應把時機判定讀作對主題與壓力的描述，而非確定事件的時程表。",
+      "preparationNotes": "使用時間軸來查看行運和釋放時期，並透過「盤面視圖 -> 技術」查看錨定它們的命運點。"
+    },
+    "kb://topics/health": {
+      "title": "Health & the body",
+      "subtitle": "Vitality, constitution and the body's own chart",
+      "astronomy": "Health is read from the Ascendant and the Moon, which describe the body and its rhythms. The Lot of Fortune is the traditional lot of the body.",
+      "astrology": "Health is read from the Ascendant and its ruler for constitution, the Moon for the body's rhythms, and the sixth house for illness and daily regimen. The Lot of Fortune is the lot of the body and its circumstances. The Sun describes vitality, and Saturn describes chronic limits. Astrology here is a traditional language of temperament, not a substitute for medical advice.",
+      "preparationNotes": "Open the chart view to see the Ascendant and sixth house, then Chart View -> Techniques for Fortune."
     }
   },
   "zodiac": {

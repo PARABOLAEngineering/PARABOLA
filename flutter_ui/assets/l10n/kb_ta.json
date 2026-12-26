@@ -2324,6 +2324,33 @@
       "astronomy": "இது கவனிக்கப்பட்ட வானம் அல்ல, ஒரு குறியீட்டு ஜாதகம்: கடகம் லக்னமாகிறது, மேஷம் மத்திய வானத்தில் உச்சம் பெறுகிறது; ஏழு தெரியும் கிரகங்களும் கடகத்திலிருந்து மகரம் வரையிலான ஏழு தொடர்ச்சியான ராசிகளின் 15°-இல் நிற்கின்றன. இந்த வரிசை உண்மையான இயக்கத்தைப் பின்பற்றுகிறது. புதன் சூரியனிலிருந்து சுமார் 28°-க்குள், சுக்கிரன் சுமார் 47°-க்குள் இருக்கும்; எனவே அவை சூரியனுக்குப் பின் வரும் முதல் மற்றும் இரண்டாம் ராசிகளை எடுக்கின்றன; பின்னர் தூரத்தின் வரிசையில் செவ்வாய், குரு, சனி வருகின்றன. துல்லியமான பாகைகளில் இந்த ஜாதகம் சாத்தியமற்றது: புதன் சூரியனிலிருந்து 30°-இலும், சுக்கிரன் 60°-இலும் இருக்கும்.",
       "astrology": "ஒவ்வொரு கிரகமும் அது ஆளும் ராசியில் உள்ளது: கடகத்தில் சந்திரன், சிம்மத்தில் சூரியன், கன்னியில் புதன், துலையில் சுக்கிரன், விருச்சிகத்தில் செவ்வாய், தனுசில் குரு, மகரத்தில் சனி. சந்திரனின் பக்கத்தில் வரிசையைப் பிரதிபலித்தால் இரண்டாவது இல்லங்கள் கிடைக்கின்றன: மிதுனத்தில் புதன், ரிஷபத்தில் சுக்கிரன், மேஷத்தில் செவ்வாய், மீனத்தில் குரு, கும்பத்தில் சனி. சூரியன் மற்றும் சந்திரனின் ராசிகளிலிருந்து அளக்கும்போது, சுக்கிரனின் ராசிகள் ஷஷ்டாம்சத்திலும், செவ்வாயின் ராசிகள் சதுரத்திலும், குருவின் ராசிகள் திரிகோணத்திலும், சனியின் ராசிகள் எதிர்ப்பிலும் உள்ளன; அந்தப் பாவங்கள் நட்பு அல்லது கடினமானவையாக ஏன் படிக்கப்படுகின்றன என்பதற்கு இது ஒரு விளக்கம்.",
       "preparationNotes": "வரைபடத்தில், பெரிய குறியீடுகள் ஜாதகத்தின் ஏழு கிரகங்கள்; மங்கலானவை அவற்றின் இரண்டாவது இல்லங்கள். கோடுகள் சூரியனிலிருந்து சுக்கிரன், செவ்வாய், குரு ஆகியவற்றுக்கும், சந்திரனிலிருந்து சனிக்கும் உள்ள பாவங்களைக் காட்டுகின்றன; சூரியனுக்கு அடுத்துள்ள புதனுக்கு எந்தப் பாவமும் இல்லை. ஒரு ஜாதகத்தை இதனுடன் ஒப்பிட, ஏழு பாரம்பரிய கிரகங்களில் எத்தனை தத்தம் ஆளும் ராசியில் உள்ளன என்பதை எண்ணுங்கள்."
+    },
+    "kb://topics/health": {
+      "title": "Health & the body",
+      "subtitle": "Vitality, constitution and the body's own chart",
+      "astronomy": "Health is read from the Ascendant and the Moon, which describe the body and its rhythms. The Lot of Fortune is the traditional lot of the body.",
+      "astrology": "Health is read from the Ascendant and its ruler for constitution, the Moon for the body's rhythms, and the sixth house for illness and daily regimen. The Lot of Fortune is the lot of the body and its circumstances. The Sun describes vitality, and Saturn describes chronic limits. Astrology here is a traditional language of temperament, not a substitute for medical advice.",
+      "preparationNotes": "Open the chart view to see the Ascendant and sixth house, then Chart View -> Techniques for Fortune."
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "The fifth house, fertility, and what you make and raise",
+      "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+      "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+      "preparationNotes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots."
+    },
+    "kb://topics/timing": {
+      "title": "Timing & life chapters",
+      "subtitle": "Transits, returns, releasing and the shape of a life over time",
+      "astronomy": "Timing techniques compare a moving sky to a fixed natal chart. Transits track planets' current positions, returns mark a planet's cycle back to its natal degree, and releasing systems divide a life into periods.",
+      "astrology": "Timing is read from transits for current conditions, returns for cycles such as the Saturn return, and Zodiacal Releasing for chapters of a life. Annual profections and firdaria are traditional time-lord methods. The timeline shows these periods alongside the natal chart. Read timing as a description of themes and pressure, not a schedule of certain events.",
+      "preparationNotes": "Use the timeline to see transits and releasing periods, and Chart View -> Techniques for the lots that anchor them."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "Lunar mansion 14: the unarmed one",
+      "astronomy": "Number 14 of the Moon's 28 mansions. Measured in equal parts from 0° Aries it runs from 17°08′ Virgo to 0°00′ Libra. Measured by the stars it begins at Spica (α Virginis) and ends where the next mansion's star begins, so it drifts through the zodiac by about one degree every 72 years.",
+      "astrology": "Used by Picatrix IV.9 for separation and, in Warnock's reading, associated with severance, breaking unsuitable bonds, and the closeness of love and aversion."
     }
   },
   "zodiac": {

@@ -1880,6 +1880,33 @@
       "astronomy": "ही प्रतीकात्मक कुंडली आहे, निरीक्षित आकाश नाही: कर्क लग्नावर, मेष मध्यगगनावर, आणि सात दृश्य ग्रह कर्कापासून मकरापर्यंत सलग सात राशींच्या १५° वर आहेत. हा क्रम वास्तविक गतीचे अनुसरण करतो. बुध सूर्यापासून सुमारे २८° च्या आत आणि शुक्र सुमारे ४७° च्या आत राहतो, त्यामुळे ते सूर्यानंतरच्या पहिल्या आणि दुसऱ्या राशी घेतात, त्यानंतर अंतराच्या क्रमाने मंगळ, गुरू आणि शनी. नेमक्या अंशांत ही कुंडली अशक्य आहे: बुध सूर्यापासून ३०° आणि शुक्र ६०° दूर असेल.",
       "astrology": "प्रत्येक ग्रह त्याच्या स्वामित्वाच्या राशीत आहे: कर्केत चंद्र, सिंहात सूर्य, कन्येत बुध, तुळेत शुक्र, वृश्चिकेत मंगळ, धनुत गुरू, मकरात शनी. चंद्राच्या बाजूला हा क्रम आरशासारखा उलटल्यास दुसरी घरे मिळतात: मिथुनात बुध, वृषभात शुक्र, मेषेत मंगळ, मीनात गुरू, कुंभात शनी. सूर्य आणि चंद्राच्या राशींपासून मोजल्यास, शुक्राच्या राशी षष्ठ दृष्टीत, मंगळाच्या चौरस, गुरूच्या त्रिकोण आणि शनीच्या समोरासमोर असतात; या दृष्टी अनुकूल किंवा कठीण का मानल्या जातात याचे हे एक स्पष्टीकरण आहे.",
       "preparationNotes": "आकृतीत, मोठी चिन्हे कुंडलीतील सात ग्रह आहेत आणि फिकट चिन्हे त्यांची दुसरी घरे आहेत. रेषा सूर्यापासून शुक्र, मंगळ आणि गुरूपर्यंत, आणि चंद्रापासून शनीपर्यंत दृष्टी दाखवतात; सूर्याच्या शेजारी असलेल्या बुधाला कोणतीही दृष्टी नाही. जन्मकुंडलीची याच्याशी तुलना करण्यासाठी, सात पारंपरिक ग्रहांपैकी किती ग्रह त्यांच्या स्वामित्वाच्या राशीत आहेत ते मोजा."
+    },
+    "kb://topics/timing": {
+      "title": "वेळ व आयुष्य प्रकरणे",
+      "subtitle": "ट्रान्झिट्स, रिटर्न्स, मुक्ती आणि वेळेनुसार आयुष्याचा आकार",
+      "astronomy": "वेळ तंत्र गतिमान आकाशाची तुलना स्थिर जन्म कुंडलीशी करतात. ट्रान्झिट्स ग्रहांच्या सध्याच्या स्थानांचा मागोवा घेतात, रिटर्न्स ग्रहाच्या चक्राच्या त्याच्या जन्म डिग्रीवर परत येण्याचे चिन्ह देतात, आणि मुक्ती प्रणाली आयुष्याला कालावधीत विभागतात.",
+      "astrology": "वेळ सध्याच्या परिस्थितीसाठी ट्रान्झिट्सवरून, चक्रांसाठी रिटर्न्सवरून जसे की शनि रिटर्न, आणि आयुष्य प्रकरणांसाठी राशीच्या मुक्तीवरून वाचली जाते. वार्षिक प्रोफेक्शन्स आणि फिर्दारिया पारंपारिक टाइम-लॉड पद्धती आहेत. टाइमलाइन या कालावधींचा जन्म कुंडलीसोबत प्रदर्शन करते. वेळ निश्चित घटनांचा वेळापत्रक नसून थीम्स आणि दाबाचे वर्णन म्हणून वाचा.",
+      "preparationNotes": "ट्रान्झिट्स आणि मुक्ती कालावधी पाहण्यासाठी टाइमलाइन वापरा, आणि त्यांना आधार देणाऱ्या लॉट्ससाठी चार्ट व्ह्यू -> तंत्रे."
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "The fifth house, fertility, and what you make and raise",
+      "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+      "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+      "preparationNotes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots."
+    },
+    "kb://topics/health": {
+      "title": "Health & the body",
+      "subtitle": "Vitality, constitution and the body's own chart",
+      "astronomy": "Health is read from the Ascendant and the Moon, which describe the body and its rhythms. The Lot of Fortune is the traditional lot of the body.",
+      "astrology": "Health is read from the Ascendant and its ruler for constitution, the Moon for the body's rhythms, and the sixth house for illness and daily regimen. The Lot of Fortune is the lot of the body and its circumstances. The Sun describes vitality, and Saturn describes chronic limits. Astrology here is a traditional language of temperament, not a substitute for medical advice.",
+      "preparationNotes": "Open the chart view to see the Ascendant and sixth house, then Chart View -> Techniques for Fortune."
+    },
+    "kb://mansions/14": {
+      "title": "अल-सिमाक",
+      "subtitle": "चंद्र मॅन्शन 14: निःशस्त्र",
+      "astronomy": "चंद्राच्या 28 मॅन्शन्सपैकी क्रमांक 14. मेषाच्या 0° पासून समान भागांमध्ये मोजल्यास ते कन्येच्या 17°08′ पासून तुळाच्या 0°00′ पर्यंत पसरते. ताऱ्यांनुसार मोजल्यास ते स्पिका (α वर्जिनिस) येथून सुरू होते आणि पुढील मॅन्शनचा तारा सुरू होण्याच्या ठिकाणी संपते; त्यामुळे ते दर 72 वर्षांनी सुमारे एक अंशाने राशिचक्रातून सरकते.",
+      "astrology": "पिकॅट्रिक्स IV.9 मध्ये वियोगासाठी वापरले गेले, आणि वॉर्नॉक यांच्या वाचनानुसार, ते विच्छेद, अयोग्य बंध तोडणे, तसेच प्रेम आणि अरुची यांच्यातील जवळीक यांच्याशी संबंधित आहे."
     }
   },
   "zodiac": {

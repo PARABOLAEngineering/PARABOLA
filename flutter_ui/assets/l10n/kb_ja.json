@@ -1881,6 +1881,33 @@
       "astronomy": "観測された空ではなく象徴的な図である。蟹座が上昇し、白羊座が天頂に達し、七つの可視惑星は蟹座から山羊座までの連続する七つの星座の15°に立つ。この順序は実際の運動に従う。水星は太陽から約28°以内、金星は約47°以内にとどまるため、太陽の後の第一と第二の星座を取り、続いて距離の順に火星、木星、土星が続く。正確な度数ではこの図は不可能である。水星は太陽から30°、金星は60°離れることになる。",
       "astrology": "すべての惑星が支配する星座にある。月は蟹座、太陽は獅子座、水星は乙女座、金星は天秤座、火星は蠍座、木星は射手座、土星は山羊座である。この順序を月の側に鏡映すると第二の住処が得られる。水星は双子座、金星は牡牛座、火星は白羊座、木星は魚座、土星は水瓶座である。太陽と月の星座から測ると、金星の星座は六分相、火星の星座は四分相、木星の星座は三分相、土星の星座は衝にあり、これがそれらのアスペクトが友好的または困難と読まれる理由の一つの説明である。",
       "preparationNotes": "図では、大きなグリフがこの図の七つの惑星であり、薄いグリフがその第二の住処である。線は太陽から金星、火星、木星へのアスペクトと、月から土星へのアスペクトを示す。太陽の隣の水星にはアスペクトがない。出生図と比較するには、七つの伝統的惑星のうちいくつが支配する星座にあるかを数える。"
+    },
+    "kb://mansions/14": {
+      "title": "アル＝シマク（Al-Simak）",
+      "subtitle": "月の滞在点14：非武装の者",
+      "astronomy": "月の28の滞在点のうち14番目。0度牡羊座から等分に測定すると、乙女座17度08分から天秤座0度00分までをカバーする。恒星によって測定すると、スピカ（α Virginis）から始まり、次の滞在点の恒星が始まるところで終わるため、約72年ごとに1度ずつ黄道を漂移する。",
+      "astrology": "Picatrix IV.9で分離に使用され、Warnockの読解では、断絶、不適切な絆の断ち切り、そして愛と嫌悪の近接性に関連付けられている。"
+    },
+    "kb://topics/timing": {
+      "title": "タイミングと人生の章",
+      "subtitle": "トランジット、リターン、リリース、そして時間を通じた人生の形",
+      "astronomy": "タイミング技法は動く空と固定された出生図を比較する。トランジットは惑星の現在の位置を追跡し、リターンは惑星が出生度数に戻るサイクルを示し、リリースシステムは人生を期間に分割する。",
+      "astrology": "タイミングは現在の状況のためのトランジット、サイクル（土星リターンなど）のためのリターン、そして人生の章のためのゾディアカル・リリースから読み取られる。年間プロフェクションとフィルダリアは伝統的なタイムロード手法である。タイムラインはこれらの期間を出生図とともに表示する。タイミングは確実な出来事のスケジュールではなく、テーマと圧力の説明として読むべきである。",
+      "preparationNotes": "トランジットとリリース期間を見るにはタイムラインを使用し、それらを支えるロットについてはチャートビュー -> テクニックを使用する。"
+    },
+    "kb://topics/children": {
+      "title": "子どもと創造性",
+      "subtitle": "第5ハウス、生殖力、そしてあなたが作り育てるもの",
+      "astronomy": "伝統占星術では、子どもと創造性は第5ハウスを共有する。子孫、教育、遊び、想像力の作品については、同じ要素が読み取られる。",
+      "astrology": "第5ハウスは子ども、創造性、喜びを扱い、そのルーラーはこれらのテーマがどのように支えられるかを表す。木星と金星は吉兆の指標として読み、月は養育を表す。エロスのロットと勝利のロットを比較して、創造的な仕事における欲望と成功を見ることができる。伝統的な文献では、生殖力の問題について第5ハウスのルーラーの状態も考慮するが、いかなるチャートも保証とは見なさない。",
+      "preparationNotes": "チャート表示を用いて第5ハウスとそのルーラーを確認し、その後「チャート表示」→「技法」でロットを確認してください。"
+    },
+    "kb://topics/health": {
+      "title": "Health & the body",
+      "subtitle": "Vitality, constitution and the body's own chart",
+      "astronomy": "Health is read from the Ascendant and the Moon, which describe the body and its rhythms. The Lot of Fortune is the traditional lot of the body.",
+      "astrology": "Health is read from the Ascendant and its ruler for constitution, the Moon for the body's rhythms, and the sixth house for illness and daily regimen. The Lot of Fortune is the lot of the body and its circumstances. The Sun describes vitality, and Saturn describes chronic limits. Astrology here is a traditional language of temperament, not a substitute for medical advice.",
+      "preparationNotes": "Open the chart view to see the Ascendant and sixth house, then Chart View -> Techniques for Fortune."
     }
   },
   "zodiac": {

@@ -2700,6 +2700,33 @@
       "astronomy": "Una carta simbólica, no un cielo observado: asciende Cáncer, culmina Aries y los siete planetas visibles están a 15° de siete signos consecutivos desde Cáncer hasta Capricornio. La secuencia sigue el movimiento real. Mercurio permanece a unos 28° del Sol y Venus a unos 47°, de modo que toman el primer y el segundo signo después del Sol, seguidos de Marte, Júpiter y Saturno por orden de distancia. En los grados exactos la carta es imposible: Mercurio estaría a 30° y Venus a 60° del Sol.",
       "astrology": "Cada planeta está en un signo que rige: Luna en Cáncer, Sol en Leo, Mercurio en Virgo, Venus en Libra, Marte en Escorpio, Júpiter en Sagitario, Saturno en Capricornio. Reflejar el orden en el lado de la Luna da los segundos hogares: Mercurio en Géminis, Venus en Tauro, Marte en Aries, Júpiter en Piscis, Saturno en Acuario. Medidos desde los signos del Sol y la Luna, los signos de Venus están en sextil, los de Marte en cuadratura, los de Júpiter en trígono y los de Saturno en oposición, lo que es una explicación de por qué esos aspectos se leen como amistosos o difíciles.",
       "preparationNotes": "En el diagrama, los glifos grandes son los siete planetas de la carta y los tenues son sus segundos hogares. Las líneas muestran los aspectos del Sol con Venus, Marte y Júpiter, y de la Luna con Saturno; Mercurio, junto al Sol, no tiene ninguno. Para comparar una natividad con ella, cuenta cuántos de los siete planetas tradicionales están en un signo que rigen."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "Mansión lunar 14: el desarmado",
+      "astronomy": "Número 14 de las 28 mansiones de la Luna. Medido en partes iguales desde 0° Aries, va desde 17°08′ Virgo hasta 0°00′ Libra. Medido por las estrellas, comienza en Spica (α Virginis) y termina donde comienza la estrella de la siguiente mansión, por lo que deriva a través del zodíaco aproximadamente un grado cada 72 años.",
+      "astrology": "Utilizada por Picatrix IV.9 para la separación y, en la lectura de Warnock, asociada con la ruptura, romper vínculos inadecuados, y la cercanía del amor y la aversión."
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "La quinta casa, la fertilidad y lo que creas y crías",
+      "astronomy": "Los children y la creatividad comparten la quinta casa en la astrología tradicional. Los mismos factores se leen para la descendencia, la enseñanza, el juego y las obras de la imaginación.",
+      "astrology": "La quinta casa cubre los children, la creatividad y el placer, y su regente describe cómo se apoyan esos temas. Júpiter y Venus se leen como indicadores benéficos, y la Luna para el cuidado. La Parte de Eros y la Parte de la Victoria pueden compararse para el deseo y el éxito en el trabajo creativo. Los textos tradicionales también evalúan la condición del regente de la quinta casa para cuestiones de fertilidad, sin tratar ningún mapa como una garantía.",
+      "preparationNotes": "Use la vista del mapa para inspeccionar la quinta casa y su regente, luego Vista del Mapa -> Técnicas para las partes."
+    },
+    "kb://topics/health": {
+      "title": "Salud y el cuerpo",
+      "subtitle": "Vitalidad, constitución y la propia carta del cuerpo",
+      "astronomy": "La salud se lee desde el Ascendente y la Luna, que describen el cuerpo y sus ritmos. La Parte de la Fortuna es la parte tradicional del cuerpo.",
+      "astrology": "La salud se lee desde el Ascendente y su regidor para la constitución, la Luna para los ritmos del cuerpo, y la casa sexta para la enfermedad y el régimen diario. La Parte de la Fortuna es la parte del cuerpo y sus circunstancias. El Sol describe la vitalidad, y Saturno describe los límites crónicos. La astrología aquí es un lenguaje tradicional de temperamento, no un sustituto del consejo médico.",
+      "preparationNotes": "Abra la vista de la carta para ver el Ascendente y la casa sexta, luego Vista de Carta -> Técnicas para la Parte de la Fortuna."
+    },
+    "kb://topics/timing": {
+      "title": "Timing & life chapters",
+      "subtitle": "Transits, returns, releasing and the shape of a life over time",
+      "astronomy": "Las técnicas de timing comparan un cielo en movimiento con una carta natal fija. Los tránsitos rastrean las posiciones actuales de los planetas, los retornos marcan el ciclo de un planeta de regreso a su grado natal, y los sistemas de liberación dividen una vida en períodos.",
+      "astrology": "El timing se lee desde los tránsitos para las condiciones actuales, los retornos para ciclos como el retorno de Saturno, y la Liberación Zodiacal para capítulos de una vida. Las profeciones anuales y las firdarias son métodos tradicionales de señores del tiempo. La línea de tiempo muestra estos períodos junto con la carta natal. Lea el timing como una descripción de temas y presión, no como un calendario de eventos ciertos.",
+      "preparationNotes": "Use la línea de tiempo para ver tránsitos y períodos de liberación, y Vista de Carta -> Técnicas para las partes que los anclan."
     }
   },
   "zodiac": {

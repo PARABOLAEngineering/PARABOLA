@@ -1880,6 +1880,33 @@
       "astronomy": "Um mapa simbólico, não um céu observado: Câncer ascende, Áries culmina e os sete planetas visíveis estão a 15° de sete signos consecutivos, de Câncer a Capricórnio. A sequência segue o movimento real. Mercúrio permanece a cerca de 28° do Sol e Vênus a cerca de 47°, de modo que ocupam o primeiro e o segundo signos depois do Sol, seguidos por Marte, Júpiter e Saturno em ordem de distância. Nos graus exatos, o mapa é impossível: Mercúrio estaria a 30° e Vênus a 60° do Sol.",
       "astrology": "Todo planeta está em um signo que rege: Lua em Câncer, Sol em Leão, Mercúrio em Virgem, Vênus em Libra, Marte em Escorpião, Júpiter em Sagitário, Saturno em Capricórnio. Espelhar a ordem do lado da Lua dá as segundas moradas: Mercúrio em Gêmeos, Vênus em Touro, Marte em Áries, Júpiter em Peixes, Saturno em Aquário. Medidos a partir dos signos do Sol e da Lua, os signos de Vênus estão em sextil, os de Marte em quadratura, os de Júpiter em trígono e os de Saturno em oposição, o que é uma explicação de por que esses aspectos são lidos como amistosos ou difíceis.",
       "preparationNotes": "No diagrama, os glifos grandes são os sete planetas do mapa e os tênues são suas segundas moradas. As linhas mostram os aspectos do Sol com Vênus, Marte e Júpiter, e da Lua com Saturno; Mercúrio, ao lado do Sol, não tem nenhum. Para comparar um mapa natal com ele, conte quantos dos sete planetas tradicionais estão em um signo que regem."
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "A quinta casa, fertilidade e o que você cria e cria",
+      "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+      "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+      "preparationNotes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots."
+    },
+    "kb://topics/timing": {
+      "title": "Timing & life chapters",
+      "subtitle": "Transits, returns, releasing and the shape of a life over time",
+      "astronomy": "Timing techniques compare a moving sky to a fixed natal chart. Transits track planets' current positions, returns mark a planet's cycle back to its natal degree, and releasing systems divide a life into periods.",
+      "astrology": "Timing is read from transits for current conditions, returns for cycles such as the Saturn return, and Zodiacal Releasing for chapters of a life. Annual profections and firdaria are traditional time-lord methods. The timeline shows these periods alongside the natal chart. Read timing as a description of themes and pressure, not a schedule of certain events.",
+      "preparationNotes": "Use the timeline to see transits and releasing periods, and Chart View -> Techniques for the lots that anchor them."
+    },
+    "kb://topics/health": {
+      "title": "Saúde e o corpo",
+      "subtitle": "Vitalidade, constituição e o próprio mapa astral do corpo",
+      "astronomy": "A saúde é lida a partir do Ascendente e da Lua, que descrevem o corpo e seus ritmos. A Parte da Fortuna é a parte tradicional do corpo.",
+      "astrology": "A saúde é lida a partir do Ascendente e de seu regente quanto à constituição, da Lua quanto aos ritmos do corpo e da sexta casa quanto à doença e ao regime diário. A Parte da Fortuna é a parte do corpo e de suas circunstâncias. O Sol descreve a vitalidade, e Saturno descreve os limites crônicos. A astrologia aqui é uma linguagem tradicional do temperamento, não um substituto do aconselhamento médico.",
+      "preparationNotes": "Abra a visualização do mapa para ver o Ascendente e a sexta casa; depois, Visualização do Mapa -> Técnicas para a Fortuna."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "Mansão lunar 14: o desarmado",
+      "astronomy": "Número 14 das 28 mansões da Lua. Medido em partes iguais a partir de 0° Áries, vai de 17°08′ Virgem a 0°00′ Libra. Medido pelas estrelas, começa em Spica (α Virginis) e termina onde a estrela da próxima mansão começa, então deriva pelo zodíaco cerca de um grau a cada 72 anos.",
+      "astrology": "Usado por Picatrix IV.9 para separação e, na leitura de Warnock, associado à severidade, à quebra de laços inadequados e à proximidade entre amor e aversão."
     }
   },
   "zodiac": {

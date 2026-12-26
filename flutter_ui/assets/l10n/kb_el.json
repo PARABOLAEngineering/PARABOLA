@@ -1882,6 +1882,33 @@
       "astronomy": "Ένα συμβολικό διάγραμμα, όχι παρατηρημένος ουρανός: ανατέλλει ο Καρκίνος, μεσουρανεί ο Κριός, και οι επτά ορατοί πλανήτες στέκονται στις 15° επτά διαδοχικών ζωδίων από τον Καρκίνο έως τον Αιγόκερω. Η σειρά ακολουθεί την πραγματική κίνηση. Ο Ερμής μένει εντός περίπου 28° από τον Ήλιο και η Αφροδίτη εντός περίπου 47°, έτσι παίρνουν το πρώτο και το δεύτερο ζώδιο μετά τον Ήλιο, ακολουθούμενοι από τον Άρη, τον Δία και τον Κρόνο κατά σειρά απόστασης. Στις ακριβείς μοίρες το διάγραμμα είναι αδύνατο: ο Ερμής θα απείχε 30° και η Αφροδίτη 60° από τον Ήλιο.",
       "astrology": "Κάθε πλανήτης βρίσκεται σε ζώδιο που κυβερνά: Σελήνη στον Καρκίνο, Ήλιος στον Λέοντα, Ερμής στην Παρθένο, Αφροδίτη στον Ζυγό, Άρης στον Σκορπιό, Δίας στον Τοξότη, Κρόνος στον Αιγόκερω. Κατοπτρίζοντας τη σειρά στην πλευρά της Σελήνης προκύπτουν οι δεύτερες κατοικίες: Ερμής στους Διδύμους, Αφροδίτη στον Ταύρο, Άρης στον Κριό, Δίας στους Ιχθείς, Κρόνος στον Υδροχόο. Μετρημένα από τα ζώδια του Ήλιου και της Σελήνης, τα ζώδια της Αφροδίτης βρίσκονται σε εξάγωνο, του Άρη σε τετράγωνο, του Δία σε τρίγωνο και του Κρόνου σε αντίθεση, που είναι μια εξήγηση για το γιατί αυτές οι όψεις διαβάζονται ως φιλικές ή δύσκολες.",
       "preparationNotes": "Στο διάγραμμα, τα μεγάλα σύμβολα είναι οι επτά πλανήτες του διαγράμματος και τα αμυδρά είναι οι δεύτερες κατοικίες τους. Οι γραμμές δείχνουν τις όψεις από τον Ήλιο προς την Αφροδίτη, τον Άρη και τον Δία, και από τη Σελήνη προς τον Κρόνο· ο Ερμής, δίπλα στον Ήλιο, δεν έχει καμία. Για να συγκρίνετε ένα γενέθλιο διάγραμμα με αυτό, μετρήστε πόσοι από τους επτά παραδοσιακούς πλανήτες βρίσκονται σε ζώδιο που κυβερνούν."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "Lunar mansion 14: the unarmed one",
+      "astronomy": "Αριθμός 14 των 28 σεληνιακών σταθμών. Μετρημένος σε ίσα μέρη από 0° Κριό τρέχει από 17°08′ Παρθένου έως 0°00′ Ζυγού. Μετρημένος από τα άστρα αρχίζει από το Spica (α Virginis) και τελειώνει όπου αρχίζει το άστρο του επόμενου σταθμού, οπότε διέρχεται από το ζώδιακό κύκλο κατά περίπου ένα μοίρα κάθε 72 ετών.",
+      "astrology": "Χρησιμοποιείται από το Picatrix IV.9 για διαχωρισμό και, στην ανάγνωση του Warnock, συνδέεται με αποσύνδεση, σπασμό μη κατάλληλων δεσμών, και την κοντινότητα αγάπης και αντιπαρέμβασης."
+    },
+    "kb://topics/timing": {
+      "title": "Timing & life chapters",
+      "subtitle": "Transits, returns, releasing and the shape of a life over time",
+      "astronomy": "Timing techniques compare a moving sky to a fixed natal chart. Transits track planets' current positions, returns mark a planet's cycle back to its natal degree, and releasing systems divide a life into periods.",
+      "astrology": "Timing is read from transits for current conditions, returns for cycles such as the Saturn return, and Zodiacal Releasing for chapters of a life. Annual profections and firdaria are traditional time-lord methods. The timeline shows these periods alongside the natal chart. Read timing as a description of themes and pressure, not a schedule of certain events.",
+      "preparationNotes": "Use the timeline to see transits and releasing periods, and Chart View -> Techniques for the lots that anchor them."
+    },
+    "kb://topics/health": {
+      "title": "Υγεία & το σώμα",
+      "subtitle": "Ζωηρική δύναμη, σύνθεση και το δικό του χάρτη του σώματος",
+      "astronomy": "Η υγεία διαβάζεται από την Ανατολή και την Σελήνη, που περιγράφουν το σώμα και τους ρυθμούς του. Το Μέρος Τύχης είναι το παραδοσιακό μέρος του σώματος.",
+      "astrology": "Η υγεία διαβάζεται από την Ανατολή και τον κύριο της για σύνθεση, την Σελήνη για τους ρυθμούς του σώματος, και το έκτο σπίτι για ασθένεια και καθημερινό πρόγραμμα. Το Μέρος Τύχης είναι το μέρος του σώματος και των περιιστώντων του. Ο Ήλιος περιγράφει τη ζωηρική δύναμη, και ο Κρόνος περιγράφει τα χρόνια όρια. Η αστρολογία εδώ είναι μια παραδοσιακή γλώσσα του tempérament, όχι εναλλακτική για ιατρικές συμβουλές.",
+      "preparationNotes": "Άνοιγμα της προβολής χάρτη για να δείτε την Ανατολή και το έκτο σπίτι, στη συνέχεια Προβολή Χάρτη -> Τεχνικές για Τύχη."
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "The fifth house, fertility, and what you make and raise",
+      "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+      "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+      "preparationNotes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots."
     }
   },
   "zodiac": {

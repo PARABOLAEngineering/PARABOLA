@@ -1880,6 +1880,33 @@
       "astronomy": "Un thème symbolique, non un ciel observé : le Cancer se lève, le Bélier culmine, et les sept planètes visibles se tiennent à 15° de sept signes consécutifs, du Cancer au Capricorne. La séquence suit le mouvement réel. Mercure reste à environ 28° du Soleil et Vénus à environ 47°, si bien qu'elles prennent le premier et le deuxième signe après le Soleil, suivies de Mars, Jupiter et Saturne par ordre de distance. Aux degrés exacts, le thème est impossible : Mercure serait à 30° et Vénus à 60° du Soleil.",
       "astrology": "Chaque planète est dans un signe qu'elle gouverne : Lune en Cancer, Soleil en Lion, Mercure en Vierge, Vénus en Balance, Mars en Scorpion, Jupiter en Sagittaire, Saturne en Capricorne. En reflétant l'ordre du côté de la Lune, on obtient les secondes demeures : Mercure en Gémeaux, Vénus en Taureau, Mars en Bélier, Jupiter en Poissons, Saturne en Verseau. Mesurés depuis les signes du Soleil et de la Lune, les signes de Vénus sont en sextile, ceux de Mars en carré, ceux de Jupiter en trigone et ceux de Saturne en opposition, ce qui est une explication du fait que ces aspects sont lus comme amicaux ou difficiles.",
       "preparationNotes": "Dans le diagramme, les grands glyphes sont les sept planètes du thème et les glyphes pâles sont leurs secondes demeures. Les lignes montrent les aspects du Soleil à Vénus, Mars et Jupiter, et de la Lune à Saturne ; Mercure, auprès du Soleil, n'en a aucun. Pour comparer une nativité à ce thème, comptez combien des sept planètes traditionnelles se trouvent dans un signe qu'elles gouvernent."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "Demeure lunaire 14 : le désarmé",
+      "astronomy": "Numéro 14 des 28 demeures de la Lune. Mesuré en parties égales à partir de 0° Bélier, il va de 17°08′ Vierge à 0°00′ Balance. Mesuré par les étoiles, il commence à Spica (α Virginis) et se termine là où commence l'étoile de la demeure suivante, donc il dérive à travers le zodiaque d'environ un degré tous les 72 ans.",
+      "astrology": "Utilisé par Picatrix IV.9 pour la séparation et, dans la lecture de Warnock, associé à la rupture, à la rupture des liens inappropriés, et à la proximité de l'amour et de l'aversion."
+    },
+    "kb://topics/children": {
+      "title": "Enfants & créativité",
+      "subtitle": "La cinquième maison, la fertilité, et ce que vous créez et élevez",
+      "astronomy": "Les enfants et la créativité partagent la cinquième maison en astrologie traditionnelle. Les mêmes facteurs sont lus pour la descendance, l’enseignement, le jeu et les œuvres de l’imagination.",
+      "astrology": "La cinquième maison couvre les enfants, la créativité et le plaisir, et son maître décrit comment ces thèmes sont soutenus. Jupiter et Vénus sont lus comme des indicateurs bénéfiques, et la Lune pour le soin. La Part d’Éros et la Part de Victoire peuvent être comparées pour le désir et le succès dans le travail créatif. Les textes traditionnels pèsent également l’état du maître de la cinquième pour les questions de fertilité, sans traiter aucun thème comme une garantie.",
+      "preparationNotes": "Utilisez la vue du thème pour inspecter la cinquième maison et son maître, puis Vue du thème -> Techniques pour les parts."
+    },
+    "kb://topics/health": {
+      "title": "Santé & le corps",
+      "subtitle": "Vitalité, constitution et le thème propre du corps",
+      "astronomy": "La santé se lit à partir de l'Ascendant et de la Lune, qui décrivent le corps et ses rythmes. La Part de Fortune est la part traditionnelle du corps.",
+      "astrology": "La santé se lit à partir de l'Ascendant et de son maître pour la constitution, de la Lune pour les rythmes du corps, et de la sixième maison pour la maladie et le régime quotidien. La Part de Fortune est la part du corps et de ses circonstances. Le Soleil décrit la vitalité, et Saturne décrit les limites chroniques. L'astrologie ici est un langage traditionnel de tempérament, et non un substitut à un avis médical.",
+      "preparationNotes": "Ouvrez la vue du thème pour voir l'Ascendant et la sixième maison, puis Vue du thème -> Techniques pour Fortune."
+    },
+    "kb://topics/timing": {
+      "title": "Timing & life chapters",
+      "subtitle": "Transits, returns, releasing and the shape of a life over time",
+      "astronomy": "Timing techniques compare a moving sky to a fixed natal chart. Transits track planets' current positions, returns mark a planet's cycle back to its natal degree, and releasing systems divide a life into periods.",
+      "astrology": "Timing is read from transits for current conditions, returns for cycles such as the Saturn return, and Zodiacal Releasing for chapters of a life. Annual profections and firdaria are traditional time-lord methods. The timeline shows these periods alongside the natal chart. Read timing as a description of themes and pressure, not a schedule of certain events.",
+      "preparationNotes": "Use the timeline to see transits and releasing periods, and Chart View -> Techniques for the lots that anchor them."
     }
   },
   "zodiac": {
