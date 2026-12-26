@@ -127,6 +127,24 @@ void main() {
     expect(service.isLive, isFalse);
   });
 
+  test('stopping while the LAN stage starts leaves nothing running', () async {
+    Future<void> stopWhen(bool Function() ready, {String? targetHost}) async {
+      final start = service.startLanStageServer(targetHost: targetHost);
+      while (!ready()) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      await service.stopLanStageServer();
+      expect(await start, isNull);
+      expect(service.lanServerRunning, isFalse);
+      expect(service.lanServerUrl, isNull);
+    }
+
+    await stopWhen(() => true); // Before the port is open.
+    await stopWhen(() => service.lanServerRunning); // While the address is looked up.
+    expect(await service.startLanStageServer(), isNotNull);
+    await stopWhen(() => true, targetHost: '127.0.0.1'); // While a running stage is re-addressed.
+  });
+
   testWidgets('trackpad: move, tap to click, tap-hold to drag, two fingers to scroll', (tester) async {
     final got = <String>[];
     platform.stageInputOverride = (m) => got.add(m['type'] as String);
