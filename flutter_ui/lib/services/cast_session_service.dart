@@ -1263,7 +1263,7 @@ class CastSessionService extends ChangeNotifier {
       return (
         connectedDirect: false,
         lanUrl: null,
-        message: 'Casting to ${dev.name} was cancelled.',
+        message: '', // They stopped it themselves.
       );
     }
     if (!dev.isChromecast || dev.host.isEmpty) {
