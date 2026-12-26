@@ -977,7 +977,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                                         }
                                         setState(() {
                                           _busy = false;
-                                          _statusMsg = res.message;
+                                          _statusMsg = res.message.isEmpty ? null : res.message;
                                         });
                                       },
                                 child: Text(l10n.shellCast,

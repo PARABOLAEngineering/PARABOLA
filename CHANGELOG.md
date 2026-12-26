@@ -43,6 +43,7 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **Solar eclipses**: the time of local apparent noon is 0 when the conjunction falls outside the eclipse.
 
 ### Fixed (releases)
+- Stopping a cast while it was still starting could raise an error, or leave the TV page being served on the local network. It now stops fully.
 - **GitHub releases can be made at last.** One failed platform no longer stops the rest: whatever built goes into a draft release that names what is missing. A manual run can make one too, given a tag.
 - The macOS build now produces its zip (`PARABOLA-macos-universal.zip`); it stopped on an undefined variable while the job still passed.
 
