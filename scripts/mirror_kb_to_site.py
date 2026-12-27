@@ -511,7 +511,7 @@ def check_budget():
 
 def digest():
     """A hash of every file the site serves, so a deploy happens only when something changed and IndexNow hears only about what did."""
-    files = sorted(p for p in DIST.rglob("*") if p.is_file()) + [SITE / "wrangler.jsonc"]
+    files = sorted(p for p in DIST.rglob("*") if p.is_file()) + [SITE / "wrangler.jsonc", SITE / "worker.js"]
     return {str(p.relative_to(SITE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
