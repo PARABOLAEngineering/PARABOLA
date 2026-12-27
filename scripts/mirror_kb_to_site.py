@@ -18,7 +18,7 @@ A version may hold 20,000 files of up to 25 MiB each: each article is one HTML f
 stay in the app, which the pages point to), the build stops before 19,000 files or an oversized file, and it deploys only when the
 output changed. Articles people add in their own app are never published.
 """
-import hashlib, html, json, re, secrets, subprocess, sys, urllib.parse, urllib.request
+import hashlib, html, json, re, secrets, shutil, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -359,7 +359,9 @@ history for personal study and never replace modern medicine.</p>
 def build():
     if not INDEXNOW.exists(): INDEXNOW.write_text(secrets.token_hex(16) + "\n")   # public by design: it proves the site owns the pings
     if not BIN.exists(): sys.exit(f"Build the CLI first: cargo build --release --bin parabola  (looked for {BIN})")
-    subprocess.run(["node", "build.mjs"], cwd=SITE, check=True)       # the site's own build; it starts dist/ from scratch
+    shutil.rmtree(OUT, ignore_errors=True)  # this script owns dist/kb and the llms files, and the site build now preserves them across its own rebuild; start them fresh here so a renamed article leaves no stale page
+    for f in ("llms.txt", "llms-full.txt"): (DIST / f).unlink(missing_ok=True)
+    subprocess.run(["node", "build.mjs"], cwd=SITE, check=True)       # the site's own build; it rebuilds dist/ around whatever the knowledgebase leaves in place
     parts, date, full, sitemaps = chrome(), updated(), [], {}
     summaries = json.loads(SUMMARIES.read_text()) if SUMMARIES.exists() else {}
     ENGLISH.update(x for a in articles("en") for x in strings(a)); ENGLISH.update(map(norm, labels("en").values())); ENGLISH.update(["PARABOLA Knowledgebase"] + [c[0] for c in CAT_EN.values()])
