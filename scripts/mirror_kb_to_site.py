@@ -37,13 +37,13 @@ CSS = ".kb-facts{margin:0;display:grid;gap:0;max-width:68ch;border:1px solid var
 HUB_DIR = {"years_of_life": "years", "sabian_symbols": "sabian"}  # categories whose articles live in another folder
 CAT_EN = {  # category: (page heading, introduction, title pattern for its English articles: {s} short name, {f} full title, {n} house number)
     "bodies": ("Planets and Luminaries", "The Sun, Moon and planets: what each one signifies in Western, Hellenistic and Vedic astrology, with the astronomy behind it.", "{s} in Astrology: Meaning and Astronomy"),
-    "signs": ("The Twelve Zodiac Signs", "Aries to Pisces: elements, modalities, rulers and dignities, and where the tropical and sidereal zodiacs place them.", "{s} Zodiac Sign: Meaning, Rulers and Traditions"),
-    "houses": ("The Twelve Houses", "The twelve houses (bhāvas) of the horoscope: what each one governs in Hellenistic, medieval, modern and Vedic practice.", "{n} House in Astrology: Meaning and Traditions"),
+    "signs": ("The Twelve Zodiac Signs", "Aries to Pisces: elements, modalities, rulers and dignities, and where the tropical and sidereal zodiacs place them.", "{s} Zodiac Sign: Traits, Meaning, Rulers and Traditions"),
+    "houses": ("The Twelve Houses", "The twelve houses (bhāvas) of the horoscope: what each one governs, explained across Hellenistic, medieval, modern and Vedic practice.", "{n} House in Astrology: Meaning and Traditions"),
     "aspects": ("Aspects", "The angles between planets, from the classical Ptolemaic aspects to the minor ones, with their orbs and meanings.", "{s} Aspect in Astrology: Meaning and Orbs"),
     "stars": ("Fixed Stars", "The bright stars astrologers have read since Babylon: their positions, natures, lore and the traditions behind them.", "{s} Fixed Star in Astrology: Meaning and Lore"),
-    "nakshatras": ("The 27 Nakshatras", "The lunar mansions of Vedic astrology: their lords, deities, symbols and uses in Jyotish.", "{s} Nakshatra: Meaning, Lord and Deity"),
+    "nakshatras": ("The 27 Nakshatras, Explained", "The lunar mansions of Vedic astrology: their lords, deities, symbols and uses in Jyotish.", "{s} Nakshatra: Meaning, Lord and Deity"),
     "mansions": ("The 28 Lunar Mansions", "The Moon's stations in Arabic, Indian and Chinese astrology: where they came from and how astrologers use them.", "{s}: Lunar Mansions in Astrology"),
-    "decans": ("The 36 Decans", "The ten-degree faces of the zodiac, from Egyptian star clocks to Hellenistic and Renaissance astrology.", "{f}: Decan Meaning and Rulers"),
+    "decans": ("The 36 Decans, Explained", "The ten-degree faces of the zodiac, explained: their rulers and meanings, from Egyptian star clocks to Hellenistic and Renaissance astrology.", "{f}: Decan Meaning and Rulers"),
     "sabian_symbols": ("The 360 Sabian Symbols", "A symbolic image for every degree of the zodiac, with its interpretation.", "Sabian Symbol {f}"),
     "years_of_life": ("Years of Life and Profections", "Each year of life from birth to 120 through annual profections: the house, sign and time lord it activates.", "{f}: Annual Profections"),
     "transits": ("Returns and Transits", "Planetary returns and major transits, such as the Saturn return, and when they fall in a life.", "{s} in Astrology: Meaning and Timing"),
@@ -320,7 +320,7 @@ def hub_page(lang, cat, arts, parts, date):
     extra = (f'<meta name="description" content="{esc(desc)}"><link rel="canonical" href="{link}">{hreflangs(lambda l: hub_path(l, cat))}'
              f'<meta property="og:title" content="{esc(name)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{link}">'
              f'<meta property="og:image" content="{HOST}/assets/img/og-default.png">' + ld(page, trail))
-    title = (f"{name} in Astrology: {len(arts)} Articles | PARABOLA Knowledgebase" if lang == "en" else f"{name} | PARABOLA")
+    title = (f"{name}: {len(arts)} Articles in Astrology | PARABOLA Knowledgebase" if lang == "en" else f"{name} | PARABOLA")
     return here, shell(lang, title, extra, body, parts)
 
 
