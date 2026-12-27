@@ -47,6 +47,7 @@ members = [
     "crates/parabola-base",
     "crates/parabola-astro",
     "crates/parabola-store",
+    "crates/parabola-web",
 ]
 
 [profile.release]
