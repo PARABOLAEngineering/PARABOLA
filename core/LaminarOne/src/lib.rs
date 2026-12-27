@@ -15,25 +15,25 @@ pub mod fnlookup;
 pub mod fnmap;
 pub mod frames;
 pub mod geom;
-pub mod housepos;
 pub mod heliacal;
+pub mod housepos;
 pub mod houses;
 pub mod local_eclipse;
 pub mod location;
-pub mod mpcorb;
-pub mod moshier_moon;
 pub(crate) mod moseph;
+pub mod moshier_moon;
+pub mod mpcorb;
 pub mod nutation_tables;
+pub mod orbit;
+pub mod owen1990_tables;
 pub(crate) mod saros_table;
+pub mod seorbel;
 pub mod sidereal;
 pub mod simd_cheb;
-pub mod seorbel;
 pub mod spk;
 pub mod time;
 pub mod time_tables;
 pub mod vondrak_tables;
-pub mod orbit;
-pub mod owen1990_tables;
 
 pub use bindings::*;
 
@@ -220,9 +220,18 @@ pub fn mount_external_ephe_blob(path: &str) -> Result<EphemerisBlobInfo, String>
         .map_err(|_| "Ephemeris blob path contains interior NUL byte".to_string())?;
     let ok = unsafe { swi_mount_external_ephe_blob(c_path.as_ptr()) };
     if ok == 0 {
-        return Err(format!("Failed to validate or mmap ephemeris blob at '{trimmed}'"));
+        return Err(format!(
+            "Failed to validate or mmap ephemeris blob at '{trimmed}'"
+        ));
     }
     Ok(raw_ephe_blob_info())
+}
+
+/// Mounts an in-memory `PARABOLA-EPHE-00` pack — the WASM entry point: a page
+/// fetches the ephemeris slice and hands the bytes over; there is no filesystem
+/// to mmap. The pack lives for the process lifetime, like a mounted file.
+pub fn mount_ephe_blob_bytes(bytes: Vec<u8>) -> Result<(), String> {
+    crate::blob::mount_blob_bytes(bytes)
 }
 
 /// Clears all shared cross-thread ephemeris runtime caches (DeltaT, Frame, Position).

@@ -14,8 +14,8 @@ use std::fs::File;
 use std::os::raw::{c_char, c_int};
 use std::path::{Path, PathBuf};
 use std::ptr;
-use std::sync::atomic::{AtomicPtr, Ordering};
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicPtr, Ordering};
 
 use crate::cz_codec::{BLOB_GEN, ParCz01Archive, crc32_ieee, parse_cz01, pow2_i8, span_fits};
 use crate::simd_cheb::eval_cheb3_pos_vel;
@@ -98,11 +98,14 @@ impl MappedRegion {
             let avail_u64 = file_len
                 .checked_sub(slice_off)
                 .ok_or_else(|| "PARABOLA_EPHE_BLOB_OFFSET exceeds file size".to_string())?;
-            let avail_usize = usize::try_from(avail_u64).map_err(|_| "blob exceeds usize".to_string())?;
+            let avail_usize =
+                usize::try_from(avail_u64).map_err(|_| "blob exceeds usize".to_string())?;
             let len = match slice_len_override {
                 Some(v) => {
                     if v > avail_usize {
-                        return Err("PARABOLA_EPHE_BLOB_LEN exceeds remaining file size".to_string());
+                        return Err(
+                            "PARABOLA_EPHE_BLOB_LEN exceeds remaining file size".to_string()
+                        );
                     }
                     v
                 }
@@ -127,7 +130,8 @@ impl MappedRegion {
                 .ok_or_else(|| "mmap length overflow".to_string())?;
             // libc::off_t is 64-bit on musl/LFS and 32-bit on bionic armv7; a hand-written
             // signature got that wrong on 32-bit, so mmap failed and the blob never loaded.
-            let mmap_off = libc::off_t::try_from(page_off).map_err(|_| "mmap offset overflow".to_string())?;
+            let mmap_off =
+                libc::off_t::try_from(page_off).map_err(|_| "mmap offset overflow".to_string())?;
             let addr = unsafe {
                 libc::mmap(
                     ptr::null_mut(),
@@ -187,6 +191,28 @@ impl MappedRegion {
             let ptr = Box::into_raw(boxed) as *const u8;
             Ok(Self { ptr, len })
         }
+    }
+
+    /// Takes ownership of `bytes` as the backing store — the path for hosts with no
+    /// usable filesystem (WASM), where the embedder hands over a fetched pack. Lives
+    /// for the process lifetime, like the mounted-file regions.
+    fn from_bytes(bytes: Vec<u8>) -> Result<Self, String> {
+        if bytes.len() < 56 {
+            return Err("blob smaller than 56-byte header".to_string());
+        }
+        let boxed = bytes.into_boxed_slice();
+        let len = boxed.len();
+        let ptr = Box::into_raw(boxed) as *const u8;
+        #[cfg(unix)]
+        return Ok(Self {
+            ptr,
+            len,
+            map_ptr: ptr::null_mut(),
+            map_len: 0,
+            is_mmap: false,
+        });
+        #[cfg(not(unix))]
+        Ok(Self { ptr, len })
     }
 
     #[inline]
@@ -405,19 +431,27 @@ fn parse_de01(root: &[u8], span: Span) -> Result<ParDe01Archive, String> {
         let seg_days = le_f64(b, o + 32);
         let data_off = le_u64(b, o + 40) as usize;
         if act_ncf == 0 || act_ncf > 16 || !span_fits(data_off, nrec, rec_bytes, b.len()) {
-            return Err(format!("PARABOLA-DE-01 body {naif_id} record out of bounds"));
+            return Err(format!(
+                "PARABOLA-DE-01 body {naif_id} record out of bounds"
+            ));
         }
         let mut widths = [0u8; 16];
         widths.copy_from_slice(&b[o + 48..o + 64]);
         // Each record must hold all 3 * act_ncf coefficients, so eval never reads outside it.
         let coef_bytes: usize = widths[..act_ncf].iter().map(|&w| w as usize).sum::<usize>() * 3;
         if widths.iter().any(|&w| w > 8) || coef_bytes > rec_bytes {
-            return Err(format!("PARABOLA-DE-01 body {naif_id} coefficient widths invalid"));
+            return Err(format!(
+                "PARABOLA-DE-01 body {naif_id} coefficient widths invalid"
+            ));
         }
         let mut scales = [1.0f64; 16];
         for k in 0..16 {
             let exp = b[o + 64 + k] as i8;
-            scales[k] = if widths[k] == 8 || widths[k] == 0 { 1.0 } else { pow2_i8(exp) };
+            scales[k] = if widths[k] == 8 || widths[k] == 0 {
+                1.0
+            } else {
+                pow2_i8(exp)
+            };
         }
         bodies.push(ParDe01Body {
             naif_id,
@@ -485,7 +519,9 @@ impl ParDe01Archive {
         let x = (((jd_tdb - s0) + dt_offset) * meta.inv_half_seg - 1.0).clamp(-1.0, 1.0);
 
         let bytes = self.span.slice(root);
-        let rec_off = meta.data_off.checked_add(idx.checked_mul(meta.rec_bytes)?)?;
+        let rec_off = meta
+            .data_off
+            .checked_add(idx.checked_mul(meta.rec_bytes)?)?;
         let rec_end = rec_off.checked_add(meta.rec_bytes)?;
         if rec_end > bytes.len() {
             return None;
@@ -615,14 +651,20 @@ fn parse_ast300(root: &[u8], span: Span) -> Result<ParAst300Archive, String> {
 }
 
 impl ParAst300Archive {
-    pub fn eval_ssb_icrs(&self, root: &[u8], mpc_id: u32, jd_tdb: f64) -> Option<([f64; 3], [f64; 3])> {
+    pub fn eval_ssb_icrs(
+        &self,
+        root: &[u8],
+        mpc_id: u32,
+        jd_tdb: f64,
+    ) -> Option<([f64; 3], [f64; 3])> {
         let &idx_e = self.by_mpc.get(&mpc_id)?;
         let e = &self.entries[idx_e];
         if !jd_tdb.is_finite() || jd_tdb < e.t0_jd || jd_tdb > e.t1_jd || e.nseg == 0 {
             return None;
         }
         let step = e.step_days as f64;
-        let seg_idx = (((jd_tdb - e.t0_jd) / step).floor().max(0.0) as usize).min(e.nseg as usize - 1);
+        let seg_idx =
+            (((jd_tdb - e.t0_jd) / step).floor().max(0.0) as usize).min(e.nseg as usize - 1);
         let s0 = e.t0_jd + (seg_idx as f64) * step;
         let x = (2.0 * (jd_tdb - s0) / step - 1.0).clamp(-1.0, 1.0);
         let b = self.span.slice(root);
@@ -641,7 +683,8 @@ impl ParAst300Archive {
                 axes[ax][k] = (v as f64) * e.scales[k];
             }
             for k in 0..5 {
-                let v = i16::from_le_bytes(b[base + 20 + k * 2..base + 22 + k * 2].try_into().unwrap());
+                let v =
+                    i16::from_le_bytes(b[base + 20 + k * 2..base + 22 + k * 2].try_into().unwrap());
                 axes[ax][5 + k] = (v as f64) * e.scales[5 + k];
             }
             axes[ax][10] = ((b[base + 30] as i8) as f64) * e.scales[10];
@@ -698,11 +741,20 @@ fn parse_centaurs(root: &[u8], span: Span) -> Result<ParCentaursArchive, String>
     for (i, e) in entries.iter().enumerate() {
         by_body.entry(e.body_id).or_insert(i);
     }
-    Ok(ParCentaursArchive { span, entries, by_body })
+    Ok(ParCentaursArchive {
+        span,
+        entries,
+        by_body,
+    })
 }
 
 impl ParCentaursArchive {
-    pub fn eval_ssb_icrs(&self, root: &[u8], body_id: u32, jd_tdb: f64) -> Option<([f64; 3], [f64; 3])> {
+    pub fn eval_ssb_icrs(
+        &self,
+        root: &[u8],
+        body_id: u32,
+        jd_tdb: f64,
+    ) -> Option<([f64; 3], [f64; 3])> {
         let e = &self.entries[*self.by_body.get(&body_id)?];
         if !jd_tdb.is_finite() || jd_tdb < e.t0_jd || jd_tdb > e.t1_jd || e.nrec == 0 {
             return None;
@@ -742,7 +794,9 @@ fn parse_spk_type2(root: &[u8], span: Span) -> Result<SpkType2Archive, String> {
     let mut guard = 0usize;
     while rec_num > 0 && guard < 4096 {
         guard += 1;
-        let Some(off) = (rec_num - 1).checked_mul(1024) else { break };
+        let Some(off) = (rec_num - 1).checked_mul(1024) else {
+            break;
+        };
         if !span_fits(off, 1024, 1, b.len()) {
             break;
         }
@@ -799,15 +853,23 @@ impl SpkType2Archive {
     const AU_KM: f64 = 149_597_870.7;
     const SEC_PER_DAY: f64 = 86_400.0;
 
-    pub fn eval_direct(&self, root: &[u8], target: i32, jd_tdb: f64) -> Option<(i32, [f64; 3], [f64; 3])> {
+    pub fn eval_direct(
+        &self,
+        root: &[u8],
+        target: i32,
+        jd_tdb: f64,
+    ) -> Option<(i32, [f64; 3], [f64; 3])> {
         let et = (jd_tdb - 2_451_545.0) * Self::SEC_PER_DAY;
         let seg = self
             .segs
             .iter()
             .find(|s| s.target == target && et >= s.t0_sec && et <= s.t1_sec)?;
-        let idx = (((et - seg.init_sec) / seg.intlen_sec).floor().max(0.0) as usize).min(seg.nrec - 1);
+        let idx =
+            (((et - seg.init_sec) / seg.intlen_sec).floor().max(0.0) as usize).min(seg.nrec - 1);
         let b = self.span.slice(root);
-        let rec_off = seg.array_start_byte.checked_add(idx.checked_mul(seg.rsize)?.checked_mul(8)?)?;
+        let rec_off = seg
+            .array_start_byte
+            .checked_add(idx.checked_mul(seg.rsize)?.checked_mul(8)?)?;
         if !span_fits(rec_off, seg.rsize, 8, b.len()) {
             return None;
         }
@@ -822,9 +884,19 @@ impl SpkType2Archive {
             }
         }
         let n = seg.ncf;
-        let (p_km, v_kms) =
-            eval_cheb3_pos_vel(x, &axes[0][..n], &axes[1][..n], &axes[2][..n], 1.0 / radius, false);
-        let pos_au = [p_km[0] / Self::AU_KM, p_km[1] / Self::AU_KM, p_km[2] / Self::AU_KM];
+        let (p_km, v_kms) = eval_cheb3_pos_vel(
+            x,
+            &axes[0][..n],
+            &axes[1][..n],
+            &axes[2][..n],
+            1.0 / radius,
+            false,
+        );
+        let pos_au = [
+            p_km[0] / Self::AU_KM,
+            p_km[1] / Self::AU_KM,
+            p_km[2] / Self::AU_KM,
+        ];
         let vel_aud = [
             v_kms[0] * Self::SEC_PER_DAY / Self::AU_KM,
             v_kms[1] * Self::SEC_PER_DAY / Self::AU_KM,
@@ -833,7 +905,13 @@ impl SpkType2Archive {
         Some((seg.center, pos_au, vel_aud))
     }
 
-    pub fn eval_ssb(&self, root: &[u8], target: i32, jd_tdb: f64, emrat: f64) -> Option<([f64; 3], [f64; 3])> {
+    pub fn eval_ssb(
+        &self,
+        root: &[u8],
+        target: i32,
+        jd_tdb: f64,
+        emrat: f64,
+    ) -> Option<([f64; 3], [f64; 3])> {
         // Resolve Earth (399) or Moon (301) relative to EMB (3) transparently.
         if target == 399 {
             let (_, emb_p, emb_v) = self.eval_direct(root, 3, jd_tdb)?;
@@ -886,11 +964,7 @@ impl SpkType2Archive {
             ctr = nc;
             hops += 1;
         }
-        if ctr == 0 {
-            Some((p, v))
-        } else {
-            None
-        }
+        if ctr == 0 { Some((p, v)) } else { None }
     }
 }
 
@@ -930,15 +1004,9 @@ fn parse_tai_utc(txt: &str) -> Vec<TaiUtcStep> {
         };
         // Prefer the token after "MJD" and "-" (or the first token that
         // parses after MJD); fall back to the historical fixed column.
-        let mut mjd0 = parts
-            .get(11)
-            .and_then(|s| clean_num(s))
-            .unwrap_or(0.0);
+        let mut mjd0 = parts.get(11).and_then(|s| clean_num(s)).unwrap_or(0.0);
         if let Some(mjd_pos) = parts.iter().position(|p| p.contains("MJD")) {
-            if let Some(v) = parts[mjd_pos + 1..]
-                .iter()
-                .find_map(|p| clean_num(p))
-            {
+            if let Some(v) = parts[mjd_pos + 1..].iter().find_map(|p| clean_num(p)) {
                 mjd0 = v;
             }
         }
@@ -972,9 +1040,12 @@ fn parse_eop(txt: &str) -> Vec<EopRow> {
         else {
             continue;
         };
-        if let (Ok(mjd), Ok(xa), Ok(ya), Ok(ut1)) =
-            (m.parse::<f64>(), x.parse::<f64>(), y.parse::<f64>(), u.parse::<f64>())
-        {
+        if let (Ok(mjd), Ok(xa), Ok(ya), Ok(ut1)) = (
+            m.parse::<f64>(),
+            x.parse::<f64>(),
+            y.parse::<f64>(),
+            u.parse::<f64>(),
+        ) {
             rows.push(EopRow {
                 mjd,
                 x_arcsec: xa,
@@ -1016,8 +1087,12 @@ fn parse_fk6_stars(txt: &str) -> (Vec<StarRow>, HashMap<String, usize>) {
         if cols.len() < 9 {
             continue;
         }
-        let Ok(ra_deg) = cols[2].parse::<f64>() else { continue };
-        let Ok(dec_deg) = cols[3].parse::<f64>() else { continue };
+        let Ok(ra_deg) = cols[2].parse::<f64>() else {
+            continue;
+        };
+        let Ok(dec_deg) = cols[3].parse::<f64>() else {
+            continue;
+        };
         let pm_ra_mas_yr = cols[4].parse::<f64>().unwrap_or(0.0);
         let pm_dec_mas_yr = cols[5].parse::<f64>().unwrap_or(0.0);
         let plx_mas = cols[6].parse::<f64>().unwrap_or(0.0);
@@ -1058,7 +1133,10 @@ fn parse_fk6_stars(txt: &str) -> (Vec<StarRow>, HashMap<String, usize>) {
 
 /// Star names are compared in lower case without white space.
 fn star_search_key(s: &str) -> String {
-    s.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_ascii_lowercase()
+    s.chars()
+        .filter(|c| !c.is_whitespace())
+        .collect::<String>()
+        .to_ascii_lowercase()
 }
 
 /// Adds the stars the FK6 table lacks (`bright_stars.tsv`, see `make_bright_stars.py`) and gives
@@ -1075,7 +1153,11 @@ fn add_bright_stars(list: &mut Vec<StarRow>, index: &mut HashMap<String, usize>)
         let idx = known.unwrap_or(list.len());
         if known.is_none() {
             list.push(StarRow {
-                key: if key.is_empty() { hip.clone() } else { key.to_string() },
+                key: if key.is_empty() {
+                    hip.clone()
+                } else {
+                    key.to_string()
+                },
                 name: name.to_string(),
                 ra_deg: num(3),
                 dec_deg: num(4),
@@ -1114,7 +1196,9 @@ impl EpheBlob {
         if p.is_empty() {
             return None;
         }
-        self.stars_list.iter().find(|s| star_search_key(&s.name).starts_with(&p))
+        self.stars_list
+            .iter()
+            .find(|s| star_search_key(&s.name).starts_with(&p))
     }
 
     pub fn lookup_star(&self, query: &str) -> Option<&StarRow> {
@@ -1155,9 +1239,24 @@ impl EpheBlob {
         let canon = std::fs::canonicalize(path)
             .map_err(|e| format!("canonicalize {}: {e}", path.display()))?;
         let backing = MappedRegion::open(&canon)?;
+        Self::load_from_region(backing, canon.to_string_lossy().into_owned(), is_external)
+    }
+
+    /// Parses an in-memory blob — the WASM mount path: same validation as a file
+    /// mount, the bytes simply arrive from the embedder instead of the filesystem.
+    fn load_from_bytes(bytes: Vec<u8>) -> Result<Self, String> {
+        let backing = MappedRegion::from_bytes(bytes)?;
+        Self::load_from_region(backing, "<in-memory>".to_string(), true)
+    }
+
+    fn load_from_region(
+        backing: MappedRegion,
+        canonical: String,
+        is_external: bool,
+    ) -> Result<Self, String> {
         let raw = backing.as_slice();
         if raw.len() < 56 || &raw[0..16] != b"PARABOLA-EPHE-00" {
-            return Err(format!("{} is not a PARABOLA-EPHE-00 blob", canon.display()));
+            return Err(format!("{} is not a PARABOLA-EPHE-00 blob", canonical));
         }
         let ver = le_u32(raw, 16);
         if ver != 1 {
@@ -1246,7 +1345,7 @@ impl EpheBlob {
 
         Ok(Self {
             backing,
-            canonical_path: canon.to_string_lossy().into_owned(),
+            canonical_path: canonical,
             is_external,
             start_year,
             end_year,
@@ -1281,7 +1380,12 @@ pub(crate) fn mounted_blob() -> Option<&'static EpheBlob> {
 /// File the active blob was mounted from.
 pub(crate) fn mounted_blob_path() -> Option<String> {
     let active = ACTIVE_BLOB.load(Ordering::Acquire) as usize;
-    MOUNT_LOCK.lock().unwrap().iter().find(|(_, p)| *p == active).map(|(s, _)| s.clone())
+    MOUNT_LOCK
+        .lock()
+        .unwrap()
+        .iter()
+        .find(|(_, p)| *p == active)
+        .map(|(s, _)| s.clone())
 }
 
 pub(crate) fn mount_blob_at(path: &Path, is_external: bool) -> Result<(), String> {
@@ -1303,6 +1407,21 @@ pub(crate) fn mount_blob_at(path: &Path, is_external: bool) -> Result<(), String
     let blob = Box::new(EpheBlob::load_from_path(path, is_external)?);
     let raw_ptr = Box::into_raw(blob);
     mounted.push((canon, raw_ptr as usize));
+    ACTIVE_BLOB.store(raw_ptr, Ordering::Release);
+    BLOB_GEN.fetch_add(1, Ordering::Release);
+    Ok(())
+}
+
+/// Mounts an in-memory PARABOLA-EPHE-00 blob — the WASM path, where there is no
+/// filesystem to mmap and the embedder (a web page) hands over the fetched pack.
+/// The bytes live for the process lifetime, exactly like a mounted file; mounting
+/// again with different bytes loads and activates a fresh blob (the old one stays
+/// alive, as with file mounts — nothing is ever unmounted).
+pub fn mount_blob_bytes(bytes: Vec<u8>) -> Result<(), String> {
+    let mut mounted = MOUNT_LOCK.lock().unwrap();
+    let blob = Box::new(EpheBlob::load_from_bytes(bytes)?);
+    let raw_ptr = Box::into_raw(blob);
+    mounted.push(("<in-memory>".to_string(), raw_ptr as usize));
     ACTIVE_BLOB.store(raw_ptr, Ordering::Release);
     BLOB_GEN.fetch_add(1, Ordering::Release);
     Ok(())
@@ -1519,8 +1638,12 @@ pub unsafe extern "C" fn swi_ast300_has_body(
             return 1;
         }
     }
-    let Some(ast) = blob.ast300.as_ref() else { return 0 };
-    let Some(&idx) = ast.by_mpc.get(&(mpc_number as u32)) else { return 0 };
+    let Some(ast) = blob.ast300.as_ref() else {
+        return 0;
+    };
+    let Some(&idx) = ast.by_mpc.get(&(mpc_number as u32)) else {
+        return 0;
+    };
     let e = &ast.entries[idx];
     unsafe {
         if !out_tstart_jd.is_null() {
@@ -1550,8 +1673,12 @@ pub unsafe extern "C" fn swi_ast300_get_name(
             return 1;
         }
     }
-    let Some(ast) = blob.ast300.as_ref() else { return 0 };
-    let Some(&idx) = ast.by_mpc.get(&(mpc_number as u32)) else { return 0 };
+    let Some(ast) = blob.ast300.as_ref() else {
+        return 0;
+    };
+    let Some(&idx) = ast.by_mpc.get(&(mpc_number as u32)) else {
+        return 0;
+    };
     write_c_buf(out_buf, buf_len, &ast.entries[idx].name);
     1
 }
@@ -1571,7 +1698,9 @@ pub unsafe extern "C" fn swi_ast300_entry_meta(
     ensure_auto_mounted(None);
     let Some(blob) = mounted_blob() else { return 0 };
     if let Some(ast_cz) = blob.ast300_cz.as_ref() {
-        let Some(b) = ast_cz.bodies.get(index as usize) else { return 0 };
+        let Some(b) = ast_cz.bodies.get(index as usize) else {
+            return 0;
+        };
         unsafe {
             if !out_mpc.is_null() {
                 *out_mpc = b.aux_id;
@@ -1595,8 +1724,12 @@ pub unsafe extern "C" fn swi_ast300_entry_meta(
         write_c_buf(out_name, name_buf_len, &b.name);
         return 1;
     }
-    let Some(ast) = blob.ast300.as_ref() else { return 0 };
-    let Some(e) = ast.entries.get(index as usize) else { return 0 };
+    let Some(ast) = blob.ast300.as_ref() else {
+        return 0;
+    };
+    let Some(e) = ast.entries.get(index as usize) else {
+        return 0;
+    };
     unsafe {
         if !out_mpc.is_null() {
             *out_mpc = e.mpc_id;
@@ -1653,7 +1786,6 @@ pub unsafe extern "C" fn swi_ast300_eval_helio(
     }
 }
 
-
 #[cfg(test)]
 mod malformed_tests {
     use super::*;
@@ -1663,10 +1795,14 @@ mod malformed_tests {
     }
 
     fn lcg_blob(seed: u64, len: usize, magic: &[u8]) -> Vec<u8> {
-        let mut x = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        let mut x = seed
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
         let mut v: Vec<u8> = (0..len)
             .map(|_| {
-                x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                x = x
+                    .wrapping_mul(6364136223846793005)
+                    .wrapping_add(1442695040888963407);
                 (x >> 56) as u8
             })
             .collect();
@@ -1721,8 +1857,18 @@ mod malformed_tests {
         put(&mut spk, 1024 + 24 + 28, &2i32.to_le_bytes());
         put(&mut spk, 1024 + 24 + 32, &0i32.to_le_bytes());
         put(&mut spk, 1024 + 24 + 36, &(-1i32).to_le_bytes());
-        assert!(parse_spk_type2(&spk, Span { off: 0, len: 4096 }).unwrap().segs.is_empty());
+        assert!(
+            parse_spk_type2(&spk, Span { off: 0, len: 4096 })
+                .unwrap()
+                .segs
+                .is_empty()
+        );
         put(&mut spk, 76, &(-5i32).to_le_bytes());
-        assert!(parse_spk_type2(&spk, Span { off: 0, len: 4096 }).unwrap().segs.is_empty());
+        assert!(
+            parse_spk_type2(&spk, Span { off: 0, len: 4096 })
+                .unwrap()
+                .segs
+                .is_empty()
+        );
     }
 }
