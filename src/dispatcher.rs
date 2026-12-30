@@ -99,6 +99,13 @@ pub fn dispatch(cli: Cli) {
         }),
 
         // --------------------------------------------------------
+        // SYNASTRY SUITE (relationship astrology)
+        // --------------------------------------------------------
+        Commands::Synastry(args) => benchmark::run("commands::synastry", move || {
+            crate::synastry_cli::handle_synastry_cli(args)
+        }),
+
+        // --------------------------------------------------------
         // ADVANCED SIDEREAL ENGINE (LAMINAR ONE)
         // --------------------------------------------------------
         Commands::Sidereal(args) => benchmark::run("commands::sidereal", move || {

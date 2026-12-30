@@ -2143,12 +2143,15 @@ class ChartWheelPainter extends CustomPainter {
           ..color = AppTheme.background.withValues(alpha: 0.85)
           ..style = PaintingStyle.fill,
       );
-      canvas.drawCircle(dotPt, 2.3 * s, Paint()..color = AppTheme.secondary);
+      final vargaConjunct = p['conjunctVargaLagna'] == true ||
+          p['conjunctVargaLagnaLord'] == true;
+      final outerColor = vargaConjunct ? AppTheme.gold : AppTheme.secondary;
+      canvas.drawCircle(dotPt, 2.3 * s, Paint()..color = outerColor);
       _paintText(
         canvas,
         _displayGlyphText(p),
         glyphPt,
-        color: AppTheme.secondary,
+        color: outerColor,
         fontSize: (radius < 140.0 ? 11.0 : 12.8) * s,
         bold: true,
       );

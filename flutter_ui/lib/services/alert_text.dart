@@ -127,6 +127,10 @@ String? _render(AppLocalizations l, String key, AstroAlertItem item) {
         l.alertAlmanacBody(sign, l.almBodyPart(arg('part')), arg('light')),
         if (arg('rule').isNotEmpty) l.almRule(arg('rule')),
       ].where((s) => s.isNotEmpty).join(' '),
+    'alertVargaIngressTitle' =>
+      l.alertVargaIngressTitle(name('body'), arg('varga'), l.alertHouse(arg('house'))),
+    'alertVargaIngressBody' => l.alertVargaIngressBody(
+        name('body'), l.alertHouse(arg('house')), arg('varga'), sign, timing),
     _ => null,
   };
 }

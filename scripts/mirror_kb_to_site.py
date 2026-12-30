@@ -212,7 +212,7 @@ def render(a, lang, L, titles, date, parts, cat="", prev=None, nxt=None, summary
     cat = cat or a["category"]; hub = url(hub_path(lang, a["category"])); title = seo_title(a, lang, cat)
     nav, trail = crumbs(lang, [("PARABOLA Knowledgebase", f"/kb/{lang}/"), (cat, hub), (a["title"], url(here))])
     out = [f'<article{" data-pagefind-body" if lang == "en" else ""}><header class="article-head"><div class="wrap">{nav}',
-           f'<h1><span aria-hidden="true">{esc(sym)}</span> {e(a["title"]) if head == a["title"] else esc(head)}</h1><p class="lede">{e(a.get("subtitle"))}</p></div></header>',
+           f'<h1 data-pagefind-weight="10"><span aria-hidden="true">{esc(sym)}</span> {e(a["title"]) if head == a["title"] else esc(head)}</h1><p class="lede" data-pagefind-weight="3">{e(a.get("subtitle"))}</p></div></header>',
            '<div class="wrap article-layout"><div class="article-body prose">']
     if summary: out.append(f'<div class="callout kb-brief"><h2 class="mark">In brief</h2><p>{esc(summary)}</p></div>')
     for key, field in (("notes", "preparationNotes"), ("astronomy", "astronomy"), ("astrology", "astrology")):
@@ -347,7 +347,7 @@ ABOUT = f"""<header class="article-head"><div class="wrap"><h1>How the PARABOLA 
 the planets, signs, houses, aspects, fixed stars, lunar mansions, nakshatras, decans and the techniques of many traditions, with the astronomy behind each one.</p>
 <h2>Sources</h2><p>Each article lists its sources. They are classical texts in translation, modern astrology books, and recorded lectures and
 interviews with practising astrologers. Astronomical figures come from NASA and JPL data. Where traditions or authors disagree, the article says so
-and names who holds which view, rather than choosing one.</p>
+and names who holds which view, rather than choosing one. The modern books, podcasts and channels behind those citations are gathered, counted and linked on the <a href="/reading-list/">reading list &amp; channels</a> page.</p>
 <h2>How articles are made</h2><p>Notes are taken from the sources, paraphrased rather than quoted, and assembled through painstaking cross-referencing, an obsession with podcasts, and a measure of crowdsourcing. Each article is then checked against the notes. Mistakes are still possible. Ideas from social media posts are credited to contemporary practitioners of the tradition, not to named people.</p>
 <h2>What it is not</h2><p>Astrology is a cultural and symbolic practice, not a science, and nothing here is a prediction or a recommendation.
 The financial astrology pages teach other people's techniques and are never financial or investment advice. The medical astrology pages are

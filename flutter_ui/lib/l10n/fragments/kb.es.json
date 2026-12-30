@@ -1,3 +1,18 @@
 {
-  "kbSectionDisagreements": "DONDE LOS PRACTICANTES DISCREPAN"
+  "kbSectionDisagreements": "DONDE LOS PRACTICANTES DISCREPAN",
+  "kbReadingTab": "Lista de lectura",
+  "kbReadingTitle": "Lista de lectura y canales",
+  "kbReadingIntro": "Los libros modernos, podcasts y canales que más cita la base de conocimiento, agrupados y enlazados a los sitios de sus creadores.",
+  "kbReadingOpen": "Abrir",
+  "kbReadingCopyLink": "Copiar enlace",
+  "kbReadingCopied": "Enlace copiado",
+  "kbReadingCitedIn": "Citada en {count, plural, one{1 artículo} other{{count} artículos}}",
+  "@kbReadingCitedIn": {"placeholders": {"count": {"type": "int"}}},
+  "kbReadingNotCounted": "Enlazada desde artículos individuales",
+  "kbReadingLoadFailed": "No se pudo cargar la lista de lectura.",
+  "kbReadingGroupChannels": "Podcasts y canales",
+  "kbReadingGroupBooks": "Libros modernos y autores",
+  "kbReadingGroupClassical": "Textos clásicos y traducciones",
+  "kbReadingGroupWeb": "Sitios web y notas de investigación",
+  "kbReadingGroupAcademic": "Referencias de astronomía"
 }

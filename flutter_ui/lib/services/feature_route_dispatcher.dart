@@ -53,6 +53,16 @@ class FeatureRouteDispatcher {
     final resolvedHsys = hsys ?? defSettings.houseSystem;
     final resolvedAya = ayanamsa ?? defSettings.siderealAyanamsa ?? 1;
 
+    // The curated reading list & channels tab (tab index 2 of /knowledgebase).
+    if (p == 'kb:reading-list' || p == 'parabola://v1/knowledge/reading-list') {
+      await Navigator.pushNamed(
+        context,
+        '/knowledgebase',
+        arguments: {'tab': 2},
+      );
+      return;
+    }
+
     if (p.startsWith('kb://') || p.startsWith('parabola://v1/knowledge/')) {
       await showKnowledgebaseArticleSheet(context, slug: p);
       return;
@@ -104,11 +114,7 @@ class FeatureRouteDispatcher {
 
     final featureId = p.startsWith('observatory:') ? p.substring(12) : p;
     AppThemeController.instance.recordRecentFeature(
-      PinnedFeatureRefConfig(
-        id: featureId,
-        kind: kind,
-        label: title,
-      ),
+      PinnedFeatureRefConfig(id: featureId, kind: kind, label: title),
     );
     if (featureId == 'almanac') {
       await Navigator.pushNamed(context, '/almanac');

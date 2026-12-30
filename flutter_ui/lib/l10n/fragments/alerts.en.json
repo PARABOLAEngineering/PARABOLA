@@ -794,5 +794,41 @@
         "type": "int"
       }
     }
+  },
+  "alertVargaIngressTitle": "{body} enters {varga} {houseName}",
+  "@alertVargaIngressTitle": {
+    "description": "Alert title when a transit enters the varga lagna, 7th (D9) or 10th (D10) sign.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "varga": {
+        "type": "String"
+      },
+      "houseName": {
+        "type": "String"
+      }
+    }
+  },
+  "alertVargaIngressBody": "{body} enters the {houseName} from the {varga} lagna in {sign} {timing} — divisional transit, modern practice.",
+  "@alertVargaIngressBody": {
+    "description": "Alert body for a divisional transit ingress; {timing} is a localized phrase like 'today' or 'in 5 days'.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "houseName": {
+        "type": "String"
+      },
+      "varga": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
   }
 }

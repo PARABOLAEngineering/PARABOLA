@@ -53,6 +53,9 @@ pub enum Commands {
     Intent {
         expr: String,
     },
+    /// Synastry suite: overlay, verdict, sign bonds, classic checks, composite & Davison charts
+    #[command(alias = "syn")]
+    Synastry(crate::synastry_cli::SynastryArgs),
     /// Advanced sidereal engine commands (Laminar One)
     Sidereal(SiderealArgs),
     /// Laminar One subsystem commands

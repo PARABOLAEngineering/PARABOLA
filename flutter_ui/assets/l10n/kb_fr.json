@@ -1880,6 +1880,68 @@
       "astronomy": "Un thème symbolique, non un ciel observé : le Cancer se lève, le Bélier culmine, et les sept planètes visibles se tiennent à 15° de sept signes consécutifs, du Cancer au Capricorne. La séquence suit le mouvement réel. Mercure reste à environ 28° du Soleil et Vénus à environ 47°, si bien qu'elles prennent le premier et le deuxième signe après le Soleil, suivies de Mars, Jupiter et Saturne par ordre de distance. Aux degrés exacts, le thème est impossible : Mercure serait à 30° et Vénus à 60° du Soleil.",
       "astrology": "Chaque planète est dans un signe qu'elle gouverne : Lune en Cancer, Soleil en Lion, Mercure en Vierge, Vénus en Balance, Mars en Scorpion, Jupiter en Sagittaire, Saturne en Capricorne. En reflétant l'ordre du côté de la Lune, on obtient les secondes demeures : Mercure en Gémeaux, Vénus en Taureau, Mars en Bélier, Jupiter en Poissons, Saturne en Verseau. Mesurés depuis les signes du Soleil et de la Lune, les signes de Vénus sont en sextile, ceux de Mars en carré, ceux de Jupiter en trigone et ceux de Saturne en opposition, ce qui est une explication du fait que ces aspects sont lus comme amicaux ou difficiles.",
       "preparationNotes": "Dans le diagramme, les grands glyphes sont les sept planètes du thème et les glyphes pâles sont leurs secondes demeures. Les lignes montrent les aspects du Soleil à Vénus, Mars et Jupiter, et de la Lune à Saturne ; Mercure, auprès du Soleil, n'en a aucun. Pour comparer une nativité à ce thème, comptez combien des sept planètes traditionnelles se trouvent dans un signe qu'elles gouvernent."
+    },
+    "kb://traditions/medical-astrology": {
+      "title": "Astrologie Médicale et l'Homme du Zodiaque",
+      "subtitle": "Mélothésie, l'ancienne carte des signes sur le corps, lue comme histoire et pour l'étude personnelle uniquement",
+      "astronomy": "L'enseignement selon lequel chaque signe gouverne une partie du corps, appelé mélothésie, apparaît chez Manilius au premier siècle et chez des astrologues ultérieurs tels que Ptolémée et Vettius Valens. Les médecins médiévaux l'apprenaient avec les quatre humeurs de Galien, et les almanachs et les livres d'heures imprimaient l'Homme du Zodiaque afin que les médecins et les barbiers-chirurgiens ne saignent ni ne coupent une partie du corps tandis que la Lune était dans son signe. Le Jyotisha a une figure parallèle, le Kalapurusha, dont le corps va du Bélier à la tête aux Poissons aux pieds. L'herbier des années 1650 de Nicholas Culpeper joignait les plantes aux planètes, et les astrologues médicaux modernes tels qu'Eileen Nauman et Judith Hill poursuivent la pratique.",
+      "astrology": "L'ordre habituel va de la tête aux pieds : Bélier la tête et le visage ; Taureau le cou et la gorge ; Gémeaux les épaules, les bras, les mains et les poumons ; Cancer la poitrine, les seins et l'estomac ; Lion le cœur et le haut du dos ; Vierge les intestins ; Balance les reins et le bas du dos ; Scorpion les organes génitaux et la vessie ; Sagittaire les hanches et les cuisses ; Capricorne les genoux et les os ; Verseau les tibias et les chevilles ; Poissons les pieds. Les planètes ont leurs propres correspondances, telles que le Soleil avec le cœur et la vitalité, la Lune avec les fluides du corps et Saturne avec les os et les dents. Dans la planche, un manuscrit tardif médiéval avec un texte gallois, chaque signe est dessiné sur la partie qu'il gouverne, du bélier sur la tête aux poissons sous les pieds.",
+      "preparationNotes": "Veuillez lire ceci d'abord. Ceci est de l'histoire et du symbolisme, pas de la médecine. L'astrologie médicale est utilisée de manière éthique uniquement pour votre propre apprentissage et réflexion. Elle ne peut diagnostiquer, traiter ou prévenir quoi que ce soit, et ne doit jamais remplacer la médecine moderne ni retarder une consultation médicale. N'utilisez pas cela pour prendre des décisions de santé pour vous-même ou pour quiconque. Si vous êtes malade, consultez un professionnel de santé qualifié."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "Maison lunaire 14 : le désarmé",
+      "astronomy": "Numéro 14 des 28 maisons de la Lune. Mesuré en parties égales à partir de 0° Bélier, il va de 17°08′ Vierge à 0°00′ Balance. Mesuré par les étoiles, il commence à Spica (α Virginis) et se termine là où commence l'étoile de la maison suivante, dérivant ainsi à travers le zodiaque d'environ un degré tous les 72 ans.",
+      "astrology": "Utilisé par Picatrix IV.9 pour la séparation et, dans la lecture de Warnock, associé à la rupture, à la rupture de liens inappropriés, et à la proximité de l'amour et de l'aversion."
+    },
+    "kb://topics/family": {
+      "title": "Famille & foyer",
+      "subtitle": "Lire le foyer, les racines et les personnes dont vous venez",
+      "astronomy": "La famille est lue à partir du même thème que tout le monde, avec un accent sur les angles et les maisons qui décrivent le foyer et la parenté. Aucun corps supplémentaire n'est nécessaire ; le poids repose sur la Lune, la quatrième maison et son maître.",
+      "astrology": "La famille est lue à partir de la quatrième maison pour le foyer et les racines, de la Lune pour la mère et les soins précoces, et de Saturne pour le père et la structure. La troisième maison couvre les frères et sœurs et l'environnement immédiat. La Part de Fortune décrit les circonstances dans lesquelles une personne naît. Lisez les maîtres de la quatrième et de la dixième ensemble pour voir comment la vie domestique et la vie publique interagissent.",
+      "preparationNotes": "Ouvrez la vue du thème et vérifiez la quatrième maison ; la chronologie montre les transits sur celle-ci au fil des années."
+    },
+    "kb://topics/courage": {
+      "title": "Conflit & courage",
+      "subtitle": "Mars, la sixième maison, et la volonté d'agir sous pression",
+      "astronomy": "Le conflit et le courage sont lus à partir de Mars et de la sixième maison, avec le Lot du Courage comme marqueur traditionnel de l'audace. Les cycles de rétrogradation de Mars façonnent la façon dont ses thèmes se déploient.",
+      "astrology": "Le conflit est lu à partir de Mars pour l'action et l'agression, la sixième maison pour la lutte et les adversaires, et la douzième pour l'opposition cachée. Le Lot du Courage marque l'endroit où une personne est prête à se battre. Le Soleil décrit la volonté, et Saturne décrit l'endurance. Lisez Mars par signe, aspect et état de rétrogradation avant de juger de sa force.",
+      "preparationNotes": "Trouvez Mars dans la vue du thème et le planétarium, puis Vue du Thème -> Techniques pour le Courage."
+    },
+    "kb://topics/timing": {
+      "title": "Timing & chapitres de vie",
+      "subtitle": "Transits, retours, libération et la forme d'une vie dans le temps",
+      "astronomy": "Les techniques de timing comparent un ciel en mouvement à un thème natal fixe. Les transits suivent les positions actuelles des planètes, les retours marquent le cycle d'une planète de retour à son degré natal, et les systèmes de libération divisent une vie en périodes.",
+      "astrology": "Le timing se lit à partir des transits pour les conditions actuelles, des retours pour les cycles tels que le retour de Saturne, et de la Libération Zodiacale pour les chapitres d'une vie. Les profections annuelles et les firdaria sont des méthodes traditionnelles de maîtres du temps. La chronologie montre ces périodes aux côtés du thème natal. Lisez le timing comme une description de thèmes et de pression, non comme un calendrier d'événements certains.",
+      "preparationNotes": "Utilisez la chronologie pour voir les transits et les périodes de libération, et Vue du Thème -> Techniques pour les lots qui les ancrent."
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "The fifth house, fertility, and what you make and raise",
+      "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+      "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+      "preparationNotes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots."
+    },
+    "kb://topics/health": {
+      "title": "Santé & le corps",
+      "subtitle": "Vitalité, constitution et le thème propre du corps",
+      "astronomy": "La santé se lit à partir de l'Ascendant et de la Lune, qui décrivent le corps et ses rythmes. La Part de Fortune est la part traditionnelle du corps.",
+      "astrology": "La santé se lit à partir de l'Ascendant et de son maître pour la constitution, de la Lune pour les rythmes du corps, et de la sixième maison pour la maladie et le régime quotidien. La Part de Fortune est la part du corps et de ses circonstances. Le Soleil décrit la vitalité, et Saturne décrit les limites chroniques. L'astrologie ici est un langage traditionnel de tempérament, pas un substitut aux conseils médicaux.",
+      "preparationNotes": "Ouvrez la vue du thème pour voir l'Ascendant et la sixième maison, puis Vue du thème -> Techniques pour Fortune."
+    },
+    "kb://topics/self": {
+      "title": "Soi & identité",
+      "subtitle": "L'Ascendant, le Soleil et la fabrication d'une personne",
+      "astronomy": "L'identité se lit à partir de l'Ascendant, du Soleil et de la Lune. L'Ascendant est le degré de l'écliptique se levant à la naissance et dépend de l'heure et du lieu exacts.",
+      "astrology": "L'identité se lit à partir de l'Ascendant et de son maître pour le corps et la persona, du Soleil pour la volonté et le but, et de la Lune pour la vie émotionnelle. La première maison couvre l'apparence et la manière. La Part de l'Esprit marque l'action intentionnelle, et la Part de Fortune la circonstance. Lisez la condition du maître de l'Ascendant avant de juger le thème dans son ensemble.",
+      "preparationNotes": "Ouvrez la vue du thème pour voir l'Ascendant et la première maison, puis Vue du thème -> Techniques pour l'Esprit et Fortune."
+    },
+    "kb://topics/love": {
+      "title": "Amour & relations",
+      "subtitle": "Comment l'astrologie lit l'attirance, le partenariat et l'affection",
+      "astronomy": "L'astrologie n'a pas de ciel spécial pour l'amour ; elle lit les mêmes planètes et angles que pour tout autre sujet. Ce qui change, c'est quels facteurs reçoivent du poids : Vénus et la Lune, la septième maison et son maître, et la Part d'Éros.",
+      "astrology": "L'amour se lit à partir de Vénus pour l'attirance et l'affection, la Lune pour le besoin émotionnel, et la septième maison pour le partenariat et son maître. La cinquième maison couvre la romance et le plaisir, et la Part d'Éros marque le désir. Les aspects entre Vénus, Mars et la Lune décrivent comment l'attirance et le sentiment se rencontrent. Comparez le thème natal avec les thèmes pour les relations et les événements pour voir comment un lien se déroule dans le temps.",
+      "preparationNotes": "Commencez dans la vue du thème, puis utilisez Vue du thème -> Techniques pour afficher la Part d'Éros ; Cas garde les thèmes de relation ensemble."
     }
   },
   "zodiac": {

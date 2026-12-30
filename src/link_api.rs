@@ -318,6 +318,7 @@ fn touch_token(root: &Path, id: &str) {
 /// processes, `Link`) is refused, so a new command is closed until added.
 const ALLOWED_INTENTS: &[&str] = &[
     "Ping", "ResolveLocalDateTime", "GetChartPlanets", "GetChartHouses", "GetChartAnalysis", "GetVargaChart",
+    "TransitVargaOverlay",
     "GetCityCoordinates", "SearchCities", "FindPlanetIngress", "GetZrPeriods", "GetZrSubperiods", "GetBodyRegistry",
     "ListBodyCategories", "GetSystemCatalog", "GetZodiacCatalog", "GetLunarMansionStars", "GetAcgLines", "GetAcgMapData", "GetAcgParans",
     "ExplainAcgFeature", "GetLunations", "GetLunationContext", "ListCases", "GetCase", "FindCase", "GetCaseFamilyPatterns",

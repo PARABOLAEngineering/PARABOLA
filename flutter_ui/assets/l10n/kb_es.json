@@ -2700,6 +2700,68 @@
       "astronomy": "Una carta simbólica, no un cielo observado: asciende Cáncer, culmina Aries y los siete planetas visibles están a 15° de siete signos consecutivos desde Cáncer hasta Capricornio. La secuencia sigue el movimiento real. Mercurio permanece a unos 28° del Sol y Venus a unos 47°, de modo que toman el primer y el segundo signo después del Sol, seguidos de Marte, Júpiter y Saturno por orden de distancia. En los grados exactos la carta es imposible: Mercurio estaría a 30° y Venus a 60° del Sol.",
       "astrology": "Cada planeta está en un signo que rige: Luna en Cáncer, Sol en Leo, Mercurio en Virgo, Venus en Libra, Marte en Escorpio, Júpiter en Sagitario, Saturno en Capricornio. Reflejar el orden en el lado de la Luna da los segundos hogares: Mercurio en Géminis, Venus en Tauro, Marte en Aries, Júpiter en Piscis, Saturno en Acuario. Medidos desde los signos del Sol y la Luna, los signos de Venus están en sextil, los de Marte en cuadratura, los de Júpiter en trígono y los de Saturno en oposición, lo que es una explicación de por qué esos aspectos se leen como amistosos o difíciles.",
       "preparationNotes": "En el diagrama, los glifos grandes son los siete planetas de la carta y los tenues son sus segundos hogares. Las líneas muestran los aspectos del Sol con Venus, Marte y Júpiter, y de la Luna con Saturno; Mercurio, junto al Sol, no tiene ninguno. Para comparar una natividad con ella, cuenta cuántos de los siete planetas tradicionales están en un signo que rigen."
+    },
+    "kb://topics/love": {
+      "title": "Love & relationships",
+      "subtitle": "How astrology reads attraction, partnership and affection",
+      "astronomy": "Astrology has no special sky for love; it reads the same planets and angles as for any other topic. What changes is which factors are given weight: Venus and the Moon, the seventh house and its ruler, and the Lot of Eros.",
+      "astrology": "Love is read from Venus for attraction and affection, the Moon for emotional need, and the seventh house for partnership and its ruler. The fifth house covers romance and pleasure, and the Lot of Eros marks desire. Aspects between Venus, Mars and the Moon describe how attraction and feeling meet. Compare the natal chart with charts for relationships and events to see how a bond plays out over time.",
+      "preparationNotes": "Start in the chart view, then use Chart View -> Techniques to show the Lot of Eros; Cases keeps relationship charts together."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "Mansión lunar 14: el desarmado",
+      "astronomy": "Número 14 de las 28 mansiones de la Luna. Medido en partes iguales desde 0° Aries, va desde 17°08′ Virgo hasta 0°00′ Libra. Medido por las estrellas, comienza en Spica (α Virginis) y termina donde comienza la estrella de la siguiente mansión, por lo que deriva a través del zodíaco aproximadamente un grado cada 72 años.",
+      "astrology": "Usado por Picatrix IV.9 para la separación y, en la lectura de Warnock, asociado con la ruptura, la ruptura de vínculos inadecuados y la cercanía del amor y la aversión."
+    },
+    "kb://traditions/medical-astrology": {
+      "title": "Medical Astrology and the Zodiac Man",
+      "subtitle": "Melothesia, the old map of the signs onto the body, read as history and for personal study only",
+      "astronomy": "The teaching that each sign governs a part of the body, called melothesia, appears in Manilius in the first century and in later astrologers such as Ptolemy and Vettius Valens. Medieval physicians learned it together with Galen's four humours, and almanacs and books of hours printed the Zodiac Man so that physicians and barber-surgeons would not bleed or cut a part of the body while the Moon was in its sign. Jyotisha has a parallel figure, the Kalapurusha, whose body runs from Aries at the head to Pisces at the feet. Nicholas Culpeper's herbal of the 1650s joined plants to planets, and modern medical astrologers such as Eileen Nauman and Judith Hill continue the practice.",
+      "astrology": "The usual order runs from head to foot: Aries the head and face; Taurus the neck and throat; Gemini the shoulders, arms, hands and lungs; Cancer the chest, breasts and stomach; Leo the heart and upper back; Virgo the intestines; Libra the kidneys and lower back; Scorpio the genitals and bladder; Sagittarius the hips and thighs; Capricorn the knees and bones; Aquarius the shins and ankles; Pisces the feet. The planets have their own correspondences, such as the Sun with the heart and vitality, the Moon with the body's fluids and Saturn with bones and teeth. In the plate, a late-medieval manuscript with Welsh text, each sign is drawn on the part it rules, from the ram on the head to the fishes under the feet.",
+      "preparationNotes": "Please read this first. This is history and symbolism, not medicine. Medical astrology is most ethically used only for your own learning and reflection. It cannot diagnose, treat or prevent anything, and it must never replace modern medicine or delay seeing a doctor. Don't use it to make health decisions for yourself or for anyone else. If you are unwell, see a qualified health professional."
+    },
+    "kb://topics/family": {
+      "title": "Familia y hogar",
+      "subtitle": "Leyendo el hogar, las raíces y las personas de las que vienes",
+      "astronomy": "La familia se lee desde el mismo mapa que todo lo demás, con énfasis en los ángulos y las casas que describen el hogar y los parientes. No se necesitan cuerpos adicionales; el peso recae en la Luna, la cuarta casa y su regente.",
+      "astrology": "La familia se lee desde la cuarta casa para el hogar y las raíces, la Luna para la madre y el cuidado temprano, y Saturno para el padre y la estructura. La tercera casa cubre a los hermanos y el entorno inmediato. La Parte de la Fortuna describe las circunstancias en las que una persona nace. Lea los regentes de la cuarta y la décima juntos para ver cómo interactúan el hogar y la vida pública.",
+      "preparationNotes": "Abra la vista del mapa y revise la cuarta casa; la línea de tiempo muestra los tránsitos hacia ella a lo largo de los años."
+    },
+    "kb://topics/timing": {
+      "title": "Timing & life chapters",
+      "subtitle": "Transits, returns, releasing and the shape of a life over time",
+      "astronomy": "Timing techniques compare a moving sky to a fixed natal chart. Transits track planets' current positions, returns mark a planet's cycle back to its natal degree, and releasing systems divide a life into periods.",
+      "astrology": "Timing is read from transits for current conditions, returns for cycles such as the Saturn return, and Zodiacal Releasing for chapters of a life. Annual profections and firdaria are traditional time-lord methods. The timeline shows these periods alongside the natal chart. Read timing as a description of themes and pressure, not a schedule of certain events.",
+      "preparationNotes": "Use the timeline to see transits and releasing periods, and Chart View -> Techniques for the lots that anchor them."
+    },
+    "kb://topics/health": {
+      "title": "Health & the body",
+      "subtitle": "Vitality, constitution and the body's own chart",
+      "astronomy": "Health is read from the Ascendant and the Moon, which describe the body and its rhythms. The Lot of Fortune is the traditional lot of the body.",
+      "astrology": "Health is read from the Ascendant and its ruler for constitution, the Moon for the body's rhythms, and the sixth house for illness and daily regimen. The Lot of Fortune is the lot of the body and its circumstances. The Sun describes vitality, and Saturn describes chronic limits. Astrology here is a traditional language of temperament, not a substitute for medical advice.",
+      "preparationNotes": "Open the chart view to see the Ascendant and sixth house, then Chart View -> Techniques for Fortune."
+    },
+    "kb://topics/courage": {
+      "title": "Conflicto y valor",
+      "subtitle": "Marte, la sexta casa y la voluntad de actuar bajo presión",
+      "astronomy": "El conflicto y el valor se leen a partir de Marte y la sexta casa, con el Lote del Valor como marcador tradicional de la audacia. Los ciclos retrógrados de Marte dan forma a cómo se desarrollan sus temas.",
+      "astrology": "El conflicto se lee a partir de Marte para la acción y la agresión, la sexta casa para la lucha y los adversarios, y la duodécima para la oposición oculta. El Lote del Valor marca dónde una persona está dispuesta a luchar. El Sol describe la voluntad, y Saturno describe la resistencia. Lea Marte por signo, aspecto y estado retrógrado antes de juzgar su fuerza.",
+      "preparationNotes": "Encuentre Marte en la vista de la carta y el planetario, luego Vista de Carta -> Técnicas para el Valor."
+    },
+    "kb://topics/self": {
+      "title": "Self & identity",
+      "subtitle": "The Ascendant, the Sun and the making of a person",
+      "astronomy": "Identity is read from the Ascendant, the Sun and the Moon. The Ascendant is the degree of the ecliptic rising at birth and depends on exact time and place.",
+      "astrology": "Identity is read from the Ascendant and its ruler for the body and persona, the Sun for will and purpose, and the Moon for emotional life. The first house covers appearance and manner. The Lot of Spirit marks purposeful action, and the Lot of Fortune circumstance. Read the Ascendant ruler's condition before judging the chart as a whole.",
+      "preparationNotes": "Open the chart view to see the Ascendant and first house, then Chart View -> Techniques for Spirit and Fortune."
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "The fifth house, fertility, and what you make and raise",
+      "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+      "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+      "preparationNotes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots."
     }
   },
   "zodiac": {

@@ -57,5 +57,7 @@
   "alertChartFallback": "Carta",
   "alertDigestTitleOne": "{count, plural, =1{1 alerta para {name}} other{{count} alertas para {name}}}",
   "alertDigestTitleMany": "{count} alertas para {people} personas",
-  "alertDigestMore": "+{count} más"
+  "alertDigestMore": "+{count} más",
+  "alertVargaIngressTitle": "{body} entra en {varga} {houseName}",
+  "alertVargaIngressBody": "{body} entra en la {houseName} desde el ascendente {varga} en {sign} {timing}: tránsito divisional, práctica moderna."
 }

@@ -889,6 +889,12 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 cats.almanac,
                 (bool v) => cats.copyWith(almanac: v),
               ),
+              (
+                'notify_cat_varga',
+                _l.setNotifCatVarga,
+                cats.vargaIngresses,
+                (bool v) => cats.copyWith(vargaIngresses: v),
+              ),
             ];
             return [
               for (final (keyName, title, value, updateCat)

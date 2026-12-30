@@ -27286,6 +27286,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wheel colours are the theme\'s again'**
   String get palResetDone;
+
+  /// Alert title when a transit enters the varga lagna, 7th (D9) or 10th (D10) sign.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} enters {varga} {houseName}'**
+  String alertVargaIngressTitle(String body, String varga, String houseName);
+
+  /// Alert body for a divisional transit ingress; {timing} is a localized phrase like 'today' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} enters the {houseName} from the {varga} lagna in {sign} {timing} — divisional transit, modern practice.'**
+  String alertVargaIngressBody(
+    String body,
+    String houseName,
+    String varga,
+    String sign,
+    String timing,
+  );
+
+  /// No description provided for @chartVargaTransits.
+  ///
+  /// In en, this message translates to:
+  /// **'Varga transits'**
+  String get chartVargaTransits;
+
+  /// No description provided for @chartVargaShowTransitsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transits on this varga chart'**
+  String get chartVargaShowTransitsTooltip;
+
+  /// No description provided for @chartVargaHideTransitsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide varga transits'**
+  String get chartVargaHideTransitsTooltip;
+
+  /// Compact readout above a divisional chart when varga transits are shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{varga} lagna {sign} · {summary}'**
+  String chartVargaTransitReadout(String varga, String sign, String summary);
+
+  /// One transit body's whole-sign house from the varga lagna.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} in {house}'**
+  String chartVargaTransitBody(String body, String house);
+
+  /// A transit sharing the varga lagna's divisional sign.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} conjunct varga lagna ({house})'**
+  String chartVargaTransitConjunctLagna(String body, String house);
+
+  /// A transit sharing the divisional sign held by the varga lagna's lord.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} conjunct {lord} varga sign ({house})'**
+  String chartVargaTransitConjunctLord(String body, String lord, String house);
+
+  /// No description provided for @setNotifCatVarga.
+  ///
+  /// In en, this message translates to:
+  /// **'Varga Chart Transit Ingresses (D9 / D10, modern practice)'**
+  String get setNotifCatVarga;
+
+  /// No description provided for @synTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Synastry suite'**
+  String get synTitle;
+
+  /// No description provided for @synChartA.
+  ///
+  /// In en, this message translates to:
+  /// **'First chart'**
+  String get synChartA;
+
+  /// No description provided for @synChartB.
+  ///
+  /// In en, this message translates to:
+  /// **'Second chart'**
+  String get synChartB;
+
+  /// No description provided for @synPickChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a chart'**
+  String get synPickChart;
+
+  /// No description provided for @synNeedBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick both charts to read the pair.'**
+  String get synNeedBoth;
+
+  /// No description provided for @synTabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get synTabSummary;
+
+  /// No description provided for @synTabOverlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlay'**
+  String get synTabOverlay;
+
+  /// No description provided for @synTabComposite.
+  ///
+  /// In en, this message translates to:
+  /// **'Composite'**
+  String get synTabComposite;
+
+  /// No description provided for @synTabDavison.
+  ///
+  /// In en, this message translates to:
+  /// **'Davison'**
+  String get synTabDavison;
+
+  /// No description provided for @synTabLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get synTabLearn;
+
+  /// No description provided for @synScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}/100'**
+  String synScore(Object score);
+
+  /// No description provided for @synStrengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengths'**
+  String get synStrengths;
+
+  /// No description provided for @synChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get synChallenges;
+
+  /// No description provided for @synNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get synNotes;
+
+  /// No description provided for @synAshtakoota.
+  ///
+  /// In en, this message translates to:
+  /// **'Vedic guna milan'**
+  String get synAshtakoota;
+
+  /// No description provided for @synAshtakootaPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} of {max} points'**
+  String synAshtakootaPoints(Object points, Object max);
+
+  /// No description provided for @synNadiDosha.
+  ///
+  /// In en, this message translates to:
+  /// **'Nadi dosha present'**
+  String get synNadiDosha;
+
+  /// No description provided for @synBhakootDosha.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhakoot dosha present'**
+  String get synBhakootDosha;
+
+  /// No description provided for @synOverlayContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlay contacts'**
+  String get synOverlayContacts;
+
+  /// No description provided for @synSignBonds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign bonds (counting signs apart)'**
+  String get synSignBonds;
+
+  /// No description provided for @synLuminaryChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic checks'**
+  String get synLuminaryChecks;
+
+  /// No description provided for @synHouseOverlays.
+  ///
+  /// In en, this message translates to:
+  /// **'House overlays'**
+  String get synHouseOverlays;
+
+  /// No description provided for @synNoContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'No contacts within orb yet. Birth times unlock house overlays and the angle checks.'**
+  String get synNoContacts;
+
+  /// No description provided for @synTimeDependent.
+  ///
+  /// In en, this message translates to:
+  /// **'time-dependent'**
+  String get synTimeDependent;
+
+  /// No description provided for @synCompositeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The relationship as a third entity: every body sits at the midpoint of the pair.'**
+  String get synCompositeIntro;
+
+  /// No description provided for @synCompositeAspects.
+  ///
+  /// In en, this message translates to:
+  /// **'Composite aspects'**
+  String get synCompositeAspects;
+
+  /// No description provided for @synElementBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Element balance'**
+  String get synElementBalance;
+
+  /// No description provided for @synDavisonIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A real chart cast for the moment and place exactly midway between the two births.'**
+  String get synDavisonIntro;
+
+  /// No description provided for @synDavisonToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Davison chart'**
+  String get synDavisonToggle;
+
+  /// No description provided for @synRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get synRefresh;
+
+  /// No description provided for @synBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the pair…'**
+  String get synBusy;
+
+  /// No description provided for @synFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'PARABOLA could not read that pair: {error}'**
+  String synFailed(Object error);
+
+  /// No description provided for @synWheelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Synastry wheel'**
+  String get synWheelLabel;
+
+  /// No description provided for @synArticleOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Synastry: reading two charts as one relationship'**
+  String get synArticleOverview;
+
+  /// No description provided for @synArticleOverlay.
+  ///
+  /// In en, this message translates to:
+  /// **'The overlay method: aspects, houses and signs'**
+  String get synArticleOverlay;
+
+  /// No description provided for @synArticleKeyContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'The classic cross-checks'**
+  String get synArticleKeyContacts;
+
+  /// No description provided for @synArticleComposite.
+  ///
+  /// In en, this message translates to:
+  /// **'The composite chart'**
+  String get synArticleComposite;
+
+  /// No description provided for @synArticleDavison.
+  ///
+  /// In en, this message translates to:
+  /// **'The Davison chart'**
+  String get synArticleDavison;
+
+  /// No description provided for @synArticleTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing the relationship'**
+  String get synArticleTiming;
+
+  /// No description provided for @synArticleVedic.
+  ///
+  /// In en, this message translates to:
+  /// **'Vedic matching: guna milan'**
+  String get synArticleVedic;
+
+  /// No description provided for @synArticleAncient.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing nativities in the ancient tradition'**
+  String get synArticleAncient;
+
+  /// No description provided for @synArticleBeyondRomance.
+  ///
+  /// In en, this message translates to:
+  /// **'Synastry beyond romance'**
+  String get synArticleBeyondRomance;
+
+  /// No description provided for @synArticleCautions.
+  ///
+  /// In en, this message translates to:
+  /// **'How not to read synastry'**
+  String get synArticleCautions;
+
+  /// No description provided for @synHouseIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} in {name}\'s house {house}'**
+  String synHouseIn(Object body, Object name, Object house);
+
+  /// No description provided for @synOverlayIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Two charts overlaid: the contacts say how they meet.'**
+  String get synOverlayIntro;
+
+  /// No description provided for @synUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This technique needs both birth places.'**
+  String get synUnavailable;
+
+  /// No description provided for @synDavisonEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable the Davison chart with the sparkle button above.'**
+  String get synDavisonEnable;
+
+  /// No description provided for @synElementFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get synElementFire;
+
+  /// No description provided for @synElementEarth.
+  ///
+  /// In en, this message translates to:
+  /// **'Earth'**
+  String get synElementEarth;
+
+  /// No description provided for @synElementAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Air'**
+  String get synElementAir;
+
+  /// No description provided for @synElementWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get synElementWater;
+
+  /// No description provided for @featCirclesOpenSynastrySuite.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Synastry suite'**
+  String get featCirclesOpenSynastrySuite;
+
+  /// No description provided for @shellToolSynastry.
+  ///
+  /// In en, this message translates to:
+  /// **'Synastry suite'**
+  String get shellToolSynastry;
+
+  /// No description provided for @shellToolSynastrySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Read any pair: overlay, verdict, composite and Davison charts'**
+  String get shellToolSynastrySub;
+
+  /// No description provided for @kbReadingTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading list'**
+  String get kbReadingTab;
+
+  /// No description provided for @kbReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading list & channels'**
+  String get kbReadingTitle;
+
+  /// No description provided for @kbReadingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The modern books, podcasts and channels the knowledgebase cites most, grouped and linked to the creators\' own sites.'**
+  String get kbReadingIntro;
+
+  /// No description provided for @kbReadingOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get kbReadingOpen;
+
+  /// No description provided for @kbReadingCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get kbReadingCopyLink;
+
+  /// No description provided for @kbReadingCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get kbReadingCopied;
+
+  /// No description provided for @kbReadingCitedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cited in {count, plural, one{1 article} other{{count} articles}}'**
+  String kbReadingCitedIn(int count);
+
+  /// No description provided for @kbReadingNotCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked from individual articles'**
+  String get kbReadingNotCounted;
+
+  /// No description provided for @kbReadingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The reading list could not be loaded.'**
+  String get kbReadingLoadFailed;
+
+  /// No description provided for @kbReadingGroupChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Podcasts & channels'**
+  String get kbReadingGroupChannels;
+
+  /// No description provided for @kbReadingGroupBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern books & authors'**
+  String get kbReadingGroupBooks;
+
+  /// No description provided for @kbReadingGroupClassical.
+  ///
+  /// In en, this message translates to:
+  /// **'Classical texts & translations'**
+  String get kbReadingGroupClassical;
+
+  /// No description provided for @kbReadingGroupWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Websites & research notes'**
+  String get kbReadingGroupWeb;
+
+  /// No description provided for @kbReadingGroupAcademic.
+  ///
+  /// In en, this message translates to:
+  /// **'Astronomy references'**
+  String get kbReadingGroupAcademic;
 }
 
 class _AppLocalizationsDelegate

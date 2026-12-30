@@ -1424,5 +1424,42 @@
       }
     }
   },
-  "chartKarakasChip": "Karakas"
+  "chartKarakasChip": "Karakas",
+  "chartVargaTransits": "Varga transits",
+  "chartVargaShowTransitsTooltip": "Show transits on this varga chart",
+  "chartVargaHideTransitsTooltip": "Hide varga transits",
+  "chartVargaTransitReadout": "{varga} lagna {sign} · {summary}",
+  "@chartVargaTransitReadout": {
+    "description": "Compact readout above a divisional chart when varga transits are shown.",
+    "placeholders": {
+      "varga": {"type": "String"},
+      "sign": {"type": "String"},
+      "summary": {"type": "String"}
+    }
+  },
+  "chartVargaTransitBody": "{body} in {house}",
+  "@chartVargaTransitBody": {
+    "description": "One transit body's whole-sign house from the varga lagna.",
+    "placeholders": {
+      "body": {"type": "String"},
+      "house": {"type": "String"}
+    }
+  },
+  "chartVargaTransitConjunctLagna": "{body} conjunct varga lagna ({house})",
+  "@chartVargaTransitConjunctLagna": {
+    "description": "A transit sharing the varga lagna's divisional sign.",
+    "placeholders": {
+      "body": {"type": "String"},
+      "house": {"type": "String"}
+    }
+  },
+  "chartVargaTransitConjunctLord": "{body} conjunct {lord} varga sign ({house})",
+  "@chartVargaTransitConjunctLord": {
+    "description": "A transit sharing the divisional sign held by the varga lagna's lord.",
+    "placeholders": {
+      "body": {"type": "String"},
+      "lord": {"type": "String"},
+      "house": {"type": "String"}
+    }
+  }
 }

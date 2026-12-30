@@ -29,6 +29,7 @@ import 'screens/case_workspace_screen.dart';
 import 'screens/lan_sync_screen.dart';
 import 'screens/script_guide_screen.dart';
 import 'services/gamepad/gamepad_service.dart';
+import 'services/incoming_link_router.dart';
 import 'services/report_diagnostics.dart';
 import 'services/lan_sync_service.dart';
 import 'services/platform_service.dart';
@@ -36,6 +37,7 @@ import 'screens/time_scrubber_screen.dart';
 import 'screens/planetarium_screen.dart';
 import 'screens/year_ephemeris_screen.dart';
 import 'screens/circles_screen.dart';
+import 'screens/synastry_screen.dart';
 import 'theme.dart';
 import 'widgets/liquid_glass.dart';
 import 'screens/dashboard_screen.dart';
@@ -112,6 +114,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/circles':
       builder = (_) => const CirclesScreen();
+      break;
+    case '/synastry':
+      builder = (_) => const SynastryScreen();
       break;
     case '/sky_calendar':
       builder = (_) => const SkyCalendarScreen();
@@ -345,6 +350,9 @@ void main([List<String> args = const []]) {
   // Keeps recent errors (and any from a crashed last run) for bug reports.
   ReportDiagnostics.instance.install();
   ParabolaPlatformService.instance.ingestStartupCliArgs(args);
+  // Assistant links and notification taps must survive vault lock and any
+  // startup route; the router queues them until a screen can handle them.
+  IncomingLinkRouter.instance.start();
   unawaited(ParabolaPlatformService.instance.refreshPlatformCapabilities());
   // The local API, if the user turned it on (it listens on 127.0.0.1 only).
   if (ParabolaBridge.isAvailable) {
@@ -362,6 +370,7 @@ void externalDisplayMain() {
   isCastStage = true;
   LiquidGlassSurface.warmUp();
   unawaited(GlyphAssetCache.instance.preloadBundled());
+  IncomingLinkRouter.instance.start();
   runApp(const ParabolaApp());
 }
 

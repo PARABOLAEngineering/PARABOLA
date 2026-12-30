@@ -1804,6 +1804,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
             ('bodies', 'Celestial Bodies (NASA)'),
             ('astronomy', 'Astronomy & Concepts'),
             ('traditions', 'Traditions & Terms'),
+            ('relationships', 'Relationships & Synastry'),
             ('sabian_symbols', 'Sabian Symbols (360°)'),
             ('user_notes', 'My Notes'),
             ('years_of_life', 'Years of Life (0–120)'),

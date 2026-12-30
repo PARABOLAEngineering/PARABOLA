@@ -15,6 +15,7 @@ const List<(String, String)> kAlertCategoryLabels = [
   ('zr_shift', 'Zodiacal Releasing shifts'),
   ('dasha_shift', 'Dasha shifts'),
   ('custom_watch', 'Custom watches'),
+  ('varga_ingress', 'Varga ingresses (D9 / D10, modern)'),
 ];
 
 bool _isPerson(MonitoredChartSummary m) =>
@@ -31,6 +32,7 @@ List<String> _globalDefaults(NotificationPreferences p) => [
       if (p.categories.zrShifts) 'zr_shift',
       if (p.categories.dashaShifts) 'dasha_shift',
       if (p.categories.customWatches) 'custom_watch',
+      if (p.categories.vargaIngresses) 'varga_ingress',
     ];
 
 /// Checklist of the people in one case: subscribe all or some, and choose

@@ -361,6 +361,16 @@ class _CirclesScreenState extends State<CirclesScreen> {
                 _openSynastry(me, p);
               },
             ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const Key('circles_open_synastry_suite'),
+              icon: Icon(PIcons.auto_awesome_rounded),
+              label: Text(_l.featCirclesOpenSynastrySuite),
+              onPressed: () {
+                Navigator.pop(ctx);
+                _openSynastrySuite(me, p);
+              },
+            ),
           ],
         ),
       ),
@@ -423,6 +433,14 @@ class _CirclesScreenState extends State<CirclesScreen> {
       'label': title,
       'chartTitle': title,
       'biwheelOuterChart': _viewArgs(p),
+    });
+  }
+
+  /// The full Synastry suite for the pair, on its own screen.
+  void _openSynastrySuite(Map<String, dynamic> me, Map<String, dynamic> p) {
+    Navigator.pushNamed(context, '/synastry', arguments: {
+      'chartA': _viewArgs(me),
+      'chartB': _viewArgs(p),
     });
   }
 

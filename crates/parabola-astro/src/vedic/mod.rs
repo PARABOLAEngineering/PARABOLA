@@ -11,6 +11,7 @@ pub mod nakshatras;
 pub mod shadbala;
 pub mod sudarshana;
 pub mod varga;
+pub mod varga_transits;
 pub mod yogas;
 
 use laminar_one::bindings::{SE_JUPITER, SE_MARS, SE_MERCURY, SE_MOON, SE_SATURN, SE_SUN, SE_VENUS};

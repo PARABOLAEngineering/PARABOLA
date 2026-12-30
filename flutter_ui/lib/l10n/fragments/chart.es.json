@@ -486,5 +486,12 @@
   "chartHouseInMundo": "in mundo: casa {n}",
   "chartOrbitElements": "a {a} UA • e {e} • i {i}° • período {p} años",
   "chartOrbitDistance": "Distancia al Sol {min}–{max} UA",
-  "chartKarakasChip": "Karakas"
+  "chartKarakasChip": "Karakas",
+  "chartVargaTransits": "Tránsitos varga",
+  "chartVargaShowTransitsTooltip": "Mostrar tránsitos en esta carta varga",
+  "chartVargaHideTransitsTooltip": "Ocultar tránsitos varga",
+  "chartVargaTransitReadout": "Ascendente {varga} en {sign} · {summary}",
+  "chartVargaTransitBody": "{body} en {house}",
+  "chartVargaTransitConjunctLagna": "{body} en conjunción con el ascendente varga ({house})",
+  "chartVargaTransitConjunctLord": "{body} en conjunción con el signo varga de {lord} ({house})"
 }

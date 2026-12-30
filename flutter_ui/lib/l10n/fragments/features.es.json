@@ -53,6 +53,7 @@
   "featCirclesActiveNow": "Activo ahora para ambos",
   "featCirclesNoSharedTransit": "Ahora mismo ningún tránsito toca ambas cartas.",
   "featCirclesOpenSynastry": "Abrir birrueda de sinastría",
+  "featCirclesOpenSynastrySuite": "Abrir suite de sinastría",
   "featCirclesSharedTransit": "{body} en tránsito: {mine} para ti, {theirs} para {name}",
   "featCirclesTitle": "Círculos",
   "featCirclesAddPerson": "Añadir a una persona",

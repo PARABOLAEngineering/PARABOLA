@@ -4,6 +4,9 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Added (synastry)
+- **The Synastry suite**: read any pair of charts as a relationship. One screen now bundles the whole method — overlay contacts and house overlays, sign-based bonds (counting signs apart), the classic cross-checks (Moon on Sun, Sun on Ascendant, Venus with Mars and friends), a scored verdict with strengths, challenges and a speakable summary, and the Vedic guna milan (Ashtakoota, out of 36) with its doshas. The midpoint **composite chart** is read like a natal chart (its aspects and element balance), and the **Davison chart** is cast for the exact midpoint of time and place between the two births. Reach it from the Dashboard, from Circles (a person's sheet → "Open Synastry suite"), from the voice and script intents (`Synastry("Ana", "Ben")`), or from the command line (`parabola synastry "Ana" "Ben" --davison`). Ten new knowledgebase articles in the new *Relationships & Synastry* category teach the method, from Ptolemy's comparison of nativities to how not to read synastry.
+
 ### Added (assistants and shortcuts)
 - **In-app search from assistants**: Android can search PARABOLA for people, techniques and knowledge articles, and Siri and Shortcuts have a Search action.
 - **Shortcuts to tonight's sky, the Moon, the almanac and the knowledge base**: press and hold the icon on Android, right-click it on Linux, or ask Siri. The Moon shortcut says its sign and phase aloud.

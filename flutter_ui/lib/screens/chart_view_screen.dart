@@ -156,6 +156,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   bool _isNatalTransitContext = false;
   bool _canToggleTransits = false;
   bool _showTransitsOverlay = false;
+  Map<String, dynamic>? _vargaTransitReport;
+  String? _vargaTransitKey;
+  bool _vargaTransitLoading = false;
   double _rollingHalfYears = kDefaultRollingTransitHalfYears;
   double _lifeSpanYears = kDefaultLifeSpanYears;
   double? _lastAppliedTimelineJd;
@@ -1360,6 +1363,48 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       _timelineBootstrapped = true;
       tl.loadSpec(tl.spec, initialJd: tl.currentJd);
     }
+    if (w != null && w.vargaDivision != 'D1') _loadVargaTransits(w);
+  }
+
+  /// Projects the current transit moment onto the displayed divisional chart
+  /// so the outer ring carries varga longitudes, houses from the varga lagna,
+  /// and conjunctions to the varga lagna / its lord.
+  Future<void> _loadVargaTransits(WindingController w) async {
+    final cid = _currentCaseId;
+    final chid = _currentChartId;
+    final div = w.vargaDivision;
+    if (cid == null ||
+        chid == null ||
+        div == 'D1' ||
+        !_showTransitsOverlay ||
+        _biwheelOuterChartArgs != null ||
+        !ParabolaBridge.isAvailable) {
+      return;
+    }
+    final date =
+        _biwheelScrubMode ? (_timeline?.currentJd ?? w.currentJd) : w.currentJd;
+    final key = '$cid:$chid:$div:${date.toStringAsFixed(2)}';
+    if (_vargaTransitKey == key || _vargaTransitLoading) return;
+    _vargaTransitLoading = true;
+    try {
+      final report = ParabolaBridge().transitVargaOverlay(
+        caseId: cid,
+        chartId: chid,
+        varga: div,
+        date: date,
+        windowDays: 1.0,
+      );
+      if (!mounted) return;
+      _vargaTransitReport = report;
+      _vargaTransitKey = key;
+    } catch (_) {
+      if (!mounted) return;
+      _vargaTransitReport = null;
+      _vargaTransitKey = null;
+    } finally {
+      _vargaTransitLoading = false;
+    }
+    if (mounted) setState(() {});
   }
 
   void _onTimelineChanged() {
@@ -1385,6 +1430,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         _lastAppliedTimelineJd = tl.currentJd;
         w.applyTimelineFrame(frame);
       }
+    }
+    if (_showTransitsOverlay && w.vargaDivision != 'D1') {
+      _loadVargaTransits(w);
     }
     setState(() {});
   }
@@ -2353,6 +2401,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     });
     if (_showAsteroidsOnWheel || _activeTab == 7) {
       _refreshAsteroids(notify: true);
+    }
+    if (_vargaTransitKey != null || _vargaTransitReport != null) {
+      _vargaTransitKey = null;
+      _vargaTransitReport = null;
+      if (_showTransitsOverlay && norm != 'D1') _loadVargaTransits(w);
     }
   }
 
@@ -4392,8 +4445,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         tlFrame.planets.isNotEmpty;
 
     final List<ChartWheelRing> extraRings;
-    final List<Map<String, dynamic>> outerPlanets;
-    final List<Map<String, dynamic>> crossAspects;
+    List<Map<String, dynamic>> outerPlanets;
+    List<Map<String, dynamic>> crossAspects;
 
     if (hasStaticBiwheel) {
       extraRings = const [];
@@ -4434,6 +4487,34 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       extraRings = const [];
       outerPlanets = const [];
       crossAspects = const [];
+    }
+
+    // In a divisional chart the outer transit ring carries each body's varga
+    // longitude (and therefore its house from the varga lagna), not its D1
+    // position. Conjunctions to the varga lagna / its lord are flagged on the
+    // entries so the readout can highlight them.
+    if (w.vargaDivision != 'D1' &&
+        !hasStaticBiwheel &&
+        _showTransitsOverlay &&
+        _vargaTransitReport != null) {
+      final transits = (_vargaTransitReport!['bodies'] as List?)
+              ?.whereType<Map<String, dynamic>>() ??
+          const <Map<String, dynamic>>[];
+      if (transits.isNotEmpty) {
+        outerPlanets = [
+          for (final b in transits)
+            {
+              'name': b['bodyName'],
+              'glyph': bodyGlyph('${b['bodyName']}'),
+              'lon': (b['vargaLongitude'] as num).toDouble(),
+              'id': b['bodyId'],
+              'vargaHouse': b['vargaHouse'],
+              'conjunctVargaLagna': b['conjunctVargaLagna'] == true,
+              'conjunctVargaLagnaLord': b['conjunctVargaLagnaLord'] == true,
+            },
+        ];
+        crossAspects = const [];
+      }
     }
 
     final effectiveStyle = _effectiveChartStyle;
@@ -4956,7 +5037,62 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         const SizedBox(height: 6),
       ];
     }
-    return const [];
+    final vargaBanner = _buildVargaTransitBanner(w);
+    return [
+      if (vargaBanner != null) ...[vargaBanner, const SizedBox(height: 6)],
+    ];
+  }
+
+  /// One-line readout of the transits projected onto the displayed varga:
+  /// houses from the varga lagna, with conjunctions to the varga lagna or its
+  /// lord listed first.
+  Widget? _buildVargaTransitBanner(WindingController w) {
+    if (w.vargaDivision == 'D1' ||
+        !_showTransitsOverlay ||
+        _biwheelOuterChartArgs != null ||
+        _vargaTransitReport == null) {
+      return null;
+    }
+    final report = _vargaTransitReport!;
+    final bodies = (report['bodies'] as List?)
+            ?.whereType<Map<String, dynamic>>() ??
+        const <Map<String, dynamic>>[];
+    final lord = (report['vargaLagnaLord'] as String?) ?? '';
+    final conjunctions = <String>[];
+    final houses = <String>[];
+    for (final b in bodies) {
+      final name = '${b['bodyName']}';
+      final house = _l.alertHouse('${b['vargaHouse']}');
+      if (b['conjunctVargaLagna'] == true) {
+        conjunctions.add(_l.chartVargaTransitConjunctLagna(name, house));
+      } else if (b['conjunctVargaLagnaLord'] == true) {
+        conjunctions.add(_l.chartVargaTransitConjunctLord(name, lord, house));
+      } else {
+        houses.add(_l.chartVargaTransitBody(name, house));
+      }
+    }
+    final summary = [...conjunctions, ...houses].take(3).join(' · ');
+    if (summary.isEmpty) return null;
+    return Material(
+      color: AppTheme.gold.withValues(alpha: 0.08),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        child: Text(
+          _l.chartVargaTransitReadout(
+            w.vargaDivision,
+            localizeAstroName(_l, '${report['vargaAscSignName']}'),
+            summary,
+          ),
+          style: TextStyle(
+            fontSize: 11,
+            color: AppTheme.text,
+            fontWeight: FontWeight.w600,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
   }
 
   /// Progressions and the computation hub, as icons beside the wheel.
@@ -6114,7 +6250,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       builder: (context, constraints) {
         final chips = <Widget>[
           if (showSourceToggle) _buildSettingsSourceToggleChip(),
-          if (showTransits) _buildTransitsToggleChip(w),
+          if (showTransits)
+            w.vargaDivision == 'D1'
+                ? _buildTransitsToggleChip(w)
+                : _buildVargaTransitsToggleChip(w),
           _buildWheelTooltipsToggleChip(),
         ];
         if (constraints.maxWidth >= 460 || chips.length == 1) {
@@ -6241,6 +6380,69 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     height: 2,
                     decoration: BoxDecoration(
                       color: AppTheme.secondary,
+                      borderRadius: BorderRadius.circular(1),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Varga-view "show transits" toggle: gold to match the divisional theme,
+  /// and it projects transits into the divisional chart instead of D1.
+  Widget _buildVargaTransitsToggleChip(WindingController w) {
+    final active = _showTransitsOverlay;
+    final hint =
+        active ? _l.chartVargaHideTransitsTooltip : _l.chartVargaShowTransitsTooltip;
+    return Tooltip(
+      message: hint,
+      excludeFromSemantics: true,
+      child: Semantics(
+        button: true,
+        enabled: true,
+        toggled: active,
+        label: _l.chartVargaTransits,
+        hint: hint,
+        excludeSemantics: true,
+        child: Material(
+          color: active
+              ? AppTheme.gold.withValues(alpha: 0.18)
+              : AppTheme.surface.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(12),
+          child: ButtonInkWell(
+            key: const Key('chart_varga_transits_toggle_btn'),
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => _setShowTransitsOverlay(!active),
+            child: Container(
+              width: 44,
+              height: 44,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: active ? AppTheme.gold : AppTheme.border,
+                  width: active ? 1.6 : 1,
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    PIcons.track_changes_rounded,
+                    size: 22,
+                    color: active ? AppTheme.gold : AppTheme.textMuted,
+                  ),
+                  AnimatedContainer(
+                    duration: AppMotion.fast,
+                    margin: const EdgeInsets.only(top: 3),
+                    width: active ? 14 : 0,
+                    height: 2,
+                    decoration: BoxDecoration(
+                      color: AppTheme.gold,
                       borderRadius: BorderRadius.circular(1),
                     ),
                   ),

@@ -1881,6 +1881,61 @@
       "astronomy": "観測された空ではなく象徴的な図である。蟹座が上昇し、白羊座が天頂に達し、七つの可視惑星は蟹座から山羊座までの連続する七つの星座の15°に立つ。この順序は実際の運動に従う。水星は太陽から約28°以内、金星は約47°以内にとどまるため、太陽の後の第一と第二の星座を取り、続いて距離の順に火星、木星、土星が続く。正確な度数ではこの図は不可能である。水星は太陽から30°、金星は60°離れることになる。",
       "astrology": "すべての惑星が支配する星座にある。月は蟹座、太陽は獅子座、水星は乙女座、金星は天秤座、火星は蠍座、木星は射手座、土星は山羊座である。この順序を月の側に鏡映すると第二の住処が得られる。水星は双子座、金星は牡牛座、火星は白羊座、木星は魚座、土星は水瓶座である。太陽と月の星座から測ると、金星の星座は六分相、火星の星座は四分相、木星の星座は三分相、土星の星座は衝にあり、これがそれらのアスペクトが友好的または困難と読まれる理由の一つの説明である。",
       "preparationNotes": "図では、大きなグリフがこの図の七つの惑星であり、薄いグリフがその第二の住処である。線は太陽から金星、火星、木星へのアスペクトと、月から土星へのアスペクトを示す。太陽の隣の水星にはアスペクトがない。出生図と比較するには、七つの伝統的惑星のうちいくつが支配する星座にあるかを数える。"
+    },
+    "kb://traditions/medical-astrology": {
+      "title": "Medical Astrology and the Zodiac Man",
+      "subtitle": "Melothesia, the old map of the signs onto the body, read as history and for personal study only",
+      "astronomy": "The teaching that each sign governs a part of the body, called melothesia, appears in Manilius in the first century and in later astrologers such as Ptolemy and Vettius Valens. Medieval physicians learned it together with Galen's four humours, and almanacs and books of hours printed the Zodiac Man so that physicians and barber-surgeons would not bleed or cut a part of the body while the Moon was in its sign. Jyotisha has a parallel figure, the Kalapurusha, whose body runs from Aries at the head to Pisces at the feet. Nicholas Culpeper's herbal of the 1650s joined plants to planets, and modern medical astrologers such as Eileen Nauman and Judith Hill continue the practice.",
+      "astrology": "The usual order runs from head to foot: Aries the head and face; Taurus the neck and throat; Gemini the shoulders, arms, hands and lungs; Cancer the chest, breasts and stomach; Leo the heart and upper back; Virgo the intestines; Libra the kidneys and lower back; Scorpio the genitals and bladder; Sagittarius the hips and thighs; Capricorn the knees and bones; Aquarius the shins and ankles; Pisces the feet. The planets have their own correspondences, such as the Sun with the heart and vitality, the Moon with the body's fluids and Saturn with bones and teeth. In the plate, a late-medieval manuscript with Welsh text, each sign is drawn on the part it rules, from the ram on the head to the fishes under the feet.",
+      "preparationNotes": "Please read this first. This is history and symbolism, not medicine. Medical astrology is most ethically used only for your own learning and reflection. It cannot diagnose, treat or prevent anything, and it must never replace modern medicine or delay seeing a doctor. Don't use it to make health decisions for yourself or for anyone else. If you are unwell, see a qualified health professional."
+    },
+    "kb://mansions/14": {
+      "title": "Al-Simak",
+      "subtitle": "Lunar mansion 14: the unarmed one",
+      "astronomy": "Number 14 of the Moon's 28 mansions. Measured in equal parts from 0° Aries it runs from 17°08′ Virgo to 0°00′ Libra. Measured by the stars it begins at Spica (α Virginis) and ends where the next mansion's star begins, so it drifts through the zodiac by about one degree every 72 years.",
+      "astrology": "Used by Picatrix IV.9 for separation and, in Warnock's reading, associated with severance, breaking unsuitable bonds, and the closeness of love and aversion."
+    },
+    "kb://topics/family": {
+      "title": "Family & home",
+      "subtitle": "Reading household, roots and the people you come from",
+      "astronomy": "Family is read from the same chart as everything else, with emphasis on the angles and the houses that describe home and kin. No extra bodies are needed; the weight falls on the Moon, the fourth house and its ruler.",
+      "astrology": "Family is read from the fourth house for home and roots, the Moon for the mother and early nurture, and Saturn for the father and structure. The third house covers siblings and the immediate environment. The Lot of Fortune describes the circumstances a person is born into. Read the rulers of the fourth and tenth together to see how home and public life interact.",
+      "preparationNotes": "Open the chart view and check the fourth house; the timeline shows transits to it over the years."
+    },
+    "kb://topics/health": {
+      "title": "Health & the body",
+      "subtitle": "Vitality, constitution and the body's own chart",
+      "astronomy": "Health is read from the Ascendant and the Moon, which describe the body and its rhythms. The Lot of Fortune is the traditional lot of the body.",
+      "astrology": "Health is read from the Ascendant and its ruler for constitution, the Moon for the body's rhythms, and the sixth house for illness and daily regimen. The Lot of Fortune is the lot of the body and its circumstances. The Sun describes vitality, and Saturn describes chronic limits. Astrology here is a traditional language of temperament, not a substitute for medical advice.",
+      "preparationNotes": "Open the chart view to see the Ascendant and sixth house, then Chart View -> Techniques for Fortune."
+    },
+    "kb://topics/self": {
+      "title": "Self & identity",
+      "subtitle": "The Ascendant, the Sun and the making of a person",
+      "astronomy": "Identity is read from the Ascendant, the Sun and the Moon. The Ascendant is the degree of the ecliptic rising at birth and depends on exact time and place.",
+      "astrology": "Identity is read from the Ascendant and its ruler for the body and persona, the Sun for will and purpose, and the Moon for emotional life. The first house covers appearance and manner. The Lot of Spirit marks purposeful action, and the Lot of Fortune circumstance. Read the Ascendant ruler's condition before judging the chart as a whole.",
+      "preparationNotes": "Open the chart view to see the Ascendant and first house, then Chart View -> Techniques for Spirit and Fortune."
+    },
+    "kb://topics/children": {
+      "title": "Children & creativity",
+      "subtitle": "The fifth house, fertility, and what you make and raise",
+      "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+      "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+      "preparationNotes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots."
+    },
+    "kb://topics/courage": {
+      "title": "Conflict & courage",
+      "subtitle": "Mars, the sixth house, and the will to act under pressure",
+      "astronomy": "Conflict and courage are read from Mars and the sixth house, with the Lot of Courage as the traditional marker of boldness. Mars's retrograde cycles shape how its themes unfold.",
+      "astrology": "Conflict is read from Mars for action and aggression, the sixth house for struggle and adversaries, and the twelfth for hidden opposition. The Lot of Courage marks where a person is willing to fight. The Sun describes will, and Saturn describes endurance. Read Mars by sign, aspect and retrograde state before judging its strength.",
+      "preparationNotes": "Find Mars in the chart view and the planetarium, then Chart View -> Techniques for Courage."
+    },
+    "kb://topics/timing": {
+      "title": "Timing & life chapters",
+      "subtitle": "Transits, returns, releasing and the shape of a life over time",
+      "astronomy": "Timing techniques compare a moving sky to a fixed natal chart. Transits track planets' current positions, returns mark a planet's cycle back to its natal degree, and releasing systems divide a life into periods.",
+      "astrology": "Timing is read from transits for current conditions, returns for cycles such as the Saturn return, and Zodiacal Releasing for chapters of a life. Annual profections and firdaria are traditional time-lord methods. The timeline shows these periods alongside the natal chart. Read timing as a description of themes and pressure, not a schedule of certain events.",
+      "preparationNotes": "Use the timeline to see transits and releasing periods, and Chart View -> Techniques for the lots that anchor them."
     }
   },
   "zodiac": {

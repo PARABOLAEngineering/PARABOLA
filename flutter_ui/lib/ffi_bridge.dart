@@ -339,6 +339,8 @@ class NotificationCategorySettings {
   final bool milkyWay;
   final bool darkWeekends;
   final bool localEclipses;
+  /// Divisional transit ingresses (D9 / D10); modern practice, off by default.
+  final bool vargaIngresses;
 
   /// Planting-by-the-signs reminders; off until the user asks for one.
   final bool almanac;
@@ -359,6 +361,7 @@ class NotificationCategorySettings {
     this.milkyWay = false,
     this.darkWeekends = false,
     this.localEclipses = false,
+    this.vargaIngresses = false,
   });
 
   NotificationCategorySettings copyWith({
@@ -377,6 +380,7 @@ class NotificationCategorySettings {
     bool? milkyWay,
     bool? darkWeekends,
     bool? localEclipses,
+    bool? vargaIngresses,
   }) {
     return NotificationCategorySettings(
       lunations: lunations ?? this.lunations,
@@ -394,6 +398,7 @@ class NotificationCategorySettings {
       milkyWay: milkyWay ?? this.milkyWay,
       darkWeekends: darkWeekends ?? this.darkWeekends,
       localEclipses: localEclipses ?? this.localEclipses,
+      vargaIngresses: vargaIngresses ?? this.vargaIngresses,
     );
   }
 
@@ -414,6 +419,7 @@ class NotificationCategorySettings {
       milkyWay: raw['milkyWay'] == true,
       darkWeekends: raw['darkWeekends'] == true,
       localEclipses: raw['localEclipses'] == true,
+      vargaIngresses: raw['vargaIngresses'] == true,
     );
   }
 
@@ -433,6 +439,7 @@ class NotificationCategorySettings {
         'milkyWay': milkyWay,
         'darkWeekends': darkWeekends,
         'localEclipses': localEclipses,
+        'vargaIngresses': vargaIngresses,
       };
 }
 
@@ -1203,6 +1210,29 @@ class ParabolaBridge {
         'ChartAnalysis',
         'analysis',
         siderealConfig != null,
+      );
+
+  /// Transits projected onto a saved chart's divisional (varga) chart:
+  /// houses from the varga lagna, conjunctions, and ingress times.
+  Map<String, dynamic>? transitVargaOverlay({
+    required String caseId,
+    required String chartId,
+    required String varga,
+    required double date,
+    double windowDays = 365.0,
+  }) =>
+      _dispatchMap(
+        {
+          'TransitVargaOverlay': {
+            'case_id': caseId,
+            'chart_id': chartId,
+            'varga': varga.toUpperCase(),
+            'date': date,
+            'window_days': windowDays,
+          },
+        },
+        'VargaTransitOverlay',
+        'report',
       );
 
   /// The optional full MPCORB asteroid catalogue: installed?, size, where to download it.
@@ -2091,6 +2121,33 @@ class ParabolaBridge {
         'comparison',
         false,
       );
+
+  /// The full Synastry suite for a pair: overlay synastry, the scored verdict,
+  /// sign bonds, the classic checks, and optionally the composite and Davison
+  /// charts. Each chart ref is either `{'case_id', 'chart_id'}` for a saved
+  /// chart or raw birth data `{'label', 'jd_ut', 'lat', 'lon', 'hsys'}`.
+  Future<Map<String, dynamic>?> getSynastrySuite({
+    required Map<String, dynamic> chartA,
+    required Map<String, dynamic> chartB,
+    bool composite = true,
+    bool davison = false,
+  }) async {
+    final res = await dispatchIntentAsync({
+      'GetSynastrySuite': {
+        'chart_a': chartA,
+        'chart_b': chartB,
+        'composite': composite,
+        'davison': davison,
+      },
+    });
+    if (res is Map && res['Error'] is Map) {
+      throw StateError('${(res['Error'] as Map)['reason']}');
+    }
+    if (res is Map && res['SynastrySuite'] is Map) {
+      return ((res['SynastrySuite'] as Map)['suite'] as Map).cast<String, dynamic>();
+    }
+    return null;
+  }
 
   // ── Sparse-Data Charts & Year Ephemeris ────────────────────────────────────
 

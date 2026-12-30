@@ -5,6 +5,7 @@ import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/ios_chrome.dart';
 import '../widgets/knowledgebase_sheet.dart';
+import '../widgets/kb/reading_list_view.dart';
 import '../icons/parabola_icons.dart';
 
 /// Dedicated full-screen Knowledgebase destination (`/knowledgebase`),
@@ -47,19 +48,14 @@ class KnowledgebaseScreen extends StatelessWidget {
       return Scaffold(
         key: const Key('knowledgebase_screen'),
         backgroundColor: AppTheme.background,
-        appBar: AppBar(
-          title: Text(l10n.kbScreenTitle),
-          actions: appBarActions,
-        ),
-        body: KnowledgebaseBrowserView(
-          onLoadPreset: handleLoadPreset,
-        ),
+        appBar: AppBar(title: Text(l10n.kbScreenTitle), actions: appBarActions),
+        body: KnowledgebaseBrowserView(onLoadPreset: handleLoadPreset),
       );
     }
 
     return DefaultTabController(
-      length: 2,
-      initialIndex: initialTab.clamp(0, 1),
+      length: 3,
+      initialIndex: initialTab.clamp(0, 2),
       child: Scaffold(
         key: const Key('knowledgebase_screen'),
         backgroundColor: AppTheme.background,
@@ -81,15 +77,19 @@ class KnowledgebaseScreen extends StatelessWidget {
                 icon: const Icon(PIcons.menu_book_rounded, size: 18),
                 text: l10n.kbTabClassicalLibrary,
               ),
+              Tab(
+                key: const Key('kb_tab_reading_list'),
+                icon: const Icon(PIcons.auto_stories_rounded, size: 18),
+                text: l10n.kbReadingTab,
+              ),
             ],
           ),
         ),
         body: TabBarView(
           children: [
-            KnowledgebaseBrowserView(
-              onLoadPreset: handleLoadPreset,
-            ),
+            KnowledgebaseBrowserView(onLoadPreset: handleLoadPreset),
             const PublicDomainLibraryView(),
+            const ReadingListView(),
           ],
         ),
       ),

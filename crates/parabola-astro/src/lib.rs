@@ -18,6 +18,7 @@ pub mod dasha;
 pub mod jaimini;
 pub mod panchanga;
 pub mod sparse;
+pub mod synastry;
 pub mod asteroids;
 pub mod zr;
 pub mod lunations;

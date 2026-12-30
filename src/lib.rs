@@ -42,6 +42,8 @@ pub mod notify_cli;
 #[cfg(feature = "cli")]
 pub mod sidereal_cli;
 pub mod connections;
+pub mod synastry_cli;
+pub mod synastry_suite;
 pub mod link_api;
 pub mod collab;
 #[cfg(feature = "cli")]

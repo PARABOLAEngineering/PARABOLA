@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-12-28",
+  "countBasis": "Distinct knowledgebase articles citing the source in kb_expansions.json (mansions for Renaissance Astrology).",
+  "groups": [
+    {
+      "id": "channels",
+      "title": "Podcasts & YouTube channels",
+      "lede": "The shows and channels whose episodes the knowledgebase cites most. Links go to the creators' own sites and channels."
+    },
+    {
+      "id": "books",
+      "title": "Modern books & authors",
+      "lede": "The contemporary authors PARABOLA's editors leaned on hardest. Representative works are the ones those citations name."
+    },
+    {
+      "id": "classical",
+      "title": "Classical texts & translations",
+      "lede": "Ancient and early-modern works in the translations the knowledgebase cites."
+    },
+    {
+      "id": "web",
+      "title": "Websites & research notes",
+      "lede": "Long-running astrology websites the research notes draw on."
+    },
+    {
+      "id": "academic",
+      "title": "Astronomy references",
+      "lede": "Institutional astronomy references linked from individual knowledgebase articles."
+    }
+  ],
+  "entries": [
+    {
+      "id": "chris-brennan",
+      "group": "channels",
+      "name": "Chris Brennan — The Astrology Podcast",
+      "detail": "Weekly podcast and video show on the history, philosophy and techniques of astrology.",
+      "prefixes": [
+        "Chris Brennan and guests"
+      ],
+      "examples": [
+        "Ep. 196: Talking with Vedic Astrologer James Braha (2023)",
+        "Hellenistic Astrology: The Study of Fate and Fortune (2017) — book, cited separately"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://theastrologypodcast.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@theastrologypodcast"
+        }
+      ],
+      "articles": 115,
+      "citations": 456
+    },
+    {
+      "id": "astrology-hub",
+      "group": "channels",
+      "name": "Astrology Hub — Amanda Walsh",
+      "detail": "Interviews and teaching episodes with practising astrologers (cited as Amanda Pool Walsh).",
+      "prefixes": [
+        "Astrology Hub (Amanda Pool Walsh) and guests"
+      ],
+      "examples": [
+        "Episode 0667: Vedic vs Western Astrology — What's the Difference?",
+        "Weekly astrological weather episodes with guest astrologers"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://astrologyhub.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@AstrologyHubPod"
+        }
+      ],
+      "articles": 71,
+      "citations": 496
+    },
+    {
+      "id": "big-sky-astrology",
+      "group": "channels",
+      "name": "April Elliott Kent — Big Sky Astrology",
+      "detail": "Podcast, essays and books, including Astrological Transits.",
+      "prefixes": [
+        "April Elliott Kent"
+      ],
+      "examples": [
+        "Big Sky Astrology Podcast episodes",
+        "Astrological Transits: The Beginner's Guide to Using Planetary Cycles to Plan and Predict Your Life"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://bigskyastrology.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@BigSkyAstrology"
+        }
+      ],
+      "articles": 52,
+      "citations": 156
+    },
+    {
+      "id": "adam-elenbaas",
+      "group": "channels",
+      "name": "Adam Elenbaas — Nightlight Astrology",
+      "detail": "Daily and weekly horoscopes, livestreams and lectures. Citations also appear under two misspelt surnames (Elenbass, Ellenbas); normalised here.",
+      "prefixes": [
+        "Adam Elenbaas",
+        "Adam Elenbass",
+        "Adam Ellenbas",
+        "Adam Elenbaas and Ari Moshe Wolfe"
+      ],
+      "examples": [
+        "Venus Conjunct Saturn in Pisces: Horoscopes for all 12 Signs (2025)",
+        "A Uranian Week Ahead (2024)"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://nightlightastrology.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@Adam-Elenbaas"
+        }
+      ],
+      "articles": 58,
+      "citations": 387
+    },
+    {
+      "id": "vic-dicara",
+      "group": "channels",
+      "name": "Vic DiCara — Vic DiCara's Astrology",
+      "detail": "Video teaching on Vedic astrology and the nakshatras, built around his book 27 Stars, 27 Gods.",
+      "contains": [
+        "Vic DiCara"
+      ],
+      "examples": [
+        "27 Stars, 27 Gods: The Astrological Mythology of Ancient India"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.vicdicara.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@VicDiCaraAstrology"
+        }
+      ],
+      "articles": 36,
+      "citations": 2
+    },
+    {
+      "id": "sam-geppi",
+      "group": "channels",
+      "name": "Sam Geppi — Vedic Astrology Teacher",
+      "detail": "Vedic astrology teaching channel, mentioned in the research notes behind the Vedic-sign guide.",
+      "prefixes": [
+        "Sam Geppi"
+      ],
+      "examples": [
+        "YouTube teaching on the tropical/sidereal zodiac debate"
+      ],
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@vedicastrologyteacher"
+        }
+      ],
+      "note": "Mentioned in guide research notes; no knowledgebase expansion citation yet.",
+      "articles": 0,
+      "citations": 0
+    },
+    {
+      "id": "bv-raman",
+      "group": "books",
+      "name": "B. V. Raman (Bangalore Venkata Raman)",
+      "detail": "Modern Jyotish teacher and prolific translator/editor; cited under both name forms.",
+      "prefixes": [
+        "B. V. Raman",
+        "Bangalore Venkata Raman",
+        "Bangalore Venkata Raman (editor), with Gayatri Devi Vasudev"
+      ],
+      "examples": [
+        "Muhurtha (Electional Astrology)",
+        "How to Judge a Horoscope, Volume Two (1992)"
+      ],
+      "links": [],
+      "articles": 118,
+      "citations": 7
+    },
+    {
+      "id": "david-frawley",
+      "group": "books",
+      "name": "David Frawley",
+      "detail": "Vedic astrology and Ayurveda.",
+      "prefixes": [
+        "David Frawley"
+      ],
+      "examples": [
+        "Astrology of the Seers",
+        "Ayurvedic Astrology: Self-Healing through the Stars (2007)"
+      ],
+      "links": [],
+      "articles": 96,
+      "citations": 2
+    },
+    {
+      "id": "joanna-woolfolk",
+      "group": "books",
+      "name": "Joanna Martine Woolfolk",
+      "detail": "Popular reference astrology.",
+      "prefixes": [
+        "Joanna Martine Woolfolk"
+      ],
+      "examples": [
+        "The Only Astrology Book You'll Ever Need (2008)"
+      ],
+      "links": [],
+      "articles": 88,
+      "citations": 1
+    },
+    {
+      "id": "james-lewis",
+      "group": "books",
+      "name": "James R. Lewis",
+      "detail": "Reference and survey writing on astrology.",
+      "prefixes": [
+        "James R. Lewis"
+      ],
+      "examples": [
+        "The Astrology Book: The Encyclopedia of Heavenly Influences (2003)"
+      ],
+      "links": [],
+      "articles": 82,
+      "citations": 1
+    },
+    {
+      "id": "demetra-george",
+      "group": "books",
+      "name": "Demetra George",
+      "detail": "Hellenistic technique, asteroids and the goddess traditions.",
+      "prefixes": [
+        "Demetra George"
+      ],
+      "examples": [
+        "Ancient Astrology in Theory and Practice, Vol. I (2019) and Vol. II (2022)",
+        "Asteroid Goddesses"
+      ],
+      "links": [],
+      "articles": 73,
+      "citations": 3
+    },
+    {
+      "id": "michael-erlewine",
+      "group": "books",
+      "name": "Michael Erlewine",
+      "detail": "Popular and cross-cultural astrology (including Tibetan astrology).",
+      "prefixes": [
+        "Michael Erlewine"
+      ],
+      "examples": [
+        "Tibetan Astrology (2007)",
+        "Astrology's Mirror: Full-Phase Aspects (2007)"
+      ],
+      "links": [],
+      "articles": 71,
+      "citations": 15
+    },
+    {
+      "id": "joni-patry",
+      "group": "books",
+      "name": "Joni Patry",
+      "detail": "Vedic astrology for Western readers.",
+      "prefixes": [
+        "Joni Patry"
+      ],
+      "examples": [
+        "Eastern Astrology for Western Minds"
+      ],
+      "links": [],
+      "articles": 71,
+      "citations": 1
+    },
+    {
+      "id": "nicholas-devore",
+      "group": "books",
+      "name": "Nicholas deVore",
+      "detail": "Mid-century encyclopaedic astrology.",
+      "prefixes": [
+        "Nicholas deVore"
+      ],
+      "examples": [
+        "Encyclopedia of Astrology (1947)"
+      ],
+      "links": [],
+      "articles": 64,
+      "citations": 1
+    },
+    {
+      "id": "robert-hand",
+      "group": "books",
+      "name": "Robert Hand",
+      "detail": "Chart interpretation and predictive techniques.",
+      "prefixes": [
+        "Robert Hand"
+      ],
+      "examples": [
+        "Horoscope Symbols (1997)",
+        "Planets in Transit: Life Cycles for Living (1983)"
+      ],
+      "links": [],
+      "articles": 64,
+      "citations": 2
+    },
+    {
+      "id": "austin-coppock",
+      "group": "books",
+      "name": "Austin Coppock",
+      "detail": "Decans, images and traditional techniques.",
+      "prefixes": [
+        "Austin Coppock"
+      ],
+      "examples": [
+        "36 Faces (2014)"
+      ],
+      "links": [],
+      "articles": 56,
+      "citations": 1
+    },
+    {
+      "id": "bernadette-brady",
+      "group": "books",
+      "name": "Bernadette Brady",
+      "detail": "Predictive astrology and fixed stars.",
+      "prefixes": [
+        "Bernadette Brady"
+      ],
+      "examples": [
+        "Predictive Astrology (2022)",
+        "Brady's Book of Fixed Stars (1998)"
+      ],
+      "links": [],
+      "articles": 51,
+      "citations": 3
+    },
+    {
+      "id": "donna-cunningham",
+      "group": "books",
+      "name": "Donna Cunningham",
+      "detail": "Chart interpretation and the outer planets.",
+      "prefixes": [
+        "Donna Cunningham"
+      ],
+      "examples": [
+        "An Astrological Guide to Self-Awareness (2005)",
+        "The Outer Planets and Inner Life (2004)"
+      ],
+      "links": [],
+      "articles": 50,
+      "citations": 4
+    },
+    {
+      "id": "chang-meleen",
+      "group": "books",
+      "name": "T. Susan Chang & M. M. Meleen",
+      "detail": "Tarot symbolism and Golden Dawn correspondences.",
+      "prefixes": [
+        "T. Susan Chang & M. M. Meleen"
+      ],
+      "examples": [
+        "Tarot Deciphered: Decoding Esoteric Symbolism in Modern Tarot (2021)"
+      ],
+      "links": [],
+      "articles": 48,
+      "citations": 1
+    },
+    {
+      "id": "isabel-hickey",
+      "group": "books",
+      "name": "Isabel M. Hickey",
+      "detail": "Vocational and life-work astrology.",
+      "prefixes": [
+        "Isabel M. Hickey"
+      ],
+      "examples": [
+        "Astrology: A Cosmic Science (1992)"
+      ],
+      "links": [],
+      "articles": 44,
+      "citations": 1
+    },
+    {
+      "id": "dane-rudhyar",
+      "group": "books",
+      "name": "Dane Rudhyar",
+      "detail": "Humanistic astrology.",
+      "prefixes": [
+        "Dane Rudhyar"
+      ],
+      "examples": [
+        "Person-Centered Astrology (1985)",
+        "The Astrology of Transformation (1980)"
+      ],
+      "links": [],
+      "articles": 42,
+      "citations": 4
+    },
+    {
+      "id": "stephen-arroyo",
+      "group": "books",
+      "name": "Stephen Arroyo",
+      "detail": "Psychological astrology and the elements.",
+      "prefixes": [
+        "Stephen Arroyo"
+      ],
+      "examples": [
+        "Astrology, Psychology, and the Four Elements (1975)"
+      ],
+      "links": [],
+      "articles": 37,
+      "citations": 1
+    },
+    {
+      "id": "march-mcevers",
+      "group": "books",
+      "name": "Marion D. March & Joan McEvers",
+      "detail": "The long-running teaching series The Only Way to Learn Astrology.",
+      "prefixes": [
+        "Marion D. March & Joan McEvers"
+      ],
+      "examples": [
+        "The Only Way to Learn Astrology, Volume I: Basic Principles (1981)"
+      ],
+      "links": [],
+      "articles": 36,
+      "citations": 1
+    },
+    {
+      "id": "picatrix",
+      "group": "classical",
+      "name": "Picatrix — translated by John Michael Greer & Christopher Warnock",
+      "detail": "The medieval Arabic grimoire of astral magic in English translation.",
+      "prefixes": [
+        "John Michael Greer and Christopher Warnock (translators)"
+      ],
+      "examples": [
+        "Picatrix: Liber Atratus, Books I & II (2012)"
+      ],
+      "links": [],
+      "articles": 88,
+      "citations": 2
+    },
+    {
+      "id": "abu-mashar",
+      "group": "classical",
+      "name": "Abū Maʿšar — translated by Keiji Yamamoto & Charles Burnett",
+      "detail": "The Great Introduction, the founding text of Arabic astrology.",
+      "prefixes": [
+        "Abū Maʿšar, edited and translated by Keiji Yamamoto and Charles Burnett"
+      ],
+      "examples": [
+        "The Great Introduction to Astrology (2019)"
+      ],
+      "links": [],
+      "articles": 87,
+      "citations": 1
+    },
+    {
+      "id": "william-ramesey",
+      "group": "classical",
+      "name": "William Ramesey",
+      "detail": "Restoration astrology in England.",
+      "prefixes": [
+        "William Ramesey (Ramsey)",
+        "William Ramesey, edited and annotated by Kim Farnell"
+      ],
+      "examples": [
+        "Astrologia Restaurata; or, Astrologie Restored (1653)"
+      ],
+      "links": [],
+      "articles": 84,
+      "citations": 2
+    },
+    {
+      "id": "varahamihira",
+      "group": "classical",
+      "name": "Varāhamihira",
+      "detail": "The classical Indian synthesis: natal astrology and the greater omens.",
+      "prefixes": [
+        "Varahamihira",
+        "Varahamihira; translated by N. Chandambarai Iyer, B.A., F.T.S."
+      ],
+      "examples": [
+        "Brihat Jataka (1885)",
+        "Brihat Samhita (1884)"
+      ],
+      "links": [],
+      "articles": 82,
+      "citations": 3
+    },
+    {
+      "id": "agrippa",
+      "group": "classical",
+      "name": "Heinrich Cornelius Agrippa — translated by Eric Purdue",
+      "detail": "The Renaissance occult philosophy, in modern translation.",
+      "prefixes": [
+        "Heinrich Cornelius Agrippa, translated by Eric Purdue"
+      ],
+      "examples": [
+        "Three Books of Occult Philosophy (2021)"
+      ],
+      "links": [],
+      "articles": 81,
+      "citations": 1
+    },
+    {
+      "id": "parashara",
+      "group": "classical",
+      "name": "Parāśara — translated by R. Santhanam",
+      "detail": "The foundational Jyotish text on the Lagna, planets and dashas.",
+      "prefixes": [
+        "Maharishi Parashara, translated by R. Santhanam",
+        "Parashara (translated by R. Santhanam)"
+      ],
+      "examples": [
+        "Brihat Parashara Hora Shastra (1984)"
+      ],
+      "links": [],
+      "articles": 77,
+      "citations": 3
+    },
+    {
+      "id": "william-lilly",
+      "group": "classical",
+      "name": "William Lilly",
+      "detail": "The English horary and natal tradition at its most influential.",
+      "prefixes": [
+        "William Lilly"
+      ],
+      "examples": [
+        "Christian Astrology (1659)"
+      ],
+      "links": [],
+      "articles": 67,
+      "citations": 4
+    },
+    {
+      "id": "sphujidhvaja",
+      "group": "classical",
+      "name": "Sphujidhvaja — translated by David Pingree",
+      "detail": "The Yavanajataka, where Greek astrology first meets India.",
+      "prefixes": [
+        "Sphujidhvaja; translated by David Pingree"
+      ],
+      "examples": [
+        "The Yavanajataka of Sphujidhvaja (1978)"
+      ],
+      "links": [],
+      "articles": 67,
+      "citations": 1
+    },
+    {
+      "id": "guido-bonatti",
+      "group": "classical",
+      "name": "Guido Bonatti — translated by Benjamin N. Dykes",
+      "detail": "The medieval Latin synthesis of astrology.",
+      "prefixes": [
+        "Guido Bonatti, translated by Benjamin N. Dykes"
+      ],
+      "examples": [
+        "Bonatti on Mundane Astrology (2010)"
+      ],
+      "links": [],
+      "articles": 49,
+      "citations": 1
+    },
+    {
+      "id": "skyscript",
+      "group": "web",
+      "name": "Skyscript — Deborah Houlding",
+      "detail": "Traditional astrology articles, texts and glossary, hosted and edited by Deborah Houlding.",
+      "contains": [
+        "Skyscript"
+      ],
+      "examples": [
+        "Skyscript articles and glossary (research notes)"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.skyscript.co.uk/"
+        }
+      ],
+      "articles": 21,
+      "citations": 27
+    },
+    {
+      "id": "renaissance-astrology",
+      "group": "web",
+      "name": "Renaissance Astrology — Christopher Warnock",
+      "detail": "Translations and studies of Picatrix and the Arabic lunar mansions.",
+      "contains": [
+        "renaissanceastrology.com"
+      ],
+      "examples": [
+        "Lunar mansion texts and translations"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://renaissanceastrology.com/"
+        }
+      ],
+      "articles": 31,
+      "citations": 5
+    },
+    {
+      "id": "nasa",
+      "group": "academic",
+      "name": "NASA Science",
+      "detail": "Astronomy fact sheets linked from the body and sign articles.",
+      "examples": [
+        "Solar System exploration fact sheets"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://science.nasa.gov/"
+        }
+      ],
+      "note": "Linked per-article rather than counted in the expansions.",
+      "articles": null,
+      "citations": null
+    }
+  ]
+}

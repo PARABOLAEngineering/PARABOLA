@@ -10531,5 +10531,197 @@
   "palWater": "Water",
   "palLineWeight": "Aspect line weight: ×{scale}",
   "palReset": "Use the theme's colours",
-  "palResetDone": "Wheel colours are the theme's again"
+  "palResetDone": "Wheel colours are the theme's again",
+  "alertVargaIngressTitle": "{body} enters {varga} {houseName}",
+  "@alertVargaIngressTitle": {
+    "description": "Alert title when a transit enters the varga lagna, 7th (D9) or 10th (D10) sign.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "varga": {
+        "type": "String"
+      },
+      "houseName": {
+        "type": "String"
+      }
+    }
+  },
+  "alertVargaIngressBody": "{body} enters the {houseName} from the {varga} lagna in {sign} {timing} — divisional transit, modern practice.",
+  "@alertVargaIngressBody": {
+    "description": "Alert body for a divisional transit ingress; {timing} is a localized phrase like 'today' or 'in 5 days'.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "houseName": {
+        "type": "String"
+      },
+      "varga": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "chartVargaTransits": "Varga transits",
+  "chartVargaShowTransitsTooltip": "Show transits on this varga chart",
+  "chartVargaHideTransitsTooltip": "Hide varga transits",
+  "chartVargaTransitReadout": "{varga} lagna {sign} · {summary}",
+  "@chartVargaTransitReadout": {
+    "description": "Compact readout above a divisional chart when varga transits are shown.",
+    "placeholders": {
+      "varga": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "chartVargaTransitBody": "{body} in {house}",
+  "@chartVargaTransitBody": {
+    "description": "One transit body's whole-sign house from the varga lagna.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "chartVargaTransitConjunctLagna": "{body} conjunct varga lagna ({house})",
+  "@chartVargaTransitConjunctLagna": {
+    "description": "A transit sharing the varga lagna's divisional sign.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "chartVargaTransitConjunctLord": "{body} conjunct {lord} varga sign ({house})",
+  "@chartVargaTransitConjunctLord": {
+    "description": "A transit sharing the divisional sign held by the varga lagna's lord.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifCatVarga": "Varga Chart Transit Ingresses (D9 / D10, modern practice)",
+  "synTitle": "Synastry suite",
+  "synChartA": "First chart",
+  "synChartB": "Second chart",
+  "synPickChart": "Choose a chart",
+  "synNeedBoth": "Pick both charts to read the pair.",
+  "synTabSummary": "Summary",
+  "synTabOverlay": "Overlay",
+  "synTabComposite": "Composite",
+  "synTabDavison": "Davison",
+  "synTabLearn": "Learn",
+  "synScore": "{score}/100",
+  "@synScore": {
+    "placeholders": {
+      "score": {}
+    }
+  },
+  "synStrengths": "Strengths",
+  "synChallenges": "Challenges",
+  "synNotes": "Notes",
+  "synAshtakoota": "Vedic guna milan",
+  "synAshtakootaPoints": "{points} of {max} points",
+  "@synAshtakootaPoints": {
+    "placeholders": {
+      "points": {},
+      "max": {}
+    }
+  },
+  "synNadiDosha": "Nadi dosha present",
+  "synBhakootDosha": "Bhakoot dosha present",
+  "synOverlayContacts": "Overlay contacts",
+  "synSignBonds": "Sign bonds (counting signs apart)",
+  "synLuminaryChecks": "Classic checks",
+  "synHouseOverlays": "House overlays",
+  "synNoContacts": "No contacts within orb yet. Birth times unlock house overlays and the angle checks.",
+  "synTimeDependent": "time-dependent",
+  "synCompositeIntro": "The relationship as a third entity: every body sits at the midpoint of the pair.",
+  "synCompositeAspects": "Composite aspects",
+  "synElementBalance": "Element balance",
+  "synDavisonIntro": "A real chart cast for the moment and place exactly midway between the two births.",
+  "synDavisonToggle": "Davison chart",
+  "synRefresh": "Refresh",
+  "synBusy": "Reading the pair…",
+  "synFailed": "PARABOLA could not read that pair: {error}",
+  "@synFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "synWheelLabel": "Synastry wheel",
+  "synArticleOverview": "Synastry: reading two charts as one relationship",
+  "synArticleOverlay": "The overlay method: aspects, houses and signs",
+  "synArticleKeyContacts": "The classic cross-checks",
+  "synArticleComposite": "The composite chart",
+  "synArticleDavison": "The Davison chart",
+  "synArticleTiming": "Timing the relationship",
+  "synArticleVedic": "Vedic matching: guna milan",
+  "synArticleAncient": "Comparing nativities in the ancient tradition",
+  "synArticleBeyondRomance": "Synastry beyond romance",
+  "synArticleCautions": "How not to read synastry",
+  "synHouseIn": "{body} in {name}'s house {house}",
+  "@synHouseIn": {
+    "placeholders": {
+      "body": {},
+      "name": {},
+      "house": {}
+    }
+  },
+  "synOverlayIntro": "Two charts overlaid: the contacts say how they meet.",
+  "synUnavailable": "This technique needs both birth places.",
+  "synDavisonEnable": "Enable the Davison chart with the sparkle button above.",
+  "synElementFire": "Fire",
+  "synElementEarth": "Earth",
+  "synElementAir": "Air",
+  "synElementWater": "Water",
+  "featCirclesOpenSynastrySuite": "Open Synastry suite",
+  "shellToolSynastry": "Synastry suite",
+  "shellToolSynastrySub": "Read any pair: overlay, verdict, composite and Davison charts",
+  "kbReadingTab": "Reading list",
+  "kbReadingTitle": "Reading list & channels",
+  "kbReadingIntro": "The modern books, podcasts and channels the knowledgebase cites most, grouped and linked to the creators' own sites.",
+  "kbReadingOpen": "Open",
+  "kbReadingCopyLink": "Copy link",
+  "kbReadingCopied": "Link copied",
+  "kbReadingCitedIn": "Cited in {count, plural, one{1 article} other{{count} articles}}",
+  "@kbReadingCitedIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kbReadingNotCounted": "Linked from individual articles",
+  "kbReadingLoadFailed": "The reading list could not be loaded.",
+  "kbReadingGroupChannels": "Podcasts & channels",
+  "kbReadingGroupBooks": "Modern books & authors",
+  "kbReadingGroupClassical": "Classical texts & translations",
+  "kbReadingGroupWeb": "Websites & research notes",
+  "kbReadingGroupAcademic": "Astronomy references"
 }

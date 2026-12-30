@@ -16787,4 +16787,285 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get palResetDone => 'La rueda vuelve a tener los colores del tema';
+
+  @override
+  String alertVargaIngressTitle(String body, String varga, String houseName) {
+    return '$body entra en $varga $houseName';
+  }
+
+  @override
+  String alertVargaIngressBody(
+    String body,
+    String houseName,
+    String varga,
+    String sign,
+    String timing,
+  ) {
+    return '$body entra en la $houseName desde el ascendente $varga en $sign $timing: tránsito divisional, práctica moderna.';
+  }
+
+  @override
+  String get chartVargaTransits => 'Tránsitos varga';
+
+  @override
+  String get chartVargaShowTransitsTooltip =>
+      'Mostrar tránsitos en esta carta varga';
+
+  @override
+  String get chartVargaHideTransitsTooltip => 'Ocultar tránsitos varga';
+
+  @override
+  String chartVargaTransitReadout(String varga, String sign, String summary) {
+    return 'Ascendente $varga en $sign · $summary';
+  }
+
+  @override
+  String chartVargaTransitBody(String body, String house) {
+    return '$body en $house';
+  }
+
+  @override
+  String chartVargaTransitConjunctLagna(String body, String house) {
+    return '$body en conjunción con el ascendente varga ($house)';
+  }
+
+  @override
+  String chartVargaTransitConjunctLord(String body, String lord, String house) {
+    return '$body en conjunción con el signo varga de $lord ($house)';
+  }
+
+  @override
+  String get setNotifCatVarga =>
+      'Ingresos de tránsitos a cartas varga (D9 / D10, práctica moderna)';
+
+  @override
+  String get synTitle => 'Suite de sinastría';
+
+  @override
+  String get synChartA => 'Primer carta';
+
+  @override
+  String get synChartB => 'Segunda carta';
+
+  @override
+  String get synPickChart => 'Elige una carta';
+
+  @override
+  String get synNeedBoth => 'Elige las dos cartas para leer el par.';
+
+  @override
+  String get synTabSummary => 'Resumen';
+
+  @override
+  String get synTabOverlay => 'Superposición';
+
+  @override
+  String get synTabComposite => 'Compuesta';
+
+  @override
+  String get synTabDavison => 'Davison';
+
+  @override
+  String get synTabLearn => 'Aprender';
+
+  @override
+  String synScore(Object score) {
+    return '$score/100';
+  }
+
+  @override
+  String get synStrengths => 'Fortalezas';
+
+  @override
+  String get synChallenges => 'Desafíos';
+
+  @override
+  String get synNotes => 'Notas';
+
+  @override
+  String get synAshtakoota => 'Guna milan vedica';
+
+  @override
+  String synAshtakootaPoints(Object points, Object max) {
+    return '$points de $max puntos';
+  }
+
+  @override
+  String get synNadiDosha => 'Dosha Nadi presente';
+
+  @override
+  String get synBhakootDosha => 'Dosha Bhakoot presente';
+
+  @override
+  String get synOverlayContacts => 'Contactos superpuestos';
+
+  @override
+  String get synSignBonds => 'Vínculos de signo (contando signos)';
+
+  @override
+  String get synLuminaryChecks => 'Comprobaciones clásicas';
+
+  @override
+  String get synHouseOverlays => 'Superposición de casas';
+
+  @override
+  String get synNoContacts =>
+      'Aún no hay contactos dentro de orbe. Las horas de nacimiento desbloquean las casas y las comprobaciones angulares.';
+
+  @override
+  String get synTimeDependent => 'depende de la hora';
+
+  @override
+  String get synCompositeIntro =>
+      'La relación como una tercera entidad: cada cuerpo está en el punto medio del par.';
+
+  @override
+  String get synCompositeAspects => 'Aspectos de la compuesta';
+
+  @override
+  String get synElementBalance => 'Equilibrio de elementos';
+
+  @override
+  String get synDavisonIntro =>
+      'Una carta real calculada para el momento y lugar exactamente a la mitad entre los dos nacimientos.';
+
+  @override
+  String get synDavisonToggle => 'Carta Davison';
+
+  @override
+  String get synRefresh => 'Actualizar';
+
+  @override
+  String get synBusy => 'Leyendo el par…';
+
+  @override
+  String synFailed(Object error) {
+    return 'PARABOLA no pudo leer ese par: $error';
+  }
+
+  @override
+  String get synWheelLabel => 'Rueda de sinastría';
+
+  @override
+  String get synArticleOverview =>
+      'Sinastría: leer dos cartas como una relación';
+
+  @override
+  String get synArticleOverlay =>
+      'El método de superposición: aspectos, casas y signos';
+
+  @override
+  String get synArticleKeyContacts => 'Las comprobaciones clásicas';
+
+  @override
+  String get synArticleComposite => 'La carta compuesta';
+
+  @override
+  String get synArticleDavison => 'La carta Davison';
+
+  @override
+  String get synArticleTiming => 'Sincronizando la relación';
+
+  @override
+  String get synArticleVedic => 'Coincidencia vedica: guna milan';
+
+  @override
+  String get synArticleAncient =>
+      'Comparar natividades en la tradición antigua';
+
+  @override
+  String get synArticleBeyondRomance => 'Sinastría más allá del romance';
+
+  @override
+  String get synArticleCautions => 'Cómo no leer la sinastría';
+
+  @override
+  String synHouseIn(Object body, Object name, Object house) {
+    return '$body en la casa $house de $name';
+  }
+
+  @override
+  String get synOverlayIntro =>
+      'Dos cartas superpuestas: los contactos dicen cómo se encuentran.';
+
+  @override
+  String get synUnavailable =>
+      'Esta técnica necesita los dos lugares de nacimiento.';
+
+  @override
+  String get synDavisonEnable =>
+      'Activa la carta Davison con el botón de destello de arriba.';
+
+  @override
+  String get synElementFire => 'Fuego';
+
+  @override
+  String get synElementEarth => 'Tierra';
+
+  @override
+  String get synElementAir => 'Aire';
+
+  @override
+  String get synElementWater => 'Agua';
+
+  @override
+  String get featCirclesOpenSynastrySuite => 'Abrir suite de sinastría';
+
+  @override
+  String get shellToolSynastry => 'Suite de sinastría';
+
+  @override
+  String get shellToolSynastrySub =>
+      'Lee cualquier par: superposición, veredicto, cartas compuesta y Davison';
+
+  @override
+  String get kbReadingTab => 'Lista de lectura';
+
+  @override
+  String get kbReadingTitle => 'Lista de lectura y canales';
+
+  @override
+  String get kbReadingIntro =>
+      'Los libros modernos, podcasts y canales que más cita la base de conocimiento, agrupados y enlazados a los sitios de sus creadores.';
+
+  @override
+  String get kbReadingOpen => 'Abrir';
+
+  @override
+  String get kbReadingCopyLink => 'Copiar enlace';
+
+  @override
+  String get kbReadingCopied => 'Enlace copiado';
+
+  @override
+  String kbReadingCitedIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos',
+      one: '1 artículo',
+    );
+    return 'Citada en $_temp0';
+  }
+
+  @override
+  String get kbReadingNotCounted => 'Enlazada desde artículos individuales';
+
+  @override
+  String get kbReadingLoadFailed => 'No se pudo cargar la lista de lectura.';
+
+  @override
+  String get kbReadingGroupChannels => 'Podcasts y canales';
+
+  @override
+  String get kbReadingGroupBooks => 'Libros modernos y autores';
+
+  @override
+  String get kbReadingGroupClassical => 'Textos clásicos y traducciones';
+
+  @override
+  String get kbReadingGroupWeb => 'Sitios web y notas de investigación';
+
+  @override
+  String get kbReadingGroupAcademic => 'Referencias de astronomía';
 }

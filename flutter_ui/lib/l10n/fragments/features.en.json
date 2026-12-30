@@ -145,6 +145,7 @@
   "featCirclesActiveNow": "Active now for you both",
   "featCirclesNoSharedTransit": "No transit is touching both charts right now.",
   "featCirclesOpenSynastry": "Open synastry biwheel",
+  "featCirclesOpenSynastrySuite": "Open Synastry suite",
   "featCirclesSharedTransit": "Transiting {body}: {mine} for you, {theirs} for {name}",
   "@featCirclesSharedTransit": {
     "placeholders": {

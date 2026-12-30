@@ -909,5 +909,6 @@
   "setLinkRevoke": "Revocar",
   "setLinkRevokeConfirm": "Las apps que usan este token pierden el acceso de inmediato. No se puede restaurar; tendrías que crear uno nuevo.",
   "setLinkSeriesConfirm": "Se eliminan todos sus datos. No se puede deshacer.",
-  "shellAboutAstrologyNote": "PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras."
+  "shellAboutAstrologyNote": "PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.",
+  "setNotifCatVarga": "Ingresos de tránsitos a cartas varga (D9 / D10, práctica moderna)"
 }

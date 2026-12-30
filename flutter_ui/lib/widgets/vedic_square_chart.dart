@@ -986,19 +986,26 @@ class VedicSquareChart extends StatelessWidget {
         activeAd.isNotEmpty &&
         entry.shortCode == activeAd;
 
-    final baseColor = entry.isTransit
-        ? AppTheme.secondary
-        : isSelected
+    final vargaConjunct = entry.isTransit &&
+        (entry.planet['conjunctVargaLagna'] == true ||
+            entry.planet['conjunctVargaLagnaLord'] == true);
+    final baseColor = vargaConjunct
+        ? AppTheme.gold
+        : entry.isTransit
             ? AppTheme.secondary
-            : isMd
-                ? AppTheme.primary
-                : isAd
-                    ? AppTheme.gold
-                    : AppTheme.text;
+            : isSelected
+                ? AppTheme.secondary
+                : isMd
+                    ? AppTheme.primary
+                    : isAd
+                        ? AppTheme.gold
+                        : AppTheme.text;
 
-    final bgColor = entry.isTransit
-        ? AppTheme.secondary.withValues(alpha: 0.14)
-        : isSelected
+    final bgColor = vargaConjunct
+        ? AppTheme.gold.withValues(alpha: 0.18)
+        : entry.isTransit
+            ? AppTheme.secondary.withValues(alpha: 0.14)
+            : isSelected
             ? AppTheme.secondary.withValues(alpha: 0.24)
             : isMd
                 ? AppTheme.primary.withValues(alpha: 0.16)

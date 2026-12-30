@@ -4,6 +4,10 @@ fn default_city_limit() -> usize {
     20
 }
 
+fn default_varga_window_days() -> f64 {
+    365.0
+}
+
 fn default_person_cat() -> String {
     "person".to_string()
 }
@@ -130,6 +134,23 @@ pub enum Command {
         division: crate::vedic::varga::VargaDivision,
         #[serde(default)]
         conventions: Option<crate::vedic::varga::VargaConventions>,
+    },
+
+    /// Transits projected onto a stored case chart's natal varga (divisional)
+    /// chart: whole-sign houses from the varga lagna, conjunctions with the
+    /// varga lagna and its lord, and exact ingress times into the varga
+    /// lagna / 7th / 10th signs inside the scan window. Modern practice —
+    /// see `kb://transits/transits-to-varga-charts`.
+    TransitVargaOverlay {
+        case_id: String,
+        chart_id: String,
+        /// Division code, e.g. `"D9"` or `"D10"`.
+        varga: String,
+        /// The transit moment, Julian Day UT.
+        date: f64,
+        /// Ingress scan window in days after `date`.
+        #[serde(default = "default_varga_window_days")]
+        window_days: f64,
     },
 
     /// Looks up a city by name (exact, case-insensitive) in the bundled
@@ -1173,6 +1194,26 @@ pub enum Command {
         #[serde(default)]
         person_a: Option<String>,
         person_b: String,
+    },
+    /// The full Synastry suite for two people: overlay synastry (cross
+    /// aspects, house overlays, sign bonds, luminary checks), the scored
+    /// verdict with Vedic guna milan, and optionally the composite and
+    /// Davison relationship charts.
+    GetSynastrySuite {
+        #[serde(default)]
+        person_a: Option<String>,
+        #[serde(default)]
+        person_b: Option<String>,
+        /// Explicit charts (saved case/chart ids or raw birth data); when
+        /// both are given they win over the person names.
+        #[serde(default)]
+        chart_a: Option<crate::synastry_suite::SynastryChartRef>,
+        #[serde(default)]
+        chart_b: Option<crate::synastry_suite::SynastryChartRef>,
+        #[serde(default = "default_true")]
+        composite: bool,
+        #[serde(default)]
+        davison: bool,
     },
     /// Saves a person from free text ("Ana, born 3 March 1991 at 7:30 pm in
     /// Lagos"), as spoken to a voice assistant. [`category`] is normally
@@ -2347,6 +2388,7 @@ pub enum CommandResult {
     BodyCategory { category: crate::body_categories::BodyCategory },
     Keymap { bindings: crate::keymap::Bindings },
     Compatibility { reading: crate::connections::CompatibilityReading },
+    SynastrySuite { suite: crate::synastry_suite::SynastrySuiteReport },
     BodySelection { body_ids: Vec<i32> },
     SystemCatalog { catalog: crate::analysis::SystemCatalog },
     ZodiacCatalog { catalog: serde_json::Value },
@@ -2599,6 +2641,9 @@ pub enum CommandResult {
     },
     TransitRingBuilt {
         result: Box<crate::winding::TransitRingResult>,
+    },
+    VargaTransitOverlay {
+        report: Box<crate::vedic::varga_transits::VargaTransitOverlayReport>,
     },
     StickerTemplatesListed {
         templates: Vec<crate::stickers::StickerTemplateInfo>,
@@ -4753,6 +4798,32 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 Compatibility { reading }
             )
         }
+        Command::GetSynastrySuite { person_a, person_b, chart_a, chart_b, composite, davison } => {
+            let options = crate::synastry_suite::SynastryOptions {
+                composite: *composite,
+                davison: *davison,
+            };
+            let root = crate::cases::resolve_vault_cases_dir();
+            let result = match (chart_a, chart_b) {
+                (Some(a), Some(b)) => crate::synastry_suite::synastry_suite_from_refs(
+                    &root, a, b, &options,
+                ),
+                _ => {
+                    let prefs = crate::ui_theme::get_ui_preferences();
+                    let p = &prefs.investigator_profile;
+                    let link = p.case_id.as_deref().zip(p.chart_id.as_deref());
+                    let Some(person_b) = person_b.as_deref() else {
+                        return CommandResult::Error {
+                            reason: "Synastry needs a second person, or two charts.".to_string(),
+                        };
+                    };
+                    crate::synastry_suite::synastry_suite_between(
+                        &root, link, person_a.as_deref(), person_b, &options,
+                    )
+                }
+            };
+            ok_res!(result, SynastrySuite { suite })
+        }
         Command::AddPersonFromText { text, name, is_self, category } => ok_res!(
             crate::connections::add_person_from_text(
                 &crate::cases::resolve_vault_cases_dir(),
@@ -5238,6 +5309,49 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             crate::winding::build_transit_ring(request),
             box TransitRingBuilt { result }
         ),
+
+        Command::TransitVargaOverlay {
+            case_id,
+            chart_id,
+            varga,
+            date,
+            window_days,
+        } => {
+            let build = || -> Result<crate::vedic::varga_transits::VargaTransitOverlayReport, String> {
+                let division = crate::vedic::varga::VargaDivision::from_code(varga)?;
+                let case = crate::cases::get_case(case_id)
+                    .ok_or_else(|| format!("Case '{case_id}' not found"))?;
+                let ch = case
+                    .charts
+                    .iter()
+                    .find(|c| c.id == *chart_id || c.label.eq_ignore_ascii_case(chart_id))
+                    .ok_or_else(|| format!("Chart '{chart_id}' not found in case '{case_id}'"))?;
+                let natal = crate::analysis::compute_full_chart_analysis_with_sidereal(
+                    ch.jd_ut,
+                    ch.lat.unwrap_or(0.0),
+                    ch.lon.unwrap_or(0.0),
+                    &ch.hsys,
+                    ch.sidereal_ayanamsa,
+                    ch.sidereal_config.as_ref(),
+                    &[],
+                )
+                .map_err(|e| format!("Natal chart '{chart_id}' failed to compute: {e}"))?;
+                let conv = ch.varga_conventions.clone().unwrap_or_default();
+                let window_days = window_days.clamp(1.0, 3650.0);
+                Ok(crate::vedic::varga_transits::compute_varga_transit_overlay(
+                    &crate::vedic::varga_transits::VargaTransitOverlayRequest {
+                        natal: &natal,
+                        transit_jd_ut: *date,
+                        division,
+                        conventions: &conv,
+                        window: (*date, *date + window_days),
+                        bodies: &crate::vedic::varga_transits::DEFAULT_VARGA_TRANSIT_BODIES,
+                        ingress_bodies: &crate::vedic::varga_transits::DEFAULT_VARGA_INGRESS_BODIES,
+                    },
+                ))
+            };
+            ok_res!(build(), box VargaTransitOverlay { report })
+        }
 
         Command::ListStickerTemplates => CommandResult::StickerTemplatesListed {
             templates: crate::stickers::list_sticker_templates(),
@@ -7213,6 +7327,18 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             })
         }
 
+        "transitvargaoverlay" | "vargatransitoverlay" => {
+            let d = DslArgs(&args);
+            let varga = d.str_or(2, &["varga", "division"], "D9");
+            Ok(Command::TransitVargaOverlay {
+                case_id: d.req_str(0, &["case_id", "case"], "TransitVargaOverlay requires case_id")?,
+                chart_id: d.req_str(1, &["chart_id", "chart"], "TransitVargaOverlay requires chart_id")?,
+                varga,
+                date: d.req_date(3, &["date", "jd", "transit_jd"], "TransitVargaOverlay requires date")?,
+                window_days: d.num_or(4, &["window_days", "window"], "number", "window_days", default_varga_window_days())?,
+            })
+        }
+
         "findplanetingress" | "ingress" => Ok(Command::FindPlanetIngress {
             jd_start: d.req_num(0, &["jd_start"], "number", "jd_start", "FindPlanetIngress requires (jd_start, jd_end, planet_id, target_lon[, forward])")?,
             jd_end: d.req_num(1, &["jd_end"], "number", "jd_end", "Missing jd_end")?,
@@ -7849,6 +7975,32 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
                 .opt_str(1, &["person_b", "with"])
                 .or_else(|| d.opt_str(0, &["person"]))
                 .ok_or("Compatibility requires a person")?,
+        }),
+        "synastrysuite" | "synastry" => Ok(Command::GetSynastrySuite {
+            // Synastry("Ana") is me with Ana; Synastry("Ana", "Ben") is the pair.
+            // davison=true adds the Davison chart; composite=false skips it.
+            person_a: d.opt_str(1, &["person_b", "with"]).and(d.opt_str(0, &["person_a"])),
+            person_b: Some(
+                d.opt_str(1, &["person_b", "with"])
+                    .or_else(|| d.opt_str(0, &["person"]))
+                    .ok_or("Synastry requires a person")?,
+            ),
+            chart_a: None,
+            chart_b: None,
+            composite: match d.opt_bool(2, &["composite"], "composite")? {
+                Some(v) => v,
+                None => d
+                    .named_str(&["composite"])
+                    .map(|v| v.eq_ignore_ascii_case("true") || v == "1")
+                    .unwrap_or(true),
+            },
+            davison: match d.opt_bool(3, &["davison"], "davison")? {
+                Some(v) => v,
+                None => d
+                    .named_str(&["davison"])
+                    .map(|v| v.eq_ignore_ascii_case("true") || v == "1")
+                    .unwrap_or(false),
+            },
         }),
         "addpersonfromtext" | "addperson" => Ok(Command::AddPersonFromText {
             text: d.req_str(0, &["text", "details"], "AddPerson requires birth details")?,
@@ -8809,13 +8961,13 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
         other => Err(format!(
             "Unknown intent '{other}'. Supported: Ping, GetCurrentSky, GetDiagnostics, GetFlightRecord, \
              GetBodyRegistry, ListBodyCategories, SaveBodyCategory, DeleteBodyCategory, ApplyBodyCategory, GetSystemCatalog, GetZodiacCatalog, GetLunarMansionStars, SearchCities, GetCityCoordinates, ResolveLocalDateTime, \
-             GetChartPlanets, GetChartHouses, GetChartAnalysis, GetVargaChart, SetChartVarga, FindPlanetIngress, GetZrPeriods, \
+             GetChartPlanets, GetChartHouses, GetChartAnalysis, GetVargaChart, TransitVargaOverlay, SetChartVarga, FindPlanetIngress, GetZrPeriods, \
              GetZrSubperiods, GetAcgLines, GetAcgMapData, GetAcgParans, ExplainAcgFeature, \
              GetLunations, GetLunationContext, ListCases, GetCase, FindCase, CreateCase, UpdateCaseMeta, \
              DeleteCase, UpsertCaseChart, DeleteCaseChart, UpsertCaseNote, DeleteCaseNote, \
              SaveCaseZrPage, DeleteCaseZrPage, AttachCaseMedia, DeleteCaseMedia, CompareCharts, \
              GetSparseChart, GetYearEphemeris, GetPlanetariumFrame, GetActualSkyFrame, GetHumanDesignChart, EncodeChartShareQr, \
-             EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, Link, ReadCompatibility, AddPersonFromText, SaveMoment, SaveMomentFromText, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
+             EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, Link, ReadCompatibility, GetSynastrySuite, AddPersonFromText, SaveMoment, SaveMomentFromText, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
              GetQrThemes, RenderShareQrPng, ExportShareBundleFile, InspectShareBundleFile, \
              ImportShareBundleFile, GetCastStageState, UpdateCastStageState, ApplyCastRemoteAction, \
              GetEphemerisStatus, MountEphemerisBlob, GetSupportLinks, OpenChart, GetSiderealCatalog, \
@@ -8967,6 +9119,36 @@ mod tests {
         let legacy_json = r#"{"GetZrPeriods":{"jd_ut":2451545.0,"lat":38.8,"lon":-77.3,"hsys":"P","span_years":100.0,"use_spirit":true}}"#;
         let cmd = parse_intent_string(legacy_json).unwrap();
         assert!(matches!(cmd, Command::GetZrPeriods { use_spirit: true, lot_index: None, .. }));
+
+        // Transit-to-varga overlay: dotted/named DSL form plus serde round-trip.
+        let overlay = parse_intent_string(
+            r#"transit.varga_overlay(case_id="demo_case", chart_id="natal", varga="D9", date=2460000.5)"#,
+        )
+        .unwrap();
+        match &overlay {
+            Command::TransitVargaOverlay {
+                case_id,
+                chart_id,
+                varga,
+                date,
+                window_days,
+            } => {
+                assert_eq!(case_id, "demo_case");
+                assert_eq!(chart_id, "natal");
+                assert_eq!(varga, "D9");
+                assert_eq!(*date, 2460000.5);
+                assert_eq!(*window_days, 365.0);
+            }
+            other => panic!("Expected TransitVargaOverlay, got {other:?}"),
+        }
+        let overlay_json = serde_json::to_value(&overlay).unwrap();
+        assert_eq!(overlay_json.get("TransitVargaOverlay").unwrap().get("varga").unwrap(), "D9");
+        let back: Command = serde_json::from_value(overlay_json).unwrap();
+        assert_eq!(back, overlay);
+        assert!(matches!(
+            &parse_intent_string(r#"TransitVargaOverlay("c", "n", "D10", 2460000.5, 30)"#).unwrap(),
+            Command::TransitVargaOverlay { varga, window_days, .. } if varga == "D10" && *window_days == 30.0
+        ));
 
         assert_eq!(
             parse_intent_string("EncodeCaseShareQr(\"demo_case\", true, false)").unwrap(),
@@ -10515,6 +10697,60 @@ mod bus_tests {
             Command::SaveMomentFromText { text, name } => {
                 assert_eq!(text, "4 July 1776 at 12:00 pm in Philadelphia");
                 assert_eq!(name.as_deref(), Some("Declaration"));
+            }
+            c => panic!("{c:?}"),
+        }
+    }
+
+    #[test]
+    fn synastry_suite_dsl_forms_parse() {
+        match parse_intent_string(r#"Synastry("Ana")"#).unwrap() {
+            Command::GetSynastrySuite { person_a, person_b, composite, davison, .. } => {
+                assert_eq!(person_a, None);
+                assert_eq!(person_b.as_deref(), Some("Ana"));
+                assert!(composite);
+                assert!(!davison);
+            }
+            c => panic!("{c:?}"),
+        }
+        match parse_intent_string(r#"SynastrySuite("Ana", "Ben", davison=true)"#).unwrap() {
+            Command::GetSynastrySuite { person_a, person_b, composite, davison, .. } => {
+                assert_eq!(person_a.as_deref(), Some("Ana"));
+                assert_eq!(person_b.as_deref(), Some("Ben"));
+                assert!(composite);
+                assert!(davison);
+            }
+            c => panic!("{c:?}"),
+        }
+        match parse_intent_string(r#"Synastry("Ana", "Ben", composite=false)"#).unwrap() {
+            Command::GetSynastrySuite { composite, .. } => assert!(!composite),
+            c => panic!("{c:?}"),
+        }
+        // JSON form rides the same door.
+        match parse_intent_string(
+            r#"{"GetSynastrySuite": {"person_b": "Ben", "davison": true}}"#,
+        )
+        .unwrap()
+        {
+            Command::GetSynastrySuite { person_a, person_b, davison, .. } => {
+                assert_eq!(person_a, None);
+                assert_eq!(person_b.as_deref(), Some("Ben"));
+                assert!(davison);
+            }
+            c => panic!("{c:?}"),
+        }
+        // Chart refs ride the JSON form too.
+        match parse_intent_string(
+            r#"{"GetSynastrySuite": {"chart_a": {"case_id": "c1", "chart_id": "x"}, "chart_b": {"jd_ut": 2448000.5, "lat": 40.0, "lon": -74.0}}}"#,
+        )
+        .unwrap()
+        {
+            Command::GetSynastrySuite { chart_a, chart_b, .. } => {
+                let a = chart_a.expect("chart_a");
+                assert_eq!(a.case_id.as_deref(), Some("c1"));
+                assert_eq!(a.chart_id.as_deref(), Some("x"));
+                let b = chart_b.expect("chart_b");
+                assert_eq!(b.jd_ut, Some(2448000.5));
             }
             c => panic!("{c:?}"),
         }

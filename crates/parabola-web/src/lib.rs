@@ -287,7 +287,9 @@ const DPY: f64 = 365.242199;
 /// Antardashas tile the mahadasha from its UNCLIPPED start (the app expands
 /// subperiods on the unclipped chain); displayed starts clip to birth, with the
 /// true start kept in unclippedStartJd — the app's DashaPeriod convention.
-fn antardashas(md_lord_idx: usize, md_start: f64, md_end: f64, birth_jd: f64) -> Vec<Value> {
+/// `isActive` is judged against `as_of_jd` (the viewer's present), never against
+/// birth: the period running at birth is not the period running now.
+fn antardashas(md_lord_idx: usize, md_start: f64, md_end: f64, birth_jd: f64, as_of_jd: f64) -> Vec<Value> {
     let md_years = LORDS[md_lord_idx].1;
     let mut out = Vec::with_capacity(9);
     let mut cursor = md_start;
@@ -307,6 +309,7 @@ fn antardashas(md_lord_idx: usize, md_start: f64, md_end: f64, birth_jd: f64) ->
             "startUtc": jd_utc_string(shown),
             "endUtc": jd_utc_string(end),
             "durationYears": md_years * years / 120.0,
+            "isActive": cursor <= as_of_jd && as_of_jd < end,
         }));
         cursor = end;
     }
@@ -317,8 +320,13 @@ fn antardashas(md_lord_idx: usize, md_start: f64, md_end: f64, birth_jd: f64) ->
 /// 120-year cycle of mahadashas with antardashas nested (dasha.rs conventions:
 /// the first MD starts *before* birth by lord_years × f_elapsed; the chain is
 /// measured from that unclipped start).
-fn dasha_timeline(jd_ut: f64) -> Result<Value, String> {
-    let (moon_sid, ayanamsa, nak) = moon_sidereal(jd_ut)?;
+///
+/// `birth_jd` seeds the chain; `as_of_jd` is the instant to report running
+/// periods for (the app's `reference_jd_ut`). The two differ by design: one cycle
+/// is 120 years long, so a chart born decades ago has a different period running
+/// now than ran at birth.
+fn dasha_timeline(birth_jd: f64, as_of_jd: f64) -> Result<Value, String> {
+    let (moon_sid, ayanamsa, nak) = moon_sidereal(birth_jd)?;
 
     // compute_nakshatra_arc: exact 27-fold scaling avoids boundary jitter.
     let scaled = moon_sid * 3.0 / 40.0;
@@ -328,7 +336,7 @@ fn dasha_timeline(jd_ut: f64) -> Result<Value, String> {
 
     let start_idx = index % 9;
     let (start_lord, start_years) = LORDS[start_idx];
-    let first_unclipped = jd_ut - start_years * f_elapsed * DPY;
+    let first_unclipped = birth_jd - start_years * f_elapsed * DPY;
     let target_end = first_unclipped + 120.0 * DPY; // one full cycle, always
 
     let mut mahadashas = Vec::with_capacity(9);
@@ -337,8 +345,8 @@ fn dasha_timeline(jd_ut: f64) -> Result<Value, String> {
         let li = (start_idx + step) % 9;
         let (lord, years) = LORDS[li];
         let end = cursor + years * DPY;
-        let is_balance = step == 0 && cursor < jd_ut - 1e-9;
-        let shown = cursor.max(jd_ut);
+        let is_balance = step == 0 && cursor < birth_jd - 1e-9;
+        let shown = cursor.max(birth_jd);
         mahadashas.push(json!({
             "level": 1,
             "lord": lord,
@@ -350,8 +358,8 @@ fn dasha_timeline(jd_ut: f64) -> Result<Value, String> {
             "endUtc": jd_utc_string(end),
             "durationYears": years,
             "isBirthBalance": is_balance,
-            "isActive": shown <= jd_ut && jd_ut < end,
-            "subperiods": antardashas(li, cursor, end, jd_ut),
+            "isActive": cursor <= as_of_jd && as_of_jd < end,
+            "subperiods": antardashas(li, cursor, end, birth_jd, as_of_jd),
         }));
         cursor = end;
         if cursor >= target_end {
@@ -366,8 +374,13 @@ fn dasha_timeline(jd_ut: f64) -> Result<Value, String> {
         "seed": "moon_sidereal",
         "ayanamsaName": "Lahiri",
         "ayanamsaDeg": ayanamsa,
-        "birthJdUt": jd_ut,
-        "birthUtc": jd_utc_string(jd_ut),
+        "birthJdUt": birth_jd,
+        "birthUtc": jd_utc_string(birth_jd),
+        "asOfJdUt": as_of_jd,
+        "asOfUtc": jd_utc_string(as_of_jd),
+        // False when the viewer's present falls outside the 120 years shown, so the
+        // page can say so instead of marking nothing as current.
+        "asOfWithinCycle": as_of_jd >= first_unclipped && as_of_jd < target_end,
         "moonSidereal": moon_sid,
         "nakshatra": {
             "index": index,
@@ -383,10 +396,12 @@ fn dasha_timeline(jd_ut: f64) -> Result<Value, String> {
     }))
 }
 
-/// Vimshottari dasha timeline for the browser.
+/// Vimshottari dasha timeline for the browser: `jd_ut` is the birth instant,
+/// `as_of_jd` the instant to report running periods for (pass the visitor's
+/// present, not the birth moment).
 #[wasm_bindgen]
-pub fn dasha_json(jd_ut: f64) -> Result<String, JsError> {
-    Ok(dasha_timeline(jd_ut).map_err(|e| JsError::new(&e))?.to_string())
+pub fn dasha_json(jd_ut: f64, as_of_jd: f64) -> Result<String, JsError> {
+    Ok(dasha_timeline(jd_ut, as_of_jd).map_err(|e| JsError::new(&e))?.to_string())
 }
 
 // ---------------------------------------------------------------- Zodiacal Releasing
@@ -765,7 +780,7 @@ mod tests {
             return;
         }
         let chart: Value = serde_json::from_str(&chart_json(TEST_JD, 51.5, 0.0, "W").unwrap()).unwrap();
-        let d: Value = serde_json::from_str(&dasha_json(TEST_JD).unwrap()).unwrap();
+        let d: Value = serde_json::from_str(&dasha_json(TEST_JD, TEST_JD).unwrap()).unwrap();
         let mds = d["mahadashas"].as_array().unwrap();
         assert_eq!(mds.len(), 9, "one full 120-year cycle");
         // First mahadasha lord = nakshatra index % 9, and the balance fits inside it.
@@ -782,6 +797,77 @@ mod tests {
             assert!((first - md["startJd"].as_f64().unwrap()).abs() < 1e-6);
             assert!((last - md["endJd"].as_f64().unwrap()).abs() < 1e-6);
         }
+    }
+
+    /// The period running *now* must be reported as current, not the one that ran
+    /// at birth. These two are a century apart at most, so conflating them is a
+    /// visible wrong answer on the calculator page.
+    #[test]
+    fn the_current_dasha_follows_the_present_not_the_birth() {
+        if !mount_web() {
+            eprintln!("web blob missing — skipped");
+            return;
+        }
+        let birth = 2448058.0; // 1990-06-15
+        let as_of = birth + 40.0 * DPY; // four decades later — past any single mahadasha
+        let d: Value = serde_json::from_str(&dasha_json(birth, as_of).unwrap()).unwrap();
+        assert!(d["asOfWithinCycle"].as_bool().unwrap(), "40 years on is still inside the cycle");
+        let mds = d["mahadashas"].as_array().unwrap();
+
+        let current: Vec<&Value> = mds.iter().filter(|m| m["isActive"].as_bool().unwrap()).collect();
+        assert_eq!(current.len(), 1, "exactly one mahadasha runs at the present");
+        let cur = current[0];
+        let cur_start = cur["unclippedStartJd"].as_f64().unwrap();
+        let cur_end = cur["endJd"].as_f64().unwrap();
+        assert!(cur_start <= as_of && as_of < cur_end, "current MD [{cur_start}, {cur_end}) must hold the present");
+
+        // The regression: the mahadasha containing the birth instant used to be the
+        // one flagged current.
+        let at_birth = mds.iter().find(|m| {
+            let s = m["unclippedStartJd"].as_f64().unwrap();
+            let e = m["endJd"].as_f64().unwrap();
+            s <= birth && birth < e
+        });
+        assert!(at_birth.is_some(), "a mahadasha must contain the birth instant");
+        assert!(
+            !at_birth.unwrap()["isActive"].as_bool().unwrap(),
+            "the birth-era mahadasha must not also be current"
+        );
+
+        // Exactly one antardasha runs at the present, and it sits inside the current MD.
+        let active_ads: Vec<&Value> = mds
+            .iter()
+            .flat_map(|m| m["subperiods"].as_array().unwrap())
+            .filter(|ad| ad["isActive"].as_bool().unwrap())
+            .collect();
+        assert_eq!(active_ads.len(), 1, "exactly one antardasha runs at the present");
+        let ad = active_ads[0];
+        assert!(
+            ad["startJd"].as_f64().unwrap() >= cur_start - 1e-6
+                && ad["endJd"].as_f64().unwrap() <= cur_end + 1e-6,
+            "the current antardasha must nest inside the current mahadasha"
+        );
+    }
+
+    /// A present beyond the 120 years shown must be reported as such rather than
+    /// leaving the page with nothing marked current and no explanation.
+    #[test]
+    fn a_present_past_the_shown_cycle_is_reported() {
+        if !mount_web() {
+            eprintln!("web blob missing — skipped");
+            return;
+        }
+        let birth = 2448058.0;
+        let d: Value = serde_json::from_str(&dasha_json(birth, birth + 200.0 * DPY).unwrap()).unwrap();
+        assert!(!d["asOfWithinCycle"].as_bool().unwrap(), "200 years on is past one cycle");
+        assert!(
+            d["mahadashas"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .all(|m| !m["isActive"].as_bool().unwrap()),
+            "nothing may claim to be current outside the cycle"
+        );
     }
 
     #[test]
@@ -877,7 +963,7 @@ mod tests {
             .expect("run CLI");
         assert!(out.status.success(), "CLI failed: {}", String::from_utf8_lossy(&out.stderr));
         let app: Value = serde_json::from_slice(&out.stdout).expect("CLI JSON");
-        let mine: Value = dasha_timeline(2448058.0).unwrap();
+        let mine: Value = dasha_timeline(2448058.0, 2448058.0).unwrap();
 
         assert_eq!(mine["nakshatra"]["name"], app["nakshatraName"]);
         assert_eq!(mine["nakshatra"]["index"], app["nakshatraIndex"]);

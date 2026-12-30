@@ -42,6 +42,7 @@ flutter:
     - assets/planetarium/
     - assets/knowledge/sabian/
     - assets/knowledge/plates/
+    - assets/knowledge/reading_list.json
     - assets/ebooks/
     - assets/l10n/
 

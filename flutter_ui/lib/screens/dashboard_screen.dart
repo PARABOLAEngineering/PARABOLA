@@ -25,6 +25,7 @@ import 'create_case_screen.dart';
 import '../ffi_bridge.dart';
 import '../services/lan_sync_service.dart';
 import '../services/notification_bus_service.dart';
+import '../services/incoming_link_router.dart';
 import '../services/platform_service.dart';
 import '../services/feature_route_dispatcher.dart';
 import '../services/voice_actions.dart';
@@ -120,7 +121,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   bool _daemonConnected = false;
   Map<String, dynamic>? _skyData;
   String? _skyError;
-  StreamSubscription<IncomingPlatformPayload>? _incomingSub;
+  late final Future<void> Function(IncomingPlatformPayload) _incomingHandler =
+      _handleIncomingPayload;
   bool _handlingIncoming = false;
   double? _lastSkyLat;
   double? _lastSkyLon;
@@ -184,7 +186,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _shortcuts.keys.forEach(appShortcutHandlers.remove);
     _searchFocus.dispose();
     UserLocationService.instance.removeListener(_onUserLocationChanged);
-    _incomingSub?.cancel();
+    IncomingLinkRouter.instance.unregister(_incomingHandler);
     super.dispose();
   }
 
@@ -201,21 +203,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  Future<void> _initPlatformIntents() async {
-    _incomingSub =
-        ParabolaPlatformService.instance.incomingStream.listen((payload) {
-      if (mounted) _handleIncomingPayload(payload);
-    });
+  void _initPlatformIntents() {
+    // App-lifetime router: any link that arrived before this screen mounted
+    // (vault lock, startup route, background resume) is replayed here.
+    IncomingLinkRouter.instance.register(_incomingHandler);
     unawaited(WidgetSyncService.instance.attachWatch());
     // Home-screen chart wheel: Android redraws (now with the vault open), iOS re-renders its timeline.
     unawaited(ChartWheelWidgetSync.instance.refresh().catchError((_) => false));
-    final initial =
-        await ParabolaPlatformService.instance.consumeInitialIncoming();
-    if (initial != null && mounted) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _handleIncomingPayload(initial);
-      });
-    }
   }
 
   /// A case exported offline by the browser extension, with its notes and images.
@@ -2190,6 +2184,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
               title: _l.shellToolCircles,
               subtitle: _l.shellToolCirclesSub,
               onTap: () => Navigator.pushNamed(context, '/circles'),
+            ),
+            IosGroupedRow(
+              key: const Key('tools_synastry_row'),
+              icon: PIcons.auto_awesome_rounded,
+              iconBgColor: const Color(0xFFFF9F0A),
+              title: _l.shellToolSynastry,
+              subtitle: _l.shellToolSynastrySub,
+              onTap: () => Navigator.pushNamed(context, '/synastry'),
             ),
             IosGroupedRow(
               key: const Key('tools_live_session_row'),

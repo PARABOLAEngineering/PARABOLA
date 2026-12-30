@@ -1,3 +1,18 @@
 {
-  "kbSectionDisagreements": "WHERE PRACTITIONERS DISAGREE"
+  "kbSectionDisagreements": "WHERE PRACTITIONERS DISAGREE",
+  "kbReadingTab": "Reading list",
+  "kbReadingTitle": "Reading list & channels",
+  "kbReadingIntro": "The modern books, podcasts and channels the knowledgebase cites most, grouped and linked to the creators' own sites.",
+  "kbReadingOpen": "Open",
+  "kbReadingCopyLink": "Copy link",
+  "kbReadingCopied": "Link copied",
+  "kbReadingCitedIn": "Cited in {count, plural, one{1 article} other{{count} articles}}",
+  "@kbReadingCitedIn": {"placeholders": {"count": {"type": "int"}}},
+  "kbReadingNotCounted": "Linked from individual articles",
+  "kbReadingLoadFailed": "The reading list could not be loaded.",
+  "kbReadingGroupChannels": "Podcasts & channels",
+  "kbReadingGroupBooks": "Modern books & authors",
+  "kbReadingGroupClassical": "Classical texts & translations",
+  "kbReadingGroupWeb": "Websites & research notes",
+  "kbReadingGroupAcademic": "Astronomy references"
 }

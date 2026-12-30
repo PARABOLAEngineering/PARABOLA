@@ -16719,6 +16719,286 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get palResetDone => 'As cores da roda são novamente as do tema';
+
+  @override
+  String alertVargaIngressTitle(String body, String varga, String houseName) {
+    return '$body enters $varga $houseName';
+  }
+
+  @override
+  String alertVargaIngressBody(
+    String body,
+    String houseName,
+    String varga,
+    String sign,
+    String timing,
+  ) {
+    return '$body enters the $houseName from the $varga lagna in $sign $timing — divisional transit, modern practice.';
+  }
+
+  @override
+  String get chartVargaTransits => 'Varga transits';
+
+  @override
+  String get chartVargaShowTransitsTooltip =>
+      'Show transits on this varga chart';
+
+  @override
+  String get chartVargaHideTransitsTooltip => 'Hide varga transits';
+
+  @override
+  String chartVargaTransitReadout(String varga, String sign, String summary) {
+    return '$varga lagna $sign · $summary';
+  }
+
+  @override
+  String chartVargaTransitBody(String body, String house) {
+    return '$body in $house';
+  }
+
+  @override
+  String chartVargaTransitConjunctLagna(String body, String house) {
+    return '$body conjunct varga lagna ($house)';
+  }
+
+  @override
+  String chartVargaTransitConjunctLord(String body, String lord, String house) {
+    return '$body conjunct $lord varga sign ($house)';
+  }
+
+  @override
+  String get setNotifCatVarga =>
+      'Varga Chart Transit Ingresses (D9 / D10, modern practice)';
+
+  @override
+  String get synTitle => 'Synastry suite';
+
+  @override
+  String get synChartA => 'First chart';
+
+  @override
+  String get synChartB => 'Second chart';
+
+  @override
+  String get synPickChart => 'Choose a chart';
+
+  @override
+  String get synNeedBoth => 'Pick both charts to read the pair.';
+
+  @override
+  String get synTabSummary => 'Summary';
+
+  @override
+  String get synTabOverlay => 'Overlay';
+
+  @override
+  String get synTabComposite => 'Composite';
+
+  @override
+  String get synTabDavison => 'Davison';
+
+  @override
+  String get synTabLearn => 'Learn';
+
+  @override
+  String synScore(Object score) {
+    return '$score/100';
+  }
+
+  @override
+  String get synStrengths => 'Strengths';
+
+  @override
+  String get synChallenges => 'Challenges';
+
+  @override
+  String get synNotes => 'Notes';
+
+  @override
+  String get synAshtakoota => 'Vedic guna milan';
+
+  @override
+  String synAshtakootaPoints(Object points, Object max) {
+    return '$points of $max points';
+  }
+
+  @override
+  String get synNadiDosha => 'Nadi dosha present';
+
+  @override
+  String get synBhakootDosha => 'Bhakoot dosha present';
+
+  @override
+  String get synOverlayContacts => 'Overlay contacts';
+
+  @override
+  String get synSignBonds => 'Sign bonds (counting signs apart)';
+
+  @override
+  String get synLuminaryChecks => 'Classic checks';
+
+  @override
+  String get synHouseOverlays => 'House overlays';
+
+  @override
+  String get synNoContacts =>
+      'No contacts within orb yet. Birth times unlock house overlays and the angle checks.';
+
+  @override
+  String get synTimeDependent => 'time-dependent';
+
+  @override
+  String get synCompositeIntro =>
+      'The relationship as a third entity: every body sits at the midpoint of the pair.';
+
+  @override
+  String get synCompositeAspects => 'Composite aspects';
+
+  @override
+  String get synElementBalance => 'Element balance';
+
+  @override
+  String get synDavisonIntro =>
+      'A real chart cast for the moment and place exactly midway between the two births.';
+
+  @override
+  String get synDavisonToggle => 'Davison chart';
+
+  @override
+  String get synRefresh => 'Refresh';
+
+  @override
+  String get synBusy => 'Reading the pair…';
+
+  @override
+  String synFailed(Object error) {
+    return 'PARABOLA could not read that pair: $error';
+  }
+
+  @override
+  String get synWheelLabel => 'Synastry wheel';
+
+  @override
+  String get synArticleOverview =>
+      'Synastry: reading two charts as one relationship';
+
+  @override
+  String get synArticleOverlay =>
+      'The overlay method: aspects, houses and signs';
+
+  @override
+  String get synArticleKeyContacts => 'The classic cross-checks';
+
+  @override
+  String get synArticleComposite => 'The composite chart';
+
+  @override
+  String get synArticleDavison => 'The Davison chart';
+
+  @override
+  String get synArticleTiming => 'Timing the relationship';
+
+  @override
+  String get synArticleVedic => 'Vedic matching: guna milan';
+
+  @override
+  String get synArticleAncient =>
+      'Comparing nativities in the ancient tradition';
+
+  @override
+  String get synArticleBeyondRomance => 'Synastry beyond romance';
+
+  @override
+  String get synArticleCautions => 'How not to read synastry';
+
+  @override
+  String synHouseIn(Object body, Object name, Object house) {
+    return '$body in $name\'s house $house';
+  }
+
+  @override
+  String get synOverlayIntro =>
+      'Two charts overlaid: the contacts say how they meet.';
+
+  @override
+  String get synUnavailable => 'This technique needs both birth places.';
+
+  @override
+  String get synDavisonEnable =>
+      'Enable the Davison chart with the sparkle button above.';
+
+  @override
+  String get synElementFire => 'Fire';
+
+  @override
+  String get synElementEarth => 'Earth';
+
+  @override
+  String get synElementAir => 'Air';
+
+  @override
+  String get synElementWater => 'Water';
+
+  @override
+  String get featCirclesOpenSynastrySuite => 'Open Synastry suite';
+
+  @override
+  String get shellToolSynastry => 'Synastry suite';
+
+  @override
+  String get shellToolSynastrySub =>
+      'Read any pair: overlay, verdict, composite and Davison charts';
+
+  @override
+  String get kbReadingTab => 'Reading list';
+
+  @override
+  String get kbReadingTitle => 'Reading list & channels';
+
+  @override
+  String get kbReadingIntro =>
+      'The modern books, podcasts and channels the knowledgebase cites most, grouped and linked to the creators\' own sites.';
+
+  @override
+  String get kbReadingOpen => 'Open';
+
+  @override
+  String get kbReadingCopyLink => 'Copy link';
+
+  @override
+  String get kbReadingCopied => 'Link copied';
+
+  @override
+  String kbReadingCitedIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles',
+      one: '1 article',
+    );
+    return 'Cited in $_temp0';
+  }
+
+  @override
+  String get kbReadingNotCounted => 'Linked from individual articles';
+
+  @override
+  String get kbReadingLoadFailed => 'The reading list could not be loaded.';
+
+  @override
+  String get kbReadingGroupChannels => 'Podcasts & channels';
+
+  @override
+  String get kbReadingGroupBooks => 'Modern books & authors';
+
+  @override
+  String get kbReadingGroupClassical => 'Classical texts & translations';
+
+  @override
+  String get kbReadingGroupWeb => 'Websites & research notes';
+
+  @override
+  String get kbReadingGroupAcademic => 'Astronomy references';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

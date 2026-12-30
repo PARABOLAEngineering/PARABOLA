@@ -13,8 +13,13 @@ allcountries.txt
 allcountries.tsv
 assets/allcountries.db
 # Added by cargo
-
+newkbbooks
 /target
+# Local scratch: per-agent cargo target dirs, stray downloads, staging keystores
+target-agents/
+wget-log
+keystore.b64
+
 
 # Added by cargo
 #
@@ -103,4 +108,5 @@ __pycache__/
 *.SFcht
 core/LaminarOne/ephe.7z
 /deptoftheunseen-science/
+/deptoftheunseen-science.zip
 /puzzlebox-dev/

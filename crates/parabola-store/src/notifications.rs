@@ -34,6 +34,10 @@ use crate::ops::ZodiacCalculation;
 use crate::patterns::{current_utc_jd, evaluate_pattern_alerts_in_dir};
 use crate::ui_theme::{InvestigatorProfile, get_ui_preferences_in_root, resolve_vault_root_dir};
 use crate::vault_crypto::{read_vault_file_bytes, write_vault_file_bytes};
+use crate::vedic::varga::{VargaDivision, compute_varga_position};
+use crate::vedic::varga_transits::{
+    DEFAULT_VARGA_INGRESS_BODIES, find_varga_ingress_events, house_from_varga_lagna,
+};
 use crate::zodiac::Sign;
 
 pub const NOTIFICATION_PREFS_FILENAME: &str = "notification_bus.json";
@@ -77,6 +81,11 @@ pub struct NotificationCategorySettings {
     pub dark_weekends: bool,
     #[serde(default)]
     pub local_eclipses: bool,
+    /// Transits into the varga lagna / 7th (D9) and 10th (D10) signs. Modern
+    /// divisional practice, off until switched on — see
+    /// `kb://transits/transits-to-varga-charts`.
+    #[serde(default)]
+    pub varga_ingresses: bool,
 }
 
 impl Default for NotificationCategorySettings {
@@ -97,6 +106,7 @@ impl Default for NotificationCategorySettings {
             milky_way: false,
             dark_weekends: false,
             local_eclipses: false,
+            varga_ingresses: false,
         }
     }
 }
@@ -480,6 +490,7 @@ pub const ALERT_CATEGORIES: &[&str] = &[
     "dasha_shift",
     "station",
     "custom_watch",
+    "varga_ingress",
 ];
 
 /// Chooses which alert categories one chart gets. `None` goes back to the
@@ -1204,6 +1215,7 @@ fn chart_category_allowed(
         "custom_watch" => prefs.categories.custom_watches,
         "election" | "elections" => prefs.categories.elections,
         "almanac" => prefs.categories.almanac,
+        "varga_ingress" => prefs.categories.varga_ingresses,
         _ => true,
     }
 }
@@ -1920,6 +1932,81 @@ pub fn evaluate_notification_bus_in_root(
                             }
                         }
                     }
+                }
+            }
+        }
+
+        // 3b. Varga Ingresses (modern divisional transits; opt-in by category).
+        // D9: the varga lagna and its 7th (marriage); D10: the lagna and its
+        // 10th (career). Geometric ingress only — interpretation and sources
+        // live in `kb://transits/transits-to-varga-charts`.
+        if chart_category_allowed(&prefs, ov, "varga_ingress")
+            && ch.jd_ut > 0.0
+            && check_jd > ch.jd_ut + 30.0
+            && let Some(ref analysis) = analysis_opt
+        {
+            let conv = ch.varga_conventions.clone().unwrap_or_default();
+            for (div, offsets) in [
+                (VargaDivision::D9, [0usize, 6usize]),
+                (VargaDivision::D10, [0usize, 9usize]),
+            ] {
+                let asc_sign = compute_varga_position(analysis.asc, div, &conv).0;
+                let targets: Vec<(VargaDivision, usize)> = offsets
+                    .iter()
+                    .map(|&o| (div, (asc_sign + o) % 12))
+                    .collect();
+                for ev in find_varga_ingress_events(
+                    check_jd,
+                    scan_end_jd,
+                    &DEFAULT_VARGA_INGRESS_BODIES,
+                    &targets,
+                    &conv,
+                    analysis,
+                ) {
+                    let house_num = house_from_varga_lagna(ev.target_sign, asc_sign);
+                    let house_name = ordinal_house(house_num);
+                    let sign_name = sign_title_name(ev.target_sign as u8);
+                    let event_dt = jd_to_datetime_utc(ev.jd_ut);
+                    let (notify_at_utc, days_until, timing) = make_notify_at(event_dt, ev.jd_ut);
+                    let title = format!("{} enters {} {}", ev.body_name, div.code(), house_name);
+                    let body = format!(
+                        "{} enters the {} from the {} lagna in {} {} — divisional transit (modern practice)",
+                        ev.body_name, house_name, div.code(), sign_name, timing
+                    );
+                    let id = format!(
+                        "ving:{}:{}:{}:{}:{}:{:.3}",
+                        case_ref.id, ch.id, div.code(), ev.body_id, ev.target_sign, ev.jd_ut
+                    );
+                    let args = msg_args(
+                        [
+                            ("name", display_name),
+                            ("body", ev.body_name.as_str()),
+                            ("varga", div.code()),
+                            ("sign", sign_name),
+                        ],
+                        Some(house_num),
+                    );
+                    push_alert(
+                        id,
+                        "varga_ingress",
+                        audience,
+                        "notable",
+                        case_ref,
+                        ch,
+                        title,
+                        body,
+                        event_dt,
+                        ev.jd_ut,
+                        notify_at_utc,
+                        days_until,
+                        Some(house_num),
+                        Some(sign_name),
+                        format!(
+                            "parabola://v1/cases/{}/charts/{}?jd={:.5}&varga={}",
+                            case_ref.id, ch.id, ev.jd_ut, div.code()
+                        ),
+                        ("alertVargaIngressTitle", "alertVargaIngressBody", args),
+                    );
                 }
             }
         }
@@ -2973,6 +3060,103 @@ mod tests {
                 .iter()
                 .all(|a| a.id != "election-test")
         );
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn varga_ingress_alerts_are_opt_in_and_link_to_the_varga_chart() {
+        use crate::vedic::varga::VargaDivision;
+        use crate::vedic::varga_transits::{
+            DEFAULT_VARGA_INGRESS_BODIES, VargaTransitOverlayRequest, compute_varga_transit_overlay,
+        };
+
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let tmp = std::env::temp_dir().join(format!("parabola_varga_notify_test_{nanos}"));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+
+        let (self_cid, self_chid, _, _) = make_self_and_client_vault(&tmp);
+        assert!(
+            !load_notification_preferences_in_root(&tmp)
+                .categories
+                .varga_ingresses,
+            "divisional transit alerts are off until asked for"
+        );
+        let case = get_case_in_dir(&tmp.join("cases"), &self_cid).unwrap();
+        let ch = case.charts.iter().find(|c| c.id == self_chid).unwrap();
+        let conv = ch.varga_conventions.clone().unwrap_or_default();
+        let natal = compute_full_chart_analysis_with_sidereal(
+            ch.jd_ut,
+            ch.lat.unwrap_or(0.0),
+            ch.lon.unwrap_or(0.0),
+            &ch.hsys,
+            ch.sidereal_ayanamsa,
+            ch.sidereal_config.as_ref(),
+            &[],
+        )
+        .unwrap();
+        let start = ch.jd_ut + 100.0;
+        let overlay = compute_varga_transit_overlay(&VargaTransitOverlayRequest {
+            natal: &natal,
+            transit_jd_ut: start,
+            division: VargaDivision::D9,
+            conventions: &conv,
+            window: (start, start + 1200.0),
+            bodies: &[],
+            ingress_bodies: &DEFAULT_VARGA_INGRESS_BODIES,
+        });
+        let ev = overlay
+            .ingresses
+            .first()
+            .expect("a transit must enter a D9 lagna/7th sign within ~3 years");
+        let check_jd = ev.jd_ut - 3.0;
+
+        // Off by default: even an auto-monitored self chart gets no varga alerts.
+        let snap_off = evaluate_notification_bus_in_root(&tmp, Some(check_jd)).unwrap();
+        assert!(
+            snap_off
+                .alerts
+                .iter()
+                .all(|a| a.category != "varga_ingress")
+        );
+
+        // Opting in by category (also exercises ALERT_CATEGORIES validation).
+        let prefs = set_chart_alert_categories_in_root(
+            &tmp,
+            &self_cid,
+            &self_chid,
+            Some(vec!["varga_ingress".into()]),
+        )
+        .unwrap();
+        assert!(chart_category_allowed(
+            &prefs,
+            prefs.per_chart_overrides.get(&chart_key(&self_cid, &self_chid)),
+            "varga_ingress"
+        ));
+        let snap = evaluate_notification_bus_in_root(&tmp, Some(check_jd)).unwrap();
+        let varga_alerts: Vec<_> = snap
+            .alerts
+            .iter()
+            .filter(|a| a.category == "varga_ingress" && a.chart_id == self_chid)
+            .collect();
+        assert!(
+            varga_alerts.iter().any(|a| a.args.get("varga").map(String::as_str) == Some("D10")),
+            "D10 lagna/10th ingresses must also be watched"
+        );
+        let hit = varga_alerts
+            .iter()
+            .find(|a| a.args.get("varga").map(String::as_str) == Some("D9"))
+            .expect("opted-in chart must receive the D9 varga_ingress alert");
+        assert!(hit.id.starts_with("ving:"));
+        assert_eq!(hit.title_key, "alertVargaIngressTitle");
+        assert_eq!(hit.body_key, "alertVargaIngressBody");
+        assert_eq!(hit.args.get("varga").map(String::as_str), Some("D9"));
+        assert!(hit.deep_link_uri.contains("varga=D9"));
+        assert!(hit.title.contains("D9") && hit.body.contains("modern practice"));
+
         let _ = fs::remove_dir_all(&tmp);
     }
 }
