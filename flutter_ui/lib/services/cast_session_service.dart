@@ -383,6 +383,8 @@ class CastSessionService extends ChangeNotifier {
 
   HttpServer? _lanServer;
   String? _lanServerUrl;
+  // Counts stops, so a start that was still waiting knows it was cancelled.
+  int _lanStops = 0;
   // Unguessable first path segment: the stage carries birth data, and the
   // server listens on the whole LAN, so only holders of the URL get in.
   String _lanToken = '';
@@ -1257,12 +1259,19 @@ class CastSessionService extends ChangeNotifier {
       );
     }
     final lanUrl = await startLanStageServer(targetHost: dev.host);
+    if (lanUrl == null) {
+      return (
+        connectedDirect: false,
+        lanUrl: null,
+        message: '', // They stopped it themselves.
+      );
+    }
     if (!dev.isChromecast || dev.host.isEmpty) {
       return (
         connectedDirect: false,
         lanUrl: lanUrl,
         message:
-            'Ready for ${dev.name}: select system mirror or open ${lanUrl ?? 'LAN URL'} on receiver.',
+            'Ready for ${dev.name}: select system mirror or open $lanUrl on receiver.',
       );
     }
 
@@ -1276,7 +1285,7 @@ class CastSessionService extends ChangeNotifier {
       _activeCastDevice = dev;
       _peekPhoneUi = false;
       final frameUrl =
-          '${lanUrl ?? 'http://127.0.0.1/'}stage_frame.png?rev=${_state.revision}&t=${DateTime.now().millisecondsSinceEpoch}';
+          '${lanUrl}stage_frame.png?rev=${_state.revision}&t=${DateTime.now().millisecondsSinceEpoch}';
       final loaded = await client.loadStageFrame(
         imageUrl: frameUrl,
         title: _state.title,
@@ -1303,7 +1312,7 @@ class CastSessionService extends ChangeNotifier {
       connectedDirect: false,
       lanUrl: lanUrl,
       message:
-          'Direct Castv2 session unavailable for ${dev.name}; LAN URL ${lanUrl ?? ''} ready.',
+          'Direct Castv2 session unavailable for ${dev.name}; LAN URL $lanUrl ready.',
     );
   }
 
@@ -1324,18 +1333,22 @@ class CastSessionService extends ChangeNotifier {
     res.headers.set('Access-Control-Allow-Headers', '*');
   }
 
+  /// The stage's URL, or null if [stopLanStageServer] ran before it was ready.
   Future<String?> startLanStageServer({
     InternetAddress? bindAddress,
     int port = 0,
     String? targetHost,
   }) async {
-    if (_lanServer != null && _lanServerUrl != null) {
+    final stops = _lanStops;
+    final running = _lanServer;
+    if (running != null && _lanServerUrl != null) {
       if (targetHost != null && targetHost.trim().isNotEmpty) {
         final matchedIp = await _resolveLanDisplayHost(
-          _lanServer!.address,
+          running.address,
           targetHost: targetHost,
         );
-        _lanServerUrl = 'http://$matchedIp:${_lanServer!.port}/$_lanToken/';
+        if (stops != _lanStops) return null;
+        _lanServerUrl = 'http://$matchedIp:${running.port}/$_lanToken/';
       }
       _ensureLiveComputation();
       return _lanServerUrl;
@@ -1343,11 +1356,16 @@ class CastSessionService extends ChangeNotifier {
     _ensureLiveComputation();
     final address = bindAddress ?? InternetAddress.anyIPv4;
     final server = await HttpServer.bind(address, port);
+    if (stops != _lanStops) {
+      await server.close(force: true);
+      return null;
+    }
     _lanServer = server;
     final rng = Random.secure();
     _lanToken = List.generate(16, (_) => rng.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
     final tokenPrefix = '/$_lanToken';
     final hostIp = await _resolveLanDisplayHost(address, targetHost: targetHost);
+    if (stops != _lanStops) return null; // The stop closed the server.
     _lanServerUrl = 'http://$hostIp:${server.port}/$_lanToken/';
 
     server.listen((HttpRequest req) async {
@@ -1485,6 +1503,7 @@ class CastSessionService extends ChangeNotifier {
   }
 
   Future<void> stopLanStageServer() async {
+    _lanStops++;
     for (final ws in List<WebSocket>.from(_wsClients)) {
       try {
         await ws.close();
